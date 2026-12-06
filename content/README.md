@@ -7,10 +7,10 @@
 
 ```bash
 # 仅第一次：创建持久 eid/sid 注册表
-node content/scripts/convert-v1-pool.mjs --init
+KET_V1_POOL=/path/to/ket/pool/lex/2026.12.5.json node content/scripts/convert-v1-pool.mjs --init
 
-# 后续重复转换（必须复用注册表）
-node content/scripts/convert-v1-pool.mjs
+# 后续重复转换（必须复用注册表；也可用 --input=...）
+KET_V1_POOL=/path/to/ket/pool/lex/2026.12.5.json node content/scripts/convert-v1-pool.mjs
 ```
 
 ## 规则（D-025/D-026/D-054/D-058）
@@ -41,3 +41,4 @@ node content/scripts/convert-v1-pool.mjs
 
 - 这是 **S2.2 验证版转换**，用于证明身份稳定与结构可行；正式 S3 内容管线应在同一注册表上继续，不得另起随机 ID。
 - 转换输出未发布到 Cloudflare；S3 再走内容发布门禁。
+- 源池路径不写死：用 `--input=` 或 `KET_V1_POOL`；注册表须双备份，正式发布前归档源池 SHA（D-061）。

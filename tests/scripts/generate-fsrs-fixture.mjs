@@ -4,7 +4,8 @@
  * expected card states. The generated fixture is committed; normal tests do
  * not import ket at runtime.
  *
- * Run from tests/: node scripts/generate-fsrs-fixture.mjs
+ * Run from tests/: KET_V1_ROOT=<path-to-ket> node scripts/generate-fsrs-fixture.mjs
+ * (or pass --ket-root=<path-to-ket>; no hardcoded machine path)
  */
 import { writeFileSync, readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
@@ -13,7 +14,10 @@ import { createHash } from 'node:crypto';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const testsRoot = resolve(__dirname, '..');
-const v1Root = 'D:/test/ket';
+const v1RootRaw = process.argv.find((a) => a.startsWith('--ket-root='))?.split('=')[1]
+  || process.env.KET_V1_ROOT;
+if (!v1RootRaw) throw new Error('missing --ket-root=<path-to-ket> or KET_V1_ROOT');
+const v1Root = v1RootRaw.replace(/\\/g, '/').replace(/\/$/, '');
 
 const srs = await import(`file:///${v1Root}/srs.js`);
 const vendor = await import(`file:///${v1Root}/assets/vendor/ts-fsrs.js`);

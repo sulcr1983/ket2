@@ -392,6 +392,7 @@ phase1 不建这些表，只冻结命名空间，避免未来改名/迁移：
 - `correct` 仅在适用时出现；`score` 在朗读评分时出现；`dur` 仅在真实测量时出现，缺失=未计时，不估算。
 - append-only：不更新/删除已写事件（除迁移/清空进度等显式维护动作，按契约单独定义）。
 - 同一 opId 唯一；重复写入幂等。
+- phase1 约定：一次操作最多一条 `events` 记录；若未来同一 opId 确需多条事件，改用 `(opId, type)` 复合键，需新增决策（D-065）。
 - 索引：`ts`、`module`。
 
 ### 3.5 宠物记录（`pet`）
@@ -564,7 +565,7 @@ backup/<familyId>/s/<revision>.json   ← 客户端加密后的密文快照（�
 
 **输入**：本地数据 L、云端快照 C（已解密）、双方 reviews/events。
 
-1. **reviews 并集**：按 `opId` 去重；同 opId 不同内容 → 冲突记录，保留一方，报告。
+1. **reviews 并集**：按 `opId` 去重；同 opId 不同内容 → 不覆盖，按 canonical JSON 字典序保留一条并报告；冲突记录不参与重放/结算（D-065/ADR-09）。
 2. **events 并集**：按 `opId` 去重；同上。append-only，不删除。
 3. **cards**：
    - 收集该卡的全部 reviews（L ∪ C）。
@@ -577,7 +578,7 @@ backup/<familyId>/s/<revision>.json   ← 客户端加密后的密文快照（�
 4. **业务字段合并**（无论卡是否重放）：
    - `seen` 取大；
    - `fav` 按 `favUpdatedAt` 较新；
-   - `wrong` 按 `wrongUpdatedAt` 较新；`wrongCount` 取大；`wrongStreak` 取对应较新方（或保守取 0？见下）；
+   - `wrong` 按 `wrongUpdatedAt` 较新；`wrongCount` 取大；`wrongStreak` 取对应较新方（不取 0、不相加）（D-065）；
    - `archived`：任一方 archived 且无更新学习 → archived；若另一方有新复习 → 取消 archived；按报告提示。
    - 说明：wrongStreak 是「连续拼对」；跨设备合并时取 `wrongUpdatedAt` 较新方的 streak，避免把两端的连续次数相加造成误解。
 5. **pet**：uses settlement events union（module=`pet`, type=`settlement`）按 opId 去重；按 `(dayKey, ts, opId)` 重放 energy/dayStreak；若事件缺失，取 `lastSettledAt` 较新的快照。重复结算不重复加。

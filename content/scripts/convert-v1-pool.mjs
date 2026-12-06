@@ -1,7 +1,7 @@
 /**
  * S3 pre-work / S2.2 validation: convert the real V1 pool to V3 identities.
  *
- * Read-only input: D:/test/ket/pool/lex/<ver>.json
+ * Read-only input: <--input=...> or KET_V1_POOL (no hardcoded machine path)
  * Writable outputs: ket2/content/registry/identity-registry.json,
  *                   ket2/content/pool/<ver>.json, manifest, report.
  *
@@ -13,8 +13,8 @@
  *   marked synthesized:true in the report; this is not silently presented as full data.
  *
  * Usage:
- *   node content/scripts/convert-v1-pool.mjs --init
- *   node content/scripts/convert-v1-pool.mjs
+ *   node content/scripts/convert-v1-pool.mjs --init --input=<V1 pool json> --ver=2026.12.5.1
+ *   KET_V1_POOL=<V1 pool json> node content/scripts/convert-v1-pool.mjs
  */
 import { readFileSync, writeFileSync, existsSync, mkdirSync } from 'node:fs';
 import { createHash, randomBytes } from 'node:crypto';
@@ -25,7 +25,8 @@ import { dirname, resolve } from 'node:path';
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const root = resolve(__dirname, '../..');
 const inputPath = process.argv.find((a) => a.startsWith('--input='))?.split('=')[1]
-  || 'D:/test/ket/pool/lex/2026.12.5.json';
+  || process.env.KET_V1_POOL;
+if (!inputPath) throw new Error('missing --input=<V1 pool .json> or KET_V1_POOL');
 const outVer = process.argv.find((a) => a.startsWith('--ver='))?.split('=')[1] || '2026.12.5.1';
 const init = process.argv.includes('--init');
 const registryPath = resolve(root, 'content/registry/identity-registry.json');
