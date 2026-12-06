@@ -21,6 +21,8 @@
 | `data/updates.json` | V1 更新回执/元数据 | 91,622 B | 仅参考；V3 版本模型不同 |
 | `data/writing.json` | 写作素材 | 2,083 B | 未来写作；phase1 不打包 |
 | `packs-v2/` | V2 包定义 | 5 文件 / 102,778 B | V2 格式样例；转 V3 时参考，非现成 V3 包 |
+| `packs-v1/` | V1 商店包体 + catalog | 93 文件 / 54,663,205 B；92 个包目录 + catalog | 词表转 V3 eid 引用；教学层另配；不是现成 V3 包 |
+| `teach/` | V2 教学层（按 packId） | 13 文件 / 4,628,451 B | 教学层候选；需按 V3 schema 映射 |
 | `assets/legacy/` | 品牌/插画/宠物/图片/图标/字体/logo 源 | 340 文件 / 11,400,078 B | 视觉素材候选；**运行时代码不复制** |
 
 ### 1.1 音频（本地保留，不进 Git）
@@ -53,6 +55,7 @@
 | `.env` | 密钥；只在本机，不复制、不提交 |
 | `_archive/idb-samples/` | 学习数据夹具已在 `tests/fixtures/v1-idb/`，不再复制一份 |
 | `assets/logo-src` 之外的 OCR/调研原图 | 体积大且非 phase1 素材 |
+| 云端商店约 70 个无源包 | `ket` 工作树没有包源；只能从 R2/线上目录另导出，不能假装已齐 |
 
 ---
 
@@ -75,5 +78,6 @@
 - wordpacks manifest：`779680e0ebce1a4ec6b9eeee400329a231b63f0ee7a22a62f1fe2e12f148941a`
 - audio-manifest：`40fdf716d57326be3006d103363b44edef1f90145c091f1d6fb42430a4199741`
 - questions：`1599fc83f8add08243e9e33bf09bbd72696a1ed4188f150580f0fe4754364081`
+- V1 packs catalog：`a9a459f51dd843f535d047af09befec8551ce1498b7a5591aaaecdea502b0b0f`
 
 机器可读清单见 [manifest.json](manifest.json)。复制命令只读 `ket`，不修改原目录；音频/大文件边界见 `.gitignore`。

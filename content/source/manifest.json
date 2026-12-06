@@ -18,6 +18,8 @@
     "questions": "data/questions.json",
     "updates": "data/updates.json",
     "writing": "data/writing.json",
+    "packsV1": "packs-v1/",
+    "teach": "teach/",
     "packsV2": "packs-v2/",
     "legacyVisuals": "assets/legacy/"
   },
@@ -32,6 +34,10 @@
     "wordpackFileEntries": 7829,
     "externalPackFiles": 5,
     "passageFiles": 349,
+    "packV1Files": 93,
+    "packV1Bytes": 54663205,
+    "teachFiles": 13,
+    "teachBytes": 4628451,
     "packV2Files": 5,
     "audioFiles": 14991,
     "audioBytes": 277926052,
@@ -50,6 +56,8 @@
     "questionsBytes": 243655,
     "updatesBytes": 91622,
     "writingBytes": 2083,
+    "packsV1Bytes": 54663205,
+    "teachBytes": 4628451,
     "packsV2Bytes": 102778,
     "legacyVisualBytes": 11400078
   },
@@ -57,7 +65,8 @@
     "poolSha256": "96e15af1f94750302725c7934fa0d520dd655607a0d9b58723dcab7d63c33111",
     "wordpacksManifestSha256": "779680e0ebce1a4ec6b9eeee400329a231b63f0ee7a22a62f1fe2e12f148941a",
     "audioManifestSha256": "40fdf716d57326be3006d103363b44edef1f90145c091f1d6fb42430a4199741",
-    "questionsSha256": "1599fc83f8add08243e9e33bf09bbd72696a1ed4188f150580f0fe4754364081"
+    "questionsSha256": "1599fc83f8add08243e9e33bf09bbd72696a1ed4188f150580f0fe4754364081",
+    "packsV1CatalogSha256": "a9a459f51dd843f535d047af09befec8551ce1498b7a5591aaaecdea502b0b0f"
   },
   "notCopied": [
     "pool/lex/*.bak-*",
@@ -78,6 +87,8 @@
     "词包 JSON 与 content-3a 相同；wordpacks/manifest.json 采用 content-3a 版本。",
     "e/q/s/w 为 content-3a 跟踪音频；e2/passage 为本地工作树音频，content-3a 未跟踪。",
     "V1 池无 eid/sid，必须先转换；V3 验证池为 2026.12.5.1。",
+    "packs-v1 为 V1 92 个包体 + catalog；不是 V3 引用式包，需转换词表/教学层。",
+    "云端商店约 70 个无源包不在本地工作树；需要时从 R2/线上目录导出。",
     "音频不进 Git；需 R2/发布附件/本地备份。"
   ]
 }

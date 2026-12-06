@@ -89,7 +89,7 @@ KET_V1_ROOT=/path/to/ket node tests/scripts/generate-fsrs-fixture.mjs
 - 提交 `type(scope): 一句话`；一个提交一件事；禁止 `git add -A` 与 force push 已发布历史。
 - `.env`/`.env.*`（`.env.example` 除外）、`node_modules`、构建/缓存、`.wrangler*`、日志、`content/pool/`、`delivery/` 不进 Git。
 - `content/registry/identity-registry.json` 必须入库并额外备份；`tests/results` 作为证据保留。
-- `content/source/pool/lex/2026.12.5.json` 11.2MB 为复现必需，作为 5MB 规则的明确例外入库；`content/source/audio/` 295MB 只本地保留，不进 Git（D-068）。
+- `content/source/pool/lex/2026.12.5.json` 11.2MB 为复现必需，作为 5MB 规则的明确例外入库；`content/source/packs-v1/` 约 54.7MB、`content/source/teach/` 约 4.6MB 为课程素材，随私有库归档；`content/source/audio/` 295MB 只本地保留，不进 Git（D-068）。
 - 真实夹具（`tests/fixtures/v1-idb/`、`available.wav`）仅私有，不公开/不脱敏不得外发（D-062）。
 - 不复制 V1/V2 运行时代码；`ket` 只读。
 
