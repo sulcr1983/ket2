@@ -1,0 +1,189 @@
+import {
+  assertPack,
+  assertPackCoverage,
+  assertPackManifest,
+  assertPackMatchesManifest,
+  assertPool,
+  assertPoolManifest,
+  type PackManifest,
+  type PoolData,
+  type PoolManifest,
+  type WordPack,
+} from '@/core/pack'
+import { idbRequest, txDone } from '@/platform/idb'
+import { fetchBytes, fetchJson, sha256Hex } from '@/platform/http'
+
+export interface InstallData {
+  pack: WordPack
+  packManifest: PackManifest
+  pool: PoolData
+  poolManifest: PoolManifest
+  now?: number
+  faultAfterEntries?: boolean
+}
+
+export interface InstallResult {
+  installed: boolean
+  duplicate: boolean
+  aborted?: boolean
+  packId: string
+  version: string
+  entries: number
+}
+
+function verifyManifestLinks(
+  pack: WordPack,
+  packManifest: PackManifest,
+  pool: PoolData,
+  poolManifest: PoolManifest,
+): void {
+  assertPackMatchesManifest(pack, packManifest)
+  assertPackCoverage(pack, pool)
+  if (pool.ver !== pack.poolRef.ver) throw new Error('pool version mismatch')
+  if (pool.count !== poolManifest.count) throw new Error('pool count mismatch')
+  if (poolManifest.sha256 !== pack.poolRef.sha256) throw new Error('pool sha mismatch')
+}
+
+export async function installPackData(db: IDBDatabase, input: InstallData): Promise<InstallResult> {
+  const { pack, packManifest, pool, poolManifest, now = Date.now(), faultAfterEntries = false } = input
+  assertPack(pack)
+  assertPackManifest(packManifest)
+  assertPool(pool)
+  assertPoolManifest(poolManifest)
+  verifyManifestLinks(pack, packManifest, pool, poolManifest)
+
+  const tx = db.transaction(['packs', 'entries', 'meta', 'settings'], 'readwrite')
+  const done = txDone(tx)
+  const packs = tx.objectStore('packs')
+  const entries = tx.objectStore('entries')
+  const meta = tx.objectStore('meta')
+  const settings = tx.objectStore('settings')
+
+  const existing = (await idbRequest(packs.get(pack.packId))) as
+    | { version?: string; status?: string }
+    | undefined
+  const currentPool = (await idbRequest(meta.get('pool'))) as
+    | { ver?: string; sha256?: string }
+    | undefined
+
+  if (
+    existing?.version === pack.version &&
+    existing.status === 'installed' &&
+    currentPool?.ver === pool.ver &&
+    currentPool.sha256 === poolManifest.sha256
+  ) {
+    await done
+    return {
+      installed: true,
+      duplicate: true,
+      packId: pack.packId,
+      version: pack.version,
+      entries: pool.count,
+    }
+  }
+
+  const learning = ((await idbRequest(settings.get('learning'))) as Record<string, unknown> | undefined) ?? {
+    k: 'learning',
+  }
+
+  const requests: IDBRequest[] = [entries.clear()]
+  for (const entry of pool.entries) requests.push(entries.put(entry))
+
+  if (faultAfterEntries) {
+    tx.abort()
+    try {
+      await done
+    } catch {
+      // expected abort
+    }
+    return { installed: false, duplicate: false, aborted: true, packId: pack.packId, version: pack.version, entries: 0 }
+  }
+
+  const installedAt = now
+  requests.push(
+    packs.put({
+      packId: pack.packId,
+      version: pack.version,
+      name: pack.name,
+      modules: pack.modules,
+      poolRef: pack.poolRef,
+      words: pack.words,
+      status: 'installed',
+      installedAt,
+    }),
+  )
+  requests.push(
+    meta.put({
+      k: 'pool',
+      ver: pool.ver,
+      sha256: poolManifest.sha256,
+      count: pool.count,
+      importedAt: installedAt,
+      deprecatedCount: pool.entries.filter((entry) => entry.deprecated).length,
+    }),
+  )
+  requests.push(
+    settings.put({
+      ...learning,
+      k: 'learning',
+      currentPackId: pack.packId,
+    }),
+  )
+
+  try {
+    await Promise.all(requests.map((request) => idbRequest(request)))
+    await done
+  } catch (error) {
+    try {
+      tx.abort()
+    } catch {
+      // already aborted
+    }
+    throw error
+  }
+
+  return {
+    installed: true,
+    duplicate: false,
+    packId: pack.packId,
+    version: pack.version,
+    entries: pool.count,
+  }
+}
+
+export interface InstallFromUrlOptions {
+  baseUrl?: string
+  now?: number
+}
+
+export async function installPackFromUrl(
+  db: IDBDatabase,
+  options: InstallFromUrlOptions = {},
+): Promise<InstallResult> {
+  const baseUrl = (options.baseUrl ?? '/content/packs/ket-core/2026.12.6.1').replace(/\/$/, '')
+  const manifest = await fetchJson<PackManifest>(`${baseUrl}/manifest.json`)
+  assertPackManifest(manifest)
+
+  const packBytes = await fetchBytes(`${baseUrl}/${manifest.path}`)
+  if (packBytes.byteLength !== manifest.rawBytes) throw new Error('pack rawBytes mismatch')
+  if ((await sha256Hex(packBytes)) !== manifest.sha256) throw new Error('pack sha256 mismatch')
+  const pack = JSON.parse(new TextDecoder().decode(packBytes)) as WordPack
+  assertPack(pack)
+  assertPackMatchesManifest(pack, manifest)
+
+  const poolManifest = await fetchJson<PoolManifest>(manifest.pool.manifestPath)
+  assertPoolManifest(poolManifest)
+  const poolBytes = await fetchBytes(manifest.pool.path)
+  if (poolBytes.byteLength !== poolManifest.rawBytes) throw new Error('pool rawBytes mismatch')
+  if ((await sha256Hex(poolBytes)) !== poolManifest.sha256) throw new Error('pool sha256 mismatch')
+  const pool = JSON.parse(new TextDecoder().decode(poolBytes)) as PoolData
+  assertPool(pool)
+
+  return installPackData(db, {
+    pack,
+    packManifest: manifest,
+    pool,
+    poolManifest,
+    now: options.now,
+  })
+}

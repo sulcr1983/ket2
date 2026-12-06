@@ -59,9 +59,11 @@ KET_V1_ROOT=/path/to/ket node tests/scripts/generate-fsrs-fixture.mjs
 
 - `src/core/fsrs.test.ts`：3 项，直接 import `src/core/fsrs.ts`；V1 oracle 13 步 + 真实样本 Good/Again 全部匹配。
 - `src/platform/idb.test.ts`：2 项，直接 import `src/platform/idb.ts`；10 个店/index 创建与 put/get/count 通过。
-- `npm test`：5/5；`npm run typecheck` 通过；`NODE_OPTIONS= npm run build` 通过。
-- Chrome 156 系统浏览器：启动页 IndexedDB 已就绪、cards=0；412/768/1024 三档无横向溢出，无 console error；截图在 `tests/results/skeleton-start-*.png`。
-- 这不是 MVP 验收；只是 S3 生产地基。
+- `src/services/content/install.test.ts`：5 项真实 `ket-core` + 24,079 池安装、manifest SHA、重复安装、缺 eid 拒绝、安装中断回滚。
+- `src/services/learning/answer.test.ts`：3 项首答 card/review 同事务、重复 opId 幂等、关闭/重开 DB 恢复。
+- `npm test`：**13/13**；`npm run typecheck` 通过；`NODE_OPTIONS= npm run build` 通过。
+- Chrome 156 系统浏览器：真实安装 24,079 条池 + `ket-core` 82 词；答 `available` 后 cards=1/reviews=1；刷新恢复同卡；0 console error；截图在 `tests/results/s3-2-*.png`，证据在 `tests/results/s3-2-browser.json`。
+- 这不是 MVP 验收；只是 S3-2 第一条纵切。
 
 ---
 
@@ -128,13 +130,13 @@ KET_V1_ROOT=/path/to/ket node tests/scripts/generate-fsrs-fixture.mjs
 | 2026-12-20 | 全量 MVP-1（全部 phase1 功能）在真实浏览器可用（**目标，非承诺**；未达按 D-064 调日期，不砍功能） |
 | S5 | 云同步（交替设备）；MVP 用导出/导入换机 |
 
-**当前**：文档已压缩；`src/` 最小骨架已建立；生产骨架测试 5/5，S2.1 参考测试 83/82/1；真实池/浏览器 MVP 功能未接入；应用/Worker 未部署。
+**当前**：文档已压缩；S3-2 第一条真实纵切已完成；生产测试 13/13，S2.1 参考测试 83/82/1；其余 MVP 功能未接入；应用/Worker 未部署。
 
 ---
 
-## 9. 第一条纵切（S3-01 目标，尚未实现）
+## 9. 第一条纵切（S3-2，已完成）
 
-- **数据**：从 `content/source/` 的池/包生成一个小型 V3 内置包（先用 `ket-core` 82 词），写入 `packs`/`entries`/`meta.pool`。
-- **接口**：`platform/idb`（已建）+ `core/fsrs`（已建）+ `services/learning`（待建）+ `modules/words` 页面（待建）。
-- **验收**：安装一个内置包；识别 `en2zh` 首答写 `cards+reviews`；刷新后卡状态保持；导出/导入后进度不丢；页面不直写 IDB。
-- **当前**：只有启动页/IDB/FSRS adapter，纵切业务尚未开始。
+- **数据**：真实 `ket-core` 82 词 → V3 pack `ket-core@2026.12.6.1`，引用 V3 池 `2026.12.5.1` 的稳定 eid；池 24,079 条。
+- **接口**：`services/content/install`（manifest/pack/池 SHA 校验、覆盖检查、单事务、幂等、回滚）+ `services/learning/answer`（首答 card+review 同事务、opId 幂等）+ 识别 `en2zh` 页面。
+- **验收结果**：真实安装 cards=0；答一题 cards=1/reviews=1；刷新后同一卡状态恢复；Chrome 412/768/1024 无横向溢出、0 console error。
+- **未包含**：导出/导入、其他练习模式、错词/结算、朗读、拼写、真机。下一条练习模式再扩展。

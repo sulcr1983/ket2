@@ -54,6 +54,8 @@ function request<T>(req: IDBRequest<T>): Promise<T> {
   })
 }
 
+export const idbRequest = request
+
 export function txDone(tx: IDBTransaction): Promise<void> {
   return new Promise((resolve, reject) => {
     tx.oncomplete = () => resolve()

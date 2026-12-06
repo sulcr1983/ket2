@@ -1,0 +1,42 @@
+{
+  "chrome": "156.0.8078.80",
+  "url": "http://127.0.0.1:5173/",
+  "pack": "ket-core",
+  "installMs": 3239,
+  "word": "available",
+  "optionCount": 4,
+  "answer": "answer-again",
+  "idbAfterInstall": {
+    "entries": 24079,
+    "cards": 0,
+    "reviews": 0,
+    "packs": 1
+  },
+  "idbAfterReload": {
+    "cards": 1,
+    "reviews": 1,
+    "cardKey": "w:ket-core:e_pifhly6r",
+    "state": 1,
+    "due": "2026-12-06T14:25:19.946Z",
+    "rating": "again",
+    "poolVer": "2026.12.5.1"
+  },
+  "restored": true,
+  "errors": [],
+  "viewport": {
+    "width": 412,
+    "height": 915,
+    "scrollWidth": 412,
+    "clientWidth": 412,
+    "overflow": false
+  },
+  "extraViewports": [
+    { "viewport": "768x1024", "scrollWidth": 768, "clientWidth": 768, "overflow": false },
+    { "viewport": "1024x768", "scrollWidth": 1024, "clientWidth": 1024, "overflow": false }
+  ],
+  "screenshots": [
+    "tests/results/s3-2-installed-412.png",
+    "tests/results/s3-2-answered-412.png"
+  ],
+  "note": "Real Chrome dev-server run; full V3 pool is a local public asset and is not committed."
+}

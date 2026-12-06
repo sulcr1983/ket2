@@ -44,6 +44,7 @@ Thumbs.db
 
 # ---- generated content (large; regenerate with registry/scripts) ----
 content/pool/
+public/content/pool/
 
 # ---- legacy audio: local-only (295MB; back up to R2/release, not Git) ----
 content/source/audio/
