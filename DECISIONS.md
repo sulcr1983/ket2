@@ -4,7 +4,7 @@
 
 > **冲突**：当前活跃文档（README/PRODUCT/DECISIONS/DESIGN/ENGINEERING）优先；归档只读，仅用于追溯。
 
-> **日期**：2026-12-06　**总数**：D-001～D-066。
+> **日期**：2026-12-06　**总数**：D-001～D-067。
 
 
 ---
@@ -77,7 +77,7 @@
 
 ---
 
-## 2. 当前新增决策 D-059～D-066
+## 2. 当前新增决策 D-059～D-067
 
 #### D-059　MVP-1 范围：phase1 全量保留，朗读与两种拼写必做
 - **状态**：已冻结（用户 2026-12-06 二次确认：全部要做）
@@ -161,13 +161,13 @@
 - **决策内容**：
   1. **同 opId 不同内容**：不覆盖；合并时按 canonical JSON 字典序保留一条并报告；冲突记录不参与 FSRS/结算重放。统一 D-037、ADR-09 与契约 §4.5。
   2. **“已验证”三档**：已验证 / 部分验证 / 未验证；ADR-03 改为部分验证（fake-IDB + Chrome abort；E4 崩溃注入未跑）；ADR-05 改为参考模型验证（真实同步 S5 未跑）。
-  3. **FSRS 生产依赖**固定为 npm `ts-fsrs@5.4.2`；V1 vendored 只作 oracle；D-013 的“vendored”表述按此更正。
+  3. **FSRS 生产依赖**固定为 npm `ts-fsrs@5.4.2`；V1 vendored 只作 oracle；D-013 的“vendored”表述按此更正（仅针对归档正文，索引标题不变）。
   4. **events**：phase1 一次操作最多一条 event；未来一对多改用 `(opId, type)` 复合键，当前不改。
   5. **边界权限**：内容服务只经设置服务写 `currentPackId`；同步/恢复按契约合并，不绕过学习/宠物服务；仅 pet 服务写 pet 店。
   6. 删除 `.env.example` 的 Azure/Baidu 旧键；`.env` 不动。
   7. 修正 D-031 残句、契约 `wrongStreak` 问号、legacy LWW 表述和缺失夹具脚本引用。
   8. Git 状态更新为已初始化、私有；README 为当前入口。
-  9. 审计建议的 **6→3 层、10→7 店、B/C 同步切换、slug eid 本阶段不采纳**：会推翻已验证契约/测试，MVP 前不重写；保留在后续复盘。
+  9. 审计建议的 **6→3 层、10→7 店、B/C 同步切换、slug eid 本阶段不采纳**：会推翻已验证契约/测试，MVP 前不重写；保留在后续复盘。**B/C 不采纳仅指 MVP-1 前**；D-060 的 C 退路仍须单独决策。
 - **理由**：吸收事实/一致性修正；拒绝会引入返工的结构替换。
 - **影响**：契约/架构/边界/验证/夹具 README/环境示例。
 - **关联**：D-009、D-013、D-025、D-037、D-043、D-059、D-060、D-061。
@@ -182,6 +182,20 @@
   4. 真实池/浏览器/真机验证仍按证据记录；skip/unrun 不计 pass。
 - **影响**：S3 目录与测试；门禁清单；交付验收。
 - **关联**：D-043、D-056、D-064、D-065。
+
+#### D-067　S3 开工前契约收口（第五轮审计）
+- **状态**：已冻结（2026-12-06）
+- **来源**：第五轮审计 P0-1/P0-2/P0-3 + P1 事实核对；本决策只补契约，不改变产品范围。
+- **决策内容**：
+  1. **`src/core` 归属**：它是共享纯函数模块，**不是第 7 个运行时层**。`core` 只能 import `kernel`；`services`/`modules` 可 import `core`；`core` 不得 import `platform`/`services`/`modules`/`ui`/`shell`，不得碰 DOM/IDB/网络。现有六层不变；`src/core` 与 `src/platform` 是服务层下方的两个共享模块（platform 不 import core）。
+  2. **`meta` 写权限**：`meta` 店归 `platform` 所有，不拆店。按 key 唯一授权：`platform` 写 `schema/device/clock/lastExportAt`；`learning` 只写 `wordDay:*`/`drillSession`；`install` 只写 `pool`/`migrations`；其他 key 仅 platform 写。跨域必须经 platform 接口，页面/模块不得直写 IDB。
+  3. **朗读验收**：MVP-1 以 **word 级真实评分 + 降级路径**（无密钥/离线/48195 对比听，明示未评分）为准；App 真机录音链路、48195 具体错误码、麦克风拒绝 UX 是**已知未验证项**，交付时在 PRODUCT §7 标注，不算通过。
+  4. **FSRS fixture**：`tests/fixtures/fsrs/expected-cards.json` 是冻结期望值真源；生成脚本只在决策变更/FSRS 版本升级时手动运行；测试只读，不重新生成。
+  5. **时间盒 B 是目标不是承诺**：未达按 D-064 调整日期，不砍功能。
+  6. **测试数字**：83/82/1 是 S2.1 参考基线；S3 起以 `tests/results/summary.json` 为准，README 不再把 83 当永久数字。
+  7. **文档优先级**：活跃文档是当前真源；归档只补细节，冲突时以活跃文档 + 本决策记录为准。
+- **影响**：DESIGN §1/§3/§6/§8；ENGINEERING §1/§3/§4/§8；PRODUCT §2.4/§5/§6；README；DECISIONS。
+- **关联**：D-059、D-060、D-063、D-064、D-065、D-066。
 
 ---
 

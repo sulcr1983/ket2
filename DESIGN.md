@@ -1,7 +1,7 @@
 # 小S英语 V3 · 架构与数据契约（活跃）
 
-> **地位**：当前架构/数据真源；详细字段与边界案例可查 `docs/archive/` 下的契约/数据模型/同步/词池文档。
-> **决策**：D-009/D-013/D-014/D-015/D-025/D-028/D-049/D-050/D-051/D-065。
+> **地位**：当前架构/数据真源；详细字段与边界案例可查 `docs/archive/` 下的契约/数据模型/同步/词池文档。**本文件是当前真源；归档只补细节，冲突时以本文件 + DECISIONS 为准。**
+> **决策**：D-009/D-013/D-014/D-015/D-025/D-028/D-049/D-050/D-051/D-065/D-067。
 > **原则**：内容与学习分离；稳定 ID；card+review 同事务；内容操作不写学习数据；服务端不计算 FSRS。
 
 ---
@@ -21,7 +21,7 @@ shell → ui → modules → services → platform → kernel
 | platform | IDB/Cache/加密/网络/设备 | 业务语义 |
 | kernel | 纯常量/工具/类型；无业务词 | DOM/IDB/网络 |
 
-依赖只向下；模块间禁止 import。S3 起生产纯逻辑放 `src/core`，测试直接 import；`tests/helpers/` 只作参考 oracle（D-066）。审计建议的 6→3 层、10→7 店本阶段不采纳（D-065）。
+依赖只向下；模块间禁止 import。`src/core` 是共享纯函数模块，**不是第 7 个运行时层**（D-067）：它只能 import `kernel`；`services`/`modules` 可 import `core`；`core` 不得 import `platform`/上层，不得碰 DOM/IDB/网络；`platform` 不 import `core`。测试直接 import `src/core`；`tests/helpers/` 只作参考 oracle（D-066）。审计建议的 6→3 层、10→7 店本阶段不采纳（D-065）。
 
 模块注册只保留常量表；phase1 不建插件/生命周期/动态加载（D-002）。
 
@@ -49,7 +49,7 @@ shell → ui → modules → services → platform → kernel
 
 | 店 | 主键 | 所有者 | 说明 |
 |---|---|---|---|
-| `meta` | `k` | platform/learning/install | schema、device、pool、wordDay、drillSession、clock、migrations |
+| `meta` | `k` | **platform（按 key 授权）** | schema、device、pool、wordDay、drillSession、clock、migrations |
 | `entries` | `eid` | 内容服务 | 池词条物化；索 `w`、`aliases` |
 | `packs` | `packId` | 安装服务 | 包记录/状态/words |
 | `cards` | `key` | words 经 learning | FSRS + 业务字段 |
@@ -61,6 +61,8 @@ shell → ui → modules → services → platform → kernel
 | `backups` | `k` | backup | 本机归档；不进同步/导出 |
 
 `sync` 店 S5 再建，不预造。未来 `personal`/`reading` 等不建表。
+
+**`meta` 唯一写权限（D-067）**：店归 platform；`platform` 写 `schema/device/clock/lastExportAt`；`learning` 只写 `wordDay:*`/`drillSession`；`install` 只写 `pool`/`migrations`；其他 key 仅 platform 写。跨域必须经 platform 接口，页面/模块不得直写 IDB。
 
 ### 3.2 Card
 
@@ -135,7 +137,7 @@ shell → ui → modules → services → platform → kernel
 ### 6.2 备份/恢复
 
 - 导出白名单：cards/reviews/events/pet/settings/wordDay/元信息；不含 secrets/deviceId/媒体/池/包体/录音/backups。
-- 恢复：本机归档后合并；cards 取较新、reviews/events 并集；设置采用导入方；宠物有结算事件则重放、否则较新快照；失败回滚。
+- 恢复：**导入前自动导出当前一份**（产品规则见 PRODUCT §2.6），本机归档后合并；cards 取较新、reviews/events 并集；设置采用导入方；宠物有结算事件则重放、否则较新快照；失败回滚。
 - 空设备不先上传空数据；schema 过新拒绝；legacy 卡允许无 reviews。
 
 ---
@@ -154,7 +156,7 @@ shell → ui → modules → services → platform → kernel
 1. 卡键只 `w:`；eid/sid/opId 形状合法；不用 slug/下标。
 2. 首答一条 review；重选/朗读/拼写不写 review。
 3. 内容操作不写 cards/reviews/events；卸载不删历史。
-4. 页面不直写；模块间不 import；仅 pet 服务写 pet；内容指针经设置服务。
+4. 页面不直写；模块间不 import；仅 pet 服务写 pet；内容指针经设置服务；`meta` 按 D-067 的 key 权限写。
 5. 池文件字节 SHA/raw/gzip 与 manifest 一致；单当前池；不删 entries。
 6. 备份不含 secrets/deviceId/媒体/池/录音；恢复不静默丢数据。
 7. 未验证项不得写成已验证；skip/unrun 不计 pass。

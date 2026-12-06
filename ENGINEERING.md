@@ -12,14 +12,14 @@
 - Cloudflare Pages + 1 Worker（S5）+ R2 内容/备份桶；服务端只存密文，不计算 FSRS/不判分。
 - 不用 Pinia、图表库、CRDT；页面不直写 IDB/FSRS/Cache。
 
-**S3 目录（六层，D-065）**：`src/{shell,ui,modules,services,platform,kernel}`；纯逻辑优先 `src/core`（D-066）。模块 = 1 目录 + 1 行常量注册；不建插件/生命周期。
+**S3 目录（六层，D-065/D-067）**：`src/{shell,ui,modules,services,platform,kernel}`；`src/core` 是共享纯函数模块，不是第 7 层；`core` 只 import `kernel`，`services`/`modules` 可 import `core`，`core` 不碰 platform/DOM/IDB。模块 = 1 目录 + 1 行常量注册；不建插件/生命周期。
 
 ---
 
 ## 2. 命令与环境
 
 ```bash
-cd tests && npm test                 # 当前 83: 82 pass / 1 skip / 0 fail
+cd tests && npm test                 # S2.1 参考基线 83: 82 pass / 1 skip / 0 fail；S3 起以 results/summary.json 为准
 cd tests && node scripts/real-pool-smoke.mjs
 KET_V1_POOL=/path/to/ket/pool/lex/2026.12.5.json node content/scripts/convert-v1-pool.mjs
 KET_V1_ROOT=/path/to/ket node tests/scripts/generate-fsrs-fixture.mjs
@@ -44,7 +44,7 @@ KET_V1_ROOT=/path/to/ket node tests/scripts/generate-fsrs-fixture.mjs
 ### 3.2 S3 起（D-066）
 
 - 纯逻辑写 `src/core`，测试直接 import 生产代码；`tests/helpers` 冻结为 oracle，生产测试绿后归档。
-- `tests/fixtures/fsrs/expected-cards.json` 是 FSRS 唯一期望值真源。
+- `tests/fixtures/fsrs/expected-cards.json` 是**冻结**的 FSRS 期望值真源；生成脚本只在决策变更/FSRS 版本升级时手动运行；测试只读 fixture，不重新生成（D-067）。
 - 测试层：core 单元 → data 集成（fake-IDB）→ E2E（Playwright 系统 Chrome）。
 - 失败不允许删除/跳过；未运行必须标注；skip/unrun 不算通过。
 
@@ -55,13 +55,13 @@ KET_V1_ROOT=/path/to/ket node tests/scripts/generate-fsrs-fixture.mjs
 ### 4.1 自动 4 条（D-066）
 
 1. build + test 通过。
-2. 依赖方向（ESLint `no-restricted-imports` 或脚本）：core 不 import app/data；模块间不 import。
+2. 依赖方向（ESLint `no-restricted-imports` 或脚本）：core 只 import kernel；core 不 import platform/services/modules/ui/shell；模块间不 import（D-067）。
 3. 密钥扫描：`.env`/token/私钥不进入 tracked 文件。
 4. 备份白名单测试：secrets/deviceId/媒体/池/录音/backups 不导出。
 
 ### 4.2 人工/发布
 
-- 决策编号、模块注册、事件命名空间、键形状、数据所有权、事务边界、单池/SHA、测试口径按 `docs/archive/门禁清单.md` 人工核对；不再宣称全自动。
+- 决策编号、模块注册、事件命名空间、键形状、数据所有权、事务边界、单池/SHA、测试口径按归档门禁清单人工核对；**S3 新增门禁在本文件追加一节**，不依赖归档更新（D-067）；不再宣称全自动。
 - 发布前：全量测试、真实池 SHA/gzip、真实浏览器冒烟、备份/恢复、回滚目标、`.env` 未泄露。
 
 ---
@@ -109,7 +109,7 @@ KET_V1_ROOT=/path/to/ket node tests/scripts/generate-fsrs-fixture.mjs
 | 日期 | 目标 |
 |---|---|
 | 2026-12-13 | 文档压缩、`src` 骨架、core 测试、4 条自动门禁、首条纵切 |
-| 2026-12-20 | 全量 MVP-1（全部 phase1 功能）在真实浏览器可用 |
+| 2026-12-20 | 全量 MVP-1（全部 phase1 功能）在真实浏览器可用（**目标，非承诺**；未达按 D-064 调日期，不砍功能） |
 | S5 | 云同步（交替设备）；MVP 用导出/导入换机 |
 
-**当前**：文档已压缩为 5 份；无 `src/`；参考测试 83/82/1；应用/Worker 未部署。
+**当前**：文档已压缩为 5 份；无 `src/`；S2.1 参考测试 83/82/1（S3 起以 `results/summary.json` 为准）；应用/Worker 未部署。
