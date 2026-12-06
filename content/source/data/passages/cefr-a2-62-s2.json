@@ -1,0 +1,34 @@
+{
+ "id": "cefr-a2-62-s2",
+ "title": "62 (A2)（2/2）",
+ "level": "A2",
+ "topic": "reference",
+ "words": 51,
+ "source": {
+  "name": "Cambridge English exams reading corpus (UniversalCEFR/cambridge_exams_en)",
+  "url": "https://huggingface.co/datasets/UniversalCEFR/cambridge_exams_en",
+  "license": "CC BY-NC-SA 4.0",
+  "attribution": "Xia, Kochmar & Briscoe (2016) Cambridge English Readability Dataset；上游版权归 Cambridge University Press & Assessment。个人自学自用，不对外分发。",
+  "adapted": "已切段改编（原长文按句界切为 60~90 词小段）",
+  "packId": "cefr-cambridge",
+  "exam": "A2 Key (KET)",
+  "translation": "zh 为人工译文（14 篇官方样卷 + 334 篇开放语料，逐句翻译）"
+ },
+ "sentences": [
+  {
+   "i": 0,
+   "en": "Today, a lot of people still believe in the old ideas about the weather.",
+   "zh": "如今，很多人仍然相信关于天气的老说法。"
+  },
+  {
+   "i": 1,
+   "en": "They say, for example, that if there is a red sky in the evening, it will be sunny the next day.",
+   "zh": "比如他们说，如果傍晚天边发红，第二天就会是晴天。"
+  },
+  {
+   "i": 2,
+   "en": "Some people also think that when cows lie down in the fields, it will soon rain.",
+   "zh": "有些人还认为，牛在田里躺下，就快下雨了。"
+  }
+ ]
+}

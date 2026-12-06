@@ -1,0 +1,34 @@
+{
+ "id": "cefr-a2-17-s2",
+ "title": "17 (A2)（2/2）",
+ "level": "A2",
+ "topic": "reference",
+ "words": 58,
+ "source": {
+  "name": "Cambridge English exams reading corpus (UniversalCEFR/cambridge_exams_en)",
+  "url": "https://huggingface.co/datasets/UniversalCEFR/cambridge_exams_en",
+  "license": "CC BY-NC-SA 4.0",
+  "attribution": "Xia, Kochmar & Briscoe (2016) Cambridge English Readability Dataset；上游版权归 Cambridge University Press & Assessment。个人自学自用，不对外分发。",
+  "adapted": "已切段改编（原长文按句界切为 60~90 词小段）",
+  "packId": "cefr-cambridge",
+  "exam": "A2 Key (KET)",
+  "translation": "zh 为人工译文（14 篇官方样卷 + 334 篇开放语料，逐句翻译）"
+ },
+ "sentences": [
+  {
+   "i": 0,
+   "en": "In 1976, Concorde was built in the UK and France.",
+   "zh": "1976 年，协和飞机在英国和法国制造出来。"
+  },
+  {
+   "i": 1,
+   "en": "It is the fastest passenger plane in the world and it can fly at 2500 kilometres an hour, so the journey from London to New York is only four hours.",
+   "zh": "它是世界上最快的客机，时速可达 2500 公里，从伦敦到纽约只要四个小时。"
+  },
+  {
+   "i": 2,
+   "en": "Today, millions of people travel by aeroplane, and it is difficult to think of a world without them.",
+   "zh": "如今数百万人乘飞机出行，很难想象一个没有飞机的世界。"
+  }
+ ]
+}

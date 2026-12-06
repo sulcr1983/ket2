@@ -1,0 +1,49 @@
+{
+ "id": "cefr-b1-56-s2",
+ "title": "56 (B1)（2/4）",
+ "level": "B1",
+ "topic": "reference",
+ "words": 86,
+ "source": {
+  "name": "Cambridge English exams reading corpus (UniversalCEFR/cambridge_exams_en)",
+  "url": "https://huggingface.co/datasets/UniversalCEFR/cambridge_exams_en",
+  "license": "CC BY-NC-SA 4.0",
+  "attribution": "Xia, Kochmar & Briscoe (2016) Cambridge English Readability Dataset；上游版权归 Cambridge University Press & Assessment。个人自学自用，不对外分发。",
+  "adapted": "已切段改编（原长文按句界切为 60~90 词小段）",
+  "packId": "cefr-cambridge",
+  "exam": "B1 Preliminary (PET)",
+  "translation": "zh 为人工译文（14 篇官方样卷 + 334 篇开放语料，逐句翻译）"
+ },
+ "sentences": [
+  {
+   "i": 0,
+   "en": "The second tune is also a dance tune and is even louder and heavier.",
+   "zh": "第二首也是舞曲，而且更响更重。"
+  },
+  {
+   "i": 1,
+   "en": "Most later lacks are in the bands more usual slow style.",
+   "zh": "后面大多数曲目仍是乐队惯常的慢歌风格。"
+  },
+  {
+   "i": 2,
+   "en": "These two tracks will certainly come as a surprise to many fans.",
+   "zh": "这两首肯定会让许多歌迷吃惊。"
+  },
+  {
+   "i": 3,
+   "en": "Either of them could easily become a hit single though because they are excellent.",
+   "zh": "不过其中任何一首都很容易成为热门单曲，因为实在太棒了。"
+  },
+  {
+   "i": 4,
+   "en": "Singer Rob Letchford gets a chance to really show how good he is reaching each note perfectly.",
+   "zh": "主唱罗布·莱奇福德有机会真正展示他有多好，每个音都唱得完美。"
+  },
+  {
+   "i": 5,
+   "en": "Fans should be grateful he recorded the songs for the album before he had trouble with his throat.",
+   "zh": "歌迷该庆幸他在嗓子出问题之前录完了这些歌。"
+  }
+ ]
+}

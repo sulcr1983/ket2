@@ -1,0 +1,49 @@
+{
+ "id": "cefr-b1-48-s1",
+ "title": "48 (B1)（1/2）",
+ "level": "B1",
+ "topic": "reference",
+ "words": 89,
+ "source": {
+  "name": "Cambridge English exams reading corpus (UniversalCEFR/cambridge_exams_en)",
+  "url": "https://huggingface.co/datasets/UniversalCEFR/cambridge_exams_en",
+  "license": "CC BY-NC-SA 4.0",
+  "attribution": "Xia, Kochmar & Briscoe (2016) Cambridge English Readability Dataset；上游版权归 Cambridge University Press & Assessment。个人自学自用，不对外分发。",
+  "adapted": "已切段改编（原长文按句界切为 60~90 词小段）",
+  "packId": "cefr-cambridge",
+  "exam": "B1 Preliminary (PET)",
+  "translation": "zh 为人工译文（14 篇官方样卷 + 334 篇开放语料，逐句翻译）"
+ },
+ "sentences": [
+  {
+   "i": 0,
+   "en": "Henry Ford Henry Ford was born on a farm in Michigan in 1863 but he did not like farming.",
+   "zh": "亨利·福特：亨利·福特 1863 年出生在密歇根的一个农场，但他不喜欢务农。"
+  },
+  {
+   "i": 1,
+   "en": "When he was fifteen he began work as a mechanic and in 1893 he built his first car.",
+   "zh": "十五岁时他开始当技工，1893 年造出自己的第一辆车。"
+  },
+  {
+   "i": 2,
+   "en": "After he had driven it 1,500 kilometres, he sold it and built two bigger cars.",
+   "zh": "开了 1500 公里后，他把它卖掉，又造了两辆更大的车。"
+  },
+  {
+   "i": 3,
+   "en": "Then, in 1903, he started the Ford Motor Company.",
+   "zh": "后来在 1903 年，他创办了福特汽车公司。"
+  },
+  {
+   "i": 4,
+   "en": "By using strong but light steel, he built cheap cars for ordinary people to buy.",
+   "zh": "他用坚固而轻的钢材，造出普通人买得起的便宜汽车。"
+  },
+  {
+   "i": 5,
+   "en": "In 1908, he built the first Ford Model T', which sold for $825.",
+   "zh": "1908 年，他造出第一辆福特 T 型车，售价 825 美元。"
+  }
+ ]
+}

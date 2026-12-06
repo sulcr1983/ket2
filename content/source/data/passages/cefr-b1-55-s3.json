@@ -1,0 +1,39 @@
+{
+ "id": "cefr-b1-55-s3",
+ "title": "55 (B1)（3/6）",
+ "level": "B1",
+ "topic": "reference",
+ "words": 75,
+ "source": {
+  "name": "Cambridge English exams reading corpus (UniversalCEFR/cambridge_exams_en)",
+  "url": "https://huggingface.co/datasets/UniversalCEFR/cambridge_exams_en",
+  "license": "CC BY-NC-SA 4.0",
+  "attribution": "Xia, Kochmar & Briscoe (2016) Cambridge English Readability Dataset；上游版权归 Cambridge University Press & Assessment。个人自学自用，不对外分发。",
+  "adapted": "已切段改编（原长文按句界切为 60~90 词小段）",
+  "packId": "cefr-cambridge",
+  "exam": "B1 Preliminary (PET)",
+  "translation": "zh 为人工译文（14 篇官方样卷 + 334 篇开放语料，逐句翻译）"
+ },
+ "sentences": [
+  {
+   "i": 0,
+   "en": "The following morning the brave group were very pleased with their experience and the idea of an ice hotel was born.",
+   "zh": "第二天早上，这群勇敢的人对这次体验非常满意，冰酒店的点子就此诞生。"
+  },
+  {
+   "i": 1,
+   "en": "Today it is world famous.",
+   "zh": "如今它已世界闻名。"
+  },
+  {
+   "i": 2,
+   "en": "As soon as winter begins, a team of snow builders, architects and artists from all over the world come to Jukkasjarvi and they make the hotel for that year.",
+   "zh": "冬天一到，来自世界各地的造雪工、建筑师和艺术家就来到尤卡斯耶尔维，建造当年的酒店。"
+  },
+  {
+   "i": 3,
+   "en": "As one part is completed, it opens to visitors and overnight guests, while the other parts are still being built.",
+   "zh": "一部分完工后就向游客和过夜客人开放，其他部分还在建。"
+  }
+ ]
+}

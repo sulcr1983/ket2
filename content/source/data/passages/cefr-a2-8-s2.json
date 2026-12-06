@@ -1,0 +1,39 @@
+{
+ "id": "cefr-a2-8-s2",
+ "title": "8 (A2)（2/2）",
+ "level": "A2",
+ "topic": "reference",
+ "words": 50,
+ "source": {
+  "name": "Cambridge English exams reading corpus (UniversalCEFR/cambridge_exams_en)",
+  "url": "https://huggingface.co/datasets/UniversalCEFR/cambridge_exams_en",
+  "license": "CC BY-NC-SA 4.0",
+  "attribution": "Xia, Kochmar & Briscoe (2016) Cambridge English Readability Dataset；上游版权归 Cambridge University Press & Assessment。个人自学自用，不对外分发。",
+  "adapted": "已切段改编（原长文按句界切为 60~90 词小段）",
+  "packId": "cefr-cambridge",
+  "exam": "A2 Key (KET)",
+  "translation": "zh 为人工译文（14 篇官方样卷 + 334 篇开放语料，逐句翻译）"
+ },
+ "sentences": [
+  {
+   "i": 0,
+   "en": "Rhinos are usually quiet and calm animals, and they only eat grass and other plants.",
+   "zh": "犀牛通常安静温和，只吃草和其他植物。"
+  },
+  {
+   "i": 1,
+   "en": "A baby rhino weighs 40 kilos when it is born.",
+   "zh": "小犀牛出生时重 40 公斤。"
+  },
+  {
+   "i": 2,
+   "en": "It has been inside its mother for about fifteen months.",
+   "zh": "它在母亲体内待了大约十五个月。"
+  },
+  {
+   "i": 3,
+   "en": "An adult rhino weighs over 200 kilos and may live to be 50 years old.",
+   "zh": "成年犀牛体重超过 200 公斤，能活到 50 岁。"
+  }
+ ]
+}

@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96" fill="none">
+<defs>
+  <linearGradient id="mePaper" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#E3EFE9"/>
+  </linearGradient>
+  <linearGradient id="mePencil" x1="0" y1="0" x2="1" y2="0">
+    <stop offset="0" stop-color="#FFF3D2"/><stop offset="1" stop-color="#D2A45C"/>
+  </linearGradient>
+</defs>
+<ellipse cx="48" cy="82" rx="30" ry="4" fill="#04150F" opacity=".16"/>
+<rect x="20" y="14" width="46" height="58" rx="6" fill="url(#mePaper)" stroke="#A7E3C6" stroke-width="1.6"/>
+<rect x="28" y="26" width="30" height="3" rx="1.5" fill="#5FB08B" opacity=".55"/>
+<rect x="28" y="36" width="22" height="3" rx="1.5" fill="#C9EEDB"/>
+<rect x="28" y="46" width="26" height="3" rx="1.5" fill="#C9EEDB"/>
+<rect x="28" y="56" width="16" height="3" rx="1.5" fill="#C9EEDB"/>
+<circle cx="64" cy="58" r="11" fill="#C43E2C" stroke="#FFFFFF" stroke-width="2.4"/>
+<path d="M59 58l4 4 7-8" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+<g transform="rotate(32 70 30)">
+  <rect x="64" y="8" width="11" height="34" rx="2.6" fill="url(#mePencil)" stroke="#C39B5B" stroke-width="1.4"/>
+  <path d="M64 42h11l-5.5 9Z" fill="#FDF3DE" stroke="#C39B5B" stroke-width="1.2" stroke-linejoin="round"/>
+  <path d="M67.8 45.5h3.4l-1.7 4Z" fill="#0D3B2E"/>
+</g>
+</svg>

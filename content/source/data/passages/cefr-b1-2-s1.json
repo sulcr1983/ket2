@@ -1,0 +1,39 @@
+{
+ "id": "cefr-b1-2-s1",
+ "title": "2 (B1)（1/3）",
+ "level": "B1",
+ "topic": "reference",
+ "words": 85,
+ "source": {
+  "name": "Cambridge English exams reading corpus (UniversalCEFR/cambridge_exams_en)",
+  "url": "https://huggingface.co/datasets/UniversalCEFR/cambridge_exams_en",
+  "license": "CC BY-NC-SA 4.0",
+  "attribution": "Xia, Kochmar & Briscoe (2016) Cambridge English Readability Dataset；上游版权归 Cambridge University Press & Assessment。个人自学自用，不对外分发。",
+  "adapted": "已切段改编（原长文按句界切为 60~90 词小段）",
+  "packId": "cefr-cambridge",
+  "exam": "B1 Preliminary (PET)",
+  "translation": "zh 为人工译文（14 篇官方样卷 + 334 篇开放语料，逐句翻译）"
+ },
+ "sentences": [
+  {
+   "i": 0,
+   "en": "No Title A month ago I had no idea that on a Saturday afternoon in November I'd be hanging 30 metres above the ground and enjoying it.",
+   "zh": "无题：一个月前，我根本想不到十一月的某个周六下午，我会悬在离地三十米的高处还乐在其中。"
+  },
+  {
+   "i": 1,
+   "en": "Now I looked down at the river far below me, and realised why people love rock-climbing.",
+   "zh": "此刻我俯视脚下远处的河流，明白了人们为什么热爱攀岩。"
+  },
+  {
+   "i": 2,
+   "en": "My friend Matt and I had arrived at the Activity Centre on Friday evening.",
+   "zh": "我和朋友马特周五傍晚到了活动中心。"
+  },
+  {
+   "i": 3,
+   "en": "The accommodation wasn't wonderful, but we had everything we needed (beds, blankets, food), and we were pleased to be out of the city and in the fresh air.",
+   "zh": "住处不算好，但该有的都有（床、毯子、食物），能离开城市呼吸新鲜空气，我们很高兴。"
+  }
+ ]
+}

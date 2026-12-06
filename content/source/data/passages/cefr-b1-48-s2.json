@@ -1,0 +1,39 @@
+{
+ "id": "cefr-b1-48-s2",
+ "title": "48 (B1)（2/2）",
+ "level": "B1",
+ "topic": "reference",
+ "words": 51,
+ "source": {
+  "name": "Cambridge English exams reading corpus (UniversalCEFR/cambridge_exams_en)",
+  "url": "https://huggingface.co/datasets/UniversalCEFR/cambridge_exams_en",
+  "license": "CC BY-NC-SA 4.0",
+  "attribution": "Xia, Kochmar & Briscoe (2016) Cambridge English Readability Dataset；上游版权归 Cambridge University Press & Assessment。个人自学自用，不对外分发。",
+  "adapted": "已切段改编（原长文按句界切为 60~90 词小段）",
+  "packId": "cefr-cambridge",
+  "exam": "B1 Preliminary (PET)",
+  "translation": "zh 为人工译文（14 篇官方样卷 + 334 篇开放语料，逐句翻译）"
+ },
+ "sentences": [
+  {
+   "i": 0,
+   "en": "He was soon selling 100 cars a day.",
+   "zh": "他很快就做到一天卖 100 辆车。"
+  },
+  {
+   "i": 1,
+   "en": "By 1927, the Ford Motor Company was worth $700 million.",
+   "zh": "到 1927 年，福特汽车公司价值七亿美元。"
+  },
+  {
+   "i": 2,
+   "en": "Early Ford cars were simple and cheap, but keeping things simple sometimes meant less choice.",
+   "zh": "早期福特汽车简单便宜，但简化有时意味着选择更少。"
+  },
+  {
+   "i": 3,
+   "en": "You can have any colour you like,' said Henry Ford of the Model T,'as long as it's black.",
+   "zh": "“你想要什么颜色都行，”亨利·福特谈到 T 型车时说，“只要是黑色。”"
+  }
+ ]
+}

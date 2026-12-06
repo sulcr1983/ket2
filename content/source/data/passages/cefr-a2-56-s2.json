@@ -1,0 +1,34 @@
+{
+ "id": "cefr-a2-56-s2",
+ "title": "56 (A2)（2/2）",
+ "level": "A2",
+ "topic": "reference",
+ "words": 41,
+ "source": {
+  "name": "Cambridge English exams reading corpus (UniversalCEFR/cambridge_exams_en)",
+  "url": "https://huggingface.co/datasets/UniversalCEFR/cambridge_exams_en",
+  "license": "CC BY-NC-SA 4.0",
+  "attribution": "Xia, Kochmar & Briscoe (2016) Cambridge English Readability Dataset；上游版权归 Cambridge University Press & Assessment。个人自学自用，不对外分发。",
+  "adapted": "已切段改编（原长文按句界切为 60~90 词小段）",
+  "packId": "cefr-cambridge",
+  "exam": "A2 Key (KET)",
+  "translation": "zh 为人工译文（14 篇官方样卷 + 334 篇开放语料，逐句翻译）"
+ },
+ "sentences": [
+  {
+   "i": 0,
+   "en": "They usually live in flat, open countryside where they can see a long way and easily follow other animals.",
+   "zh": "它们通常住在平坦开阔的乡野，能望得很远，也容易跟踪其他动物。"
+  },
+  {
+   "i": 1,
+   "en": "All cats need good eyes, because they catch smaller animals for their food.",
+   "zh": "所有猫科动物都需要好眼力，因为它们要捕食小动物。"
+  },
+  {
+   "i": 2,
+   "en": "They also need to be fast, and very strong.",
+   "zh": "它们还必须跑得快，而且非常强壮。"
+  }
+ ]
+}

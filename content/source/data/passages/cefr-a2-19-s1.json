@@ -1,0 +1,44 @@
+{
+ "id": "cefr-a2-19-s1",
+ "title": "19 (A2)（1/3）",
+ "level": "A2",
+ "topic": "reference",
+ "words": 79,
+ "source": {
+  "name": "Cambridge English exams reading corpus (UniversalCEFR/cambridge_exams_en)",
+  "url": "https://huggingface.co/datasets/UniversalCEFR/cambridge_exams_en",
+  "license": "CC BY-NC-SA 4.0",
+  "attribution": "Xia, Kochmar & Briscoe (2016) Cambridge English Readability Dataset；上游版权归 Cambridge University Press & Assessment。个人自学自用，不对外分发。",
+  "adapted": "已切段改编（原长文按句界切为 60~90 词小段）",
+  "packId": "cefr-cambridge",
+  "exam": "A2 Key (KET)",
+  "translation": "zh 为人工译文（14 篇官方样卷 + 334 篇开放语料，逐句翻译）"
+ },
+ "sentences": [
+  {
+   "i": 0,
+   "en": "REBECCCA STEVENS Rebecca Stevens was the first woman to climb Mount Everest.",
+   "zh": "丽贝卡·史蒂文斯：丽贝卡·史蒂文斯是第一位登上珠穆朗玛峰的女性。"
+  },
+  {
+   "i": 1,
+   "en": "Before she went up the highest mountain in the world, she was a journalist and lived in a small flat in south London.",
+   "zh": "在攀登这座世界最高峰之前，她是一名记者，住在伦敦南部的一间小公寓里。"
+  },
+  {
+   "i": 2,
+   "en": "In 1993, Rebecca left her job and her family and travelled to Asia with some other climbers.",
+   "zh": "1993 年，丽贝卡辞去工作、离开家人，和几位登山者一起去了亚洲。"
+  },
+  {
+   "i": 3,
+   "en": "She found that life on Everest is hard.",
+   "zh": "她发现珠峰上的生活很艰苦。"
+  },
+  {
+   "i": 4,
+   "en": "You must carry everything on your back,' she explained, 'so you can only take things that you will need.",
+   "zh": "“所有东西都得背在背上，”她解释说，“所以只能带真正需要的东西。”"
+  }
+ ]
+}

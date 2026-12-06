@@ -1,0 +1,49 @@
+{
+ "id": "cefr-b1-31-s4",
+ "title": "31 (B1)（4/6）",
+ "level": "B1",
+ "topic": "reference",
+ "words": 88,
+ "source": {
+  "name": "Cambridge English exams reading corpus (UniversalCEFR/cambridge_exams_en)",
+  "url": "https://huggingface.co/datasets/UniversalCEFR/cambridge_exams_en",
+  "license": "CC BY-NC-SA 4.0",
+  "attribution": "Xia, Kochmar & Briscoe (2016) Cambridge English Readability Dataset；上游版权归 Cambridge University Press & Assessment。个人自学自用，不对外分发。",
+  "adapted": "已切段改编（原长文按句界切为 60~90 词小段）",
+  "packId": "cefr-cambridge",
+  "exam": "B1 Preliminary (PET)",
+  "translation": "zh 为人工译文（14 篇官方样卷 + 334 篇开放语料，逐句翻译）"
+ },
+ "sentences": [
+  {
+   "i": 0,
+   "en": "After 200.",
+   "zh": "走了 200"
+  },
+  {
+   "i": 1,
+   "en": ",we reached the beginning of Tower Ridge, the route that would take us to the top of Ben Nevis.",
+   "zh": "之后，我们到达塔岭的起点，这条路会把我们带到本尼维斯山顶。"
+  },
+  {
+   "i": 2,
+   "en": "It's only a metre and a half wide and the mountain drops away hundreds of metres on each side.",
+   "zh": "它只有一米半宽，两侧山体向下直落几百米。"
+  },
+  {
+   "i": 3,
+   "en": "We knew we had to keep calm and concentrate on every step as we moved slowly along it.",
+   "zh": "我们知道必须保持冷静，慢慢往前时专注每一步。"
+  },
+  {
+   "i": 4,
+   "en": "After seven hours of climbing, we reached the top.",
+   "zh": "爬了七个小时后，我们到达山顶。"
+  },
+  {
+   "i": 5,
+   "en": "On a clear day, you can see the sea and right across it to the island of Skye, 48 kilometres away.",
+   "zh": "晴天时你能看到大海，还能望到 48 公里外的斯凯岛。"
+  }
+ ]
+}

@@ -1,0 +1,44 @@
+{
+ "id": "cefr-b1-20-s2",
+ "title": "20 (B1)（2/3）",
+ "level": "B1",
+ "topic": "reference",
+ "words": 87,
+ "source": {
+  "name": "Cambridge English exams reading corpus (UniversalCEFR/cambridge_exams_en)",
+  "url": "https://huggingface.co/datasets/UniversalCEFR/cambridge_exams_en",
+  "license": "CC BY-NC-SA 4.0",
+  "attribution": "Xia, Kochmar & Briscoe (2016) Cambridge English Readability Dataset；上游版权归 Cambridge University Press & Assessment。个人自学自用，不对外分发。",
+  "adapted": "已切段改编（原长文按句界切为 60~90 词小段）",
+  "packId": "cefr-cambridge",
+  "exam": "B1 Preliminary (PET)",
+  "translation": "zh 为人工译文（14 篇官方样卷 + 334 篇开放语料，逐句翻译）"
+ },
+ "sentences": [
+  {
+   "i": 0,
+   "en": "They complain about the lack of women in the sport but also use this as an excuse for not providing separate changing facilities.",
+   "zh": "他们抱怨这项运动里女性太少，却又拿这个当借口，不提供单独的更衣设施。"
+  },
+  {
+   "i": 1,
+   "en": "I put up posters and 40 women, young and old, fit and unfit, joined.",
+   "zh": "我贴了海报，四十名女性加入，有老有少，有健壮也有不健壮的。"
+  },
+  {
+   "i": 2,
+   "en": "All of them were attracted by the idea of losing weight but I don't think they had really thought about running before.",
+   "zh": "她们都是被减肥的念头吸引来的，但我想她们以前并没有真正想过跑步。"
+  },
+  {
+   "i": 3,
+   "en": "When or if they did, they had a picture of painful training.",
+   "zh": "真想过的话，她们脑海里也是一幅痛苦训练的画面。"
+  },
+  {
+   "i": 4,
+   "en": "They didn't think of chatting and smiling while running in beautiful places, like by a river.",
+   "zh": "她们没想到可以在美丽的地方，比如河边，边跑边聊天微笑。"
+  }
+ ]
+}

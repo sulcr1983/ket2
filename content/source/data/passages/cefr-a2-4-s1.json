@@ -1,0 +1,44 @@
+{
+ "id": "cefr-a2-4-s1",
+ "title": "4 (A2)（1/3）",
+ "level": "A2",
+ "topic": "reference",
+ "words": 80,
+ "source": {
+  "name": "Cambridge English exams reading corpus (UniversalCEFR/cambridge_exams_en)",
+  "url": "https://huggingface.co/datasets/UniversalCEFR/cambridge_exams_en",
+  "license": "CC BY-NC-SA 4.0",
+  "attribution": "Xia, Kochmar & Briscoe (2016) Cambridge English Readability Dataset；上游版权归 Cambridge University Press & Assessment。个人自学自用，不对外分发。",
+  "adapted": "已切段改编（原长文按句界切为 60~90 词小段）",
+  "packId": "cefr-cambridge",
+  "exam": "A2 Key (KET)",
+  "translation": "zh 为人工译文（14 篇官方样卷 + 334 篇开放语料，逐句翻译）"
+ },
+ "sentences": [
+  {
+   "i": 0,
+   "en": "THE HISTORY OF THE LONDON POLICE Today there are policemen everywhere, but in 1700 London had no policemen at all.",
+   "zh": "伦敦警察史：如今到处都有警察，但 1700 年的伦敦一个警察都没有。"
+  },
+  {
+   "i": 1,
+   "en": "A few old men used to protect the city streets at night and they were not paid very much.",
+   "zh": "只有几个老头在夜里守着街道，报酬很少。"
+  },
+  {
+   "i": 2,
+   "en": "About 300 years ago, London was starting to get bigger.",
+   "zh": "大约三百年前，伦敦开始变大。"
+  },
+  {
+   "i": 3,
+   "en": "The city was very dirty and many people were poor.",
+   "zh": "城市很脏，很多人很穷。"
+  },
+  {
+   "i": 4,
+   "en": "There were so many thieves who stole money in the streets that people stayed in their homes as much as possible.",
+   "zh": "街上偷钱的小偷太多，人们尽量待在家里。"
+  }
+ ]
+}

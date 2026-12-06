@@ -1,0 +1,39 @@
+{
+ "id": "cefr-a2-62-s1",
+ "title": "62 (A2)（1/2）",
+ "level": "A2",
+ "topic": "reference",
+ "words": 84,
+ "source": {
+  "name": "Cambridge English exams reading corpus (UniversalCEFR/cambridge_exams_en)",
+  "url": "https://huggingface.co/datasets/UniversalCEFR/cambridge_exams_en",
+  "license": "CC BY-NC-SA 4.0",
+  "attribution": "Xia, Kochmar & Briscoe (2016) Cambridge English Readability Dataset；上游版权归 Cambridge University Press & Assessment。个人自学自用，不对外分发。",
+  "adapted": "已切段改编（原长文按句界切为 60~90 词小段）",
+  "packId": "cefr-cambridge",
+  "exam": "A2 Key (KET)",
+  "translation": "zh 为人工译文（14 篇官方样卷 + 334 篇开放语料，逐句翻译）"
+ },
+ "sentences": [
+  {
+   "i": 0,
+   "en": "The Weather People are interested in the weather for a lot of reasons and it is important for people in many different jobs.",
+   "zh": "天气：人们关注天气有很多原因，而且对许多不同职业的人都很重要。"
+  },
+  {
+   "i": 1,
+   "en": "For example, the weather makes a big difference for farmers.",
+   "zh": "比如，天气对农民影响很大。"
+  },
+  {
+   "i": 2,
+   "en": "Many years ago, farmers spent a long time looking at the sky and at animals and flowers to try and learn more about the weather.",
+   "zh": "很多年前，农民会花很长时间观察天空、动物和花，想多了解天气。"
+  },
+  {
+   "i": 3,
+   "en": "Now there are lots of computer programmes which help us to learn about the weather, and people can even get weather information on their mobile phones.",
+   "zh": "现在有很多电脑程序帮我们了解天气，人们甚至能在手机上查天气信息。"
+  }
+ ]
+}

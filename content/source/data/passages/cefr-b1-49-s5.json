@@ -1,0 +1,49 @@
+{
+ "id": "cefr-b1-49-s5",
+ "title": "49 (B1)（5/6）",
+ "level": "B1",
+ "topic": "reference",
+ "words": 87,
+ "source": {
+  "name": "Cambridge English exams reading corpus (UniversalCEFR/cambridge_exams_en)",
+  "url": "https://huggingface.co/datasets/UniversalCEFR/cambridge_exams_en",
+  "license": "CC BY-NC-SA 4.0",
+  "attribution": "Xia, Kochmar & Briscoe (2016) Cambridge English Readability Dataset；上游版权归 Cambridge University Press & Assessment。个人自学自用，不对外分发。",
+  "adapted": "已切段改编（原长文按句界切为 60~90 词小段）",
+  "packId": "cefr-cambridge",
+  "exam": "B1 Preliminary (PET)",
+  "translation": "zh 为人工译文（14 篇官方样卷 + 334 篇开放语料，逐句翻译）"
+ },
+ "sentences": [
+  {
+   "i": 0,
+   "en": "Climbing the rock is not encouraged nowadays and few people do.",
+   "zh": "如今不鼓励攀爬这块巨岩，也很少有人爬。"
+  },
+  {
+   "i": 1,
+   "en": "Our group just walked around the rock and stayed to watch the beautiful sunset.",
+   "zh": "我们一行人只是绕着岩石走，留下来看美丽的日落。"
+  },
+  {
+   "i": 2,
+   "en": "From Alice Springs there are two trains a week heading south, so many passengers break their journey here.",
+   "zh": "从爱丽斯泉每周有两班列车南下，所以许多乘客在这里分段。"
+  },
+  {
+   "i": 3,
+   "en": "The view from the train after Alice Springs isn't particularly interesting.",
+   "zh": "过了爱丽斯泉，窗外景色并不特别有意思。"
+  },
+  {
+   "i": 4,
+   "en": "There is a lot of flat land, with nothing to look at but cattle.",
+   "zh": "大片平地，除了牛没什么可看。"
+  },
+  {
+   "i": 5,
+   "en": "But at dawn on the third day we reached the foothills of an area close to the Southern Ocean.",
+   "zh": "但第三天黎明，我们到了靠近南大洋的丘陵地带。"
+  }
+ ]
+}

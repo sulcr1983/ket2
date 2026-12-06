@@ -1,0 +1,49 @@
+{
+ "id": "cefr-a2-46-s2",
+ "title": "46 (A2)（2/3）",
+ "level": "A2",
+ "topic": "reference",
+ "words": 89,
+ "source": {
+  "name": "Cambridge English exams reading corpus (UniversalCEFR/cambridge_exams_en)",
+  "url": "https://huggingface.co/datasets/UniversalCEFR/cambridge_exams_en",
+  "license": "CC BY-NC-SA 4.0",
+  "attribution": "Xia, Kochmar & Briscoe (2016) Cambridge English Readability Dataset；上游版权归 Cambridge University Press & Assessment。个人自学自用，不对外分发。",
+  "adapted": "已切段改编（原长文按句界切为 60~90 词小段）",
+  "packId": "cefr-cambridge",
+  "exam": "A2 Key (KET)",
+  "translation": "zh 为人工译文（14 篇官方样卷 + 334 篇开放语料，逐句翻译）"
+ },
+ "sentences": [
+  {
+   "i": 0,
+   "en": "But it was summer and the weather was hot so people didn't want to buy sweaters.",
+   "zh": "可那时是夏天，天气很热，人们不想买毛衣。"
+  },
+  {
+   "i": 1,
+   "en": "She then made some socks.",
+   "zh": "于是她改做袜子。"
+  },
+  {
+   "i": 2,
+   "en": "Everybody loved them because they were cheap, strong and easy to wash.",
+   "zh": "大家都喜欢，因为便宜、结实又好洗。"
+  },
+  {
+   "i": 3,
+   "en": "That's how Jenny's business started.",
+   "zh": "珍妮的生意就这样起步了。"
+  },
+  {
+   "i": 4,
+   "en": "At first she made the socks at home, but soon she had thousands of customers so she had to send the wool to a factory, where all the socks are now made on machines.",
+   "zh": "起初她在家里做袜子，但很快就有成千上万的顾客，只好把羊毛送到工厂，现在所有袜子都用机器生产。"
+  },
+  {
+   "i": 5,
+   "en": "There are six colours, five sizes for all ages, and different socks for walkers, sportsmen and skiers.",
+   "zh": "有六种颜色、五个尺码，适合各个年龄，还有专为步行者、运动员和滑雪者设计的不同袜子。"
+  }
+ ]
+}

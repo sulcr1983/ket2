@@ -1,0 +1,39 @@
+{
+ "id": "cefr-b1-52-s4",
+ "title": "52 (B1)（4/6）",
+ "level": "B1",
+ "topic": "reference",
+ "words": 85,
+ "source": {
+  "name": "Cambridge English exams reading corpus (UniversalCEFR/cambridge_exams_en)",
+  "url": "https://huggingface.co/datasets/UniversalCEFR/cambridge_exams_en",
+  "license": "CC BY-NC-SA 4.0",
+  "attribution": "Xia, Kochmar & Briscoe (2016) Cambridge English Readability Dataset；上游版权归 Cambridge University Press & Assessment。个人自学自用，不对外分发。",
+  "adapted": "已切段改编（原长文按句界切为 60~90 词小段）",
+  "packId": "cefr-cambridge",
+  "exam": "B1 Preliminary (PET)",
+  "translation": "zh 为人工译文（14 篇官方样卷 + 334 篇开放语料，逐句翻译）"
+ },
+ "sentences": [
+  {
+   "i": 0,
+   "en": "With all the skills I learnt, I got a job at 19, and am currently the youngest employee on a major news website, checking articles written by the journalists before putting them onto the site.",
+   "zh": "凭学到的技能，我 19 岁就找到了工作，现在是某大型新闻网站上最年轻的员工，负责在文章上线前审读记者写的稿子。"
+  },
+  {
+   "i": 1,
+   "en": "Get involved at every level When you join Eight-eighteen, you'll be trained and you'll take part in monthly meetings to decide who is going to be responsible for writing each news story.",
+   "zh": "各个层面都能参与：加入 Eight-eighteen 后，你会接受培训，参加月度会议，决定谁负责写哪篇新闻。"
+  },
+  {
+   "i": 2,
+   "en": "Eight-eighteen encourages skills-sharing between members.",
+   "zh": "Eight-eighteen 鼓励成员之间分享技能。"
+  },
+  {
+   "i": 3,
+   "en": "Peer trainers' are experienced Eight-eighteen members who are 12 years old and over.",
+   "zh": "“同伴培训师”是 12 岁及以上有经验的 Eight-eighteen 成员。"
+  }
+ ]
+}

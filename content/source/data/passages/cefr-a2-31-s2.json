@@ -1,0 +1,59 @@
+{
+ "id": "cefr-a2-31-s2",
+ "title": "31 (A2)（2/3）",
+ "level": "A2",
+ "topic": "reference",
+ "words": 78,
+ "source": {
+  "name": "Cambridge English exams reading corpus (UniversalCEFR/cambridge_exams_en)",
+  "url": "https://huggingface.co/datasets/UniversalCEFR/cambridge_exams_en",
+  "license": "CC BY-NC-SA 4.0",
+  "attribution": "Xia, Kochmar & Briscoe (2016) Cambridge English Readability Dataset；上游版权归 Cambridge University Press & Assessment。个人自学自用，不对外分发。",
+  "adapted": "已切段改编（原长文按句界切为 60~90 词小段）",
+  "packId": "cefr-cambridge",
+  "exam": "A2 Key (KET)",
+  "translation": "zh 为人工译文（14 篇官方样卷 + 334 篇开放语料，逐句翻译）"
+ },
+ "sentences": [
+  {
+   "i": 0,
+   "en": "I don't drink alcohol or smoke.",
+   "zh": "我不喝酒也不抽烟。"
+  },
+  {
+   "i": 1,
+   "en": "I try to eat well.",
+   "zh": "我尽量吃得好。"
+  },
+  {
+   "i": 2,
+   "en": "Also I drink a lot of water because it's good for your health.",
+   "zh": "我还喝很多水，因为对健康有好处。"
+  },
+  {
+   "i": 3,
+   "en": "I should have about eight glasses a day but I don't always drink so much.",
+   "zh": "我一天应该喝八杯，但并不是每天都喝那么多。"
+  },
+  {
+   "i": 4,
+   "en": "People shouldn't work all the time.",
+   "zh": "人不该一直工作。"
+  },
+  {
+   "i": 5,
+   "en": "I love my job but there are other things I like doing too.",
+   "zh": "我热爱我的工作，但我也喜欢做别的事。"
+  },
+  {
+   "i": 6,
+   "en": "In my free time I just listen to music or watch TV.",
+   "zh": "空闲时我就听听音乐或看看电视。"
+  },
+  {
+   "i": 7,
+   "en": "It's good for you to do nothing sometimes.",
+   "zh": "有时候什么都不做，对你反而是好事。"
+  }
+ ]
+}

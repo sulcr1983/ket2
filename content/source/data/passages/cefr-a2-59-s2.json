@@ -1,0 +1,39 @@
+{
+ "id": "cefr-a2-59-s2",
+ "title": "59 (A2)（2/2）",
+ "level": "A2",
+ "topic": "reference",
+ "words": 50,
+ "source": {
+  "name": "Cambridge English exams reading corpus (UniversalCEFR/cambridge_exams_en)",
+  "url": "https://huggingface.co/datasets/UniversalCEFR/cambridge_exams_en",
+  "license": "CC BY-NC-SA 4.0",
+  "attribution": "Xia, Kochmar & Briscoe (2016) Cambridge English Readability Dataset；上游版权归 Cambridge University Press & Assessment。个人自学自用，不对外分发。",
+  "adapted": "已切段改编（原长文按句界切为 60~90 词小段）",
+  "packId": "cefr-cambridge",
+  "exam": "A2 Key (KET)",
+  "translation": "zh 为人工译文（14 篇官方样卷 + 334 篇开放语料，逐句翻译）"
+ },
+ "sentences": [
+  {
+   "i": 0,
+   "en": "The Sydney Opera House is a famous modern building with a lovely roof.",
+   "zh": "悉尼歌剧院是一座著名的现代建筑，屋顶很漂亮。"
+  },
+  {
+   "i": 1,
+   "en": "But the building is beautiful from every side, not only from the top.",
+   "zh": "但这栋楼从哪一面看都很美，不只是从上方。"
+  },
+  {
+   "i": 2,
+   "en": "There is also a famous roof on the Olympic Stadium in Munich.",
+   "zh": "慕尼黑奥林匹克体育场也有一个著名的屋顶。"
+  },
+  {
+   "i": 3,
+   "en": "This interesting building looks like a tent that is made of glass.",
+   "zh": "这座有趣的建筑看起来像一顶玻璃做的帐篷。"
+  }
+ ]
+}

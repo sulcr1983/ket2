@@ -1,0 +1,39 @@
+{
+ "id": "cefr-b1-50-s4",
+ "title": "50 (B1)（4/4）",
+ "level": "B1",
+ "topic": "reference",
+ "words": 61,
+ "source": {
+  "name": "Cambridge English exams reading corpus (UniversalCEFR/cambridge_exams_en)",
+  "url": "https://huggingface.co/datasets/UniversalCEFR/cambridge_exams_en",
+  "license": "CC BY-NC-SA 4.0",
+  "attribution": "Xia, Kochmar & Briscoe (2016) Cambridge English Readability Dataset；上游版权归 Cambridge University Press & Assessment。个人自学自用，不对外分发。",
+  "adapted": "已切段改编（原长文按句界切为 60~90 词小段）",
+  "packId": "cefr-cambridge",
+  "exam": "B1 Preliminary (PET)",
+  "translation": "zh 为人工译文（14 篇官方样卷 + 334 篇开放语料，逐句翻译）"
+ },
+ "sentences": [
+  {
+   "i": 0,
+   "en": "One customer, Jenny Smith, who managed to get into the shop, said: I queued for three hours and I didn't have time to buy what I wanted.",
+   "zh": "一位挤进店里的顾客珍妮·史密斯说：“我排了三个小时，却没时间买想要的东西。"
+  },
+  {
+   "i": 1,
+   "en": "But the staff were very calm and explained what was happening.",
+   "zh": "但员工很冷静，解释了情况。"
+  },
+  {
+   "i": 2,
+   "en": "They didn't have any choice, as it wasn't safe.",
+   "zh": "他们别无选择，因为不安全。"
+  },
+  {
+   "i": 3,
+   "en": "So I'll come back when they reopen but I'm not willing to queue again.",
+   "zh": "所以等他们重开我会再来，但我不想再排队了。”"
+  }
+ ]
+}

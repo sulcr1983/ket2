@@ -1,0 +1,44 @@
+{
+ "id": "cefr-b1-46-s4",
+ "title": "46 (B1)（4/6）",
+ "level": "B1",
+ "topic": "reference",
+ "words": 90,
+ "source": {
+  "name": "Cambridge English exams reading corpus (UniversalCEFR/cambridge_exams_en)",
+  "url": "https://huggingface.co/datasets/UniversalCEFR/cambridge_exams_en",
+  "license": "CC BY-NC-SA 4.0",
+  "attribution": "Xia, Kochmar & Briscoe (2016) Cambridge English Readability Dataset；上游版权归 Cambridge University Press & Assessment。个人自学自用，不对外分发。",
+  "adapted": "已切段改编（原长文按句界切为 60~90 词小段）",
+  "packId": "cefr-cambridge",
+  "exam": "B1 Preliminary (PET)",
+  "translation": "zh 为人工译文（14 篇官方样卷 + 334 篇开放语料，逐句翻译）"
+ },
+ "sentences": [
+  {
+   "i": 0,
+   "en": "Think about the characters Try to bring the people in your story alive for the reader by using well-chosen words to make them seem real.",
+   "zh": "想想人物：用精挑细选的词让故事里的人显得真实，把人物写活。"
+  },
+  {
+   "i": 1,
+   "en": "Your story must be your own work, between 2,000 and 2,500 words and typed, double-spaced, on one side only of each sheet of paper.",
+   "zh": "你的故事必须是原创，篇幅 2000 到 2500 词，打字稿、双倍行距、单面打印。"
+  },
+  {
+   "i": 2,
+   "en": "Even if you're in danger of missing the closing date, we are unable to accept stories by fax or email.",
+   "zh": "即使你眼看要错过截止日期，我们也不接受传真或电子邮件投稿。"
+  },
+  {
+   "i": 3,
+   "en": "You must include the application form with your story.",
+   "zh": "你必须随稿附上申请表。"
+  },
+  {
+   "i": 4,
+   "en": "Unfortunately your story cannot be returned, nor can we discuss our decisions.",
+   "zh": "很遗憾，稿件不退，我们也不讨论评审决定。"
+  }
+ ]
+}

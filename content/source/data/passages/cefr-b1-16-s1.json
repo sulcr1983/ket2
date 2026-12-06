@@ -1,0 +1,39 @@
+{
+ "id": "cefr-b1-16-s1",
+ "title": "16 (B1)（1/5）",
+ "level": "B1",
+ "topic": "reference",
+ "words": 83,
+ "source": {
+  "name": "Cambridge English exams reading corpus (UniversalCEFR/cambridge_exams_en)",
+  "url": "https://huggingface.co/datasets/UniversalCEFR/cambridge_exams_en",
+  "license": "CC BY-NC-SA 4.0",
+  "attribution": "Xia, Kochmar & Briscoe (2016) Cambridge English Readability Dataset；上游版权归 Cambridge University Press & Assessment。个人自学自用，不对外分发。",
+  "adapted": "已切段改编（原长文按句界切为 60~90 词小段）",
+  "packId": "cefr-cambridge",
+  "exam": "B1 Preliminary (PET)",
+  "translation": "zh 为人工译文（14 篇官方样卷 + 334 篇开放语料，逐句翻译）"
+ },
+ "sentences": [
+  {
+   "i": 0,
+   "en": "STAMP COLLECTING - IT'S A HOBBY THAT CAN GROW AND GROW Millions of people of all ages enjoy a hobby which is both interesting and fun.",
+   "zh": "集邮——一项能不断生长的爱好：数以百万计、各个年龄的人都喜欢这项既有趣又好玩的爱好。"
+  },
+  {
+   "i": 1,
+   "en": "And every year, more and more people start a stamp collection of their own and discover an interest which can last a lifetime.",
+   "zh": "每年都有越来越多的人开始集邮，并发现一种能持续一生的兴趣。"
+  },
+  {
+   "i": 2,
+   "en": "Starting your collection is easy because stamps are everywhere.",
+   "zh": "开始集邮很容易，因为邮票到处都有。"
+  },
+  {
+   "i": 3,
+   "en": "Holiday postcards from friends, birthday cards from favourite aunts and letters from pen friends can all provide you with stamps from all over the world.",
+   "zh": "朋友寄来的假日明信片、喜欢的姑妈寄的生日卡、笔友的来信，都能给你带来世界各地的邮票。"
+  }
+ ]
+}

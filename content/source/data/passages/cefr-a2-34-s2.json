@@ -1,0 +1,54 @@
+{
+ "id": "cefr-a2-34-s2",
+ "title": "34 (A2)（2/3）",
+ "level": "A2",
+ "topic": "reference",
+ "words": 89,
+ "source": {
+  "name": "Cambridge English exams reading corpus (UniversalCEFR/cambridge_exams_en)",
+  "url": "https://huggingface.co/datasets/UniversalCEFR/cambridge_exams_en",
+  "license": "CC BY-NC-SA 4.0",
+  "attribution": "Xia, Kochmar & Briscoe (2016) Cambridge English Readability Dataset；上游版权归 Cambridge University Press & Assessment。个人自学自用，不对外分发。",
+  "adapted": "已切段改编（原长文按句界切为 60~90 词小段）",
+  "packId": "cefr-cambridge",
+  "exam": "A2 Key (KET)",
+  "translation": "zh 为人工译文（14 篇官方样卷 + 334 篇开放语料，逐句翻译）"
+ },
+ "sentences": [
+  {
+   "i": 0,
+   "en": "Hundreds of young people phoned the radio and asked the disc jockey to play the songs once more.",
+   "zh": "数百名年轻人打电话到电台，请 DJ 再播一遍。"
+  },
+  {
+   "i": 1,
+   "en": "John, who uses the name Jon Otis when he sings in Japan, is not going to stop working in the park in England.",
+   "zh": "在日本唱歌时用艺名“乔恩·奥蒂斯”的约翰，并不打算辞掉英国公园的工作。"
+  },
+  {
+   "i": 2,
+   "en": "He does not know yet how much he will earn from his music.",
+   "zh": "他还不知道自己能从音乐里挣多少钱。"
+  },
+  {
+   "i": 3,
+   "en": "I must keep my job in the park,' he says.",
+   "zh": "“我必须保住公园这份工作，”他说。"
+  },
+  {
+   "i": 4,
+   "en": "I still have to pay my bills!",
+   "zh": "“我还得付账单呢！”"
+  },
+  {
+   "i": 5,
+   "en": "The other gardeners do not know that he is famous in Japan.",
+   "zh": "其他园丁不知道他在日本很有名。"
+  },
+  {
+   "i": 6,
+   "en": "They've never even heard him sing.",
+   "zh": "他们甚至从没听他唱过歌。"
+  }
+ ]
+}

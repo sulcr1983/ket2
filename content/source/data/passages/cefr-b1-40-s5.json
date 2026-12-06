@@ -1,0 +1,44 @@
+{
+ "id": "cefr-b1-40-s5",
+ "title": "40 (B1)（5/6）",
+ "level": "B1",
+ "topic": "reference",
+ "words": 81,
+ "source": {
+  "name": "Cambridge English exams reading corpus (UniversalCEFR/cambridge_exams_en)",
+  "url": "https://huggingface.co/datasets/UniversalCEFR/cambridge_exams_en",
+  "license": "CC BY-NC-SA 4.0",
+  "attribution": "Xia, Kochmar & Briscoe (2016) Cambridge English Readability Dataset；上游版权归 Cambridge University Press & Assessment。个人自学自用，不对外分发。",
+  "adapted": "已切段改编（原长文按句界切为 60~90 词小段）",
+  "packId": "cefr-cambridge",
+  "exam": "B1 Preliminary (PET)",
+  "translation": "zh 为人工译文（14 篇官方样卷 + 334 篇开放语料，逐句翻译）"
+ },
+ "sentences": [
+  {
+   "i": 0,
+   "en": "It took twenty teams just six days to complete the journey.",
+   "zh": "二十支狗队只用了六天就完成了全程。"
+  },
+  {
+   "i": 1,
+   "en": "Leonhard Seppala, a Norwegian who had come to Alaska looking for gold, travelled the first 400 of those kilometres.",
+   "zh": "来阿拉斯加淘金的挪威人莱昂哈德·塞帕拉跑了最前面的 400 公里。"
+  },
+  {
+   "i": 2,
+   "en": "He had to trust his dog Togo's ability to find his way in the blinding snow and Togo turned out to be a reliable guide.",
+   "zh": "他必须相信自己的狗托戈能在漫天大雪中认路，而托戈果然是个可靠的向导。"
+  },
+  {
+   "i": 3,
+   "en": "The last part of the journey was done by Gunnar Kaasen who had driven dog teams in Alaska for 21 years.",
+   "zh": "最后一段由在阿拉斯加赶了 21 年狗队的贡纳尔·卡森完成。"
+  },
+  {
+   "i": 4,
+   "en": "His lead dog was Saito.",
+   "zh": "他的领头犬是赛托。"
+  }
+ ]
+}

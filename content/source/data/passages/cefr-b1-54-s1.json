@@ -1,0 +1,34 @@
+{
+ "id": "cefr-b1-54-s1",
+ "title": "54 (B1)（1/2）",
+ "level": "B1",
+ "topic": "reference",
+ "words": 61,
+ "source": {
+  "name": "Cambridge English exams reading corpus (UniversalCEFR/cambridge_exams_en)",
+  "url": "https://huggingface.co/datasets/UniversalCEFR/cambridge_exams_en",
+  "license": "CC BY-NC-SA 4.0",
+  "attribution": "Xia, Kochmar & Briscoe (2016) Cambridge English Readability Dataset；上游版权归 Cambridge University Press & Assessment。个人自学自用，不对外分发。",
+  "adapted": "已切段改编（原长文按句界切为 60~90 词小段）",
+  "packId": "cefr-cambridge",
+  "exam": "B1 Preliminary (PET)",
+  "translation": "zh 为人工译文（14 篇官方样卷 + 334 篇开放语料，逐句翻译）"
+ },
+ "sentences": [
+  {
+   "i": 0,
+   "en": "Watering the Desert It can rain at any time between November and March in Marrakesh, Morocco.",
+   "zh": "浇灌沙漠：在摩洛哥马拉喀什，十一月至三月间随时可能下雨。"
+  },
+  {
+   "i": 1,
+   "en": "It doesn't happen frequently and when it does, the city's water pipes can't manage the sudden floods, which turn the streets into rivers.",
+   "zh": "雨并不常下，一下起来，城市水管应付不了突如其来的洪水，街道就变成河。"
+  },
+  {
+   "i": 2,
+   "en": "But, as many winters have remained dry in recent times, when the rain does come, it is welcomed by the local people.",
+   "zh": "但近年来许多冬天都很干，所以真下雨时，当地人很欢迎。"
+  }
+ ]
+}

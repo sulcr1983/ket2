@@ -1,0 +1,339 @@
+{
+  "ver": 1,
+  "note": "2026-12-06 机构两包修复（OCR 错词 / 词性后缀重复 / 变形串 / 非单词条目）。执行：node scripts/content/repair-packs.cjs --apply --bump 2026.12.6",
+  "appliesTo": [
+    "px-ket-read",
+    "px-ket-listen"
+  ],
+  "drop": [
+    "cmail",
+    "changc",
+    "noticc",
+    "f_nish",
+    "these_day",
+    "make_mistake",
+    "paid",
+    "performing",
+    "film_v",
+    "book_v",
+    "act_v",
+    "email_v",
+    "email_n",
+    "play_n",
+    "play_v",
+    "copy_v",
+    "work_n",
+    "italian_n_adj",
+    "french_n_adj",
+    "know_knew_known",
+    "choose_chose_chosen",
+    "fine_finer_finest",
+    "large_larger_largest",
+    "small_smaller_smallest",
+    "leave_left_left",
+    "feel_felt_felt",
+    "make_made_made",
+    "buy_bought_bought",
+    "lend_lent_lent",
+    "quick_quicker_quickest",
+    "funny_funnier_funniest",
+    "big_bigger_biggest",
+    "part2",
+    "part4",
+    "part_1",
+    "part_3",
+    "part_5",
+    "phone_v",
+    "break_broke",
+    "fall_fell_fallen",
+    "forget_forgot_forgotten",
+    "learn_learnt_leant",
+    "pay_paid_paid",
+    "show_showed_shown",
+    "meet_met_met",
+    "answer_ask_question",
+    "cheap_cheaper_cheapest",
+    "theatre_theater",
+    "cloud_cloudy",
+    "cold_hot",
+    "sun_sunny",
+    "wet_dry",
+    "wind_windy",
+    "cnough"
+  ],
+  "rename": [
+    {
+      "from": "drink_n",
+      "to": "drink",
+      "w": "drink"
+    },
+    {
+      "from": "race_n_v",
+      "to": "race",
+      "w": "race"
+    },
+    {
+      "from": "can_n",
+      "to": "can",
+      "w": "can"
+    },
+    {
+      "from": "paint_n_v",
+      "to": "paint",
+      "w": "paint"
+    },
+    {
+      "from": "see_saw_seen",
+      "to": "see",
+      "w": "see"
+    },
+    {
+      "from": "ring_rang_rung",
+      "to": "ring",
+      "w": "ring"
+    },
+    {
+      "from": "pagc",
+      "to": "page",
+      "w": "page"
+    },
+    {
+      "from": "gi_f",
+      "to": "gift",
+      "w": "gift"
+    },
+    {
+      "from": "racc",
+      "to": "race",
+      "w": "race"
+    },
+    {
+      "from": "beach_vollcyball",
+      "to": "beach_volleyball",
+      "w": "beach volleyball"
+    },
+    {
+      "from": "schoolactivity_day",
+      "to": "school_activity_day",
+      "w": "school activity day"
+    },
+    {
+      "from": "riding_horse",
+      "to": "ride_a_horse",
+      "w": "ride a horse",
+      "zh": "骑马"
+    },
+    {
+      "from": "break_n",
+      "to": "break",
+      "w": "break"
+    },
+    {
+      "from": "sell_sold_sold",
+      "to": "sell",
+      "w": "sell",
+      "zh": "卖"
+    },
+    {
+      "from": "burn_burnt_burnt",
+      "to": "burn",
+      "w": "burn",
+      "zh": "烧焦；烧煳"
+    },
+    {
+      "from": "get_lost_got_lost",
+      "to": "get_lost",
+      "w": "get lost",
+      "zh": "迷路"
+    },
+    {
+      "from": "deep_deeper_deepest",
+      "to": "deep",
+      "w": "deep",
+      "zh": "深的"
+    },
+    {
+      "from": "wide_wider_widest",
+      "to": "wide",
+      "w": "wide",
+      "zh": "宽阔的"
+    },
+    {
+      "from": "kilometer_km",
+      "to": "kilometer",
+      "w": "kilometer",
+      "zh": "公里"
+    },
+    {
+      "from": "easy_easier_easiest",
+      "to": "easy",
+      "w": "easy",
+      "zh": "容易的；简单的"
+    },
+    {
+      "from": "centre_center",
+      "to": "centre",
+      "w": "centre",
+      "zh": "中心"
+    },
+    {
+      "from": "rain_rainy",
+      "to": "rainy",
+      "w": "rainy",
+      "zh": "下雨的"
+    },
+    {
+      "from": "t_shirtt",
+      "to": "t_shirt",
+      "w": "T-shirt",
+      "zh": "T恤衫"
+    },
+    {
+      "from": "gift_present",
+      "to": "gift",
+      "w": "gift",
+      "zh": "礼物"
+    },
+    {
+      "from": "photo_photograph_picture",
+      "to": "photograph",
+      "w": "photograph",
+      "zh": "照片"
+    }
+  ],
+  "fix": [
+    {
+      "slug": "used_to_be",
+      "zh": "过去是；曾经是"
+    },
+    {
+      "slug": "better_than",
+      "zh": "比……更好"
+    },
+    {
+      "slug": "i_can_t_wait",
+      "w": "I can't wait"
+    },
+    {
+      "slug": "last_time",
+      "w": "last time"
+    },
+    {
+      "slug": "three_page",
+      "w": "three-page"
+    },
+    {
+      "slug": "sure_about",
+      "zh": "对……确定"
+    },
+    {
+      "slug": "part_of",
+      "zh": "……的一部分"
+    },
+    {
+      "slug": "fight_for",
+      "zh": "为……而奋斗"
+    },
+    {
+      "slug": "as_much_as",
+      "zh": "和……一样多"
+    },
+    {
+      "slug": "either_or",
+      "w": "either ... or",
+      "zh": "或者……或者"
+    },
+    {
+      "slug": "not_until",
+      "zh": "直到……才"
+    },
+    {
+      "slug": "fall_out_of",
+      "zh": "从……掉落"
+    },
+    {
+      "slug": "do_well_in",
+      "zh": "在……方面做得好"
+    },
+    {
+      "slug": "go_for_went_for",
+      "w": "go for",
+      "zh": "选择"
+    }
+  ],
+  "poolPatch": {
+    "race": {
+      "addSenses": [
+        {
+          "pos": "v.",
+          "zh": "赛跑；比赛"
+        }
+      ]
+    }
+  },
+  "poolPrune": [
+    "cmail",
+    "changc",
+    "noticc",
+    "f_nish",
+    "these_day",
+    "make_mistake",
+    "paid",
+    "performing",
+    "film_v",
+    "book_v",
+    "act_v",
+    "email_v",
+    "email_n",
+    "play_n",
+    "play_v",
+    "copy_v",
+    "work_n",
+    "italian_n_adj",
+    "french_n_adj",
+    "know_knew_known",
+    "choose_chose_chosen",
+    "fine_finer_finest",
+    "large_larger_largest",
+    "small_smaller_smallest",
+    "leave_left_left",
+    "feel_felt_felt",
+    "make_made_made",
+    "buy_bought_bought",
+    "lend_lent_lent",
+    "quick_quicker_quickest",
+    "funny_funnier_funniest",
+    "big_bigger_biggest",
+    "part2",
+    "part4",
+    "part_1",
+    "part_3",
+    "part_5",
+    "phone_v",
+    "break_broke",
+    "fall_fell_fallen",
+    "forget_forgot_forgotten",
+    "learn_learnt_leant",
+    "pay_paid_paid",
+    "show_showed_shown",
+    "meet_met_met",
+    "answer_ask_question",
+    "cheap_cheaper_cheapest",
+    "theatre_theater",
+    "cloud_cloudy",
+    "cold_hot",
+    "sun_sunny",
+    "wet_dry",
+    "wind_windy",
+    "cnough"
+  ],
+  "phFixes": {
+    "rapper": "'ræpə",
+    "birdwatching": "'bɜ:dwɒtʃɪŋ",
+    "carpark": "'kɑ:pɑ:k",
+    "gloves": "glʌvz",
+    "socks": "sɒks",
+    "drinks": "drɪŋks",
+    "sandwiches": "'sænwɪtʃɪz"
+  }
+}

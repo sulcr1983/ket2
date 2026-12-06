@@ -1,0 +1,44 @@
+{
+ "id": "cefr-b1-28-s1",
+ "title": "28 (B1)（1/6）",
+ "level": "B1",
+ "topic": "reference",
+ "words": 88,
+ "source": {
+  "name": "Cambridge English exams reading corpus (UniversalCEFR/cambridge_exams_en)",
+  "url": "https://huggingface.co/datasets/UniversalCEFR/cambridge_exams_en",
+  "license": "CC BY-NC-SA 4.0",
+  "attribution": "Xia, Kochmar & Briscoe (2016) Cambridge English Readability Dataset；上游版权归 Cambridge University Press & Assessment。个人自学自用，不对外分发。",
+  "adapted": "已切段改编（原长文按句界切为 60~90 词小段）",
+  "packId": "cefr-cambridge",
+  "exam": "B1 Preliminary (PET)",
+  "translation": "zh 为人工译文（14 篇官方样卷 + 334 篇开放语料，逐句翻译）"
+ },
+ "sentences": [
+  {
+   "i": 0,
+   "en": "Antarctica Sightseeing Flights Website Welcome to the website.",
+   "zh": "南极观光航班网站：欢迎访问本网站。"
+  },
+  {
+   "i": 1,
+   "en": "Here is all you need to know before booking a flight.",
+   "zh": "以下是预订航班前你需要了解的一切。"
+  },
+  {
+   "i": 2,
+   "en": "During the brief Antarctic summer, Antarctica Sightseeing Flights takes tourists in a full- size passenger plane (Boeing 747) from Sydney, Australia, over the continent of Antarctica and back.",
+   "zh": "在南极短暂的夏季，南极观光航班用一架全尺寸客机（波音 747）载游客从澳大利亚悉尼飞越南极大陆再返回。"
+  },
+  {
+   "i": 3,
+   "en": "Flight dates for next year are not definite yet, but if you make a booking now, your deposit is transferable if we need to change the day.",
+   "zh": "明年的航班日期尚未确定，但如果你现在预订，若我们需要改期，定金可以转用。"
+  },
+  {
+   "i": 4,
+   "en": "Questions These are answers to the most frequently asked questions about Antarctica Sightseeing Flights.",
+   "zh": "常见问题：以下是对南极观光航班最常见问题的回答。"
+  }
+ ]
+}

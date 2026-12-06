@@ -1,0 +1,39 @@
+{
+ "id": "cefr-b1-41-s3",
+ "title": "41 (B1)（3/4）",
+ "level": "B1",
+ "topic": "reference",
+ "words": 75,
+ "source": {
+  "name": "Cambridge English exams reading corpus (UniversalCEFR/cambridge_exams_en)",
+  "url": "https://huggingface.co/datasets/UniversalCEFR/cambridge_exams_en",
+  "license": "CC BY-NC-SA 4.0",
+  "attribution": "Xia, Kochmar & Briscoe (2016) Cambridge English Readability Dataset；上游版权归 Cambridge University Press & Assessment。个人自学自用，不对外分发。",
+  "adapted": "已切段改编（原长文按句界切为 60~90 词小段）",
+  "packId": "cefr-cambridge",
+  "exam": "B1 Preliminary (PET)",
+  "translation": "zh 为人工译文（14 篇官方样卷 + 334 篇开放语料，逐句翻译）"
+ },
+ "sentences": [
+  {
+   "i": 0,
+   "en": "Unlike some artists, he never does drawings before he starts a painting, as he feels that if he did, he might get bored and not do the painting afterwards.",
+   "zh": "和一些画家不同，他动笔前从不画草图，因为他觉得那样可能会厌烦，之后就不想画了。"
+  },
+  {
+   "i": 1,
+   "en": "Instead, Aitchison changes his paintings many times before they are finished.",
+   "zh": "相反，艾奇逊会在画完成前反复修改很多次。"
+  },
+  {
+   "i": 2,
+   "en": "This explains why his favourite models are people who don't ask to see their pictures while he's painting them.",
+   "zh": "这就解释了为什么他最喜欢的模特是那些在他作画时不要求看画的人。"
+  },
+  {
+   "i": 3,
+   "en": "If I feel they're worried and want to look at the painting, I can't do it.",
+   "zh": "“如果我觉得他们担心、想来看画，我就画不下去。”"
+  }
+ ]
+}

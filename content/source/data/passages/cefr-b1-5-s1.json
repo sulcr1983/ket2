@@ -1,0 +1,49 @@
+{
+ "id": "cefr-b1-5-s1",
+ "title": "5 (B1)（1/3）",
+ "level": "B1",
+ "topic": "reference",
+ "words": 84,
+ "source": {
+  "name": "Cambridge English exams reading corpus (UniversalCEFR/cambridge_exams_en)",
+  "url": "https://huggingface.co/datasets/UniversalCEFR/cambridge_exams_en",
+  "license": "CC BY-NC-SA 4.0",
+  "attribution": "Xia, Kochmar & Briscoe (2016) Cambridge English Readability Dataset；上游版权归 Cambridge University Press & Assessment。个人自学自用，不对外分发。",
+  "adapted": "已切段改编（原长文按句界切为 60~90 词小段）",
+  "packId": "cefr-cambridge",
+  "exam": "B1 Preliminary (PET)",
+  "translation": "zh 为人工译文（14 篇官方样卷 + 334 篇开放语料，逐句翻译）"
+ },
+ "sentences": [
+  {
+   "i": 0,
+   "en": "Winter Driving Winter is dangerous because it's so difficult to know what is going to happen and accidents take place so easily.",
+   "zh": "冬季驾驶：冬天很危险，因为很难预知会发生什么，事故很容易发生。"
+  },
+  {
+   "i": 1,
+   "en": "Fog can be waiting to meet you over the top of a hill.",
+   "zh": "雾可能在山顶那头等着你。"
+  },
+  {
+   "i": 2,
+   "en": "Ice might be hiding beneath the melting snow, waiting to send you off the road.",
+   "zh": "冰可能藏在融雪下面，等着把你送出路面。"
+  },
+  {
+   "i": 3,
+   "en": "The car coming towards you may suddenly slide across the road.",
+   "zh": "迎面来的车可能突然在路上打滑。"
+  },
+  {
+   "i": 4,
+   "en": "Rule Number One for driving on icy roads is to drive smoothly.",
+   "zh": "在结冰路面上开车的头号规则是平稳驾驶。"
+  },
+  {
+   "i": 5,
+   "en": "Uneven movements can make a car suddenly very difficult to control.",
+   "zh": "动作不匀会让车突然很难控制。"
+  }
+ ]
+}

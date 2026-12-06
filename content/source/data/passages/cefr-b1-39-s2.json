@@ -1,0 +1,29 @@
+{
+ "id": "cefr-b1-39-s2",
+ "title": "39 (B1)（2/2）",
+ "level": "B1",
+ "topic": "reference",
+ "words": 47,
+ "source": {
+  "name": "Cambridge English exams reading corpus (UniversalCEFR/cambridge_exams_en)",
+  "url": "https://huggingface.co/datasets/UniversalCEFR/cambridge_exams_en",
+  "license": "CC BY-NC-SA 4.0",
+  "attribution": "Xia, Kochmar & Briscoe (2016) Cambridge English Readability Dataset；上游版权归 Cambridge University Press & Assessment。个人自学自用，不对外分发。",
+  "adapted": "已切段改编（原长文按句界切为 60~90 词小段）",
+  "packId": "cefr-cambridge",
+  "exam": "B1 Preliminary (PET)",
+  "translation": "zh 为人工译文（14 篇官方样卷 + 334 篇开放语料，逐句翻译）"
+ },
+ "sentences": [
+  {
+   "i": 0,
+   "en": "Ten years later, he had become so successful that he was one of the highest-paid actors in Hollywood, earning millions of dollars for each film.",
+   "zh": "十年后，他已经非常成功，成为好莱坞片酬最高的演员之一，每部电影赚数百万美元。"
+  },
+  {
+   "i": 1,
+   "en": "Today, Tom still appears in films and is as popular as ever with his thousands of fans from all around the world.",
+   "zh": "如今汤姆仍在拍电影，依旧深受世界各地成千上万影迷的喜爱。"
+  }
+ ]
+}

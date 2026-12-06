@@ -1,0 +1,39 @@
+{
+ "id": "cefr-b1-10-s4",
+ "title": "10 (B1)（4/6）",
+ "level": "B1",
+ "topic": "reference",
+ "words": 82,
+ "source": {
+  "name": "Cambridge English exams reading corpus (UniversalCEFR/cambridge_exams_en)",
+  "url": "https://huggingface.co/datasets/UniversalCEFR/cambridge_exams_en",
+  "license": "CC BY-NC-SA 4.0",
+  "attribution": "Xia, Kochmar & Briscoe (2016) Cambridge English Readability Dataset；上游版权归 Cambridge University Press & Assessment。个人自学自用，不对外分发。",
+  "adapted": "已切段改编（原长文按句界切为 60~90 词小段）",
+  "packId": "cefr-cambridge",
+  "exam": "B1 Preliminary (PET)",
+  "translation": "zh 为人工译文（14 篇官方样卷 + 334 篇开放语料，逐句翻译）"
+ },
+ "sentences": [
+  {
+   "i": 0,
+   "en": "A Famous Railway Nene Valley Railway is a favourite with film makers, due in particular to its ability to take on the appearance of a railway in any part of Europe.",
+   "zh": "著名铁路：内恩谷铁路深受电影人喜爱，尤其因为它能呈现出欧洲任何地方铁路的样子。"
+  },
+  {
+   "i": 1,
+   "en": "Octopussy, in the series of James Bond movies, is a good example of what can be done.",
+   "zh": "詹姆斯·邦德系列电影《八爪女》就是一个很好的例子。"
+  },
+  {
+   "i": 2,
+   "en": "Corne and see where it was filmed.",
+   "zh": "来看看它是在哪里拍的。"
+  },
+  {
+   "i": 3,
+   "en": "Services for Schools The Railway runs special timetable services from May to July to allow school groups to visit the railway and for teachers to set projects.",
+   "zh": "学校服务：铁路在 5 月至 7 月开行特别时刻表列车，方便学校团体参观，也方便老师布置课题。"
+  }
+ ]
+}

@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96" fill="none">
+<defs>
+  <linearGradient id="mrPage" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#F7FBF9"/>
+  </linearGradient>
+  <linearGradient id="mrCover" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#2C8265"/><stop offset="1" stop-color="#0D3B2E"/>
+  </linearGradient>
+</defs>
+<ellipse cx="48" cy="80" rx="32" ry="4.5" fill="#04150F" opacity=".18"/>
+<path d="M16 66V26l32 8 32-8v40l-32 8Z" fill="url(#mrCover)"/>
+<path d="M20 62V31l28 7 28-7v31l-28 7Z" fill="url(#mrPage)" stroke="#A7E3C6" stroke-width="1.4"/>
+<path d="M48 38v31" stroke="#C9EEDB" stroke-width="1.8"/>
+<path d="M26 40l16 4M26 48l16 4M26 56l12 3" stroke="#8FD3B0" stroke-width="2" stroke-linecap="round" opacity=".85"/>
+<path d="M54 44l14-3.5M54 52l14-3.5M54 60l10-2.5" stroke="#C9EEDB" stroke-width="2" stroke-linecap="round"/>
+<path d="M74 30v18l-6-4-6 4V30Z" fill="#C43E2C" stroke="#FFFFFF" stroke-width="1.4" stroke-linejoin="round"/>
+</svg>

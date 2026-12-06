@@ -1,0 +1,59 @@
+{
+ "id": "cefr-a2-11-s1",
+ "title": "11 (A2)（1/2）",
+ "level": "A2",
+ "topic": "reference",
+ "words": 85,
+ "source": {
+  "name": "Cambridge English exams reading corpus (UniversalCEFR/cambridge_exams_en)",
+  "url": "https://huggingface.co/datasets/UniversalCEFR/cambridge_exams_en",
+  "license": "CC BY-NC-SA 4.0",
+  "attribution": "Xia, Kochmar & Briscoe (2016) Cambridge English Readability Dataset；上游版权归 Cambridge University Press & Assessment。个人自学自用，不对外分发。",
+  "adapted": "已切段改编（原长文按句界切为 60~90 词小段）",
+  "packId": "cefr-cambridge",
+  "exam": "A2 Key (KET)",
+  "translation": "zh 为人工译文（14 篇官方样卷 + 334 篇开放语料，逐句翻译）"
+ },
+ "sentences": [
+  {
+   "i": 0,
+   "en": "Madame Tussaud's One very famous place for tourists in London is Madame Tussaud's museum.",
+   "zh": "杜莎夫人蜡像馆：伦敦游客非常熟悉的一个地方就是杜莎夫人蜡像馆。"
+  },
+  {
+   "i": 1,
+   "en": "Here people can see figures of famous people made of wax.",
+   "zh": "在这里，人们可以看到用蜡做成的名人像。"
+  },
+  {
+   "i": 2,
+   "en": "Madame Tussaud was born in France in 1761.",
+   "zh": "杜莎夫人 1761 年出生于法国。"
+  },
+  {
+   "i": 3,
+   "en": "Her uncle, a doctor, made wax figures of people.",
+   "zh": "她的叔叔是一名医生，会制作人物蜡像。"
+  },
+  {
+   "i": 4,
+   "en": "He opened a museum of these figures in Paris.",
+   "zh": "他在巴黎开了一家蜡像博物馆。"
+  },
+  {
+   "i": 5,
+   "en": "Marie helped him in his work.",
+   "zh": "玛丽（杜莎夫人）帮他一起做。"
+  },
+  {
+   "i": 6,
+   "en": "In 1789,during the French Revolution, Marie was sent to prison.",
+   "zh": "1789 年法国大革命期间，玛丽被送进了监狱。"
+  },
+  {
+   "i": 7,
+   "en": "Here she had to copy the heads of famous people when they were dead, including Queen Marie Antoinette's.",
+   "zh": "在那里，她得为死去的名人复制头部蜡像，其中包括玛丽·安托瓦内特王后。"
+  }
+ ]
+}

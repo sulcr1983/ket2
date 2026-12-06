@@ -1,0 +1,49 @@
+{
+ "id": "pet-official-sample-p3-s3",
+ "title": "Artist Peter Fuller talks about his hobby（3/5）",
+ "level": "B1",
+ "topic": "mc",
+ "words": 78,
+ "source": {
+  "name": "Cambridge English B1 Preliminary (PET) 官方免费样题（2022 sample tests：Reading / Writing / Listening）",
+  "url": "https://www.cambridgeenglish.org/exams-and-tests/preliminary/preparation/",
+  "license": "Cambridge 官网公开样题 — 个人自学自用",
+  "attribution": "试卷与音频版权归 Cambridge University Press & Assessment 所有；本包仅为家庭内部学习整理，不对外分发。",
+  "adapted": "已切段改编（原长文按句界切为 60~90 词小段）",
+  "packId": "pet-official-sample",
+  "exam": "B1 Preliminary (PET)",
+  "translation": "zh 为人工译文（14 篇官方样卷）；其余段落为 Cloudflare M2M100 机器翻译，可人工修订"
+ },
+ "sentences": [
+  {
+   "i": 0,
+   "en": "However, it wasn't until many years later that someone actually invented one.",
+   "zh": "然而，直到很多年后，才真的有人把它造了出来。"
+  },
+  {
+   "i": 1,
+   "en": "By the 1980s, they were everywhere.",
+   "zh": "到了 1980 年代，这种车已经到处都是。"
+  },
+  {
+   "i": 2,
+   "en": "At that time I was into skateboarding.",
+   "zh": "那时候我迷的是滑板。"
+  },
+  {
+   "i": 3,
+   "en": "I did that for a decade until falling off on to hard surfaces started to hurt too much.",
+   "zh": "我玩了十年，直到摔在硬地上越来越疼。"
+  },
+  {
+   "i": 4,
+   "en": "Mountain biking seemed a fairly safe way to keep fit, so I took that up instead.",
+   "zh": "山地车看起来是相当安全的健身方式，于是我改玩山地车。"
+  },
+  {
+   "i": 5,
+   "en": "I made a lot of friends, and got involved in racing, which gave me a reason to train hard.",
+   "zh": "我交了很多朋友，还参加了比赛，这让我有了刻苦训练的理由。"
+  }
+ ]
+}

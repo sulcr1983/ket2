@@ -1,0 +1,39 @@
+{
+ "id": "cefr-b1-7-s4",
+ "title": "7 (B1)（4/6）",
+ "level": "B1",
+ "topic": "reference",
+ "words": 88,
+ "source": {
+  "name": "Cambridge English exams reading corpus (UniversalCEFR/cambridge_exams_en)",
+  "url": "https://huggingface.co/datasets/UniversalCEFR/cambridge_exams_en",
+  "license": "CC BY-NC-SA 4.0",
+  "attribution": "Xia, Kochmar & Briscoe (2016) Cambridge English Readability Dataset；上游版权归 Cambridge University Press & Assessment。个人自学自用，不对外分发。",
+  "adapted": "已切段改编（原长文按句界切为 60~90 词小段）",
+  "packId": "cefr-cambridge",
+  "exam": "B1 Preliminary (PET)",
+  "translation": "zh 为人工译文（14 篇官方样卷 + 334 篇开放语料，逐句翻译）"
+ },
+ "sentences": [
+  {
+   "i": 0,
+   "en": "With its fast-growing student population and its success as a modern commercial centre (Norwich is the biggest centre for insurance services outside London), the city new has a wide choice of entertainment: theatres, cinemas, nightclubs, busy cafes, excellent restaurants, and a number of arts and leisure centres.",
+   "zh": "凭借快速增长的学生人口和作为现代商业中心的成功（诺里奇是伦敦以外最大的保险服务中心），这座城市如今有丰富的娱乐选择：剧院、电影院、夜店、热闹的咖啡馆、一流餐厅，以及多个艺术和休闲中心。"
+  },
+  {
+   "i": 1,
+   "en": "There is also a football team, whose colours are green and yellow.",
+   "zh": "这里还有一支足球队，队色是绿黄两色。"
+  },
+  {
+   "i": 2,
+   "en": "The team is known as The Canaries', though nobody can be sure why.",
+   "zh": "这支球队被称为“金丝雀”，不过没人能确定为什么。"
+  },
+  {
+   "i": 3,
+   "en": "Now the city's attractions include another important development, a modern shopping centre called The Castle Mall'.",
+   "zh": "如今城市的看点还包括另一项重要发展，一座叫“城堡购物中心”的现代购物中心。"
+  }
+ ]
+}

@@ -1,0 +1,39 @@
+{
+ "id": "cefr-b1-28-s6",
+ "title": "28 (B1)（6/6）",
+ "level": "B1",
+ "topic": "reference",
+ "words": 32,
+ "source": {
+  "name": "Cambridge English exams reading corpus (UniversalCEFR/cambridge_exams_en)",
+  "url": "https://huggingface.co/datasets/UniversalCEFR/cambridge_exams_en",
+  "license": "CC BY-NC-SA 4.0",
+  "attribution": "Xia, Kochmar & Briscoe (2016) Cambridge English Readability Dataset；上游版权归 Cambridge University Press & Assessment。个人自学自用，不对外分发。",
+  "adapted": "已切段改编（原长文按句界切为 60~90 词小段）",
+  "packId": "cefr-cambridge",
+  "exam": "B1 Preliminary (PET)",
+  "translation": "zh 为人工译文（14 篇官方样卷 + 334 篇开放语料，逐句翻译）"
+ },
+ "sentences": [
+  {
+   "i": 0,
+   "en": "Can I take photographs?",
+   "zh": "我能拍照吗？"
+  },
+  {
+   "i": 1,
+   "en": "Definitely!",
+   "zh": "当然可以！"
+  },
+  {
+   "i": 2,
+   "en": "All cameras are welcome.",
+   "zh": "所有相机都欢迎。"
+  },
+  {
+   "i": 3,
+   "en": "We even provide a few fun onboard photo opportunities where you can experience what it is like to wear Antarctic cold weather clothes.",
+   "zh": "我们还在机上提供几处有趣的拍照点，你可以体验穿上南极防寒服是什么感觉。"
+  }
+ ]
+}

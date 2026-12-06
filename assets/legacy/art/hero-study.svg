@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 220" fill="none">
+  <!-- 首页 hero 场景：学习书桌。墨绿主调 + 米黄台灯 + 薄荷绿点缀 (320×220) -->
+  <defs>
+    <linearGradient id="hsDesk" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFFDF7"/><stop offset="1" stop-color="#EADFC8"/>
+    </linearGradient>
+    <linearGradient id="hsBookL" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#1C644E"/><stop offset="1" stop-color="#2C8265"/>
+    </linearGradient>
+    <linearGradient id="hsBookR" x1="1" y1="0" x2="0" y2="0">
+      <stop offset="0" stop-color="#14503E"/><stop offset="1" stop-color="#1C644E"/>
+    </linearGradient>
+    <linearGradient id="hsLamp" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFE9B8"/><stop offset="1" stop-color="#F0C877"/>
+    </linearGradient>
+    <radialGradient id="hsGlow" cx="0.72" cy="0.18" r="0.55">
+      <stop offset="0" stop-color="#FFF3CF" stop-opacity=".85"/>
+      <stop offset="1" stop-color="#FFF3CF" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <!-- 背景暖光 -->
+
+  <!-- 桌面 -->
+  <rect x="18" y="158" width="284" height="16" rx="8" fill="#D9C8A6"/>
+  <rect x="18" y="158" width="284" height="5" rx="2.5" fill="#EFE3CB"/>
+  <ellipse cx="160" cy="184" rx="132" ry="9" fill="#04150F" opacity=".08"/>
+
+  <!-- 台灯：底座 + 杆 + 灯罩 + 光锥 -->
+  <ellipse cx="252" cy="156" rx="21" ry="5" fill="#04150F" opacity=".12"/>
+  <rect x="248" y="96" width="8" height="60" rx="4" fill="#2C8265"/>
+  <rect x="240" y="150" width="24" height="9" rx="4.5" fill="#14503E"/>
+  <path d="M252 96 L252 84" stroke="#2C8265" stroke-width="6" stroke-linecap="round"/>
+  <path d="M224 84 Q252 58 280 84 L272 92 Q252 74 232 92 Z" fill="url(#hsLamp)" stroke="#C39B5B" stroke-width="1.4" stroke-linejoin="round"/>
+  <path d="M232 92 L272 92 L286 140 L218 140 Z" fill="#FFF3CF" opacity=".42"/>
+
+  <!-- 打开的书：左右两页 + 书脊 + 文字行 -->
+  <g>
+    <ellipse cx="128" cy="157" rx="62" ry="6" fill="#04150F" opacity=".1"/>
+    <path d="M72 96 Q128 88 128 100 L128 152 Q128 142 72 150 Z" fill="url(#hsBookL)"/>
+    <path d="M184 96 Q128 88 128 100 L128 152 Q128 142 184 150 Z" fill="url(#hsBookR)"/>
+    <path d="M128 100 L128 152" stroke="#08291F" stroke-width="2.4"/>
+    <!-- 左页文字行 -->
+    <rect x="84" y="108" width="34" height="4" rx="2" fill="#A7E3C6" opacity=".9"/>
+    <rect x="84" y="118" width="28" height="4" rx="2" fill="#A7E3C6" opacity=".62"/>
+    <rect x="84" y="128" width="32" height="4" rx="2" fill="#A7E3C6" opacity=".62"/>
+    <!-- 右页：插图框 + 文字行 -->
+    <rect x="140" y="106" width="32" height="24" rx="4" fill="#A7E3C6" opacity=".45"/>
+    <path d="M146 124 L152 116 L158 122 L164 112" stroke="#14503E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="140" y="136" width="30" height="4" rx="2" fill="#A7E3C6" opacity=".62"/>
+  </g>
+
+  <!-- 铅笔架在书上 -->
+  <g transform="rotate(-26 196 128)">
+    <rect x="190" y="104" width="9" height="46" rx="2" fill="#F0D6A4" stroke="#C39B5B" stroke-width="1.2"/>
+    <path d="M190 150 L194.5 162 L199 150 Z" fill="#E8C88C"/>
+    <path d="M192.6 156 L194.5 162 L196.4 156 Z" fill="#2C2F2E"/>
+    <rect x="190" y="104" width="9" height="7" rx="2" fill="#C43E2C"/>
+  </g>
+
+  <!-- 绿植：花盆 + 三片叶 -->
+  <g>
+    <path d="M40 132 Q40 118 48 112 Q52 120 50 132 Z" fill="#2C8265"/>
+    <path d="M52 134 Q62 122 70 122 Q68 132 56 138 Z" fill="#6FB69B"/>
+    <path d="M46 136 Q34 128 28 130 Q34 140 46 140 Z" fill="#14503E"/>
+    <path d="M36 140 L64 140 L60 160 Q50 164 40 160 Z" fill="#E8C88C" stroke="#C39B5B" stroke-width="1.2" stroke-linejoin="round"/>
+  </g>
+
+  <!-- 咖啡杯 -->
+  <g>
+    <path d="M206 140 L232 140 L229 158 Q219 161 209 158 Z" fill="#FFFCF4" stroke="#C39B5B" stroke-width="1.2" stroke-linejoin="round"/>
+    <path d="M232 144 Q240 144 240 150 Q240 155 232 155" stroke="#C39B5B" stroke-width="1.6" fill="none"/>
+    <ellipse cx="219" cy="141" rx="13" ry="3.4" fill="#8E5A2B"/>
+    <path d="M214 134 Q217 128 214 123" stroke="#D9C8A6" stroke-width="1.8" stroke-linecap="round" opacity=".8"/>
+    <path d="M222 134 Q225 127 222 121" stroke="#D9C8A6" stroke-width="1.8" stroke-linecap="round" opacity=".55"/>
+  </g>
+
+  <!-- 漂浮的字母气泡：A / B / 语 -->
+  <g opacity=".95">
+    <circle cx="70" cy="52" r="15" fill="#A7E3C6"/>
+    <text x="70" y="58" font-family="-apple-system,Segoe UI,Roboto,sans-serif" font-size="15" font-weight="700" fill="#14503E" text-anchor="middle">A</text>
+    <circle cx="112" cy="34" r="11" fill="#FFE9B8"/>
+    <text x="112" y="39" font-family="-apple-system,Segoe UI,Roboto,sans-serif" font-size="11" font-weight="700" fill="#7A4910" text-anchor="middle">B</text>
+    <circle cx="196" cy="58" r="13" fill="#DCE9F7"/>
+    <text x="196" y="63" font-family="-apple-system,Segoe UI,Roboto,sans-serif" font-size="12" font-weight="700" fill="#12456A" text-anchor="middle">C</text>
+  </g>
+</svg>

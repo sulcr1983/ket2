@@ -1,0 +1,39 @@
+{
+ "id": "cefr-b1-58-s5",
+ "title": "58 (B1)（5/6）",
+ "level": "B1",
+ "topic": "reference",
+ "words": 54,
+ "source": {
+  "name": "Cambridge English exams reading corpus (UniversalCEFR/cambridge_exams_en)",
+  "url": "https://huggingface.co/datasets/UniversalCEFR/cambridge_exams_en",
+  "license": "CC BY-NC-SA 4.0",
+  "attribution": "Xia, Kochmar & Briscoe (2016) Cambridge English Readability Dataset；上游版权归 Cambridge University Press & Assessment。个人自学自用，不对外分发。",
+  "adapted": "已切段改编（原长文按句界切为 60~90 词小段）",
+  "packId": "cefr-cambridge",
+  "exam": "B1 Preliminary (PET)",
+  "translation": "zh 为人工译文（14 篇官方样卷 + 334 篇开放语料，逐句翻译）"
+ },
+ "sentences": [
+  {
+   "i": 0,
+   "en": "The electricity for lights and computers comes from a wind turbine on a hill behind the school.",
+   "zh": "电灯和电脑用的电来自学校后面山上的风力发电机。"
+  },
+  {
+   "i": 1,
+   "en": "We went with our teacher to look at it yesterday, and it goes round really fast.",
+   "zh": "昨天我们跟老师去看了，它转得飞快。"
+  },
+  {
+   "i": 2,
+   "en": "It's so big, it can be seen for miles!",
+   "zh": "它那么大，几英里外都能看见！"
+  },
+  {
+   "i": 3,
+   "en": "We took some pictures which we're planning to put on the website.",
+   "zh": "我们拍了一些照片，打算放到网站上。"
+  }
+ ]
+}

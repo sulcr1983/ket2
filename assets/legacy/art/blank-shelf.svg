@@ -1,0 +1,147 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160" fill="none">
+<defs>
+  <linearGradient id="woodS" x1="0" y1="0" x2="1" y2="0">
+    <stop offset="0" stop-color="#2C8265"/><stop offset=".28" stop-color="#1C644E"/>
+    <stop offset=".72" stop-color="#0D3B2E"/><stop offset="1" stop-color="#08291F"/>
+  </linearGradient>
+  <linearGradient id="woodTopS" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#3D9D7B"/><stop offset="1" stop-color="#1C644E"/>
+  </linearGradient>
+  <linearGradient id="mintVS" x1="0" y1="0" x2="1" y2="0">
+    <stop offset="0" stop-color="#FFFFFF"/><stop offset=".18" stop-color="#A7E3C6"/>
+    <stop offset=".82" stop-color="#7EC9A5"/><stop offset="1" stop-color="#5FB08B"/>
+  </linearGradient>
+  <linearGradient id="creamVS" x1="0" y1="0" x2="1" y2="0">
+    <stop offset="0" stop-color="#FFFCF4"/><stop offset=".2" stop-color="#F0D6A4"/>
+    <stop offset=".85" stop-color="#D9B274"/><stop offset="1" stop-color="#C39B5B"/>
+  </linearGradient>
+  <linearGradient id="coralVS" x1="0" y1="0" x2="1" y2="0">
+    <stop offset="0" stop-color="#E8796A"/><stop offset=".6" stop-color="#C43E2C"/>
+    <stop offset="1" stop-color="#9A2A1C"/>
+  </linearGradient>
+  <radialGradient id="ambS" cx=".5" cy=".2" r=".85">
+    <stop offset="0" stop-color="#A7E3C6" stop-opacity=".14"/>
+    <stop offset="1" stop-color="#A7E3C6" stop-opacity="0"/>
+  </radialGradient>
+  <filter id="softS" x="-50%" y="-50%" width="200%" height="200%">
+    <feGaussianBlur stdDeviation="5"/>
+  </filter>
+  <filter id="soft2S" x="-50%" y="-50%" width="200%" height="200%">
+    <feGaussianBlur stdDeviation="2.2"/>
+  </filter></defs>
+
+  <circle cx="80" cy="72" r="74" fill="url(#ambS)"/>
+  <ellipse cx="80" cy="128" rx="54" ry="8" fill="#08291F" opacity="0.3" filter="url(#softS)"/>
+
+  <!-- 左立板：正面 + 右侧暗面（体积） -->
+  <rect x="40" y="44" width="7" height="74" rx="2" fill="url(#woodS)"/>
+  <rect x="47" y="44" width="3.4" height="74" fill="#08291F" opacity=".42"/>
+  <rect x="40" y="44" width="2.4" height="74" fill="#FFFFFF" opacity=".34"/>
+  <!-- 立板顶面：一小块受光的"上盖"，是厚度感的来源 -->
+  <polygon points="40,40.6 50.4,40.6 47,44 40,44"
+           fill="url(#woodTopS)" opacity=".95"/>
+
+  <!-- 右立板 -->
+  <rect x="113" y="44" width="7" height="74" rx="2" fill="url(#woodS)"/>
+  <rect x="113" y="44" width="2.4" height="74" fill="#FFFFFF" opacity=".26"/>
+  <polygon points="113,40.6 123.4,40.6 120,44 113,44"
+           fill="url(#woodTopS)" opacity=".8"/>
+
+  <!-- 底板（顶面受光） -->
+  <rect x="40" y="111" width="80" height="7" rx="2" fill="url(#woodS)"/>
+  <rect x="40" y="111" width="80" height="3.4" fill="url(#woodTopS)"/>
+  <!-- 底板前缘的高光细线 -->
+  <rect x="40" y="111" width="80" height="1" fill="#FFFFFF" opacity=".38"/>
+  <!-- 中隔板 -->
+  <rect x="47" y="84" width="66" height="6" rx="1.5" fill="url(#woodS)"/>
+  <rect x="47" y="84" width="66" height="2.8" fill="url(#woodTopS)"/>
+  <rect x="47" y="84" width="66" height=".9" fill="#FFFFFF" opacity=".4"/>
+  <!-- 隔板下的投影：让"板"脱离"背板"，是层次的关键 -->
+  <rect x="47" y="90" width="66" height="4" fill="#08291F" opacity=".2" filter="url(#soft2S)"/>
+
+  <!-- 上层三本书（中间留空位） -->
+  
+    <!-- 侧面（暗） -->
+    <path d="M65,46 L65,84 L63.7,84.52 L63.7,45.35 Z"
+          fill="url(#mintVS)" opacity=".55"/>
+    <!-- 顶面（最亮，要"露出来"才看得出厚度） -->
+    <polygon points="52,46 65,46 63.7,45.35 53.3,45.35" fill="url(#mintVS)"/>
+    <polygon points="52,46 65,46 63.7,45.35 53.3,45.35" fill="#FFFFFF" opacity=".55"/>
+    <polygon points="52,46 65,46 63.7,45.35 53.3,45.35" fill="none" stroke="#08291F" stroke-width=".5" opacity=".18"/>
+    <!-- 正面 -->
+    <rect x="52" y="46" width="13" height="38" fill="url(#mintVS)"/>
+    <!-- 书脊高光条 -->
+    <rect x="53.56" y="48" width="2.08" height="34" fill="#FFFFFF" opacity=".55" rx="1"/>
+    <rect x="62.66" y="48" width="1.56" height="34" fill="#08291F" opacity=".18" rx="1"/>
+    <!-- 底部接触阴影 -->
+    <rect x="52" y="81.4" width="13" height="2.6" fill="#08291F" opacity=".26" rx="1"/>
+  
+    <!-- 侧面（暗） -->
+    <path d="M77,50 L77,84 L75.9,84.44 L75.9,49.45 Z"
+          fill="url(#creamVS)" opacity=".55"/>
+    <!-- 顶面（最亮，要"露出来"才看得出厚度） -->
+    <polygon points="66,50 77,50 75.9,49.45 67.1,49.45" fill="url(#creamVS)"/>
+    <polygon points="66,50 77,50 75.9,49.45 67.1,49.45" fill="#FFFFFF" opacity=".55"/>
+    <polygon points="66,50 77,50 75.9,49.45 67.1,49.45" fill="none" stroke="#08291F" stroke-width=".5" opacity=".18"/>
+    <!-- 正面 -->
+    <rect x="66" y="50" width="11" height="34" fill="url(#creamVS)"/>
+    <!-- 书脊高光条 -->
+    <rect x="67.32" y="52" width="1.76" height="30" fill="#FFFFFF" opacity=".55" rx="1"/>
+    <rect x="75.02" y="52" width="1.3199999999999998" height="30" fill="#08291F" opacity=".18" rx="1"/>
+    <!-- 底部接触阴影 -->
+    <rect x="66" y="81.4" width="11" height="2.6" fill="#08291F" opacity=".26" rx="1"/>
+  <!-- 空位：凹槽，只有微弱的暗部与虚线轮廓 -->
+  <rect x="80" y="46" width="13" height="38" rx="1.5" fill="#08291F" opacity=".10"/>
+  <rect x="80" y="46" width="13" height="38" rx="1.5" stroke="#C43E2C" stroke-width="1.3"
+        stroke-dasharray="3.5 3.5" opacity=".62"/>
+  
+    <!-- 侧面（暗） -->
+    <path d="M108,49 L108,84 L106.8,84.48 L106.8,48.4 Z"
+          fill="url(#coralVS)" opacity=".55"/>
+    <!-- 顶面（最亮，要"露出来"才看得出厚度） -->
+    <polygon points="96,49 108,49 106.8,48.4 97.2,48.4" fill="url(#coralVS)"/>
+    <polygon points="96,49 108,49 106.8,48.4 97.2,48.4" fill="#FFFFFF" opacity=".55"/>
+    <polygon points="96,49 108,49 106.8,48.4 97.2,48.4" fill="none" stroke="#08291F" stroke-width=".5" opacity=".18"/>
+    <!-- 正面 -->
+    <rect x="96" y="49" width="12" height="35" fill="url(#coralVS)"/>
+    <!-- 书脊高光条 -->
+    <rect x="97.44" y="51" width="1.92" height="31" fill="#FFFFFF" opacity=".55" rx="1"/>
+    <rect x="105.84" y="51" width="1.44" height="31" fill="#08291F" opacity=".18" rx="1"/>
+    <!-- 底部接触阴影 -->
+    <rect x="96" y="81.4" width="12" height="2.6" fill="#08291F" opacity=".26" rx="1"/>
+
+  <!-- 下层两本平放 -->
+  
+    <!-- 顶面 -->
+    <polygon points="53,113 105,113 108.6,109.64 56.6,109.64"
+             fill="url(#creamVS)"/>
+    <!-- 正面 -->
+    <rect x="53" y="113" width="52" height="7" fill="url(#creamVS)"/>
+    <rect x="53" y="113" width="52" height="7" fill="#08291F" opacity=".12"/>
+    <!-- 右侧面 -->
+    <polygon points="105,113 108.6,109.64 108.6,116.64 105,120"
+             fill="#08291F" opacity=".3"/>
+    <!-- 书页线 -->
+    <path d="M59.24,115.45 H98.75999999999999
+             M59.24,117.62 H98.75999999999999"
+          stroke="#FFFFFF" stroke-width=".9" opacity=".38" stroke-linecap="round"/>
+  
+    <!-- 顶面 -->
+    <polygon points="55,102 99,102 102.15,99.06 58.15,99.06"
+             fill="url(#mintVS)"/>
+    <!-- 正面 -->
+    <rect x="55" y="102" width="44" height="6.5" fill="url(#mintVS)"/>
+    <rect x="55" y="102" width="44" height="6.5" fill="#08291F" opacity=".12"/>
+    <!-- 右侧面 -->
+    <polygon points="99,102 102.15,99.06 102.15,105.56 99,108.5"
+             fill="#08291F" opacity=".3"/>
+    <!-- 书页线 -->
+    <path d="M60.28,104.275 H93.72
+             M60.28,106.29 H93.72"
+          stroke="#FFFFFF" stroke-width=".9" opacity=".38" stroke-linecap="round"/>
+
+  <!-- 朱红小点：标"这里差一本" -->
+  <circle cx="86.5" cy="42" r="3.2" fill="#C43E2C"/>
+  <circle cx="85.4" cy="40.9" r="1" fill="#FFFFFF" opacity=".65"/>
+  
+</svg>

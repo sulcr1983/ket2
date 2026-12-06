@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" fill="none">
+<defs>
+  <linearGradient id="gt5" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#A7E3C6"/><stop offset="1" stop-color="#2C8265"/>
+  </linearGradient>
+  <linearGradient id="ct5" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#FDF3DE"/><stop offset="1" stop-color="#F0D6A4"/>
+  </linearGradient>
+  <linearGradient id="wt5" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#F5C86B"/><stop offset="1" stop-color="#D9B274"/>
+  </linearGradient>
+  <filter id="st5" x="-40%" y="-40%" width="180%" height="180%">
+    <feGaussianBlur stdDeviation="4"/>
+  </filter></defs>
+
+  <path d="M10 6h12v6a6 6 0 0 1-12 0z" fill="url(#wt5)"/>
+  <path d="M10 8H6.5a3.5 3.5 0 0 0 3.5 5.5M22 8h3.5A3.5 3.5 0 0 1 22 13.5" stroke="#D9B274" stroke-width="2" stroke-linecap="round"/>
+  <path d="M16 18v4" stroke="#D9B274" stroke-width="2.6" stroke-linecap="round"/>
+  <rect x="10" y="22" width="12" height="4" rx="2" fill="#1C644E"/>
+  <path d="M13 6.5h3v5" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" opacity=".6"/>
+
+</svg>

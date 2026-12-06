@@ -1,0 +1,44 @@
+{
+ "id": "cefr-b1-57-s1",
+ "title": "57 (B1)（1/2）",
+ "level": "B1",
+ "topic": "reference",
+ "words": 82,
+ "source": {
+  "name": "Cambridge English exams reading corpus (UniversalCEFR/cambridge_exams_en)",
+  "url": "https://huggingface.co/datasets/UniversalCEFR/cambridge_exams_en",
+  "license": "CC BY-NC-SA 4.0",
+  "attribution": "Xia, Kochmar & Briscoe (2016) Cambridge English Readability Dataset；上游版权归 Cambridge University Press & Assessment。个人自学自用，不对外分发。",
+  "adapted": "已切段改编（原长文按句界切为 60~90 词小段）",
+  "packId": "cefr-cambridge",
+  "exam": "B1 Preliminary (PET)",
+  "translation": "zh 为人工译文（14 篇官方样卷 + 334 篇开放语料，逐句翻译）"
+ },
+ "sentences": [
+  {
+   "i": 0,
+   "en": "The Skywalk The Grand Canyon in the United States was created by the River Colorado.",
+   "zh": "空中走廊：美国大峡谷由科罗拉多河冲刷而成。"
+  },
+  {
+   "i": 1,
+   "en": "People visit the Grand Canyon Park to go walking and running but mainly to look at the view.",
+   "zh": "人们去大峡谷公园散步、跑步，但主要是看风景。"
+  },
+  {
+   "i": 2,
+   "en": "It is a wonderful view made even better by the Skywalk.",
+   "zh": "有了空中走廊，这景色更加壮观。"
+  },
+  {
+   "i": 3,
+   "en": "The distance from the Skywalk to the bottom of the Grand Canyon is 1219 metres.",
+   "zh": "空中走廊距大峡谷谷底 1219 米。"
+  },
+  {
+   "i": 4,
+   "en": "It is a platform whose walls and floor are built of glass so that you can see the beautiful rocks of the canyon.",
+   "zh": "这是一个墙壁和地板都用玻璃建成的平台，让你能看到峡谷美丽的岩层。"
+  }
+ ]
+}

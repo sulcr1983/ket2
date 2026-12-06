@@ -1,0 +1,39 @@
+{
+ "id": "cefr-b1-35-s1",
+ "title": "35 (B1)（1/3）",
+ "level": "B1",
+ "topic": "reference",
+ "words": 84,
+ "source": {
+  "name": "Cambridge English exams reading corpus (UniversalCEFR/cambridge_exams_en)",
+  "url": "https://huggingface.co/datasets/UniversalCEFR/cambridge_exams_en",
+  "license": "CC BY-NC-SA 4.0",
+  "attribution": "Xia, Kochmar & Briscoe (2016) Cambridge English Readability Dataset；上游版权归 Cambridge University Press & Assessment。个人自学自用，不对外分发。",
+  "adapted": "已切段改编（原长文按句界切为 60~90 词小段）",
+  "packId": "cefr-cambridge",
+  "exam": "B1 Preliminary (PET)",
+  "translation": "zh 为人工译文（14 篇官方样卷 + 334 篇开放语料，逐句翻译）"
+ },
+ "sentences": [
+  {
+   "i": 0,
+   "en": "Little Chefs For one group of children aged between ten and fifteen, Saturdays are spent learning the art of serious cooking.",
+   "zh": "小小厨师：对一群十到十五岁的孩子来说，周六是用来学正经烹饪手艺的。"
+  },
+  {
+   "i": 1,
+   "en": "Their weekly lessons in small classes are so popular that there is a waiting list of 30 children who want to do the course.",
+   "zh": "他们的小班周课太受欢迎，还有三十个孩子排队等着上。"
+  },
+  {
+   "i": 2,
+   "en": "Parents pay PS280 for the course where their children can have fun and learn how to make good food.",
+   "zh": "家长为课程支付 280 英镑，孩子既能玩得开心，又能学会做好吃的。"
+  },
+  {
+   "i": 3,
+   "en": "Class member Bill, aged ten, says, I love my mum's cooking and now I can do it better than her.",
+   "zh": "十岁的学员比尔说：“我喜欢妈妈做的饭，现在我能做得比她还好。”"
+  }
+ ]
+}

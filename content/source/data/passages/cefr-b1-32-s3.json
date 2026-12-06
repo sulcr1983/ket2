@@ -1,0 +1,49 @@
+{
+ "id": "cefr-b1-32-s3",
+ "title": "32 (B1)（3/4）",
+ "level": "B1",
+ "topic": "reference",
+ "words": 76,
+ "source": {
+  "name": "Cambridge English exams reading corpus (UniversalCEFR/cambridge_exams_en)",
+  "url": "https://huggingface.co/datasets/UniversalCEFR/cambridge_exams_en",
+  "license": "CC BY-NC-SA 4.0",
+  "attribution": "Xia, Kochmar & Briscoe (2016) Cambridge English Readability Dataset；上游版权归 Cambridge University Press & Assessment。个人自学自用，不对外分发。",
+  "adapted": "已切段改编（原长文按句界切为 60~90 词小段）",
+  "packId": "cefr-cambridge",
+  "exam": "B1 Preliminary (PET)",
+  "translation": "zh 为人工译文（14 篇官方样卷 + 334 篇开放语料，逐句翻译）"
+ },
+ "sentences": [
+  {
+   "i": 0,
+   "en": "We only had a car and a very small caravan to sleep in, and we were leaving behind our lovely house.",
+   "zh": "我们只有一辆车和一辆很小的旅行拖车可以睡，还要丢下我们漂亮的房子。"
+  },
+  {
+   "i": 1,
+   "en": "The only thing Gareth missed was his long, hot baths.",
+   "zh": "加雷思唯一想念的是他长长的热水澡。"
+  },
+  {
+   "i": 2,
+   "en": "People ask about my education,' says Gareth, 'but from the beginning, wherever we go, someone has always come to teach me.",
+   "zh": "“人们会问我的学业，”加雷思说，“但从一开始，不管我们到哪里，总有人来教我。"
+  },
+  {
+   "i": 3,
+   "en": "I follow the same books as everyone back at school and I've got a computer.",
+   "zh": "我用的是和学校一样的课本，我还有一台电脑。"
+  },
+  {
+   "i": 4,
+   "en": "I've never fallen behind my classmates.",
+   "zh": "我从没落下过功课。”"
+  },
+  {
+   "i": 5,
+   "en": "And the future?",
+   "zh": "那将来呢？"
+  }
+ ]
+}

@@ -1,0 +1,64 @@
+{
+ "id": "cefr-a2-9-s1",
+ "title": "9 (A2)（1/2）",
+ "level": "A2",
+ "topic": "reference",
+ "words": 82,
+ "source": {
+  "name": "Cambridge English exams reading corpus (UniversalCEFR/cambridge_exams_en)",
+  "url": "https://huggingface.co/datasets/UniversalCEFR/cambridge_exams_en",
+  "license": "CC BY-NC-SA 4.0",
+  "attribution": "Xia, Kochmar & Briscoe (2016) Cambridge English Readability Dataset；上游版权归 Cambridge University Press & Assessment。个人自学自用，不对外分发。",
+  "adapted": "已切段改编（原长文按句界切为 60~90 词小段）",
+  "packId": "cefr-cambridge",
+  "exam": "A2 Key (KET)",
+  "translation": "zh 为人工译文（14 篇官方样卷 + 334 篇开放语料，逐句翻译）"
+ },
+ "sentences": [
+  {
+   "i": 0,
+   "en": "17 Green Street Camden London 29th August 2002 Dear John, Thank you for helping me with my English.",
+   "zh": "伦敦卡姆登格林街 17 号　2002 年 8 月 29 日　亲爱的约翰：谢谢你帮我学英语。"
+  },
+  {
+   "i": 1,
+   "en": "You are a very good teacher.",
+   "zh": "你是一位很好的老师。"
+  },
+  {
+   "i": 2,
+   "en": "I enjoyed my stay in Cambridge.",
+   "zh": "我在剑桥过得很愉快。"
+  },
+  {
+   "i": 3,
+   "en": "Now I am staying at my brother's flat.",
+   "zh": "现在我住在哥哥的公寓里。"
+  },
+  {
+   "i": 4,
+   "en": "He is studying to be a doctor.",
+   "zh": "他在学医。"
+  },
+  {
+   "i": 5,
+   "en": "I will stay with him for two weeks and then go home to Greece.",
+   "zh": "我会和他住两周，然后回希腊。"
+  },
+  {
+   "i": 6,
+   "en": "I like London very much.",
+   "zh": "我很喜欢伦敦。"
+  },
+  {
+   "i": 7,
+   "en": "We travelled to Regents Park by bus yesterday.",
+   "zh": "昨天我们坐公交车去了摄政公园。"
+  },
+  {
+   "i": 8,
+   "en": "It was very sunny and we had a good time.",
+   "zh": "天气很好，我们玩得很开心。"
+  }
+ ]
+}

@@ -1,0 +1,54 @@
+{
+ "id": "cefr-a2-30-s1",
+ "title": "30 (A2)",
+ "level": "A2",
+ "topic": "reference",
+ "words": 87,
+ "source": {
+  "name": "Cambridge English exams reading corpus (UniversalCEFR/cambridge_exams_en)",
+  "url": "https://huggingface.co/datasets/UniversalCEFR/cambridge_exams_en",
+  "license": "CC BY-NC-SA 4.0",
+  "attribution": "Xia, Kochmar & Briscoe (2016) Cambridge English Readability Dataset；上游版权归 Cambridge University Press & Assessment。个人自学自用，不对外分发。",
+  "adapted": "已切段改编（原长文按句界切为 60~90 词小段）",
+  "packId": "cefr-cambridge",
+  "exam": "A2 Key (KET)",
+  "translation": "zh 为人工译文（14 篇官方样卷 + 334 篇开放语料，逐句翻译）"
+ },
+ "sentences": [
+  {
+   "i": 0,
+   "en": "TO ALL STUDENTS: Would you like to come on a camping trip this weekend?",
+   "zh": "致全体学生：这个周末想一起去露营吗？"
+  },
+  {
+   "i": 1,
+   "en": "We are going to go to the forest in the school bus and we will stay at a camp-site from Friday to Sunday.",
+   "zh": "我们会坐校车去森林，从周五到周日住在营地。"
+  },
+  {
+   "i": 2,
+   "en": "It has hot showers and a small shop and you can rent bicycles there.",
+   "zh": "那里有热水淋浴和一个小商店，还可以租自行车。"
+  },
+  {
+   "i": 3,
+   "en": "The trip costs PS25.",
+   "zh": "这次活动费用 25 英镑。"
+  },
+  {
+   "i": 4,
+   "en": "It is very cold there at night, so you should take warm clothes and you will need to wear strong shoes.",
+   "zh": "夜里很冷，所以你要带保暖的衣服，还要穿结实的鞋。"
+  },
+  {
+   "i": 5,
+   "en": "If you want yo come, tell me today.",
+   "zh": "如果你想来，今天就告诉我。"
+  },
+  {
+   "i": 6,
+   "en": "Ahmed, Student Secretary.",
+   "zh": "学生秘书　艾哈迈德"
+  }
+ ]
+}

@@ -1,0 +1,34 @@
+{
+ "id": "cefr-b1-4-s4",
+ "title": "4 (B1)（4/6）",
+ "level": "B1",
+ "topic": "reference",
+ "words": 71,
+ "source": {
+  "name": "Cambridge English exams reading corpus (UniversalCEFR/cambridge_exams_en)",
+  "url": "https://huggingface.co/datasets/UniversalCEFR/cambridge_exams_en",
+  "license": "CC BY-NC-SA 4.0",
+  "attribution": "Xia, Kochmar & Briscoe (2016) Cambridge English Readability Dataset；上游版权归 Cambridge University Press & Assessment。个人自学自用，不对外分发。",
+  "adapted": "已切段改编（原长文按句界切为 60~90 词小段）",
+  "packId": "cefr-cambridge",
+  "exam": "B1 Preliminary (PET)",
+  "translation": "zh 为人工译文（14 篇官方样卷 + 334 篇开放语料，逐句翻译）"
+ },
+ "sentences": [
+  {
+   "i": 0,
+   "en": "Depending on the depth of the river at the time, you may be able to continue by a smaller boat to the Spanish frontier at Barca d'Alva.",
+   "zh": "视当时河水深浅，你可能换乘小船继续前往西班牙边境的巴尔卡达尔瓦。"
+  },
+  {
+   "i": 1,
+   "en": "The return journey to Tua is by coach and there is much to see along the way.",
+   "zh": "回图阿的路程坐大巴，沿途有很多可看之处。"
+  },
+  {
+   "i": 2,
+   "en": "Day 6 In the morning you will drive to Sao Joao da Pesqueira for one of the most wonderful views in the whole of the Douro valley.",
+   "zh": "第 6 天：上午驱车前往圣若昂达佩斯凯拉，欣赏整个杜罗河谷最壮丽的景色之一。"
+  }
+ ]
+}

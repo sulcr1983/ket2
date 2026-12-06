@@ -1,0 +1,44 @@
+{
+ "id": "cefr-b1-14-s2",
+ "title": "14 (B1)（2/3）",
+ "level": "B1",
+ "topic": "reference",
+ "words": 58,
+ "source": {
+  "name": "Cambridge English exams reading corpus (UniversalCEFR/cambridge_exams_en)",
+  "url": "https://huggingface.co/datasets/UniversalCEFR/cambridge_exams_en",
+  "license": "CC BY-NC-SA 4.0",
+  "attribution": "Xia, Kochmar & Briscoe (2016) Cambridge English Readability Dataset；上游版权归 Cambridge University Press & Assessment。个人自学自用，不对外分发。",
+  "adapted": "已切段改编（原长文按句界切为 60~90 词小段）",
+  "packId": "cefr-cambridge",
+  "exam": "B1 Preliminary (PET)",
+  "translation": "zh 为人工译文（14 篇官方样卷 + 334 篇开放语料，逐句翻译）"
+ },
+ "sentences": [
+  {
+   "i": 0,
+   "en": "Each group has about a dozen pupils and each lesson lasts an hour, once a fortnight.",
+   "zh": "每组大约十几个学生，每两周一次课，每次一小时。"
+  },
+  {
+   "i": 1,
+   "en": "In addition, each pupil has one individual lesson a week with her.",
+   "zh": "此外，每个学生每周还和她单独上一节课。"
+  },
+  {
+   "i": 2,
+   "en": "Parents also have to attend the classes.",
+   "zh": "家长也必须来上课。"
+  },
+  {
+   "i": 3,
+   "en": "It is important that the parents take an active interest in the lessons.",
+   "zh": "家长对课程保持积极的兴趣很重要。"
+  },
+  {
+   "i": 4,
+   "en": "From the earliest lessons pupils learn to play by ear.",
+   "zh": "从最早的课开始，学生就学着凭耳朵演奏。"
+  }
+ ]
+}

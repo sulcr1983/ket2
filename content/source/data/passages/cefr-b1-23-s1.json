@@ -1,0 +1,44 @@
+{
+ "id": "cefr-b1-23-s1",
+ "title": "23 (B1)（1/3）",
+ "level": "B1",
+ "topic": "reference",
+ "words": 83,
+ "source": {
+  "name": "Cambridge English exams reading corpus (UniversalCEFR/cambridge_exams_en)",
+  "url": "https://huggingface.co/datasets/UniversalCEFR/cambridge_exams_en",
+  "license": "CC BY-NC-SA 4.0",
+  "attribution": "Xia, Kochmar & Briscoe (2016) Cambridge English Readability Dataset；上游版权归 Cambridge University Press & Assessment。个人自学自用，不对外分发。",
+  "adapted": "已切段改编（原长文按句界切为 60~90 词小段）",
+  "packId": "cefr-cambridge",
+  "exam": "B1 Preliminary (PET)",
+  "translation": "zh 为人工译文（14 篇官方样卷 + 334 篇开放语料，逐句翻译）"
+ },
+ "sentences": [
+  {
+   "i": 0,
+   "en": "Letter to the Newport Evening News On Saturday afternoon I left my handbag on the bus.",
+   "zh": "致《纽波特晚报》的信：周六下午我把手提包落在了公交车上。"
+  },
+  {
+   "i": 1,
+   "en": "In it were my cheque book, address book and my purse, which contained about PS50 in cash and some credit cards.",
+   "zh": "里面有支票簿、通讯录和钱包，钱包里大约有 50 英镑现金和几张信用卡。"
+  },
+  {
+   "i": 2,
+   "en": "When I realised what I had done, it was too late.",
+   "zh": "等我意识到时已经太晚了。"
+  },
+  {
+   "i": 3,
+   "en": "I didn't know what to do: I'm 72 years old, I was a long way from home, and I was quite worried.",
+   "zh": "我不知道该怎么办：我 72 岁，离家很远，非常着急。"
+  },
+  {
+   "i": 4,
+   "en": "In fact, I stood by the side of the road and just cried.",
+   "zh": "事实上，我站在路边哭了起来。"
+  }
+ ]
+}

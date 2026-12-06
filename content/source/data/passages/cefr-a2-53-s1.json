@@ -1,0 +1,39 @@
+{
+ "id": "cefr-a2-53-s1",
+ "title": "53 (A2)（1/2）",
+ "level": "A2",
+ "topic": "reference",
+ "words": 79,
+ "source": {
+  "name": "Cambridge English exams reading corpus (UniversalCEFR/cambridge_exams_en)",
+  "url": "https://huggingface.co/datasets/UniversalCEFR/cambridge_exams_en",
+  "license": "CC BY-NC-SA 4.0",
+  "attribution": "Xia, Kochmar & Briscoe (2016) Cambridge English Readability Dataset；上游版权归 Cambridge University Press & Assessment。个人自学自用，不对外分发。",
+  "adapted": "已切段改编（原长文按句界切为 60~90 词小段）",
+  "packId": "cefr-cambridge",
+  "exam": "A2 Key (KET)",
+  "translation": "zh 为人工译文（14 篇官方样卷 + 334 篇开放语料，逐句翻译）"
+ },
+ "sentences": [
+  {
+   "i": 0,
+   "en": "The history of horse racing From the first history books ever written, it is clear that horse racing has always been an important sport.",
+   "zh": "赛马史：从最早的史书就能看出，赛马一直是一项重要的运动。"
+  },
+  {
+   "i": 1,
+   "en": "It started in Central Asia about 4,500 years ago and was a favourite sport in both Greek and Roman times.",
+   "zh": "它大约四千五百年前始于中亚，在希腊和罗马时代都是很受欢迎的运动。"
+  },
+  {
+   "i": 2,
+   "en": "Modern horse racing began when Arab horses were brought to Europe in the 12th century.",
+   "zh": "十二世纪阿拉伯马被带到欧洲后，现代赛马开始了。"
+  },
+  {
+   "i": 3,
+   "en": "At first, races were long and between just two horses, but at the beginning of the 18th century this changed.",
+   "zh": "起初比赛距离很长，而且只有两匹马，但十八世纪初发生了变化。"
+  }
+ ]
+}

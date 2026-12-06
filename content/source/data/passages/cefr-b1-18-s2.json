@@ -1,0 +1,44 @@
+{
+ "id": "cefr-b1-18-s2",
+ "title": "18 (B1)（2/2）",
+ "level": "B1",
+ "topic": "reference",
+ "words": 71,
+ "source": {
+  "name": "Cambridge English exams reading corpus (UniversalCEFR/cambridge_exams_en)",
+  "url": "https://huggingface.co/datasets/UniversalCEFR/cambridge_exams_en",
+  "license": "CC BY-NC-SA 4.0",
+  "attribution": "Xia, Kochmar & Briscoe (2016) Cambridge English Readability Dataset；上游版权归 Cambridge University Press & Assessment。个人自学自用，不对外分发。",
+  "adapted": "已切段改编（原长文按句界切为 60~90 词小段）",
+  "packId": "cefr-cambridge",
+  "exam": "B1 Preliminary (PET)",
+  "translation": "zh 为人工译文（14 篇官方样卷 + 334 篇开放语料，逐句翻译）"
+ },
+ "sentences": [
+  {
+   "i": 0,
+   "en": "It was getting late, so he took Bo home for the night and next morning delivered her to an animal hospital.",
+   "zh": "天越来越晚，他先把波带回家过夜，第二天早上送到动物医院。"
+  },
+  {
+   "i": 1,
+   "en": "The cat's owner had done some detective work too.",
+   "zh": "猫的主人也做了些侦探工作。"
+  },
+  {
+   "i": 2,
+   "en": "After searching everywhere for the cat, he suddenly remembered the furniture van which had made a delivery to a neighbour.",
+   "zh": "他到处找猫之后，忽然想起那辆给邻居送货的家具车。"
+  },
+  {
+   "i": 3,
+   "en": "Fortunately, he remembered the name of the company.",
+   "zh": "幸好他记得公司名字。"
+  },
+  {
+   "i": 4,
+   "en": "He called their office and in a short time Bo was returned safely.",
+   "zh": "他打给公司办公室，不久波就平安回来了。"
+  }
+ ]
+}

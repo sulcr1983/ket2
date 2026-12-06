@@ -1,0 +1,69 @@
+{
+ "id": "cefr-a2-48-s1",
+ "title": "48 (A2)",
+ "level": "A2",
+ "topic": "reference",
+ "words": 90,
+ "source": {
+  "name": "Cambridge English exams reading corpus (UniversalCEFR/cambridge_exams_en)",
+  "url": "https://huggingface.co/datasets/UniversalCEFR/cambridge_exams_en",
+  "license": "CC BY-NC-SA 4.0",
+  "attribution": "Xia, Kochmar & Briscoe (2016) Cambridge English Readability Dataset；上游版权归 Cambridge University Press & Assessment。个人自学自用，不对外分发。",
+  "adapted": "已切段改编（原长文按句界切为 60~90 词小段）",
+  "packId": "cefr-cambridge",
+  "exam": "A2 Key (KET)",
+  "translation": "zh 为人工译文（14 篇官方样卷 + 334 篇开放语料，逐句翻译）"
+ },
+ "sentences": [
+  {
+   "i": 0,
+   "en": "Dear Jeff, I'm having a good holiday in Australia.",
+   "zh": "亲爱的杰夫：我在澳大利亚度假，过得很好。"
+  },
+  {
+   "i": 1,
+   "en": "When we arrived two weeks ago the weather was bad and it was cold.",
+   "zh": "两周前我们到的时候天气不好，很冷。"
+  },
+  {
+   "i": 2,
+   "en": "Now the weather is better and we go to the beach every day.",
+   "zh": "现在天气好多了，我们每天都去海滩。"
+  },
+  {
+   "i": 3,
+   "en": "This week we are staying in Sydney but next week we went to the Great Barrier Reef.",
+   "zh": "这周我们待在悉尼，下周我们去了大堡礁。"
+  },
+  {
+   "i": 4,
+   "en": "Because the water was so warm, I loved swimming there.",
+   "zh": "水很暖，我很喜欢在那里游泳。"
+  },
+  {
+   "i": 5,
+   "en": "The fish were all different here: red, yellow, purple!",
+   "zh": "这里的鱼各不相同：红的、黄的、紫的！"
+  },
+  {
+   "i": 6,
+   "en": "Australia is very beautiful.",
+   "zh": "澳大利亚非常美。"
+  },
+  {
+   "i": 7,
+   "en": "We don't want to come home!",
+   "zh": "我们都不想回家了！"
+  },
+  {
+   "i": 8,
+   "en": "See you at the end of September.",
+   "zh": "九月底见。"
+  },
+  {
+   "i": 9,
+   "en": "Sue.",
+   "zh": "苏。"
+  }
+ ]
+}

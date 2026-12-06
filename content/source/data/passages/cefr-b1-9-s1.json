@@ -1,0 +1,44 @@
+{
+ "id": "cefr-b1-9-s1",
+ "title": "9 (B1)（1/2）",
+ "level": "B1",
+ "topic": "reference",
+ "words": 74,
+ "source": {
+  "name": "Cambridge English exams reading corpus (UniversalCEFR/cambridge_exams_en)",
+  "url": "https://huggingface.co/datasets/UniversalCEFR/cambridge_exams_en",
+  "license": "CC BY-NC-SA 4.0",
+  "attribution": "Xia, Kochmar & Briscoe (2016) Cambridge English Readability Dataset；上游版权归 Cambridge University Press & Assessment。个人自学自用，不对外分发。",
+  "adapted": "已切段改编（原长文按句界切为 60~90 词小段）",
+  "packId": "cefr-cambridge",
+  "exam": "B1 Preliminary (PET)",
+  "translation": "zh 为人工译文（14 篇官方样卷 + 334 篇开放语料，逐句翻译）"
+ },
+ "sentences": [
+  {
+   "i": 0,
+   "en": "THE ROCKIES The Rocky Mountains run almost the length of North America.",
+   "zh": "落基山脉：落基山脉几乎纵贯北美。"
+  },
+  {
+   "i": 1,
+   "en": "They start in the North-west, but lie only a few hundred miles from the centre in more southern areas.",
+   "zh": "它起于西北部，但在更南的地区离中部也只有几百英里。"
+  },
+  {
+   "i": 2,
+   "en": "Although the Rockies are smaller than the Alps, they are no less wonderful.",
+   "zh": "虽然落基山比阿尔卑斯山小，但同样壮丽。"
+  },
+  {
+   "i": 3,
+   "en": "There are many roads across the Rockies, but the best way to see them is to travel by train.",
+   "zh": "穿越落基山的公路很多，但最好的观赏方式是坐火车。"
+  },
+  {
+   "i": 4,
+   "en": "You start from Vancouver, the most attractive of Canada's big cities.",
+   "zh": "你从温哥华出发，那是加拿大大城市中最迷人的一座。"
+  }
+ ]
+}

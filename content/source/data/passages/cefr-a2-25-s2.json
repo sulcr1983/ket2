@@ -1,0 +1,49 @@
+{
+ "id": "cefr-a2-25-s2",
+ "title": "25 (A2)（2/3）",
+ "level": "A2",
+ "topic": "reference",
+ "words": 73,
+ "source": {
+  "name": "Cambridge English exams reading corpus (UniversalCEFR/cambridge_exams_en)",
+  "url": "https://huggingface.co/datasets/UniversalCEFR/cambridge_exams_en",
+  "license": "CC BY-NC-SA 4.0",
+  "attribution": "Xia, Kochmar & Briscoe (2016) Cambridge English Readability Dataset；上游版权归 Cambridge University Press & Assessment。个人自学自用，不对外分发。",
+  "adapted": "已切段改编（原长文按句界切为 60~90 词小段）",
+  "packId": "cefr-cambridge",
+  "exam": "A2 Key (KET)",
+  "translation": "zh 为人工译文（14 篇官方样卷 + 334 篇开放语料，逐句翻译）"
+ },
+ "sentences": [
+  {
+   "i": 0,
+   "en": "He liked doing this so much that he decided not to buy lots of clothes and CDs;",
+   "zh": "他太喜欢这样了，于是决定不买那么多衣服和 CD；"
+  },
+  {
+   "i": 1,
+   "en": "instead, he used his money to visit France and eat in good restaurants.",
+   "zh": "而是把钱用在去法国、在好餐厅吃饭上。"
+  },
+  {
+   "i": 2,
+   "en": "He also bought a lot of French and English cookbooks - he says he has more than two hundred and fifty!",
+   "zh": "他还买了很多法文和英文食谱——他说自己有两百五十多本！"
+  },
+  {
+   "i": 3,
+   "en": "So why did he decide to open a restaurant?",
+   "zh": "那他为什么决定开餐厅呢？"
+  },
+  {
+   "i": 4,
+   "en": "Simply because he loves cooking.",
+   "zh": "只因为他热爱烹饪。"
+  },
+  {
+   "i": 5,
+   "en": "Has it been an easy thing to do?",
+   "zh": "这件事做起来容易吗？"
+  }
+ ]
+}

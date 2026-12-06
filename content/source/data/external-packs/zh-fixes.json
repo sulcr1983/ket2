@@ -1,0 +1,107 @@
+{
+  "note": "2026-12-06 代理发现：讲义源数据 zh 与词条错位；合并完成后用 apply-zh-fixes 修正包与池。",
+  "fixes": {
+    "world_famous": {
+      "zh": "世界闻名的",
+      "was": "生活、居住"
+    },
+    "each_one": {
+      "zh": "每一个",
+      "was": "团队"
+    },
+    "is_open_to": {
+      "zh": "对……开放；欢迎",
+      "was": "小组"
+    },
+    "share_with": {
+      "zh": "与……分享",
+      "was": "写（write的过去式）"
+    },
+    "stay_fit": {
+      "zh": "保持健康",
+      "was": "使用",
+      "senses": [
+        {
+          "zh": "保持健康",
+          "kid": "靠运动让身体一直健康有劲。",
+          "ex": {
+            "en": "Swimming twice a week helps me stay fit.",
+            "zh": "每周游两次泳让我保持健康。"
+          }
+        }
+      ]
+    },
+    "scary": {
+      "zh": "吓人的",
+      "was": "容易受惊的",
+      "sense": {
+        "zh": "吓人的",
+        "kid": "让人害怕、不敢靠近的。"
+      }
+    },
+    "kind": {
+      "zh": "adj. 友善的；n. 种类",
+      "was": "n. 种类、性质、方式",
+      "senses": [
+        {
+          "pos": "adj.",
+          "zh": "友善的；好心的",
+          "kid": "待人好、愿意帮忙的。",
+          "ex": {
+            "en": "My kind neighbour feeds the cats.",
+            "zh": "我那位好心的邻居常喂这些猫。"
+          }
+        },
+        {
+          "pos": "n.",
+          "zh": "种类",
+          "kid": "哪一种东西，比如这种动物、那种颜色。"
+        }
+      ]
+    },
+    "cola": {
+      "zh": "可乐",
+      "was": "结肠",
+      "senses": [
+        {
+          "zh": "可乐",
+          "kid": "甜甜的、会冒泡的饮料，像汽水。",
+          "ex": {
+            "en": "Too much cola is bad for your teeth.",
+            "zh": "喝太多可乐对牙齿不好。"
+          }
+        }
+      ]
+    },
+    "hoodie": {
+      "zh": "连帽衫",
+      "was": "有冠乌鸦",
+      "senses": [
+        {
+          "pos": "n.",
+          "zh": "连帽衫",
+          "kid": "带帽子的上衣，天冷时把帽子戴上。",
+          "ex": {
+            "en": "He zipped up his hoodie before going outside.",
+            "zh": "他拉上连帽衫的拉链才出门。"
+          }
+        }
+      ]
+    },
+    "id": {
+      "zh": "身份证；身份",
+      "was": "遗传素质",
+      "senses": [
+        {
+          "pos": "n.",
+          "zh": "身份证；身份",
+          "kid": "证明你是谁的小卡片，比如学生证、身份证。",
+          "ex": {
+            "en": "Show your ID card at the front desk.",
+            "zh": "在前台出示你的身份证。"
+          }
+        }
+      ]
+    }
+  }
+}

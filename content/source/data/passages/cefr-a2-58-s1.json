@@ -1,0 +1,39 @@
+{
+ "id": "cefr-a2-58-s1",
+ "title": "58 (A2)（1/3）",
+ "level": "A2",
+ "topic": "reference",
+ "words": 74,
+ "source": {
+  "name": "Cambridge English exams reading corpus (UniversalCEFR/cambridge_exams_en)",
+  "url": "https://huggingface.co/datasets/UniversalCEFR/cambridge_exams_en",
+  "license": "CC BY-NC-SA 4.0",
+  "attribution": "Xia, Kochmar & Briscoe (2016) Cambridge English Readability Dataset；上游版权归 Cambridge University Press & Assessment。个人自学自用，不对外分发。",
+  "adapted": "已切段改编（原长文按句界切为 60~90 词小段）",
+  "packId": "cefr-cambridge",
+  "exam": "A2 Key (KET)",
+  "translation": "zh 为人工译文（14 篇官方样卷 + 334 篇开放语料，逐句翻译）"
+ },
+ "sentences": [
+  {
+   "i": 0,
+   "en": "Bollywood Bollywood', which is the name of the film industry in Mumbai, India, makes almost 1,000 films a year.",
+   "zh": "宝莱坞：宝莱坞是印度孟买电影业的名称，一年拍近一千部电影。"
+  },
+  {
+   "i": 1,
+   "en": "Since making its first film in 1913, Bollywood has made over 29,000 films.",
+   "zh": "自 1913 年拍出第一部影片以来，宝莱坞已制作了三万多部电影。"
+  },
+  {
+   "i": 2,
+   "en": "This is a much higher number than the USA and means it is the biggest film industry in the world.",
+   "zh": "这个数字远高于美国，意味着它是世界上最大的电影产业。"
+  },
+  {
+   "i": 3,
+   "en": "Most Indians like watching films better than any other free-time activity and ten million of them go to the cinema every day.",
+   "zh": "多数印度人最喜欢把看电影当作休闲活动，每天有一千万人去影院。"
+  }
+ ]
+}

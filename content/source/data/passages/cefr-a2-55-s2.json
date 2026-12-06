@@ -1,0 +1,49 @@
+{
+ "id": "cefr-a2-55-s2",
+ "title": "55 (A2)（2/3）",
+ "level": "A2",
+ "topic": "reference",
+ "words": 77,
+ "source": {
+  "name": "Cambridge English exams reading corpus (UniversalCEFR/cambridge_exams_en)",
+  "url": "https://huggingface.co/datasets/UniversalCEFR/cambridge_exams_en",
+  "license": "CC BY-NC-SA 4.0",
+  "attribution": "Xia, Kochmar & Briscoe (2016) Cambridge English Readability Dataset；上游版权归 Cambridge University Press & Assessment。个人自学自用，不对外分发。",
+  "adapted": "已切段改编（原长文按句界切为 60~90 词小段）",
+  "packId": "cefr-cambridge",
+  "exam": "A2 Key (KET)",
+  "translation": "zh 为人工译文（14 篇官方样卷 + 334 篇开放语料，逐句翻译）"
+ },
+ "sentences": [
+  {
+   "i": 0,
+   "en": "They bring the cameras and other filming equipment needed to make the programme.",
+   "zh": "他们带着摄像机和拍摄节目所需的其他设备。"
+  },
+  {
+   "i": 1,
+   "en": "Nick doesn't take a lot of things for himself, just a few shirts and trousers, but he always makes sure he has some books in his suitcase.",
+   "zh": "尼克自己的东西不多，只带几件衬衫和裤子，但他总会在行李箱里放几本书。"
+  },
+  {
+   "i": 2,
+   "en": "Nick's wife, Helen, doesn't mind him travelling for his work.",
+   "zh": "尼克的妻子海伦不介意他因工作出行。"
+  },
+  {
+   "i": 3,
+   "en": "She has a lot of friends and keeps busy.",
+   "zh": "她朋友很多，也一直很忙。"
+  },
+  {
+   "i": 4,
+   "en": "When he gets back, she likes to listen to all his travel stories.",
+   "zh": "他回来时，她喜欢听他讲旅途中的故事。"
+  },
+  {
+   "i": 5,
+   "en": "But sometimes there are problems.",
+   "zh": "但有时也会出问题。"
+  }
+ ]
+}

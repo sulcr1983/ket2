@@ -1,0 +1,54 @@
+{
+ "id": "cefr-b1-10-s1",
+ "title": "10 (B1)（1/6）",
+ "level": "B1",
+ "topic": "reference",
+ "words": 82,
+ "source": {
+  "name": "Cambridge English exams reading corpus (UniversalCEFR/cambridge_exams_en)",
+  "url": "https://huggingface.co/datasets/UniversalCEFR/cambridge_exams_en",
+  "license": "CC BY-NC-SA 4.0",
+  "attribution": "Xia, Kochmar & Briscoe (2016) Cambridge English Readability Dataset；上游版权归 Cambridge University Press & Assessment。个人自学自用，不对外分发。",
+  "adapted": "已切段改编（原长文按句界切为 60~90 词小段）",
+  "packId": "cefr-cambridge",
+  "exam": "B1 Preliminary (PET)",
+  "translation": "zh 为人工译文（14 篇官方样卷 + 334 篇开放语料，逐句翻译）"
+ },
+ "sentences": [
+  {
+   "i": 0,
+   "en": "NENE VALLEY RAILWAY About the Railway The twelve kilometre-long Nene Valley Railway passes through the lovely Nene Park, from an Eastern terminus at Peterborough to the Railway's headquarters at Wansford (next to the Al main road).",
+   "zh": "内恩谷铁路：关于铁路　十二公里长的内恩谷铁路穿过美丽的内恩公园，东端终点在彼得伯勒，西端总部在万斯福德（紧邻 A1 公路）。"
+  },
+  {
+   "i": 1,
+   "en": "A two-kilometre extension of the Railway takes passengers through Wansford Tunnel to the quiet beauty of Yarwell, the present Western end of the line.",
+   "zh": "铁路另有一段两公里的延长线，载乘客穿过万斯福德隧道，抵达宁静优美的亚维尔，这里是线路目前的西端。"
+  },
+  {
+   "i": 2,
+   "en": "Fares: adult.",
+   "zh": "票价：成人。"
+  },
+  {
+   "i": 3,
+   "en": "00, child.",
+   "zh": "00，儿童。"
+  },
+  {
+   "i": 4,
+   "en": "00, Family Fare (up to 2 adults and 3 children).",
+   "zh": "00，家庭票（最多 2 名成人加 3 名儿童）。"
+  },
+  {
+   "i": 5,
+   "en": "00.",
+   "zh": "00。"
+  },
+  {
+   "i": 6,
+   "en": "Special prices may apply on public holidays.",
+   "zh": "公共假日可能有特殊票价。"
+  }
+ ]
+}

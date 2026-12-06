@@ -1,0 +1,49 @@
+{
+ "id": "cefr-b1-5-s2",
+ "title": "5 (B1)（2/3）",
+ "level": "B1",
+ "topic": "reference",
+ "words": 83,
+ "source": {
+  "name": "Cambridge English exams reading corpus (UniversalCEFR/cambridge_exams_en)",
+  "url": "https://huggingface.co/datasets/UniversalCEFR/cambridge_exams_en",
+  "license": "CC BY-NC-SA 4.0",
+  "attribution": "Xia, Kochmar & Briscoe (2016) Cambridge English Readability Dataset；上游版权归 Cambridge University Press & Assessment。个人自学自用，不对外分发。",
+  "adapted": "已切段改编（原长文按句界切为 60~90 词小段）",
+  "packId": "cefr-cambridge",
+  "exam": "B1 Preliminary (PET)",
+  "translation": "zh 为人工译文（14 篇官方样卷 + 334 篇开放语料，逐句翻译）"
+ },
+ "sentences": [
+  {
+   "i": 0,
+   "en": "So every time you either turn the wheel, touch the brakes or increase your speed, you must be as gentle and slow as possible.",
+   "zh": "所以每次转方向盘、踩刹车或加速，都要尽可能轻柔缓慢。"
+  },
+  {
+   "i": 1,
+   "en": "Imagine you are driving with a full cup of hot coffee on the seat next to you.",
+   "zh": "想象你旁边座位上放着一杯满满的热咖啡。"
+  },
+  {
+   "i": 2,
+   "en": "Drive so that you wouldn't spill it.",
+   "zh": "开到不会洒出来的程度。"
+  },
+  {
+   "i": 3,
+   "en": "Rule Number Two is to pay attention to what might happen.",
+   "zh": "第二条规则是留意可能发生的事。"
+  },
+  {
+   "i": 4,
+   "en": "The more ice there is, the further down the road you have to look.",
+   "zh": "冰越多，你就要看得越远。"
+  },
+  {
+   "i": 5,
+   "en": "Test how long it takes to stop by gently braking.",
+   "zh": "轻踩刹车，试试多久能停下。"
+  }
+ ]
+}

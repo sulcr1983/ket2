@@ -1,0 +1,49 @@
+{
+ "id": "cefr-a2-17-s1",
+ "title": "17 (A2)（1/2）",
+ "level": "A2",
+ "topic": "reference",
+ "words": 82,
+ "source": {
+  "name": "Cambridge English exams reading corpus (UniversalCEFR/cambridge_exams_en)",
+  "url": "https://huggingface.co/datasets/UniversalCEFR/cambridge_exams_en",
+  "license": "CC BY-NC-SA 4.0",
+  "attribution": "Xia, Kochmar & Briscoe (2016) Cambridge English Readability Dataset；上游版权归 Cambridge University Press & Assessment。个人自学自用，不对外分发。",
+  "adapted": "已切段改编（原长文按句界切为 60~90 词小段）",
+  "packId": "cefr-cambridge",
+  "exam": "A2 Key (KET)",
+  "translation": "zh 为人工译文（14 篇官方样卷 + 334 篇开放语料，逐句翻译）"
+ },
+ "sentences": [
+  {
+   "i": 0,
+   "en": "A HISTORY OF AIR TRAVEL In 1783, two French brothers built the first balloon to take people into the air.",
+   "zh": "航空旅行史：1783 年，法国两兄弟造出了第一个能载人升空的热气球。"
+  },
+  {
+   "i": 1,
+   "en": "One hundred and twenty years later, in 1903, the Wright brothers built the first plane with an engine and flew in it.",
+   "zh": "一百二十年后，1903 年，莱特兄弟造出了第一架带发动机的飞机并亲自驾驶。"
+  },
+  {
+   "i": 2,
+   "en": "This was in the United States.",
+   "zh": "这件事发生在美国。"
+  },
+  {
+   "i": 3,
+   "en": "Then, in 1918, the US Post Office began the first airmail service.",
+   "zh": "后来在 1918 年，美国邮政开始了最早的航空邮件服务。"
+  },
+  {
+   "i": 4,
+   "en": "Aeroplanes changed a lot in the next thirty years.",
+   "zh": "此后的三十年里，飞机发生了很大变化。"
+  },
+  {
+   "i": 5,
+   "en": "Then, in the 1950s, aeroplanes became much faster because they had jet engines.",
+   "zh": "到了 1950 年代，飞机装上了喷气发动机，速度快了很多。"
+  }
+ ]
+}

@@ -1,0 +1,39 @@
+{
+ "id": "cefr-b1-50-s2",
+ "title": "50 (B1)（2/4）",
+ "level": "B1",
+ "topic": "reference",
+ "words": 80,
+ "source": {
+  "name": "Cambridge English exams reading corpus (UniversalCEFR/cambridge_exams_en)",
+  "url": "https://huggingface.co/datasets/UniversalCEFR/cambridge_exams_en",
+  "license": "CC BY-NC-SA 4.0",
+  "attribution": "Xia, Kochmar & Briscoe (2016) Cambridge English Readability Dataset；上游版权归 Cambridge University Press & Assessment。个人自学自用，不对外分发。",
+  "adapted": "已切段改编（原长文按句界切为 60~90 词小段）",
+  "packId": "cefr-cambridge",
+  "exam": "B1 Preliminary (PET)",
+  "translation": "zh 为人工译文（14 篇官方样卷 + 334 篇开放语料，逐句翻译）"
+ },
+ "sentences": [
+  {
+   "i": 0,
+   "en": "The shop's normal hours will be 9 am to 9 pm every day, but Homestyle had announced that it wouldn't close at all for the first 24 hours.",
+   "zh": "这家店正常营业时间是每天上午 9 点到晚上 9 点，但 Homestyle 曾宣布开业头 24 小时不关门。"
+  },
+  {
+   "i": 1,
+   "en": "However, it had to be shut within half an hour of opening.",
+   "zh": "然而开业半小时内就不得不关店。"
+  },
+  {
+   "i": 2,
+   "en": "A police officer who was called to the shop said: The police had been informed that a large crowd was expected but people just weren't patient.",
+   "zh": "被叫到店里的警察说：“警方事先知道会有大批人群，但人们就是没耐心。"
+  },
+  {
+   "i": 3,
+   "en": "The shop was soon full and the managers sensibly decided to close the doors.",
+   "zh": "店里很快就满了，经理们明智地决定关门。”"
+  }
+ ]
+}

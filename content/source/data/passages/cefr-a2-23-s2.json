@@ -1,0 +1,34 @@
+{
+ "id": "cefr-a2-23-s2",
+ "title": "23 (A2)（2/2）",
+ "level": "A2",
+ "topic": "reference",
+ "words": 37,
+ "source": {
+  "name": "Cambridge English exams reading corpus (UniversalCEFR/cambridge_exams_en)",
+  "url": "https://huggingface.co/datasets/UniversalCEFR/cambridge_exams_en",
+  "license": "CC BY-NC-SA 4.0",
+  "attribution": "Xia, Kochmar & Briscoe (2016) Cambridge English Readability Dataset；上游版权归 Cambridge University Press & Assessment。个人自学自用，不对外分发。",
+  "adapted": "已切段改编（原长文按句界切为 60~90 词小段）",
+  "packId": "cefr-cambridge",
+  "exam": "A2 Key (KET)",
+  "translation": "zh 为人工译文（14 篇官方样卷 + 334 篇开放语料，逐句翻译）"
+ },
+ "sentences": [
+  {
+   "i": 0,
+   "en": "Mary stayed in the mountains for six weeks.",
+   "zh": "玛丽在山里待了六周。"
+  },
+  {
+   "i": 1,
+   "en": "It was hard work, but she says it was the best thing she has ever done.",
+   "zh": "工作很辛苦，但她说这是她做过的最棒的事。"
+  },
+  {
+   "i": 2,
+   "en": "She is hoping to return next year to do some more work there.",
+   "zh": "她希望明年再回去多做些事。"
+  }
+ ]
+}

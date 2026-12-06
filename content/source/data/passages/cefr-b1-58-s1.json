@@ -1,0 +1,39 @@
+{
+ "id": "cefr-b1-58-s1",
+ "title": "58 (B1)（1/6）",
+ "level": "B1",
+ "topic": "reference",
+ "words": 90,
+ "source": {
+  "name": "Cambridge English exams reading corpus (UniversalCEFR/cambridge_exams_en)",
+  "url": "https://huggingface.co/datasets/UniversalCEFR/cambridge_exams_en",
+  "license": "CC BY-NC-SA 4.0",
+  "attribution": "Xia, Kochmar & Briscoe (2016) Cambridge English Readability Dataset；上游版权归 Cambridge University Press & Assessment。个人自学自用，不对外分发。",
+  "adapted": "已切段改编（原长文按句界切为 60~90 词小段）",
+  "packId": "cefr-cambridge",
+  "exam": "B1 Preliminary (PET)",
+  "translation": "zh 为人工译文（14 篇官方样卷 + 334 篇开放语料，逐句翻译）"
+ },
+ "sentences": [
+  {
+   "i": 0,
+   "en": "Anna's new school It's been a very exciting week, as we've just moved into our new school building!",
+   "zh": "安娜的新学校：这周特别激动人心，因为我们刚搬进新校舍！"
+  },
+  {
+   "i": 1,
+   "en": "It's an amazing place, as the builders have used wood for the whole thing, just like in our old school, but it's also one of the first in my country designed to be really environmentally friendly.",
+   "zh": "这地方很了不起，建筑商整栋都用木头，和我们老学校一样，但它也是我国最早真正环保的设计之一。"
+  },
+  {
+   "i": 2,
+   "en": "The school took months to build, so we saw it all happening.",
+   "zh": "学校建了好几个月，我们看着它一点点成形。"
+  },
+  {
+   "i": 3,
+   "en": "It was really exciting seeing the builders clear the space where it would be, although it also meant that some lovely open land disappeared.",
+   "zh": "看着建筑商清理出要盖楼的地方很兴奋，虽然这也意味着一些漂亮的空地消失了。"
+  }
+ ]
+}

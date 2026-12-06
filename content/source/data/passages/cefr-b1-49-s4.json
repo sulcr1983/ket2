@@ -1,0 +1,44 @@
+{
+ "id": "cefr-b1-49-s4",
+ "title": "49 (B1)（4/6）",
+ "level": "B1",
+ "topic": "reference",
+ "words": 89,
+ "source": {
+  "name": "Cambridge English exams reading corpus (UniversalCEFR/cambridge_exams_en)",
+  "url": "https://huggingface.co/datasets/UniversalCEFR/cambridge_exams_en",
+  "license": "CC BY-NC-SA 4.0",
+  "attribution": "Xia, Kochmar & Briscoe (2016) Cambridge English Readability Dataset；上游版权归 Cambridge University Press & Assessment。个人自学自用，不对外分发。",
+  "adapted": "已切段改编（原长文按句界切为 60~90 词小段）",
+  "packId": "cefr-cambridge",
+  "exam": "B1 Preliminary (PET)",
+  "translation": "zh 为人工译文（14 篇官方样卷 + 334 篇开放语料，逐句翻译）"
+ },
+ "sentences": [
+  {
+   "i": 0,
+   "en": "As I waited to board the Ghan, I could see that everyone was really looking forward to the journey.",
+   "zh": "等车时我看得出，每个人都真的很期待这趟旅程。"
+  },
+  {
+   "i": 1,
+   "en": "The Australian pensioners, who made up the majority of my fellow travellers, were particularly keen to board.",
+   "zh": "我的同行旅客大多是澳大利亚退休老人，他们尤其急着上车。"
+  },
+  {
+   "i": 2,
+   "en": "Our first stop, where the Ghan waited four hours, was at Katherine.",
+   "zh": "第一站是凯瑟琳，汗号在那里等了四个小时。"
+  },
+  {
+   "i": 3,
+   "en": "Some passengers got off here and took a boat trip up the gorge.",
+   "zh": "一些乘客在这里下车，乘船游峡谷。"
+  },
+  {
+   "i": 4,
+   "en": "I didn't leave the train until Alice Springs, where I went on a two-day trip to Uluru (Ayers Rock) with a small group of passengers and a guide.",
+   "zh": "我一直坐到爱丽斯泉，在那里和一小群乘客跟着导游去了乌鲁鲁（艾尔斯岩）两天。"
+  }
+ ]
+}

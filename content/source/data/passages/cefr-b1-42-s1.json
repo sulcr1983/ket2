@@ -1,0 +1,44 @@
+{
+ "id": "cefr-b1-42-s1",
+ "title": "42 (B1)（1/2）",
+ "level": "B1",
+ "topic": "reference",
+ "words": 76,
+ "source": {
+  "name": "Cambridge English exams reading corpus (UniversalCEFR/cambridge_exams_en)",
+  "url": "https://huggingface.co/datasets/UniversalCEFR/cambridge_exams_en",
+  "license": "CC BY-NC-SA 4.0",
+  "attribution": "Xia, Kochmar & Briscoe (2016) Cambridge English Readability Dataset；上游版权归 Cambridge University Press & Assessment。个人自学自用，不对外分发。",
+  "adapted": "已切段改编（原长文按句界切为 60~90 词小段）",
+  "packId": "cefr-cambridge",
+  "exam": "B1 Preliminary (PET)",
+  "translation": "zh 为人工译文（14 篇官方样卷 + 334 篇开放语料，逐句翻译）"
+ },
+ "sentences": [
+  {
+   "i": 0,
+   "en": "ZOOS People began to keep animals in zoos over 3,000 years ago, when the rulers of China opened an enormous zoo called the Gardens of Intelligence.",
+   "zh": "动物园：三千多年前，中国统治者开办了一座叫“灵囿”的巨大动物园，人们开始把动物养在园里。"
+  },
+  {
+   "i": 1,
+   "en": "In many of the early zoos, animals were taught to perform for the visitors.",
+   "zh": "在许多早期动物园里，动物被训练给游客表演。"
+  },
+  {
+   "i": 2,
+   "en": "This no longer happens and it is accepted that the purpose of zoos is for people to see animals behaving naturally.",
+   "zh": "这已不再发生，人们公认动物园的目的是让人看到动物自然的行为。"
+  },
+  {
+   "i": 3,
+   "en": "Today, most cities have a zoo or wildlife park.",
+   "zh": "如今大多数城市都有动物园或野生动物园。"
+  },
+  {
+   "i": 4,
+   "en": "However, not everybody approves of zoos.",
+   "zh": "不过并非人人都认可动物园。"
+  }
+ ]
+}

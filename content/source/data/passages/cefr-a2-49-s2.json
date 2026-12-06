@@ -1,0 +1,54 @@
+{
+ "id": "cefr-a2-49-s2",
+ "title": "49 (A2)（2/3）",
+ "level": "A2",
+ "topic": "reference",
+ "words": 77,
+ "source": {
+  "name": "Cambridge English exams reading corpus (UniversalCEFR/cambridge_exams_en)",
+  "url": "https://huggingface.co/datasets/UniversalCEFR/cambridge_exams_en",
+  "license": "CC BY-NC-SA 4.0",
+  "attribution": "Xia, Kochmar & Briscoe (2016) Cambridge English Readability Dataset；上游版权归 Cambridge University Press & Assessment。个人自学自用，不对外分发。",
+  "adapted": "已切段改编（原长文按句界切为 60~90 词小段）",
+  "packId": "cefr-cambridge",
+  "exam": "A2 Key (KET)",
+  "translation": "zh 为人工译文（14 篇官方样卷 + 334 篇开放语料，逐句翻译）"
+ },
+ "sentences": [
+  {
+   "i": 0,
+   "en": "Kevin learns words more easily by seeing pictures and hearing information than he does by reading.",
+   "zh": "凯文看图、听信息学单词，比读书更容易。"
+  },
+  {
+   "i": 1,
+   "en": "His brother wanted to help.",
+   "zh": "哥哥想帮他。"
+  },
+  {
+   "i": 2,
+   "en": "Frazer and Peter worked together for over 200 hours to make a computer game and now it's ready to use.",
+   "zh": "弗雷泽和彼得一起干了 200 多个小时做出这个电脑游戏，现在可以用了。"
+  },
+  {
+   "i": 3,
+   "en": "It's a speaking and picture game.",
+   "zh": "这是一个会说话、带图片的游戏。"
+  },
+  {
+   "i": 4,
+   "en": "For example, if you look at the word 'hat', there's a drawing of a hat next to it and you can hear Peter saying Hat!",
+   "zh": "比如你看到“hat”这个词，旁边画着一顶帽子，同时还能听到彼得念“Hat！”"
+  },
+  {
+   "i": 5,
+   "en": "Hat!",
+   "zh": "“Hat！”"
+  },
+  {
+   "i": 6,
+   "en": "at the same time.",
+   "zh": "同时。"
+  }
+ ]
+}

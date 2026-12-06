@@ -1,0 +1,29 @@
+{
+ "id": "cefr-b1-26-s4",
+ "title": "26 (B1)（4/4）",
+ "level": "B1",
+ "topic": "reference",
+ "words": 31,
+ "source": {
+  "name": "Cambridge English exams reading corpus (UniversalCEFR/cambridge_exams_en)",
+  "url": "https://huggingface.co/datasets/UniversalCEFR/cambridge_exams_en",
+  "license": "CC BY-NC-SA 4.0",
+  "attribution": "Xia, Kochmar & Briscoe (2016) Cambridge English Readability Dataset；上游版权归 Cambridge University Press & Assessment。个人自学自用，不对外分发。",
+  "adapted": "已切段改编（原长文按句界切为 60~90 词小段）",
+  "packId": "cefr-cambridge",
+  "exam": "B1 Preliminary (PET)",
+  "translation": "zh 为人工译文（14 篇官方样卷 + 334 篇开放语料，逐句翻译）"
+ },
+ "sentences": [
+  {
+   "i": 0,
+   "en": "I've since appeared in two college plays.",
+   "zh": "后来我参演了两部学院剧。"
+  },
+  {
+   "i": 1,
+   "en": "Unfortunately, I haven't been home much and now my first year at university is over, I'm off to Greece for the summer with friends.",
+   "zh": "可惜我很少回家，现在大学第一年结束了，我要和朋友去希腊过夏天。"
+  }
+ ]
+}

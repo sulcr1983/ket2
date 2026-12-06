@@ -1,0 +1,44 @@
+{
+ "id": "cefr-b1-19-s4",
+ "title": "19 (B1)（4/6）",
+ "level": "B1",
+ "topic": "reference",
+ "words": 85,
+ "source": {
+  "name": "Cambridge English exams reading corpus (UniversalCEFR/cambridge_exams_en)",
+  "url": "https://huggingface.co/datasets/UniversalCEFR/cambridge_exams_en",
+  "license": "CC BY-NC-SA 4.0",
+  "attribution": "Xia, Kochmar & Briscoe (2016) Cambridge English Readability Dataset；上游版权归 Cambridge University Press & Assessment。个人自学自用，不对外分发。",
+  "adapted": "已切段改编（原长文按句界切为 60~90 词小段）",
+  "packId": "cefr-cambridge",
+  "exam": "B1 Preliminary (PET)",
+  "translation": "zh 为人工译文（14 篇官方样卷 + 334 篇开放语料，逐句翻译）"
+ },
+ "sentences": [
+  {
+   "i": 0,
+   "en": "These three artists are joined by Francisco's brother Ramon, by Antonio Gonzalez, and by two Italians who worked in Spain during these years - Corrado Giaquinto and Giovanni Battista Tiepolo.",
+   "zh": "与这三位艺术家一同展出的还有弗朗西斯科的兄弟拉蒙、安东尼奥·冈萨雷斯，以及两位当时在西班牙工作的意大利人——科拉多·贾昆托和乔瓦尼·巴蒂斯塔·提埃波罗。"
+  },
+  {
+   "i": 1,
+   "en": "The exhibition runs until 31 May.",
+   "zh": "展览持续到 5 月 31 日。"
+  },
+  {
+   "i": 2,
+   "en": "Lecture news The series of lectures arranged to go with the special exhibition continues every Wednesday.",
+   "zh": "讲座消息：配合特别展览的系列讲座每周三继续。"
+  },
+  {
+   "i": 3,
+   "en": "On 5 April, LizzieBarker will discuss the work of Melendez, while on 12 April, Sarah Symmons will lecture on Luis Paret.",
+   "zh": "4 月 5 日，莉齐·巴克讲梅伦德斯的作品；4 月 12 日，莎拉·西蒙斯讲路易斯·帕雷特。"
+  },
+  {
+   "i": 4,
+   "en": "On 19 and 26 April, Juliet Wilson will talk about Francisco Bayeu.",
+   "zh": "4 月 19 日和 26 日，朱丽叶·威尔逊讲弗朗西斯科·巴约。"
+  }
+ ]
+}

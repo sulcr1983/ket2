@@ -1,0 +1,59 @@
+{
+ "id": "cefr-a2-51-s1",
+ "title": "51 (A2)（1/2）",
+ "level": "A2",
+ "topic": "reference",
+ "words": 90,
+ "source": {
+  "name": "Cambridge English exams reading corpus (UniversalCEFR/cambridge_exams_en)",
+  "url": "https://huggingface.co/datasets/UniversalCEFR/cambridge_exams_en",
+  "license": "CC BY-NC-SA 4.0",
+  "attribution": "Xia, Kochmar & Briscoe (2016) Cambridge English Readability Dataset；上游版权归 Cambridge University Press & Assessment。个人自学自用，不对外分发。",
+  "adapted": "已切段改编（原长文按句界切为 60~90 词小段）",
+  "packId": "cefr-cambridge",
+  "exam": "A2 Key (KET)",
+  "translation": "zh 为人工译文（14 篇官方样卷 + 334 篇开放语料，逐句翻译）"
+ },
+ "sentences": [
+  {
+   "i": 0,
+   "en": "From: Greg To: Anna Hi Anna, I'm not having a very good week!",
+   "zh": "发件人：格雷格　收件人：安娜　嗨，安娜：我这周过得不怎么样！"
+  },
+  {
+   "i": 1,
+   "en": "Yesterday my team had a volleyball match, but we lost.",
+   "zh": "昨天我们队打排球，输了。"
+  },
+  {
+   "i": 2,
+   "en": "The other team played much better than we did!",
+   "zh": "另一队打得比我们好多了！"
+  },
+  {
+   "i": 3,
+   "en": "Then my friend Jeff, who lives in Australia, telephoned with bad news.",
+   "zh": "接着我住在澳大利亚的朋友杰夫打来电话，带来坏消息。"
+  },
+  {
+   "i": 4,
+   "en": "He can't come to stay with us during the holidays because he's got a summer job.",
+   "zh": "他假期不能来我们这里住了，因为他找了份暑期工作。"
+  },
+  {
+   "i": 5,
+   "en": "We can't go camping together now.",
+   "zh": "我们没法一起去露营了。"
+  },
+  {
+   "i": 6,
+   "en": "And this morning, my sister got up late so she rode my bike to school!",
+   "zh": "今天早上我妹妹起晚了，就骑我的自行车去学校！"
+  },
+  {
+   "i": 7,
+   "en": "She didn't tell me she needed to use it.",
+   "zh": "她根本没告诉我她要用。"
+  }
+ ]
+}

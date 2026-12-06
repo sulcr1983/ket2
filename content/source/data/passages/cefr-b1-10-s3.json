@@ -1,0 +1,49 @@
+{
+ "id": "cefr-b1-10-s3",
+ "title": "10 (B1)（3/6）",
+ "level": "B1",
+ "topic": "reference",
+ "words": 89,
+ "source": {
+  "name": "Cambridge English exams reading corpus (UniversalCEFR/cambridge_exams_en)",
+  "url": "https://huggingface.co/datasets/UniversalCEFR/cambridge_exams_en",
+  "license": "CC BY-NC-SA 4.0",
+  "attribution": "Xia, Kochmar & Briscoe (2016) Cambridge English Readability Dataset；上游版权归 Cambridge University Press & Assessment。个人自学自用，不对外分发。",
+  "adapted": "已切段改编（原长文按句界切为 60~90 词小段）",
+  "packId": "cefr-cambridge",
+  "exam": "B1 Preliminary (PET)",
+  "translation": "zh 为人工译文（14 篇官方样卷 + 334 篇开放语料，逐句翻译）"
+ },
+ "sentences": [
+  {
+   "i": 0,
+   "en": "This includes such famous types as the elegant De Glen Compound locomotive from France, and the German Class 52 Kriegslok (the largest working steam engine in Britain) as well as '92 Squadron' and Mayflower' which were built in Britain.",
+   "zh": "其中包括一些著名型号：来自法国的优雅的德格伦复合式机车，以及德国 52 型战争机车（英国仍在运行的最大蒸汽机车），还有在英国制造的“92 中队”和“五月花”。"
+  },
+  {
+   "i": 1,
+   "en": "You can see these engines all year round whether or not the Nene Valley Railway is running.",
+   "zh": "无论内恩谷铁路是否运营，你全年都能看到这些机车。"
+  },
+  {
+   "i": 2,
+   "en": "The buffet, bar and souvenir shop, however, are only open on days when the train is running.",
+   "zh": "不过自助餐、酒吧和纪念品商店只在列车运营日开放。"
+  },
+  {
+   "i": 3,
+   "en": "A site entrance fee of.",
+   "zh": "入场费成人"
+  },
+  {
+   "i": 4,
+   "en": "00 for adults and.",
+   "zh": "00，儿童"
+  },
+  {
+   "i": 5,
+   "en": "00 for children is charged at Wansford.",
+   "zh": "00，在万斯福德收取。"
+  }
+ ]
+}

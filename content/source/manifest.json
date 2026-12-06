@@ -1,0 +1,83 @@
+{
+  "schemaVersion": 1,
+  "source": "D:/test/ket",
+  "sourceWorktree": {
+    "branch": "feat/stitch-home-upgrade",
+    "head": "8a18d0a6",
+    "dirty": true
+  },
+  "onlineReference": "content-3a",
+  "copiedAt": "2026-12-06",
+  "tracked": {
+    "pool": "pool/lex/2026.12.5.json",
+    "wordpacks": "data/wordpacks/",
+    "externalPacks": "data/external-packs/",
+    "passages": "data/passages/",
+    "dict": "data/dict/",
+    "audioManifest": "data/audio-manifest.json",
+    "questions": "data/questions.json",
+    "updates": "data/updates.json",
+    "writing": "data/writing.json",
+    "packsV2": "packs-v2/",
+    "legacyVisuals": "assets/legacy/"
+  },
+  "localOnly": [
+    "content/source/audio/"
+  ],
+  "counts": {
+    "poolEntries": 24079,
+    "wordpackFiles": 12,
+    "wordpackManifestPacks": 10,
+    "wordpackManifestEntries": 7457,
+    "wordpackFileEntries": 7829,
+    "externalPackFiles": 5,
+    "passageFiles": 349,
+    "packV2Files": 5,
+    "audioFiles": 14991,
+    "audioBytes": 277926052,
+    "audioWords": 9271,
+    "audioExamples": 14373,
+    "legacyVisualFiles": 340,
+    "legacyVisualBytes": 11400078
+  },
+  "sizes": {
+    "poolBytes": 11195472,
+    "wordpacksBytes": 5401781,
+    "externalPacksBytes": 1000100,
+    "passagesBytes": 661319,
+    "dictBytes": 611087,
+    "audioManifestBytes": 379102,
+    "questionsBytes": 243655,
+    "updatesBytes": 91622,
+    "writingBytes": 2083,
+    "packsV2Bytes": 102778,
+    "legacyVisualBytes": 11400078
+  },
+  "hashes": {
+    "poolSha256": "96e15af1f94750302725c7934fa0d520dd655607a0d9b58723dcab7d63c33111",
+    "wordpacksManifestSha256": "779680e0ebce1a4ec6b9eeee400329a231b63f0ee7a22a62f1fe2e12f148941a",
+    "audioManifestSha256": "40fdf716d57326be3006d103363b44edef1f90145c091f1d6fb42430a4199741",
+    "questionsSha256": "1599fc83f8add08243e9e33bf09bbd72696a1ed4188f150580f0fe4754364081"
+  },
+  "notCopied": [
+    "pool/lex/*.bak-*",
+    "assets/ocr/",
+    "assets/css/",
+    "assets/vendor/",
+    "V1/V2 runtime js",
+    "worker code",
+    ".env",
+    "_deploy/",
+    "_tmp-*",
+    ".tmp-trash/",
+    "dist/",
+    "node_modules/"
+  ],
+  "notes": [
+    "当前池与 content-3a 文件 SHA 相同。",
+    "词包 JSON 与 content-3a 相同；wordpacks/manifest.json 采用 content-3a 版本。",
+    "e/q/s/w 为 content-3a 跟踪音频；e2/passage 为本地工作树音频，content-3a 未跟踪。",
+    "V1 池无 eid/sid，必须先转换；V3 验证池为 2026.12.5.1。",
+    "音频不进 Git；需 R2/发布附件/本地备份。"
+  ]
+}

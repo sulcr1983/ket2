@@ -1,0 +1,34 @@
+{
+ "id": "cefr-b1-20-s3",
+ "title": "20 (B1)（3/3）",
+ "level": "B1",
+ "topic": "reference",
+ "words": 54,
+ "source": {
+  "name": "Cambridge English exams reading corpus (UniversalCEFR/cambridge_exams_en)",
+  "url": "https://huggingface.co/datasets/UniversalCEFR/cambridge_exams_en",
+  "license": "CC BY-NC-SA 4.0",
+  "attribution": "Xia, Kochmar & Briscoe (2016) Cambridge English Readability Dataset；上游版权归 Cambridge University Press & Assessment。个人自学自用，不对外分发。",
+  "adapted": "已切段改编（原长文按句界切为 60~90 词小段）",
+  "packId": "cefr-cambridge",
+  "exam": "B1 Preliminary (PET)",
+  "translation": "zh 为人工译文（14 篇官方样卷 + 334 篇开放语料，逐句翻译）"
+ },
+ "sentences": [
+  {
+   "i": 0,
+   "en": "At first they ran for only a minute - now they can run for thirty minutes.",
+   "zh": "起初她们只能跑一分钟，现在能跑三十分钟。"
+  },
+  {
+   "i": 1,
+   "en": "They've also learned from other runners about diet and keeping fit in general.",
+   "zh": "她们还从其他跑者那里学到了饮食和一般健身的知识。"
+  },
+  {
+   "i": 2,
+   "en": "I wanted to do something for women's running and I've had so much pleasure watching their progress - almost as much as they've had themselves.",
+   "zh": "我想为女性跑步做点事，看着她们进步让我特别快乐——几乎和她们自己一样快乐。"
+  }
+ ]
+}

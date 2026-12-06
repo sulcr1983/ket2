@@ -1,0 +1,34 @@
+{
+ "id": "cefr-b1-49-s1",
+ "title": "49 (B1)（1/6）",
+ "level": "B1",
+ "topic": "reference",
+ "words": 61,
+ "source": {
+  "name": "Cambridge English exams reading corpus (UniversalCEFR/cambridge_exams_en)",
+  "url": "https://huggingface.co/datasets/UniversalCEFR/cambridge_exams_en",
+  "license": "CC BY-NC-SA 4.0",
+  "attribution": "Xia, Kochmar & Briscoe (2016) Cambridge English Readability Dataset；上游版权归 Cambridge University Press & Assessment。个人自学自用，不对外分发。",
+  "adapted": "已切段改编（原长文按句界切为 60~90 词小段）",
+  "packId": "cefr-cambridge",
+  "exam": "B1 Preliminary (PET)",
+  "translation": "zh 为人工译文（14 篇官方样卷 + 334 篇开放语料，逐句翻译）"
+ },
+ "sentences": [
+  {
+   "i": 0,
+   "en": "The Ghan Train Mark Ottaway travelled by train from Darwin, in the north of Australia, to Adelaide, in the south.",
+   "zh": "汗号列车：马克·奥塔韦乘火车从澳大利亚北部的达尔文到南部的阿德莱德。"
+  },
+  {
+   "i": 1,
+   "en": "The Ghan train crosses the Australian continent, from the warm northern coast through seemingly endless desert to the colder Southern Ocean.",
+   "zh": "汗号列车横穿澳大利亚大陆，从温暖的北部海岸，穿过似乎无尽的沙漠，到达较冷的南大洋。"
+  },
+  {
+   "i": 2,
+   "en": "It is often called the 'famous Ghan', which is perhaps unfortunate since it is known, above all, for being late.",
+   "zh": "人们常叫它“著名的汗号”，这也许有点不幸，因为它最出名的恰恰是晚点。"
+  }
+ ]
+}

@@ -1,0 +1,44 @@
+{
+ "id": "cefr-a2-32-s1",
+ "title": "32 (A2)（1/2）",
+ "level": "A2",
+ "topic": "reference",
+ "words": 88,
+ "source": {
+  "name": "Cambridge English exams reading corpus (UniversalCEFR/cambridge_exams_en)",
+  "url": "https://huggingface.co/datasets/UniversalCEFR/cambridge_exams_en",
+  "license": "CC BY-NC-SA 4.0",
+  "attribution": "Xia, Kochmar & Briscoe (2016) Cambridge English Readability Dataset；上游版权归 Cambridge University Press & Assessment。个人自学自用，不对外分发。",
+  "adapted": "已切段改编（原长文按句界切为 60~90 词小段）",
+  "packId": "cefr-cambridge",
+  "exam": "A2 Key (KET)",
+  "translation": "zh 为人工译文（14 篇官方样卷 + 334 篇开放语料，逐句翻译）"
+ },
+ "sentences": [
+  {
+   "i": 0,
+   "en": "The Cerne Giant Sherborne and Dorchester are two towns in the south of England that are quite near each other.",
+   "zh": "瑟恩巨人：舍伯恩和多切斯特是英格兰南部两座相距很近的城镇。"
+  },
+  {
+   "i": 1,
+   "en": "On the road between them, there are a lot of green hills and fields.",
+   "zh": "两镇之间的路上有很多绿色的山丘和田野。"
+  },
+  {
+   "i": 2,
+   "en": "On one of these hills is a picture of a very large man.",
+   "zh": "其中一座山上有一个巨大的人形图案。"
+  },
+  {
+   "i": 3,
+   "en": "The man in the picture is called the Cerne Giant because the village that is next to him is called Cerne.",
+   "zh": "画中的人叫“瑟恩巨人”，因为旁边那个村子叫瑟恩。"
+  },
+  {
+   "i": 4,
+   "en": "Nobody really knows when the Cerne Giant was made, but people think that it was a very long time ago.",
+   "zh": "没人确切知道瑟恩巨人是何时画成的，但人们认为那是很久很久以前。"
+  }
+ ]
+}

@@ -1,0 +1,49 @@
+{
+ "id": "cefr-a2-52-s3",
+ "title": "52 (A2)（3/3）",
+ "level": "A2",
+ "topic": "reference",
+ "words": 86,
+ "source": {
+  "name": "Cambridge English exams reading corpus (UniversalCEFR/cambridge_exams_en)",
+  "url": "https://huggingface.co/datasets/UniversalCEFR/cambridge_exams_en",
+  "license": "CC BY-NC-SA 4.0",
+  "attribution": "Xia, Kochmar & Briscoe (2016) Cambridge English Readability Dataset；上游版权归 Cambridge University Press & Assessment。个人自学自用，不对外分发。",
+  "adapted": "已切段改编（原长文按句界切为 60~90 词小段）",
+  "packId": "cefr-cambridge",
+  "exam": "A2 Key (KET)",
+  "translation": "zh 为人工译文（14 篇官方样卷 + 334 篇开放语料，逐句翻译）"
+ },
+ "sentences": [
+  {
+   "i": 0,
+   "en": "Josef Heptmann Josef's father was German but he taught music in Poland where Josef was born.",
+   "zh": "约瑟夫·赫普特曼　约瑟夫的父亲是德国人，但在约瑟夫出生的波兰教音乐。"
+  },
+  {
+   "i": 1,
+   "en": "The family moved to Germany when Josef was two, and a year later he started playing the piano.",
+   "zh": "约瑟夫两岁时全家搬到德国，一年后他开始弹钢琴。"
+  },
+  {
+   "i": 2,
+   "en": "He gave his first concert when he was six.",
+   "zh": "他六岁就举办了第一场音乐会。"
+  },
+  {
+   "i": 3,
+   "en": "At ten, he gave fifty-two concerts in two months during a trip to England!",
+   "zh": "十岁时，他在一次英国之行中两个月办了五十二场音乐会！"
+  },
+  {
+   "i": 4,
+   "en": "Josef always liked music but he was also interested in physics and languages.",
+   "zh": "约瑟夫一直喜欢音乐，但也对物理和语言感兴趣。"
+  },
+  {
+   "i": 5,
+   "en": "He is too busy now but one day he would like to write his own music.",
+   "zh": "他现在太忙了，但希望有一天能写自己的音乐。"
+  }
+ ]
+}

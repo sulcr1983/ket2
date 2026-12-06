@@ -1,0 +1,39 @@
+{
+ "id": "cefr-b1-47-s3",
+ "title": "47 (B1)（3/3）",
+ "level": "B1",
+ "topic": "reference",
+ "words": 83,
+ "source": {
+  "name": "Cambridge English exams reading corpus (UniversalCEFR/cambridge_exams_en)",
+  "url": "https://huggingface.co/datasets/UniversalCEFR/cambridge_exams_en",
+  "license": "CC BY-NC-SA 4.0",
+  "attribution": "Xia, Kochmar & Briscoe (2016) Cambridge English Readability Dataset；上游版权归 Cambridge University Press & Assessment。个人自学自用，不对外分发。",
+  "adapted": "已切段改编（原长文按句界切为 60~90 词小段）",
+  "packId": "cefr-cambridge",
+  "exam": "B1 Preliminary (PET)",
+  "translation": "zh 为人工译文（14 篇官方样卷 + 334 篇开放语料，逐句翻译）"
+ },
+ "sentences": [
+  {
+   "i": 0,
+   "en": "But I am glad of this opportunity to study because I know you need a qualification to get a rewarding job, which is really important to me.",
+   "zh": "但我很高兴有这个机会读书，因为我知道想找到有成就感的工作需要学历，这对我真的很重要。"
+  },
+  {
+   "i": 1,
+   "en": "Unlike most eighteen-year-olds, I much prefer a weekend with my books to one out partying.",
+   "zh": "和大多数十八岁的人不同，我更愿意周末看书，而不是出去聚会。"
+  },
+  {
+   "i": 2,
+   "en": "Then there are the normal student benefits of long holidays and theatre and cinema discounts.",
+   "zh": "还有学生常有的好处：长假，以及剧院和电影票折扣。"
+  },
+  {
+   "i": 3,
+   "en": "I often have doubts about what I'll do after university, but I hope that continuing my education at this late date has been a wise choice.",
+   "zh": "我常常怀疑大学毕业后要做什么，但我希望在这个年纪继续读书是个明智的选择。"
+  }
+ ]
+}

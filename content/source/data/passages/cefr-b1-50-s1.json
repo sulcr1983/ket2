@@ -1,0 +1,34 @@
+{
+ "id": "cefr-b1-50-s1",
+ "title": "50 (B1)（1/4）",
+ "level": "B1",
+ "topic": "reference",
+ "words": 65,
+ "source": {
+  "name": "Cambridge English exams reading corpus (UniversalCEFR/cambridge_exams_en)",
+  "url": "https://huggingface.co/datasets/UniversalCEFR/cambridge_exams_en",
+  "license": "CC BY-NC-SA 4.0",
+  "attribution": "Xia, Kochmar & Briscoe (2016) Cambridge English Readability Dataset；上游版权归 Cambridge University Press & Assessment。个人自学自用，不对外分发。",
+  "adapted": "已切段改编（原长文按句界切为 60~90 词小段）",
+  "packId": "cefr-cambridge",
+  "exam": "B1 Preliminary (PET)",
+  "translation": "zh 为人工译文（14 篇官方样卷 + 334 篇开放语料，逐句翻译）"
+ },
+ "sentences": [
+  {
+   "i": 0,
+   "en": "Shopping for furniture A report by Dave Worthington Homestyle, a new furniture shop, was forced to close shortly after its opening at midnight last Thursday.",
+   "zh": "买家具：戴夫·沃辛顿的报道　新家具店 Homestyle 上周四午夜开业后不久就被迫关门。"
+  },
+  {
+   "i": 1,
+   "en": "Up to 6,000 people hurried to the shop.",
+   "zh": "多达六千人涌向这家店。"
+  },
+  {
+   "i": 2,
+   "en": "There were lots of special offers, including a leather sofa on sale for PS45 (but only until 3 am) and a bed for PS30 (but only between 3 am and 8 am).",
+   "zh": "店里有很多特惠，包括 45 英镑的皮沙发（只到凌晨 3 点）和 30 英镑的床（只在凌晨 3 点到 8 点）。"
+  }
+ ]
+}

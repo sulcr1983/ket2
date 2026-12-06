@@ -1,0 +1,34 @@
+{
+ "id": "cefr-b1-52-s6",
+ "title": "52 (B1)（6/6）",
+ "level": "B1",
+ "topic": "reference",
+ "words": 45,
+ "source": {
+  "name": "Cambridge English exams reading corpus (UniversalCEFR/cambridge_exams_en)",
+  "url": "https://huggingface.co/datasets/UniversalCEFR/cambridge_exams_en",
+  "license": "CC BY-NC-SA 4.0",
+  "attribution": "Xia, Kochmar & Briscoe (2016) Cambridge English Readability Dataset；上游版权归 Cambridge University Press & Assessment。个人自学自用，不对外分发。",
+  "adapted": "已切段改编（原长文按句界切为 60~90 词小段）",
+  "packId": "cefr-cambridge",
+  "exam": "B1 Preliminary (PET)",
+  "translation": "zh 为人工译文（14 篇官方样卷 + 334 篇开放语料，逐句翻译）"
+ },
+ "sentences": [
+  {
+   "i": 0,
+   "en": "If you, or someone you know, is interested in joining, call Director Den Ley at 01622 657874 for more information.",
+   "zh": "如果你或你认识的人有兴趣加入，请致电 01622 657874 联系主任登·利了解更多。"
+  },
+  {
+   "i": 1,
+   "en": "The Eight-eighteen programme is suitable for children with reading and writing skills at all levels.",
+   "zh": "Eight-eighteen 项目适合各个读写水平的儿童。"
+  },
+  {
+   "i": 2,
+   "en": "Membership is free and there is no test to join.",
+   "zh": "会员免费，加入无需考试。"
+  }
+ ]
+}

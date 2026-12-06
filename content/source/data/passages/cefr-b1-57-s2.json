@@ -1,0 +1,39 @@
+{
+ "id": "cefr-b1-57-s2",
+ "title": "57 (B1)（2/2）",
+ "level": "B1",
+ "topic": "reference",
+ "words": 60,
+ "source": {
+  "name": "Cambridge English exams reading corpus (UniversalCEFR/cambridge_exams_en)",
+  "url": "https://huggingface.co/datasets/UniversalCEFR/cambridge_exams_en",
+  "license": "CC BY-NC-SA 4.0",
+  "attribution": "Xia, Kochmar & Briscoe (2016) Cambridge English Readability Dataset；上游版权归 Cambridge University Press & Assessment。个人自学自用，不对外分发。",
+  "adapted": "已切段改编（原长文按句界切为 60~90 词小段）",
+  "packId": "cefr-cambridge",
+  "exam": "B1 Preliminary (PET)",
+  "translation": "zh 为人工译文（14 篇官方样卷 + 334 篇开放语料，逐句翻译）"
+ },
+ "sentences": [
+  {
+   "i": 0,
+   "en": "Up to 120 people are allowed to stand on it at the same time.",
+   "zh": "最多允许 120 人同时站在上面。"
+  },
+  {
+   "i": 1,
+   "en": "It opened in 2007 and since then thousands of people have used it.",
+   "zh": "它于 2007 年开放，此后已有成千上万人走过。"
+  },
+  {
+   "i": 2,
+   "en": "You have to wear special covers over your shoes to avoid scratching the glass beneath your feet.",
+   "zh": "你必须在鞋外套上专用套子，以免刮花脚下的玻璃。"
+  },
+  {
+   "i": 3,
+   "en": "Walking onto the Skywalk makes you feel like a bird floating high up in the air.",
+   "zh": "走上空中走廊，感觉自己像一只在高空漂浮的鸟。"
+  }
+ ]
+}

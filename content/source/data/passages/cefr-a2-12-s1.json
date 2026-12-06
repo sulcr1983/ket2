@@ -1,0 +1,59 @@
+{
+ "id": "cefr-a2-12-s1",
+ "title": "12 (A2)（1/2）",
+ "level": "A2",
+ "topic": "reference",
+ "words": 72,
+ "source": {
+  "name": "Cambridge English exams reading corpus (UniversalCEFR/cambridge_exams_en)",
+  "url": "https://huggingface.co/datasets/UniversalCEFR/cambridge_exams_en",
+  "license": "CC BY-NC-SA 4.0",
+  "attribution": "Xia, Kochmar & Briscoe (2016) Cambridge English Readability Dataset；上游版权归 Cambridge University Press & Assessment。个人自学自用，不对外分发。",
+  "adapted": "已切段改编（原长文按句界切为 60~90 词小段）",
+  "packId": "cefr-cambridge",
+  "exam": "A2 Key (KET)",
+  "translation": "zh 为人工译文（14 篇官方样卷 + 334 篇开放语料，逐句翻译）"
+ },
+ "sentences": [
+  {
+   "i": 0,
+   "en": "Memo To: All staff Subject: Holidays From: D Brown Date:.",
+   "zh": "备忘录　收件人：全体员工　主题：休假　发件人：D·布朗　日期："
+  },
+  {
+   "i": 1,
+   "en": "02 I am planning the holidays for next year.",
+   "zh": "02 我正在安排明年的休假。"
+  },
+  {
+   "i": 2,
+   "en": "Please tell me when you would like to take your holiday.",
+   "zh": "请告诉我你想什么时候休假。"
+  },
+  {
+   "i": 3,
+   "en": "If possible, could you give me two dates?",
+   "zh": "如果可以，请给我两个日期。"
+  },
+  {
+   "i": 4,
+   "en": "Please give me your answer by the end of the month.",
+   "zh": "请在本月底前回复我。"
+  },
+  {
+   "i": 5,
+   "en": "Thank you.",
+   "zh": "谢谢。"
+  },
+  {
+   "i": 6,
+   "en": "D Brown Memo To: D Brown Subject: Holidays From: J Green Date:.",
+   "zh": "D·布朗　备忘录　收件人：D·布朗　主题：休假　发件人：J·格林　日期："
+  },
+  {
+   "i": 7,
+   "en": "02 Could I take two weeks' holiday in July?",
+   "zh": "02 我能在七月休两周假吗？"
+  }
+ ]
+}

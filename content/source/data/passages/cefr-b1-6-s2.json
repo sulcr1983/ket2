@@ -1,0 +1,39 @@
+{
+ "id": "cefr-b1-6-s2",
+ "title": "6 (B1)（2/2）",
+ "level": "B1",
+ "topic": "reference",
+ "words": 76,
+ "source": {
+  "name": "Cambridge English exams reading corpus (UniversalCEFR/cambridge_exams_en)",
+  "url": "https://huggingface.co/datasets/UniversalCEFR/cambridge_exams_en",
+  "license": "CC BY-NC-SA 4.0",
+  "attribution": "Xia, Kochmar & Briscoe (2016) Cambridge English Readability Dataset；上游版权归 Cambridge University Press & Assessment。个人自学自用，不对外分发。",
+  "adapted": "已切段改编（原长文按句界切为 60~90 词小段）",
+  "packId": "cefr-cambridge",
+  "exam": "B1 Preliminary (PET)",
+  "translation": "zh 为人工译文（14 篇官方样卷 + 334 篇开放语料，逐句翻译）"
+ },
+ "sentences": [
+  {
+   "i": 0,
+   "en": "He describes his home life - a quarrel with his wife and how they became friends again, his worry about her illness.",
+   "zh": "他描述家庭生活——和妻子吵架又和好，担心她生病。"
+  },
+  {
+   "i": 1,
+   "en": "As well as books, he liked music, the theatre, card games, and parties with good food and plenty of fun.",
+   "zh": "除了书，他还喜欢音乐、戏剧、纸牌，以及有美食、热闹有趣的聚会。"
+  },
+  {
+   "i": 2,
+   "en": "Pepys was a busy man who had many important jobs - he was a Member of Parliament and President of the Royal Society.",
+   "zh": "佩皮斯是个忙碌的人，身兼多职——他是议员，也是皇家学会会长。"
+  },
+  {
+   "i": 3,
+   "en": "He is also remembered for his work for the British Navy.",
+   "zh": "人们也记得他为英国海军所做的工作。"
+  }
+ ]
+}

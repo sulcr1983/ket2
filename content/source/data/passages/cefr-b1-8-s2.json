@@ -1,0 +1,44 @@
+{
+ "id": "cefr-b1-8-s2",
+ "title": "8 (B1)（2/3）",
+ "level": "B1",
+ "topic": "reference",
+ "words": 82,
+ "source": {
+  "name": "Cambridge English exams reading corpus (UniversalCEFR/cambridge_exams_en)",
+  "url": "https://huggingface.co/datasets/UniversalCEFR/cambridge_exams_en",
+  "license": "CC BY-NC-SA 4.0",
+  "attribution": "Xia, Kochmar & Briscoe (2016) Cambridge English Readability Dataset；上游版权归 Cambridge University Press & Assessment。个人自学自用，不对外分发。",
+  "adapted": "已切段改编（原长文按句界切为 60~90 词小段）",
+  "packId": "cefr-cambridge",
+  "exam": "B1 Preliminary (PET)",
+  "translation": "zh 为人工译文（14 篇官方样卷 + 334 篇开放语料，逐句翻译）"
+ },
+ "sentences": [
+  {
+   "i": 0,
+   "en": "It's not a normal business book, nor is it just about my life.",
+   "zh": "这不是一本普通的商业书，也不只是写我的人生。"
+  },
+  {
+   "i": 1,
+   "en": "The message is that to succeed in business you have to be different.",
+   "zh": "它传达的信息是：要在商业上成功，你必须与众不同。"
+  },
+  {
+   "i": 2,
+   "en": "Business can be fun, a business can be run with love and it can do good.",
+   "zh": "生意可以有趣，可以带着爱去做，也可以做善事。"
+  },
+  {
+   "i": 3,
+   "en": "In business, as in life, I need to enjoy myself, to have a feeling of family and to feel excited by the unexpected.",
+   "zh": "在生意中，就像在生活中，我需要享受自己，需要家庭般的感觉，也需要为意外而兴奋。"
+  },
+  {
+   "i": 4,
+   "en": "I have always wanted the people who work for The Body Shop' to feel the same way.",
+   "zh": "我一直希望为美体小铺工作的人也有同样的感受。"
+  }
+ ]
+}

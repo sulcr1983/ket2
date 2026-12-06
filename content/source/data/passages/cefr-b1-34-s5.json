@@ -1,0 +1,44 @@
+{
+ "id": "cefr-b1-34-s5",
+ "title": "34 (B1)（5/6）",
+ "level": "B1",
+ "topic": "reference",
+ "words": 90,
+ "source": {
+  "name": "Cambridge English exams reading corpus (UniversalCEFR/cambridge_exams_en)",
+  "url": "https://huggingface.co/datasets/UniversalCEFR/cambridge_exams_en",
+  "license": "CC BY-NC-SA 4.0",
+  "attribution": "Xia, Kochmar & Briscoe (2016) Cambridge English Readability Dataset；上游版权归 Cambridge University Press & Assessment。个人自学自用，不对外分发。",
+  "adapted": "已切段改编（原长文按句界切为 60~90 词小段）",
+  "packId": "cefr-cambridge",
+  "exam": "B1 Preliminary (PET)",
+  "translation": "zh 为人工译文（14 篇官方样卷 + 334 篇开放语料，逐句翻译）"
+ },
+ "sentences": [
+  {
+   "i": 0,
+   "en": "She has also supported environmental organisations, for example doing research projects or making films.",
+   "zh": "她还支持环保组织，比如做研究项目或拍电影。"
+  },
+  {
+   "i": 1,
+   "en": "Spending her childhood on the Caribbean island of Grand Cayman, she went swimming whenever she could, and long afternoons were spent exploring.",
+   "zh": "她在加勒比大开曼岛度过童年，只要有机会就去游泳，漫长的下午都在探索。"
+  },
+  {
+   "i": 2,
+   "en": "Tanya says her life today is like living childhood dreams.",
+   "zh": "坦娅说，她现在的生活就像活在童年的梦想里。"
+  },
+  {
+   "i": 3,
+   "en": "Because she is well-known in some countries, she thinks people are prepared to listen to her when she is talking about environmental issues.",
+   "zh": "由于她在一些国家很有名，她认为人们在她谈环境问题时会愿意听。"
+  },
+  {
+   "i": 4,
+   "en": "As for the future, Tanya, who is now in her thirties, says she plans to keep breaking her own world records.",
+   "zh": "至于未来，现在已经三十多岁的坦娅说，她打算继续打破自己的世界纪录。"
+  }
+ ]
+}

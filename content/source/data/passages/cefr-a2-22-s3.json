@@ -1,0 +1,29 @@
+{
+ "id": "cefr-a2-22-s3",
+ "title": "22 (A2)（3/3）",
+ "level": "A2",
+ "topic": "reference",
+ "words": 40,
+ "source": {
+  "name": "Cambridge English exams reading corpus (UniversalCEFR/cambridge_exams_en)",
+  "url": "https://huggingface.co/datasets/UniversalCEFR/cambridge_exams_en",
+  "license": "CC BY-NC-SA 4.0",
+  "attribution": "Xia, Kochmar & Briscoe (2016) Cambridge English Readability Dataset；上游版权归 Cambridge University Press & Assessment。个人自学自用，不对外分发。",
+  "adapted": "已切段改编（原长文按句界切为 60~90 词小段）",
+  "packId": "cefr-cambridge",
+  "exam": "A2 Key (KET)",
+  "translation": "zh 为人工译文（14 篇官方样卷 + 334 篇开放语料，逐句翻译）"
+ },
+ "sentences": [
+  {
+   "i": 0,
+   "en": "When I get back from a long journey, all I can do is eat something and then go to bed!",
+   "zh": "长途飞行回来后，我能做的只有吃点东西然后倒头就睡！"
+  },
+  {
+   "i": 1,
+   "en": "I don't earn much money, but I'm happy with British Airways and want to stay there and continue to travel.",
+   "zh": "我挣得不多，但我在英航很开心，想留下来继续飞。"
+  }
+ ]
+}

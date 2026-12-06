@@ -1,0 +1,44 @@
+{
+ "id": "cefr-b1-14-s1",
+ "title": "14 (B1)（1/3）",
+ "level": "B1",
+ "topic": "reference",
+ "words": 79,
+ "source": {
+  "name": "Cambridge English exams reading corpus (UniversalCEFR/cambridge_exams_en)",
+  "url": "https://huggingface.co/datasets/UniversalCEFR/cambridge_exams_en",
+  "license": "CC BY-NC-SA 4.0",
+  "attribution": "Xia, Kochmar & Briscoe (2016) Cambridge English Readability Dataset；上游版权归 Cambridge University Press & Assessment。个人自学自用，不对外分发。",
+  "adapted": "已切段改编（原长文按句界切为 60~90 词小段）",
+  "packId": "cefr-cambridge",
+  "exam": "B1 Preliminary (PET)",
+  "translation": "zh 为人工译文（14 篇官方样卷 + 334 篇开放语料，逐句翻译）"
+ },
+ "sentences": [
+  {
+   "i": 0,
+   "en": "No Title The best age to start learning the violin is between three and six,\" says Margaret Porter, a violinist and music teacher.",
+   "zh": "无题：学小提琴最好的年龄是三到六岁，”小提琴家兼音乐教师玛格丽特·波特说。"
+  },
+  {
+   "i": 1,
+   "en": "It's the time when you are learning about the world.",
+   "zh": "那是你开始认识世界的时期。"
+  },
+  {
+   "i": 2,
+   "en": "Margaret, who lives in London, prefers to take pupils at three and four, although she has made lots of exceptions for keen five-year-olds.",
+   "zh": "住在伦敦的玛格丽特更愿意收三四岁的学生，不过也为热切的五岁孩子破过很多例。"
+  },
+  {
+   "i": 3,
+   "en": "When she started teaching the violin in 1972, her first class consisted of her children's five-year-old school friends.",
+   "zh": "1972 年开始教小提琴时，她的第一个班就是自己孩子五岁的同学。"
+  },
+  {
+   "i": 4,
+   "en": "Margaret's pupils have group lessons.",
+   "zh": "玛格丽特的学生上小组课。"
+  }
+ ]
+}

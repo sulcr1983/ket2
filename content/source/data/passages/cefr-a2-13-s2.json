@@ -1,0 +1,49 @@
+{
+ "id": "cefr-a2-13-s2",
+ "title": "13 (A2)（2/3）",
+ "level": "A2",
+ "topic": "reference",
+ "words": 81,
+ "source": {
+  "name": "Cambridge English exams reading corpus (UniversalCEFR/cambridge_exams_en)",
+  "url": "https://huggingface.co/datasets/UniversalCEFR/cambridge_exams_en",
+  "license": "CC BY-NC-SA 4.0",
+  "attribution": "Xia, Kochmar & Briscoe (2016) Cambridge English Readability Dataset；上游版权归 Cambridge University Press & Assessment。个人自学自用，不对外分发。",
+  "adapted": "已切段改编（原长文按句界切为 60~90 词小段）",
+  "packId": "cefr-cambridge",
+  "exam": "A2 Key (KET)",
+  "translation": "zh 为人工译文（14 篇官方样卷 + 334 篇开放语料，逐句翻译）"
+ },
+ "sentences": [
+  {
+   "i": 0,
+   "en": "All through the summer, he went on short trips in his plane and the young geese flew after him.",
+   "zh": "整个夏天，他都开着小飞机短途飞行，小雁们跟在后面飞。"
+  },
+  {
+   "i": 1,
+   "en": "When the cold weather arrived in autumn, Bill flew to Virginia in the United States, 600 miles south of his home in Canada.",
+   "zh": "秋天转冷时，比尔飞往美国弗吉尼亚州，那里位于他加拿大住处以南 600 英里。"
+  },
+  {
+   "i": 2,
+   "en": "The geese followed him all the way.",
+   "zh": "雁群一路跟着他。"
+  },
+  {
+   "i": 3,
+   "en": "Bill left the geese in Virginia and he returned home.",
+   "zh": "比尔把雁留在弗吉尼亚，自己回了家。"
+  },
+  {
+   "i": 4,
+   "en": "This spring, Bill was waiting for the birds to come back.",
+   "zh": "今年春天，比尔等着这些雁回来。"
+  },
+  {
+   "i": 5,
+   "en": "They didn't arrive, so Bill flew to Virginia to get them.",
+   "zh": "它们没有回来，于是比尔飞到弗吉尼亚去接它们。"
+  }
+ ]
+}

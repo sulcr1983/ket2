@@ -1,0 +1,44 @@
+{
+ "id": "cefr-a2-63-s1",
+ "title": "63 (A2)（1/3）",
+ "level": "A2",
+ "topic": "reference",
+ "words": 79,
+ "source": {
+  "name": "Cambridge English exams reading corpus (UniversalCEFR/cambridge_exams_en)",
+  "url": "https://huggingface.co/datasets/UniversalCEFR/cambridge_exams_en",
+  "license": "CC BY-NC-SA 4.0",
+  "attribution": "Xia, Kochmar & Briscoe (2016) Cambridge English Readability Dataset；上游版权归 Cambridge University Press & Assessment。个人自学自用，不对外分发。",
+  "adapted": "已切段改编（原长文按句界切为 60~90 词小段）",
+  "packId": "cefr-cambridge",
+  "exam": "A2 Key (KET)",
+  "translation": "zh 为人工译文（14 篇官方样卷 + 334 篇开放语料，逐句翻译）"
+ },
+ "sentences": [
+  {
+   "i": 0,
+   "en": "The Elephant Show by Daniel Allsop, age 14 Last summer, I went to Thailand for a beach holiday with my family.",
+   "zh": "大象表演　作者：丹尼尔·奥尔索普，14 岁　去年夏天，我和家人去泰国度海滩假期。"
+  },
+  {
+   "i": 1,
+   "en": "One day, we took a trip to a park not far from our hotel.",
+   "zh": "有一天，我们去了离酒店不远的一个公园。"
+  },
+  {
+   "i": 2,
+   "en": "It had beautiful flower gardens but we were only interested in the elephant show.",
+   "zh": "那里有美丽的花园，但我们只对大象表演感兴趣。"
+  },
+  {
+   "i": 3,
+   "en": "We went straight to a large square with seats on three sides.",
+   "zh": "我们径直走到一个三面有座位的大广场。"
+  },
+  {
+   "i": 4,
+   "en": "Three elephants came in with their keepers and stood in front of a large piece of white card.",
+   "zh": "三头大象跟着饲养员进来，站在一大块白卡片前。"
+  }
+ ]
+}

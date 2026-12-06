@@ -1,0 +1,49 @@
+{
+ "id": "ket-schools-sample-p3-s3",
+ "title": "Starting at a new school (By Anna Gray, age 11)（3/3）",
+ "level": "A2",
+ "topic": "mc",
+ "words": 89,
+ "source": {
+  "name": "Cambridge English A2 Key for Schools 官方免费样题（2022 sample tests）",
+  "url": "https://www.cambridgeenglish.org/exams-and-tests/key-for-schools/preparation/",
+  "license": "Cambridge 官网公开样题 — 个人自学自用",
+  "attribution": "试卷与音频版权归 Cambridge University Press & Assessment 所有；本包仅为家庭内部学习整理，不对外分发。",
+  "adapted": "已切段改编（原长文按句界切为 60~90 词小段）",
+  "packId": "ket-schools-sample",
+  "exam": "A2 Key for Schools",
+  "translation": "zh 为人工译文（14 篇官方样卷）；其余段落为 Cloudflare M2M100 机器翻译，可人工修订"
+ },
+ "sentences": [
+  {
+   "i": 0,
+   "en": "At primary school we had all our lessons in one classroom.",
+   "zh": "上小学时，我们所有课都在同一间教室里上。"
+  },
+  {
+   "i": 1,
+   "en": "Now each subject is taught in a different room.",
+   "zh": "现在每门课都在不同的教室上。"
+  },
+  {
+   "i": 2,
+   "en": "It was difficult to find the classrooms at first because the school is so big.",
+   "zh": "一开始很难找到教室，因为学校太大了。"
+  },
+  {
+   "i": 3,
+   "en": "But the teachers gave us each a map of the school, so it's getting easier now.",
+   "zh": "但老师给每个人发了一张学校地图，所以现在好找多了。"
+  },
+  {
+   "i": 4,
+   "en": "The worst thing is that I have lots more homework to do now.",
+   "zh": "最糟的是，我现在作业多多了。"
+  },
+  {
+   "i": 5,
+   "en": "Some of it is fun but I need to get better at remembering when I have to give different pieces of work to the teachers!",
+   "zh": "有些作业挺有意思，但我得记清楚每样作业该什么时候交给老师！"
+  }
+ ]
+}

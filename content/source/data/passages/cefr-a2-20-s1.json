@@ -1,0 +1,44 @@
+{
+ "id": "cefr-a2-20-s1",
+ "title": "20 (A2)（1/2）",
+ "level": "A2",
+ "topic": "reference",
+ "words": 81,
+ "source": {
+  "name": "Cambridge English exams reading corpus (UniversalCEFR/cambridge_exams_en)",
+  "url": "https://huggingface.co/datasets/UniversalCEFR/cambridge_exams_en",
+  "license": "CC BY-NC-SA 4.0",
+  "attribution": "Xia, Kochmar & Briscoe (2016) Cambridge English Readability Dataset；上游版权归 Cambridge University Press & Assessment。个人自学自用，不对外分发。",
+  "adapted": "已切段改编（原长文按句界切为 60~90 词小段）",
+  "packId": "cefr-cambridge",
+  "exam": "A2 Key (KET)",
+  "translation": "zh 为人工译文（14 篇官方样卷 + 334 篇开放语料，逐句翻译）"
+ },
+ "sentences": [
+  {
+   "i": 0,
+   "en": "THE OSTRICH The ostrich is the largest bird in the world, and an adult can be more than 90 kilos.",
+   "zh": "鸵鸟：鸵鸟是世界上最大的鸟，成年鸵鸟体重可超过 90 公斤。"
+  },
+  {
+   "i": 1,
+   "en": "Most wild ostriches live in southern Africa, but there are only a few of them left.",
+   "zh": "大多数野生鸵鸟生活在非洲南部，但如今数量已经很少。"
+  },
+  {
+   "i": 2,
+   "en": "Like all birds, ostriches have wings, but they cannot fly.",
+   "zh": "和所有鸟一样，鸵鸟有翅膀，但不会飞。"
+  },
+  {
+   "i": 3,
+   "en": "They use their wings to help them turn when they are running.",
+   "zh": "它们奔跑时用翅膀帮助转向。"
+  },
+  {
+   "i": 4,
+   "en": "Ostriches can run very fast, from 65 to 90 kilometres an hour, so it is very difficult for other animals to catch them.",
+   "zh": "鸵鸟跑得很快，时速 65 到 90 公里，其他动物很难追上它们。"
+  }
+ ]
+}

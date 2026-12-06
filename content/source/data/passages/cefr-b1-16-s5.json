@@ -1,0 +1,44 @@
+{
+ "id": "cefr-b1-16-s5",
+ "title": "16 (B1)（5/5）",
+ "level": "B1",
+ "topic": "reference",
+ "words": 89,
+ "source": {
+  "name": "Cambridge English exams reading corpus (UniversalCEFR/cambridge_exams_en)",
+  "url": "https://huggingface.co/datasets/UniversalCEFR/cambridge_exams_en",
+  "license": "CC BY-NC-SA 4.0",
+  "attribution": "Xia, Kochmar & Briscoe (2016) Cambridge English Readability Dataset；上游版权归 Cambridge University Press & Assessment。个人自学自用，不对外分发。",
+  "adapted": "已切段改编（原长文按句界切为 60~90 词小段）",
+  "packId": "cefr-cambridge",
+  "exam": "B1 Preliminary (PET)",
+  "translation": "zh 为人工译文（14 篇官方样卷 + 334 篇开放语料，逐句翻译）"
+ },
+ "sentences": [
+  {
+   "i": 0,
+   "en": "Why not start on an adventure which will give you years of pleasure?",
+   "zh": "何不开始这段能带给你多年乐趣的冒险呢？"
+  },
+  {
+   "i": 1,
+   "en": "You'll spend many happy hours looking at the amazing variety of stamps in your collection or searching for unusual ones which you know are out there somewhere just waiting to be found.",
+   "zh": "你会花很多快乐时光欣赏收藏中各式各样的邮票，或者寻找那些你知道正藏在某处等你发现的稀有邮票。"
+  },
+  {
+   "i": 2,
+   "en": "So join the Stamp Collectors' Club today and discover the fun and excitement of stamp collecting.",
+   "zh": "那就今天加入集邮者俱乐部，体验集邮的乐趣和兴奋吧。"
+  },
+  {
+   "i": 3,
+   "en": "To join the Club simply complete the application form and send your membership fee.",
+   "zh": "加入只需填好申请表并寄出会费。"
+  },
+  {
+   "i": 4,
+   "en": "Your Starter Pack will be sent within 28 days of receipt of your application.",
+   "zh": "我们会在收到申请后 28 天内寄出入门包。"
+  }
+ ]
+}

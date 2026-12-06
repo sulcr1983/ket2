@@ -1,0 +1,59 @@
+{
+ "id": "cefr-b1-26-s3",
+ "title": "26 (B1)（3/4）",
+ "level": "B1",
+ "topic": "reference",
+ "words": 90,
+ "source": {
+  "name": "Cambridge English exams reading corpus (UniversalCEFR/cambridge_exams_en)",
+  "url": "https://huggingface.co/datasets/UniversalCEFR/cambridge_exams_en",
+  "license": "CC BY-NC-SA 4.0",
+  "attribution": "Xia, Kochmar & Briscoe (2016) Cambridge English Readability Dataset；上游版权归 Cambridge University Press & Assessment。个人自学自用，不对外分发。",
+  "adapted": "已切段改编（原长文按句界切为 60~90 词小段）",
+  "packId": "cefr-cambridge",
+  "exam": "B1 Preliminary (PET)",
+  "translation": "zh 为人工译文（14 篇官方样卷 + 334 篇开放语料，逐句翻译）"
+ },
+ "sentences": [
+  {
+   "i": 0,
+   "en": "00am to write the essays I'd missed.",
+   "zh": "00 起床，补写落下的论文。"
+  },
+  {
+   "i": 1,
+   "en": "I didn't tell my university friends, but they found out and thought it was great.",
+   "zh": "我没告诉大学同学，但他们后来知道了，觉得很棒。"
+  },
+  {
+   "i": 2,
+   "en": "It was an amazing experience I'm so lucky.",
+   "zh": "那是一次了不起的经历，我太幸运了。"
+  },
+  {
+   "i": 3,
+   "en": "After university, I definitely want to make acting my career.",
+   "zh": "大学毕业后，我肯定想把演戏当作职业。"
+  },
+  {
+   "i": 4,
+   "en": "I'm not from an acting family, though my grandfather was an opera singer.",
+   "zh": "我不是出身演艺家庭，不过我爷爷是歌剧演员。"
+  },
+  {
+   "i": 5,
+   "en": "I've tried for other TV parts but haven't received any offers yet.",
+   "zh": "我试过其他电视角色，但还没收到邀约。"
+  },
+  {
+   "i": 6,
+   "en": "I don't know how I managed it all, because I had a full social life too.",
+   "zh": "我不知道自己是怎么应付过来的，因为我社交生活也很满。"
+  },
+  {
+   "i": 7,
+   "en": "When filming finished, I hardly knew what to do.",
+   "zh": "拍摄结束后，我几乎不知道该做什么。"
+  }
+ ]
+}

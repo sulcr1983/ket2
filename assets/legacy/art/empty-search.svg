@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160" fill="none">
+<defs>
+  <linearGradient id="srGlass" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#F4FFFA" stop-opacity=".96"/>
+    <stop offset=".55" stop-color="#C9EEDB" stop-opacity=".92"/>
+    <stop offset="1" stop-color="#8FD3B0" stop-opacity=".9"/>
+  </linearGradient>
+  <linearGradient id="srRing" x1="0" y1="0" x2="1" y2="0">
+    <stop offset="0" stop-color="#3D9D7B"/><stop offset=".55" stop-color="#1C644E"/>
+    <stop offset="1" stop-color="#0D3B2E"/>
+  </linearGradient>
+  <linearGradient id="srCardA" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#E3EFE9"/>
+  </linearGradient>
+  <linearGradient id="srCardB" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#FFFCF4"/><stop offset="1" stop-color="#F0D6A4"/>
+  </linearGradient>
+</defs>
+
+<!-- 落影 -->
+<ellipse cx="80" cy="136" rx="42" ry="6" fill="#04150F" opacity=".22"/>
+
+<!-- 后卡片（奶油，倾斜） -->
+<g transform="rotate(-11 66 104)">
+  <rect x="38" y="80" width="56" height="42" rx="7" fill="url(#srCardB)" stroke="#C39B5B" stroke-width="1.4"/>
+  <rect x="38" y="80" width="56" height="8" rx="4" fill="#FFFFFF" opacity=".5"/>
+  <path d="M48 96h30M48 104h22" stroke="#C39B5B" stroke-width="2" stroke-linecap="round" opacity=".55"/>
+</g>
+<!-- 前卡片（薄荷白，反向倾斜） -->
+<g transform="rotate(9 98 108)">
+  <rect x="74" y="86" width="56" height="40" rx="7" fill="url(#srCardA)" stroke="#A7E3C6" stroke-width="1.4"/>
+  <rect x="74" y="86" width="56" height="8" rx="4" fill="#FFFFFF" opacity=".7"/>
+  <path d="M84 101h30M84 109h18" stroke="#8FD3B0" stroke-width="2" stroke-linecap="round" opacity=".8"/>
+</g>
+
+<!-- 放大镜：镜头（薄荷玻璃）+ 深绿镜框 + 手柄 -->
+<circle cx="78" cy="68" r="30" fill="url(#srGlass)" stroke="url(#srRing)" stroke-width="6"/>
+<!-- 镜片高光：左上一条弧 -->
+<path d="M60 52a24 24 0 0 1 16-8" stroke="#FFFFFF" stroke-width="3.4" stroke-linecap="round" opacity=".85"/>
+<!-- 镜片内：一条划掉的横线（"没找到"的语义，不用问号，避免像报错） -->
+<path d="M66 68h24" stroke="#5FB08B" stroke-width="3" stroke-linecap="round" opacity=".55"/>
+<path d="M70 63l16 10" stroke="#C43E2C" stroke-width="2.6" stroke-linecap="round" opacity=".75"/>
+<!-- 手柄 -->
+<path d="M99 90l17 17" stroke="url(#srRing)" stroke-width="9" stroke-linecap="round"/>
+<path d="M100 91l15 15" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" opacity=".28"/>
+</svg>

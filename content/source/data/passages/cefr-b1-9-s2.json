@@ -1,0 +1,39 @@
+{
+ "id": "cefr-b1-9-s2",
+ "title": "9 (B1)（2/2）",
+ "level": "B1",
+ "topic": "reference",
+ "words": 79,
+ "source": {
+  "name": "Cambridge English exams reading corpus (UniversalCEFR/cambridge_exams_en)",
+  "url": "https://huggingface.co/datasets/UniversalCEFR/cambridge_exams_en",
+  "license": "CC BY-NC-SA 4.0",
+  "attribution": "Xia, Kochmar & Briscoe (2016) Cambridge English Readability Dataset；上游版权归 Cambridge University Press & Assessment。个人自学自用，不对外分发。",
+  "adapted": "已切段改编（原长文按句界切为 60~90 词小段）",
+  "packId": "cefr-cambridge",
+  "exam": "B1 Preliminary (PET)",
+  "translation": "zh 为人工译文（14 篇官方样卷 + 334 篇开放语料，逐句翻译）"
+ },
+ "sentences": [
+  {
+   "i": 0,
+   "en": "Standing with its feet in the water and its head in the mountains, this city allows its residents to ski on slopes just 15 minutes by car from the city centre.",
+   "zh": "这座城市脚踩水面、头顶群山，居民开车只要 15 分钟就能从市中心到山坡滑雪。"
+  },
+  {
+   "i": 1,
+   "en": "Thirty passenger trains a day used to set off from Vancouver on the cross- continent railway.",
+   "zh": "过去每天有三十班客运列车从温哥华出发，走横贯大陆的铁路。"
+  },
+  {
+   "i": 2,
+   "en": "Now there are just three a week, but the ride is still a great adventure.",
+   "zh": "现在每周只有三班，但这趟旅程仍是一场伟大的冒险。"
+  },
+  {
+   "i": 3,
+   "en": "You sleep on board, which is fun, but travel through some of the best scenery at night.",
+   "zh": "你睡在车上，这很有趣，但会在夜里穿过一些最美的风景。"
+  }
+ ]
+}

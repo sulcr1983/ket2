@@ -1,0 +1,44 @@
+{
+ "id": "cefr-b1-25-s3",
+ "title": "25 (B1)（3/5）",
+ "level": "B1",
+ "topic": "reference",
+ "words": 88,
+ "source": {
+  "name": "Cambridge English exams reading corpus (UniversalCEFR/cambridge_exams_en)",
+  "url": "https://huggingface.co/datasets/UniversalCEFR/cambridge_exams_en",
+  "license": "CC BY-NC-SA 4.0",
+  "attribution": "Xia, Kochmar & Briscoe (2016) Cambridge English Readability Dataset；上游版权归 Cambridge University Press & Assessment。个人自学自用，不对外分发。",
+  "adapted": "已切段改编（原长文按句界切为 60~90 词小段）",
+  "packId": "cefr-cambridge",
+  "exam": "B1 Preliminary (PET)",
+  "translation": "zh 为人工译文（14 篇官方样卷 + 334 篇开放语料，逐句翻译）"
+ },
+ "sentences": [
+  {
+   "i": 0,
+   "en": "There is no entry fee for anyone belonging to the Society (non-members pay an entry fee of PS5).",
+   "zh": "协会会员免费参赛（非会员交 5 英镑参赛费）。"
+  },
+  {
+   "i": 1,
+   "en": "The competition runs from April until the end of October each year.",
+   "zh": "大赛每年四月到十月底举行。"
+  },
+  {
+   "i": 2,
+   "en": "The ten best entries will appear in the Society's annual book of short stories.",
+   "zh": "十篇最佳作品将收入协会的年度短篇小说集。"
+  },
+  {
+   "i": 3,
+   "en": "The actual winner will receive a publishing contract to produce his or her own collection of short stories.",
+   "zh": "真正的获奖者将获得出版合同，出版自己的短篇集。"
+  },
+  {
+   "i": 4,
+   "en": "Education For nearly thirty years the Society has taken writers into classrooms, providing children and teachers with new ideas and building confidence in their own writing.",
+   "zh": "教育：近三十年来，协会把作家带进课堂，为孩子和老师提供新想法，培养他们写作的自信。"
+  }
+ ]
+}

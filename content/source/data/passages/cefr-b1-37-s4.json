@@ -1,0 +1,34 @@
+{
+ "id": "cefr-b1-37-s4",
+ "title": "37 (B1)（4/6）",
+ "level": "B1",
+ "topic": "reference",
+ "words": 77,
+ "source": {
+  "name": "Cambridge English exams reading corpus (UniversalCEFR/cambridge_exams_en)",
+  "url": "https://huggingface.co/datasets/UniversalCEFR/cambridge_exams_en",
+  "license": "CC BY-NC-SA 4.0",
+  "attribution": "Xia, Kochmar & Briscoe (2016) Cambridge English Readability Dataset；上游版权归 Cambridge University Press & Assessment。个人自学自用，不对外分发。",
+  "adapted": "已切段改编（原长文按句界切为 60~90 词小段）",
+  "packId": "cefr-cambridge",
+  "exam": "B1 Preliminary (PET)",
+  "translation": "zh 为人工译文（14 篇官方样卷 + 334 篇开放语料，逐句翻译）"
+ },
+ "sentences": [
+  {
+   "i": 0,
+   "en": "Being a member: All we are asking you to do while you are a member is to choose four books during your first year.",
+   "zh": "会员义务：我们只要求你在成为会员的第一年里选四本书。"
+  },
+  {
+   "i": 1,
+   "en": "After that, you can decide on the number of books you wish to take.",
+   "zh": "之后你可以自己决定买多少本。"
+  },
+  {
+   "i": 2,
+   "en": "In each of our monthly club magazines, our experienced staff choose a Club Choice book - a work of fiction or a reference title which they feel is particularly worth buying, and which is offered at an extra-special price.",
+   "zh": "在每期月度杂志里，经验丰富的员工会选出一本“俱乐部推荐”——他们认为特别值得买的小说或参考书，以特别优惠价提供。"
+  }
+ ]
+}

@@ -1,0 +1,29 @@
+{
+ "id": "cefr-a2-1-s3",
+ "title": "1 (A2)（3/3）",
+ "level": "A2",
+ "topic": "reference",
+ "words": 35,
+ "source": {
+  "name": "Cambridge English exams reading corpus (UniversalCEFR/cambridge_exams_en)",
+  "url": "https://huggingface.co/datasets/UniversalCEFR/cambridge_exams_en",
+  "license": "CC BY-NC-SA 4.0",
+  "attribution": "Xia, Kochmar & Briscoe (2016) Cambridge English Readability Dataset；上游版权归 Cambridge University Press & Assessment。个人自学自用，不对外分发。",
+  "adapted": "已切段改编（原长文按句界切为 60~90 词小段）",
+  "packId": "cefr-cambridge",
+  "exam": "A2 Key (KET)",
+  "translation": "zh 为人工译文（14 篇官方样卷 + 334 篇开放语料，逐句翻译）"
+ },
+ "sentences": [
+  {
+   "i": 0,
+   "en": "She goes to London to study English and medicine but one day she meets a man who asks her to go to the USA with him to become a film star ...",
+   "zh": "她去伦敦学英语和医学，但有一天遇到一个男人，请她跟他去美国当电影明星……"
+  },
+  {
+   "i": 1,
+   "en": "What will Tina do?",
+   "zh": "蒂娜会怎么选择？"
+  }
+ ]
+}

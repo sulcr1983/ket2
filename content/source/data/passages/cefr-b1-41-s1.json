@@ -1,0 +1,44 @@
+{
+ "id": "cefr-b1-41-s1",
+ "title": "41 (B1)（1/4）",
+ "level": "B1",
+ "topic": "reference",
+ "words": 90,
+ "source": {
+  "name": "Cambridge English exams reading corpus (UniversalCEFR/cambridge_exams_en)",
+  "url": "https://huggingface.co/datasets/UniversalCEFR/cambridge_exams_en",
+  "license": "CC BY-NC-SA 4.0",
+  "attribution": "Xia, Kochmar & Briscoe (2016) Cambridge English Readability Dataset；上游版权归 Cambridge University Press & Assessment。个人自学自用，不对外分发。",
+  "adapted": "已切段改编（原长文按句界切为 60~90 词小段）",
+  "packId": "cefr-cambridge",
+  "exam": "B1 Preliminary (PET)",
+  "translation": "zh 为人工译文（14 篇官方样卷 + 334 篇开放语料，逐句翻译）"
+ },
+ "sentences": [
+  {
+   "i": 0,
+   "en": "Craigie Aitchison The painter Craigie Aitchison was born in Scotland.",
+   "zh": "克雷吉·艾奇逊：画家克雷吉·艾奇逊出生在苏格兰。"
+  },
+  {
+   "i": 1,
+   "en": "He came to London intending to study law, but went to art school instead.",
+   "zh": "他来伦敦本想学法律，却进了艺术学校。"
+  },
+  {
+   "i": 2,
+   "en": "There he found the traditional drawing classes difficult, but still kept on painting.",
+   "zh": "在那里他觉得传统素描课很难，但仍坚持画画。"
+  },
+  {
+   "i": 3,
+   "en": "In his late twenties he was given money by the Italian government to study art, and became interested in early Italian artists, which shows in some of his work.",
+   "zh": "二十多岁时，意大利政府给他钱去学艺术，他开始对早期意大利画家感兴趣，这在他的一些作品里能看出来。"
+  },
+  {
+   "i": 4,
+   "en": "He loved the greens and browns of the Italian fields and the clear light there, and wanted to put this light into his paintings.",
+   "zh": "他喜爱意大利田野的绿色和棕色，以及那里清亮的光，想把这种光画进自己的作品。"
+  }
+ ]
+}

@@ -1,0 +1,44 @@
+{
+ "id": "cefr-b1-43-s2",
+ "title": "43 (B1)（2/6）",
+ "level": "B1",
+ "topic": "reference",
+ "words": 88,
+ "source": {
+  "name": "Cambridge English exams reading corpus (UniversalCEFR/cambridge_exams_en)",
+  "url": "https://huggingface.co/datasets/UniversalCEFR/cambridge_exams_en",
+  "license": "CC BY-NC-SA 4.0",
+  "attribution": "Xia, Kochmar & Briscoe (2016) Cambridge English Readability Dataset；上游版权归 Cambridge University Press & Assessment。个人自学自用，不对外分发。",
+  "adapted": "已切段改编（原长文按句界切为 60~90 词小段）",
+  "packId": "cefr-cambridge",
+  "exam": "B1 Preliminary (PET)",
+  "translation": "zh 为人工译文（14 篇官方样卷 + 334 篇开放语料，逐句翻译）"
+ },
+ "sentences": [
+  {
+   "i": 0,
+   "en": "This year at least a thousand balloons from over one third of the countries of the world are expected at its current out-of-town site.",
+   "zh": "今年预计至少有一千只热气球来到现在的城郊场地，来自世界三分之一以上的国家。"
+  },
+  {
+   "i": 1,
+   "en": "What to see The pilots are in radio contact with each other and all light up the burners of their balloons at the same time.",
+   "zh": "看什么：飞行员之间通过无线电联络，同时点燃各自气球的燃烧器。"
+  },
+  {
+   "i": 2,
+   "en": "These are known as 'balloon glows' and are an opportunity to take fantastic photographs.",
+   "zh": "这被称为“气球发光”，是拍出绝佳照片的机会。"
+  },
+  {
+   "i": 3,
+   "en": "However, you must arrive just after night has fallen or before.",
+   "zh": "不过你必须在入夜不久或凌晨"
+  },
+  {
+   "i": 4,
+   "en": "30 am to see these 'glows' as the balloons rise into the dark sky.",
+   "zh": "30 之前赶到，才能看到气球在暗空中升起的“发光”。"
+  }
+ ]
+}

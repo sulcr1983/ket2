@@ -1,0 +1,64 @@
+{
+ "id": "cefr-a2-42-s1",
+ "title": "42 (A2)（1/2）",
+ "level": "A2",
+ "topic": "reference",
+ "words": 85,
+ "source": {
+  "name": "Cambridge English exams reading corpus (UniversalCEFR/cambridge_exams_en)",
+  "url": "https://huggingface.co/datasets/UniversalCEFR/cambridge_exams_en",
+  "license": "CC BY-NC-SA 4.0",
+  "attribution": "Xia, Kochmar & Briscoe (2016) Cambridge English Readability Dataset；上游版权归 Cambridge University Press & Assessment。个人自学自用，不对外分发。",
+  "adapted": "已切段改编（原长文按句界切为 60~90 词小段）",
+  "packId": "cefr-cambridge",
+  "exam": "A2 Key (KET)",
+  "translation": "zh 为人工译文（14 篇官方样卷 + 334 篇开放语料，逐句翻译）"
+ },
+ "sentences": [
+  {
+   "i": 0,
+   "en": "Dear David, I am going to visit your country next month.",
+   "zh": "亲爱的大卫：下个月我要去你们国家。"
+  },
+  {
+   "i": 1,
+   "en": "I'm going to travel with two friends.",
+   "zh": "我会和两个朋友一起去旅行。"
+  },
+  {
+   "i": 2,
+   "en": "We don't know where to stay.",
+   "zh": "我们不知道住哪里。"
+  },
+  {
+   "i": 3,
+   "en": "Are there any cheap hotels in your town?",
+   "zh": "你们镇上有没有便宜的旅馆？"
+  },
+  {
+   "i": 4,
+   "en": "We would like to stay somewhere in the centre.",
+   "zh": "我们想住在市中心。"
+  },
+  {
+   "i": 5,
+   "en": "Can you help us?",
+   "zh": "你能帮我们吗？"
+  },
+  {
+   "i": 6,
+   "en": "Carlos Dear Carlos, Hotels in the centre are expensive, but I have good news.",
+   "zh": "卡洛斯　亲爱的卡洛斯：市中心的旅馆很贵，不过我有个好消息。"
+  },
+  {
+   "i": 7,
+   "en": "I have spoken to my aunt Gloria about you and she says you can all stay at her house.",
+   "zh": "我跟姑妈格洛丽亚说了你们的事，她说你们都可以住她家。"
+  },
+  {
+   "i": 8,
+   "en": "It has more bedrooms that my house!",
+   "zh": "她家的卧室比我家还多！"
+  }
+ ]
+}

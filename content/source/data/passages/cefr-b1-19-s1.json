@@ -1,0 +1,44 @@
+{
+ "id": "cefr-b1-19-s1",
+ "title": "19 (B1)（1/6）",
+ "level": "B1",
+ "topic": "reference",
+ "words": 88,
+ "source": {
+  "name": "Cambridge English exams reading corpus (UniversalCEFR/cambridge_exams_en)",
+  "url": "https://huggingface.co/datasets/UniversalCEFR/cambridge_exams_en",
+  "license": "CC BY-NC-SA 4.0",
+  "attribution": "Xia, Kochmar & Briscoe (2016) Cambridge English Readability Dataset；上游版权归 Cambridge University Press & Assessment。个人自学自用，不对外分发。",
+  "adapted": "已切段改编（原长文按句界切为 60~90 词小段）",
+  "packId": "cefr-cambridge",
+  "exam": "B1 Preliminary (PET)",
+  "translation": "zh 为人工译文（14 篇官方样卷 + 334 篇开放语料，逐句翻译）"
+ },
+ "sentences": [
+  {
+   "i": 0,
+   "en": "Gallery News Easter quiz for children During the Easter holidays young visitors can take part in a quiz on the subject.",
+   "zh": "美术馆新闻：儿童复活节问答　复活节假期里，小观众可以参加相关主题的问答。"
+  },
+  {
+   "i": 1,
+   "en": "The free quiz sheets can be picked up from the desk at the Orange Street entrance.",
+   "zh": "免费答题纸可在橙街入口的服务台领取。"
+  },
+  {
+   "i": 2,
+   "en": "Children will be directed to 14 surprising paintings and asked a variety of questions about them.",
+   "zh": "孩子们会被带到 14 幅出人意料的画前，回答各种问题。"
+  },
+  {
+   "i": 3,
+   "en": "The quiz sheets will be available during normal gallery hours from 25 March until 9 April.",
+   "zh": "答题纸在 3 月 25 日至 4 月 9 日正常开馆时间提供。"
+  },
+  {
+   "i": 4,
+   "en": "New picture The Gallery now has a fine still life by the Dutch 18th century painter Jan van Os.",
+   "zh": "新画作：美术馆新收藏了一幅荷兰十八世纪画家扬·范·奥斯的精美静物画。"
+  }
+ ]
+}

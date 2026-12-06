@@ -1,0 +1,54 @@
+{
+ "id": "cefr-a2-23-s1",
+ "title": "23 (A2)（1/2）",
+ "level": "A2",
+ "topic": "reference",
+ "words": 87,
+ "source": {
+  "name": "Cambridge English exams reading corpus (UniversalCEFR/cambridge_exams_en)",
+  "url": "https://huggingface.co/datasets/UniversalCEFR/cambridge_exams_en",
+  "license": "CC BY-NC-SA 4.0",
+  "attribution": "Xia, Kochmar & Briscoe (2016) Cambridge English Readability Dataset；上游版权归 Cambridge University Press & Assessment。个人自学自用，不对外分发。",
+  "adapted": "已切段改编（原长文按句界切为 60~90 词小段）",
+  "packId": "cefr-cambridge",
+  "exam": "A2 Key (KET)",
+  "translation": "zh 为人工译文（14 篇官方样卷 + 334 篇开放语料，逐句翻译）"
+ },
+ "sentences": [
+  {
+   "i": 0,
+   "en": "The Ruwenzori Mountains Mary Daniels is a student in England.",
+   "zh": "鲁文佐里山：玛丽·丹尼尔斯是英国的一名学生。"
+  },
+  {
+   "i": 1,
+   "en": "This year she had a very interesting summer holiday.",
+   "zh": "今年她过了一个很有意思的暑假。"
+  },
+  {
+   "i": 2,
+   "en": "She travelled with fifteen other people to the Ruwenzori Mountains in Africa.",
+   "zh": "她和另外十五个人一起去了非洲的鲁文佐里山。"
+  },
+  {
+   "i": 3,
+   "en": "They went there to help make a road through a forest between two big towns.",
+   "zh": "他们去那里帮忙在两座大城镇之间的森林里修一条路。"
+  },
+  {
+   "i": 4,
+   "en": "It was very difficult because there was no water to drink and no shops where we could buy food,' said Mary.",
+   "zh": "“那非常艰难，因为没有饮用水，也没有商店能买吃的，”玛丽说。"
+  },
+  {
+   "i": 5,
+   "en": "It was also very cold and wet in the mountains.",
+   "zh": "山里还又冷又潮。"
+  },
+  {
+   "i": 6,
+   "en": "It is one of the wettest places in the world.",
+   "zh": "那里是世界上最潮湿的地方之一。"
+  }
+ ]
+}

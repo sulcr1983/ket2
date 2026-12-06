@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 200" fill="none">
+  <!-- 词库商店 hero：书架 + 词库包 + 下载箭头（320×200） -->
+  <defs>
+    <linearGradient id="stShelf" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFFDF7"/><stop offset="1" stop-color="#EBDFC6"/>
+    </linearGradient>
+    <linearGradient id="stPackA" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#2C8265"/><stop offset="1" stop-color="#14503E"/>
+    </linearGradient>
+    <radialGradient id="stGlow" cx="0.5" cy="0.28" r="0.62">
+      <stop offset="0" stop-color="#EAF8FB" stop-opacity=".92"/>
+      <stop offset="1" stop-color="#EAF8FB" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <!-- 书架背板 -->
+  <rect x="34" y="46" width="170" height="112" rx="10" fill="url(#stShelf)" stroke="#DCC9A6" stroke-width="1.6"/>
+  <!-- 两层隔板 -->
+  <rect x="34" y="98" width="170" height="5" rx="2.5" fill="#D9C8A6"/>
+
+  <!-- 上层：三本词库包（立着） -->
+  <g>
+    <rect x="48" y="58" width="26" height="38" rx="4" fill="url(#stPackA)"/>
+    <rect x="52" y="66" width="18" height="3.4" rx="1.7" fill="#A7E3C6" opacity=".85"/>
+    <rect x="52" y="74" width="13" height="3.4" rx="1.7" fill="#A7E3C6" opacity=".55"/>
+
+    <rect x="80" y="64" width="24" height="32" rx="4" fill="#F0D6A4" stroke="#C39B5B" stroke-width="1.2"/>
+    <rect x="84" y="72" width="16" height="3.2" rx="1.6" fill="#B08A46" opacity=".8"/>
+
+    <rect x="110" y="56" width="28" height="40" rx="4" fill="#A7E3C6"/>
+    <rect x="114" y="64" width="20" height="3.4" rx="1.7" fill="#14503E" opacity=".55"/>
+    <rect x="114" y="72" width="14" height="3.4" rx="1.7" fill="#14503E" opacity=".35"/>
+
+    <rect x="144" y="62" width="22" height="34" rx="4" fill="#DCE9F7" stroke="#9FBEDA" stroke-width="1.2"/>
+    <rect x="148" y="70" width="14" height="3.2" rx="1.6" fill="#12456A" opacity=".6"/>
+
+    <rect x="172" y="58" width="20" height="38" rx="4" fill="#C43E2C" opacity=".82"/>
+    <rect x="175" y="66" width="14" height="3.2" rx="1.6" fill="#FFF" opacity=".45"/>
+  </g>
+
+  <!-- 下层：横放的两本 + 一本斜靠 -->
+  <g>
+    <rect x="48" y="108" width="52" height="14" rx="4" fill="#14503E"/>
+    <rect x="52" y="112" width="30" height="3" rx="1.5" fill="#A7E3C6" opacity=".7"/>
+    <rect x="48" y="126" width="46" height="14" rx="4" fill="#F0D6A4" stroke="#C39B5B" stroke-width="1.1"/>
+    <rect x="52" y="130" width="26" height="3" rx="1.5" fill="#B08A46" opacity=".7"/>
+    <rect x="106" y="108" width="44" height="32" rx="4" fill="#A7E3C6"/>
+    <rect x="111" y="115" width="26" height="3.2" rx="1.6" fill="#14503E" opacity=".5"/>
+    <rect x="111" y="122" width="18" height="3.2" rx="1.6" fill="#14503E" opacity=".32"/>
+  </g>
+
+  <!-- 右侧：下载卡片（云 + 箭头） -->
+  <g>
+    <rect x="216" y="58" width="82" height="66" rx="12" fill="#FFFFFF" stroke="#D9E5DE" stroke-width="1.6"/>
+    <!-- 云 -->
+    <path d="M238 88 a9 9 0 0 1 3 -17.4 a12 12 0 0 1 22 3 a8 8 0 0 1 -1 14.4 Z" fill="#DCE9F7"/>
+    <!-- 下载箭头 -->
+    <path d="M257 92 L257 106" stroke="#14503E" stroke-width="3.2" stroke-linecap="round"/>
+    <path d="M250 100 L257 107 L264 100" stroke="#14503E" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+    <!-- 进度条 -->
+    <rect x="228" y="112" width="58" height="4" rx="2" fill="#E3EFE9"/>
+    <rect x="228" y="112" width="36" height="4" rx="2" fill="#2C8265"/>
+  </g>
+
+  <!-- 右上：小标签（NEW） -->
+  <g>
+    <rect x="248" y="34" width="48" height="18" rx="9" fill="#C43E2C"/>
+    <text x="272" y="47" font-family="-apple-system,Segoe UI,Roboto,sans-serif" font-size="10" font-weight="800" fill="#FFF" text-anchor="middle">NEW</text>
+  </g>
+
+  <!-- 左下：闪光 -->
+  <g fill="#F0C877">
+    <path d="M22 62 l2.6 7 7 2.6 -7 2.6 -2.6 7 -2.6 -7 -7 -2.6 7 -2.6 Z" opacity=".85"/>
+    <path d="M304 140 l2 5.4 5.4 2 -5.4 2 -2 5.4 -2 -5.4 -5.4 -2 5.4 -2 Z" opacity=".65"/>
+  </g>
+</svg>

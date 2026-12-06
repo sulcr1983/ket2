@@ -1,0 +1,39 @@
+{
+ "id": "cefr-b1-50-s3",
+ "title": "50 (B1)（3/4）",
+ "level": "B1",
+ "topic": "reference",
+ "words": 87,
+ "source": {
+  "name": "Cambridge English exams reading corpus (UniversalCEFR/cambridge_exams_en)",
+  "url": "https://huggingface.co/datasets/UniversalCEFR/cambridge_exams_en",
+  "license": "CC BY-NC-SA 4.0",
+  "attribution": "Xia, Kochmar & Briscoe (2016) Cambridge English Readability Dataset；上游版权归 Cambridge University Press & Assessment。个人自学自用，不对外分发。",
+  "adapted": "已切段改编（原长文按句界切为 60~90 词小段）",
+  "packId": "cefr-cambridge",
+  "exam": "B1 Preliminary (PET)",
+  "translation": "zh 为人工译文（14 篇官方样卷 + 334 篇开放语料，逐句翻译）"
+ },
+ "sentences": [
+  {
+   "i": 0,
+   "en": "The people outside became angry because they thought everything would be sold before they could enter and they refused to queue quietly until there was space for them inside.",
+   "zh": "外面的人很生气，因为他们以为还没进去东西就会被抢光，也不肯安静排队等里面有位置。"
+  },
+  {
+   "i": 1,
+   "en": "The other problem was that there was a long queue of cars trying to get to the car park.",
+   "zh": "另一个问题是排队进停车场的车排得很长。"
+  },
+  {
+   "i": 2,
+   "en": "What I really couldn't believe was that many people decided to just leave their cars in the middle of the road and walk the last few metres to the shop.",
+   "zh": "我实在不敢相信的是，很多人干脆把车停在路中间，最后几百米走到店里。"
+  },
+  {
+   "i": 3,
+   "en": "This meant that the road was then completely blocked.",
+   "zh": "这意味着路被完全堵死了。"
+  }
+ ]
+}

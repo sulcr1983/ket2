@@ -1,0 +1,34 @@
+{
+ "id": "cefr-a2-53-s2",
+ "title": "53 (A2)（2/2）",
+ "level": "A2",
+ "topic": "reference",
+ "words": 40,
+ "source": {
+  "name": "Cambridge English exams reading corpus (UniversalCEFR/cambridge_exams_en)",
+  "url": "https://huggingface.co/datasets/UniversalCEFR/cambridge_exams_en",
+  "license": "CC BY-NC-SA 4.0",
+  "attribution": "Xia, Kochmar & Briscoe (2016) Cambridge English Readability Dataset；上游版权归 Cambridge University Press & Assessment。个人自学自用，不对外分发。",
+  "adapted": "已切段改编（原长文按句界切为 60~90 词小段）",
+  "packId": "cefr-cambridge",
+  "exam": "A2 Key (KET)",
+  "translation": "zh 为人工译文（14 篇官方样卷 + 334 篇开放语料，逐句翻译）"
+ },
+ "sentences": [
+  {
+   "i": 0,
+   "en": "Races became much shorter and had several horses running against each other.",
+   "zh": "比赛变短了，而且是多匹马同场竞技。"
+  },
+  {
+   "i": 1,
+   "en": "Today, horse racing is watched by more people than any other sport in the USA, except baseball.",
+   "zh": "如今在美国，除棒球外，看赛马的人比其他任何运动都多。"
+  },
+  {
+   "i": 2,
+   "en": "It is also very popular in other parts of the world.",
+   "zh": "它在世界其他地区也很受欢迎。"
+  }
+ ]
+}

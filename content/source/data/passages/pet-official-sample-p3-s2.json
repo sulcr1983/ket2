@@ -1,0 +1,39 @@
+{
+ "id": "pet-official-sample-p3-s2",
+ "title": "Artist Peter Fuller talks about his hobby（2/5）",
+ "level": "B1",
+ "topic": "mc",
+ "words": 84,
+ "source": {
+  "name": "Cambridge English B1 Preliminary (PET) 官方免费样题（2022 sample tests：Reading / Writing / Listening）",
+  "url": "https://www.cambridgeenglish.org/exams-and-tests/preliminary/preparation/",
+  "license": "Cambridge 官网公开样题 — 个人自学自用",
+  "attribution": "试卷与音频版权归 Cambridge University Press & Assessment 所有；本包仅为家庭内部学习整理，不对外分发。",
+  "adapted": "已切段改编（原长文按句界切为 60~90 词小段）",
+  "packId": "pet-official-sample",
+  "exam": "B1 Preliminary (PET)",
+  "translation": "zh 为人工译文（14 篇官方样卷）；其余段落为 Cloudflare M2M100 机器翻译，可人工修订"
+ },
+ "sentences": [
+  {
+   "i": 0,
+   "en": "I'm in my sixties now, but I started cycling when I was a kid.",
+   "zh": "我现在六十多岁了，但我小时候就开始骑车。"
+  },
+  {
+   "i": 1,
+   "en": "In the summer my friends and I would ride our bikes into the woods and see who was brave enough to go down steep hills, or do big jumps.",
+   "zh": "夏天，我和朋友们会骑车进树林，看谁敢冲下陡坡，或者做大跳跃。"
+  },
+  {
+   "i": 2,
+   "en": "The bikes we had then weren't built for that, and often broke, so I used to draw pictures of bikes with big thick tyres that would be strong enough for what we were doing.",
+   "zh": "那时我们的自行车不是为这种玩法造的，经常坏，所以我常画一些装着又大又厚轮胎的自行车，结实到能扛住我们那样折腾。"
+  },
+  {
+   "i": 3,
+   "en": "They looked just like modern mountain bikes.",
+   "zh": "它们看起来就跟现在的山地车一模一样。"
+  }
+ ]
+}

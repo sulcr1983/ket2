@@ -1,0 +1,84 @@
+{
+ "id": "cefr-a2-22-s2",
+ "title": "22 (A2)（2/3）",
+ "level": "A2",
+ "topic": "reference",
+ "words": 83,
+ "source": {
+  "name": "Cambridge English exams reading corpus (UniversalCEFR/cambridge_exams_en)",
+  "url": "https://huggingface.co/datasets/UniversalCEFR/cambridge_exams_en",
+  "license": "CC BY-NC-SA 4.0",
+  "attribution": "Xia, Kochmar & Briscoe (2016) Cambridge English Readability Dataset；上游版权归 Cambridge University Press & Assessment。个人自学自用，不对外分发。",
+  "adapted": "已切段改编（原长文按句界切为 60~90 词小段）",
+  "packId": "cefr-cambridge",
+  "exam": "A2 Key (KET)",
+  "translation": "zh 为人工译文（14 篇官方样卷 + 334 篇开放语料，逐句翻译）"
+ },
+ "sentences": [
+  {
+   "i": 0,
+   "en": "I also go to lots of meetings.",
+   "zh": "我也要参加很多会议。"
+  },
+  {
+   "i": 1,
+   "en": "My hours are usually from 8.",
+   "zh": "我通常从 8 点"
+  },
+  {
+   "i": 2,
+   "en": "m.",
+   "zh": "分"
+  },
+  {
+   "i": 3,
+   "en": "to 4.",
+   "zh": "工作到 4 点"
+  },
+  {
+   "i": 4,
+   "en": "m.",
+   "zh": "分"
+  },
+  {
+   "i": 5,
+   "en": "but sometimes I work from 1.",
+   "zh": "但有时我从 1 点"
+  },
+  {
+   "i": 6,
+   "en": "m.",
+   "zh": "分"
+  },
+  {
+   "i": 7,
+   "en": "to 9.",
+   "zh": "干到 9 点"
+  },
+  {
+   "i": 8,
+   "en": "m.",
+   "zh": "分"
+  },
+  {
+   "i": 9,
+   "en": "At work, the first thing I do is check plane times on my computer and then I speak with some of the air hostesses.",
+   "zh": "上班时我先在电脑上查航班时刻，然后和几位空乘谈谈。"
+  },
+  {
+   "i": 10,
+   "en": "Sometimes I go on long flights to check how the air hostesses are doing.",
+   "zh": "有时我会跟长途航班，看看空乘们做得怎么样。"
+  },
+  {
+   "i": 11,
+   "en": "That's my favourite part of the job, but I like office work, too.",
+   "zh": "这是我最喜欢的部分，不过我也喜欢办公室的工作。"
+  },
+  {
+   "i": 12,
+   "en": "Travelling can be hard work.",
+   "zh": "出差很辛苦。"
+  }
+ ]
+}

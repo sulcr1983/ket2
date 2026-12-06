@@ -1,0 +1,39 @@
+{
+ "id": "cefr-b1-16-s2",
+ "title": "16 (B1)（2/5）",
+ "level": "B1",
+ "topic": "reference",
+ "words": 82,
+ "source": {
+  "name": "Cambridge English exams reading corpus (UniversalCEFR/cambridge_exams_en)",
+  "url": "https://huggingface.co/datasets/UniversalCEFR/cambridge_exams_en",
+  "license": "CC BY-NC-SA 4.0",
+  "attribution": "Xia, Kochmar & Briscoe (2016) Cambridge English Readability Dataset；上游版权归 Cambridge University Press & Assessment。个人自学自用，不对外分发。",
+  "adapted": "已切段改编（原长文按句界切为 60~90 词小段）",
+  "packId": "cefr-cambridge",
+  "exam": "B1 Preliminary (PET)",
+  "translation": "zh 为人工译文（14 篇官方样卷 + 334 篇开放语料，逐句翻译）"
+ },
+ "sentences": [
+  {
+   "i": 0,
+   "en": "But once you've started collecting seriously, you will probably want to join the Stamp Collectors' Club which exists to provide collectors with new British stamps.",
+   "zh": "但一旦你认真开始收集，大概就会想加入集邮者俱乐部，它为收藏者提供新的英国邮票。"
+  },
+  {
+   "i": 1,
+   "en": "As a Club member you order the special sets of new stamps you want for your collection.",
+   "zh": "作为会员，你可以订购自己收藏所需的新邮票特别套组。"
+  },
+  {
+   "i": 2,
+   "en": "You can receive these in three different ways.",
+   "zh": "你可以用三种方式收到。"
+  },
+  {
+   "i": 3,
+   "en": "We can either post you a complete set of stamps on an envelope addressed to you, or send you the same stamps in a colourful information pack with lots of interesting facts.",
+   "zh": "我们可以把一整套邮票装在写着你地址的信封里寄给你，也可以把同样的邮票放进色彩缤纷、信息丰富的资料包寄给你。"
+  }
+ ]
+}

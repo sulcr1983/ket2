@@ -1,0 +1,39 @@
+{
+ "id": "cefr-a2-37-s3",
+ "title": "37 (A2)（3/3）",
+ "level": "A2",
+ "topic": "reference",
+ "words": 50,
+ "source": {
+  "name": "Cambridge English exams reading corpus (UniversalCEFR/cambridge_exams_en)",
+  "url": "https://huggingface.co/datasets/UniversalCEFR/cambridge_exams_en",
+  "license": "CC BY-NC-SA 4.0",
+  "attribution": "Xia, Kochmar & Briscoe (2016) Cambridge English Readability Dataset；上游版权归 Cambridge University Press & Assessment。个人自学自用，不对外分发。",
+  "adapted": "已切段改编（原长文按句界切为 60~90 词小段）",
+  "packId": "cefr-cambridge",
+  "exam": "A2 Key (KET)",
+  "translation": "zh 为人工译文（14 篇官方样卷 + 334 篇开放语料，逐句翻译）"
+ },
+ "sentences": [
+  {
+   "i": 0,
+   "en": "It's very different from the life I have in the United States when I'm writing.",
+   "zh": "这和我写作时在美国的生活很不一样。"
+  },
+  {
+   "i": 1,
+   "en": "In England, people drove me around in big cars and I stayed in expensive hotels.",
+   "zh": "在英格兰，人们用大车接送我，我住昂贵的酒店。"
+  },
+  {
+   "i": 2,
+   "en": "It was good because I didn't have to pay any bills.",
+   "zh": "那很好，因为我不用付任何账单。"
+  },
+  {
+   "i": 3,
+   "en": "Everyone was kind to me and it was fun.",
+   "zh": "大家对我都很好，很有意思。"
+  }
+ ]
+}

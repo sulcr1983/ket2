@@ -1,0 +1,44 @@
+{
+ "id": "cefr-b1-28-s3",
+ "title": "28 (B1)（3/6）",
+ "level": "B1",
+ "topic": "reference",
+ "words": 86,
+ "source": {
+  "name": "Cambridge English exams reading corpus (UniversalCEFR/cambridge_exams_en)",
+  "url": "https://huggingface.co/datasets/UniversalCEFR/cambridge_exams_en",
+  "license": "CC BY-NC-SA 4.0",
+  "attribution": "Xia, Kochmar & Briscoe (2016) Cambridge English Readability Dataset；上游版权归 Cambridge University Press & Assessment。个人自学自用，不对外分发。",
+  "adapted": "已切段改编（原长文按句界切为 60~90 词小段）",
+  "packId": "cefr-cambridge",
+  "exam": "B1 Preliminary (PET)",
+  "translation": "zh 为人工译文（14 篇官方样卷 + 334 篇开放语料，逐句翻译）"
+ },
+ "sentences": [
+  {
+   "i": 0,
+   "en": "A camera next to the pilot, which is linked to the video system on board, gives you a pilot's eye view throughout, from take-off to landing.",
+   "zh": "飞行员旁的摄像头与机舱视频系统相连，从起飞到降落全程给你飞行员视角。"
+  },
+  {
+   "i": 1,
+   "en": "Will I get a seat next to a window?",
+   "zh": "我能坐到靠窗的座位吗？"
+  },
+  {
+   "i": 2,
+   "en": "All passengers are given two boarding passes.",
+   "zh": "所有乘客都会拿到两张登机牌。"
+  },
+  {
+   "i": 3,
+   "en": "At the halfway point of the flight, passengers are asked to move to the seat shown on their second boarding pass.",
+   "zh": "飞行过半时，会请乘客换到第二张登机牌上的座位。"
+  },
+  {
+   "i": 4,
+   "en": "Business and first class passengers will have a window seat for half of the flight and a next-to-window seat for the other half.",
+   "zh": "商务舱和头等舱乘客一半航程坐靠窗座，另一半坐紧邻窗口的座位。"
+  }
+ ]
+}

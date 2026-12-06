@@ -1,0 +1,39 @@
+{
+ "id": "cefr-a2-16-s1",
+ "title": "16 (A2)（1/3）",
+ "level": "A2",
+ "topic": "reference",
+ "words": 72,
+ "source": {
+  "name": "Cambridge English exams reading corpus (UniversalCEFR/cambridge_exams_en)",
+  "url": "https://huggingface.co/datasets/UniversalCEFR/cambridge_exams_en",
+  "license": "CC BY-NC-SA 4.0",
+  "attribution": "Xia, Kochmar & Briscoe (2016) Cambridge English Readability Dataset；上游版权归 Cambridge University Press & Assessment。个人自学自用，不对外分发。",
+  "adapted": "已切段改编（原长文按句界切为 60~90 词小段）",
+  "packId": "cefr-cambridge",
+  "exam": "A2 Key (KET)",
+  "translation": "zh 为人工译文（14 篇官方样卷 + 334 篇开放语料，逐句翻译）"
+ },
+ "sentences": [
+  {
+   "i": 0,
+   "en": "ESTHER'S STORY When Esther left school at the age of sixteen, her aunt Flory gave her PS500 for her birthday.",
+   "zh": "埃丝特的故事：埃丝特十六岁离开学校时，姨妈弗洛里给了她 500 英镑作生日礼物。"
+  },
+  {
+   "i": 1,
+   "en": "Most of Esther's friends decided to go to college, but Esther used her aunt's money to start her own business.",
+   "zh": "埃丝特的大多数朋友都决定上大学，但埃丝特用姨妈的钱做起了自己的生意。"
+  },
+  {
+   "i": 2,
+   "en": "She bought fruit, sugar and some glass jars and began making her own jam.",
+   "zh": "她买了水果、糖和一些玻璃罐，开始自己做果酱。"
+  },
+  {
+   "i": 3,
+   "en": "She sold the jam for PS1 a jar to her friends and she soon doubled her aunt's PS500.",
+   "zh": "她把果酱按每罐 1 英镑卖给朋友，很快就让姨妈的 500 英镑翻了一倍。"
+  }
+ ]
+}

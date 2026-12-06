@@ -1,0 +1,39 @@
+{
+ "id": "cefr-b1-44-s1",
+ "title": "44 (B1)（1/4）",
+ "level": "B1",
+ "topic": "reference",
+ "words": 87,
+ "source": {
+  "name": "Cambridge English exams reading corpus (UniversalCEFR/cambridge_exams_en)",
+  "url": "https://huggingface.co/datasets/UniversalCEFR/cambridge_exams_en",
+  "license": "CC BY-NC-SA 4.0",
+  "attribution": "Xia, Kochmar & Briscoe (2016) Cambridge English Readability Dataset；上游版权归 Cambridge University Press & Assessment。个人自学自用，不对外分发。",
+  "adapted": "已切段改编（原长文按句界切为 60~90 词小段）",
+  "packId": "cefr-cambridge",
+  "exam": "B1 Preliminary (PET)",
+  "translation": "zh 为人工译文（14 篇官方样卷 + 334 篇开放语料，逐句翻译）"
+ },
+ "sentences": [
+  {
+   "i": 0,
+   "en": "The Young Achiever of the Year Kal Kaur Rai has always been interested in fashion and has just won the title of Young Achiever of the Year at the Asian Business Awards.",
+   "zh": "年度青年成就奖：卡尔·考尔·赖一直对时尚感兴趣，刚在亚洲商业奖上获得“年度青年成就奖”。"
+  },
+  {
+   "i": 1,
+   "en": "Ever since she was a child, she has drawn clothes and designed patterns.",
+   "zh": "她从小就画衣服、设计图案。"
+  },
+  {
+   "i": 2,
+   "en": "She never told her hard-working parents, who own a supermarket, that she wanted to turn her hobby into a career.",
+   "zh": "她从没告诉开超市的勤劳父母，自己想把爱好变成职业。"
+  },
+  {
+   "i": 3,
+   "en": "She thought they expected her to go into a more established business, so she went to university to do a management degree.",
+   "zh": "她觉得父母希望她进入更稳妥的行业，于是去大学读了管理学位。"
+  }
+ ]
+}

@@ -1,0 +1,54 @@
+{
+ "id": "cefr-a2-54-s1",
+ "title": "54 (A2)（1/2）",
+ "level": "A2",
+ "topic": "reference",
+ "words": 87,
+ "source": {
+  "name": "Cambridge English exams reading corpus (UniversalCEFR/cambridge_exams_en)",
+  "url": "https://huggingface.co/datasets/UniversalCEFR/cambridge_exams_en",
+  "license": "CC BY-NC-SA 4.0",
+  "attribution": "Xia, Kochmar & Briscoe (2016) Cambridge English Readability Dataset；上游版权归 Cambridge University Press & Assessment。个人自学自用，不对外分发。",
+  "adapted": "已切段改编（原长文按句界切为 60~90 词小段）",
+  "packId": "cefr-cambridge",
+  "exam": "A2 Key (KET)",
+  "translation": "zh 为人工译文（14 篇官方样卷 + 334 篇开放语料，逐句翻译）"
+ },
+ "sentences": [
+  {
+   "i": 0,
+   "en": "Indre, I have a problem and I need your help.",
+   "zh": "因德雷：我有个问题，需要你帮忙。"
+  },
+  {
+   "i": 1,
+   "en": "Can you come shopping with me tomorrow?",
+   "zh": "明天能陪我去买东西吗？"
+  },
+  {
+   "i": 2,
+   "en": "My grandmother is going to turn 80 next month and she is having a party on Saturday.",
+   "zh": "我奶奶下个月就 80 岁了，周六要办生日会。"
+  },
+  {
+   "i": 3,
+   "en": "The problem is I don't have anything to wear.",
+   "zh": "问题是我没衣服穿。"
+  },
+  {
+   "i": 4,
+   "en": "I have grown so much that all my trousers are too short for me now!",
+   "zh": "我长高太多了，所有裤子现在都太短！"
+  },
+  {
+   "i": 5,
+   "en": "I want to buy some new ones and maybe a pair of boots.",
+   "zh": "我想买几条新的，也许再买双靴子。"
+  },
+  {
+   "i": 6,
+   "en": "I haven't got a lot of money to spend but I think it will be enough.",
+   "zh": "我没有很多钱可花，但我想应该够。"
+  }
+ ]
+}

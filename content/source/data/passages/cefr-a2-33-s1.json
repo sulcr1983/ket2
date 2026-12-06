@@ -1,0 +1,69 @@
+{
+ "id": "cefr-a2-33-s1",
+ "title": "33 (A2)",
+ "level": "A2",
+ "topic": "reference",
+ "words": 87,
+ "source": {
+  "name": "Cambridge English exams reading corpus (UniversalCEFR/cambridge_exams_en)",
+  "url": "https://huggingface.co/datasets/UniversalCEFR/cambridge_exams_en",
+  "license": "CC BY-NC-SA 4.0",
+  "attribution": "Xia, Kochmar & Briscoe (2016) Cambridge English Readability Dataset；上游版权归 Cambridge University Press & Assessment。个人自学自用，不对外分发。",
+  "adapted": "已切段改编（原长文按句界切为 60~90 词小段）",
+  "packId": "cefr-cambridge",
+  "exam": "A2 Key (KET)",
+  "translation": "zh 为人工译文（14 篇官方样卷 + 334 篇开放语料，逐句翻译）"
+ },
+ "sentences": [
+  {
+   "i": 0,
+   "en": "Dear Lorna, How are you?",
+   "zh": "亲爱的洛娜：你好吗？"
+  },
+  {
+   "i": 1,
+   "en": "I'm happy because last month I got a new job in the city centre.",
+   "zh": "我很开心，因为上个月我在市中心找到了一份新工作。"
+  },
+  {
+   "i": 2,
+   "en": "I am working in a Tourist Information Office and it is very interesting.",
+   "zh": "我在游客信息中心工作，很有意思。"
+  },
+  {
+   "i": 3,
+   "en": "I start work every morning at half past seven, so I have to get up very early!",
+   "zh": "我每天早上七点半上班，所以得起得很早！"
+  },
+  {
+   "i": 4,
+   "en": "I love this job because I meet people from a variety of different countries.",
+   "zh": "我喜欢这份工作，因为能遇到来自各个国家的人。"
+  },
+  {
+   "i": 5,
+   "en": "I like telling them about our city.",
+   "zh": "我喜欢给他们介绍我们的城市。"
+  },
+  {
+   "i": 6,
+   "en": "Here is a photo of me.",
+   "zh": "这是我的照片。"
+  },
+  {
+   "i": 7,
+   "en": "I'm wearing my new uniform.",
+   "zh": "我穿着新制服。"
+  },
+  {
+   "i": 8,
+   "en": "Do you like it?",
+   "zh": "你喜欢吗？"
+  },
+  {
+   "i": 9,
+   "en": "Love, Gloria.",
+   "zh": "爱你的　格洛丽亚。"
+  }
+ ]
+}

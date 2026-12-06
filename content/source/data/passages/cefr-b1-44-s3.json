@@ -1,0 +1,39 @@
+{
+ "id": "cefr-b1-44-s3",
+ "title": "44 (B1)（3/4）",
+ "level": "B1",
+ "topic": "reference",
+ "words": 79,
+ "source": {
+  "name": "Cambridge English exams reading corpus (UniversalCEFR/cambridge_exams_en)",
+  "url": "https://huggingface.co/datasets/UniversalCEFR/cambridge_exams_en",
+  "license": "CC BY-NC-SA 4.0",
+  "attribution": "Xia, Kochmar & Briscoe (2016) Cambridge English Readability Dataset；上游版权归 Cambridge University Press & Assessment。个人自学自用，不对外分发。",
+  "adapted": "已切段改编（原长文按句界切为 60~90 词小段）",
+  "packId": "cefr-cambridge",
+  "exam": "B1 Preliminary (PET)",
+  "translation": "zh 为人工译文（14 篇官方样卷 + 334 篇开放语料，逐句翻译）"
+ },
+ "sentences": [
+  {
+   "i": 0,
+   "en": "This encouraged her to leave her advertising job, take out a PS20,000 loan and begin her own womenswear label.",
+   "zh": "这鼓励她辞掉广告工作，贷了两万英镑，创办自己的女装品牌。"
+  },
+  {
+   "i": 1,
+   "en": "Kal's parents were not angry about her career change and said they would support her, which really pleased her.",
+   "zh": "卡尔的父母没有因她转行而生气，还说会支持她，这让她非常高兴。"
+  },
+  {
+   "i": 2,
+   "en": "Her clothes are now on sale in over 70 stores and her business has an income of over PS500,000.",
+   "zh": "她的衣服现在在七十多家商店销售，生意收入超过五十万英镑。"
+  },
+  {
+   "i": 3,
+   "en": "Her clothes appear in fashion magazines, she designs for pop stars and she has just gained public recognition by winning this award.",
+   "zh": "她的衣服登上时尚杂志，她为流行歌手设计，还刚凭这个奖项获得公众认可。"
+  }
+ ]
+}

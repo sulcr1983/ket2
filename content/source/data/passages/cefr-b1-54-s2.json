@@ -1,0 +1,44 @@
+{
+ "id": "cefr-b1-54-s2",
+ "title": "54 (B1)（2/2）",
+ "level": "B1",
+ "topic": "reference",
+ "words": 86,
+ "source": {
+  "name": "Cambridge English exams reading corpus (UniversalCEFR/cambridge_exams_en)",
+  "url": "https://huggingface.co/datasets/UniversalCEFR/cambridge_exams_en",
+  "license": "CC BY-NC-SA 4.0",
+  "attribution": "Xia, Kochmar & Briscoe (2016) Cambridge English Readability Dataset；上游版权归 Cambridge University Press & Assessment。个人自学自用，不对外分发。",
+  "adapted": "已切段改编（原长文按句界切为 60~90 词小段）",
+  "packId": "cefr-cambridge",
+  "exam": "B1 Preliminary (PET)",
+  "translation": "zh 为人工译文（14 篇官方样卷 + 334 篇开放语料，逐句翻译）"
+ },
+ "sentences": [
+  {
+   "i": 0,
+   "en": "Marrakesh's parks and gardens exist, not because of the rain, but thanks to a network of underground channels, dug in the 11th century, which bring in water from the mountains all year round.",
+   "zh": "马拉喀什的公园和花园能存在，靠的不是雨水，而是十一世纪开凿的地下渠道网，全年从山里引水。"
+  },
+  {
+   "i": 1,
+   "en": "Basically dry places, which receive their water in this way, are known as oases.",
+   "zh": "这种靠这种方式获得水源的基本干旱之地，被称为绿洲。"
+  },
+  {
+   "i": 2,
+   "en": "Further south from Marrakesh, the traveller arrives at Skoura.",
+   "zh": "从马拉喀什再往南，旅人就到了斯库拉。"
+  },
+  {
+   "i": 3,
+   "en": "Here every available piece of land is made into small squares by the water channels and used to grow food.",
+   "zh": "这里每一块可用的土地都被水渠分成小方块，用来种粮食。"
+  },
+  {
+   "i": 4,
+   "en": "The Atlas mountains, snow-covered in winter, provide a delightful background.",
+   "zh": "冬天积雪的阿特拉斯山构成怡人的背景。"
+  }
+ ]
+}

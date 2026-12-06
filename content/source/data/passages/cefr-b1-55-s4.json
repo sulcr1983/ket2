@@ -1,0 +1,39 @@
+{
+ "id": "cefr-b1-55-s4",
+ "title": "55 (B1)（4/6）",
+ "level": "B1",
+ "topic": "reference",
+ "words": 87,
+ "source": {
+  "name": "Cambridge English exams reading corpus (UniversalCEFR/cambridge_exams_en)",
+  "url": "https://huggingface.co/datasets/UniversalCEFR/cambridge_exams_en",
+  "license": "CC BY-NC-SA 4.0",
+  "attribution": "Xia, Kochmar & Briscoe (2016) Cambridge English Readability Dataset；上游版权归 Cambridge University Press & Assessment。个人自学自用，不对外分发。",
+  "adapted": "已切段改编（原长文按句界切为 60~90 词小段）",
+  "packId": "cefr-cambridge",
+  "exam": "B1 Preliminary (PET)",
+  "translation": "zh 为人工译文（14 篇官方样卷 + 334 篇开放语料，逐句翻译）"
+ },
+ "sentences": [
+  {
+   "i": 0,
+   "en": "The first part is completed in December and each week after that a new part opens, until January 7th when the hotel is completed.",
+   "zh": "第一部分在十二月完工，之后每周开放一个新部分，直到 1 月 7 日酒店全部建成。"
+  },
+  {
+   "i": 1,
+   "en": "As the ICEHOTEL is built under the open sky, using the natural materials of the winter season, the finishing date depends on nature and therefore there are sometimes changes to the plan.",
+   "zh": "由于冰酒店是在露天用冬季天然材料建造的，完工日期取决于自然，所以计划有时会变。"
+  },
+  {
+   "i": 2,
+   "en": "In the spring, as the weather gets warmer, the hotel melts.",
+   "zh": "春天天气转暖，酒店就融化了。"
+  },
+  {
+   "i": 3,
+   "en": "Inside the hotel, the temperature is never colder than -5 degC to -8 degC, however cold it may be outside.",
+   "zh": "酒店内温度从不低于零下 5 到零下 8 度，无论外面多冷。"
+  }
+ ]
+}

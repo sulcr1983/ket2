@@ -1,0 +1,44 @@
+{
+ "id": "pet-official-sample-p3-s4",
+ "title": "Artist Peter Fuller talks about his hobby（4/5）",
+ "level": "B1",
+ "topic": "mc",
+ "words": 85,
+ "source": {
+  "name": "Cambridge English B1 Preliminary (PET) 官方免费样题（2022 sample tests：Reading / Writing / Listening）",
+  "url": "https://www.cambridgeenglish.org/exams-and-tests/preliminary/preparation/",
+  "license": "Cambridge 官网公开样题 — 个人自学自用",
+  "attribution": "试卷与音频版权归 Cambridge University Press & Assessment 所有；本包仅为家庭内部学习整理，不对外分发。",
+  "adapted": "已切段改编（原长文按句界切为 60~90 词小段）",
+  "packId": "pet-official-sample",
+  "exam": "B1 Preliminary (PET)",
+  "translation": "zh 为人工译文（14 篇官方样卷）；其余段落为 Cloudflare M2M100 机器翻译，可人工修订"
+ },
+ "sentences": [
+  {
+   "i": 0,
+   "en": "I wanted to find out just how fit and fast I could get, which turned out to be fairly quick.",
+   "zh": "我想知道自己能练到多强、多快，结果还挺快。"
+  },
+  {
+   "i": 1,
+   "en": "I even won a couple of local races.",
+   "zh": "我甚至在本地比赛里赢过几次。"
+  },
+  {
+   "i": 2,
+   "en": "In the end I stopped racing, mainly because I knew what it could mean to my career if I had a bad crash.",
+   "zh": "最后我不再比赛了，主要因为我知道，一旦摔得严重，会对我的职业生涯意味着什么。"
+  },
+  {
+   "i": 3,
+   "en": "But I still like to do a three-hour mountain bike ride every week.",
+   "zh": "但我仍然喜欢每周骑三个小时的山地车。"
+  },
+  {
+   "i": 4,
+   "en": "And if I'm out cycling in the hills and see a rider ahead, I have to beat them to the top.",
+   "zh": "如果我在山里骑车时看到前面有人，我就一定要先他一步骑到山顶。"
+  }
+ ]
+}

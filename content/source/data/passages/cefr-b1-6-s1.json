@@ -1,0 +1,39 @@
+{
+ "id": "cefr-b1-6-s1",
+ "title": "6 (B1)（1/2）",
+ "level": "B1",
+ "topic": "reference",
+ "words": 75,
+ "source": {
+  "name": "Cambridge English exams reading corpus (UniversalCEFR/cambridge_exams_en)",
+  "url": "https://huggingface.co/datasets/UniversalCEFR/cambridge_exams_en",
+  "license": "CC BY-NC-SA 4.0",
+  "attribution": "Xia, Kochmar & Briscoe (2016) Cambridge English Readability Dataset；上游版权归 Cambridge University Press & Assessment。个人自学自用，不对外分发。",
+  "adapted": "已切段改编（原长文按句界切为 60~90 词小段）",
+  "packId": "cefr-cambridge",
+  "exam": "B1 Preliminary (PET)",
+  "translation": "zh 为人工译文（14 篇官方样卷 + 334 篇开放语料，逐句翻译）"
+ },
+ "sentences": [
+  {
+   "i": 0,
+   "en": "SAMUEL PEPYS The most famous diary in English was written by Samuel Pepys.",
+   "zh": "塞缪尔·佩皮斯：最著名的英文日记是塞缪尔·佩皮斯写的。"
+  },
+  {
+   "i": 1,
+   "en": "It gives a detailed and interesting description of everyday life in England between 1660 and 1669.",
+   "zh": "它详细而有趣地描述了 1660 到 1669 年间英格兰的日常生活。"
+  },
+  {
+   "i": 2,
+   "en": "Pepys writes about important news stories of the time, like disease, an enemy navy sailing up the River Thames and the Great Fire of London.",
+   "zh": "佩皮斯写下了当时的重要新闻，比如疫病、敌国舰队沿泰晤士河而上，以及伦敦大火。"
+  },
+  {
+   "i": 3,
+   "en": "He also writes about himself, even about his faults - he often slept during church or looked at the pretty girls.",
+   "zh": "他也写自己，甚至写自己的缺点——他常在教堂里睡觉，或者盯着漂亮姑娘看。"
+  }
+ ]
+}

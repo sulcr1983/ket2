@@ -1,0 +1,54 @@
+{
+ "id": "cefr-b1-32-s2",
+ "title": "32 (B1)（2/4）",
+ "level": "B1",
+ "topic": "reference",
+ "words": 83,
+ "source": {
+  "name": "Cambridge English exams reading corpus (UniversalCEFR/cambridge_exams_en)",
+  "url": "https://huggingface.co/datasets/UniversalCEFR/cambridge_exams_en",
+  "license": "CC BY-NC-SA 4.0",
+  "attribution": "Xia, Kochmar & Briscoe (2016) Cambridge English Readability Dataset；上游版权归 Cambridge University Press & Assessment。个人自学自用，不对外分发。",
+  "adapted": "已切段改编（原长文按句界切为 60~90 词小段）",
+  "packId": "cefr-cambridge",
+  "exam": "B1 Preliminary (PET)",
+  "translation": "zh 为人工译文（14 篇官方样卷 + 334 篇开放语料，逐句翻译）"
+ },
+ "sentences": [
+  {
+   "i": 0,
+   "en": "When Alan lost his job, he and Kath decided to see if they could find full-time circus jobs.",
+   "zh": "艾伦失业后，他和凯丝决定看看能不能找到全职的马戏团工作。"
+  },
+  {
+   "i": 1,
+   "en": "They both got jobs with a famous circus and Gareth began training to become a clown.",
+   "zh": "两人都在一个著名马戏团找到了工作，加雷思也开始受训当小丑。"
+  },
+  {
+   "i": 2,
+   "en": "He calls himself Bippo.",
+   "zh": "他给自己起名叫比波。"
+  },
+  {
+   "i": 3,
+   "en": "They travel with the circus during the summer and return home for the winter.",
+   "zh": "夏天他们随马戏团巡演，冬天回家。"
+  },
+  {
+   "i": 4,
+   "en": "Gareth's brothers are old enough to look after the house while they are away.",
+   "zh": "加雷思的哥哥们已经大到可以在他们外出时照看房子。"
+  },
+  {
+   "i": 5,
+   "en": "I can't say it was easy,' says Kath.",
+   "zh": "“我不能说这很容易，”凯丝说。"
+  },
+  {
+   "i": 6,
+   "en": "There was a lot to think about and organise.",
+   "zh": "“有很多事要考虑和安排。"
+  }
+ ]
+}

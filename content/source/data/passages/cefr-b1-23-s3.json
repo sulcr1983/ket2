@@ -1,0 +1,44 @@
+{
+ "id": "cefr-b1-23-s3",
+ "title": "23 (B1)（3/3）",
+ "level": "B1",
+ "topic": "reference",
+ "words": 40,
+ "source": {
+  "name": "Cambridge English exams reading corpus (UniversalCEFR/cambridge_exams_en)",
+  "url": "https://huggingface.co/datasets/UniversalCEFR/cambridge_exams_en",
+  "license": "CC BY-NC-SA 4.0",
+  "attribution": "Xia, Kochmar & Briscoe (2016) Cambridge English Readability Dataset；上游版权归 Cambridge University Press & Assessment。个人自学自用，不对外分发。",
+  "adapted": "已切段改编（原长文按句界切为 60~90 词小段）",
+  "packId": "cefr-cambridge",
+  "exam": "B1 Preliminary (PET)",
+  "translation": "zh 为人工译文（14 篇官方样卷 + 334 篇开放语料，逐句翻译）"
+ },
+ "sentences": [
+  {
+   "i": 0,
+   "en": "I got my handbag back, amazingly with all its contents untouched.",
+   "zh": "我拿回了手提包，令人惊讶的是里面东西一样没少。"
+  },
+  {
+   "i": 1,
+   "en": "I would just like to say how wonderful everybody was who helped me on that day, and how much I appreciate their kindness and honesty.",
+   "zh": "我只想说，那天帮我的每个人都太好了，我非常感激他们的善意和诚实。"
+  },
+  {
+   "i": 2,
+   "en": "Mrs.",
+   "zh": "B."
+  },
+  {
+   "i": 3,
+   "en": "B.",
+   "zh": "詹姆斯夫人，纽波特。"
+  },
+  {
+   "i": 4,
+   "en": "James, Newport.",
+   "zh": "詹姆斯,纽波特"
+  }
+ ]
+}

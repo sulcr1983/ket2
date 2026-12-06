@@ -1,0 +1,34 @@
+{
+ "id": "cefr-b1-38-s3",
+ "title": "38 (B1)（3/4）",
+ "level": "B1",
+ "topic": "reference",
+ "words": 87,
+ "source": {
+  "name": "Cambridge English exams reading corpus (UniversalCEFR/cambridge_exams_en)",
+  "url": "https://huggingface.co/datasets/UniversalCEFR/cambridge_exams_en",
+  "license": "CC BY-NC-SA 4.0",
+  "attribution": "Xia, Kochmar & Briscoe (2016) Cambridge English Readability Dataset；上游版权归 Cambridge University Press & Assessment。个人自学自用，不对外分发。",
+  "adapted": "已切段改编（原长文按句界切为 60~90 词小段）",
+  "packId": "cefr-cambridge",
+  "exam": "B1 Preliminary (PET)",
+  "translation": "zh 为人工译文（14 篇官方样卷 + 334 篇开放语料，逐句翻译）"
+ },
+ "sentences": [
+  {
+   "i": 0,
+   "en": "And I must admit that, although their music may sound a little strange, they are a friendly and polite group of young men.",
+   "zh": "我得承认，虽然他们的音乐听起来有点怪，但他们是一群友善有礼的年轻人。"
+  },
+  {
+   "i": 1,
+   "en": "I cannot judge their musical skill - after all I didn't expect my parents' generation to like the same music as I did when I was a teenage - but they do play regularly in local clubs for young people.",
+   "zh": "我评判不了他们的音乐水平——毕竟我当年也没指望父母那代人喜欢我喜欢的音乐——但他们确实常在当地青年俱乐部演出。"
+  },
+  {
+   "i": 2,
+   "en": "Our main worry is that they won't spend enough time on their school work because of their musical activities, though this hasn't happened yet.",
+   "zh": "我们主要担心他们会因为音乐活动而在学业上投入不够，不过目前还没发生。"
+  }
+ ]
+}

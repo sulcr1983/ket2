@@ -1,0 +1,99 @@
+{
+ "id": "cefr-a2-18-s1",
+ "title": "18 (A2)",
+ "level": "A2",
+ "topic": "reference",
+ "words": 90,
+ "source": {
+  "name": "Cambridge English exams reading corpus (UniversalCEFR/cambridge_exams_en)",
+  "url": "https://huggingface.co/datasets/UniversalCEFR/cambridge_exams_en",
+  "license": "CC BY-NC-SA 4.0",
+  "attribution": "Xia, Kochmar & Briscoe (2016) Cambridge English Readability Dataset；上游版权归 Cambridge University Press & Assessment。个人自学自用，不对外分发。",
+  "adapted": "已切段改编（原长文按句界切为 60~90 词小段）",
+  "packId": "cefr-cambridge",
+  "exam": "A2 Key (KET)",
+  "translation": "zh 为人工译文（14 篇官方样卷 + 334 篇开放语料，逐句翻译）"
+ },
+ "sentences": [
+  {
+   "i": 0,
+   "en": "Dear Sir, I lost my bag on a train last week.",
+   "zh": "尊敬的先生：上周我把包丢在火车上了。"
+  },
+  {
+   "i": 1,
+   "en": "I was on the.",
+   "zh": "我当时在"
+  },
+  {
+   "i": 2,
+   "en": "30.",
+   "zh": "30"
+  },
+  {
+   "i": 3,
+   "en": "m.",
+   "zh": "分"
+  },
+  {
+   "i": 4,
+   "en": "train to Cambridge on 10th May.",
+   "zh": "5 月 10 日开往剑桥的火车上。"
+  },
+  {
+   "i": 5,
+   "en": "It is a large blue bag and my name is written on the outside.",
+   "zh": "那是一个蓝色大包，外面写着我的名字。"
+  },
+  {
+   "i": 6,
+   "en": "Have you found this bag?",
+   "zh": "你们找到这个包了吗？"
+  },
+  {
+   "i": 7,
+   "en": "Yours faithfully, Mary Johnson Dear Ms Johnson, I am pleased to tell you that we have your bag here.",
+   "zh": "此致　玛丽·约翰逊　尊敬的约翰逊女士：很高兴告诉您，您的包在我们这里。"
+  },
+  {
+   "i": 8,
+   "en": "If you come to this office, I can give it to you.",
+   "zh": "您来这个办公室，我就可以把包交给您。"
+  },
+  {
+   "i": 9,
+   "en": "The office opens at 9.",
+   "zh": "办公室 9 点"
+  },
+  {
+   "i": 10,
+   "en": "m.",
+   "zh": "分"
+  },
+  {
+   "i": 11,
+   "en": "and closes at.",
+   "zh": "开门，下午"
+  },
+  {
+   "i": 12,
+   "en": "30.",
+   "zh": "30"
+  },
+  {
+   "i": 13,
+   "en": "m.",
+   "zh": "分"
+  },
+  {
+   "i": 14,
+   "en": "every day.",
+   "zh": "关门，每天如此。"
+  },
+  {
+   "i": 15,
+   "en": "Yours sincerely, J Wilson.",
+   "zh": "此致　J·威尔逊"
+  }
+ ]
+}

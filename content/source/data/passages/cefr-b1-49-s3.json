@@ -1,0 +1,39 @@
+{
+ "id": "cefr-b1-49-s3",
+ "title": "49 (B1)（3/6）",
+ "level": "B1",
+ "topic": "reference",
+ "words": 87,
+ "source": {
+  "name": "Cambridge English exams reading corpus (UniversalCEFR/cambridge_exams_en)",
+  "url": "https://huggingface.co/datasets/UniversalCEFR/cambridge_exams_en",
+  "license": "CC BY-NC-SA 4.0",
+  "attribution": "Xia, Kochmar & Briscoe (2016) Cambridge English Readability Dataset；上游版权归 Cambridge University Press & Assessment。个人自学自用，不对外分发。",
+  "adapted": "已切段改编（原长文按句界切为 60~90 词小段）",
+  "packId": "cefr-cambridge",
+  "exam": "B1 Preliminary (PET)",
+  "translation": "zh 为人工译文（14 篇官方样卷 + 334 篇开放语料，逐句翻译）"
+ },
+ "sentences": [
+  {
+   "i": 0,
+   "en": "Nor does the Ghan aim to provide luxury in the same way that a train like the Orient Express does, although the on-board food is excellent.",
+   "zh": "汗号也不像东方快车那样提供奢华服务，不过车上的食物很棒。"
+  },
+  {
+   "i": 1,
+   "en": "The railway was originally built to carry goods, not passengers.",
+   "zh": "这条铁路最初是为运货而不是载客修的。"
+  },
+  {
+   "i": 2,
+   "en": "It was thought that sending goods from Europe to Australia's densely populated south via Darwin and the train, rather than around the continent by ship, would save time and money.",
+   "zh": "当时认为，把货物从欧洲经达尔文用火车运到人口稠密的澳大利亚南部，比绕大陆海运更省时省钱。"
+  },
+  {
+   "i": 3,
+   "en": "It is not every day a transcontinental railway is completed, and the Ghan claims to be the world's first north-south one.",
+   "zh": "跨大陆铁路不是天天都有的，而汗号号称是世界上第一条南北向的。"
+  }
+ ]
+}

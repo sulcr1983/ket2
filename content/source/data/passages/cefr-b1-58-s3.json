@@ -1,0 +1,34 @@
+{
+ "id": "cefr-b1-58-s3",
+ "title": "58 (B1)（3/6）",
+ "level": "B1",
+ "topic": "reference",
+ "words": 73,
+ "source": {
+  "name": "Cambridge English exams reading corpus (UniversalCEFR/cambridge_exams_en)",
+  "url": "https://huggingface.co/datasets/UniversalCEFR/cambridge_exams_en",
+  "license": "CC BY-NC-SA 4.0",
+  "attribution": "Xia, Kochmar & Briscoe (2016) Cambridge English Readability Dataset；上游版权归 Cambridge University Press & Assessment。个人自学自用，不对外分发。",
+  "adapted": "已切段改编（原长文按句界切为 60~90 词小段）",
+  "packId": "cefr-cambridge",
+  "exam": "B1 Preliminary (PET)",
+  "translation": "zh 为人工译文（14 篇官方样卷 + 334 篇开放语料，逐句翻译）"
+ },
+ "sentences": [
+  {
+   "i": 0,
+   "en": "There's a nursery too, a lovely dining room, and really big changing rooms which we're looking forward to using as soon as our new sports field is ready.",
+   "zh": "还有一间托儿所、一间漂亮的餐厅，以及很大的更衣室，等新运动场一好，我们就盼着用上。"
+  },
+  {
+   "i": 1,
+   "en": "When you come into the school, one of the first things you notice is that there aren't any heaters in the building!",
+   "zh": "走进学校，你最先注意到的事情之一就是楼里没有暖气！"
+  },
+  {
+   "i": 2,
+   "en": "Instead, the heat for the school comes from all of us inside it - the children, the teachers and the computers we use.",
+   "zh": "学校的暖气反而来自里面的所有人——孩子、老师和我们用的电脑。"
+  }
+ ]
+}

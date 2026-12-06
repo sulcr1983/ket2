@@ -1,0 +1,39 @@
+{
+ "id": "cefr-b1-8-s1",
+ "title": "8 (B1)（1/3）",
+ "level": "B1",
+ "topic": "reference",
+ "words": 86,
+ "source": {
+  "name": "Cambridge English exams reading corpus (UniversalCEFR/cambridge_exams_en)",
+  "url": "https://huggingface.co/datasets/UniversalCEFR/cambridge_exams_en",
+  "license": "CC BY-NC-SA 4.0",
+  "attribution": "Xia, Kochmar & Briscoe (2016) Cambridge English Readability Dataset；上游版权归 Cambridge University Press & Assessment。个人自学自用，不对外分发。",
+  "adapted": "已切段改编（原长文按句界切为 60~90 词小段）",
+  "packId": "cefr-cambridge",
+  "exam": "B1 Preliminary (PET)",
+  "translation": "zh 为人工译文（14 篇官方样卷 + 334 篇开放语料，逐句翻译）"
+ },
+ "sentences": [
+  {
+   "i": 0,
+   "en": "No Title When I opened the first Body Shop' in 1976 my only object was to earn enough to feed my children.",
+   "zh": "无题：1976 年我开第一家美体小铺时，唯一的目标是挣够钱养活孩子。"
+  },
+  {
+   "i": 1,
+   "en": "Today The Body Shop' is an international company rapidly growing all around the world.",
+   "zh": "如今美体小铺是一家在世界各地迅速发展的国际公司。"
+  },
+  {
+   "i": 2,
+   "en": "In the years since we began I have learned a lot.",
+   "zh": "创业这些年我学到很多。"
+  },
+  {
+   "i": 3,
+   "en": "Much of what I have learned will be found in this book, for I believe that we, as a company, have something worth saying about how to run a successful business without giving up what we really believe in.",
+   "zh": "我学到的大部分都写在这本书里，因为我相信，作为一家公司，我们对于如何在不放弃真正信念的前提下经营成功企业，有些值得说的话。"
+  }
+ ]
+}

@@ -1,0 +1,39 @@
+{
+ "id": "cefr-b1-56-s1",
+ "title": "56 (B1)（1/4）",
+ "level": "B1",
+ "topic": "reference",
+ "words": 78,
+ "source": {
+  "name": "Cambridge English exams reading corpus (UniversalCEFR/cambridge_exams_en)",
+  "url": "https://huggingface.co/datasets/UniversalCEFR/cambridge_exams_en",
+  "license": "CC BY-NC-SA 4.0",
+  "attribution": "Xia, Kochmar & Briscoe (2016) Cambridge English Readability Dataset；上游版权归 Cambridge University Press & Assessment。个人自学自用，不对外分发。",
+  "adapted": "已切段改编（原长文按句界切为 60~90 词小段）",
+  "packId": "cefr-cambridge",
+  "exam": "B1 Preliminary (PET)",
+  "translation": "zh 为人工译文（14 篇官方样卷 + 334 篇开放语料，逐句翻译）"
+ },
+ "sentences": [
+  {
+   "i": 0,
+   "en": "Moonshine The band Moonshine released their third CD last week.",
+   "zh": "Moonshine 乐队：Moonshine 乐队上周发行了第三张 CD。"
+  },
+  {
+   "i": 1,
+   "en": "Here again' is a followup to The Waves'.",
+   "zh": "《Here again》是《The Waves》的后续。"
+  },
+  {
+   "i": 2,
+   "en": "There have been a few changes since the last CD, with Tom Wilcott on bass guitar replacing Simon McVee who left the band last year, and the arrival of Tom Simpson on drums.",
+   "zh": "上一张 CD 之后有些变化：汤姆·威尔科特接替去年离队的西蒙·麦克维弹贝斯，汤姆·辛普森加入打鼓。"
+  },
+  {
+   "i": 3,
+   "en": "It is clear from the first song on the CD which is a dance tune that the band is no longer going to concentrate on slow songs.",
+   "zh": "从 CD 第一首舞曲就能明显看出，乐队不再专注慢歌。"
+  }
+ ]
+}

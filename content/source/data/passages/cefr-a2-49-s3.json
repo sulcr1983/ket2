@@ -1,0 +1,29 @@
+{
+ "id": "cefr-a2-49-s3",
+ "title": "49 (A2)（3/3）",
+ "level": "A2",
+ "topic": "reference",
+ "words": 30,
+ "source": {
+  "name": "Cambridge English exams reading corpus (UniversalCEFR/cambridge_exams_en)",
+  "url": "https://huggingface.co/datasets/UniversalCEFR/cambridge_exams_en",
+  "license": "CC BY-NC-SA 4.0",
+  "attribution": "Xia, Kochmar & Briscoe (2016) Cambridge English Readability Dataset；上游版权归 Cambridge University Press & Assessment。个人自学自用，不对外分发。",
+  "adapted": "已切段改编（原长文按句界切为 60~90 词小段）",
+  "packId": "cefr-cambridge",
+  "exam": "A2 Key (KET)",
+  "translation": "zh 为人工译文（14 篇官方样卷 + 334 篇开放语料，逐句翻译）"
+ },
+ "sentences": [
+  {
+   "i": 0,
+   "en": "The two boys have won a lot of prizes for their computer game and it will soon be on sale around the world.",
+   "zh": "这两个男孩的电脑游戏赢了很多奖，很快就要在全球发售。"
+  },
+  {
+   "i": 1,
+   "en": "Many schools are interested in buying it.",
+   "zh": "很多学校都有兴趣购买。"
+  }
+ ]
+}

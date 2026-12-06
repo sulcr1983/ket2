@@ -1,0 +1,34 @@
+{
+ "id": "cefr-b1-41-s4",
+ "title": "41 (B1)（4/4）",
+ "level": "B1",
+ "topic": "reference",
+ "words": 41,
+ "source": {
+  "name": "Cambridge English exams reading corpus (UniversalCEFR/cambridge_exams_en)",
+  "url": "https://huggingface.co/datasets/UniversalCEFR/cambridge_exams_en",
+  "license": "CC BY-NC-SA 4.0",
+  "attribution": "Xia, Kochmar & Briscoe (2016) Cambridge English Readability Dataset；上游版权归 Cambridge University Press & Assessment。个人自学自用，不对外分发。",
+  "adapted": "已切段改编（原长文按句界切为 60~90 词小段）",
+  "packId": "cefr-cambridge",
+  "exam": "B1 Preliminary (PET)",
+  "translation": "zh 为人工译文（14 篇官方样卷 + 334 篇开放语料，逐句翻译）"
+ },
+ "sentences": [
+  {
+   "i": 0,
+   "en": "Since moving to London years ago, he has not felt part of the Scottish painting scene.",
+   "zh": "多年前搬到伦敦后，他就觉得自己不属于苏格兰画坛。"
+  },
+  {
+   "i": 1,
+   "en": "He says he is not interested in following any tradition, but just paints the way he can.",
+   "zh": "他说自己无意追随任何传统，只是按自己能画的方式画。"
+  },
+  {
+   "i": 2,
+   "en": "However, his work still influences young British painters.",
+   "zh": "不过他的作品仍然影响着年轻的英国画家。"
+  }
+ ]
+}

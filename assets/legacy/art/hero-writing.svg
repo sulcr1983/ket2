@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 200" fill="none">
+  <!-- 写作 hero：稿纸 + 钢笔 + 灵感气泡（320×200） -->
+  <defs>
+    <linearGradient id="wrSheet" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFFDF7"/><stop offset="1" stop-color="#F5EEDE"/>
+    </linearGradient>
+    <linearGradient id="wrInk" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#C43E2C"/><stop offset="1" stop-color="#8E3122"/>
+    </linearGradient>
+    <radialGradient id="wrGlow" cx="0.7" cy="0.24" r="0.6">
+      <stop offset="0" stop-color="#FDEDE9" stop-opacity=".95"/>
+      <stop offset="1" stop-color="#FDEDE9" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <!-- 稿纸（带横线） -->
+  <g transform="rotate(-4 150 104)">
+    <ellipse cx="150" cy="178" rx="82" ry="8" fill="#04150F" opacity=".1"/>
+    <rect x="56" y="24" width="150" height="150" rx="8" fill="url(#wrSheet)" stroke="#E0D2B4" stroke-width="1.6"/>
+    <!-- 左侧红边线 -->
+    <path d="M76 24 L76 174" stroke="#E8B4AC" stroke-width="1.6"/>
+    <!-- 手写行：长短不一，模拟作文 -->
+    <g fill="#C9BFA8">
+      <rect x="88" y="48" width="96" height="5" rx="2.5"/>
+      <rect x="88" y="64" width="104" height="5" rx="2.5"/>
+      <rect x="88" y="80" width="72" height="5" rx="2.5"/>
+      <rect x="88" y="96" width="100" height="5" rx="2.5"/>
+      <rect x="88" y="112" width="60" height="5" rx="2.5"/>
+      <rect x="88" y="128" width="92" height="5" rx="2.5"/>
+    </g>
+    <!-- 高亮的一行（正在写的那句） -->
+    <rect x="84" y="143" width="98" height="11" rx="4" fill="#FBE3B6" opacity=".85"/>
+    <rect x="88" y="146" width="66" height="5" rx="2.5" fill="#B08A46"/>
+    <!-- 右下角字数 -->
+    <text x="196" y="166" font-family="-apple-system,Segoe UI,Roboto,sans-serif" font-size="10" font-weight="700" fill="#B9A98C" text-anchor="end">120</text>
+  </g>
+
+  <!-- 钢笔 -->
+  <g transform="rotate(32 236 108)">
+    <rect x="228" y="46" width="14" height="76" rx="4" fill="url(#wrInk)"/>
+    <rect x="228" y="46" width="14" height="10" rx="4" fill="#6E2A1C"/>
+    <path d="M228 122 L235 146 L242 122 Z" fill="#D9B478"/>
+    <path d="M232.5 136 L235 146 L237.5 136 Z" fill="#2C2F2E"/>
+    <rect x="231" y="60" width="8" height="4" rx="2" fill="#FFFFFF" opacity=".3"/>
+  </g>
+
+  <!-- 灵感气泡：三个（含一个灯泡） -->
+  <g>
+    <circle cx="252" cy="42" r="17" fill="#FBE3B6"/>
+    <path d="M252 32 a7 7 0 0 1 4 12.6 V48 h-8 v-3.4 A7 7 0 0 1 252 32 Z" fill="#7A4910"/>
+    <rect x="249" y="49" width="6" height="2.4" rx="1.2" fill="#7A4910"/>
+  </g>
+  <g fill="#A7E3C6">
+    <circle cx="284" cy="70" r="8"/>
+    <circle cx="272" cy="88" r="5" opacity=".7"/>
+  </g>
+
+  <!-- 左下角：语法检查对勾 -->
+  <g>
+    <circle cx="42" cy="60" r="15" fill="#C9EEDB"/>
+    <path d="M35.5 60l4.6 4.6 8.4-9.4" stroke="#14503E" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+  </g>
+</svg>

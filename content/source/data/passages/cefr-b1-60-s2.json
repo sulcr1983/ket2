@@ -1,0 +1,39 @@
+{
+ "id": "cefr-b1-60-s2",
+ "title": "60 (B1)（2/2）",
+ "level": "B1",
+ "topic": "reference",
+ "words": 66,
+ "source": {
+  "name": "Cambridge English exams reading corpus (UniversalCEFR/cambridge_exams_en)",
+  "url": "https://huggingface.co/datasets/UniversalCEFR/cambridge_exams_en",
+  "license": "CC BY-NC-SA 4.0",
+  "attribution": "Xia, Kochmar & Briscoe (2016) Cambridge English Readability Dataset；上游版权归 Cambridge University Press & Assessment。个人自学自用，不对外分发。",
+  "adapted": "已切段改编（原长文按句界切为 60~90 词小段）",
+  "packId": "cefr-cambridge",
+  "exam": "B1 Preliminary (PET)",
+  "translation": "zh 为人工译文（14 篇官方样卷 + 334 篇开放语料，逐句翻译）"
+ },
+ "sentences": [
+  {
+   "i": 0,
+   "en": "For example, unlike other fish, most sharks ought to swim all the time in order to breathe and stay alive, so they hardly sleep at all.",
+   "zh": "比如，和其他鱼不同，大多数鲨鱼必须一直游动才能呼吸、存活，所以它们几乎不睡觉。"
+  },
+  {
+   "i": 1,
+   "en": "Also, if sharks are turned over on their backs, they can stop moving completely.",
+   "zh": "另外，如果把鲨鱼翻过来肚皮朝上，它们会完全停止动作。"
+  },
+  {
+   "i": 2,
+   "en": "This is a very useful technique for researchers who are often required to handle sharks.",
+   "zh": "这对经常需要处理鲨鱼的研究人员来说非常有用。"
+  },
+  {
+   "i": 3,
+   "en": "It allows them to find out more about these fascinating creatures.",
+   "zh": "这让他们能更多地了解这些迷人的生物。"
+  }
+ ]
+}

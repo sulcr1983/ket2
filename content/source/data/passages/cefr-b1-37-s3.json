@@ -1,0 +1,39 @@
+{
+ "id": "cefr-b1-37-s3",
+ "title": "37 (B1)（3/6）",
+ "level": "B1",
+ "topic": "reference",
+ "words": 80,
+ "source": {
+  "name": "Cambridge English exams reading corpus (UniversalCEFR/cambridge_exams_en)",
+  "url": "https://huggingface.co/datasets/UniversalCEFR/cambridge_exams_en",
+  "license": "CC BY-NC-SA 4.0",
+  "attribution": "Xia, Kochmar & Briscoe (2016) Cambridge English Readability Dataset；上游版权归 Cambridge University Press & Assessment。个人自学自用，不对外分发。",
+  "adapted": "已切段改编（原长文按句界切为 60~90 词小段）",
+  "packId": "cefr-cambridge",
+  "exam": "B1 Preliminary (PET)",
+  "translation": "zh 为人工译文（14 篇官方样卷 + 334 篇开放语料，逐句翻译）"
+ },
+ "sentences": [
+  {
+   "i": 0,
+   "en": "When you've joined: As a member, you'll enjoy savings of between 30% and 50% off the publisher's price on every book you buy, and what's more, they'll come straight to your door.",
+   "zh": "加入之后：作为会员，你买的每本书都能在出版商定价基础上省 30% 到 50%，而且直接送到家门口。"
+  },
+  {
+   "i": 1,
+   "en": "Your free club magazine arrives once a month, to keep you up to date with the latest best-sellers.",
+   "zh": "俱乐部免费杂志每月寄到，让你了解最新畅销书。"
+  },
+  {
+   "i": 2,
+   "en": "This means that every year we offer over 1,000 books to choose from.",
+   "zh": "这意味着我们每年提供一千多种书可选。"
+  },
+  {
+   "i": 3,
+   "en": "On the Internet, you can find all our titles for the year on our exclusive members' website.",
+   "zh": "在网上，你可以在专属会员网站上找到我们全年的所有书目。"
+  }
+ ]
+}

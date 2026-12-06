@@ -1,0 +1,44 @@
+{
+ "id": "cefr-b1-43-s1",
+ "title": "43 (B1)（1/6）",
+ "level": "B1",
+ "topic": "reference",
+ "words": 82,
+ "source": {
+  "name": "Cambridge English exams reading corpus (UniversalCEFR/cambridge_exams_en)",
+  "url": "https://huggingface.co/datasets/UniversalCEFR/cambridge_exams_en",
+  "license": "CC BY-NC-SA 4.0",
+  "attribution": "Xia, Kochmar & Briscoe (2016) Cambridge English Readability Dataset；上游版权归 Cambridge University Press & Assessment。个人自学自用，不对外分发。",
+  "adapted": "已切段改编（原长文按句界切为 60~90 词小段）",
+  "packId": "cefr-cambridge",
+  "exam": "B1 Preliminary (PET)",
+  "translation": "zh 为人工译文（14 篇官方样卷 + 334 篇开放语料，逐句翻译）"
+ },
+ "sentences": [
+  {
+   "i": 0,
+   "en": "The Albuquerque Balloon Festival Every autumn, the sky above the desert city of Albuquerque in the south-western United States turns into a mass of bright colours.",
+   "zh": "阿尔伯克基热气球节：每年秋天，美国西南部沙漠城市阿尔伯克基上空的天空就变成一片绚烂的色彩。"
+  },
+  {
+   "i": 1,
+   "en": "This is the Albuquerque Balloon festival, an annual nine-day event.",
+   "zh": "这就是阿尔伯克基热气球节，一年一度、为期九天。"
+  },
+  {
+   "i": 2,
+   "en": "The first festival was held in 1972 to celebrate the 50th birthday of the local radio station.",
+   "zh": "首届于 1972 年举办，庆祝当地电台成立五十周年。"
+  },
+  {
+   "i": 3,
+   "en": "There were about a dozen hot-air balloons and they took off from the car park in the middle of Albuquerque.",
+   "zh": "当时只有十几只热气球，从阿尔伯克基市中心的停车场升空。"
+  },
+  {
+   "i": 4,
+   "en": "From these small beginnings, the festival has grown steadily.",
+   "zh": "从这样小小的开端，这个节日稳步壮大。"
+  }
+ ]
+}

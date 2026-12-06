@@ -1,0 +1,44 @@
+{
+ "id": "cefr-a2-44-s1",
+ "title": "44 (A2)（1/2）",
+ "level": "A2",
+ "topic": "reference",
+ "words": 71,
+ "source": {
+  "name": "Cambridge English exams reading corpus (UniversalCEFR/cambridge_exams_en)",
+  "url": "https://huggingface.co/datasets/UniversalCEFR/cambridge_exams_en",
+  "license": "CC BY-NC-SA 4.0",
+  "attribution": "Xia, Kochmar & Briscoe (2016) Cambridge English Readability Dataset；上游版权归 Cambridge University Press & Assessment。个人自学自用，不对外分发。",
+  "adapted": "已切段改编（原长文按句界切为 60~90 词小段）",
+  "packId": "cefr-cambridge",
+  "exam": "A2 Key (KET)",
+  "translation": "zh 为人工译文（14 篇官方样卷 + 334 篇开放语料，逐句翻译）"
+ },
+ "sentences": [
+  {
+   "i": 0,
+   "en": "The History of Farming Before people started farming, they went to the forest to look for plants or fruit they could eat.",
+   "zh": "农业史：在人们开始耕种之前，他们去森林里寻找能吃的植物或果实。"
+  },
+  {
+   "i": 1,
+   "en": "This meant that people were moving all the time to find food.",
+   "zh": "这意味着人们为了找食物得一直迁移。"
+  },
+  {
+   "i": 2,
+   "en": "But about 12,000 years ago, in the Middle East, people began to grow food.",
+   "zh": "但大约一万二千年前，在中东，人们开始种植食物。"
+  },
+  {
+   "i": 3,
+   "en": "These people were the first farmers.",
+   "zh": "这些人是最早的农民。"
+  },
+  {
+   "i": 4,
+   "en": "Farming made it possible for people to stay in one place and slowly their villages got bigger.",
+   "zh": "农业让人能定居在一处，村庄也慢慢变大。"
+  }
+ ]
+}

@@ -1,0 +1,64 @@
+{
+ "id": "cefr-a2-57-s1",
+ "title": "57 (A2)（1/2）",
+ "level": "A2",
+ "topic": "reference",
+ "words": 88,
+ "source": {
+  "name": "Cambridge English exams reading corpus (UniversalCEFR/cambridge_exams_en)",
+  "url": "https://huggingface.co/datasets/UniversalCEFR/cambridge_exams_en",
+  "license": "CC BY-NC-SA 4.0",
+  "attribution": "Xia, Kochmar & Briscoe (2016) Cambridge English Readability Dataset；上游版权归 Cambridge University Press & Assessment。个人自学自用，不对外分发。",
+  "adapted": "已切段改编（原长文按句界切为 60~90 词小段）",
+  "packId": "cefr-cambridge",
+  "exam": "A2 Key (KET)",
+  "translation": "zh 为人工译文（14 篇官方样卷 + 334 篇开放语料，逐句翻译）"
+ },
+ "sentences": [
+  {
+   "i": 0,
+   "en": "Dear Deshini, It's great that you are my new penfriend.",
+   "zh": "亲爱的德希妮：很高兴你成为我的新笔友。"
+  },
+  {
+   "i": 1,
+   "en": "My name is Tom and I am fifteen years old.",
+   "zh": "我叫汤姆，今年十五岁。"
+  },
+  {
+   "i": 2,
+   "en": "I was born in Canada but I live in England now.",
+   "zh": "我出生在加拿大，但现在住在英国。"
+  },
+  {
+   "i": 3,
+   "en": "Please write and tell me all about your life in India.",
+   "zh": "请写信告诉我你在印度的生活。"
+  },
+  {
+   "i": 4,
+   "en": "I would love to go there one day.",
+   "zh": "我很想有一天去那里。"
+  },
+  {
+   "i": 5,
+   "en": "Do you live in a small village or in a big town?",
+   "zh": "你住小村庄还是大城市？"
+  },
+  {
+   "i": 6,
+   "en": "What is your school like?",
+   "zh": "你的学校是什么样的？"
+  },
+  {
+   "i": 7,
+   "en": "Have you got any pictures of your school you could send me?",
+   "zh": "你能寄几张学校的照片给我吗？"
+  },
+  {
+   "i": 8,
+   "en": "I'm sending you a few photos of my family.",
+   "zh": "我寄给你几张我家的照片。"
+  }
+ ]
+}

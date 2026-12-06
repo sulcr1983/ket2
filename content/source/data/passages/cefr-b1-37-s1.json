@@ -1,0 +1,39 @@
+{
+ "id": "cefr-b1-37-s1",
+ "title": "37 (B1)（1/6）",
+ "level": "B1",
+ "topic": "reference",
+ "words": 80,
+ "source": {
+  "name": "Cambridge English exams reading corpus (UniversalCEFR/cambridge_exams_en)",
+  "url": "https://huggingface.co/datasets/UniversalCEFR/cambridge_exams_en",
+  "license": "CC BY-NC-SA 4.0",
+  "attribution": "Xia, Kochmar & Briscoe (2016) Cambridge English Readability Dataset；上游版权归 Cambridge University Press & Assessment。个人自学自用，不对外分发。",
+  "adapted": "已切段改编（原长文按句界切为 60~90 词小段）",
+  "packId": "cefr-cambridge",
+  "exam": "B1 Preliminary (PET)",
+  "translation": "zh 为人工译文（14 篇官方样卷 + 334 篇开放语料，逐句翻译）"
+ },
+ "sentences": [
+  {
+   "i": 0,
+   "en": "International Book Club Have you ever thought of joining a book dub and buying new books through the post?",
+   "zh": "国际读书俱乐部：你有没有想过加入读书俱乐部，通过邮购买新书？"
+  },
+  {
+   "i": 1,
+   "en": "Here at the International Book Club, we already have many members buying books from us by mail.",
+   "zh": "在国际读书俱乐部，已经有很多会员通过邮购向我们买书。"
+  },
+  {
+   "i": 2,
+   "en": "To join: You just need to send us your first order from our book list.",
+   "zh": "加入方式：你只需从我们的书单里寄来第一份订单。"
+  },
+  {
+   "i": 3,
+   "en": "Immediate benefits: As a special offer, you may choose any reduced-price books from our new members' book list, to the value of PS6 in total (plus postage and packing).",
+   "zh": "即时优惠：作为特别优惠，你可以从新会员书单中任选打折书，总价值 6 英镑（另加邮费包装费）。"
+  }
+ ]
+}

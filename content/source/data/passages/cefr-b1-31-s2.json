@@ -1,0 +1,34 @@
+{
+ "id": "cefr-b1-31-s2",
+ "title": "31 (B1)（2/6）",
+ "level": "B1",
+ "topic": "reference",
+ "words": 81,
+ "source": {
+  "name": "Cambridge English exams reading corpus (UniversalCEFR/cambridge_exams_en)",
+  "url": "https://huggingface.co/datasets/UniversalCEFR/cambridge_exams_en",
+  "license": "CC BY-NC-SA 4.0",
+  "attribution": "Xia, Kochmar & Briscoe (2016) Cambridge English Readability Dataset；上游版权归 Cambridge University Press & Assessment。个人自学自用，不对外分发。",
+  "adapted": "已切段改编（原长文按句界切为 60~90 词小段）",
+  "packId": "cefr-cambridge",
+  "exam": "B1 Preliminary (PET)",
+  "translation": "zh 为人工译文（14 篇官方样卷 + 334 篇开放语料，逐句翻译）"
+ },
+ "sentences": [
+  {
+   "i": 0,
+   "en": "We planned to camp for three days in the Carries', which are like big bowls cut into the walls of the mountain half-way up.",
+   "zh": "我们计划在山腰那些像大碗一样凹进山壁的“卡里斯”里露营三天。"
+  },
+  {
+   "i": 1,
+   "en": "We were carrying tents, sleeping bags, and metal spikes for our boots -you'd have trouble on Ben Nevis without them because you get snow so hard it's like walking on ice.",
+   "zh": "我们背着帐篷、睡袋和靴子用的金属防滑钉——在本尼维斯没有它们会很难走，因为雪硬得像走在冰上。"
+  },
+  {
+   "i": 2,
+   "en": "Even though some of the group were very experienced, we packed all kinds of safety equipment, including lights for attracting attention, hard hats and extra clothing.",
+   "zh": "尽管组里有些人经验丰富，我们还是带了各种安全装备，包括用来引人注意的灯、安全帽和备用衣物。"
+  }
+ ]
+}

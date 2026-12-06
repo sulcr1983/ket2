@@ -1,0 +1,49 @@
+{
+ "id": "ket-official-sample-p3-s3",
+ "title": "A family of dancers（3/3）",
+ "level": "A2",
+ "topic": "mc",
+ "words": 87,
+ "source": {
+  "name": "Cambridge English A2 Key (KET) 官方免费样题（2020 sample tests：Reading & Writing / Listening）",
+  "url": "https://www.cambridgeenglish.org/exams-and-tests/key/preparation/",
+  "license": "Cambridge 官网公开样题 — 个人自学自用",
+  "attribution": "试卷与音频版权归 Cambridge University Press & Assessment 所有；本包仅为家庭内部学习整理，不对外分发。",
+  "adapted": "已切段改编（原长文按句界切为 60~90 词小段）",
+  "packId": "ket-official-sample",
+  "exam": "A2 Key (KET)",
+  "translation": "zh 为人工译文（14 篇官方样卷）；其余段落为 Cloudflare M2M100 机器翻译，可人工修订"
+ },
+ "sentences": [
+  {
+   "i": 0,
+   "en": "Of course, Alice and Hannah were in the audience and even Jack was there, which made it very special for Demi.",
+   "zh": "当然，爱丽丝和汉娜都坐在观众席里，连杰克也去了，这让黛米觉得格外特别。"
+  },
+  {
+   "i": 1,
+   "en": "Jack says, I'm not that interested in ballet myself but it's fantastic seeing Demi taking her first steps with Alice's old company!",
+   "zh": "杰克说：“我自己对芭蕾没那么感兴趣，但看到黛米在爱丽丝以前待过的舞团迈出第一步，真是太棒了！”"
+  },
+  {
+   "i": 2,
+   "en": "Demi was wearing a dress that Hannah made for Alice many years before.",
+   "zh": "黛米穿的裙子，是汉娜很多年前为爱丽丝做的。"
+  },
+  {
+   "i": 3,
+   "en": "It was very exciting for all of us,' says Hannah.",
+   "zh": "“我们所有人都特别激动，”汉娜说。"
+  },
+  {
+   "i": 4,
+   "en": "Demi's way of dancing is very like Alice's.",
+   "zh": "黛米跳舞的样子和爱丽丝非常像。"
+  },
+  {
+   "i": 5,
+   "en": "I know I'm her grandmother, but I think she has a great future!",
+   "zh": "“我知道我是她外婆，但我相信她前途无量！”"
+  }
+ ]
+}

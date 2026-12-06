@@ -1,0 +1,64 @@
+{
+ "id": "cefr-a2-5-s1",
+ "title": "5 (A2)（1/2）",
+ "level": "A2",
+ "topic": "reference",
+ "words": 89,
+ "source": {
+  "name": "Cambridge English exams reading corpus (UniversalCEFR/cambridge_exams_en)",
+  "url": "https://huggingface.co/datasets/UniversalCEFR/cambridge_exams_en",
+  "license": "CC BY-NC-SA 4.0",
+  "attribution": "Xia, Kochmar & Briscoe (2016) Cambridge English Readability Dataset；上游版权归 Cambridge University Press & Assessment。个人自学自用，不对外分发。",
+  "adapted": "已切段改编（原长文按句界切为 60~90 词小段）",
+  "packId": "cefr-cambridge",
+  "exam": "A2 Key (KET)",
+  "translation": "zh 为人工译文（14 篇官方样卷 + 334 篇开放语料，逐句翻译）"
+ },
+ "sentences": [
+  {
+   "i": 0,
+   "en": "Dinosaurs No one has ever seen a dinosaur.",
+   "zh": "恐龙：从来没有人见过活恐龙。"
+  },
+  {
+   "i": 1,
+   "en": "The last dinosaur died about 60 million years ago, a long time before there were any people on the earth.",
+   "zh": "最后一批恐龙大约六千万年前就灭绝了，远在人类出现之前。"
+  },
+  {
+   "i": 2,
+   "en": "Nobody knows for sure why they all died.",
+   "zh": "没人确切知道它们为什么全都灭绝了。"
+  },
+  {
+   "i": 3,
+   "en": "The nearest living relatives of dinosaurs are birds.",
+   "zh": "恐龙现存最近的亲戚是鸟类。"
+  },
+  {
+   "i": 4,
+   "en": "Dinosaurs didn't all look the same.",
+   "zh": "恐龙并不都是一个样子。"
+  },
+  {
+   "i": 5,
+   "en": "There were more than 5000 kinds.",
+   "zh": "有五千多种。"
+  },
+  {
+   "i": 6,
+   "en": "Some were very small, but others were giants.",
+   "zh": "有些非常小，有些则是巨兽。"
+  },
+  {
+   "i": 7,
+   "en": "The largest were bigger than any other animals that ever lived on land.",
+   "zh": "最大的比任何曾在陆地上生活的动物都大。"
+  },
+  {
+   "i": 8,
+   "en": "The Brontosaurus, for example, was twenty metres long, and it ate plants.",
+   "zh": "比如雷龙，身长二十米，吃植物。"
+  }
+ ]
+}

@@ -1,0 +1,44 @@
+{
+ "id": "cefr-b1-19-s2",
+ "title": "19 (B1)（2/6）",
+ "level": "B1",
+ "topic": "reference",
+ "words": 74,
+ "source": {
+  "name": "Cambridge English exams reading corpus (UniversalCEFR/cambridge_exams_en)",
+  "url": "https://huggingface.co/datasets/UniversalCEFR/cambridge_exams_en",
+  "license": "CC BY-NC-SA 4.0",
+  "attribution": "Xia, Kochmar & Briscoe (2016) Cambridge English Readability Dataset；上游版权归 Cambridge University Press & Assessment。个人自学自用，不对外分发。",
+  "adapted": "已切段改编（原长文按句界切为 60~90 词小段）",
+  "packId": "cefr-cambridge",
+  "exam": "B1 Preliminary (PET)",
+  "translation": "zh 为人工译文（14 篇官方样卷 + 334 篇开放语料，逐句翻译）"
+ },
+ "sentences": [
+  {
+   "i": 0,
+   "en": "This large picture.",
+   "zh": "这幅大画"
+  },
+  {
+   "i": 1,
+   "en": "1 cm x 71 cm) of flowers and fruit is painted in light, bright colours on wood.",
+   "zh": "1 厘米 × 71 厘米）画的是花和水果，用浅亮色彩画在木板上。"
+  },
+  {
+   "i": 2,
+   "en": "It is one of the first pictures of this type in the Gallery.",
+   "zh": "这是馆内最早收藏的此类画作之一。"
+  },
+  {
+   "i": 3,
+   "en": "The picture is signed and dated 1777 and 1778.",
+   "zh": "画上有签名，标注 1777 和 1778 两个年份。"
+  },
+  {
+   "i": 4,
+   "en": "It is not unusual for a picture like this to be dated in two years: the artist waited for particular flowers to bloom in their different seasons in order to paint them.",
+   "zh": "这种画标两个年份并不罕见：画家要等特定花卉在不同季节开放才能画。"
+  }
+ ]
+}

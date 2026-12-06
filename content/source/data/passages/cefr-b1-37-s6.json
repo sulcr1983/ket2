@@ -1,0 +1,34 @@
+{
+ "id": "cefr-b1-37-s6",
+ "title": "37 (B1)（6/6）",
+ "level": "B1",
+ "topic": "reference",
+ "words": 47,
+ "source": {
+  "name": "Cambridge English exams reading corpus (UniversalCEFR/cambridge_exams_en)",
+  "url": "https://huggingface.co/datasets/UniversalCEFR/cambridge_exams_en",
+  "license": "CC BY-NC-SA 4.0",
+  "attribution": "Xia, Kochmar & Briscoe (2016) Cambridge English Readability Dataset；上游版权归 Cambridge University Press & Assessment。个人自学自用，不对外分发。",
+  "adapted": "已切段改编（原长文按句界切为 60~90 词小段）",
+  "packId": "cefr-cambridge",
+  "exam": "B1 Preliminary (PET)",
+  "translation": "zh 为人工译文（14 篇官方样卷 + 334 篇开放语料，逐句翻译）"
+ },
+ "sentences": [
+  {
+   "i": 0,
+   "en": "Please don't send any money now, as we will send you your bill with the books.",
+   "zh": "现在请先不要寄钱，我们会随书寄上账单。"
+  },
+  {
+   "i": 1,
+   "en": "And remember, you have up to a fortnight to decide if you wish to keep the books you have ordered.",
+   "zh": "记住，你有最长两周时间决定是否留下订购的书。"
+  },
+  {
+   "i": 2,
+   "en": "You should then either return the books or send your payment.",
+   "zh": "到时你可以把书退回，或者寄来付款。"
+  }
+ ]
+}

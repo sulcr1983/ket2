@@ -1,0 +1,49 @@
+{
+ "id": "cefr-a2-61-s2",
+ "title": "61 (A2)（2/3）",
+ "level": "A2",
+ "topic": "reference",
+ "words": 89,
+ "source": {
+  "name": "Cambridge English exams reading corpus (UniversalCEFR/cambridge_exams_en)",
+  "url": "https://huggingface.co/datasets/UniversalCEFR/cambridge_exams_en",
+  "license": "CC BY-NC-SA 4.0",
+  "attribution": "Xia, Kochmar & Briscoe (2016) Cambridge English Readability Dataset；上游版权归 Cambridge University Press & Assessment。个人自学自用，不对外分发。",
+  "adapted": "已切段改编（原长文按句界切为 60~90 词小段）",
+  "packId": "cefr-cambridge",
+  "exam": "A2 Key (KET)",
+  "translation": "zh 为人工译文（14 篇官方样卷 + 334 篇开放语料，逐句翻译）"
+ },
+ "sentences": [
+  {
+   "i": 0,
+   "en": "She won in a very good time, the fastest of the year by any British woman runner.",
+   "zh": "她以非常好的成绩夺冠，是当年英国女选手中最快的。"
+  },
+  {
+   "i": 1,
+   "en": "Gail's manager and husband, Mike Rollins, also raced when he was younger, but he had to stop running in competitions when he hurt his right leg.",
+   "zh": "盖尔的经纪人和丈夫迈克·罗林斯年轻时也参赛，但右腿受伤后不得不停止比赛。"
+  },
+  {
+   "i": 2,
+   "en": "He can still run a little and sometimes practises with Gail.",
+   "zh": "他还能跑一点，有时和盖尔一起练。"
+  },
+  {
+   "i": 3,
+   "en": "But it's no fun for Mike when Gail goes past him and he can't catch her up.",
+   "zh": "但盖尔超过他、他追不上时，迈克就不好受了。"
+  },
+  {
+   "i": 4,
+   "en": "Gail practises hard.",
+   "zh": "盖尔练得很苦。"
+  },
+  {
+   "i": 5,
+   "en": "She does a long run in the morning, followed by fast runs in the afternoon.",
+   "zh": "她早上跑长距离，下午再跑快跑。"
+  }
+ ]
+}

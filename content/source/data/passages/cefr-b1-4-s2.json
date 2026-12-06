@@ -1,0 +1,44 @@
+{
+ "id": "cefr-b1-4-s2",
+ "title": "4 (B1)（2/6）",
+ "level": "B1",
+ "topic": "reference",
+ "words": 75,
+ "source": {
+  "name": "Cambridge English exams reading corpus (UniversalCEFR/cambridge_exams_en)",
+  "url": "https://huggingface.co/datasets/UniversalCEFR/cambridge_exams_en",
+  "license": "CC BY-NC-SA 4.0",
+  "attribution": "Xia, Kochmar & Briscoe (2016) Cambridge English Readability Dataset；上游版权归 Cambridge University Press & Assessment。个人自学自用，不对外分发。",
+  "adapted": "已切段改编（原长文按句界切为 60~90 词小段）",
+  "packId": "cefr-cambridge",
+  "exam": "B1 Preliminary (PET)",
+  "translation": "zh 为人工译文（14 篇官方样卷 + 334 篇开放语料，逐句翻译）"
+ },
+ "sentences": [
+  {
+   "i": 0,
+   "en": "Your guide will meet you on arrival and take you to the Lady Ivy May, where you will spend the night.",
+   "zh": "抵达后导游接你，送你上 Lady Ivy May 号，当晚在船上过夜。"
+  },
+  {
+   "i": 1,
+   "en": "Day 2 After a morning's sightseeing in Oporto, you will return to the ship and depart for Entre-os-Rios.",
+   "zh": "第 2 天：上午游览波尔图后回船，启程前往恩特雷里奥什。"
+  },
+  {
+   "i": 2,
+   "en": "This part of the journey up the river takes four hours.",
+   "zh": "这一段逆流而上要四小时。"
+  },
+  {
+   "i": 3,
+   "en": "Day 3 You will continue travelling up the river.",
+   "zh": "第 3 天：继续沿河上行。"
+  },
+  {
+   "i": 4,
+   "en": "In the early evening, the ship stops at Peso da Regua, where port wine is produced.",
+   "zh": "傍晚船停靠佩索达雷瓜，那里出产波特酒。"
+  }
+ ]
+}

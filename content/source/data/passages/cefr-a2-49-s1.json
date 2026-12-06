@@ -1,0 +1,59 @@
+{
+ "id": "cefr-a2-49-s1",
+ "title": "49 (A2)（1/3）",
+ "level": "A2",
+ "topic": "reference",
+ "words": 90,
+ "source": {
+  "name": "Cambridge English exams reading corpus (UniversalCEFR/cambridge_exams_en)",
+  "url": "https://huggingface.co/datasets/UniversalCEFR/cambridge_exams_en",
+  "license": "CC BY-NC-SA 4.0",
+  "attribution": "Xia, Kochmar & Briscoe (2016) Cambridge English Readability Dataset；上游版权归 Cambridge University Press & Assessment。个人自学自用，不对外分发。",
+  "adapted": "已切段改编（原长文按句界切为 60~90 词小段）",
+  "packId": "cefr-cambridge",
+  "exam": "A2 Key (KET)",
+  "translation": "zh 为人工译文（14 篇官方样卷 + 334 篇开放语料，逐句翻译）"
+ },
+ "sentences": [
+  {
+   "i": 0,
+   "en": "A great idea!",
+   "zh": "好主意！"
+  },
+  {
+   "i": 1,
+   "en": "Frazer and Peter are two 14-year-old boys who grew up in the same small Canadian town.",
+   "zh": "弗雷泽和彼得是两个十四岁的男孩，在加拿大同一个小镇长大。"
+  },
+  {
+   "i": 2,
+   "en": "They have always been friends and classmates.",
+   "zh": "他们一直是朋友，也是同学。"
+  },
+  {
+   "i": 3,
+   "en": "Like all their other friends, they enjoy going fishing or swimming at weekends.",
+   "zh": "和所有朋友一样，他们周末喜欢去钓鱼或游泳。"
+  },
+  {
+   "i": 4,
+   "en": "But for the last few months, they've spent every weekend in Peter's room working on his laptop.",
+   "zh": "但最近几个月，他们每个周末都待在彼得的房间里用他的笔记本电脑。"
+  },
+  {
+   "i": 5,
+   "en": "This isn't because they have a lot of homework.",
+   "zh": "这不是因为他们作业多。"
+  },
+  {
+   "i": 6,
+   "en": "They have made a new computer word game.",
+   "zh": "他们做了一个新的电脑单词游戏。"
+  },
+  {
+   "i": 7,
+   "en": "The idea for the game came from Frazer's little brother, Kevin, who had problems with his reading.",
+   "zh": "这个游戏的点子来自弗雷泽的小弟弟凯文，他阅读有困难。"
+  }
+ ]
+}

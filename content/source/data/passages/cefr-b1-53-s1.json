@@ -1,0 +1,49 @@
+{
+ "id": "cefr-b1-53-s1",
+ "title": "53 (B1)（1/4）",
+ "level": "B1",
+ "topic": "reference",
+ "words": 87,
+ "source": {
+  "name": "Cambridge English exams reading corpus (UniversalCEFR/cambridge_exams_en)",
+  "url": "https://huggingface.co/datasets/UniversalCEFR/cambridge_exams_en",
+  "license": "CC BY-NC-SA 4.0",
+  "attribution": "Xia, Kochmar & Briscoe (2016) Cambridge English Readability Dataset；上游版权归 Cambridge University Press & Assessment。个人自学自用，不对外分发。",
+  "adapted": "已切段改编（原长文按句界切为 60~90 词小段）",
+  "packId": "cefr-cambridge",
+  "exam": "B1 Preliminary (PET)",
+  "translation": "zh 为人工译文（14 篇官方样卷 + 334 篇开放语料，逐句翻译）"
+ },
+ "sentences": [
+  {
+   "i": 0,
+   "en": "Joining the Kirov Ballet I'm Nathalie.",
+   "zh": "加入基洛夫芭蕾舞学校：我是娜塔莉。"
+  },
+  {
+   "i": 1,
+   "en": "Last year I was one of the youngest foreign students ever to join the Kirov's ballet school in St Petersburg, Russia.",
+   "zh": "去年我是进入俄罗斯圣彼得堡基洛夫芭蕾舞学校的最年轻外国学生之一。"
+  },
+  {
+   "i": 2,
+   "en": "At my first ballet class, I was nervous as I didn't know anyone.",
+   "zh": "第一堂芭蕾课时我很紧张，因为谁也不认识。"
+  },
+  {
+   "i": 3,
+   "en": "Everyone gathered round, asking me questions, all in Russian.",
+   "zh": "大家围过来，用俄语问我问题。"
+  },
+  {
+   "i": 4,
+   "en": "I tried to say something in Russian and they began talking in English so we managed to communicate.",
+   "zh": "我试着用俄语说点什么，他们就开始说英语，我们总算能交流。"
+  },
+  {
+   "i": 5,
+   "en": "Now, six months later, everyone is really nice to me, my Russian has improved enormously and I understand my teachers.",
+   "zh": "如今六个月过去，大家对我都很好，我的俄语进步很大，也能听懂老师了。"
+  }
+ ]
+}

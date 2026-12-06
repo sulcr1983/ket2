@@ -1,0 +1,34 @@
+{
+ "id": "cefr-b1-17-s3",
+ "title": "17 (B1)（3/3）",
+ "level": "B1",
+ "topic": "reference",
+ "words": 49,
+ "source": {
+  "name": "Cambridge English exams reading corpus (UniversalCEFR/cambridge_exams_en)",
+  "url": "https://huggingface.co/datasets/UniversalCEFR/cambridge_exams_en",
+  "license": "CC BY-NC-SA 4.0",
+  "attribution": "Xia, Kochmar & Briscoe (2016) Cambridge English Readability Dataset；上游版权归 Cambridge University Press & Assessment。个人自学自用，不对外分发。",
+  "adapted": "已切段改编（原长文按句界切为 60~90 词小段）",
+  "packId": "cefr-cambridge",
+  "exam": "B1 Preliminary (PET)",
+  "translation": "zh 为人工译文（14 篇官方样卷 + 334 篇开放语料，逐句翻译）"
+ },
+ "sentences": [
+  {
+   "i": 0,
+   "en": "You learn to live with people and respect them, even the ones you don't like.",
+   "zh": "你学会与人相处并尊重他们，即使是你不太喜欢的人。"
+  },
+  {
+   "i": 1,
+   "en": "During the summer holidays my mother couldn't believe how much less I argued with my sister.",
+   "zh": "暑假里，我母亲简直不敢相信我和妹妹吵架少了那么多。"
+  },
+  {
+   "i": 2,
+   "en": "To sum up, Atlantic College gives its students an excellent education, using methods which really seem to work.",
+   "zh": "总之，大西洋学院用看起来确实有效的方法，给学生提供了极好的教育。"
+  }
+ ]
+}

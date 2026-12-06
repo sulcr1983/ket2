@@ -1,0 +1,64 @@
+{
+ "id": "cefr-b1-1-s2",
+ "title": "1 (B1)（2/4）",
+ "level": "B1",
+ "topic": "reference",
+ "words": 78,
+ "source": {
+  "name": "Cambridge English exams reading corpus (UniversalCEFR/cambridge_exams_en)",
+  "url": "https://huggingface.co/datasets/UniversalCEFR/cambridge_exams_en",
+  "license": "CC BY-NC-SA 4.0",
+  "attribution": "Xia, Kochmar & Briscoe (2016) Cambridge English Readability Dataset；上游版权归 Cambridge University Press & Assessment。个人自学自用，不对外分发。",
+  "adapted": "已切段改编（原长文按句界切为 60~90 词小段）",
+  "packId": "cefr-cambridge",
+  "exam": "B1 Preliminary (PET)",
+  "translation": "zh 为人工译文（14 篇官方样卷 + 334 篇开放语料，逐句翻译）"
+ },
+ "sentences": [
+  {
+   "i": 0,
+   "en": "All state and local taxes.",
+   "zh": "所有州税和地方税。"
+  },
+  {
+   "i": 1,
+   "en": "Hotel baggage handling.",
+   "zh": "酒店行李搬运。"
+  },
+  {
+   "i": 2,
+   "en": "Experienced Globewise Tour Manager at all stages of the trip.",
+   "zh": "全程由经验丰富的 Globewise 导游陪同。"
+  },
+  {
+   "i": 3,
+   "en": "PERTH Wonderful long, golden beaches, superb restaurants serving fabulous food in delightful surroundings, lush green parks and the beautiful Swan River.",
+   "zh": "珀斯：绝美的金色长滩，环境怡人的一流餐厅供应美味佳肴，郁郁葱葱的公园和美丽的斯旺河。"
+  },
+  {
+   "i": 4,
+   "en": "City sightseeing tour included.",
+   "zh": "含城市观光。"
+  },
+  {
+   "i": 5,
+   "en": "ALICE SPRINGS Fly over the outback to famous Alice Springs in the heart of Aboriginal country.",
+   "zh": "爱丽斯泉：飞越内陆，抵达原住民腹地的著名小镇爱丽斯泉。"
+  },
+  {
+   "i": 6,
+   "en": "Full sightseeing tour.",
+   "zh": "全程观光。"
+  },
+  {
+   "i": 7,
+   "en": "See Flying Doctor base and School of the Air'.",
+   "zh": "参观飞行医生基地和“空中学校”。"
+  },
+  {
+   "i": 8,
+   "en": "AYERS ROCK Drive to Yulara National Park.",
+   "zh": "艾尔斯岩：驱车前往尤拉拉国家公园。"
+  }
+ ]
+}

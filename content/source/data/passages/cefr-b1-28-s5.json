@@ -1,0 +1,54 @@
+{
+ "id": "cefr-b1-28-s5",
+ "title": "28 (B1)（5/6）",
+ "level": "B1",
+ "topic": "reference",
+ "words": 87,
+ "source": {
+  "name": "Cambridge English exams reading corpus (UniversalCEFR/cambridge_exams_en)",
+  "url": "https://huggingface.co/datasets/UniversalCEFR/cambridge_exams_en",
+  "license": "CC BY-NC-SA 4.0",
+  "attribution": "Xia, Kochmar & Briscoe (2016) Cambridge English Readability Dataset；上游版权归 Cambridge University Press & Assessment。个人自学自用，不对外分发。",
+  "adapted": "已切段改编（原长文按句界切为 60~90 词小段）",
+  "packId": "cefr-cambridge",
+  "exam": "B1 Preliminary (PET)",
+  "translation": "zh 为人工译文（14 篇官方样卷 + 334 篇开放语料，逐句翻译）"
+ },
+ "sentences": [
+  {
+   "i": 0,
+   "en": "What happens if the weather is bad?",
+   "zh": "天气不好怎么办？"
+  },
+  {
+   "i": 1,
+   "en": "We have 17 different approved flight plans.",
+   "zh": "我们有 17 条获批的飞行方案。"
+  },
+  {
+   "i": 2,
+   "en": "Our captain looks at the satellite cloud picture on the morning of the flight and selects the direction which promises the clearest views.",
+   "zh": "机长会在飞行当天早上查看卫星云图，选择视野最清晰的方向。"
+  },
+  {
+   "i": 3,
+   "en": "Will I see penguins and other wildlife?",
+   "zh": "我能看到企鹅和其他野生动物吗？"
+  },
+  {
+   "i": 4,
+   "en": "As most Antarctic wildlife lives at sea level, over 3,000 metres below the plane, we can't see them in any detail.",
+   "zh": "由于大多数南极野生动物生活在海平面，比飞机低三千多米，我们无法看清它们。"
+  },
+  {
+   "i": 5,
+   "en": "We do not land on Antarctica, primarily for environmental reasons.",
+   "zh": "我们不在南极降落，主要是出于环保考虑。"
+  },
+  {
+   "i": 6,
+   "en": "To experience Antarctic wildlife, you would need to join a boat tour.",
+   "zh": "想体验南极野生动物，你需要参加乘船游览。"
+  }
+ ]
+}

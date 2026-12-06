@@ -1,0 +1,49 @@
+{
+ "id": "cefr-a2-63-s2",
+ "title": "63 (A2)（2/3）",
+ "level": "A2",
+ "topic": "reference",
+ "words": 83,
+ "source": {
+  "name": "Cambridge English exams reading corpus (UniversalCEFR/cambridge_exams_en)",
+  "url": "https://huggingface.co/datasets/UniversalCEFR/cambridge_exams_en",
+  "license": "CC BY-NC-SA 4.0",
+  "attribution": "Xia, Kochmar & Briscoe (2016) Cambridge English Readability Dataset；上游版权归 Cambridge University Press & Assessment。个人自学自用，不对外分发。",
+  "adapted": "已切段改编（原长文按句界切为 60~90 词小段）",
+  "packId": "cefr-cambridge",
+  "exam": "A2 Key (KET)",
+  "translation": "zh 为人工译文（14 篇官方样卷 + 334 篇开放语料，逐句翻译）"
+ },
+ "sentences": [
+  {
+   "i": 0,
+   "en": "Each elephant was given a paintbrush and started to paint on its own card.",
+   "zh": "每头大象都拿到一支画笔，开始在自己的卡片上画。"
+  },
+  {
+   "i": 1,
+   "en": "From time to time, the keepers put a new brush full of paint into each elephant's trunk and took the old one away.",
+   "zh": "饲养员不时把蘸满颜料的新笔放进象鼻，再把旧笔取走。"
+  },
+  {
+   "i": 2,
+   "en": "Slowly, following their keepers' instructions, the elephants drew pictures on the cards.",
+   "zh": "大象照着饲养员的指示，慢慢地在卡片上作画。"
+  },
+  {
+   "i": 3,
+   "en": "I couldn't believe what I was seeing!",
+   "zh": "我简直不敢相信自己的眼睛！"
+  },
+  {
+   "i": 4,
+   "en": "One picture showed a river, one a tree and the third a bunch of flowers.",
+   "zh": "一幅画的是河，一幅是树，第三幅是一束花。"
+  },
+  {
+   "i": 5,
+   "en": "When the keepers held up the paintings, everyone wanted to buy one.",
+   "zh": "饲养员举起画时，大家都想买一幅。"
+  }
+ ]
+}

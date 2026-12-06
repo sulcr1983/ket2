@@ -1,0 +1,54 @@
+{
+ "id": "cefr-b1-3-s1",
+ "title": "3 (B1)（1/2）",
+ "level": "B1",
+ "topic": "reference",
+ "words": 86,
+ "source": {
+  "name": "Cambridge English exams reading corpus (UniversalCEFR/cambridge_exams_en)",
+  "url": "https://huggingface.co/datasets/UniversalCEFR/cambridge_exams_en",
+  "license": "CC BY-NC-SA 4.0",
+  "attribution": "Xia, Kochmar & Briscoe (2016) Cambridge English Readability Dataset；上游版权归 Cambridge University Press & Assessment。个人自学自用，不对外分发。",
+  "adapted": "已切段改编（原长文按句界切为 60~90 词小段）",
+  "packId": "cefr-cambridge",
+  "exam": "B1 Preliminary (PET)",
+  "translation": "zh 为人工译文（14 篇官方样卷 + 334 篇开放语料，逐句翻译）"
+ },
+ "sentences": [
+  {
+   "i": 0,
+   "en": "THE FIRST WOMAN SCIENTIST Hypatia was born in Alexandria, in Egypt, in 370.",
+   "zh": "第一位女科学家：希帕蒂娅 370 年出生于埃及亚历山大城。"
+  },
+  {
+   "i": 1,
+   "en": "D.",
+   "zh": "D."
+  },
+  {
+   "i": 2,
+   "en": "For many centuries she was the only woman scientist to have a place in the history books.",
+   "zh": "许多个世纪里，她都是史书中唯一留名的女科学家。"
+  },
+  {
+   "i": 3,
+   "en": "Hypatia's father was director of Alexandria University, and he made sure his daughter had the best education available.",
+   "zh": "希帕蒂娅的父亲是亚历山大大学的校长，他确保女儿接受了当时最好的教育。"
+  },
+  {
+   "i": 4,
+   "en": "This was unusual, as most women then had few opportunities to study.",
+   "zh": "这很不寻常，因为当时大多数女性几乎没有学习机会。"
+  },
+  {
+   "i": 5,
+   "en": "After studying in Athens and Rome, Hypatia returned to Alexandria where she began teaching mathematics.",
+   "zh": "在雅典和罗马学习后，希帕蒂娅回到亚历山大，开始教数学。"
+  },
+  {
+   "i": 6,
+   "en": "She soon became famous for her knowledge of new ideas.",
+   "zh": "她很快因对新思想的见解而出名。"
+  }
+ ]
+}

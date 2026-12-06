@@ -1,0 +1,54 @@
+{
+ "id": "cefr-a2-36-s1",
+ "title": "36 (A2)（1/2）",
+ "level": "A2",
+ "topic": "reference",
+ "words": 89,
+ "source": {
+  "name": "Cambridge English exams reading corpus (UniversalCEFR/cambridge_exams_en)",
+  "url": "https://huggingface.co/datasets/UniversalCEFR/cambridge_exams_en",
+  "license": "CC BY-NC-SA 4.0",
+  "attribution": "Xia, Kochmar & Briscoe (2016) Cambridge English Readability Dataset；上游版权归 Cambridge University Press & Assessment。个人自学自用，不对外分发。",
+  "adapted": "已切段改编（原长文按句界切为 60~90 词小段）",
+  "packId": "cefr-cambridge",
+  "exam": "A2 Key (KET)",
+  "translation": "zh 为人工译文（14 篇官方样卷 + 334 篇开放语料，逐句翻译）"
+ },
+ "sentences": [
+  {
+   "i": 0,
+   "en": "Dear Mrs Brian, I am sorry but I can't come to your class any more because I have to return to my country.",
+   "zh": "亲爱的布赖恩太太：很抱歉，我不能再上您的课了，因为我得回国。"
+  },
+  {
+   "i": 1,
+   "en": "My sister is going to get married next month.",
+   "zh": "我姐姐下个月要结婚。"
+  },
+  {
+   "i": 2,
+   "en": "I want to go shopping with her to choose a dress.",
+   "zh": "我想陪她去买婚纱。"
+  },
+  {
+   "i": 3,
+   "en": "My parents are going to make a big meal for the guests and there will be a lot of work in the kitchen.",
+   "zh": "我父母要为客人做一大桌菜，厨房里有很多活。"
+  },
+  {
+   "i": 4,
+   "en": "I'm sorry I will leave the English class.",
+   "zh": "很遗憾我要离开英语课了。"
+  },
+  {
+   "i": 5,
+   "en": "You are a very good teacher.",
+   "zh": "您是一位很好的老师。"
+  },
+  {
+   "i": 6,
+   "en": "Please say goodbye to the other students for me.",
+   "zh": "请代我向其他同学道别。"
+  }
+ ]
+}

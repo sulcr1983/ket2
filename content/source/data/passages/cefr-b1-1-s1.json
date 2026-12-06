@@ -1,0 +1,49 @@
+{
+ "id": "cefr-b1-1-s1",
+ "title": "1 (B1)（1/4）",
+ "level": "B1",
+ "topic": "reference",
+ "words": 89,
+ "source": {
+  "name": "Cambridge English exams reading corpus (UniversalCEFR/cambridge_exams_en)",
+  "url": "https://huggingface.co/datasets/UniversalCEFR/cambridge_exams_en",
+  "license": "CC BY-NC-SA 4.0",
+  "attribution": "Xia, Kochmar & Briscoe (2016) Cambridge English Readability Dataset；上游版权归 Cambridge University Press & Assessment。个人自学自用，不对外分发。",
+  "adapted": "已切段改编（原长文按句界切为 60~90 词小段）",
+  "packId": "cefr-cambridge",
+  "exam": "B1 Preliminary (PET)",
+  "translation": "zh 为人工译文（14 篇官方样卷 + 334 篇开放语料，逐句翻译）"
+ },
+ "sentences": [
+  {
+   "i": 0,
+   "en": "AUSTRALIA for only PS1985 OUR PRICE INCLUDES Scheduled flights by Australia's national airline, Quantas, from London or Manchester to Perth, returning from Melbourne.",
+   "zh": "澳大利亚　仅需 1985 英镑　我们的价格包含：澳大利亚国家航空澳洲航空的定期航班，从伦敦或曼彻斯特飞珀斯，从墨尔本返程。"
+  },
+  {
+   "i": 1,
+   "en": "After arriving in Perth, Air Australia flights between Perth/Alice Springs/Cairns/Sydney.",
+   "zh": "抵达珀斯后，含澳洲航空在珀斯/爱丽斯泉/凯恩斯/悉尼之间的航班。"
+  },
+  {
+   "i": 2,
+   "en": "Coach from Sydney to Melbourne via Canberra and Albury.",
+   "zh": "从悉尼经堪培拉和奥尔伯里到墨尔本的大巴。"
+  },
+  {
+   "i": 3,
+   "en": "All airport transfers in Australia.",
+   "zh": "澳大利亚境内所有机场接送。"
+  },
+  {
+   "i": 4,
+   "en": "Nineteen nights' accommodation in grade hotels with full continental breakfast.",
+   "zh": "十九晚高级酒店住宿，含全套欧陆式早餐。"
+  },
+  {
+   "i": 5,
+   "en": "Day trip to Ayers Rock, with a full day Barrier Reef boat trip, a visit to an Australian sheep station and city sightseeing tours in Perth, Alice Springs, Sydney, Canberra and Melbourne.",
+   "zh": "一日游艾尔斯岩，全天大堡礁游船，参观澳大利亚牧羊场，以及珀斯、爱丽斯泉、悉尼、堪培拉和墨尔本的城市观光。"
+  }
+ ]
+}

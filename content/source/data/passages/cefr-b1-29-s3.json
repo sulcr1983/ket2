@@ -1,0 +1,49 @@
+{
+ "id": "cefr-b1-29-s3",
+ "title": "29 (B1)（3/4）",
+ "level": "B1",
+ "topic": "reference",
+ "words": 78,
+ "source": {
+  "name": "Cambridge English exams reading corpus (UniversalCEFR/cambridge_exams_en)",
+  "url": "https://huggingface.co/datasets/UniversalCEFR/cambridge_exams_en",
+  "license": "CC BY-NC-SA 4.0",
+  "attribution": "Xia, Kochmar & Briscoe (2016) Cambridge English Readability Dataset；上游版权归 Cambridge University Press & Assessment。个人自学自用，不对外分发。",
+  "adapted": "已切段改编（原长文按句界切为 60~90 词小段）",
+  "packId": "cefr-cambridge",
+  "exam": "B1 Preliminary (PET)",
+  "translation": "zh 为人工译文（14 篇官方样卷 + 334 篇开放语料，逐句翻译）"
+ },
+ "sentences": [
+  {
+   "i": 0,
+   "en": "She had refused previously because she knew she would miss her family.",
+   "zh": "她之前一直拒绝，因为她知道自己会想家。"
+  },
+  {
+   "i": 1,
+   "en": "Her background was unlike those of the girls she met in the US.",
+   "zh": "她的背景和她在美国遇到的女孩们不一样。"
+  },
+  {
+   "i": 2,
+   "en": "She explains, They were good athletes but, while I worried about my parents having enough to eat, they worried about dresses and make-up.",
+   "zh": "她解释说：“她们是好运动员，但我担心父母吃不饱，她们担心的是裙子和化妆品。"
+  },
+  {
+   "i": 3,
+   "en": "They knew very little about me and even less about my problems.",
+   "zh": "她们对我了解很少，对我的问题了解更少。"
+  },
+  {
+   "i": 4,
+   "en": "But I knew I was lucky to be there.",
+   "zh": "但我知道自己能在这里很幸运。"
+  },
+  {
+   "i": 5,
+   "en": "The trainers were brilliant and I learnt a lot.",
+   "zh": "教练们很棒，我学到了很多。”"
+  }
+ ]
+}

@@ -1,0 +1,34 @@
+{
+ "id": "cefr-a2-13-s3",
+ "title": "13 (A2)（3/3）",
+ "level": "A2",
+ "topic": "reference",
+ "words": 32,
+ "source": {
+  "name": "Cambridge English exams reading corpus (UniversalCEFR/cambridge_exams_en)",
+  "url": "https://huggingface.co/datasets/UniversalCEFR/cambridge_exams_en",
+  "license": "CC BY-NC-SA 4.0",
+  "attribution": "Xia, Kochmar & Briscoe (2016) Cambridge English Readability Dataset；上游版权归 Cambridge University Press & Assessment。个人自学自用，不对外分发。",
+  "adapted": "已切段改编（原长文按句界切为 60~90 词小段）",
+  "packId": "cefr-cambridge",
+  "exam": "A2 Key (KET)",
+  "translation": "zh 为人工译文（14 篇官方样卷 + 334 篇开放语料，逐句翻译）"
+ },
+ "sentences": [
+  {
+   "i": 0,
+   "en": "He looked for them for two weeks but he couldn't find them.",
+   "zh": "他找了两周，却没能找到它们。"
+  },
+  {
+   "i": 1,
+   "en": "When he arrived back home, Bill found the geese waiting for him.",
+   "zh": "等他回到家，发现雁群正等着他。"
+  },
+  {
+   "i": 2,
+   "en": "They had found their way home without him!",
+   "zh": "它们没有他也自己找到回家的路了！"
+  }
+ ]
+}

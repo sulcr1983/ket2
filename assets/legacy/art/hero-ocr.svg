@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 200" fill="none">
+  <!-- 拍照识词 hero：手机取景框 + 扫描线 + 识别出的单词卡（320×200） -->
+  <defs>
+    <linearGradient id="ocPhone" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#14503E"/><stop offset="1" stop-color="#0D3B2E"/>
+    </linearGradient>
+    <linearGradient id="ocScan" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#A7E3C6" stop-opacity="0"/>
+      <stop offset="0.5" stop-color="#A7E3C6" stop-opacity=".85"/>
+      <stop offset="1" stop-color="#A7E3C6" stop-opacity="0"/>
+    </linearGradient>
+    <radialGradient id="ocGlow" cx="0.5" cy="0.35" r="0.62">
+      <stop offset="0" stop-color="#EAF8FB" stop-opacity=".95"/>
+      <stop offset="1" stop-color="#EAF8FB" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <!-- 手机 -->
+  <g>
+    <ellipse cx="148" cy="182" rx="52" ry="7" fill="#04150F" opacity=".12"/>
+    <rect x="106" y="20" width="84" height="156" rx="14" fill="url(#ocPhone)"/>
+    <rect x="112" y="30" width="72" height="132" rx="8" fill="#F5F8F6"/>
+    <!-- 刘海 -->
+    <rect x="134" y="24" width="28" height="5" rx="2.5" fill="#0A2A20"/>
+
+    <!-- 取景框四角 -->
+    <g stroke="#2C8265" stroke-width="2.6" stroke-linecap="round" fill="none">
+      <path d="M122 52 L122 44 L130 44"/>
+      <path d="M174 44 L182 44 L182 52"/>
+      <path d="M122 138 L122 146 L130 146"/>
+      <path d="M174 146 L182 146 L182 138"/>
+    </g>
+
+    <!-- 纸上的文字行（被拍的内容） -->
+    <g fill="#C9D5CE">
+      <rect x="128" y="60" width="40" height="4" rx="2"/>
+      <rect x="128" y="70" width="32" height="4" rx="2"/>
+      <rect x="128" y="112" width="44" height="4" rx="2"/>
+      <rect x="128" y="122" width="28" height="4" rx="2"/>
+    </g>
+
+    <!-- 扫描线 + 光带 -->
+    <rect x="118" y="84" width="60" height="16" fill="url(#ocScan)"/>
+    <path d="M118 92 L178 92" stroke="#6FB69B" stroke-width="2" stroke-linecap="round"/>
+
+    <!-- 识别出的一行（高亮） -->
+    <rect x="124" y="86" width="48" height="12" rx="4" fill="#A7E3C6" opacity=".75"/>
+    <rect x="128" y="90" width="30" height="4" rx="2" fill="#14503E"/>
+  </g>
+
+  <!-- 右侧：识别结果卡片 -->
+  <g>
+    <rect x="206" y="46" width="94" height="52" rx="10" fill="#FFFFFF" stroke="#D9E5DE" stroke-width="1.6"/>
+    <text x="218" y="70" font-family="-apple-system,Segoe UI,Roboto,sans-serif" font-size="14" font-weight="800" fill="#0D3B2E">bridge</text>
+    <text x="218" y="84" font-family="-apple-system,Segoe UI,Roboto,sans-serif" font-size="9" font-weight="500" fill="#5F6C66">桥 · n.</text>
+    <circle cx="280" cy="62" r="7" fill="#C9EEDB"/>
+    <path d="M276.6 62l2.3 2.3 4.2-4.7" stroke="#14503E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+  </g>
+
+  <!-- 右下：更多识别结果（淡） -->
+  <g opacity=".55">
+    <rect x="216" y="108" width="76" height="18" rx="6" fill="#FFFFFF" stroke="#D9E5DE" stroke-width="1.4"/>
+    <rect x="224" y="114" width="34" height="5" rx="2.5" fill="#C9D5CE"/>
+    <rect x="228" y="132" width="64" height="18" rx="6" fill="#FFFFFF" stroke="#D9E5DE" stroke-width="1.4"/>
+    <rect x="236" y="138" width="28" height="5" rx="2.5" fill="#C9D5CE"/>
+  </g>
+
+  <!-- 闪光点 -->
+  <g fill="#F0C877">
+    <path d="M56 42 l2.6 7 7 2.6 -7 2.6 -2.6 7 -2.6 -7 -7 -2.6 7 -2.6 Z"/>
+    <path d="M292 150 l2 5.4 5.4 2 -5.4 2 -2 5.4 -2 -5.4 -5.4 -2 5.4 -2 Z" opacity=".75"/>
+  </g>
+</svg>

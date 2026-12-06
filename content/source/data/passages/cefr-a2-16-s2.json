@@ -1,0 +1,54 @@
+{
+ "id": "cefr-a2-16-s2",
+ "title": "16 (A2)（2/3）",
+ "level": "A2",
+ "topic": "reference",
+ "words": 76,
+ "source": {
+  "name": "Cambridge English exams reading corpus (UniversalCEFR/cambridge_exams_en)",
+  "url": "https://huggingface.co/datasets/UniversalCEFR/cambridge_exams_en",
+  "license": "CC BY-NC-SA 4.0",
+  "attribution": "Xia, Kochmar & Briscoe (2016) Cambridge English Readability Dataset；上游版权归 Cambridge University Press & Assessment。个人自学自用，不对外分发。",
+  "adapted": "已切段改编（原长文按句界切为 60~90 词小段）",
+  "packId": "cefr-cambridge",
+  "exam": "A2 Key (KET)",
+  "translation": "zh 为人工译文（14 篇官方样卷 + 334 篇开放语料，逐句翻译）"
+ },
+ "sentences": [
+  {
+   "i": 0,
+   "en": "At first, her parents didn't want Esther to spend her time making jam and they thought that she should study instead.",
+   "zh": "起初父母不想让埃丝特把时间花在做果酱上，觉得她应该去读书。"
+  },
+  {
+   "i": 1,
+   "en": "They hoped that one day she would be a teacher or a doctor.",
+   "zh": "他们希望她将来当老师或医生。"
+  },
+  {
+   "i": 2,
+   "en": "But Esther didn't listen to them.",
+   "zh": "但埃丝特没听他们的。"
+  },
+  {
+   "i": 3,
+   "en": "She just kept on making jam.",
+   "zh": "她继续做果酱。"
+  },
+  {
+   "i": 4,
+   "en": "After a few months, she started selling it to the local market.",
+   "zh": "几个月后，她开始把果酱卖到当地市场。"
+  },
+  {
+   "i": 5,
+   "en": "Then she started making orange juice.",
+   "zh": "接着她开始做橙汁。"
+  },
+  {
+   "i": 6,
+   "en": "She sold this to a school where one of her friends worked.",
+   "zh": "她把橙汁卖给了一所学校，她有个朋友在那里工作。"
+  }
+ ]
+}

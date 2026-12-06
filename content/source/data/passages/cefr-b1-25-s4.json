@@ -1,0 +1,44 @@
+{
+ "id": "cefr-b1-25-s4",
+ "title": "25 (B1)（4/5）",
+ "level": "B1",
+ "topic": "reference",
+ "words": 86,
+ "source": {
+  "name": "Cambridge English exams reading corpus (UniversalCEFR/cambridge_exams_en)",
+  "url": "https://huggingface.co/datasets/UniversalCEFR/cambridge_exams_en",
+  "license": "CC BY-NC-SA 4.0",
+  "attribution": "Xia, Kochmar & Briscoe (2016) Cambridge English Readability Dataset；上游版权归 Cambridge University Press & Assessment。个人自学自用，不对外分发。",
+  "adapted": "已切段改编（原长文按句界切为 60~90 词小段）",
+  "packId": "cefr-cambridge",
+  "exam": "B1 Preliminary (PET)",
+  "translation": "zh 为人工译文（14 篇官方样卷 + 334 篇开放语料，逐句翻译）"
+ },
+ "sentences": [
+  {
+   "i": 0,
+   "en": "Current projects include the Young Writer of the Year, which was started in 1998 and is open to writers aged 11-18.",
+   "zh": "当前项目包括“年度青年作家”，始于 1998 年，面向 11 至 18 岁的写作者。"
+  },
+  {
+   "i": 1,
+   "en": "All winners receive book prizes and are invited to study on a five-day course taught by professional writers.",
+   "zh": "所有获奖者都会得到图书奖品，并被邀请参加由专业作家授课的五天课程。"
+  },
+  {
+   "i": 2,
+   "en": "The Writers' Cafe The Writers' Cafe is the social centre of the Society.",
+   "zh": "作家咖啡馆：作家咖啡馆是协会的社交中心。"
+  },
+  {
+   "i": 3,
+   "en": "Relaxed and stylish, with freshly cooked vegetarian food, excellent coffees and cold drinks, it is the ideal place to look through the Society's magazines.",
+   "zh": "这里轻松时尚，供应现做的素食、上好的咖啡和冷饮，是翻阅协会杂志的理想去处。"
+  },
+  {
+   "i": 4,
+   "en": "The Cafe also provides monthly exhibitions, short courses and readings.",
+   "zh": "咖啡馆还举办月度展览、短期课程和朗读会。"
+  }
+ ]
+}

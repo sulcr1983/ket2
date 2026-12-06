@@ -1,0 +1,34 @@
+{
+ "id": "cefr-a2-12-s2",
+ "title": "12 (A2)（2/2）",
+ "level": "A2",
+ "topic": "reference",
+ "words": 35,
+ "source": {
+  "name": "Cambridge English exams reading corpus (UniversalCEFR/cambridge_exams_en)",
+  "url": "https://huggingface.co/datasets/UniversalCEFR/cambridge_exams_en",
+  "license": "CC BY-NC-SA 4.0",
+  "attribution": "Xia, Kochmar & Briscoe (2016) Cambridge English Readability Dataset；上游版权归 Cambridge University Press & Assessment。个人自学自用，不对外分发。",
+  "adapted": "已切段改编（原长文按句界切为 60~90 词小段）",
+  "packId": "cefr-cambridge",
+  "exam": "A2 Key (KET)",
+  "translation": "zh 为人工译文（14 篇官方样卷 + 334 篇开放语料，逐句翻译）"
+ },
+ "sentences": [
+  {
+   "i": 0,
+   "en": "I'd like to take the first two weeks, but if that is not possible, the last two weeks will be OK.",
+   "zh": "我想休前两周，如果不方便，后两周也可以。"
+  },
+  {
+   "i": 1,
+   "en": "Also, can I take three extra days in the first week of December?",
+   "zh": "另外，我能在十二月第一周多休三天吗？"
+  },
+  {
+   "i": 2,
+   "en": "John.",
+   "zh": "约翰。"
+  }
+ ]
+}

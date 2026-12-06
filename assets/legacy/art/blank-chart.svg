@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160" fill="none">
+<defs>
+  <linearGradient id="woodC" x1="0" y1="0" x2="1" y2="0">
+    <stop offset="0" stop-color="#2C8265"/><stop offset=".28" stop-color="#1C644E"/>
+    <stop offset=".72" stop-color="#0D3B2E"/><stop offset="1" stop-color="#08291F"/>
+  </linearGradient>
+  <linearGradient id="woodTopC" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#3D9D7B"/><stop offset="1" stop-color="#1C644E"/>
+  </linearGradient>
+  <linearGradient id="mintVC" x1="0" y1="0" x2="1" y2="0">
+    <stop offset="0" stop-color="#FFFFFF"/><stop offset=".18" stop-color="#A7E3C6"/>
+    <stop offset=".82" stop-color="#7EC9A5"/><stop offset="1" stop-color="#5FB08B"/>
+  </linearGradient>
+  <linearGradient id="creamVC" x1="0" y1="0" x2="1" y2="0">
+    <stop offset="0" stop-color="#FFFCF4"/><stop offset=".2" stop-color="#F0D6A4"/>
+    <stop offset=".85" stop-color="#D9B274"/><stop offset="1" stop-color="#C39B5B"/>
+  </linearGradient>
+  <linearGradient id="coralVC" x1="0" y1="0" x2="1" y2="0">
+    <stop offset="0" stop-color="#E8796A"/><stop offset=".6" stop-color="#C43E2C"/>
+    <stop offset="1" stop-color="#9A2A1C"/>
+  </linearGradient>
+  <radialGradient id="ambC" cx=".5" cy=".2" r=".85">
+    <stop offset="0" stop-color="#A7E3C6" stop-opacity=".14"/>
+    <stop offset="1" stop-color="#A7E3C6" stop-opacity="0"/>
+  </radialGradient>
+  <filter id="softC" x="-50%" y="-50%" width="200%" height="200%">
+    <feGaussianBlur stdDeviation="5"/>
+  </filter>
+  <filter id="soft2C" x="-50%" y="-50%" width="200%" height="200%">
+    <feGaussianBlur stdDeviation="2.2"/>
+  </filter></defs>
+
+  <circle cx="80" cy="72" r="74" fill="url(#ambC)"/>
+  <ellipse cx="80" cy="126" rx="50" ry="7" fill="#08291F" opacity="0.28" filter="url(#softC)"/>
+
+  <!-- 三根柱子：每根有顶面 + 正面 + 右暗面 -->
+  <g>
+    <rect x="44" y="92" width="20" height="28" rx="2.5" fill="url(#mintVC)"/>
+    <rect x="44" y="92" width="20" height="3" rx="1.5" fill="#FFFFFF" opacity=".6"/>
+    <rect x="60" y="94" width="4" height="26" fill="#08291F" opacity=".16"/>
+
+    <rect x="72" y="72" width="20" height="48" rx="2.5" fill="url(#creamVC)"/>
+    <rect x="72" y="72" width="20" height="3" rx="1.5" fill="#FFFFFF" opacity=".7"/>
+    <rect x="88" y="74" width="4" height="46" fill="#08291F" opacity=".16"/>
+
+    <rect x="100" y="52" width="20" height="68" rx="2.5" fill="url(#coralVC)"/>
+    <rect x="100" y="52" width="20" height="3" rx="1.5" fill="#FFFFFF" opacity=".55"/>
+    <rect x="116" y="54" width="4" height="66" fill="#08291F" opacity=".22"/>
+  </g>
+  <!-- 基线 -->
+  <path d="M36 120h92" stroke="#08291F" stroke-width="2" stroke-linecap="round" opacity=".26"/>
+  <!-- 上升趋势虚线 -->
+  <path d="M54 86 82 66l28-14" stroke="#1C644E" stroke-width="2" stroke-dasharray="4 4"
+        stroke-linecap="round" fill="none" opacity=".55"/>
+  <circle cx="110" cy="52" r="3.4" fill="#FFFFFF" stroke="#1C644E" stroke-width="2"/>
+  
+</svg>

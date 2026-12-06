@@ -1,0 +1,44 @@
+{
+ "id": "cefr-b1-45-s1",
+ "title": "45 (B1)（1/2）",
+ "level": "B1",
+ "topic": "reference",
+ "words": 73,
+ "source": {
+  "name": "Cambridge English exams reading corpus (UniversalCEFR/cambridge_exams_en)",
+  "url": "https://huggingface.co/datasets/UniversalCEFR/cambridge_exams_en",
+  "license": "CC BY-NC-SA 4.0",
+  "attribution": "Xia, Kochmar & Briscoe (2016) Cambridge English Readability Dataset；上游版权归 Cambridge University Press & Assessment。个人自学自用，不对外分发。",
+  "adapted": "已切段改编（原长文按句界切为 60~90 词小段）",
+  "packId": "cefr-cambridge",
+  "exam": "B1 Preliminary (PET)",
+  "translation": "zh 为人工译文（14 篇官方样卷 + 334 篇开放语料，逐句翻译）"
+ },
+ "sentences": [
+  {
+   "i": 0,
+   "en": "Sweden's Ice Hotel The village of Jukkasjarvi is in Swedish Lapland, and winter temperatures there can reach -40deg C.",
+   "zh": "瑞典冰酒店：尤卡斯耶尔维村位于瑞典拉普兰，冬天气温可达零下 40 度。"
+  },
+  {
+   "i": 1,
+   "en": "But 6,000 holidaymakers still go there annually, to visit what is probably Europe's most unusual accommodation.",
+   "zh": "但每年仍有六千名度假者去那里，参观大概是欧洲最特别的住宿。"
+  },
+  {
+   "i": 2,
+   "en": "In this hotel you eat, drink, and sleep in rooms made of ice.",
+   "zh": "在这家酒店，你吃饭、喝酒、睡觉的房间都是冰做的。"
+  },
+  {
+   "i": 3,
+   "en": "If you want, you can even get married in one.",
+   "zh": "如果愿意，你甚至可以在冰教堂里结婚。"
+  },
+  {
+   "i": 4,
+   "en": "The bar is ice too, and putting hot drinks on it is obviously not recommended!",
+   "zh": "酒吧也是冰的，显然不建议把热饮放在上面！"
+  }
+ ]
+}

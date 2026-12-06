@@ -1,0 +1,54 @@
+{
+ "id": "cefr-b1-30-s1",
+ "title": "30 (B1)（1/2）",
+ "level": "B1",
+ "topic": "reference",
+ "words": 87,
+ "source": {
+  "name": "Cambridge English exams reading corpus (UniversalCEFR/cambridge_exams_en)",
+  "url": "https://huggingface.co/datasets/UniversalCEFR/cambridge_exams_en",
+  "license": "CC BY-NC-SA 4.0",
+  "attribution": "Xia, Kochmar & Briscoe (2016) Cambridge English Readability Dataset；上游版权归 Cambridge University Press & Assessment。个人自学自用，不对外分发。",
+  "adapted": "已切段改编（原长文按句界切为 60~90 词小段）",
+  "packId": "cefr-cambridge",
+  "exam": "B1 Preliminary (PET)",
+  "translation": "zh 为人工译文（14 篇官方样卷 + 334 篇开放语料，逐句翻译）"
+ },
+ "sentences": [
+  {
+   "i": 0,
+   "en": "HONEY Honey is a sweet liquid made by bees.",
+   "zh": "蜂蜜：蜂蜜是蜜蜂酿造的甜味液体。"
+  },
+  {
+   "i": 1,
+   "en": "It consists of water and sugars.",
+   "zh": "它由水和糖组成。"
+  },
+  {
+   "i": 2,
+   "en": "Bees may travel as far as seventy-five thousand kilometres and visit over two million flowers to produce just half a kilo of honey.",
+   "zh": "为了酿出仅仅半公斤蜂蜜，蜜蜂可能要飞七万五千公里、访问两百多万朵花。"
+  },
+  {
+   "i": 3,
+   "en": "The colour and flavour of honey depend on the type of flower visited.",
+   "zh": "蜂蜜的颜色和风味取决于所访花的种类。"
+  },
+  {
+   "i": 4,
+   "en": "In fact, there are more than three hundred varieties of honey.",
+   "zh": "事实上，蜂蜜有三百多个品种。"
+  },
+  {
+   "i": 5,
+   "en": "The lighter-coloured ones are generally milder in flavour than darker honey.",
+   "zh": "颜色较浅的通常比深色蜂蜜味道更淡。"
+  },
+  {
+   "i": 6,
+   "en": "In ancient times, honey was the main sweet food, as sugar was very rare.",
+   "zh": "古时候蜂蜜是主要的甜食，因为糖非常稀少。"
+  }
+ ]
+}

@@ -1,0 +1,34 @@
+{
+ "id": "cefr-a2-31-s3",
+ "title": "31 (A2)（3/3）",
+ "level": "A2",
+ "topic": "reference",
+ "words": 32,
+ "source": {
+  "name": "Cambridge English exams reading corpus (UniversalCEFR/cambridge_exams_en)",
+  "url": "https://huggingface.co/datasets/UniversalCEFR/cambridge_exams_en",
+  "license": "CC BY-NC-SA 4.0",
+  "attribution": "Xia, Kochmar & Briscoe (2016) Cambridge English Readability Dataset；上游版权归 Cambridge University Press & Assessment。个人自学自用，不对外分发。",
+  "adapted": "已切段改编（原长文按句界切为 60~90 词小段）",
+  "packId": "cefr-cambridge",
+  "exam": "A2 Key (KET)",
+  "translation": "zh 为人工译文（14 篇官方样卷 + 334 篇开放语料，逐句翻译）"
+ },
+ "sentences": [
+  {
+   "i": 0,
+   "en": "I don't get tired any more since the doctor told me to eat better.",
+   "zh": "自从医生让我改善饮食后，我就不再觉得累了。"
+  },
+  {
+   "i": 1,
+   "en": "Now I eat lots of things like carrots and spinach every day.",
+   "zh": "现在我每天吃很多胡萝卜和菠菜之类的东西。"
+  },
+  {
+   "i": 2,
+   "en": "But I still eat burgers sometimes!",
+   "zh": "不过偶尔我还是会吃汉堡！"
+  }
+ ]
+}

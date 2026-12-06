@@ -1,0 +1,39 @@
+{
+ "id": "cefr-b1-47-s2",
+ "title": "47 (B1)（2/3）",
+ "level": "B1",
+ "topic": "reference",
+ "words": 81,
+ "source": {
+  "name": "Cambridge English exams reading corpus (UniversalCEFR/cambridge_exams_en)",
+  "url": "https://huggingface.co/datasets/UniversalCEFR/cambridge_exams_en",
+  "license": "CC BY-NC-SA 4.0",
+  "attribution": "Xia, Kochmar & Briscoe (2016) Cambridge English Readability Dataset；上游版权归 Cambridge University Press & Assessment。个人自学自用，不对外分发。",
+  "adapted": "已切段改编（原长文按句界切为 60~90 词小段）",
+  "packId": "cefr-cambridge",
+  "exam": "B1 Preliminary (PET)",
+  "translation": "zh 为人工译文（14 篇官方样卷 + 334 篇开放语料，逐句翻译）"
+ },
+ "sentences": [
+  {
+   "i": 0,
+   "en": "I was jealous of the students at the local university, who looked happy, carefree and full of hope, and part of something that I wanted to explore further.",
+   "zh": "我羡慕本地大学的学生，他们看起来快乐、无忧、充满希望，参与着我想要深入了解的事情。"
+  },
+  {
+   "i": 1,
+   "en": "However, now that I've actually become a student I find it hard to mix with younger colleagues.",
+   "zh": "不过真成了学生后，我发现很难和年轻的同学打成一片。"
+  },
+  {
+   "i": 2,
+   "en": "They are always mistaking me for a lecturer and asking me questions I can't answer.",
+   "zh": "他们总把我当成老师，问我答不上来的问题。"
+  },
+  {
+   "i": 3,
+   "en": "I also feel separated from the lecturers because, although we are the same age, I know so much less than them.",
+   "zh": "我也觉得自己和老师有距离，因为虽然我们同龄，我懂的东西比他们少太多。"
+  }
+ ]
+}

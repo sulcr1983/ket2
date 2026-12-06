@@ -1,0 +1,39 @@
+{
+ "id": "cefr-b1-32-s4",
+ "title": "32 (B1)（4/4）",
+ "level": "B1",
+ "topic": "reference",
+ "words": 49,
+ "source": {
+  "name": "Cambridge English exams reading corpus (UniversalCEFR/cambridge_exams_en)",
+  "url": "https://huggingface.co/datasets/UniversalCEFR/cambridge_exams_en",
+  "license": "CC BY-NC-SA 4.0",
+  "attribution": "Xia, Kochmar & Briscoe (2016) Cambridge English Readability Dataset；上游版权归 Cambridge University Press & Assessment。个人自学自用，不对外分发。",
+  "adapted": "已切段改编（原长文按句界切为 60~90 词小段）",
+  "packId": "cefr-cambridge",
+  "exam": "B1 Preliminary (PET)",
+  "translation": "zh 为人工译文（14 篇官方样卷 + 334 篇开放语料，逐句翻译）"
+ },
+ "sentences": [
+  {
+   "i": 0,
+   "en": "It was a difficult decision,' says Kath, 'but there was no other way to teach Gareth about being a clown.",
+   "zh": "“这是个艰难的决定，”凯丝说，“但要教加雷思当小丑，没有别的办法。"
+  },
+  {
+   "i": 1,
+   "en": "I'm happy to say it's working, and we're enjoying it.",
+   "zh": "我很高兴地说这行得通，我们也很享受。"
+  },
+  {
+   "i": 2,
+   "en": "And Gareth?",
+   "zh": "”那加雷思呢？"
+  },
+  {
+   "i": 3,
+   "en": "I'm going to be the main clown in a circus one day', he says, 'perhaps Bippo's circus.",
+   "zh": "“总有一天我会成为马戏团的主角小丑，”他说，“也许是比波的马戏团。”"
+  }
+ ]
+}

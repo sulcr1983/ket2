@@ -1,0 +1,39 @@
+{
+ "id": "cefr-b1-59-s2",
+ "title": "59 (B1)（2/4）",
+ "level": "B1",
+ "topic": "reference",
+ "words": 80,
+ "source": {
+  "name": "Cambridge English exams reading corpus (UniversalCEFR/cambridge_exams_en)",
+  "url": "https://huggingface.co/datasets/UniversalCEFR/cambridge_exams_en",
+  "license": "CC BY-NC-SA 4.0",
+  "attribution": "Xia, Kochmar & Briscoe (2016) Cambridge English Readability Dataset；上游版权归 Cambridge University Press & Assessment。个人自学自用，不对外分发。",
+  "adapted": "已切段改编（原长文按句界切为 60~90 词小段）",
+  "packId": "cefr-cambridge",
+  "exam": "B1 Preliminary (PET)",
+  "translation": "zh 为人工译文（14 篇官方样卷 + 334 篇开放语料，逐句翻译）"
+ },
+ "sentences": [
+  {
+   "i": 0,
+   "en": "Players from each band even created new tunes right there on stage.",
+   "zh": "各乐队的乐手甚至在台上即兴创作了新曲。"
+  },
+  {
+   "i": 1,
+   "en": "It was exciting to watch - but even better when my band played on stage!",
+   "zh": "看起来就很带劲——我们乐队上台演奏时更棒！"
+  },
+  {
+   "i": 2,
+   "en": "We have a great jazz band at my school, but not everyone who wants to play in it gets accepted - only about half, in fact.",
+   "zh": "我学校的爵士乐队很棒，但并不是每个想参加的人都能进——事实上只有大约一半。"
+  },
+  {
+   "i": 3,
+   "en": "But anyone who's keen to play goes to jazz practice before school, and we often spend time together after school, listening to jazz and learning its language.",
+   "zh": "不过任何热衷演奏的人都可以在课前参加爵士练习，放学后我们也常在一起听爵士、学它的语言。"
+  }
+ ]
+}

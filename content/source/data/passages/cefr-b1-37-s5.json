@@ -1,0 +1,44 @@
+{
+ "id": "cefr-b1-37-s5",
+ "title": "37 (B1)（5/6）",
+ "level": "B1",
+ "topic": "reference",
+ "words": 87,
+ "source": {
+  "name": "Cambridge English exams reading corpus (UniversalCEFR/cambridge_exams_en)",
+  "url": "https://huggingface.co/datasets/UniversalCEFR/cambridge_exams_en",
+  "license": "CC BY-NC-SA 4.0",
+  "attribution": "Xia, Kochmar & Briscoe (2016) Cambridge English Readability Dataset；上游版权归 Cambridge University Press & Assessment。个人自学自用，不对外分发。",
+  "adapted": "已切段改编（原长文按句界切为 60~90 词小段）",
+  "packId": "cefr-cambridge",
+  "exam": "B1 Preliminary (PET)",
+  "translation": "zh 为人工译文（14 篇官方样卷 + 334 篇开放语料，逐句翻译）"
+ },
+ "sentences": [
+  {
+   "i": 0,
+   "en": "However, if you do not want this book, just say so in the space provided on the form.",
+   "zh": "不过，如果你不想要这本书，只需在表格空白处说明。"
+  },
+  {
+   "i": 1,
+   "en": "We will always send the book if we do not receive this.",
+   "zh": "如果没收到说明，我们就会寄出这本书。"
+  },
+  {
+   "i": 2,
+   "en": "So, return your application form today, but hurry - it's not every day we can make you an offer like this.",
+   "zh": "所以，今天就寄回申请表吧，但要快——这样的优惠可不是天天都有。"
+  },
+  {
+   "i": 3,
+   "en": "To apply to become a member, all you need to do is simply fill in the enclosed form and return it in the postage-paid envelope supplied.",
+   "zh": "申请成为会员，只需填好随附的表格，用提供的已付邮资信封寄回。"
+  },
+  {
+   "i": 4,
+   "en": "Before you know it, your books will be with you.",
+   "zh": "不知不觉间，书就会送到你手上。"
+  }
+ ]
+}

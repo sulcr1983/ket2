@@ -1,0 +1,39 @@
+{
+ "id": "cefr-b1-21-s2",
+ "title": "21 (B1)（2/2）",
+ "level": "B1",
+ "topic": "reference",
+ "words": 65,
+ "source": {
+  "name": "Cambridge English exams reading corpus (UniversalCEFR/cambridge_exams_en)",
+  "url": "https://huggingface.co/datasets/UniversalCEFR/cambridge_exams_en",
+  "license": "CC BY-NC-SA 4.0",
+  "attribution": "Xia, Kochmar & Briscoe (2016) Cambridge English Readability Dataset；上游版权归 Cambridge University Press & Assessment。个人自学自用，不对外分发。",
+  "adapted": "已切段改编（原长文按句界切为 60~90 词小段）",
+  "packId": "cefr-cambridge",
+  "exam": "B1 Preliminary (PET)",
+  "translation": "zh 为人工译文（14 篇官方样卷 + 334 篇开放语料，逐句翻译）"
+ },
+ "sentences": [
+  {
+   "i": 0,
+   "en": "In those days, Mr Green the farmer exchanged the com he had grown for Mr Hive's honey.",
+   "zh": "那时，农夫格林先生用自己种的玉米换海夫先生的蜂蜜。"
+  },
+  {
+   "i": 1,
+   "en": "This was an exchange arranged between two people, each of whom had something that the other wanted.",
+   "zh": "这是两个人之间的交换，各自都有对方想要的东西。"
+  },
+  {
+   "i": 2,
+   "en": "But in time, most societies invented their own 'currencies' so that people could exchange more.",
+   "zh": "但久而久之，大多数社会发明了自己的“货币”，让人们能进行更多交换。"
+  },
+  {
+   "i": 3,
+   "en": "The different currencies began to join together, which is why today everyone uses a national currency.",
+   "zh": "不同的货币开始统一，所以今天人人都用国家货币。"
+  }
+ ]
+}

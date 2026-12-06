@@ -1,0 +1,49 @@
+{
+ "id": "cefr-b1-13-s3",
+ "title": "13 (B1)（3/5）",
+ "level": "B1",
+ "topic": "reference",
+ "words": 83,
+ "source": {
+  "name": "Cambridge English exams reading corpus (UniversalCEFR/cambridge_exams_en)",
+  "url": "https://huggingface.co/datasets/UniversalCEFR/cambridge_exams_en",
+  "license": "CC BY-NC-SA 4.0",
+  "attribution": "Xia, Kochmar & Briscoe (2016) Cambridge English Readability Dataset；上游版权归 Cambridge University Press & Assessment。个人自学自用，不对外分发。",
+  "adapted": "已切段改编（原长文按句界切为 60~90 词小段）",
+  "packId": "cefr-cambridge",
+  "exam": "B1 Preliminary (PET)",
+  "translation": "zh 为人工译文（14 篇官方样卷 + 334 篇开放语料，逐句翻译）"
+ },
+ "sentences": [
+  {
+   "i": 0,
+   "en": "50 Play Park The Play Park is suitable for children from two to ten years of age.",
+   "zh": "50 游戏乐园：游戏乐园适合两到十岁的孩子。"
+  },
+  {
+   "i": 1,
+   "en": "It is one of the best of its type in the country.",
+   "zh": "它是全国同类乐园中最好的之一。"
+  },
+  {
+   "i": 2,
+   "en": "It has sand and water play, slides, large ball pool, play castle and much, much more.",
+   "zh": "有沙水游戏、滑梯、大球池、游戏城堡等等。"
+  },
+  {
+   "i": 3,
+   "en": "Next year the centre will open a new Play Palace and Play Ship.",
+   "zh": "明年中心将开放新的游戏宫殿和游戏船。"
+  },
+  {
+   "i": 4,
+   "en": "Group day and residential courses We also offer day and long weekend courses for groups.",
+   "zh": "团体日间与住宿课程：我们也为团体提供日间和长周末课程。"
+  },
+  {
+   "i": 5,
+   "en": "We receive regular visits from schools, colleges and youth groups.",
+   "zh": "学校、学院和青少年团体经常来我们这里。"
+  }
+ ]
+}

@@ -1,0 +1,34 @@
+{
+ "id": "cefr-a2-47-s2",
+ "title": "47 (A2)（2/2）",
+ "level": "A2",
+ "topic": "reference",
+ "words": 37,
+ "source": {
+  "name": "Cambridge English exams reading corpus (UniversalCEFR/cambridge_exams_en)",
+  "url": "https://huggingface.co/datasets/UniversalCEFR/cambridge_exams_en",
+  "license": "CC BY-NC-SA 4.0",
+  "attribution": "Xia, Kochmar & Briscoe (2016) Cambridge English Readability Dataset；上游版权归 Cambridge University Press & Assessment。个人自学自用，不对外分发。",
+  "adapted": "已切段改编（原长文按句界切为 60~90 词小段）",
+  "packId": "cefr-cambridge",
+  "exam": "A2 Key (KET)",
+  "translation": "zh 为人工译文（14 篇官方样卷 + 334 篇开放语料，逐句翻译）"
+ },
+ "sentences": [
+  {
+   "i": 0,
+   "en": "Today, it is still possible to visit the Globe Theatre.",
+   "zh": "今天，你仍然可以去环球剧院参观。"
+  },
+  {
+   "i": 1,
+   "en": "A new theatre stands in the same place near the river.",
+   "zh": "一座新剧院建在河边原来的位置。"
+  },
+  {
+   "i": 2,
+   "en": "You can enjoy a Shakespeare play there or just learn about life in the seventeenth century.",
+   "zh": "你可以在那里欣赏莎士比亚戏剧，也可以了解十七世纪的生活。"
+  }
+ ]
+}

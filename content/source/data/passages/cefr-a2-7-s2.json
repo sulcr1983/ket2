@@ -1,0 +1,39 @@
+{
+ "id": "cefr-a2-7-s2",
+ "title": "7 (A2)（2/3）",
+ "level": "A2",
+ "topic": "reference",
+ "words": 84,
+ "source": {
+  "name": "Cambridge English exams reading corpus (UniversalCEFR/cambridge_exams_en)",
+  "url": "https://huggingface.co/datasets/UniversalCEFR/cambridge_exams_en",
+  "license": "CC BY-NC-SA 4.0",
+  "attribution": "Xia, Kochmar & Briscoe (2016) Cambridge English Readability Dataset；上游版权归 Cambridge University Press & Assessment。个人自学自用，不对外分发。",
+  "adapted": "已切段改编（原长文按句界切为 60~90 词小段）",
+  "packId": "cefr-cambridge",
+  "exam": "A2 Key (KET)",
+  "translation": "zh 为人工译文（14 篇官方样卷 + 334 篇开放语料，逐句翻译）"
+ },
+ "sentences": [
+  {
+   "i": 0,
+   "en": "One of the best parts of the Festival is the Fringe', where students do comedy shows in small halls and cafes.",
+   "zh": "艺术节最精彩的部分之一是“边缘艺术节”，学生在小礼堂和咖啡馆里演喜剧。"
+  },
+  {
+   "i": 1,
+   "en": "Tens of thousands of tourists come to the Festival to see new films and plays and hear music played by famous musicians.",
+   "zh": "数万名游客来艺术节看新电影、新戏剧，听著名音乐家演奏。"
+  },
+  {
+   "i": 2,
+   "en": "This year, you can see over five hundred performances with actors from more than forty countries.",
+   "zh": "今年你可以看到五百多场演出，演员来自四十多个国家。"
+  },
+  {
+   "i": 3,
+   "en": "The tickets for these performances are quite cheap and it is usually easier to see your favourite star in Edinburgh than it is in London.",
+   "zh": "这些演出的票相当便宜，而且在爱丁堡通常比在伦敦更容易见到你喜欢的明星。"
+  }
+ ]
+}

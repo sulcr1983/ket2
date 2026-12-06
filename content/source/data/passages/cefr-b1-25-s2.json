@@ -1,0 +1,44 @@
+{
+ "id": "cefr-b1-25-s2",
+ "title": "25 (B1)（2/5）",
+ "level": "B1",
+ "topic": "reference",
+ "words": 83,
+ "source": {
+  "name": "Cambridge English exams reading corpus (UniversalCEFR/cambridge_exams_en)",
+  "url": "https://huggingface.co/datasets/UniversalCEFR/cambridge_exams_en",
+  "license": "CC BY-NC-SA 4.0",
+  "attribution": "Xia, Kochmar & Briscoe (2016) Cambridge English Readability Dataset；上游版权归 Cambridge University Press & Assessment。个人自学自用，不对外分发。",
+  "adapted": "已切段改编（原长文按句界切为 60~90 词小段）",
+  "packId": "cefr-cambridge",
+  "exam": "B1 Preliminary (PET)",
+  "translation": "zh 为人工译文（14 篇官方样卷 + 334 篇开放语料，逐句翻译）"
+ },
+ "sentences": [
+  {
+   "i": 0,
+   "en": "Another magazine, Short Story News, has interviews with writers and is packed with information about events, competitions, festivals and the writing scene in general.",
+   "zh": "另一本杂志《短篇小说新闻》有作家访谈，满是活动、比赛、节庆和写作圈的信息。"
+  },
+  {
+   "i": 1,
+   "en": "To see a selection of articles from recent issues, follow the links on this website.",
+   "zh": "想看近期几期的部分文章，请点击本网站上的链接。"
+  },
+  {
+   "i": 2,
+   "en": "National Short Story Competition We run the National Short Story Competition, the biggest competition of its kind.",
+   "zh": "全国短篇小说大赛：我们举办全国短篇小说大赛，是同类中规模最大的。"
+  },
+  {
+   "i": 3,
+   "en": "It is open to anyone aged 18 and over and short stories on any topic are accepted.",
+   "zh": "18 岁及以上任何人都可参加，题材不限。"
+  },
+  {
+   "i": 4,
+   "en": "Short stories should be between 1,000 and 1,500 words long.",
+   "zh": "短篇长度应在 1000 到 1500 词之间。"
+  }
+ ]
+}

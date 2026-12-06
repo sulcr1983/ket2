@@ -1,0 +1,49 @@
+{
+ "id": "ket-official-sample-p3-s2",
+ "title": "A family of dancers（2/3）",
+ "level": "A2",
+ "topic": "mc",
+ "words": 75,
+ "source": {
+  "name": "Cambridge English A2 Key (KET) 官方免费样题（2020 sample tests：Reading & Writing / Listening）",
+  "url": "https://www.cambridgeenglish.org/exams-and-tests/key/preparation/",
+  "license": "Cambridge 官网公开样题 — 个人自学自用",
+  "attribution": "试卷与音频版权归 Cambridge University Press & Assessment 所有；本包仅为家庭内部学习整理，不对外分发。",
+  "adapted": "已切段改编（原长文按句界切为 60~90 词小段）",
+  "packId": "ket-official-sample",
+  "exam": "A2 Key (KET)",
+  "translation": "zh 为人工译文（14 篇官方样卷）；其余段落为 Cloudflare M2M100 机器翻译，可人工修订"
+ },
+ "sentences": [
+  {
+   "i": 0,
+   "en": "Alice's husband, Jack, is an electrician.",
+   "zh": "爱丽丝的丈夫杰克是一名电工。"
+  },
+  {
+   "i": 1,
+   "en": "They met while he was working at a theatre where she was dancing and got married soon after.",
+   "zh": "他们相识时，他正在她跳舞的剧院工作，不久后就结婚了。"
+  },
+  {
+   "i": 2,
+   "en": "When Demi started dancing, the house was too small for her and Alice to practise in so I made the garage into a dance studio.",
+   "zh": "黛米开始跳舞后，家里的房子太小，她和爱丽丝没法练习，于是我把车库改成了舞蹈室。"
+  },
+  {
+   "i": 3,
+   "en": "Now the living room is nice and quiet when I'm watching television!",
+   "zh": "现在我看电视时，客厅又舒服又安静！"
+  },
+  {
+   "i": 4,
+   "en": "he says.",
+   "zh": "他说。"
+  },
+  {
+   "i": 5,
+   "en": "Last month, Demi was invited to dance in the ballet Swan Lake.",
+   "zh": "上个月，黛米受邀在芭蕾舞剧《天鹅湖》中演出。"
+  }
+ ]
+}

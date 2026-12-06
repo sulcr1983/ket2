@@ -1,0 +1,49 @@
+{
+ "id": "cefr-b1-38-s1",
+ "title": "38 (B1)（1/4）",
+ "level": "B1",
+ "topic": "reference",
+ "words": 82,
+ "source": {
+  "name": "Cambridge English exams reading corpus (UniversalCEFR/cambridge_exams_en)",
+  "url": "https://huggingface.co/datasets/UniversalCEFR/cambridge_exams_en",
+  "license": "CC BY-NC-SA 4.0",
+  "attribution": "Xia, Kochmar & Briscoe (2016) Cambridge English Readability Dataset；上游版权归 Cambridge University Press & Assessment。个人自学自用，不对外分发。",
+  "adapted": "已切段改编（原长文按句界切为 60~90 词小段）",
+  "packId": "cefr-cambridge",
+  "exam": "B1 Preliminary (PET)",
+  "translation": "zh 为人工译文（14 篇官方样卷 + 334 篇开放语料，逐句翻译）"
+ },
+ "sentences": [
+  {
+   "i": 0,
+   "en": "Rock Band Two years ago,our 14-year-old s on,Ben, asked us for a set of drums for his birthday.",
+   "zh": "摇滚乐队：两年前，我们十四岁的儿子本向我们要一套架子鼓作生日礼物。"
+  },
+  {
+   "i": 1,
+   "en": "At first,we were very much against the idea because of the noise.",
+   "zh": "起初我们非常反对，因为太吵。"
+  },
+  {
+   "i": 2,
+   "en": "It's better than watching television or playing computer games in my free time,' Ben argued ,'and it'll keep me out of trouble.",
+   "zh": "“这比我空闲时看电视或打游戏好，”本争辩道，“还能让我不惹麻烦。”"
+  },
+  {
+   "i": 3,
+   "en": "In the end we gave in.",
+   "zh": "最后我们让步了。"
+  },
+  {
+   "i": 4,
+   "en": "All right,' we said, 'but you must consider the rest of the family and the neighbours when you play.",
+   "zh": "“好吧，”我们说，“但你打鼓时得考虑家里其他人和邻居。”"
+  },
+  {
+   "i": 5,
+   "en": "That was just the beginning.",
+   "zh": "那只是个开始。"
+  }
+ ]
+}

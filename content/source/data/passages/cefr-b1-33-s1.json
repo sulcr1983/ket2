@@ -1,0 +1,39 @@
+{
+ "id": "cefr-b1-33-s1",
+ "title": "33 (B1)（1/2）",
+ "level": "B1",
+ "topic": "reference",
+ "words": 77,
+ "source": {
+  "name": "Cambridge English exams reading corpus (UniversalCEFR/cambridge_exams_en)",
+  "url": "https://huggingface.co/datasets/UniversalCEFR/cambridge_exams_en",
+  "license": "CC BY-NC-SA 4.0",
+  "attribution": "Xia, Kochmar & Briscoe (2016) Cambridge English Readability Dataset；上游版权归 Cambridge University Press & Assessment。个人自学自用，不对外分发。",
+  "adapted": "已切段改编（原长文按句界切为 60~90 词小段）",
+  "packId": "cefr-cambridge",
+  "exam": "B1 Preliminary (PET)",
+  "translation": "zh 为人工译文（14 篇官方样卷 + 334 篇开放语料，逐句翻译）"
+ },
+ "sentences": [
+  {
+   "i": 0,
+   "en": "The History of Shoes In the past, importance was not given to shoes being comfortable or fashionable.",
+   "zh": "鞋的历史：过去，人们并不在意鞋子是否舒适或时髦。"
+  },
+  {
+   "i": 1,
+   "en": "These early foot coverings were probably animal skins, which people tied round their ankles during cold weather.",
+   "zh": "这些早期的裹脚物大概是兽皮，天冷时人们把它绑在脚踝上。"
+  },
+  {
+   "i": 2,
+   "en": "We still use leather today, but other materials such as silk, plastic, or cotton are also popular, depending on what is in fashion.",
+   "zh": "我们今天仍用皮革，但丝绸、塑料或棉布等其他材料也很流行，取决于时尚。"
+  },
+  {
+   "i": 3,
+   "en": "It was only one hundred and fifty years ago that people began to wear a different shoe on each foot.",
+   "zh": "直到一百五十年前，人们才开始每只脚穿不同的鞋。"
+  }
+ ]
+}

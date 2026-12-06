@@ -1,0 +1,39 @@
+{
+ "id": "cefr-b1-3-s2",
+ "title": "3 (B1)（2/2）",
+ "level": "B1",
+ "topic": "reference",
+ "words": 63,
+ "source": {
+  "name": "Cambridge English exams reading corpus (UniversalCEFR/cambridge_exams_en)",
+  "url": "https://huggingface.co/datasets/UniversalCEFR/cambridge_exams_en",
+  "license": "CC BY-NC-SA 4.0",
+  "attribution": "Xia, Kochmar & Briscoe (2016) Cambridge English Readability Dataset；上游版权归 Cambridge University Press & Assessment。个人自学自用，不对外分发。",
+  "adapted": "已切段改编（原长文按句界切为 60~90 词小段）",
+  "packId": "cefr-cambridge",
+  "exam": "B1 Preliminary (PET)",
+  "translation": "zh 为人工译文（14 篇官方样卷 + 334 篇开放语料，逐句翻译）"
+ },
+ "sentences": [
+  {
+   "i": 0,
+   "en": "We have no copies of her books, but we know that she wrote several important mathematical works.",
+   "zh": "她的著作没有一本留存下来，但我们知道她写过几部重要的数学作品。"
+  },
+  {
+   "i": 1,
+   "en": "Hypatia was also interested in technology and invented several scientific tools to help with her work.",
+   "zh": "希帕蒂娅也对技术感兴趣，发明了几件科学工具来辅助工作。"
+  },
+  {
+   "i": 2,
+   "en": "At the time many rulers were afraid of science, and anyone connected with it was in danger.",
+   "zh": "当时许多统治者害怕科学，任何与科学有关的人都有危险。"
+  },
+  {
+   "i": 3,
+   "en": "One day in March 415, Hypatia was attacked in the street and killed.",
+   "zh": "415 年 3 月的一天，希帕蒂娅在街上遭到袭击并被杀害。"
+  }
+ ]
+}

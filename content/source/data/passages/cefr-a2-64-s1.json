@@ -1,0 +1,54 @@
+{
+ "id": "cefr-a2-64-s1",
+ "title": "64 (A2)（1/2）",
+ "level": "A2",
+ "topic": "reference",
+ "words": 75,
+ "source": {
+  "name": "Cambridge English exams reading corpus (UniversalCEFR/cambridge_exams_en)",
+  "url": "https://huggingface.co/datasets/UniversalCEFR/cambridge_exams_en",
+  "license": "CC BY-NC-SA 4.0",
+  "attribution": "Xia, Kochmar & Briscoe (2016) Cambridge English Readability Dataset；上游版权归 Cambridge University Press & Assessment。个人自学自用，不对外分发。",
+  "adapted": "已切段改编（原长文按句界切为 60~90 词小段）",
+  "packId": "cefr-cambridge",
+  "exam": "A2 Key (KET)",
+  "translation": "zh 为人工译文（14 篇官方样卷 + 334 篇开放语料，逐句翻译）"
+ },
+ "sentences": [
+  {
+   "i": 0,
+   "en": "Mount Kilimanjaro Mount Kilimanjaro is the highest mountain in Africa.",
+   "zh": "乞力马扎罗山：乞力马扎罗山是非洲最高的山。"
+  },
+  {
+   "i": 1,
+   "en": "Many people have climbed Kilimanjaro, from a seven-year-old boy to an 87-year-old man.",
+   "zh": "很多人登过乞力马扎罗，从七岁男孩到八十七岁老人都有。"
+  },
+  {
+   "i": 2,
+   "en": "There are several paths to the top.",
+   "zh": "登顶有几条路线。"
+  },
+  {
+   "i": 3,
+   "en": "People think that the five-kilometre Marangu path is the easiest.",
+   "zh": "人们认为五公里长的马兰古路线最容易。"
+  },
+  {
+   "i": 4,
+   "en": "It takes about five days and is very popular with tourists.",
+   "zh": "大约要走五天，很受游客欢迎。"
+  },
+  {
+   "i": 5,
+   "en": "Only half of the climbers who try to climb Kilimanjaro get to the top.",
+   "zh": "尝试登乞力马扎罗的人只有一半能到顶。"
+  },
+  {
+   "i": 6,
+   "en": "This is often because the weather can change so suddenly.",
+   "zh": "这常常是因为天气变化太突然。"
+  }
+ ]
+}

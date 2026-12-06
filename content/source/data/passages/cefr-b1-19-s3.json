@@ -1,0 +1,44 @@
+{
+ "id": "cefr-b1-19-s3",
+ "title": "19 (B1)（3/6）",
+ "level": "B1",
+ "topic": "reference",
+ "words": 72,
+ "source": {
+  "name": "Cambridge English exams reading corpus (UniversalCEFR/cambridge_exams_en)",
+  "url": "https://huggingface.co/datasets/UniversalCEFR/cambridge_exams_en",
+  "license": "CC BY-NC-SA 4.0",
+  "attribution": "Xia, Kochmar & Briscoe (2016) Cambridge English Readability Dataset；上游版权归 Cambridge University Press & Assessment。个人自学自用，不对外分发。",
+  "adapted": "已切段改编（原长文按句界切为 60~90 词小段）",
+  "packId": "cefr-cambridge",
+  "exam": "B1 Preliminary (PET)",
+  "translation": "zh 为人工译文（14 篇官方样卷 + 334 篇开放语料，逐句翻译）"
+ },
+ "sentences": [
+  {
+   "i": 0,
+   "en": "This picture was generously given to the Gallery by Miss Violet Churchman in memory of her sister Ida Nancy.",
+   "zh": "这幅画由维奥莱特·丘奇曼小姐慷慨捐赠，以纪念她的妹妹艾达·南希。"
+  },
+  {
+   "i": 1,
+   "en": "It is now on display in Room 25.",
+   "zh": "它现在陈列在 25 号厅。"
+  },
+  {
+   "i": 2,
+   "en": "Special exhibition The exhibition Painting in Spain during the late 18th century' opened in the Sunley Room on 15 March.",
+   "zh": "特别展览：“十八世纪晚期西班牙绘画”展于 3 月 15 日在桑利厅开幕。"
+  },
+  {
+   "i": 3,
+   "en": "Recently the Gallery has bought works by three Spanish painters of this period.",
+   "zh": "最近美术馆购入了这一时期三位西班牙画家的作品。"
+  },
+  {
+   "i": 4,
+   "en": "Paret, Melendez and Francisco Bayeu, who are the focus of the exhibition.",
+   "zh": "帕雷特、梅伦德斯和弗朗西斯科·巴约，是本次展览的重点。"
+  }
+ ]
+}

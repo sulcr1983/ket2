@@ -1,0 +1,54 @@
+{
+ "id": "cefr-a2-59-s1",
+ "title": "59 (A2)（1/2）",
+ "level": "A2",
+ "topic": "reference",
+ "words": 82,
+ "source": {
+  "name": "Cambridge English exams reading corpus (UniversalCEFR/cambridge_exams_en)",
+  "url": "https://huggingface.co/datasets/UniversalCEFR/cambridge_exams_en",
+  "license": "CC BY-NC-SA 4.0",
+  "attribution": "Xia, Kochmar & Briscoe (2016) Cambridge English Readability Dataset；上游版权归 Cambridge University Press & Assessment。个人自学自用，不对外分发。",
+  "adapted": "已切段改编（原长文按句界切为 60~90 词小段）",
+  "packId": "cefr-cambridge",
+  "exam": "A2 Key (KET)",
+  "translation": "zh 为人工译文（14 篇官方样卷 + 334 篇开放语料，逐句翻译）"
+ },
+ "sentences": [
+  {
+   "i": 0,
+   "en": "Buildings People have always made buildings.",
+   "zh": "建筑：人类一直在造房子。"
+  },
+  {
+   "i": 1,
+   "en": "We need houses to keep us warm and dry and we build stadiums so we can watch football matches and pop concerts.",
+   "zh": "我们需要房子来保暖挡雨，也建体育场看足球赛和流行音乐会。"
+  },
+  {
+   "i": 2,
+   "en": "We use other buildings, like museums, to keep beautiful things in.",
+   "zh": "我们还用博物馆之类的建筑来收藏美好的东西。"
+  },
+  {
+   "i": 3,
+   "en": "Many people work together on a building.",
+   "zh": "许多人一起参与建造一栋楼。"
+  },
+  {
+   "i": 4,
+   "en": "The architect decides how the building is going to look and draws pictures that show people his or her ideas.",
+   "zh": "建筑师决定建筑的外观，并画图向人们展示自己的想法。"
+  },
+  {
+   "i": 5,
+   "en": "Engineers make sure the building will be strong and safe.",
+   "zh": "工程师确保建筑坚固安全。"
+  },
+  {
+   "i": 6,
+   "en": "Then, the workers carefully build it.",
+   "zh": "然后由工人仔细施工。"
+  }
+ ]
+}

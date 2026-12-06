@@ -1,0 +1,34 @@
+{
+ "id": "cefr-b1-22-s4",
+ "title": "22 (B1)（4/5）",
+ "level": "B1",
+ "topic": "reference",
+ "words": 70,
+ "source": {
+  "name": "Cambridge English exams reading corpus (UniversalCEFR/cambridge_exams_en)",
+  "url": "https://huggingface.co/datasets/UniversalCEFR/cambridge_exams_en",
+  "license": "CC BY-NC-SA 4.0",
+  "attribution": "Xia, Kochmar & Briscoe (2016) Cambridge English Readability Dataset；上游版权归 Cambridge University Press & Assessment。个人自学自用，不对外分发。",
+  "adapted": "已切段改编（原长文按句界切为 60~90 词小段）",
+  "packId": "cefr-cambridge",
+  "exam": "B1 Preliminary (PET)",
+  "translation": "zh 为人工译文（14 篇官方样卷 + 334 篇开放语料，逐句翻译）"
+ },
+ "sentences": [
+  {
+   "i": 0,
+   "en": "During the week, for those studying or working late, dinner can be requested until 11pm by writing your name on the late list or by telephoning before 7 pm.",
+   "zh": "工作日里，学习或工作到很晚的人可在晚上 7 点前在“晚归名单”上签名或打电话，申请把晚餐留到 11 点。"
+  },
+  {
+   "i": 1,
+   "en": "A selection of 10menu choices are available for breakfast and dinner.",
+   "zh": "早餐和晚餐各有十种可选。"
+  },
+  {
+   "i": 2,
+   "en": "No animals of any description or fires of any type (either for heating food or heating the room) are allowed, and guests are requested to respect the comfort of others.",
+   "zh": "不允许携带任何动物，也不允许任何形式的用火（无论是加热食物还是取暖），并请客人顾及他人的舒适。"
+  }
+ ]
+}

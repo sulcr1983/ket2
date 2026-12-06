@@ -1,0 +1,34 @@
+{
+ "id": "cefr-b1-59-s3",
+ "title": "59 (B1)（3/4）",
+ "level": "B1",
+ "topic": "reference",
+ "words": 53,
+ "source": {
+  "name": "Cambridge English exams reading corpus (UniversalCEFR/cambridge_exams_en)",
+  "url": "https://huggingface.co/datasets/UniversalCEFR/cambridge_exams_en",
+  "license": "CC BY-NC-SA 4.0",
+  "attribution": "Xia, Kochmar & Briscoe (2016) Cambridge English Readability Dataset；上游版权归 Cambridge University Press & Assessment。个人自学自用，不对外分发。",
+  "adapted": "已切段改编（原长文按句界切为 60~90 词小段）",
+  "packId": "cefr-cambridge",
+  "exam": "B1 Preliminary (PET)",
+  "translation": "zh 为人工译文（14 篇官方样卷 + 334 篇开放语料，逐句翻译）"
+ },
+ "sentences": [
+  {
+   "i": 0,
+   "en": "There are also trips to jazz summer camps across the country - I've been to a couple and learnt a lot.",
+   "zh": "还有去全国各地爵士夏令营的活动——我去过几次，学到很多。"
+  },
+  {
+   "i": 1,
+   "en": "Adults are often surprised that young people are getting interested in jazz.",
+   "zh": "大人们常惊讶年轻人会对爵士感兴趣。"
+  },
+  {
+   "i": 2,
+   "en": "My music teacher thinks it's because pop music isn't challenging enough for people like me who are serious about music.",
+   "zh": "我的音乐老师认为，这是因为流行音乐对我这种认真对待音乐的人来说不够有挑战。"
+  }
+ ]
+}

@@ -1,0 +1,39 @@
+{
+ "id": "cefr-b1-36-s2",
+ "title": "36 (B1)（2/2）",
+ "level": "B1",
+ "topic": "reference",
+ "words": 67,
+ "source": {
+  "name": "Cambridge English exams reading corpus (UniversalCEFR/cambridge_exams_en)",
+  "url": "https://huggingface.co/datasets/UniversalCEFR/cambridge_exams_en",
+  "license": "CC BY-NC-SA 4.0",
+  "attribution": "Xia, Kochmar & Briscoe (2016) Cambridge English Readability Dataset；上游版权归 Cambridge University Press & Assessment。个人自学自用，不对外分发。",
+  "adapted": "已切段改编（原长文按句界切为 60~90 词小段）",
+  "packId": "cefr-cambridge",
+  "exam": "B1 Preliminary (PET)",
+  "translation": "zh 为人工译文（14 篇官方样卷 + 334 篇开放语料，逐句翻译）"
+ },
+ "sentences": [
+  {
+   "i": 0,
+   "en": "The richest people made their money from owning banks and law firms and they built themselves large houses on one of the hills.",
+   "zh": "最富有的人靠开银行和律师事务所赚钱，他们在其中一座山上为自己盖了大房子。"
+  },
+  {
+   "i": 1,
+   "en": "This was known as Nob Hill.",
+   "zh": "这里被称为诺布山。"
+  },
+  {
+   "i": 2,
+   "en": "Nowadays, tourists are attracted to San Francisco because there they can see famous places like Chinatown and the Golden Gate Bridge.",
+   "zh": "如今，游客被旧金山吸引，是因为能在那里看到唐人街和金门大桥等著名景点。"
+  },
+  {
+   "i": 3,
+   "en": "Many even take the short boat trip to the island of Alcatraz to see the former prison.",
+   "zh": "许多人还会坐短程船去恶魔岛，参观那座旧监狱。"
+  }
+ ]
+}

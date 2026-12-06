@@ -1,0 +1,49 @@
+{
+ "id": "cefr-b1-46-s3",
+ "title": "46 (B1)（3/6）",
+ "level": "B1",
+ "topic": "reference",
+ "words": 88,
+ "source": {
+  "name": "Cambridge English exams reading corpus (UniversalCEFR/cambridge_exams_en)",
+  "url": "https://huggingface.co/datasets/UniversalCEFR/cambridge_exams_en",
+  "license": "CC BY-NC-SA 4.0",
+  "attribution": "Xia, Kochmar & Briscoe (2016) Cambridge English Readability Dataset；上游版权归 Cambridge University Press & Assessment。个人自学自用，不对外分发。",
+  "adapted": "已切段改编（原长文按句界切为 60~90 词小段）",
+  "packId": "cefr-cambridge",
+  "exam": "B1 Preliminary (PET)",
+  "translation": "zh 为人工译文（14 篇官方样卷 + 334 篇开放语料，逐句翻译）"
+ },
+ "sentences": [
+  {
+   "i": 0,
+   "en": "Make the reader want to continue reading by writing about ordinary things in a new and surprising way.",
+   "zh": "用新颖出人意料的方式写平常事，让读者想读下去。"
+  },
+  {
+   "i": 1,
+   "en": "Get your facts right It's no good giving a description of a town or explaining how a jet engine works if you get it wrong.",
+   "zh": "把事实弄准确：如果你把一座城镇描写错，或把喷气发动机的原理讲错，那就没意义。"
+  },
+  {
+   "i": 2,
+   "en": "So avoid writing anything unless you're certain about it.",
+   "zh": "所以除非你确定，否则别写。"
+  },
+  {
+   "i": 3,
+   "en": "Hold the reader's attention Make the beginning interesting and the ending a surprise.",
+   "zh": "抓住读者的注意力：让开头有趣，让结尾出人意料。"
+  },
+  {
+   "i": 4,
+   "en": "There is nothing worse than a poor ending.",
+   "zh": "没有什么比糟糕的结尾更糟。"
+  },
+  {
+   "i": 5,
+   "en": "Develop the story carefully and try to think of something unusual happening at the end.",
+   "zh": "仔细铺展故事，尽量在结尾想出点不寻常的事。"
+  }
+ ]
+}

@@ -1,0 +1,54 @@
+{
+ "id": "cefr-b1-11-s2",
+ "title": "11 (B1)（2/3）",
+ "level": "B1",
+ "topic": "reference",
+ "words": 83,
+ "source": {
+  "name": "Cambridge English exams reading corpus (UniversalCEFR/cambridge_exams_en)",
+  "url": "https://huggingface.co/datasets/UniversalCEFR/cambridge_exams_en",
+  "license": "CC BY-NC-SA 4.0",
+  "attribution": "Xia, Kochmar & Briscoe (2016) Cambridge English Readability Dataset；上游版权归 Cambridge University Press & Assessment。个人自学自用，不对外分发。",
+  "adapted": "已切段改编（原长文按句界切为 60~90 词小段）",
+  "packId": "cefr-cambridge",
+  "exam": "B1 Preliminary (PET)",
+  "translation": "zh 为人工译文（14 篇官方样卷 + 334 篇开放语料，逐句翻译）"
+ },
+ "sentences": [
+  {
+   "i": 0,
+   "en": "Take my advice about Jane Harris' s Those Nails - this piece should definitely not be read just after meals.",
+   "zh": "听我一句劝，简·哈里斯那篇《那些指甲》千万别在饭后读。"
+  },
+  {
+   "i": 1,
+   "en": "It contains some very unpleasant scenes which could turn your stomach!",
+   "zh": "里面有些场景很不舒服，能让你反胃！"
+  },
+  {
+   "i": 2,
+   "en": "There is fine work from nineteen poets, including R.",
+   "zh": "十九位诗人的作品都不错，包括 R."
+  },
+  {
+   "i": 3,
+   "en": "S.",
+   "zh": "S."
+  },
+  {
+   "i": 4,
+   "en": "Thomas and John Burnside.",
+   "zh": "托马斯和约翰·伯恩赛德。"
+  },
+  {
+   "i": 5,
+   "en": "There are pieces from novels-in-progress by Jim Crace and Jane Rogers.",
+   "zh": "还有吉姆·克雷斯和简·罗杰斯正在创作中的小说片段。"
+  },
+  {
+   "i": 6,
+   "en": "Finally, there is a little non-fiction, which includes a very funny article by Alan Rusbridger on certain newspapers, and an extraordinary piece about herself from Ursula Owen.",
+   "zh": "最后还有少量非虚构，包括艾伦·拉斯布里杰一篇谈某些报纸的妙文，以及厄休拉·欧文一篇很特别的谈自己的文章。"
+  }
+ ]
+}

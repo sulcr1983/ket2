@@ -1,0 +1,44 @@
+{
+ "id": "pet-schools-sample-p3-s1",
+ "title": "Play to win — 16-year-old Harry Moore writes about his hobby, tennis（1/5）",
+ "level": "B1",
+ "topic": "mc",
+ "words": 75,
+ "source": {
+  "name": "Cambridge English B1 Preliminary for Schools 官方免费样题（2022 sample tests）",
+  "url": "https://www.cambridgeenglish.org/exams-and-tests/preliminary-for-schools/preparation/",
+  "license": "Cambridge 官网公开样题 — 个人自学自用",
+  "attribution": "试卷与音频版权归 Cambridge University Press & Assessment 所有；本包仅为家庭内部学习整理，不对外分发。",
+  "adapted": "已切段改编（原长文按句界切为 60~90 词小段）",
+  "packId": "pet-schools-sample",
+  "exam": "B1 Preliminary for Schools",
+  "translation": "zh 为人工译文（14 篇官方样卷）；其余段落为 Cloudflare M2M100 机器翻译，可人工修订"
+ },
+ "sentences": [
+  {
+   "i": 0,
+   "en": "My parents have always loved tennis and they're members of a tennis club.",
+   "zh": "我父母一直很爱打网球，他们是一家网球俱乐部的会员。"
+  },
+  {
+   "i": 1,
+   "en": "My older brother was really good at it and they supported him - taking him to lessons all the time.",
+   "zh": "我哥哥打得很好，他们一直支持他——总是送他去上课。"
+  },
+  {
+   "i": 2,
+   "en": "So I guess when I announced that I wanted to be a tennis champion when I grew up I just intended for them to notice me.",
+   "zh": "所以我想，当年我宣布长大后要当网球冠军，其实只是想让他们注意到我。"
+  },
+  {
+   "i": 3,
+   "en": "My mother laughed.",
+   "zh": "我妈笑了。"
+  },
+  {
+   "i": 4,
+   "en": "She knew I couldn't possibly be serious, I was just a 4-year-old kid!",
+   "zh": "她知道我不可能是认真的，我那时才四岁！"
+  }
+ ]
+}

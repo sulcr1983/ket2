@@ -1,0 +1,44 @@
+{
+ "id": "cefr-b1-28-s2",
+ "title": "28 (B1)（2/6）",
+ "level": "B1",
+ "topic": "reference",
+ "words": 66,
+ "source": {
+  "name": "Cambridge English exams reading corpus (UniversalCEFR/cambridge_exams_en)",
+  "url": "https://huggingface.co/datasets/UniversalCEFR/cambridge_exams_en",
+  "license": "CC BY-NC-SA 4.0",
+  "attribution": "Xia, Kochmar & Briscoe (2016) Cambridge English Readability Dataset；上游版权归 Cambridge University Press & Assessment。个人自学自用，不对外分发。",
+  "adapted": "已切段改编（原长文按句界切为 60~90 词小段）",
+  "packId": "cefr-cambridge",
+  "exam": "B1 Preliminary (PET)",
+  "translation": "zh 为人工译文（14 篇官方样卷 + 334 篇开放语料，逐句翻译）"
+ },
+ "sentences": [
+  {
+   "i": 0,
+   "en": "How long is the flight?",
+   "zh": "飞行多长时间？"
+  },
+  {
+   "i": 1,
+   "en": "The average flight is 12 hours.",
+   "zh": "平均飞行 12 小时。"
+  },
+  {
+   "i": 2,
+   "en": "About four hours into the flight, we usually see the first sea ice and icebergs.",
+   "zh": "起飞约四小时后，我们通常能看到第一批海冰和冰山。"
+  },
+  {
+   "i": 3,
+   "en": "We spend four hours over Antarctica and the remaining time travelling home.",
+   "zh": "我们在南极上空停留四小时，其余时间在返程。"
+  },
+  {
+   "i": 4,
+   "en": "On the way to and from the continent, Antarctica experts who have lived on scientific research stations there give talks on the environment and history, and answer questions.",
+   "zh": "往返途中，曾在南极科考站生活过的南极专家会讲解环境和历史，并回答问题。"
+  }
+ ]
+}

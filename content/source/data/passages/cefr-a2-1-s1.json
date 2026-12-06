@@ -1,0 +1,49 @@
+{
+ "id": "cefr-a2-1-s1",
+ "title": "1 (A2)（1/3）",
+ "level": "A2",
+ "topic": "reference",
+ "words": 77,
+ "source": {
+  "name": "Cambridge English exams reading corpus (UniversalCEFR/cambridge_exams_en)",
+  "url": "https://huggingface.co/datasets/UniversalCEFR/cambridge_exams_en",
+  "license": "CC BY-NC-SA 4.0",
+  "attribution": "Xia, Kochmar & Briscoe (2016) Cambridge English Readability Dataset；上游版权归 Cambridge University Press & Assessment。个人自学自用，不对外分发。",
+  "adapted": "已切段改编（原长文按句界切为 60~90 词小段）",
+  "packId": "cefr-cambridge",
+  "exam": "A2 Key (KET)",
+  "translation": "zh 为人工译文（14 篇官方样卷 + 334 篇开放语料，逐句翻译）"
+ },
+ "sentences": [
+  {
+   "i": 0,
+   "en": "New books this month The Long Night This is David Reilly's first book.",
+   "zh": "本月新书　《漫长的夜晚》　这是戴维·赖利的第一本书。"
+  },
+  {
+   "i": 1,
+   "en": "David became a writer after teaching English for several years.",
+   "zh": "戴维教了几年英语后成了作家。"
+  },
+  {
+   "i": 2,
+   "en": "Maha is a nurse in northern Australia, where she works in a small hospital.",
+   "zh": "玛哈是澳大利亚北部的一名护士，在一家小医院工作。"
+  },
+  {
+   "i": 3,
+   "en": "One day a baby is so ill that Maha has to drive all night to get her to the nearest big city.",
+   "zh": "有一天，一个婴儿病得很重，玛哈不得不连夜开车把她送到最近的大城市。"
+  },
+  {
+   "i": 4,
+   "en": "They have a lot of problems getting there and ...",
+   "zh": "他们在路上遇到了很多麻烦，而且……"
+  },
+  {
+   "i": 5,
+   "en": "Hard Work This exciting story is Joanna Jones's twentieth.",
+   "zh": "《辛苦的工作》　这个精彩的故事是乔安娜·琼斯的第二十本书。"
+  }
+ ]
+}

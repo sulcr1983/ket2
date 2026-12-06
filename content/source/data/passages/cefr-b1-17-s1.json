@@ -1,0 +1,39 @@
+{
+ "id": "cefr-b1-17-s1",
+ "title": "17 (B1)（1/3）",
+ "level": "B1",
+ "topic": "reference",
+ "words": 89,
+ "source": {
+  "name": "Cambridge English exams reading corpus (UniversalCEFR/cambridge_exams_en)",
+  "url": "https://huggingface.co/datasets/UniversalCEFR/cambridge_exams_en",
+  "license": "CC BY-NC-SA 4.0",
+  "attribution": "Xia, Kochmar & Briscoe (2016) Cambridge English Readability Dataset；上游版权归 Cambridge University Press & Assessment。个人自学自用，不对外分发。",
+  "adapted": "已切段改编（原长文按句界切为 60~90 词小段）",
+  "packId": "cefr-cambridge",
+  "exam": "B1 Preliminary (PET)",
+  "translation": "zh 为人工译文（14 篇官方样卷 + 334 篇开放语料，逐句翻译）"
+ },
+ "sentences": [
+  {
+   "i": 0,
+   "en": "Atlantic College Last week I went to visit Atlantic College, an excellent private college in Wales.",
+   "zh": "大西洋学院：上周我去参观了威尔士一所优秀的私立学院——大西洋学院。"
+  },
+  {
+   "i": 1,
+   "en": "Unusually, it gives young people much needed experience of life outside the classroom, as well as the opportunity to study for their exams.",
+   "zh": "它不同寻常地让年轻人在备考之外，还获得课堂外生活所需的宝贵经验。"
+  },
+  {
+   "i": 2,
+   "en": "The students, who are aged between 16 and 18 and come from all over the world, spend the morning studying.",
+   "zh": "学生年龄在 16 到 18 岁之间，来自世界各地，上午上课。"
+  },
+  {
+   "i": 3,
+   "en": "In the afternoon they go out and do a really useful activity, such as helping on the farm, looking after people with learning difficulties, or checking for pollution in rivers.",
+   "zh": "下午他们出去做真正有用的活动，比如在农场帮忙、照顾有学习障碍的人，或检查河流污染。"
+  }
+ ]
+}

@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 130" fill="none">
+<defs>
+  <linearGradient id="gs4" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#A7E3C6"/><stop offset="1" stop-color="#2C8265"/>
+  </linearGradient>
+  <linearGradient id="cs4" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#FDF3DE"/><stop offset="1" stop-color="#F0D6A4"/>
+  </linearGradient>
+  <linearGradient id="ws4" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#F5C86B"/><stop offset="1" stop-color="#D9B274"/>
+  </linearGradient>
+  <filter id="ss4" x="-40%" y="-40%" width="180%" height="180%">
+    <feGaussianBlur stdDeviation="4"/>
+  </filter></defs>
+
+  <ellipse cx="150" cy="116" rx="92" ry="7" fill="#08291F" opacity=".16" filter="url(#ss4)"/>
+  <!-- 地板线（薄荷淡色，不用深绿，避免整块发黑） -->
+  <rect x="46" y="104" width="208" height="8" rx="4" fill="#D9F0E6"/>
+  <rect x="46" y="104" width="208" height="3" rx="1.5" fill="#A7E3C6" opacity=".7"/>
+
+  <!-- 台灯光晕 -->
+  <ellipse cx="96" cy="86" rx="34" ry="16" fill="#F5C86B" opacity=".16"/>
+
+  <!-- 坐着读书的小女孩（主体） -->
+  <g>
+    <!-- 盘腿 -->
+    <path d="M116 104c0-8 10-13 26-13s26 5 26 13z" fill="#1C644E"/>
+    <!-- 身体 -->
+    <path d="M126 104V86c0-9 7-15 16-15s16 6 16 15v18z" fill="url(#gs4)"/>
+    <!-- 摊开的书（挡在身前） -->
+    <path d="M124 92c8-6 17-6 24 0 7-6 16-6 24 0l-4 12h-40z" fill="#FDF3DE"/>
+    <path d="M148 90v14" stroke="#D9B274" stroke-width="2"/>
+    <path d="M130 96c5-3 10-3 14 0M152 96c4-3 9-3 14 0" stroke="#D9B274" stroke-width="1.6" stroke-linecap="round" opacity=".75"/>
+    <!-- 头 -->
+    <circle cx="142" cy="62" r="19" fill="#F0D6A4"/>
+    <path d="M123 62c0-13 9-21 19-21s19 8 19 21c-2-7-7-10-11-10-3 4-7 5-9 2-1-2-3-3-5-3-4 0-9 3-13 11z" fill="#0D3B2E"/>
+    <circle cx="124" cy="57" r="7.5" fill="#0D3B2E"/>
+    <circle cx="160" cy="57" r="7.5" fill="#0D3B2E"/>
+    <circle cx="136" cy="64" r="2" fill="#08291F"/>
+    <circle cx="149" cy="64" r="2" fill="#08291F"/>
+    <circle cx="130" cy="70" r="3.2" fill="#2C8265" opacity=".2"/>
+    <circle cx="155" cy="70" r="3.2" fill="#2C8265" opacity=".2"/>
+    <path d="M139 70c2 2.2 4.4 2.2 6.4 0" stroke="#08291F" stroke-width="1.6" stroke-linecap="round"/>
+  </g>
+
+  <!-- 台灯 -->
+  <path d="M78 104V74" stroke="#1C644E" stroke-width="4.5" stroke-linecap="round"/>
+  <path d="M62 74h32l-7-15h-18z" fill="#F5C86B"/>
+  <path d="M62 74h32l-2 4h-28z" fill="#D9B274" opacity=".65"/>
+
+  <!-- 睡着的猫 -->
+  <g>
+    <ellipse cx="222" cy="100" rx="20" ry="10" fill="#F0D6A4"/>
+    <path d="M222 90c8 0 14 4 18 8-6 4-12 4-18 4s-12 0-18-4c4-4 10-8 18-8z" fill="#F0D6A4"/>
+    <circle cx="240" cy="96" r="8" fill="#F0D6A4"/>
+    <path d="M234 91l-1-6 5 4M245 91l2-6-1 7" fill="#D9B274"/>
+    <path d="M237 96h.1M243 96h.1" stroke="#08291F" stroke-width="1.8" stroke-linecap="round"/>
+    <path d="M244 92c2 0 3 1 3 2" stroke="#D9B274" stroke-width="1.4" stroke-linecap="round" opacity=".8"/>
+  </g>
+
+  <polygon points="196.0,39.0 197.9,43.4 202.7,43.8 199.1,47.0 200.1,51.7 196.0,49.2 191.9,51.7 192.9,47.0 189.3,43.8 194.1,43.4" fill="#F5C86B" opacity="0.9"/>
+  <polygon points="64.0,39.0 65.4,42.1 68.8,42.5 66.2,44.7 66.9,48.0 64.0,46.3 61.1,48.0 61.8,44.7 59.2,42.5 62.6,42.1" fill="#D9B274" opacity="0.7"/>
+  <polygon points="262.0,57.5 263.2,60.3 266.3,60.6 264.0,62.6 264.6,65.6 262.0,64.1 259.4,65.6 260.0,62.6 257.7,60.6 260.8,60.3" fill="#D9B274" opacity="0.55"/>
+
+</svg>

@@ -1,0 +1,29 @@
+{
+ "id": "cefr-b1-14-s3",
+ "title": "14 (B1)（3/3）",
+ "level": "B1",
+ "topic": "reference",
+ "words": 64,
+ "source": {
+  "name": "Cambridge English exams reading corpus (UniversalCEFR/cambridge_exams_en)",
+  "url": "https://huggingface.co/datasets/UniversalCEFR/cambridge_exams_en",
+  "license": "CC BY-NC-SA 4.0",
+  "attribution": "Xia, Kochmar & Briscoe (2016) Cambridge English Readability Dataset；上游版权归 Cambridge University Press & Assessment。个人自学自用，不对外分发。",
+  "adapted": "已切段改编（原长文按句界切为 60~90 词小段）",
+  "packId": "cefr-cambridge",
+  "exam": "B1 Preliminary (PET)",
+  "translation": "zh 为人工译文（14 篇官方样卷 + 334 篇开放语料，逐句翻译）"
+ },
+ "sentences": [
+  {
+   "i": 0,
+   "en": "They do not even try to read music until they have been playing for several years, and for a long time there is a big difference between their playing and reading of music.",
+   "zh": "他们学了几年才开始试着读谱，而且很长时间里，演奏水平和读谱能力差距很大。"
+  },
+  {
+   "i": 1,
+   "en": "Margaret says that her method is not supposed to produce great violinists, and always suggests that pupils who perform particularly well should leave and study the violin using more traditional methods.",
+   "zh": "玛格丽特说，她的方法并不是要培养伟大的小提琴家，她总是建议表现特别出色的学生离开，改用更传统的方法学琴。"
+  }
+ ]
+}

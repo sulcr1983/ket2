@@ -1,0 +1,44 @@
+{
+ "id": "cefr-b1-4-s3",
+ "title": "4 (B1)（3/6）",
+ "level": "B1",
+ "topic": "reference",
+ "words": 80,
+ "source": {
+  "name": "Cambridge English exams reading corpus (UniversalCEFR/cambridge_exams_en)",
+  "url": "https://huggingface.co/datasets/UniversalCEFR/cambridge_exams_en",
+  "license": "CC BY-NC-SA 4.0",
+  "attribution": "Xia, Kochmar & Briscoe (2016) Cambridge English Readability Dataset；上游版权归 Cambridge University Press & Assessment。个人自学自用，不对外分发。",
+  "adapted": "已切段改编（原长文按句界切为 60~90 词小段）",
+  "packId": "cefr-cambridge",
+  "exam": "B1 Preliminary (PET)",
+  "translation": "zh 为人工译文（14 篇官方样卷 + 334 篇开放语料，逐句翻译）"
+ },
+ "sentences": [
+  {
+   "i": 0,
+   "en": "At dinner you will be able to try the delicious food and drink from this area.",
+   "zh": "晚餐时你可以品尝这一地区的美味食物和饮品。"
+  },
+  {
+   "i": 1,
+   "en": "Day 4 After breakfast you will travel south by bus to the ancient town of Lamego and visit the cathedral, several churches and a museum.",
+   "zh": "第 4 天：早餐后乘大巴南下古城拉梅古，参观大教堂、几座教堂和一座博物馆。"
+  },
+  {
+   "i": 2,
+   "en": "The museum was formerly a palace and now has an excellent collection of paintings, tapestries and sculptures.",
+   "zh": "这座博物馆原先是宫殿，现在收藏着精美的绘画、挂毯和雕塑。"
+  },
+  {
+   "i": 3,
+   "en": "You will then return to the ship and sail on to Tua.",
+   "zh": "随后回船，继续航行到图阿。"
+  },
+  {
+   "i": 4,
+   "en": "Day 5 At this point the Douro becomes very narrow.",
+   "zh": "第 5 天：从这里开始杜罗河变得非常狭窄。"
+  }
+ ]
+}

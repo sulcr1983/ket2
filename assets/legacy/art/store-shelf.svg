@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160" fill="none">
+<defs>
+  <linearGradient id="woodO" x1="0" y1="0" x2="1" y2="0">
+    <stop offset="0" stop-color="#2C8265"/><stop offset=".28" stop-color="#1C644E"/>
+    <stop offset=".72" stop-color="#0D3B2E"/><stop offset="1" stop-color="#08291F"/>
+  </linearGradient>
+  <linearGradient id="woodTopO" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#3D9D7B"/><stop offset="1" stop-color="#1C644E"/>
+  </linearGradient>
+  <linearGradient id="mintVO" x1="0" y1="0" x2="1" y2="0">
+    <stop offset="0" stop-color="#FFFFFF"/><stop offset=".18" stop-color="#A7E3C6"/>
+    <stop offset=".82" stop-color="#7EC9A5"/><stop offset="1" stop-color="#5FB08B"/>
+  </linearGradient>
+  <linearGradient id="creamVO" x1="0" y1="0" x2="1" y2="0">
+    <stop offset="0" stop-color="#FFFCF4"/><stop offset=".2" stop-color="#F0D6A4"/>
+    <stop offset=".85" stop-color="#D9B274"/><stop offset="1" stop-color="#C39B5B"/>
+  </linearGradient>
+  <linearGradient id="coralVO" x1="0" y1="0" x2="1" y2="0">
+    <stop offset="0" stop-color="#E8796A"/><stop offset=".6" stop-color="#C43E2C"/>
+    <stop offset="1" stop-color="#9A2A1C"/>
+  </linearGradient>
+  <radialGradient id="ambO" cx=".5" cy=".2" r=".85">
+    <stop offset="0" stop-color="#A7E3C6" stop-opacity=".14"/>
+    <stop offset="1" stop-color="#A7E3C6" stop-opacity="0"/>
+  </radialGradient>
+  <filter id="softO" x="-50%" y="-50%" width="200%" height="200%">
+    <feGaussianBlur stdDeviation="5"/>
+  </filter>
+  <filter id="soft2O" x="-50%" y="-50%" width="200%" height="200%">
+    <feGaussianBlur stdDeviation="2.2"/>
+  </filter></defs>
+
+  <circle cx="80" cy="72" r="74" fill="url(#ambO)"/>
+  <ellipse cx="80" cy="128" rx="48" ry="7" fill="#08291F" opacity="0.28" filter="url(#softO)"/>
+
+  <!-- 店面：屋顶雨棚（红白条纹）+ 主体 + 门 -->
+  <path d="M34 60h92v56a4 4 0 0 1-4 4H38a4 4 0 0 1-4-4Z" fill="url(#mintVO)"/>
+  <path d="M34 60h92v56a4 4 0 0 1-4 4H38a4 4 0 0 1-4-4Z" fill="none" stroke="#08291F" stroke-width="1.2" opacity=".22"/>
+  <!-- 门 -->
+  <rect x="66" y="82" width="28" height="38" rx="2" fill="url(#woodO)"/>
+  <rect x="66" y="82" width="28" height="3" fill="url(#woodTopO)"/>
+  <circle cx="88" cy="102" r="1.8" fill="#FDF3DE"/>
+  <!-- 橱窗 -->
+  <rect x="40" y="82" width="20" height="14" rx="1.5" fill="#FFFFFF" opacity=".72"/>
+  <rect x="100" y="82" width="20" height="14" rx="1.5" fill="#FFFFFF" opacity=".72"/>
+  <!-- 雨棚：条纹 -->
+  <path d="M30 60h100l-6-14H36Z" fill="#C43E2C"/>
+  <g fill="#FFFFFF" opacity=".92">
+    <path d="M45 46h9l-4 14h-9Z"/><path d="M63 46h9l-4 14h-9Z"/>
+    <path d="M81 46h9l-4 14h-9Z"/><path d="M99 46h9l-4 14h-9Z"/>
+  </g>
+  <path d="M30 60h100l-6-14H36Z" fill="none" stroke="#08291F" stroke-width="1.2" opacity=".25"/>
+  <!-- 挂牌 -->
+  <rect x="68" y="66" width="24" height="10" rx="3" fill="#FDF3DE"/>
+  <rect x="68" y="66" width="24" height="10" rx="3" fill="none" stroke="#D9B274" stroke-width="1"/>
+  
+</svg>

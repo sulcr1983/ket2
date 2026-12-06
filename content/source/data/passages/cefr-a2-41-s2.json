@@ -1,0 +1,39 @@
+{
+ "id": "cefr-a2-41-s2",
+ "title": "41 (A2)（2/2）",
+ "level": "A2",
+ "topic": "reference",
+ "words": 43,
+ "source": {
+  "name": "Cambridge English exams reading corpus (UniversalCEFR/cambridge_exams_en)",
+  "url": "https://huggingface.co/datasets/UniversalCEFR/cambridge_exams_en",
+  "license": "CC BY-NC-SA 4.0",
+  "attribution": "Xia, Kochmar & Briscoe (2016) Cambridge English Readability Dataset；上游版权归 Cambridge University Press & Assessment。个人自学自用，不对外分发。",
+  "adapted": "已切段改编（原长文按句界切为 60~90 词小段）",
+  "packId": "cefr-cambridge",
+  "exam": "A2 Key (KET)",
+  "translation": "zh 为人工译文（14 篇官方样卷 + 334 篇开放语料，逐句翻译）"
+ },
+ "sentences": [
+  {
+   "i": 0,
+   "en": "But not all black bears are black.",
+   "zh": "但并非所有黑熊都是黑色。"
+  },
+  {
+   "i": 1,
+   "en": "They may be dark brown or a reddish brown.",
+   "zh": "它们可能是深棕色或红棕色。"
+  },
+  {
+   "i": 2,
+   "en": "Everyone loves the black and white panda bear, which comes from China.",
+   "zh": "大家都喜欢黑白相间的大熊猫，它来自中国。"
+  },
+  {
+   "i": 3,
+   "en": "Not many pandas live in the forest today because it is difficult to find food.",
+   "zh": "如今森林里的熊猫不多，因为很难找到食物。"
+  }
+ ]
+}

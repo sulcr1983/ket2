@@ -1,0 +1,39 @@
+{
+ "id": "cefr-b1-55-s6",
+ "title": "55 (B1)（6/6）",
+ "level": "B1",
+ "topic": "reference",
+ "words": 74,
+ "source": {
+  "name": "Cambridge English exams reading corpus (UniversalCEFR/cambridge_exams_en)",
+  "url": "https://huggingface.co/datasets/UniversalCEFR/cambridge_exams_en",
+  "license": "CC BY-NC-SA 4.0",
+  "attribution": "Xia, Kochmar & Briscoe (2016) Cambridge English Readability Dataset；上游版权归 Cambridge University Press & Assessment。个人自学自用，不对外分发。",
+  "adapted": "已切段改编（原长文按句界切为 60~90 词小段）",
+  "packId": "cefr-cambridge",
+  "exam": "B1 Preliminary (PET)",
+  "translation": "zh 为人工译文（14 篇官方样卷 + 334 篇开放语料，逐句翻译）"
+ },
+ "sentences": [
+  {
+   "i": 0,
+   "en": "You can order these and the equipment you will need at the same time as you book your visit.",
+   "zh": "你可以在预订行程的同时订购这些物品和所需装备。"
+  },
+  {
+   "i": 1,
+   "en": "The items will be delivered to your room when you check in.",
+   "zh": "入住时物品会送到你的房间。"
+  },
+  {
+   "i": 2,
+   "en": "The hotel is in the village of Jukkasjarvi, 200 km above the Arctic Circle but only 15 km from Kiruna airport and 17 km from Kiruna train station.",
+   "zh": "酒店位于尤卡斯耶尔维村，在北极圈以北 200 公里，但离基律纳机场只有 15 公里，离基律纳火车站 17 公里。"
+  },
+  {
+   "i": 3,
+   "en": "Transport by bus can be arranged from the airport or train station to the ICEHOTEL.",
+   "zh": "可以安排从机场或火车站到冰酒店的巴士接送。"
+  }
+ ]
+}

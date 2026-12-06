@@ -1,0 +1,49 @@
+{
+ "id": "cefr-b1-41-s2",
+ "title": "41 (B1)（2/4）",
+ "level": "B1",
+ "topic": "reference",
+ "words": 81,
+ "source": {
+  "name": "Cambridge English exams reading corpus (UniversalCEFR/cambridge_exams_en)",
+  "url": "https://huggingface.co/datasets/UniversalCEFR/cambridge_exams_en",
+  "license": "CC BY-NC-SA 4.0",
+  "attribution": "Xia, Kochmar & Briscoe (2016) Cambridge English Readability Dataset；上游版权归 Cambridge University Press & Assessment。个人自学自用，不对外分发。",
+  "adapted": "已切段改编（原长文按句界切为 60~90 词小段）",
+  "packId": "cefr-cambridge",
+  "exam": "B1 Preliminary (PET)",
+  "translation": "zh 为人工译文（14 篇官方样卷 + 334 篇开放语料，逐句翻译）"
+ },
+ "sentences": [
+  {
+   "i": 0,
+   "en": "This led him to paint colours thinly one on top of another from light to dark, but he insists he's never sure what the results will be.",
+   "zh": "这让他把颜色由浅到深一层层薄薄地涂上去，但他坚称自己从不确定结果会怎样。"
+  },
+  {
+   "i": 1,
+   "en": "He says, It's a secret - because I don't know myself.",
+   "zh": "他说：“这是个秘密——因为我自己也不知道。"
+  },
+  {
+   "i": 2,
+   "en": "I don't start by painting yellow, knowing I'm going to put anything on top.",
+   "zh": "我不会一开始就画黄色，还知道上面要盖什么。”"
+  },
+  {
+   "i": 3,
+   "en": "Like most talented people, Aitchison makes it sound easy.",
+   "zh": "和大多数有才华的人一样，艾奇逊说得好像很轻松。"
+  },
+  {
+   "i": 4,
+   "en": "Anyone can do the colours - you can buy them.",
+   "zh": "“颜色谁都会用——买来就行。"
+  },
+  {
+   "i": 5,
+   "en": "I simply notice what you put the colours next to.",
+   "zh": "我只是留意你把颜色放在什么旁边。”"
+  }
+ ]
+}

@@ -1,0 +1,49 @@
+{
+ "id": "cefr-b1-2-s2",
+ "title": "2 (B1)（2/3）",
+ "level": "B1",
+ "topic": "reference",
+ "words": 89,
+ "source": {
+  "name": "Cambridge English exams reading corpus (UniversalCEFR/cambridge_exams_en)",
+  "url": "https://huggingface.co/datasets/UniversalCEFR/cambridge_exams_en",
+  "license": "CC BY-NC-SA 4.0",
+  "attribution": "Xia, Kochmar & Briscoe (2016) Cambridge English Readability Dataset；上游版权归 Cambridge University Press & Assessment。个人自学自用，不对外分发。",
+  "adapted": "已切段改编（原长文按句界切为 60~90 词小段）",
+  "packId": "cefr-cambridge",
+  "exam": "B1 Preliminary (PET)",
+  "translation": "zh 为人工译文（14 篇官方样卷 + 334 篇开放语料，逐句翻译）"
+ },
+ "sentences": [
+  {
+   "i": 0,
+   "en": "On Saturday morning we met the other ten members of our group.",
+   "zh": "周六早上，我们见到了组里另外十个人。"
+  },
+  {
+   "i": 1,
+   "en": "Cameron had come along with two friends, Kevin and Simon, while sisters Carole and Lynn had come with Amanda.",
+   "zh": "卡梅伦带着两个朋友凯文和西蒙来了，卡罗尔和琳恩姐妹则和阿曼达一起来。"
+  },
+  {
+   "i": 2,
+   "en": "We had come from various places and none of us knew the area.",
+   "zh": "我们来自不同地方，谁都不熟悉这一带。"
+  },
+  {
+   "i": 3,
+   "en": "We knew we were going to spend the weekend outdoors, but none of us was sure exactly how.",
+   "zh": "我们知道要在户外过周末，但没人确定具体怎么过。"
+  },
+  {
+   "i": 4,
+   "en": "Half of us spent the morning caving while the others went rock- climbing and then we changed at lunchtime.",
+   "zh": "我们一半人上午去探洞，其他人去攀岩，午饭时再互换。"
+  },
+  {
+   "i": 5,
+   "en": "Matt and I went to the caves first.",
+   "zh": "我和马特先去了洞穴。"
+  }
+ ]
+}

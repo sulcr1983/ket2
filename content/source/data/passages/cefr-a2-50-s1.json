@@ -1,0 +1,44 @@
+{
+ "id": "cefr-a2-50-s1",
+ "title": "50 (A2)（1/2）",
+ "level": "A2",
+ "topic": "reference",
+ "words": 85,
+ "source": {
+  "name": "Cambridge English exams reading corpus (UniversalCEFR/cambridge_exams_en)",
+  "url": "https://huggingface.co/datasets/UniversalCEFR/cambridge_exams_en",
+  "license": "CC BY-NC-SA 4.0",
+  "attribution": "Xia, Kochmar & Briscoe (2016) Cambridge English Readability Dataset；上游版权归 Cambridge University Press & Assessment。个人自学自用，不对外分发。",
+  "adapted": "已切段改编（原长文按句界切为 60~90 词小段）",
+  "packId": "cefr-cambridge",
+  "exam": "A2 Key (KET)",
+  "translation": "zh 为人工译文（14 篇官方样卷 + 334 篇开放语料，逐句翻译）"
+ },
+ "sentences": [
+  {
+   "i": 0,
+   "en": "Parrots Perhaps you have seen these beautiful birds, with their lovely colours and long tails in the forest or in the zoo.",
+   "zh": "鹦鹉：也许你在森林或动物园见过这些美丽的鸟，色彩鲜艳，尾巴很长。"
+  },
+  {
+   "i": 1,
+   "en": "Parrots are found in countries like Brazil, Australia and India.",
+   "zh": "鹦鹉见于巴西、澳大利亚和印度等国家。"
+  },
+  {
+   "i": 2,
+   "en": "They usually live in large groups and because they like to eat fruit, they are sometimes a problem for farmers.",
+   "zh": "它们通常成群生活，因为爱吃水果，有时会让农民头疼。"
+  },
+  {
+   "i": 3,
+   "en": "There are many different kinds of parrots, but they all have strong beaks and feet, which they use for climbing and holding food.",
+   "zh": "鹦鹉有很多种类，但都有强壮的喙和脚，用来攀爬和抓握食物。"
+  },
+  {
+   "i": 4,
+   "en": "The biggest birds can live for up to 80 years.",
+   "zh": "最大的鹦鹉能活到 80 岁。"
+  }
+ ]
+}

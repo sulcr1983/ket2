@@ -1,0 +1,44 @@
+{
+ "id": "cefr-b1-16-s3",
+ "title": "16 (B1)（3/5）",
+ "level": "B1",
+ "topic": "reference",
+ "words": 85,
+ "source": {
+  "name": "Cambridge English exams reading corpus (UniversalCEFR/cambridge_exams_en)",
+  "url": "https://huggingface.co/datasets/UniversalCEFR/cambridge_exams_en",
+  "license": "CC BY-NC-SA 4.0",
+  "attribution": "Xia, Kochmar & Briscoe (2016) Cambridge English Readability Dataset；上游版权归 Cambridge University Press & Assessment。个人自学自用，不对外分发。",
+  "adapted": "已切段改编（原长文按句界切为 60~90 词小段）",
+  "packId": "cefr-cambridge",
+  "exam": "B1 Preliminary (PET)",
+  "translation": "zh 为人工译文（14 篇官方样卷 + 334 篇开放语料，逐句翻译）"
+ },
+ "sentences": [
+  {
+   "i": 0,
+   "en": "Or, if you prefer, we can send you the individual stamps for you to arrange in a special book of your own.",
+   "zh": "或者，如果你愿意，我们可以把单枚邮票寄给你，由你自己整理进专门的册子。"
+  },
+  {
+   "i": 1,
+   "en": "The Stamp Collectors' Club has about 70,000 members and you could become a member too,with a two-year membership costing just PS5.",
+   "zh": "集邮者俱乐部约有七万名会员，你也可以成为其中一员，两年会费只要 5 英镑。"
+  },
+  {
+   "i": 2,
+   "en": "You can even get a reduction if a group of you join at the same time.",
+   "zh": "如果你们几个人同时加入，还能享受减免。"
+  },
+  {
+   "i": 3,
+   "en": "We're sure you'll agree that this is great value for money.",
+   "zh": "我们相信你会同意，这非常划算。"
+  },
+  {
+   "i": 4,
+   "en": "And when you join, the Club sends you a Starter Pack at no extra cost.",
+   "zh": "加入时，俱乐部还会免费寄给你一个入门包。"
+  }
+ ]
+}

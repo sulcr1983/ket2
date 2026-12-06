@@ -1,16 +1,18 @@
 # ket2 内容管线 · V1→V3 词池转换（S2.2 验证版）
 
+> **基础素材**：从 `ket` 复制的池/词库包/题库/课文/音频已盘点，见 [source/README.md](source/README.md)。大音频在本地，不进 Git。
+
 > 输入只读：`D:/test/ket/pool/lex/2026.12.5.json`；不修改 ket。
 > 输出：`content/pool/2026.12.5.1.json`、manifest、注册表、转换报告。
 
 ## 命令
 
 ```bash
-# 仅第一次：创建持久 eid/sid 注册表
-KET_V1_POOL=/path/to/ket/pool/lex/2026.12.5.json node content/scripts/convert-v1-pool.mjs --init
+# 仅第一次：创建持久 eid/sid 注册表（源池已复制在 content/source/）
+KET_V1_POOL=content/source/pool/lex/2026.12.5.json node content/scripts/convert-v1-pool.mjs --init
 
 # 后续重复转换（必须复用注册表；也可用 --input=...）
-KET_V1_POOL=/path/to/ket/pool/lex/2026.12.5.json node content/scripts/convert-v1-pool.mjs
+KET_V1_POOL=content/source/pool/lex/2026.12.5.json node content/scripts/convert-v1-pool.mjs
 ```
 
 ## 规则（D-025/D-026/D-054/D-058）

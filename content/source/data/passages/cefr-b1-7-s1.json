@@ -1,0 +1,39 @@
+{
+ "id": "cefr-b1-7-s1",
+ "title": "7 (B1)（1/6）",
+ "level": "B1",
+ "topic": "reference",
+ "words": 73,
+ "source": {
+  "name": "Cambridge English exams reading corpus (UniversalCEFR/cambridge_exams_en)",
+  "url": "https://huggingface.co/datasets/UniversalCEFR/cambridge_exams_en",
+  "license": "CC BY-NC-SA 4.0",
+  "attribution": "Xia, Kochmar & Briscoe (2016) Cambridge English Readability Dataset；上游版权归 Cambridge University Press & Assessment。个人自学自用，不对外分发。",
+  "adapted": "已切段改编（原长文按句界切为 60~90 词小段）",
+  "packId": "cefr-cambridge",
+  "exam": "B1 Preliminary (PET)",
+  "translation": "zh 为人工译文（14 篇官方样卷 + 334 篇开放语料，逐句翻译）"
+ },
+ "sentences": [
+  {
+   "i": 0,
+   "en": "Norwich Norwich, the capital of the part of Britain known as East Anglia, has existed as a place to live for more than two thousand years.",
+   "zh": "诺里奇：诺里奇是英国东盎格利亚地区的首府，作为居住地已有两千多年历史。"
+  },
+  {
+   "i": 1,
+   "en": "It began as a small village beside the River Wensum.",
+   "zh": "它最初只是温瑟姆河边的一个小村庄。"
+  },
+  {
+   "i": 2,
+   "en": "At the time of the Norman invasion in 1066 it had grown to become one of the largest towns in England.",
+   "zh": "1066 年诺曼人入侵时，它已发展成英格兰最大的城镇之一。"
+  },
+  {
+   "i": 3,
+   "en": "With two cathedrals and a mosque, Norwich has long been a popular centre for various religions.",
+   "zh": "诺里奇有两座大教堂和一座清真寺，长期以来是各种宗教的热门中心。"
+  }
+ ]
+}

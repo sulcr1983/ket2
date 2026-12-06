@@ -1,0 +1,39 @@
+{
+ "id": "cefr-b1-52-s2",
+ "title": "52 (B1)（2/6）",
+ "level": "B1",
+ "topic": "reference",
+ "words": 74,
+ "source": {
+  "name": "Cambridge English exams reading corpus (UniversalCEFR/cambridge_exams_en)",
+  "url": "https://huggingface.co/datasets/UniversalCEFR/cambridge_exams_en",
+  "license": "CC BY-NC-SA 4.0",
+  "attribution": "Xia, Kochmar & Briscoe (2016) Cambridge English Readability Dataset；上游版权归 Cambridge University Press & Assessment。个人自学自用，不对外分发。",
+  "adapted": "已切段改编（原长文按句界切为 60~90 词小段）",
+  "packId": "cefr-cambridge",
+  "exam": "B1 Preliminary (PET)",
+  "translation": "zh 为人工译文（14 篇官方样卷 + 334 篇开放语料，逐句翻译）"
+ },
+ "sentences": [
+  {
+   "i": 0,
+   "en": "We have three centres around the country where young people can meet other members and get involved in projects, and we intend to open new centres nationwide.",
+   "zh": "我们在全国有三个中心，年轻人可以在那里认识其他成员、参与项目，我们还打算在全国开设新中心。"
+  },
+  {
+   "i": 1,
+   "en": "Since our news agency started in 1994, when we were called Young News', over 2,500 young people have been members.",
+   "zh": "自 1994 年新闻社成立（当时叫“青年新闻”）以来，已有两千五百多名年轻人成为成员。"
+  },
+  {
+   "i": 2,
+   "en": "Sophie was one of them.",
+   "zh": "索菲就是其中之一。"
+  },
+  {
+   "i": 3,
+   "en": "She says: I first heard of Eight-eighteen when they interviewed me for an article about young people's opinions on hip hop music.",
+   "zh": "她说：“我第一次听说 Eight-eighteen，是他们为一篇关于年轻人对嘻哈音乐看法的文章采访我。"
+  }
+ ]
+}

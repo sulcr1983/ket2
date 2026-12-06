@@ -1,0 +1,34 @@
+{
+ "id": "cefr-a2-44-s2",
+ "title": "44 (A2)（2/2）",
+ "level": "A2",
+ "topic": "reference",
+ "words": 62,
+ "source": {
+  "name": "Cambridge English exams reading corpus (UniversalCEFR/cambridge_exams_en)",
+  "url": "https://huggingface.co/datasets/UniversalCEFR/cambridge_exams_en",
+  "license": "CC BY-NC-SA 4.0",
+  "attribution": "Xia, Kochmar & Briscoe (2016) Cambridge English Readability Dataset；上游版权归 Cambridge University Press & Assessment。个人自学自用，不对外分发。",
+  "adapted": "已切段改编（原长文按句界切为 60~90 词小段）",
+  "packId": "cefr-cambridge",
+  "exam": "A2 Key (KET)",
+  "translation": "zh 为人工译文（14 篇官方样卷 + 334 篇开放语料，逐句翻译）"
+ },
+ "sentences": [
+  {
+   "i": 0,
+   "en": "Some people in the villages became free to do other work, like making clothes, because the farmers could grow food for everyone.",
+   "zh": "村里有些人得以腾出手来做别的工作，比如做衣服，因为农民能为大家种粮食。"
+  },
+  {
+   "i": 1,
+   "en": "Unfortunately, farming was difficult when the weather was bad and then some people did not get enough food to eat.",
+   "zh": "不幸的是，天气不好时耕种很难，有些人就吃不饱。"
+  },
+  {
+   "i": 2,
+   "en": "Today, farmers can grow more food and it travels thousands of kilometres from where it is grown to our homes.",
+   "zh": "如今农民能种出更多粮食，粮食从产地运到我们家要走上千公里。"
+  }
+ ]
+}

@@ -1,0 +1,49 @@
+{
+ "id": "cefr-b1-19-s5",
+ "title": "19 (B1)（5/6）",
+ "level": "B1",
+ "topic": "reference",
+ "words": 78,
+ "source": {
+  "name": "Cambridge English exams reading corpus (UniversalCEFR/cambridge_exams_en)",
+  "url": "https://huggingface.co/datasets/UniversalCEFR/cambridge_exams_en",
+  "license": "CC BY-NC-SA 4.0",
+  "attribution": "Xia, Kochmar & Briscoe (2016) Cambridge English Readability Dataset；上游版权归 Cambridge University Press & Assessment。个人自学自用，不对外分发。",
+  "adapted": "已切段改编（原长文按句界切为 60~90 词小段）",
+  "packId": "cefr-cambridge",
+  "exam": "B1 Preliminary (PET)",
+  "translation": "zh 为人工译文（14 篇官方样卷 + 334 篇开放语料，逐句翻译）"
+ },
+ "sentences": [
+  {
+   "i": 0,
+   "en": "On Tuesdays in April, Erika Langmuir will explain how artists often 'tell a story' through their pictures.",
+   "zh": "四月的每周二，埃里卡·兰缪尔将讲解艺术家如何常通过画作“讲故事”。"
+  },
+  {
+   "i": 1,
+   "en": "Gallery restaurant improvements The Gallery is delighted to announce that an improved and expanded service is now available in the Gallery restaurant.",
+   "zh": "美术馆餐厅升级：美术馆很高兴地宣布，餐厅现已提供升级扩建后的服务。"
+  },
+  {
+   "i": 2,
+   "en": "With its new kitchens the restaurant offers a wide choice of hot and cold dishes at reasonable prices.",
+   "zh": "凭借新厨房，餐厅以合理价格供应多种冷热菜肴。"
+  },
+  {
+   "i": 3,
+   "en": "Information for visitors Free guided tours of the Gallery take place every day at.",
+   "zh": "参观者信息：美术馆每天上午"
+  },
+  {
+   "i": 4,
+   "en": "00 am and.",
+   "zh": "00 和下午"
+  },
+  {
+   "i": 5,
+   "en": "00 pm (except Sundays).",
+   "zh": "00 提供免费导览（周日除外）。"
+  }
+ ]
+}

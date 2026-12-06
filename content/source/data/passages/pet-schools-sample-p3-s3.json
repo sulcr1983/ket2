@@ -1,0 +1,49 @@
+{
+ "id": "pet-schools-sample-p3-s3",
+ "title": "Play to win — 16-year-old Harry Moore writes about his hobby, tennis（3/5）",
+ "level": "B1",
+ "topic": "mc",
+ "words": 84,
+ "source": {
+  "name": "Cambridge English B1 Preliminary for Schools 官方免费样题（2022 sample tests）",
+  "url": "https://www.cambridgeenglish.org/exams-and-tests/preliminary-for-schools/preparation/",
+  "license": "Cambridge 官网公开样题 — 个人自学自用",
+  "attribution": "试卷与音频版权归 Cambridge University Press & Assessment 所有；本包仅为家庭内部学习整理，不对外分发。",
+  "adapted": "已切段改编（原长文按句界切为 60~90 词小段）",
+  "packId": "pet-schools-sample",
+  "exam": "B1 Preliminary for Schools",
+  "translation": "zh 为人工译文（14 篇官方样卷）；其余段落为 Cloudflare M2M100 机器翻译，可人工修订"
+ },
+ "sentences": [
+  {
+   "i": 0,
+   "en": "But every time I attacked, the other player defended brilliantly.",
+   "zh": "但每次我进攻，对手都防守得极其出色。"
+  },
+  {
+   "i": 1,
+   "en": "I couldn't explain the result.",
+   "zh": "我解释不了这个结果。"
+  },
+  {
+   "i": 2,
+   "en": "After that, I decided to listen more carefully to my coach because he had lots of tips.",
+   "zh": "从那以后，我决定更认真地听教练的话，因为他有很多诀窍。"
+  },
+  {
+   "i": 3,
+   "en": "I realised that you need the right attitude to be a winner.",
+   "zh": "我意识到，想成为赢家，需要正确的心态。"
+  },
+  {
+   "i": 4,
+   "en": "On court I have a plan but sometimes the other guy will do something unexpected so I'll change it.",
+   "zh": "在场上我有计划，但有时对手会做出意料之外的举动，我就会调整。"
+  },
+  {
+   "i": 5,
+   "en": "If I lose a point, I do my best to forget it and find a way to win the next one.",
+   "zh": "如果我丢了一分，我会尽量忘掉它，想办法赢下下一分。"
+  }
+ ]
+}

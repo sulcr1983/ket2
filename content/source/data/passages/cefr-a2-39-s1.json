@@ -1,0 +1,54 @@
+{
+ "id": "cefr-a2-39-s1",
+ "title": "39 (A2)（1/2）",
+ "level": "A2",
+ "topic": "reference",
+ "words": 90,
+ "source": {
+  "name": "Cambridge English exams reading corpus (UniversalCEFR/cambridge_exams_en)",
+  "url": "https://huggingface.co/datasets/UniversalCEFR/cambridge_exams_en",
+  "license": "CC BY-NC-SA 4.0",
+  "attribution": "Xia, Kochmar & Briscoe (2016) Cambridge English Readability Dataset；上游版权归 Cambridge University Press & Assessment。个人自学自用，不对外分发。",
+  "adapted": "已切段改编（原长文按句界切为 60~90 词小段）",
+  "packId": "cefr-cambridge",
+  "exam": "A2 Key (KET)",
+  "translation": "zh 为人工译文（14 篇官方样卷 + 334 篇开放语料，逐句翻译）"
+ },
+ "sentences": [
+  {
+   "i": 0,
+   "en": "Dear Maria, It's good to be back home in my country but I still think about all the friends I made in our English class, especially you.",
+   "zh": "亲爱的玛丽亚：回到自己国家真好，但我还是常想起英语课上交的朋友，尤其是你。"
+  },
+  {
+   "i": 1,
+   "en": "I cried when I left England because my visit was too short.",
+   "zh": "离开英格兰时我哭了，因为这次待得太短。"
+  },
+  {
+   "i": 2,
+   "en": "I would like to return to England but next time I will stay in a different city.",
+   "zh": "我还想再去英格兰，但下次会换一座城市住。"
+  },
+  {
+   "i": 3,
+   "en": "I have started English classes again here.",
+   "zh": "我已经在这里重新开始上英语课了。"
+  },
+  {
+   "i": 4,
+   "en": "I learnt a lot of things in England but I know I need to study even harder.",
+   "zh": "我在英格兰学了很多，但我知道自己还得更用功。"
+  },
+  {
+   "i": 5,
+   "en": "How about you?",
+   "zh": "你呢？"
+  },
+  {
+   "i": 6,
+   "en": "Are you still looking for a job?",
+   "zh": "你还在找工作吗？"
+  }
+ ]
+}

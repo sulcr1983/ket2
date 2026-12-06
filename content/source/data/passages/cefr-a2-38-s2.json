@@ -1,0 +1,44 @@
+{
+ "id": "cefr-a2-38-s2",
+ "title": "38 (A2)（2/2）",
+ "level": "A2",
+ "topic": "reference",
+ "words": 39,
+ "source": {
+  "name": "Cambridge English exams reading corpus (UniversalCEFR/cambridge_exams_en)",
+  "url": "https://huggingface.co/datasets/UniversalCEFR/cambridge_exams_en",
+  "license": "CC BY-NC-SA 4.0",
+  "attribution": "Xia, Kochmar & Briscoe (2016) Cambridge English Readability Dataset；上游版权归 Cambridge University Press & Assessment。个人自学自用，不对外分发。",
+  "adapted": "已切段改编（原长文按句界切为 60~90 词小段）",
+  "packId": "cefr-cambridge",
+  "exam": "A2 Key (KET)",
+  "translation": "zh 为人工译文（14 篇官方样卷 + 334 篇开放语料，逐句翻译）"
+ },
+ "sentences": [
+  {
+   "i": 0,
+   "en": "They often lose these teeth, but soon get new ones.",
+   "zh": "它们经常掉牙，但很快会长出新牙。"
+  },
+  {
+   "i": 1,
+   "en": "Crocodiles are usually about.",
+   "zh": "鳄鱼通常大约"
+  },
+  {
+   "i": 2,
+   "en": "5 metres long, but some are much bigger.",
+   "zh": "5 米长，但有些要大得多。"
+  },
+  {
+   "i": 3,
+   "en": "Crocodiles live for a long time.",
+   "zh": "鳄鱼寿命很长。"
+  },
+  {
+   "i": 4,
+   "en": "The oldest one kept in a zoo was 66 years old.",
+   "zh": "动物园里养过最老的一条活到了 66 岁。"
+  }
+ ]
+}

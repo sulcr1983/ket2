@@ -1,0 +1,49 @@
+{
+ "id": "cefr-b1-15-s1",
+ "title": "15 (B1)（1/2）",
+ "level": "B1",
+ "topic": "reference",
+ "words": 73,
+ "source": {
+  "name": "Cambridge English exams reading corpus (UniversalCEFR/cambridge_exams_en)",
+  "url": "https://huggingface.co/datasets/UniversalCEFR/cambridge_exams_en",
+  "license": "CC BY-NC-SA 4.0",
+  "attribution": "Xia, Kochmar & Briscoe (2016) Cambridge English Readability Dataset；上游版权归 Cambridge University Press & Assessment。个人自学自用，不对外分发。",
+  "adapted": "已切段改编（原长文按句界切为 60~90 词小段）",
+  "packId": "cefr-cambridge",
+  "exam": "B1 Preliminary (PET)",
+  "translation": "zh 为人工译文（14 篇官方样卷 + 334 篇开放语料，逐句翻译）"
+ },
+ "sentences": [
+  {
+   "i": 0,
+   "en": "NEW OPPORTUNITIES WITH AN OPEN UNIVERSITY DEGREE Like any other university, the Open University can give you a degree.",
+   "zh": "开放大学学位带来的新机会：和其他大学一样，开放大学也能授予学位。"
+  },
+  {
+   "i": 1,
+   "en": "However, you don't have to stop working to study.",
+   "zh": "不过你不必停下工作去学习。"
+  },
+  {
+   "i": 2,
+   "en": "It can also open up a whole variety of interests.",
+   "zh": "它还能开启各种各样的兴趣。"
+  },
+  {
+   "i": 3,
+   "en": "If you have never studied before, you will enjoy the special, new pleasure of increasing your knowledge.",
+   "zh": "如果你以前没学过，你会享受增长知识带来的新奇快乐。"
+  },
+  {
+   "i": 4,
+   "en": "You will make friends of all kinds.",
+   "zh": "你会交到各种各样的朋友。"
+  },
+  {
+   "i": 5,
+   "en": "You may also find that your qualification provides new career opportunities.",
+   "zh": "你也可能发现，这个学历带来了新的职业机会。"
+  }
+ ]
+}

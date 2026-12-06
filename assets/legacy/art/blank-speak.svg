@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160" fill="none">
+<defs>
+  <linearGradient id="woodK" x1="0" y1="0" x2="1" y2="0">
+    <stop offset="0" stop-color="#2C8265"/><stop offset=".28" stop-color="#1C644E"/>
+    <stop offset=".72" stop-color="#0D3B2E"/><stop offset="1" stop-color="#08291F"/>
+  </linearGradient>
+  <linearGradient id="woodTopK" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#3D9D7B"/><stop offset="1" stop-color="#1C644E"/>
+  </linearGradient>
+  <linearGradient id="mintVK" x1="0" y1="0" x2="1" y2="0">
+    <stop offset="0" stop-color="#FFFFFF"/><stop offset=".18" stop-color="#A7E3C6"/>
+    <stop offset=".82" stop-color="#7EC9A5"/><stop offset="1" stop-color="#5FB08B"/>
+  </linearGradient>
+  <linearGradient id="creamVK" x1="0" y1="0" x2="1" y2="0">
+    <stop offset="0" stop-color="#FFFCF4"/><stop offset=".2" stop-color="#F0D6A4"/>
+    <stop offset=".85" stop-color="#D9B274"/><stop offset="1" stop-color="#C39B5B"/>
+  </linearGradient>
+  <linearGradient id="coralVK" x1="0" y1="0" x2="1" y2="0">
+    <stop offset="0" stop-color="#E8796A"/><stop offset=".6" stop-color="#C43E2C"/>
+    <stop offset="1" stop-color="#9A2A1C"/>
+  </linearGradient>
+  <radialGradient id="ambK" cx=".5" cy=".2" r=".85">
+    <stop offset="0" stop-color="#A7E3C6" stop-opacity=".14"/>
+    <stop offset="1" stop-color="#A7E3C6" stop-opacity="0"/>
+  </radialGradient>
+  <filter id="softK" x="-50%" y="-50%" width="200%" height="200%">
+    <feGaussianBlur stdDeviation="5"/>
+  </filter>
+  <filter id="soft2K" x="-50%" y="-50%" width="200%" height="200%">
+    <feGaussianBlur stdDeviation="2.2"/>
+  </filter></defs>
+
+  <circle cx="80" cy="72" r="74" fill="url(#ambK)"/>
+  <ellipse cx="80" cy="128" rx="44" ry="7" fill="#08291F" opacity="0.28" filter="url(#softK)"/>
+
+  <!-- 声波弧（由内到外渐淡） -->
+  <g stroke="#A7E3C6" fill="none" stroke-linecap="round">
+    <path d="M52 62a34 34 0 0 0 0 36" stroke-width="2.6" opacity=".85"/>
+    <path d="M44 54a46 46 0 0 0 0 52" stroke-width="2.2" opacity=".55"/>
+    <path d="M108 62a34 34 0 0 1 0 36" stroke-width="2.6" opacity=".85"/>
+    <path d="M116 54a46 46 0 0 1 0 52" stroke-width="2.2" opacity=".55"/>
+  </g>
+
+  <!-- 麦头：圆柱体积（左亮右暗） -->
+  <rect x="66" y="42" width="28" height="48" rx="14" fill="url(#mintVK)"/>
+  <rect x="66" y="42" width="28" height="48" rx="14" fill="none" stroke="#08291F" stroke-width="1.1" opacity=".22"/>
+  <rect x="70" y="48" width="5" height="34" rx="2.5" fill="#FFFFFF" opacity=".5"/>
+  <!-- 网罩横纹 -->
+  <g stroke="#0D3B2E" stroke-width=".9" opacity=".2">
+    <path d="M70 56h20"/><path d="M70 64h20"/><path d="M70 72h20"/><path d="M70 80h20"/>
+  </g>
+
+  <!-- 支架 + 底座 -->
+  <path d="M80 90v14" stroke="#0D3B2E" stroke-width="4" stroke-linecap="round"/>
+  <path d="M64 104h32" stroke="#0D3B2E" stroke-width="5" stroke-linecap="round"/>
+  <path d="M64 104h32" stroke="#2C8265" stroke-width="1.6" stroke-linecap="round" opacity=".5"/>
+
+  <!-- 朱红小点：录音指示 -->
+  <circle cx="80" cy="34" r="3.4" fill="#C43E2C"/>
+  <circle cx="78.8" cy="32.8" r="1.1" fill="#FFFFFF" opacity=".7"/>
+  
+</svg>

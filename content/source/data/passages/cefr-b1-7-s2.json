@@ -1,0 +1,34 @@
+{
+ "id": "cefr-b1-7-s2",
+ "title": "7 (B1)（2/6）",
+ "level": "B1",
+ "topic": "reference",
+ "words": 80,
+ "source": {
+  "name": "Cambridge English exams reading corpus (UniversalCEFR/cambridge_exams_en)",
+  "url": "https://huggingface.co/datasets/UniversalCEFR/cambridge_exams_en",
+  "license": "CC BY-NC-SA 4.0",
+  "attribution": "Xia, Kochmar & Briscoe (2016) Cambridge English Readability Dataset；上游版权归 Cambridge University Press & Assessment。个人自学自用，不对外分发。",
+  "adapted": "已切段改编（原长文按句界切为 60~90 词小段）",
+  "packId": "cefr-cambridge",
+  "exam": "B1 Preliminary (PET)",
+  "translation": "zh 为人工译文（14 篇官方样卷 + 334 篇开放语料，逐句翻译）"
+ },
+ "sentences": [
+  {
+   "i": 0,
+   "en": "The first cathedral was built in 1095 and has recently celebrated its 900th anniversary, while Norwich itself had a year of celebration in 1994 to mark the 800th anniversary of the city receiving a Royal Charter.",
+   "zh": "第一座大教堂建于 1095 年，最近刚庆祝了九百周年；而诺里奇本身在 1994 年举办了庆祝活动，纪念获得皇家特许状八百周年。"
+  },
+  {
+   "i": 1,
+   "en": "This allowed it to be called a city and to govern itself independently.",
+   "zh": "这使它得以称为“城市”，并独立自治。"
+  },
+  {
+   "i": 2,
+   "en": "Today, in comparison with places like London or Manchester, Norwich is quite small, with a population of around 150,000, but in the 16th century Norwich was the second city of England.",
+   "zh": "如今和伦敦、曼彻斯特等地相比，诺里奇相当小，人口约十五万，但在十六世纪，诺里奇是英格兰第二大城市。"
+  }
+ ]
+}

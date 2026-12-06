@@ -1,0 +1,39 @@
+{
+ "id": "cefr-b1-12-s2",
+ "title": "12 (B1)（2/2）",
+ "level": "B1",
+ "topic": "reference",
+ "words": 62,
+ "source": {
+  "name": "Cambridge English exams reading corpus (UniversalCEFR/cambridge_exams_en)",
+  "url": "https://huggingface.co/datasets/UniversalCEFR/cambridge_exams_en",
+  "license": "CC BY-NC-SA 4.0",
+  "attribution": "Xia, Kochmar & Briscoe (2016) Cambridge English Readability Dataset；上游版权归 Cambridge University Press & Assessment。个人自学自用，不对外分发。",
+  "adapted": "已切段改编（原长文按句界切为 60~90 词小段）",
+  "packId": "cefr-cambridge",
+  "exam": "B1 Preliminary (PET)",
+  "translation": "zh 为人工译文（14 篇官方样卷 + 334 篇开放语料，逐句翻译）"
+ },
+ "sentences": [
+  {
+   "i": 0,
+   "en": "They proved that it was possible to make films in which both adults and children could share the fun.",
+   "zh": "他们证明了可以拍出大人小孩都喜欢的电影。"
+  },
+  {
+   "i": 1,
+   "en": "However, not every cartoon film was successful.",
+   "zh": "不过并非每部动画都成功。"
+  },
+  {
+   "i": 2,
+   "en": "The Black Cauldron, for example, failed, mainly because it was too frightening for children and too childish for adults.",
+   "zh": "比如《黑神锅传奇》就失败了，主要是对孩子太吓人、对大人太幼稚。"
+  },
+  {
+   "i": 3,
+   "en": "Directors learnt from this mistake, and the film companies began to make large amounts of money again.",
+   "zh": "导演们从错误中学习，电影公司又开始赚大钱。"
+  }
+ ]
+}

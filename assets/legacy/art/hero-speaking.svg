@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 200" fill="none">
+  <!-- 口试 hero：麦克风 + 声波 + 对话气泡（320×200） -->
+  <defs>
+    <linearGradient id="spMic" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#43337A"/><stop offset="1" stop-color="#6B5BA8"/>
+    </linearGradient>
+    <radialGradient id="spGlow" cx="0.5" cy="0.3" r="0.62">
+      <stop offset="0" stop-color="#F0EDFB" stop-opacity=".95"/>
+      <stop offset="1" stop-color="#F0EDFB" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <!-- 声波弧线：左右各三圈 -->
+  <g stroke="#A79AE0" stroke-linecap="round" fill="none" opacity=".85">
+    <path d="M104 76 Q92 100 104 124" stroke-width="3"/>
+    <path d="M92 66 Q74 100 92 134" stroke-width="2.6" opacity=".7"/>
+    <path d="M80 56 Q56 100 80 144" stroke-width="2.2" opacity=".45"/>
+    <path d="M216 76 Q228 100 216 124" stroke-width="3"/>
+    <path d="M228 66 Q246 100 228 134" stroke-width="2.6" opacity=".7"/>
+    <path d="M240 56 Q264 100 240 144" stroke-width="2.2" opacity=".45"/>
+  </g>
+
+  <!-- 麦克风 -->
+  <g>
+    <ellipse cx="160" cy="180" rx="42" ry="7" fill="#04150F" opacity=".12"/>
+    <!-- 支架 -->
+    <path d="M160 146 L160 170" stroke="#4B3F7A" stroke-width="5" stroke-linecap="round"/>
+    <path d="M140 172 L180 172" stroke="#4B3F7A" stroke-width="5" stroke-linecap="round"/>
+    <!-- 拾音头 -->
+    <rect x="142" y="48" width="36" height="66" rx="18" fill="url(#spMic)"/>
+    <rect x="148" y="58" width="24" height="6" rx="3" fill="#FFFFFF" opacity=".28"/>
+    <rect x="148" y="70" width="24" height="6" rx="3" fill="#FFFFFF" opacity=".2"/>
+    <rect x="148" y="82" width="24" height="6" rx="3" fill="#FFFFFF" opacity=".14"/>
+    <!-- 环形托架 -->
+    <path d="M130 100 Q130 132 160 136 Q190 132 190 100" stroke="#6B5BA8" stroke-width="4" fill="none" stroke-linecap="round"/>
+  </g>
+
+  <!-- 对话气泡：左（考官提问）右（我的回答） -->
+  <g>
+    <rect x="196" y="34" width="88" height="38" rx="12" fill="#FFFFFF" stroke="#D9D2F0" stroke-width="1.6"/>
+    <path d="M212 72 L206 82 L222 72 Z" fill="#FFFFFF" stroke="#D9D2F0" stroke-width="1.6" stroke-linejoin="round"/>
+    <rect x="210" y="46" width="58" height="5" rx="2.5" fill="#B8AEE0"/>
+    <rect x="210" y="57" width="40" height="5" rx="2.5" fill="#DDD6F2"/>
+  </g>
+  <g>
+    <rect x="36" y="108" width="76" height="34" rx="11" fill="#A7E3C6"/>
+    <path d="M100 142 L108 150 L92 142 Z" fill="#A7E3C6"/>
+    <rect x="48" y="119" width="50" height="5" rx="2.5" fill="#14503E" opacity=".55"/>
+    <rect x="48" y="129" width="32" height="5" rx="2.5" fill="#14503E" opacity=".35"/>
+  </g>
+
+  <!-- 评分星 -->
+  <g fill="#F0C877">
+    <path d="M262 116 l3.4 8.6 9 0.7 -6.9 5.8 2.2 8.8 -7.7 -4.7 -7.7 4.7 2.2 -8.8 -6.9 -5.8 9 -0.7 Z"/>
+  </g>
+</svg>

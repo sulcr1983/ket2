@@ -1,0 +1,39 @@
+{
+ "id": "cefr-b1-26-s1",
+ "title": "26 (B1)（1/4）",
+ "level": "B1",
+ "topic": "reference",
+ "words": 69,
+ "source": {
+  "name": "Cambridge English exams reading corpus (UniversalCEFR/cambridge_exams_en)",
+  "url": "https://huggingface.co/datasets/UniversalCEFR/cambridge_exams_en",
+  "license": "CC BY-NC-SA 4.0",
+  "attribution": "Xia, Kochmar & Briscoe (2016) Cambridge English Readability Dataset；上游版权归 Cambridge University Press & Assessment。个人自学自用，不对外分发。",
+  "adapted": "已切段改编（原长文按句界切为 60~90 词小段）",
+  "packId": "cefr-cambridge",
+  "exam": "B1 Preliminary (PET)",
+  "translation": "zh 为人工译文（14 篇官方样卷 + 334 篇开放语料，逐句翻译）"
+ },
+ "sentences": [
+  {
+   "i": 0,
+   "en": "New TV Star Caroline Benson talks about her first TV role I never expected to spend some of my first year at university filming The Finnegans.",
+   "zh": "电视新星：卡罗琳·本森谈她的第一个电视角色　我从没想过大学第一年会有段时间在拍《芬尼根一家》。"
+  },
+  {
+   "i": 1,
+   "en": "I'd only ever acted at school, but I'd loved the book since I was eleven.",
+   "zh": "我以前只在学校演过戏，但从十一岁起就喜欢这本书。"
+  },
+  {
+   "i": 2,
+   "en": "My grandmother used to say I was just like Polly Finnegan and I always imagined myself playing her.",
+   "zh": "我奶奶常说我很像波莉·芬尼根，我也一直想象自己演她。"
+  },
+  {
+   "i": 3,
+   "en": "I'd taken a year off to go travelling before university.",
+   "zh": "上大学前我休学一年去旅行。"
+  }
+ ]
+}

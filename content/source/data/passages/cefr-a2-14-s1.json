@@ -1,0 +1,64 @@
+{
+ "id": "cefr-a2-14-s1",
+ "title": "14 (A2)（1/2）",
+ "level": "A2",
+ "topic": "reference",
+ "words": 85,
+ "source": {
+  "name": "Cambridge English exams reading corpus (UniversalCEFR/cambridge_exams_en)",
+  "url": "https://huggingface.co/datasets/UniversalCEFR/cambridge_exams_en",
+  "license": "CC BY-NC-SA 4.0",
+  "attribution": "Xia, Kochmar & Briscoe (2016) Cambridge English Readability Dataset；上游版权归 Cambridge University Press & Assessment。个人自学自用，不对外分发。",
+  "adapted": "已切段改编（原长文按句界切为 60~90 词小段）",
+  "packId": "cefr-cambridge",
+  "exam": "A2 Key (KET)",
+  "translation": "zh 为人工译文（14 篇官方样卷 + 334 篇开放语料，逐句翻译）"
+ },
+ "sentences": [
+  {
+   "i": 0,
+   "en": "BICYCLES The bicycle is a cheap and clean way to travel.",
+   "zh": "自行车：自行车是一种便宜又环保的出行方式。"
+  },
+  {
+   "i": 1,
+   "en": "The first bicycle was made about one hundred and fifty years ago.",
+   "zh": "第一辆自行车大约是一百五十年前造出来的。"
+  },
+  {
+   "i": 2,
+   "en": "At first bicycles were expensive.",
+   "zh": "起初自行车很贵。"
+  },
+  {
+   "i": 3,
+   "en": "Only rich people could buy one.",
+   "zh": "只有有钱人买得起。"
+  },
+  {
+   "i": 4,
+   "en": "These early bicycles looked very different from the ones we have today.",
+   "zh": "这些早期的自行车和今天的样子很不一样。"
+  },
+  {
+   "i": 5,
+   "en": "Later, when bicycles became cheaper, many people bought one.",
+   "zh": "后来自行车便宜了，很多人都买了一辆。"
+  },
+  {
+   "i": 6,
+   "en": "People started riding bicycles to work and in their free time.",
+   "zh": "人们开始骑自行车上班、也在空闲时骑。"
+  },
+  {
+   "i": 7,
+   "en": "Today, people use cars more than bicycles;",
+   "zh": "如今人们用汽车比自行车多；"
+  },
+  {
+   "i": 8,
+   "en": "cars are much faster and you don't get wet when it rains!",
+   "zh": "汽车快得多，下雨也不会淋湿！"
+  }
+ ]
+}

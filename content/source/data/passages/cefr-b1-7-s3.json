@@ -1,0 +1,29 @@
+{
+ "id": "cefr-b1-7-s3",
+ "title": "7 (B1)（3/6）",
+ "level": "B1",
+ "topic": "reference",
+ "words": 59,
+ "source": {
+  "name": "Cambridge English exams reading corpus (UniversalCEFR/cambridge_exams_en)",
+  "url": "https://huggingface.co/datasets/UniversalCEFR/cambridge_exams_en",
+  "license": "CC BY-NC-SA 4.0",
+  "attribution": "Xia, Kochmar & Briscoe (2016) Cambridge English Readability Dataset；上游版权归 Cambridge University Press & Assessment。个人自学自用，不对外分发。",
+  "adapted": "已切段改编（原长文按句界切为 60~90 词小段）",
+  "packId": "cefr-cambridge",
+  "exam": "B1 Preliminary (PET)",
+  "translation": "zh 为人工译文（14 篇官方样卷 + 334 篇开放语料，逐句翻译）"
+ },
+ "sentences": [
+  {
+   "i": 0,
+   "en": "It continued to grow for the next 300 years and got richer and richer, becoming famous for having as many churches as there are weeks in the year and as many pubs as there are days in the year.",
+   "zh": "此后三百年它继续发展，越来越富裕，以教堂数量之多（一年有多少周就有多少座）和酒馆之多（一年有多少天就有多少家）闻名。"
+  },
+  {
+   "i": 1,
+   "en": "Nowadays, there are far fewer churches and pubs, but in 1964 the University of East Anglia was built in Norwich.",
+   "zh": "如今教堂和酒馆少了很多，但 1964 年东盎格利亚大学在诺里奇建成。"
+  }
+ ]
+}

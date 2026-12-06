@@ -1,0 +1,39 @@
+{
+ "id": "cefr-b1-53-s2",
+ "title": "53 (B1)（2/4）",
+ "level": "B1",
+ "topic": "reference",
+ "words": 79,
+ "source": {
+  "name": "Cambridge English exams reading corpus (UniversalCEFR/cambridge_exams_en)",
+  "url": "https://huggingface.co/datasets/UniversalCEFR/cambridge_exams_en",
+  "license": "CC BY-NC-SA 4.0",
+  "attribution": "Xia, Kochmar & Briscoe (2016) Cambridge English Readability Dataset；上游版权归 Cambridge University Press & Assessment。个人自学自用，不对外分发。",
+  "adapted": "已切段改编（原长文按句界切为 60~90 词小段）",
+  "packId": "cefr-cambridge",
+  "exam": "B1 Preliminary (PET)",
+  "translation": "zh 为人工译文（14 篇官方样卷 + 334 篇开放语料，逐句翻译）"
+ },
+ "sentences": [
+  {
+   "i": 0,
+   "en": "For the first two weeks after I arrived, my mum stayed with me and when she left, I was a bit sad.",
+   "zh": "我到的头两周妈妈陪着我，她走后我有点难过。"
+  },
+  {
+   "i": 1,
+   "en": "In fact, I called home late at night once to speak to her because I felt a little lonely.",
+   "zh": "其实有天深夜我打电话回家找她说话，因为我有点孤单。"
+  },
+  {
+   "i": 2,
+   "en": "Compared with my ballet school in England, the classes in Russia are really hard, and I eat like an elephant to keep up my energy levels.",
+   "zh": "和我在英国的芭蕾学校相比，俄罗斯的课真的很苦，我像大象一样大吃来维持体力。"
+  },
+  {
+   "i": 3,
+   "en": "That makes me confident I can perform to the school's high standards.",
+   "zh": "这让我有信心能达到学校的高标准。"
+  }
+ ]
+}

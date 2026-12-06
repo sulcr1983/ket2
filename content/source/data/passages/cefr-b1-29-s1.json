@@ -1,0 +1,54 @@
+{
+ "id": "cefr-b1-29-s1",
+ "title": "29 (B1)（1/4）",
+ "level": "B1",
+ "topic": "reference",
+ "words": 90,
+ "source": {
+  "name": "Cambridge English exams reading corpus (UniversalCEFR/cambridge_exams_en)",
+  "url": "https://huggingface.co/datasets/UniversalCEFR/cambridge_exams_en",
+  "license": "CC BY-NC-SA 4.0",
+  "attribution": "Xia, Kochmar & Briscoe (2016) Cambridge English Readability Dataset；上游版权归 Cambridge University Press & Assessment。个人自学自用，不对外分发。",
+  "adapted": "已切段改编（原长文按句界切为 60~90 词小段）",
+  "packId": "cefr-cambridge",
+  "exam": "B1 Preliminary (PET)",
+  "translation": "zh 为人工译文（14 篇官方样卷 + 334 篇开放语料，逐句翻译）"
+ },
+ "sentences": [
+  {
+   "i": 0,
+   "en": "Maria Mutola In 1988, Maria Mutola was playing football as the only girl in an all-boys team in a local competition in Mozambique.",
+   "zh": "玛丽亚·穆托拉：1988 年，玛丽亚·穆托拉在莫桑比克一场本地比赛里踢球，是全男生队里唯一的女孩。"
+  },
+  {
+   "i": 1,
+   "en": "We won,' she said.",
+   "zh": "“我们赢了，”她说。"
+  },
+  {
+   "i": 2,
+   "en": "At first no one thought it was a problem that I was a girl.",
+   "zh": "起初没人觉得我是女孩有什么问题。"
+  },
+  {
+   "i": 3,
+   "en": "But then the team we beat complained.",
+   "zh": "可后来被我们打败的那支队伍提出了抱怨。"
+  },
+  {
+   "i": 4,
+   "en": "The story appeared in a local newspaper and Jose Craveirinha, who had encouraged other African athletes, learnt about Maria.",
+   "zh": "这件事登上了当地报纸，曾鼓励过其他非洲运动员的若泽·克拉韦里尼亚由此知道了玛丽亚。"
+  },
+  {
+   "i": 5,
+   "en": "He went to meet her and found her kicking a ball around outside the football club.",
+   "zh": "他去见她，发现她正在足球俱乐部外面踢球。"
+  },
+  {
+   "i": 6,
+   "en": "He realised immediately that she was fast.",
+   "zh": "他立刻意识到她跑得很快。"
+  }
+ ]
+}

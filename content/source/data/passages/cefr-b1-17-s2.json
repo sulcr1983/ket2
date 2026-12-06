@@ -1,0 +1,39 @@
+{
+ "id": "cefr-b1-17-s2",
+ "title": "17 (B1)（2/3）",
+ "level": "B1",
+ "topic": "reference",
+ "words": 76,
+ "source": {
+  "name": "Cambridge English exams reading corpus (UniversalCEFR/cambridge_exams_en)",
+  "url": "https://huggingface.co/datasets/UniversalCEFR/cambridge_exams_en",
+  "license": "CC BY-NC-SA 4.0",
+  "attribution": "Xia, Kochmar & Briscoe (2016) Cambridge English Readability Dataset；上游版权归 Cambridge University Press & Assessment。个人自学自用，不对外分发。",
+  "adapted": "已切段改编（原长文按句界切为 60~90 词小段）",
+  "packId": "cefr-cambridge",
+  "exam": "B1 Preliminary (PET)",
+  "translation": "zh 为人工译文（14 篇官方样卷 + 334 篇开放语料，逐句翻译）"
+ },
+ "sentences": [
+  {
+   "i": 0,
+   "en": "One of the great things about Atlantic College students is that they come from many different social backgrounds and countries.",
+   "zh": "大西洋学院学生的一大优点是，他们来自许多不同的社会背景和国家。"
+  },
+  {
+   "i": 1,
+   "en": "As few can afford the fees of PS20,000 over two years, grants are available.",
+   "zh": "很少有人付得起两年两万英镑的学费，因此有助学金。"
+  },
+  {
+   "i": 2,
+   "en": "A quarter of the students are British, and many of those can only attend because they receive government help.",
+   "zh": "四分之一的学生是英国人，其中许多人只有靠政府资助才能来读。"
+  },
+  {
+   "i": 3,
+   "en": "I really admire the college for trying to encourage international understanding among young people\", as Barbara Molenkamp, a student from the Netherlands, said.",
+   "zh": "来自荷兰的学生芭芭拉·莫伦坎普说：“我很钦佩这所学院努力在年轻人中促进国际理解。”"
+  }
+ ]
+}

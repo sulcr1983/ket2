@@ -1,0 +1,29 @@
+{
+ "id": "cefr-b1-22-s5",
+ "title": "22 (B1)（5/5）",
+ "level": "B1",
+ "topic": "reference",
+ "words": 51,
+ "source": {
+  "name": "Cambridge English exams reading corpus (UniversalCEFR/cambridge_exams_en)",
+  "url": "https://huggingface.co/datasets/UniversalCEFR/cambridge_exams_en",
+  "license": "CC BY-NC-SA 4.0",
+  "attribution": "Xia, Kochmar & Briscoe (2016) Cambridge English Readability Dataset；上游版权归 Cambridge University Press & Assessment。个人自学自用，不对外分发。",
+  "adapted": "已切段改编（原长文按句界切为 60~90 词小段）",
+  "packId": "cefr-cambridge",
+  "exam": "B1 Preliminary (PET)",
+  "translation": "zh 为人工译文（14 篇官方样卷 + 334 篇开放语料，逐句翻译）"
+ },
+ "sentences": [
+  {
+   "i": 0,
+   "en": "If you have tapes or CDs, please try to keep the noise level down to a minimum, especially between the hours of 11pm and 8am.",
+   "zh": "如果你有磁带或 CD，请尽量把音量降到最低，尤其是晚上 11 点到早上 8 点之间。"
+  },
+  {
+   "i": 1,
+   "en": "Guests are advised to use taxis to get to the hotel if they arrive by train because we are some distance from the main railway station.",
+   "zh": "如果客人坐火车来，建议打车到酒店，因为我们离主火车站有些距离。"
+  }
+ ]
+}

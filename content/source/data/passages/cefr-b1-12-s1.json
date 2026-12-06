@@ -1,0 +1,44 @@
+{
+ "id": "cefr-b1-12-s1",
+ "title": "12 (B1)（1/2）",
+ "level": "B1",
+ "topic": "reference",
+ "words": 72,
+ "source": {
+  "name": "Cambridge English exams reading corpus (UniversalCEFR/cambridge_exams_en)",
+  "url": "https://huggingface.co/datasets/UniversalCEFR/cambridge_exams_en",
+  "license": "CC BY-NC-SA 4.0",
+  "attribution": "Xia, Kochmar & Briscoe (2016) Cambridge English Readability Dataset；上游版权归 Cambridge University Press & Assessment。个人自学自用，不对外分发。",
+  "adapted": "已切段改编（原长文按句界切为 60~90 词小段）",
+  "packId": "cefr-cambridge",
+  "exam": "B1 Preliminary (PET)",
+  "translation": "zh 为人工译文（14 篇官方样卷 + 334 篇开放语料，逐句翻译）"
+ },
+ "sentences": [
+  {
+   "i": 0,
+   "en": "CARTOON FILMS Cartoon films have very few limits.",
+   "zh": "动画电影：动画电影几乎没有限制。"
+  },
+  {
+   "i": 1,
+   "en": "If you can draw something, you can make it move on the cinema screen.",
+   "zh": "只要你能画出来，就能让它在银幕上动起来。"
+  },
+  {
+   "i": 2,
+   "en": "The use of new ideas and advanced computer programs means that cartoons are becoming exciting again for people of all ages.",
+   "zh": "新创意和先进电脑程序的运用，意味着动画对各年龄段的观众又变得激动人心了。"
+  },
+  {
+   "i": 3,
+   "en": "By the end of the 1970s, the cinema world had decided that cartoons were only for children.",
+   "zh": "到 1970 年代末，电影界已认定动画只给孩子看。"
+  },
+  {
+   "i": 4,
+   "en": "But soon afterwards, one or two directors had some original new ideas.",
+   "zh": "但不久之后，一两位导演有了原创的新想法。"
+  }
+ ]
+}

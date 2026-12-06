@@ -1,0 +1,49 @@
+{
+ "id": "cefr-a2-4-s2",
+ "title": "4 (A2)（2/3）",
+ "level": "A2",
+ "topic": "reference",
+ "words": 85,
+ "source": {
+  "name": "Cambridge English exams reading corpus (UniversalCEFR/cambridge_exams_en)",
+  "url": "https://huggingface.co/datasets/UniversalCEFR/cambridge_exams_en",
+  "license": "CC BY-NC-SA 4.0",
+  "attribution": "Xia, Kochmar & Briscoe (2016) Cambridge English Readability Dataset；上游版权归 Cambridge University Press & Assessment。个人自学自用，不对外分发。",
+  "adapted": "已切段改编（原长文按句界切为 60~90 词小段）",
+  "packId": "cefr-cambridge",
+  "exam": "A2 Key (KET)",
+  "translation": "zh 为人工译文（14 篇官方样卷 + 334 篇开放语料，逐句翻译）"
+ },
+ "sentences": [
+  {
+   "i": 0,
+   "en": "In 1750, Henry Fielding started to pay a group of people to stop thieves.",
+   "zh": "1750 年，亨利·菲尔丁开始雇一批人抓小偷。"
+  },
+  {
+   "i": 1,
+   "en": "They were like policemen and were called Bow Street Runners' because they worked near Bow Street.",
+   "zh": "他们很像警察，因为工作地点在弓街附近，被称为“弓街跑探”。"
+  },
+  {
+   "i": 2,
+   "en": "Fifty years later, there were 120 Bow Street Runners, but London had become very big and needed more policemen.",
+   "zh": "五十年后，弓街跑探有一百二十人，但伦敦已经变得很大，需要更多警察。"
+  },
+  {
+   "i": 3,
+   "en": "So, in 1829, the first Metropolitan (or London) Police Force was started with 3000 officers.",
+   "zh": "于是 1829 年，第一支大都会（伦敦）警察队伍成立，有三千名警员。"
+  },
+  {
+   "i": 4,
+   "en": "Most of the men worked on foot, but a few rode horses.",
+   "zh": "大多数人步行执勤，少数人骑马。"
+  },
+  {
+   "i": 5,
+   "en": "Until 1920 all the police in London were men.",
+   "zh": "直到 1920 年，伦敦的警察全是男性。"
+  }
+ ]
+}

@@ -1,0 +1,44 @@
+{
+ "id": "pet-schools-sample-p3-s2",
+ "title": "Play to win — 16-year-old Harry Moore writes about his hobby, tennis（2/5）",
+ "level": "B1",
+ "topic": "mc",
+ "words": 81,
+ "source": {
+  "name": "Cambridge English B1 Preliminary for Schools 官方免费样题（2022 sample tests）",
+  "url": "https://www.cambridgeenglish.org/exams-and-tests/preliminary-for-schools/preparation/",
+  "license": "Cambridge 官网公开样题 — 个人自学自用",
+  "attribution": "试卷与音频版权归 Cambridge University Press & Assessment 所有；本包仅为家庭内部学习整理，不对外分发。",
+  "adapted": "已切段改编（原长文按句界切为 60~90 词小段）",
+  "packId": "pet-schools-sample",
+  "exam": "B1 Preliminary for Schools",
+  "translation": "zh 为人工译文（14 篇官方样卷）；其余段落为 Cloudflare M2M100 机器翻译，可人工修订"
+ },
+ "sentences": [
+  {
+   "i": 0,
+   "en": "Later, I joined the club's junior coaching group and eventually took part in my first proper contest, confident that my team would do well.",
+   "zh": "后来我加入了俱乐部的少年训练组，最终参加了第一次正式比赛，信心满满地以为我们队会打得很好。"
+  },
+  {
+   "i": 1,
+   "en": "We won, which was fantastic, but I wasn't so successful.",
+   "zh": "我们赢了，那太棒了，但我自己打得并不好。"
+  },
+  {
+   "i": 2,
+   "en": "I didn't even want to be in the team photo because I didn't feel I deserved to be.",
+   "zh": "我甚至不想出现在全队合影里，因为我觉得自己不配。"
+  },
+  {
+   "i": 3,
+   "en": "When my coach asked what happened in my final match, I didn't know what to say.",
+   "zh": "教练问我最后一场比赛怎么了，我不知道该说什么。"
+  },
+  {
+   "i": 4,
+   "en": "I couldn't believe I'd lost - I knew I was the better player.",
+   "zh": "我不敢相信自己输了——我知道自己是更强的那个。"
+  }
+ ]
+}

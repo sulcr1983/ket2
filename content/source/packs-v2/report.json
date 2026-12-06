@@ -1,0 +1,47 @@
+{
+  "at": "2026-12-05T15:25:28.694Z",
+  "pool": {
+    "id": "lex",
+    "ver": "2026.12.5",
+    "sha256": "a21593e589a0a8221ed04310a0d7771a53f8ba15be95f2f0da6eac80f25fca51",
+    "count": 23978
+  },
+  "packs": [
+    {
+      "id": "ket-core",
+      "v1Bytes": 67005,
+      "v2Bytes": 1254,
+      "ratio": 0.01871502126706962,
+      "count": 82,
+      "overrides": 0,
+      "sha": "753ad4ef880d2a7191275fd4311bea26b543469300451c463c80d02eb3584e0b"
+    },
+    {
+      "id": "ket-1500",
+      "v1Bytes": 1191586,
+      "v2Bytes": 70034,
+      "ratio": 0.05877376874182812,
+      "count": 1711,
+      "overrides": 1579,
+      "sha": "d97107e1f11d0ebd7bc0d26977e9775328cf6bbaf2078e9910ca8972d8fd5764"
+    },
+    {
+      "id": "ket-topic-all",
+      "v1Bytes": 184280,
+      "v2Bytes": 26442,
+      "ratio": 0.1434881701758194,
+      "count": 372,
+      "overrides": 372,
+      "sha": "ecdccb4471794cd6a8d8597123ae6232ccfccd96a399f76a097c6af715baf79b"
+    },
+    {
+      "id": "sight-preschool",
+      "v1Bytes": 64194,
+      "v2Bytes": 3845,
+      "ratio": 0.05989656354176403,
+      "count": 92,
+      "overrides": 84,
+      "sha": "c875d54e66784f917cc5e1c79fde80aa1a1cc9d9316c842d3652cf3a0fcad5e5"
+    }
+  ]
+}

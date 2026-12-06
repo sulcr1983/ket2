@@ -1,0 +1,39 @@
+{
+ "id": "cefr-b1-51-s2",
+ "title": "51 (B1)（2/2）",
+ "level": "B1",
+ "topic": "reference",
+ "words": 64,
+ "source": {
+  "name": "Cambridge English exams reading corpus (UniversalCEFR/cambridge_exams_en)",
+  "url": "https://huggingface.co/datasets/UniversalCEFR/cambridge_exams_en",
+  "license": "CC BY-NC-SA 4.0",
+  "attribution": "Xia, Kochmar & Briscoe (2016) Cambridge English Readability Dataset；上游版权归 Cambridge University Press & Assessment。个人自学自用，不对外分发。",
+  "adapted": "已切段改编（原长文按句界切为 60~90 词小段）",
+  "packId": "cefr-cambridge",
+  "exam": "B1 Preliminary (PET)",
+  "translation": "zh 为人工译文（14 篇官方样卷 + 334 篇开放语料，逐句翻译）"
+ },
+ "sentences": [
+  {
+   "i": 0,
+   "en": "Over 135,000 different types of plant are grown here.",
+   "zh": "这里种植着十三万五千多种植物。"
+  },
+  {
+   "i": 1,
+   "en": "However cold the weather is outside, computer-controlled electric heaters keep the plants at the right temperature.",
+   "zh": "无论外面多冷，电脑控制的电加热器都把植物保持在合适的温度。"
+  },
+  {
+   "i": 2,
+   "en": "In the Rainforest Zone, the atmosphere is always damp because of a huge waterfall.",
+   "zh": "在雨林区，因为有一道巨大的瀑布，空气总是潮湿的。"
+  },
+  {
+   "i": 3,
+   "en": "Another zone reproduces the environment of the Mediterranean, California and South Africa, and there are plans to build a desert zone in the near future.",
+   "zh": "另一个穹顶再现了地中海、加利福尼亚和南非的环境，还计划在不久的将来建一个沙漠区。"
+  }
+ ]
+}

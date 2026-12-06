@@ -1,0 +1,44 @@
+{
+ "id": "cefr-b1-40-s4",
+ "title": "40 (B1)（4/6）",
+ "level": "B1",
+ "topic": "reference",
+ "words": 89,
+ "source": {
+  "name": "Cambridge English exams reading corpus (UniversalCEFR/cambridge_exams_en)",
+  "url": "https://huggingface.co/datasets/UniversalCEFR/cambridge_exams_en",
+  "license": "CC BY-NC-SA 4.0",
+  "attribution": "Xia, Kochmar & Briscoe (2016) Cambridge English Readability Dataset；上游版权归 Cambridge University Press & Assessment。个人自学自用，不对外分发。",
+  "adapted": "已切段改编（原长文按句界切为 60~90 词小段）",
+  "packId": "cefr-cambridge",
+  "exam": "B1 Preliminary (PET)",
+  "translation": "zh 为人工译文（14 篇官方样卷 + 334 篇开放语料，逐句翻译）"
+ },
+ "sentences": [
+  {
+   "i": 0,
+   "en": "The disease could be cured, but, unfortunately, the closest medicine that could be found was in Anchorage, right on the other side of Alaska.",
+   "zh": "这种病可以治，但不幸的是，最近的药在安克雷奇，正好在阿拉斯加的另一头。"
+  },
+  {
+   "i": 1,
+   "en": "Aeroplanes were still quite new, so no-one knew if they could fly in such cold weather.",
+   "zh": "飞机当时还很新，没人知道它们能否在这种严寒中飞行。"
+  },
+  {
+   "i": 2,
+   "en": "Also, Carl Eielson, the only pilot considered skilled enough to manage the flight, was away on a trip at the time.",
+   "zh": "而且唯一被认为技术够格完成这次飞行的飞行员卡尔·艾尔森当时出差在外。"
+  },
+  {
+   "i": 3,
+   "en": "It was therefore agreed that the medicine would be transported using teams of dogs instead.",
+   "zh": "因此大家商定改用狗队运送药品。"
+  },
+  {
+   "i": 4,
+   "en": "The trip covered over 1,000 kilometres, most of it along the Iditarod Trail.",
+   "zh": "行程超过一千公里，大部分沿艾迪塔罗德小道。"
+  }
+ ]
+}

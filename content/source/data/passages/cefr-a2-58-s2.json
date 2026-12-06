@@ -1,0 +1,54 @@
+{
+ "id": "cefr-a2-58-s2",
+ "title": "58 (A2)（2/3）",
+ "level": "A2",
+ "topic": "reference",
+ "words": 85,
+ "source": {
+  "name": "Cambridge English exams reading corpus (UniversalCEFR/cambridge_exams_en)",
+  "url": "https://huggingface.co/datasets/UniversalCEFR/cambridge_exams_en",
+  "license": "CC BY-NC-SA 4.0",
+  "attribution": "Xia, Kochmar & Briscoe (2016) Cambridge English Readability Dataset；上游版权归 Cambridge University Press & Assessment。个人自学自用，不对外分发。",
+  "adapted": "已切段改编（原长文按句界切为 60~90 词小段）",
+  "packId": "cefr-cambridge",
+  "exam": "A2 Key (KET)",
+  "translation": "zh 为人工译文（14 篇官方样卷 + 334 篇开放语料，逐句翻译）"
+ },
+ "sentences": [
+  {
+   "i": 0,
+   "en": "Bollywood films tell romantic love stories, and singing and dancing are an important part of every film.",
+   "zh": "宝莱坞电影讲浪漫的爱情故事，歌舞是每部片子的重要部分。"
+  },
+  {
+   "i": 1,
+   "en": "Indian films are also enjoyed outside India.",
+   "zh": "印度电影在印度之外也很受欢迎。"
+  },
+  {
+   "i": 2,
+   "en": "Last year, Bollywood made over $500 million by selling its films to other countries.",
+   "zh": "去年宝莱坞把影片卖到其他国家，赚了五亿多美元。"
+  },
+  {
+   "i": 3,
+   "en": "Indian actors make more films each year than American actors in Hollywood, but they are not paid as much.",
+   "zh": "印度演员每年拍的片子比好莱坞的美国演员多，但片酬没那么高。"
+  },
+  {
+   "i": 4,
+   "en": "This is why most Bollywood films only cost about $2 million to make.",
+   "zh": "所以大多数宝莱坞电影的制作成本只有两百万美元左右。"
+  },
+  {
+   "i": 5,
+   "en": "A Hollywood film is never made for under $5 million.",
+   "zh": "好莱坞电影从没有低于五百万美元制作的。"
+  },
+  {
+   "i": 6,
+   "en": "Most Bollywood actors are young.",
+   "zh": "大多数宝莱坞演员都很年轻。"
+  }
+ ]
+}

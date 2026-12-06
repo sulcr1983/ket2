@@ -1,0 +1,69 @@
+{
+ "id": "cefr-a2-45-s1",
+ "title": "45 (A2)（1/2）",
+ "level": "A2",
+ "topic": "reference",
+ "words": 81,
+ "source": {
+  "name": "Cambridge English exams reading corpus (UniversalCEFR/cambridge_exams_en)",
+  "url": "https://huggingface.co/datasets/UniversalCEFR/cambridge_exams_en",
+  "license": "CC BY-NC-SA 4.0",
+  "attribution": "Xia, Kochmar & Briscoe (2016) Cambridge English Readability Dataset；上游版权归 Cambridge University Press & Assessment。个人自学自用，不对外分发。",
+  "adapted": "已切段改编（原长文按句界切为 60~90 词小段）",
+  "packId": "cefr-cambridge",
+  "exam": "A2 Key (KET)",
+  "translation": "zh 为人工译文（14 篇官方样卷 + 334 篇开放语料，逐句翻译）"
+ },
+ "sentences": [
+  {
+   "i": 0,
+   "en": "23 Oak Avenue Manchester Dear Sir or Madam, I would like a room at your hotel for three nights from September 15th to 17th.",
+   "zh": "曼彻斯特橡树大道 23 号　尊敬的先生/女士：我想在你们酒店订一间房，从 9 月 15 日住到 17 日，共三晚。"
+  },
+  {
+   "i": 1,
+   "en": "I'd like a single room with a shower.",
+   "zh": "我想要一间带淋浴的单人房。"
+  },
+  {
+   "i": 2,
+   "en": "I also need a telephone in my room.",
+   "zh": "房间里还需要一部电话。"
+  },
+  {
+   "i": 3,
+   "en": "Please can I have a quiet room on the ground floor?",
+   "zh": "能给我一间一楼的安静房间吗？"
+  },
+  {
+   "i": 4,
+   "en": "I am going to drive to the hotel.",
+   "zh": "我会开车去酒店。"
+  },
+  {
+   "i": 5,
+   "en": "Is there a hotel car park?",
+   "zh": "酒店有停车场吗？"
+  },
+  {
+   "i": 6,
+   "en": "I will arrive at about.",
+   "zh": "我大约"
+  },
+  {
+   "i": 7,
+   "en": "30.",
+   "zh": "30"
+  },
+  {
+   "i": 8,
+   "en": "m.",
+   "zh": "分"
+  },
+  {
+   "i": 9,
+   "en": "What time does the restaurant close in the evening?",
+   "zh": "到。餐厅晚上几点关门？"
+  }
+ ]
+}

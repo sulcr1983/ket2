@@ -1,0 +1,49 @@
+{
+ "id": "cefr-b1-32-s1",
+ "title": "32 (B1)（1/4）",
+ "level": "B1",
+ "topic": "reference",
+ "words": 74,
+ "source": {
+  "name": "Cambridge English exams reading corpus (UniversalCEFR/cambridge_exams_en)",
+  "url": "https://huggingface.co/datasets/UniversalCEFR/cambridge_exams_en",
+  "license": "CC BY-NC-SA 4.0",
+  "attribution": "Xia, Kochmar & Briscoe (2016) Cambridge English Readability Dataset；上游版权归 Cambridge University Press & Assessment。个人自学自用，不对外分发。",
+  "adapted": "已切段改编（原长文按句界切为 60~90 词小段）",
+  "packId": "cefr-cambridge",
+  "exam": "B1 Preliminary (PET)",
+  "translation": "zh 为人工译文（14 篇官方样卷 + 334 篇开放语料，逐句翻译）"
+ },
+ "sentences": [
+  {
+   "i": 0,
+   "en": "Gareth Ellis Gareth Ellis, 13, is the youngest son of Alan, an engineer, and Kath, a nursery teacher.",
+   "zh": "加雷思·埃利斯：13 岁的加雷思·埃利斯是工程师艾伦和幼儿园老师凯丝的小儿子。"
+  },
+  {
+   "i": 1,
+   "en": "His older brothers work in banking and computers, but Gareth's dream was always to become a clown.",
+   "zh": "他的哥哥们从事银行和计算机工作，但加雷思的梦想一直是当小丑。"
+  },
+  {
+   "i": 2,
+   "en": "Three years ago, Alan, Kath and Gareth joined the circus.",
+   "zh": "三年前，艾伦、凯丝和加雷思加入了马戏团。"
+  },
+  {
+   "i": 3,
+   "en": "People laugh when we tell them,' says Kath.",
+   "zh": "“我们告诉别人时，他们都笑，”凯丝说。"
+  },
+  {
+   "i": 4,
+   "en": "But it's true.",
+   "zh": "“但这是真的。"
+  },
+  {
+   "i": 5,
+   "en": "Gareth has wanted to be a clown since we took him to the circus when he was three.",
+   "zh": "加雷思三岁时我们带他去看马戏，从那以后他就想当小丑。”"
+  }
+ ]
+}

@@ -1,0 +1,49 @@
+{
+ "id": "cefr-a2-7-s1",
+ "title": "7 (A2)（1/3）",
+ "level": "A2",
+ "topic": "reference",
+ "words": 86,
+ "source": {
+  "name": "Cambridge English exams reading corpus (UniversalCEFR/cambridge_exams_en)",
+  "url": "https://huggingface.co/datasets/UniversalCEFR/cambridge_exams_en",
+  "license": "CC BY-NC-SA 4.0",
+  "attribution": "Xia, Kochmar & Briscoe (2016) Cambridge English Readability Dataset；上游版权归 Cambridge University Press & Assessment。个人自学自用，不对外分发。",
+  "adapted": "已切段改编（原长文按句界切为 60~90 词小段）",
+  "packId": "cefr-cambridge",
+  "exam": "A2 Key (KET)",
+  "translation": "zh 为人工译文（14 篇官方样卷 + 334 篇开放语料，逐句翻译）"
+ },
+ "sentences": [
+  {
+   "i": 0,
+   "en": "Visit the Edinburgh Festival!",
+   "zh": "来爱丁堡艺术节吧！"
+  },
+  {
+   "i": 1,
+   "en": "Every year, thousands of people come to Edinburgh, the capital city of Scotland, to be part of the Edinburgh Festival.",
+   "zh": "每年都有成千上万的人来到苏格兰首府爱丁堡，参加爱丁堡艺术节。"
+  },
+  {
+   "i": 2,
+   "en": "For three weeks every August and September the city is filled with actors and artists from all over the world.",
+   "zh": "每年八九月间的三个星期里，这座城市挤满了来自世界各地的演员和艺术家。"
+  },
+  {
+   "i": 3,
+   "en": "They come to Edinburgh for the biggest arts festival in Britain.",
+   "zh": "他们来参加英国最大的艺术节。"
+  },
+  {
+   "i": 4,
+   "en": "During this time the streets of the city are alive with music and dance from early morning until late at night.",
+   "zh": "这段时间，从清晨到深夜，街头充满音乐和舞蹈。"
+  },
+  {
+   "i": 5,
+   "en": "You can even see artists painting pictures on the streets.",
+   "zh": "你甚至能看到艺术家在街上作画。"
+  }
+ ]
+}

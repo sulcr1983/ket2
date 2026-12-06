@@ -1,0 +1,34 @@
+{
+ "id": "cefr-a2-16-s3",
+ "title": "16 (A2)（3/3）",
+ "level": "A2",
+ "topic": "reference",
+ "words": 44,
+ "source": {
+  "name": "Cambridge English exams reading corpus (UniversalCEFR/cambridge_exams_en)",
+  "url": "https://huggingface.co/datasets/UniversalCEFR/cambridge_exams_en",
+  "license": "CC BY-NC-SA 4.0",
+  "attribution": "Xia, Kochmar & Briscoe (2016) Cambridge English Readability Dataset；上游版权归 Cambridge University Press & Assessment。个人自学自用，不对外分发。",
+  "adapted": "已切段改编（原长文按句界切为 60~90 词小段）",
+  "packId": "cefr-cambridge",
+  "exam": "A2 Key (KET)",
+  "translation": "zh 为人工译文（14 篇官方样卷 + 334 篇开放语料，逐句翻译）"
+ },
+ "sentences": [
+  {
+   "i": 0,
+   "en": "After two years, her business was very large and her parents were very pleased with her.",
+   "zh": "两年后，她的生意已经做得很大，父母也为她感到高兴。"
+  },
+  {
+   "i": 1,
+   "en": "She made all kinds of food which she sold to shops and supermarkets.",
+   "zh": "她做各种各样的食品，卖给商店和超市。"
+  },
+  {
+   "i": 2,
+   "en": "She was so busy that she had to get some people to work for her.",
+   "zh": "她忙不过来，只好请人来帮忙。"
+  }
+ ]
+}

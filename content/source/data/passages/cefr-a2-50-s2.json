@@ -1,0 +1,29 @@
+{
+ "id": "cefr-a2-50-s2",
+ "title": "50 (A2)（2/2）",
+ "level": "A2",
+ "topic": "reference",
+ "words": 34,
+ "source": {
+  "name": "Cambridge English exams reading corpus (UniversalCEFR/cambridge_exams_en)",
+  "url": "https://huggingface.co/datasets/UniversalCEFR/cambridge_exams_en",
+  "license": "CC BY-NC-SA 4.0",
+  "attribution": "Xia, Kochmar & Briscoe (2016) Cambridge English Readability Dataset；上游版权归 Cambridge University Press & Assessment。个人自学自用，不对外分发。",
+  "adapted": "已切段改编（原长文按句界切为 60~90 词小段）",
+  "packId": "cefr-cambridge",
+  "exam": "A2 Key (KET)",
+  "translation": "zh 为人工译文（14 篇官方样卷 + 334 篇开放语料，逐句翻译）"
+ },
+ "sentences": [
+  {
+   "i": 0,
+   "en": "They are very noisy, but they are clever birds and it is easy to teach them to talk.",
+   "zh": "它们很吵，但很聪明，教它们说话很容易。"
+  },
+  {
+   "i": 1,
+   "en": "Some zoos have parrot shows, where you can see the birds doing things they have learned.",
+   "zh": "有些动物园有鹦鹉表演，可以看到它们做学过的动作。"
+  }
+ ]
+}

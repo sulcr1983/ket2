@@ -1,0 +1,34 @@
+{
+ "id": "cefr-b1-1-s4",
+ "title": "1 (B1)（4/4）",
+ "level": "B1",
+ "topic": "reference",
+ "words": 40,
+ "source": {
+  "name": "Cambridge English exams reading corpus (UniversalCEFR/cambridge_exams_en)",
+  "url": "https://huggingface.co/datasets/UniversalCEFR/cambridge_exams_en",
+  "license": "CC BY-NC-SA 4.0",
+  "attribution": "Xia, Kochmar & Briscoe (2016) Cambridge English Readability Dataset；上游版权归 Cambridge University Press & Assessment。个人自学自用，不对外分发。",
+  "adapted": "已切段改编（原长文按句界切为 60~90 词小段）",
+  "packId": "cefr-cambridge",
+  "exam": "B1 Preliminary (PET)",
+  "translation": "zh 为人工译文（14 篇官方样卷 + 334 篇开放语料，逐句翻译）"
+ },
+ "sentences": [
+  {
+   "i": 0,
+   "en": "You can also book a day trip to the Blue Mountains.",
+   "zh": "你也可以预订蓝山一日游。"
+  },
+  {
+   "i": 1,
+   "en": "MELBOURNE We've included a city sightseeing tour - or you can visit the Penguin Parade.",
+   "zh": "墨尔本：我们含城市观光——你也可以去看企鹅归巢。"
+  },
+  {
+   "i": 2,
+   "en": "We promise that by the end of the trip you'll be wanting to return!",
+   "zh": "我们保证，旅程结束时你会想再来一次！"
+  }
+ ]
+}

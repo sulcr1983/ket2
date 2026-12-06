@@ -1,0 +1,39 @@
+{
+ "id": "cefr-b1-59-s1",
+ "title": "59 (B1)（1/4）",
+ "level": "B1",
+ "topic": "reference",
+ "words": 82,
+ "source": {
+  "name": "Cambridge English exams reading corpus (UniversalCEFR/cambridge_exams_en)",
+  "url": "https://huggingface.co/datasets/UniversalCEFR/cambridge_exams_en",
+  "license": "CC BY-NC-SA 4.0",
+  "attribution": "Xia, Kochmar & Briscoe (2016) Cambridge English Readability Dataset；上游版权归 Cambridge University Press & Assessment。个人自学自用，不对外分发。",
+  "adapted": "已切段改编（原长文按句界切为 60~90 词小段）",
+  "packId": "cefr-cambridge",
+  "exam": "B1 Preliminary (PET)",
+  "translation": "zh 为人工译文（14 篇官方样卷 + 334 篇开放语料，逐句翻译）"
+ },
+ "sentences": [
+  {
+   "i": 0,
+   "en": "JAZZ By Katie Atkins, aged 14 I play the trumpet in my school jazz band.",
+   "zh": "爵士乐　作者：凯蒂·阿特金斯，14 岁　我在学校爵士乐队吹小号。"
+  },
+  {
+   "i": 1,
+   "en": "Last month we held a jazz competition with bands from local high schools - and our band won!",
+   "zh": "上个月我们和本地几所高中的乐队一起办了场爵士比赛——我们乐队赢了！"
+  },
+  {
+   "i": 2,
+   "en": "Each band had their own costumes, ranging from black school uniforms like my band wore, to brightly-coloured T-shirts.",
+   "zh": "每支乐队都有自己的服装，从我这队穿的黑色校服到鲜艳的 T 恤都有。"
+  },
+  {
+   "i": 3,
+   "en": "We didn't look much like adult professional bands, but all of us were used to performing in competitions, so the quality of playing was amazing, especially considering everyone was so young.",
+   "zh": "我们看起来不太像成年的专业乐队，但大家都习惯在比赛中演出，所以演奏水平很棒，尤其考虑到大家都这么年轻。"
+  }
+ ]
+}

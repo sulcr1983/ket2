@@ -1,0 +1,39 @@
+{
+ "id": "cefr-b1-37-s2",
+ "title": "37 (B1)（2/6）",
+ "level": "B1",
+ "topic": "reference",
+ "words": 61,
+ "source": {
+  "name": "Cambridge English exams reading corpus (UniversalCEFR/cambridge_exams_en)",
+  "url": "https://huggingface.co/datasets/UniversalCEFR/cambridge_exams_en",
+  "license": "CC BY-NC-SA 4.0",
+  "attribution": "Xia, Kochmar & Briscoe (2016) Cambridge English Readability Dataset；上游版权归 Cambridge University Press & Assessment。个人自学自用，不对外分发。",
+  "adapted": "已切段改编（原长文按句界切为 60~90 词小段）",
+  "packId": "cefr-cambridge",
+  "exam": "B1 Preliminary (PET)",
+  "translation": "zh 为人工译文（14 篇官方样卷 + 334 篇开放语料，逐句翻译）"
+ },
+ "sentences": [
+  {
+   "i": 0,
+   "en": "By doing this, you will save pound on the publishers' prices.",
+   "zh": "这样做，你能在出版商定价上省下钱。"
+  },
+  {
+   "i": 1,
+   "en": "Tick the box on your form to order a free watch.",
+   "zh": "在表格上勾选，即可获赠一块手表。"
+  },
+  {
+   "i": 2,
+   "en": "If you reply within seven days, we will send you another free gift carefully chosen from our book list by our staff.",
+   "zh": "如果你七天内回复，我们还会寄给你另一份由员工从书单中精心挑选的免费礼物。"
+  },
+  {
+   "i": 3,
+   "en": "Order a DVD from the many on offer in our list, at half the recommended retail price.",
+   "zh": "从书单中众多 DVD 里订购一张，价格是建议零售价的一半。"
+  }
+ ]
+}

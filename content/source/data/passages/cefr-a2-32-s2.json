@@ -1,0 +1,29 @@
+{
+ "id": "cefr-a2-32-s2",
+ "title": "32 (A2)（2/2）",
+ "level": "A2",
+ "topic": "reference",
+ "words": 39,
+ "source": {
+  "name": "Cambridge English exams reading corpus (UniversalCEFR/cambridge_exams_en)",
+  "url": "https://huggingface.co/datasets/UniversalCEFR/cambridge_exams_en",
+  "license": "CC BY-NC-SA 4.0",
+  "attribution": "Xia, Kochmar & Briscoe (2016) Cambridge English Readability Dataset；上游版权归 Cambridge University Press & Assessment。个人自学自用，不对外分发。",
+  "adapted": "已切段改编（原长文按句界切为 60~90 词小段）",
+  "packId": "cefr-cambridge",
+  "exam": "A2 Key (KET)",
+  "translation": "zh 为人工译文（14 篇官方样卷 + 334 篇开放语料，逐句翻译）"
+ },
+ "sentences": [
+  {
+   "i": 0,
+   "en": "To get nearer the picture, you can walk from Cerne.",
+   "zh": "想走近看这幅画，可以从瑟恩村步行过去。"
+  },
+  {
+   "i": 1,
+   "en": "If you go on the first of May when the sun comes up, you will see all the people from the village dancing around the man on the hill.",
+   "zh": "如果你在五月一日日出时去，会看到全村人围着山上那个人跳舞。"
+  }
+ ]
+}

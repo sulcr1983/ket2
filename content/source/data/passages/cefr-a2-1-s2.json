@@ -1,0 +1,49 @@
+{
+ "id": "cefr-a2-1-s2",
+ "title": "1 (A2)（2/3）",
+ "level": "A2",
+ "topic": "reference",
+ "words": 76,
+ "source": {
+  "name": "Cambridge English exams reading corpus (UniversalCEFR/cambridge_exams_en)",
+  "url": "https://huggingface.co/datasets/UniversalCEFR/cambridge_exams_en",
+  "license": "CC BY-NC-SA 4.0",
+  "attribution": "Xia, Kochmar & Briscoe (2016) Cambridge English Readability Dataset；上游版权归 Cambridge University Press & Assessment。个人自学自用，不对外分发。",
+  "adapted": "已切段改编（原长文按句界切为 60~90 词小段）",
+  "packId": "cefr-cambridge",
+  "exam": "A2 Key (KET)",
+  "translation": "zh 为人工译文（14 篇官方样卷 + 334 篇开放语料，逐句翻译）"
+ },
+ "sentences": [
+  {
+   "i": 0,
+   "en": "Hard Work is about Sombat, who works with his father, a carpenter, in Thailand.",
+   "zh": "《辛苦的工作》讲的是颂巴，他在泰国和做木匠的父亲一起干活。"
+  },
+  {
+   "i": 1,
+   "en": "They work long, hard hours making tables and chairs, but they do not have any money.",
+   "zh": "他们长时间辛苦地做桌椅，却挣不到钱。"
+  },
+  {
+   "i": 2,
+   "en": "Then one day a man dressed all in black buys the most beautiful table in the shop ...",
+   "zh": "后来有一天，一个全身黑衣的男人买走了店里最漂亮的那张桌子……"
+  },
+  {
+   "i": 3,
+   "en": "Hospital or Cinema?",
+   "zh": "医院还是电影院？"
+  },
+  {
+   "i": 4,
+   "en": "Marcie Jacome, who studies English in London, wrote this story earlier this year.",
+   "zh": "在伦敦学英语的玛西·哈科梅今年早些时候写了这个故事。"
+  },
+  {
+   "i": 5,
+   "en": "Tina is a young Brazilian woman whose dream is to become a doctor.",
+   "zh": "蒂娜是个年轻的巴西姑娘，她的梦想是当医生。"
+  }
+ ]
+}

@@ -1,0 +1,29 @@
+{
+ "id": "cefr-b1-55-s1",
+ "title": "55 (B1)（1/6）",
+ "level": "B1",
+ "topic": "reference",
+ "words": 57,
+ "source": {
+  "name": "Cambridge English exams reading corpus (UniversalCEFR/cambridge_exams_en)",
+  "url": "https://huggingface.co/datasets/UniversalCEFR/cambridge_exams_en",
+  "license": "CC BY-NC-SA 4.0",
+  "attribution": "Xia, Kochmar & Briscoe (2016) Cambridge English Readability Dataset；上游版权归 Cambridge University Press & Assessment。个人自学自用，不对外分发。",
+  "adapted": "已切段改编（原长文按句界切为 60~90 词小段）",
+  "packId": "cefr-cambridge",
+  "exam": "B1 Preliminary (PET)",
+  "translation": "zh 为人工译文（14 篇官方样卷 + 334 篇开放语料，逐句翻译）"
+ },
+ "sentences": [
+  {
+   "i": 0,
+   "en": "THE ICEHOTEL For many years the Arctic was a popular destination in the summer season to see the land of the midnight sun but in winter the few inhabitants had the snow and ice to themselves.",
+   "zh": "冰酒店：许多年来，北极是夏季的热门目的地，人们去看午夜太阳之地；但到了冬天，那里为数不多的居民就独享冰雪。"
+  },
+  {
+   "i": 1,
+   "en": "By the end of the 1980s it was decided that the dark and cold winter should be seen as an advantage.",
+   "zh": "到 1980 年代末，人们认定黑暗寒冷的冬天应当被视为优势。"
+  }
+ ]
+}

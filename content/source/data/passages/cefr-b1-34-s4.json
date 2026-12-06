@@ -1,0 +1,44 @@
+{
+ "id": "cefr-b1-34-s4",
+ "title": "34 (B1)（4/6）",
+ "level": "B1",
+ "topic": "reference",
+ "words": 78,
+ "source": {
+  "name": "Cambridge English exams reading corpus (UniversalCEFR/cambridge_exams_en)",
+  "url": "https://huggingface.co/datasets/UniversalCEFR/cambridge_exams_en",
+  "license": "CC BY-NC-SA 4.0",
+  "attribution": "Xia, Kochmar & Briscoe (2016) Cambridge English Readability Dataset；上游版权归 Cambridge University Press & Assessment。个人自学自用，不对外分发。",
+  "adapted": "已切段改编（原长文按句界切为 60~90 词小段）",
+  "packId": "cefr-cambridge",
+  "exam": "B1 Preliminary (PET)",
+  "translation": "zh 为人工译文（14 篇官方样卷 + 334 篇开放语料，逐句翻译）"
+ },
+ "sentences": [
+  {
+   "i": 0,
+   "en": "Instead, she finds that fast walking is a very good way to build her fitness.",
+   "zh": "她发现快走是很好的健身方式。"
+  },
+  {
+   "i": 1,
+   "en": "When she starts doing practice dives, she generally travels away from home.",
+   "zh": "开始练习下潜时，她一般会离家外出。"
+  },
+  {
+   "i": 2,
+   "en": "She aims to do fourteen dives over a four-week period, with a rest day between each diving day.",
+   "zh": "她的目标是在四周内完成十四次下潜，每个下潜日之间休息一天。"
+  },
+  {
+   "i": 3,
+   "en": "It is essential that she doesn't get tired because that could ruin all the preparation.",
+   "zh": "她绝不能累，因为那可能毁掉所有准备。"
+  },
+  {
+   "i": 4,
+   "en": "When Tanya is not preparing for an event, she makes frequent public appearances, mainly to advertise sports products.",
+   "zh": "不备赛时，坦娅经常公开露面，主要是为运动产品做宣传。"
+  }
+ ]
+}

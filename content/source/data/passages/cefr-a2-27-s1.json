@@ -1,0 +1,74 @@
+{
+ "id": "cefr-a2-27-s1",
+ "title": "27 (A2)",
+ "level": "A2",
+ "topic": "reference",
+ "words": 88,
+ "source": {
+  "name": "Cambridge English exams reading corpus (UniversalCEFR/cambridge_exams_en)",
+  "url": "https://huggingface.co/datasets/UniversalCEFR/cambridge_exams_en",
+  "license": "CC BY-NC-SA 4.0",
+  "attribution": "Xia, Kochmar & Briscoe (2016) Cambridge English Readability Dataset；上游版权归 Cambridge University Press & Assessment。个人自学自用，不对外分发。",
+  "adapted": "已切段改编（原长文按句界切为 60~90 词小段）",
+  "packId": "cefr-cambridge",
+  "exam": "A2 Key (KET)",
+  "translation": "zh 为人工译文（14 篇官方样卷 + 334 篇开放语料，逐句翻译）"
+ },
+ "sentences": [
+  {
+   "i": 0,
+   "en": "Dear Lynne and Tony, I'm writing to say thank you for the two nights I stayed in your lovely home.",
+   "zh": "亲爱的琳恩和托尼：写信是想谢谢你们，让我在你们温馨的家里住了两晚。"
+  },
+  {
+   "i": 1,
+   "en": "It was good to see you again.",
+   "zh": "再见到你们真好。"
+  },
+  {
+   "i": 2,
+   "en": "Here are the photographs of your children that you asked for.",
+   "zh": "你们要的孩子的照片在这里。"
+  },
+  {
+   "i": 3,
+   "en": "They're good photos, aren't they?",
+   "zh": "照片拍得不错吧？"
+  },
+  {
+   "i": 4,
+   "en": "I hope you like them.",
+   "zh": "希望你们喜欢。"
+  },
+  {
+   "i": 5,
+   "en": "I really love my new camera.",
+   "zh": "我真的很喜欢我的新相机。"
+  },
+  {
+   "i": 6,
+   "en": "I am going to visit my sister in New York next week.",
+   "zh": "下周我要去纽约看姐姐。"
+  },
+  {
+   "i": 7,
+   "en": "I will take a lot of photos there, too.",
+   "zh": "我也会在那里拍很多照片。"
+  },
+  {
+   "i": 8,
+   "en": "I haven't seen my sister for a long time.",
+   "zh": "我很久没见姐姐了。"
+  },
+  {
+   "i": 9,
+   "en": "Thanks again.",
+   "zh": "再次感谢。"
+  },
+  {
+   "i": 10,
+   "en": "Love, Roy.",
+   "zh": "爱你的　罗伊。"
+  }
+ ]
+}

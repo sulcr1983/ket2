@@ -1,0 +1,49 @@
+{
+ "id": "cefr-b1-22-s2",
+ "title": "22 (B1)（2/5）",
+ "level": "B1",
+ "topic": "reference",
+ "words": 87,
+ "source": {
+  "name": "Cambridge English exams reading corpus (UniversalCEFR/cambridge_exams_en)",
+  "url": "https://huggingface.co/datasets/UniversalCEFR/cambridge_exams_en",
+  "license": "CC BY-NC-SA 4.0",
+  "attribution": "Xia, Kochmar & Briscoe (2016) Cambridge English Readability Dataset；上游版权归 Cambridge University Press & Assessment。个人自学自用，不对外分发。",
+  "adapted": "已切段改编（原长文按句界切为 60~90 词小段）",
+  "packId": "cefr-cambridge",
+  "exam": "B1 Preliminary (PET)",
+  "translation": "zh 为人工译文（14 篇官方样卷 + 334 篇开放语料，逐句翻译）"
+ },
+ "sentences": [
+  {
+   "i": 0,
+   "en": "Guests should be careful not to travel on buses with the blue sign Express on the front because they do not stop near our hotel.",
+   "zh": "客人要注意别坐车头标有“Express（快车）”蓝牌的公交车，因为它们不在我们酒店附近停。"
+  },
+  {
+   "i": 1,
+   "en": "An underground station is less than 100 metres away.",
+   "zh": "地铁站离这里不到 100 米。"
+  },
+  {
+   "i": 2,
+   "en": "The main building has 200 well-furnished, centrally-heated single rooms, each fitted with hot and cold water basins.",
+   "zh": "主楼有 200 间设施齐全、集中供暖的单人房，每间都配冷热水盆。"
+  },
+  {
+   "i": 3,
+   "en": "Showers, baths and toilets are at the end of all corridors.",
+   "zh": "淋浴、浴缸和厕所在各走廊尽头。"
+  },
+  {
+   "i": 4,
+   "en": "The hotel has a shop, sitting rooms, four television rooms, table tennis room, library and laundry.",
+   "zh": "酒店有商店、休息室、四间电视房、乒乓球室、图书室和洗衣房。"
+  },
+  {
+   "i": 5,
+   "en": "There are also eight pianos available for guests' use.",
+   "zh": "还有八架钢琴可供客人使用。"
+  }
+ ]
+}

@@ -1,0 +1,39 @@
+{
+ "id": "cefr-b1-10-s6",
+ "title": "10 (B1)（6/6）",
+ "level": "B1",
+ "topic": "reference",
+ "words": 58,
+ "source": {
+  "name": "Cambridge English exams reading corpus (UniversalCEFR/cambridge_exams_en)",
+  "url": "https://huggingface.co/datasets/UniversalCEFR/cambridge_exams_en",
+  "license": "CC BY-NC-SA 4.0",
+  "attribution": "Xia, Kochmar & Briscoe (2016) Cambridge English Readability Dataset；上游版权归 Cambridge University Press & Assessment。个人自学自用，不对外分发。",
+  "adapted": "已切段改编（原长文按句界切为 60~90 词小段）",
+  "packId": "cefr-cambridge",
+  "exam": "B1 Preliminary (PET)",
+  "translation": "zh 为人工译文（14 篇官方样卷 + 334 篇开放语料，逐句翻译）"
+ },
+ "sentences": [
+  {
+   "i": 0,
+   "en": "Private Hire of Trains The Railway is a popular place for special family occasions or a company visit.",
+   "zh": "列车私人租用：这条铁路是举办家庭特别活动或公司参观的热门场所。"
+  },
+  {
+   "i": 1,
+   "en": "It can provide the setting for a most interesting afternoon or evening out.",
+   "zh": "它可以为一场极有意思的下午或晚间出行提供场地。"
+  },
+  {
+   "i": 2,
+   "en": "Special programmes can be arranged to meet your wishes to include buffet, bar, entertainment, discos, etc.",
+   "zh": "可以根据你的愿望安排特别节目，包括自助餐、酒吧、娱乐、迪斯科等。"
+  },
+  {
+   "i": 3,
+   "en": "For further information please contact the General Manager at Wansford Station.",
+   "zh": "详情请联系万斯福德站的总经理。"
+  }
+ ]
+}

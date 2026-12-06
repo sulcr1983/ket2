@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160" fill="none">
+<defs>
+  <linearGradient id="clBody" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#FFFFFF"/><stop offset=".6" stop-color="#E3EFE9"/>
+    <stop offset="1" stop-color="#A7E3C6"/>
+  </linearGradient>
+  <linearGradient id="clDark" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#C9EEDB"/><stop offset="1" stop-color="#7EC9A5"/>
+  </linearGradient>
+</defs>
+
+<ellipse cx="80" cy="132" rx="38" ry="5.5" fill="#04150F" opacity=".2"/>
+
+<!-- 云：三段圆弧拼的顶 + 平底，底部压深一档做体积 -->
+<path d="M50 104a21 21 0 0 1 3-40 26 26 0 0 1 47-9 20 20 0 0 1 12 36 18 18 0 0 1-6 13Z"
+      fill="url(#clBody)" stroke="#7EC9A5" stroke-width="1.6" stroke-linejoin="round"/>
+<path d="M50 104h56a12 12 0 0 1-6 11 16 16 0 0 1-8 2H62a12 12 0 0 1-12-13Z" fill="url(#clDark)" opacity=".55"/>
+<!-- 顶部高光 -->
+<path d="M62 66a20 20 0 0 1 26-8" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round" opacity=".8"/>
+
+<!-- 断开的连接线：三段不等长 + 中间的叉 -->
+<path d="M48 124h18" stroke="#5FB08B" stroke-width="3" stroke-linecap="round" opacity=".5"/>
+<path d="M94 124h18" stroke="#5FB08B" stroke-width="3" stroke-linecap="round" opacity=".5"/>
+<circle cx="72" cy="124" r="2.6" fill="#5FB08B" opacity=".45"/>
+<circle cx="88" cy="124" r="2.6" fill="#5FB08B" opacity=".45"/>
+
+<!-- 警示：朱红小圆 + 感叹号（朱红只表示"出问题了"，符合配色纪律） -->
+<circle cx="112" cy="52" r="12" fill="#C43E2C" stroke="#FFFFFF" stroke-width="2.4"/>
+<path d="M112 46v7" stroke="#FFFFFF" stroke-width="2.8" stroke-linecap="round"/>
+<circle cx="112" cy="58" r="1.7" fill="#FFFFFF"/>
+</svg>

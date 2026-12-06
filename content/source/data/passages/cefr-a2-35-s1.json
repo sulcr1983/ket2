@@ -1,0 +1,44 @@
+{
+ "id": "cefr-a2-35-s1",
+ "title": "35 (A2)（1/2）",
+ "level": "A2",
+ "topic": "reference",
+ "words": 82,
+ "source": {
+  "name": "Cambridge English exams reading corpus (UniversalCEFR/cambridge_exams_en)",
+  "url": "https://huggingface.co/datasets/UniversalCEFR/cambridge_exams_en",
+  "license": "CC BY-NC-SA 4.0",
+  "attribution": "Xia, Kochmar & Briscoe (2016) Cambridge English Readability Dataset；上游版权归 Cambridge University Press & Assessment。个人自学自用，不对外分发。",
+  "adapted": "已切段改编（原长文按句界切为 60~90 词小段）",
+  "packId": "cefr-cambridge",
+  "exam": "A2 Key (KET)",
+  "translation": "zh 为人工译文（14 篇官方样卷 + 334 篇开放语料，逐句翻译）"
+ },
+ "sentences": [
+  {
+   "i": 0,
+   "en": "POSTCARDS Today, people like to send postcards to their friends and family.",
+   "zh": "明信片：如今人们喜欢给亲友寄明信片。"
+  },
+  {
+   "i": 1,
+   "en": "These postcards often have pictures of beaches, mountains or castles on them and you can write a message on the back.",
+   "zh": "这些明信片上常有海滩、山峦或城堡的图案，背面可以写留言。"
+  },
+  {
+   "i": 2,
+   "en": "Many people send postcards when they are on holiday because postcards are cheap and the pictures on them are often better than people's own photos.",
+   "zh": "很多人度假时寄明信片，因为便宜，而且上面的图常常比自己的照片还好看。"
+  },
+  {
+   "i": 3,
+   "en": "Somebody sent the first postcard at the end of the nineteenth century.",
+   "zh": "第一张明信片是十九世纪末有人寄出的。"
+  },
+  {
+   "i": 4,
+   "en": "It had a picture of a town by the sea on it.",
+   "zh": "上面画着一座海边小镇。"
+  }
+ ]
+}

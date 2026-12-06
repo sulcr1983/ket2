@@ -1,0 +1,44 @@
+{
+ "id": "cefr-b1-40-s2",
+ "title": "40 (B1)（2/6）",
+ "level": "B1",
+ "topic": "reference",
+ "words": 83,
+ "source": {
+  "name": "Cambridge English exams reading corpus (UniversalCEFR/cambridge_exams_en)",
+  "url": "https://huggingface.co/datasets/UniversalCEFR/cambridge_exams_en",
+  "license": "CC BY-NC-SA 4.0",
+  "attribution": "Xia, Kochmar & Briscoe (2016) Cambridge English Readability Dataset；上游版权归 Cambridge University Press & Assessment。个人自学自用，不对外分发。",
+  "adapted": "已切段改编（原长文按句界切为 60~90 词小段）",
+  "packId": "cefr-cambridge",
+  "exam": "B1 Preliminary (PET)",
+  "translation": "zh 为人工译文（14 篇官方样卷 + 334 篇开放语料，逐句翻译）"
+ },
+ "sentences": [
+  {
+   "i": 0,
+   "en": "In the summer months, essential supplies could be delivered to these towns by boat, but in the winter the rivers and the ocean froze and there was no way to get to them.",
+   "zh": "夏季，生活物资可以用船送到这些城镇，但冬天河海封冻，无法抵达。"
+  },
+  {
+   "i": 1,
+   "en": "So, in 1910, a winter track was built which would be used by teams of dogs pulling sleds.",
+   "zh": "于是 1910 年修了一条冬季通道，由狗拉雪橇队使用。"
+  },
+  {
+   "i": 2,
+   "en": "They would take mail, food and clothes to the gold miners.",
+   "zh": "它们把邮件、食物和衣物送给淘金者。"
+  },
+  {
+   "i": 3,
+   "en": "The track became known as the Iditarod Trail.",
+   "zh": "这条通道后来被称为艾迪塔罗德小道。"
+  },
+  {
+   "i": 4,
+   "en": "It took a team of dogs about three weeks to travel across Alaska.",
+   "zh": "一支狗队穿越阿拉斯加大约要三周。"
+  }
+ ]
+}

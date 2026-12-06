@@ -1,0 +1,44 @@
+{
+ "id": "cefr-b1-53-s3",
+ "title": "53 (B1)（3/4）",
+ "level": "B1",
+ "topic": "reference",
+ "words": 90,
+ "source": {
+  "name": "Cambridge English exams reading corpus (UniversalCEFR/cambridge_exams_en)",
+  "url": "https://huggingface.co/datasets/UniversalCEFR/cambridge_exams_en",
+  "license": "CC BY-NC-SA 4.0",
+  "attribution": "Xia, Kochmar & Briscoe (2016) Cambridge English Readability Dataset；上游版权归 Cambridge University Press & Assessment。个人自学自用，不对外分发。",
+  "adapted": "已切段改编（原长文按句界切为 60~90 词小段）",
+  "packId": "cefr-cambridge",
+  "exam": "B1 Preliminary (PET)",
+  "translation": "zh 为人工译文（14 篇官方样卷 + 334 篇开放语料，逐句翻译）"
+ },
+ "sentences": [
+  {
+   "i": 0,
+   "en": "In the evenings, I watch my favourite films on my computer, but sometimes I fall asleep before the DVD has finished.",
+   "zh": "晚上我在电脑上看喜欢的电影，但有时 DVD 还没放完我就睡着了。"
+  },
+  {
+   "i": 1,
+   "en": "Now that I've settled down, I feel really at home here.",
+   "zh": "如今安顿下来，我在这里真有了家的感觉。"
+  },
+  {
+   "i": 2,
+   "en": "I like walking around the city and going to the different shops - even during December when I couldn't believe how cold it was.",
+   "zh": "我喜欢在城里走走、逛不同的商店——哪怕在十二月，那时我简直不敢相信天那么冷。"
+  },
+  {
+   "i": 3,
+   "en": "I decided to buy a fur hat because it was minus 10oC, but the Russians said it was mild for the time of year!",
+   "zh": "零下 10 度，我决定买顶毛皮帽，可俄罗斯人却说这季节这算暖和！"
+  },
+  {
+   "i": 4,
+   "en": "At least it was warm and cosy in my room.",
+   "zh": "至少我房间里又暖和又舒服。"
+  }
+ ]
+}

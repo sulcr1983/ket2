@@ -1,0 +1,39 @@
+{
+ "id": "cefr-a2-61-s3",
+ "title": "61 (A2)（3/3）",
+ "level": "A2",
+ "topic": "reference",
+ "words": 39,
+ "source": {
+  "name": "Cambridge English exams reading corpus (UniversalCEFR/cambridge_exams_en)",
+  "url": "https://huggingface.co/datasets/UniversalCEFR/cambridge_exams_en",
+  "license": "CC BY-NC-SA 4.0",
+  "attribution": "Xia, Kochmar & Briscoe (2016) Cambridge English Readability Dataset；上游版权归 Cambridge University Press & Assessment。个人自学自用，不对外分发。",
+  "adapted": "已切段改编（原长文按句界切为 60~90 词小段）",
+  "packId": "cefr-cambridge",
+  "exam": "A2 Key (KET)",
+  "translation": "zh 为人工译文（14 篇官方样卷 + 334 篇开放语料，逐句翻译）"
+ },
+ "sentences": [
+  {
+   "i": 0,
+   "en": "But she always has a rest from running on Sundays.",
+   "zh": "但她周日总是休息不跑。"
+  },
+  {
+   "i": 1,
+   "en": "I am with her all the time,' says Mike.",
+   "zh": "“我一直陪着她，”迈克说。"
+  },
+  {
+   "i": 2,
+   "en": "Sometimes I say, Are you sure you should be eating that?",
+   "zh": "“有时我会说：你确定该吃那个吗？”"
+  },
+  {
+   "i": 3,
+   "en": "It's usually cakes, but she can eat almost everything.",
+   "zh": "通常是蛋糕，但她几乎什么都能吃。"
+  }
+ ]
+}

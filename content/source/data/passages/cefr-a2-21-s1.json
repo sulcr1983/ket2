@@ -1,0 +1,69 @@
+{
+ "id": "cefr-a2-21-s1",
+ "title": "21 (A2)",
+ "level": "A2",
+ "topic": "reference",
+ "words": 88,
+ "source": {
+  "name": "Cambridge English exams reading corpus (UniversalCEFR/cambridge_exams_en)",
+  "url": "https://huggingface.co/datasets/UniversalCEFR/cambridge_exams_en",
+  "license": "CC BY-NC-SA 4.0",
+  "attribution": "Xia, Kochmar & Briscoe (2016) Cambridge English Readability Dataset；上游版权归 Cambridge University Press & Assessment。个人自学自用，不对外分发。",
+  "adapted": "已切段改编（原长文按句界切为 60~90 词小段）",
+  "packId": "cefr-cambridge",
+  "exam": "A2 Key (KET)",
+  "translation": "zh 为人工译文（14 篇官方样卷 + 334 篇开放语料，逐句翻译）"
+ },
+ "sentences": [
+  {
+   "i": 0,
+   "en": "Dear Jacqueline, Would you like to come to the cinema with me after school today?",
+   "zh": "亲爱的杰奎琳：今天放学后愿意和我一起去看电影吗？"
+  },
+  {
+   "i": 1,
+   "en": "We can go to see Pocahontas at the ABC cinema.",
+   "zh": "我们可以去 ABC 影院看《风中奇缘》。"
+  },
+  {
+   "i": 2,
+   "en": "The film starts at 6 o'clock.",
+   "zh": "电影六点开始。"
+  },
+  {
+   "i": 3,
+   "en": "Shall we meet outside the cinema?",
+   "zh": "我们在影院门口见好吗？"
+  },
+  {
+   "i": 4,
+   "en": "Love, Isabella Dear Isabella, I am very sorry but I can't go to the cinema this evening.",
+   "zh": "爱你的　伊莎贝拉　亲爱的伊莎贝拉：很抱歉，我今晚不能去看电影。"
+  },
+  {
+   "i": 5,
+   "en": "My mother has some work, and I am going to cook dinner.",
+   "zh": "我妈有事要忙，我得做饭。"
+  },
+  {
+   "i": 6,
+   "en": "Why don't you invite Karen to go?",
+   "zh": "你为什么不约卡伦一起去？"
+  },
+  {
+   "i": 7,
+   "en": "I hope you like the film.",
+   "zh": "希望你喜欢这部电影。"
+  },
+  {
+   "i": 8,
+   "en": "You can tell me about it tomorrow.",
+   "zh": "明天可以讲给我听。"
+  },
+  {
+   "i": 9,
+   "en": "Love, Jacqueline.",
+   "zh": "爱你的　杰奎琳"
+  }
+ ]
+}

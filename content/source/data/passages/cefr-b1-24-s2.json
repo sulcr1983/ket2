@@ -1,0 +1,59 @@
+{
+ "id": "cefr-b1-24-s2",
+ "title": "24 (B1)（2/3）",
+ "level": "B1",
+ "topic": "reference",
+ "words": 84,
+ "source": {
+  "name": "Cambridge English exams reading corpus (UniversalCEFR/cambridge_exams_en)",
+  "url": "https://huggingface.co/datasets/UniversalCEFR/cambridge_exams_en",
+  "license": "CC BY-NC-SA 4.0",
+  "attribution": "Xia, Kochmar & Briscoe (2016) Cambridge English Readability Dataset；上游版权归 Cambridge University Press & Assessment。个人自学自用，不对外分发。",
+  "adapted": "已切段改编（原长文按句界切为 60~90 词小段）",
+  "packId": "cefr-cambridge",
+  "exam": "B1 Preliminary (PET)",
+  "translation": "zh 为人工译文（14 篇官方样卷 + 334 篇开放语料，逐句翻译）"
+ },
+ "sentences": [
+  {
+   "i": 0,
+   "en": "The teachers make us laugh, especially when we sit down with them to share the food we've made.",
+   "zh": "“老师逗我们笑，尤其是我们坐下来一起分享自己做的菜时。”"
+  },
+  {
+   "i": 1,
+   "en": "Flora is twelve, and she's having problems preparing onions.",
+   "zh": "弗洛拉十二岁，她切洋葱还有困难。"
+  },
+  {
+   "i": 2,
+   "en": "I love cooking.",
+   "zh": "“我爱做饭。"
+  },
+  {
+   "i": 3,
+   "en": "I did a meal for ten friends which they really enjoyed.",
+   "zh": "我给十个朋友做了一顿饭，他们很喜欢。"
+  },
+  {
+   "i": 4,
+   "en": "Then my mum suggested I take up a hobby, instead of doing nothing at weekends.",
+   "zh": "后来妈妈建议我培养个爱好，别周末什么都不干。"
+  },
+  {
+   "i": 5,
+   "en": "I was happy staying at home, so I wasn't too keen at first.",
+   "zh": "我本来乐意待在家里，所以一开始不太积极。"
+  },
+  {
+   "i": 6,
+   "en": "I'm really glad I decided to come, though.",
+   "zh": "不过我很高兴自己决定来了。”"
+  },
+  {
+   "i": 7,
+   "en": "Their teacher, Philippe, says, It's great fun.",
+   "zh": "他们的老师菲利普说：“特别有意思。"
+  }
+ ]
+}

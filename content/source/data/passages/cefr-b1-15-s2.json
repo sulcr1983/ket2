@@ -1,0 +1,44 @@
+{
+ "id": "cefr-b1-15-s2",
+ "title": "15 (B1)（2/2）",
+ "level": "B1",
+ "topic": "reference",
+ "words": 76,
+ "source": {
+  "name": "Cambridge English exams reading corpus (UniversalCEFR/cambridge_exams_en)",
+  "url": "https://huggingface.co/datasets/UniversalCEFR/cambridge_exams_en",
+  "license": "CC BY-NC-SA 4.0",
+  "attribution": "Xia, Kochmar & Briscoe (2016) Cambridge English Readability Dataset；上游版权归 Cambridge University Press & Assessment。个人自学自用，不对外分发。",
+  "adapted": "已切段改编（原长文按句界切为 60~90 词小段）",
+  "packId": "cefr-cambridge",
+  "exam": "B1 Preliminary (PET)",
+  "translation": "zh 为人工译文（14 篇官方样卷 + 334 篇开放语料，逐句翻译）"
+ },
+ "sentences": [
+  {
+   "i": 0,
+   "en": "You don't actually go to the Open University for lectures, but study at home, using television, radio and computer software.",
+   "zh": "你其实不用去开放大学听课，而是在家用电视、广播和电脑软件学习。"
+  },
+  {
+   "i": 1,
+   "en": "You can attend one class a month if you wish at an Open University centre.",
+   "zh": "如果愿意，你可以每月去开放大学中心上一次课。"
+  },
+  {
+   "i": 2,
+   "en": "Of course, there are exams to take, as in any university.",
+   "zh": "当然，和任何大学一样，也要考试。"
+  },
+  {
+   "i": 3,
+   "en": "If you would like to know more, all you have to do is complete the form below.",
+   "zh": "想了解更多，只需填好下面的表格。"
+  },
+  {
+   "i": 4,
+   "en": "It could be the start of a wonderful new period in your life.",
+   "zh": "这可能是你人生中一段美好新时期的开始。"
+  }
+ ]
+}

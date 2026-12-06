@@ -1,0 +1,79 @@
+{
+ "id": "cefr-a2-40-s2",
+ "title": "40 (A2)（2/3）",
+ "level": "A2",
+ "topic": "reference",
+ "words": 80,
+ "source": {
+  "name": "Cambridge English exams reading corpus (UniversalCEFR/cambridge_exams_en)",
+  "url": "https://huggingface.co/datasets/UniversalCEFR/cambridge_exams_en",
+  "license": "CC BY-NC-SA 4.0",
+  "attribution": "Xia, Kochmar & Briscoe (2016) Cambridge English Readability Dataset；上游版权归 Cambridge University Press & Assessment。个人自学自用，不对外分发。",
+  "adapted": "已切段改编（原长文按句界切为 60~90 词小段）",
+  "packId": "cefr-cambridge",
+  "exam": "A2 Key (KET)",
+  "translation": "zh 为人工译文（14 篇官方样卷 + 334 篇开放语料，逐句翻译）"
+ },
+ "sentences": [
+  {
+   "i": 0,
+   "en": "Well, in winter I snowboard in the mountains every day from.",
+   "zh": "“嗯，冬天我每天在山上滑雪，从"
+  },
+  {
+   "i": 1,
+   "en": "30.",
+   "zh": "30"
+  },
+  {
+   "i": 2,
+   "en": "m.",
+   "zh": "分"
+  },
+  {
+   "i": 3,
+   "en": "until 4.",
+   "zh": "到 4 点"
+  },
+  {
+   "i": 4,
+   "en": "m.",
+   "zh": "分"
+  },
+  {
+   "i": 5,
+   "en": "I also run and go biking.",
+   "zh": "我还会跑步、骑车。"
+  },
+  {
+   "i": 6,
+   "en": "But I just love doing it all!",
+   "zh": "但我就是喜欢做这些！"
+  },
+  {
+   "i": 7,
+   "en": "I like the competitions and being in the mountains.",
+   "zh": "我喜欢比赛，也喜欢待在山上。"
+  },
+  {
+   "i": 8,
+   "en": "It's so beautiful.",
+   "zh": "那里太美了。"
+  },
+  {
+   "i": 9,
+   "en": "But free-riding, that's doing what you want when you're not in a competition, is the best thing in the world for me.",
+   "zh": "但自由滑——不在比赛时想怎么滑就怎么滑——对我来说是世界上最美的事。”"
+  },
+  {
+   "i": 10,
+   "en": "We asked her what is important when you're learning.",
+   "zh": "我们问她学习时什么最重要。"
+  },
+  {
+   "i": 11,
+   "en": "You can learn quickly but you need lessons.",
+   "zh": "“你可以学得很快，但一定要上课。”"
+  }
+ ]
+}

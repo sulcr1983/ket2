@@ -1,0 +1,44 @@
+{
+ "id": "cefr-a2-47-s1",
+ "title": "47 (A2)（1/2）",
+ "level": "A2",
+ "topic": "reference",
+ "words": 86,
+ "source": {
+  "name": "Cambridge English exams reading corpus (UniversalCEFR/cambridge_exams_en)",
+  "url": "https://huggingface.co/datasets/UniversalCEFR/cambridge_exams_en",
+  "license": "CC BY-NC-SA 4.0",
+  "attribution": "Xia, Kochmar & Briscoe (2016) Cambridge English Readability Dataset；上游版权归 Cambridge University Press & Assessment。个人自学自用，不对外分发。",
+  "adapted": "已切段改编（原长文按句界切为 60~90 词小段）",
+  "packId": "cefr-cambridge",
+  "exam": "A2 Key (KET)",
+  "translation": "zh 为人工译文（14 篇官方样卷 + 334 篇开放语料，逐句翻译）"
+ },
+ "sentences": [
+  {
+   "i": 0,
+   "en": "The Globe Theatre Visiting the theatre in London 400 years ago was very different from visiting a modern theatre.",
+   "zh": "环球剧院：四百年前在伦敦看戏，和现在去现代剧院很不一样。"
+  },
+  {
+   "i": 1,
+   "en": "The building was round, there was no roof, and people got cold and wet if the weather was bad.",
+   "zh": "剧场是圆形的，没有屋顶，天气不好时观众又冷又湿。"
+  },
+  {
+   "i": 2,
+   "en": "The queen loved going to the Globe Theatre, by the River Thames, to see the plays of William Shakespeare.",
+   "zh": "女王很喜欢去泰晤士河边的环球剧院看莎士比亚的戏。"
+  },
+  {
+   "i": 3,
+   "en": "All the actors at that time were men.",
+   "zh": "那时所有演员都是男性。"
+  },
+  {
+   "i": 4,
+   "en": "The visitors ate, talked to their friends, walked about during the show, and some people even threw things at the actors!",
+   "zh": "观众吃东西、和朋友聊天、演出时走来走去，有些人甚至往演员身上扔东西！"
+  }
+ ]
+}

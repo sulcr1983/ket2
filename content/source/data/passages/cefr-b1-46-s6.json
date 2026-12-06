@@ -1,0 +1,29 @@
+{
+ "id": "cefr-b1-46-s6",
+ "title": "46 (B1)（6/6）",
+ "level": "B1",
+ "topic": "reference",
+ "words": 53,
+ "source": {
+  "name": "Cambridge English exams reading corpus (UniversalCEFR/cambridge_exams_en)",
+  "url": "https://huggingface.co/datasets/UniversalCEFR/cambridge_exams_en",
+  "license": "CC BY-NC-SA 4.0",
+  "attribution": "Xia, Kochmar & Briscoe (2016) Cambridge English Readability Dataset；上游版权归 Cambridge University Press & Assessment。个人自学自用，不对外分发。",
+  "adapted": "已切段改编（原长文按句界切为 60~90 词小段）",
+  "packId": "cefr-cambridge",
+  "exam": "B1 Preliminary (PET)",
+  "translation": "zh 为人工译文（14 篇官方样卷 + 334 篇开放语料，逐句翻译）"
+ },
+ "sentences": [
+  {
+   "i": 0,
+   "en": "Make your cheque payable to Keep Writing and send it with the application form and your story to: The closing date is 30 July and we will inform the winner within one month of this date.",
+   "zh": "支票请开给《坚持写作》，连同申请表和你的故事寄至：截止日期为 7 月 30 日，我们将在该日期后一个月内通知获奖者。"
+  },
+  {
+   "i": 1,
+   "en": "Please note that if you win, you must agree to have your story printed in our magazine.",
+   "zh": "请注意，如果你获奖，必须同意让故事刊登在我们的杂志上。"
+  }
+ ]
+}

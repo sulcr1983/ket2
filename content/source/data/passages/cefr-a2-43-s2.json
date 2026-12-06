@@ -1,0 +1,59 @@
+{
+ "id": "cefr-a2-43-s2",
+ "title": "43 (A2)（2/3）",
+ "level": "A2",
+ "topic": "reference",
+ "words": 86,
+ "source": {
+  "name": "Cambridge English exams reading corpus (UniversalCEFR/cambridge_exams_en)",
+  "url": "https://huggingface.co/datasets/UniversalCEFR/cambridge_exams_en",
+  "license": "CC BY-NC-SA 4.0",
+  "attribution": "Xia, Kochmar & Briscoe (2016) Cambridge English Readability Dataset；上游版权归 Cambridge University Press & Assessment。个人自学自用，不对外分发。",
+  "adapted": "已切段改编（原长文按句界切为 60~90 词小段）",
+  "packId": "cefr-cambridge",
+  "exam": "A2 Key (KET)",
+  "translation": "zh 为人工译文（14 篇官方样卷 + 334 篇开放语料，逐句翻译）"
+ },
+ "sentences": [
+  {
+   "i": 0,
+   "en": "You need clothes that are light but warm: two pairs of socks and gloves, several thin sweaters and a snow suit on top.",
+   "zh": "你需要既轻便又保暖的衣服：两双袜子、手套、几件薄毛衣，外面再套一件滑雪服。"
+  },
+  {
+   "i": 1,
+   "en": "Catching the fish.",
+   "zh": "“钓鱼"
+  },
+  {
+   "i": 2,
+   "en": "is easy,' he says.",
+   "zh": "很容易，”他说。"
+  },
+  {
+   "i": 3,
+   "en": "First you break the ice and make a small round hole in it.",
+   "zh": "先凿开冰面，弄出一个小圆孔。"
+  },
+  {
+   "i": 4,
+   "en": "Next you take a fishing line and put some bread on it.",
+   "zh": "然后拿一根钓线，挂上一点面包。"
+  },
+  {
+   "i": 5,
+   "en": "Then you put the line through the hole and into the water.",
+   "zh": "接着把线穿过小孔放进水里。"
+  },
+  {
+   "i": 6,
+   "en": "You pull the line up when the fish eat the bread.",
+   "zh": "鱼吃面包时就提线。"
+  },
+  {
+   "i": 7,
+   "en": "They are between ten and twenty centimetres long.",
+   "zh": "它们长十到二十厘米。"
+  }
+ ]
+}

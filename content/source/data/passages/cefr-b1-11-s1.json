@@ -1,0 +1,49 @@
+{
+ "id": "cefr-b1-11-s1",
+ "title": "11 (B1)（1/3）",
+ "level": "B1",
+ "topic": "reference",
+ "words": 80,
+ "source": {
+  "name": "Cambridge English exams reading corpus (UniversalCEFR/cambridge_exams_en)",
+  "url": "https://huggingface.co/datasets/UniversalCEFR/cambridge_exams_en",
+  "license": "CC BY-NC-SA 4.0",
+  "attribution": "Xia, Kochmar & Briscoe (2016) Cambridge English Readability Dataset；上游版权归 Cambridge University Press & Assessment。个人自学自用，不对外分发。",
+  "adapted": "已切段改编（原长文按句界切为 60~90 词小段）",
+  "packId": "cefr-cambridge",
+  "exam": "B1 Preliminary (PET)",
+  "translation": "zh 为人工译文（14 篇官方样卷 + 334 篇开放语料，逐句翻译）"
+ },
+ "sentences": [
+  {
+   "i": 0,
+   "en": "No Title Some people have complained about this year's collection, New Writing 3, although I cannot understand why.",
+   "zh": "无题：有些人对今年的选集《新写作 3》有意见，尽管我不明白为什么。"
+  },
+  {
+   "i": 1,
+   "en": "Surely 500 pages of original writing of this quality, for.",
+   "zh": "五百页这样水准的原创作品只要"
+  },
+  {
+   "i": 2,
+   "en": "99, is pretty amazing?",
+   "zh": "99，难道不相当惊人吗？"
+  },
+  {
+   "i": 3,
+   "en": "Fiction - both parts of novels and complete short stories - makes up most of the book.",
+   "zh": "小说——包括长篇小说节选和完整短篇——占了本书的大部分。"
+  },
+  {
+   "i": 4,
+   "en": "There are some enjoyable pieces by famous writers, such as Candia McWilliam and Rose Tremain.",
+   "zh": "有几篇名家作品很有意思，比如坎迪亚·麦克威廉和罗斯·特雷梅恩的。"
+  },
+  {
+   "i": 5,
+   "en": "It's a strange fact that the less well-known people seem to have written mainly about food.",
+   "zh": "奇怪的是，名气小一些的作者似乎主要写吃。"
+  }
+ ]
+}

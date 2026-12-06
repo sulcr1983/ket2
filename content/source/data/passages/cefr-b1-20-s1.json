@@ -1,0 +1,34 @@
+{
+ "id": "cefr-b1-20-s1",
+ "title": "20 (B1)（1/3）",
+ "level": "B1",
+ "topic": "reference",
+ "words": 69,
+ "source": {
+  "name": "Cambridge English exams reading corpus (UniversalCEFR/cambridge_exams_en)",
+  "url": "https://huggingface.co/datasets/UniversalCEFR/cambridge_exams_en",
+  "license": "CC BY-NC-SA 4.0",
+  "attribution": "Xia, Kochmar & Briscoe (2016) Cambridge English Readability Dataset；上游版权归 Cambridge University Press & Assessment。个人自学自用，不对外分发。",
+  "adapted": "已切段改编（原长文按句界切为 60~90 词小段）",
+  "packId": "cefr-cambridge",
+  "exam": "B1 Preliminary (PET)",
+  "translation": "zh 为人工译文（14 篇官方样卷 + 334 篇开放语料，逐句翻译）"
+ },
+ "sentences": [
+  {
+   "i": 0,
+   "en": "No Title When I injured my back I had to take a break from my running career.",
+   "zh": "无题：我背部受伤后，不得不暂别跑步生涯。"
+  },
+  {
+   "i": 1,
+   "en": "I decided to introduce more women to the sport, to show them how much fun it can be and to give them the confidence to get out and run.",
+   "zh": "我决定让更多女性接触这项运动，让她们看看跑步多有趣，也给她们走出去跑的自信。"
+  },
+  {
+   "i": 2,
+   "en": "I decided to start a running dub for women in my area because I was annoyed by the attitude of many race organisers.",
+   "zh": "我决定在本地为女性办一个跑步俱乐部，因为我被许多赛事组织者的态度惹恼了。"
+  }
+ ]
+}

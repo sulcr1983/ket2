@@ -1,0 +1,44 @@
+{
+ "id": "cefr-b1-31-s1",
+ "title": "31 (B1)（1/6）",
+ "level": "B1",
+ "topic": "reference",
+ "words": 71,
+ "source": {
+  "name": "Cambridge English exams reading corpus (UniversalCEFR/cambridge_exams_en)",
+  "url": "https://huggingface.co/datasets/UniversalCEFR/cambridge_exams_en",
+  "license": "CC BY-NC-SA 4.0",
+  "attribution": "Xia, Kochmar & Briscoe (2016) Cambridge English Readability Dataset；上游版权归 Cambridge University Press & Assessment。个人自学自用，不对外分发。",
+  "adapted": "已切段改编（原长文按句界切为 60~90 词小段）",
+  "packId": "cefr-cambridge",
+  "exam": "B1 Preliminary (PET)",
+  "translation": "zh 为人工译文（14 篇官方样卷 + 334 篇开放语料，逐句翻译）"
+ },
+ "sentences": [
+  {
+   "i": 0,
+   "en": "Climbing to the top of Britain Each year thousands of people climb Ben Nevis in Scotland, and because of its northerly location, the climate can be bitterly cold.",
+   "zh": "登上英国之巅：每年有成千上万的人攀登苏格兰的本尼维斯山，由于地处偏北，气候可能冷得刺骨。"
+  },
+  {
+   "i": 1,
+   "en": "Climber Keith Hewitt describes his first time on Ben Nevis.",
+   "zh": "登山者基思·休伊特讲述他第一次登本尼维斯山的经历。"
+  },
+  {
+   "i": 2,
+   "en": "It was February, my first big winter climb.",
+   "zh": "那是二月，我第一次冬季大攀登。"
+  },
+  {
+   "i": 3,
+   "en": "Our route was up the north face of the mountain to Tower Ridge.",
+   "zh": "我们的路线是沿山北面上到塔岭。"
+  },
+  {
+   "i": 4,
+   "en": "It's six hundred metres up - probably the longest climb in Britain.",
+   "zh": "那里高六百米——大概是英国最长的攀登路线。"
+  }
+ ]
+}

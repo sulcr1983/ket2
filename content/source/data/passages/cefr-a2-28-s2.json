@@ -1,0 +1,49 @@
+{
+ "id": "cefr-a2-28-s2",
+ "title": "28 (A2)（2/3）",
+ "level": "A2",
+ "topic": "reference",
+ "words": 89,
+ "source": {
+  "name": "Cambridge English exams reading corpus (UniversalCEFR/cambridge_exams_en)",
+  "url": "https://huggingface.co/datasets/UniversalCEFR/cambridge_exams_en",
+  "license": "CC BY-NC-SA 4.0",
+  "attribution": "Xia, Kochmar & Briscoe (2016) Cambridge English Readability Dataset；上游版权归 Cambridge University Press & Assessment。个人自学自用，不对外分发。",
+  "adapted": "已切段改编（原长文按句界切为 60~90 词小段）",
+  "packId": "cefr-cambridge",
+  "exam": "A2 Key (KET)",
+  "translation": "zh 为人工译文（14 篇官方样卷 + 334 篇开放语料，逐句翻译）"
+ },
+ "sentences": [
+  {
+   "i": 0,
+   "en": "And so Bill has learned what young children want to read.",
+   "zh": "就这样，比尔摸清了小孩子想读什么。"
+  },
+  {
+   "i": 1,
+   "en": "Bill writes about the life in his village and on the farms near it.",
+   "zh": "比尔写的是他村子里的生活，以及附近农场上的事。"
+  },
+  {
+   "i": 2,
+   "en": "His fifth book is his favourite: The Sheepdog is about a farmer and the dog that helps him.",
+   "zh": "他的第五本书是他最喜欢的：《牧羊犬》讲的是一个农夫和帮他的狗。"
+  },
+  {
+   "i": 3,
+   "en": "I have always liked animals,' says Bill, 'and dogs are so clever, they learn very quickly.",
+   "zh": "“我一直喜欢动物，”比尔说，“狗又特别聪明，学得很快。”"
+  },
+  {
+   "i": 4,
+   "en": "Last year, the book was made into a film with real animals and actors.",
+   "zh": "去年，这本书被拍成了电影，用了真实的动物和演员。"
+  },
+  {
+   "i": 5,
+   "en": "The film-makers used the latest computer technology to make people think that the animals are speaking.",
+   "zh": "制片方用了最新的电脑技术，让人以为动物在说话。"
+  }
+ ]
+}

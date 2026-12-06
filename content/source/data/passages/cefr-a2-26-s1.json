@@ -1,0 +1,59 @@
+{
+ "id": "cefr-a2-26-s1",
+ "title": "26 (A2)（1/2）",
+ "level": "A2",
+ "topic": "reference",
+ "words": 79,
+ "source": {
+  "name": "Cambridge English exams reading corpus (UniversalCEFR/cambridge_exams_en)",
+  "url": "https://huggingface.co/datasets/UniversalCEFR/cambridge_exams_en",
+  "license": "CC BY-NC-SA 4.0",
+  "attribution": "Xia, Kochmar & Briscoe (2016) Cambridge English Readability Dataset；上游版权归 Cambridge University Press & Assessment。个人自学自用，不对外分发。",
+  "adapted": "已切段改编（原长文按句界切为 60~90 词小段）",
+  "packId": "cefr-cambridge",
+  "exam": "A2 Key (KET)",
+  "translation": "zh 为人工译文（14 篇官方样卷 + 334 篇开放语料，逐句翻译）"
+ },
+ "sentences": [
+  {
+   "i": 0,
+   "en": "Line dancing Thousands of people in Britain have a new hobby -- line dancing.",
+   "zh": "排舞：英国成千上万的人有了一项新爱好——排舞。"
+  },
+  {
+   "i": 1,
+   "en": "In almost every town, you will find clubs and classes for this new activity.",
+   "zh": "几乎每个城镇都能找到这项新活动的俱乐部和课程。"
+  },
+  {
+   "i": 2,
+   "en": "Line dancing is easy to learn.",
+   "zh": "排舞很容易学。"
+  },
+  {
+   "i": 3,
+   "en": "If you have two feet and can walk, then you can do it!",
+   "zh": "只要你有两只脚、会走路，就能跳！"
+  },
+  {
+   "i": 4,
+   "en": "Fiona Lever, a teacher, says.",
+   "zh": "老师菲奥娜·利弗说。"
+  },
+  {
+   "i": 5,
+   "en": "You don't need a partner because you dance in groups.",
+   "zh": "不需要舞伴，因为大家是成群跳的。"
+  },
+  {
+   "i": 6,
+   "en": "It's the best way to make new friends.",
+   "zh": "这是交新朋友最好的方式。"
+  },
+  {
+   "i": 7,
+   "en": "In my classes, there are young and old people.",
+   "zh": "我的班上有年轻人也有老人。"
+  }
+ ]
+}

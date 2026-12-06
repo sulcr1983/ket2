@@ -1,0 +1,39 @@
+{
+ "id": "cefr-b1-52-s1",
+ "title": "52 (B1)（1/6）",
+ "level": "B1",
+ "topic": "reference",
+ "words": 75,
+ "source": {
+  "name": "Cambridge English exams reading corpus (UniversalCEFR/cambridge_exams_en)",
+  "url": "https://huggingface.co/datasets/UniversalCEFR/cambridge_exams_en",
+  "license": "CC BY-NC-SA 4.0",
+  "attribution": "Xia, Kochmar & Briscoe (2016) Cambridge English Readability Dataset；上游版权归 Cambridge University Press & Assessment。个人自学自用，不对外分发。",
+  "adapted": "已切段改编（原长文按句界切为 60~90 词小段）",
+  "packId": "cefr-cambridge",
+  "exam": "B1 Preliminary (PET)",
+  "translation": "zh 为人工译文（14 篇官方样卷 + 334 篇开放语料，逐句翻译）"
+ },
+ "sentences": [
+  {
+   "i": 0,
+   "en": "Eight-eighteen News Eight-eighteen News is a news agency for young people The members of our agency are aged 8-18.",
+   "zh": "Eight-eighteen 新闻：Eight-eighteen 新闻是一家面向青少年的新闻社，成员年龄 8 至 18 岁。"
+  },
+  {
+   "i": 1,
+   "en": "We collect news and write news reports, stories and articles.",
+   "zh": "我们采集新闻，撰写报道、故事和文章。"
+  },
+  {
+   "i": 2,
+   "en": "We send these to leading national and local newspapers, magazines, television, radio and websites to be published.",
+   "zh": "我们把稿件寄给全国性和地方性大报、杂志、电视、广播和网站发表。"
+  },
+  {
+   "i": 3,
+   "en": "The news stories and articles by our members that are accepted by newspapers and TV and radio stations, can all be read or listened to on the Eight-eighteen website.",
+   "zh": "成员被报纸、电视台和电台采用的新闻和文章，都能在 Eight-eighteen 网站上读到或听到。"
+  }
+ ]
+}

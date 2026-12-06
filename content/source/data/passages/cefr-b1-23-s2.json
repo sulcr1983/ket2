@@ -1,0 +1,49 @@
+{
+ "id": "cefr-b1-23-s2",
+ "title": "23 (B1)（2/3）",
+ "level": "B1",
+ "topic": "reference",
+ "words": 87,
+ "source": {
+  "name": "Cambridge English exams reading corpus (UniversalCEFR/cambridge_exams_en)",
+  "url": "https://huggingface.co/datasets/UniversalCEFR/cambridge_exams_en",
+  "license": "CC BY-NC-SA 4.0",
+  "attribution": "Xia, Kochmar & Briscoe (2016) Cambridge English Readability Dataset；上游版权归 Cambridge University Press & Assessment。个人自学自用，不对外分发。",
+  "adapted": "已切段改编（原长文按句界切为 60~90 词小段）",
+  "packId": "cefr-cambridge",
+  "exam": "B1 Preliminary (PET)",
+  "translation": "zh 为人工译文（14 篇官方样卷 + 334 篇开放语料，逐句翻译）"
+ },
+ "sentences": [
+  {
+   "i": 0,
+   "en": "A young man asked me what was wrong and I explained what had happened to me.",
+   "zh": "一个年轻人问我怎么了，我把发生的事告诉了他。"
+  },
+  {
+   "i": 1,
+   "en": "He gave me some money for my bus fare home.",
+   "zh": "他给了我一些钱坐车回家。"
+  },
+  {
+   "i": 2,
+   "en": "When I told the bus driver what had happened he said I should keep the fare.",
+   "zh": "我告诉公交车司机后，他说车费不用给了。"
+  },
+  {
+   "i": 3,
+   "en": "I got home safely and the telephone rang soon after.",
+   "zh": "我平安到家，不久电话就响了。"
+  },
+  {
+   "i": 4,
+   "en": "It was the manager of CityBus, the company that owned the bus on which I had left my handbag.",
+   "zh": "是 CityBus 公司的经理打来的，我落包的公交车属于这家公司。"
+  },
+  {
+   "i": 5,
+   "en": "He said that they had my handbag and he offered to drive over to return it.",
+   "zh": "他说包在他们那里，并主动开车送回来。"
+  }
+ ]
+}

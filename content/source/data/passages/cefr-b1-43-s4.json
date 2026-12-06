@@ -1,0 +1,34 @@
+{
+ "id": "cefr-b1-43-s4",
+ "title": "43 (B1)（4/6）",
+ "level": "B1",
+ "topic": "reference",
+ "words": 76,
+ "source": {
+  "name": "Cambridge English exams reading corpus (UniversalCEFR/cambridge_exams_en)",
+  "url": "https://huggingface.co/datasets/UniversalCEFR/cambridge_exams_en",
+  "license": "CC BY-NC-SA 4.0",
+  "attribution": "Xia, Kochmar & Briscoe (2016) Cambridge English Readability Dataset；上游版权归 Cambridge University Press & Assessment。个人自学自用，不对外分发。",
+  "adapted": "已切段改编（原长文按句界切为 60~90 词小段）",
+  "packId": "cefr-cambridge",
+  "exam": "B1 Preliminary (PET)",
+  "translation": "zh 为人工译文（14 篇官方样卷 + 334 篇开放语料，逐句翻译）"
+ },
+ "sentences": [
+  {
+   "i": 0,
+   "en": "Another possibility is to take the cable car from the desert floor to the top of the nearby mountains, the longest such ride anywhere, and enjoy a bird's-eye view of the festival.",
+   "zh": "另一个选择是坐缆车从沙漠地面升到附近山顶，这是世界上最长的同类缆车，俯瞰整个节日。"
+  },
+  {
+   "i": 1,
+   "en": "There are plenty of other attractions for visitors of all ages, including balloon races and firework displays on the opening evening and the last three evenings of the festival.",
+   "zh": "面向各年龄游客的看点还有很多，包括气球比赛，以及开幕当晚和最后三晚的烟花表演。"
+  },
+  {
+   "i": 2,
+   "en": "The Albuquerque Box This is a local wind pattern that creates perfect conditions for balloonists.",
+   "zh": "阿尔伯克基盒：这是一种当地的风型，为热气球飞行者创造了绝佳条件。"
+  }
+ ]
+}

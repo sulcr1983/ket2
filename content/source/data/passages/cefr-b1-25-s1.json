@@ -1,0 +1,39 @@
+{
+ "id": "cefr-b1-25-s1",
+ "title": "25 (B1)（1/5）",
+ "level": "B1",
+ "topic": "reference",
+ "words": 69,
+ "source": {
+  "name": "Cambridge English exams reading corpus (UniversalCEFR/cambridge_exams_en)",
+  "url": "https://huggingface.co/datasets/UniversalCEFR/cambridge_exams_en",
+  "license": "CC BY-NC-SA 4.0",
+  "attribution": "Xia, Kochmar & Briscoe (2016) Cambridge English Readability Dataset；上游版权归 Cambridge University Press & Assessment。个人自学自用，不对外分发。",
+  "adapted": "已切段改编（原长文按句界切为 60~90 词小段）",
+  "packId": "cefr-cambridge",
+  "exam": "B1 Preliminary (PET)",
+  "translation": "zh 为人工译文（14 篇官方样卷 + 334 篇开放语料，逐句翻译）"
+ },
+ "sentences": [
+  {
+   "i": 0,
+   "en": "Membership The Short Story Society exists to help writers in Britain today.",
+   "zh": "会员：短篇小说协会的宗旨是帮助当今英国的作家。"
+  },
+  {
+   "i": 1,
+   "en": "Started in 1899, the Short Story Society is now one of Britain's most active arts organisations.",
+   "zh": "协会始于 1899 年，如今是英国最活跃的艺术组织之一。"
+  },
+  {
+   "i": 2,
+   "en": "Society Magazines We produce a range of excellent magazines, including the popular Short Story Review.",
+   "zh": "协会杂志：我们出版多种优秀杂志，包括受欢迎的《短篇小说评论》。"
+  },
+  {
+   "i": 3,
+   "en": "This magazine includes short stories by some of Britain's top writers, as well as providing plenty of opportunities for new writers to have their work printed.",
+   "zh": "这本杂志刊登英国一些顶尖作家的短篇，也为新作者提供大量发表机会。"
+  }
+ ]
+}

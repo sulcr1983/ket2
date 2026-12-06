@@ -1,0 +1,44 @@
+{
+ "id": "cefr-a2-52-s2",
+ "title": "52 (A2)（2/3）",
+ "level": "A2",
+ "topic": "reference",
+ "words": 79,
+ "source": {
+  "name": "Cambridge English exams reading corpus (UniversalCEFR/cambridge_exams_en)",
+  "url": "https://huggingface.co/datasets/UniversalCEFR/cambridge_exams_en",
+  "license": "CC BY-NC-SA 4.0",
+  "attribution": "Xia, Kochmar & Briscoe (2016) Cambridge English Readability Dataset；上游版权归 Cambridge University Press & Assessment。个人自学自用，不对外分发。",
+  "adapted": "已切段改编（原长文按句界切为 60~90 词小段）",
+  "packId": "cefr-cambridge",
+  "exam": "A2 Key (KET)",
+  "translation": "zh 为人工译文（14 篇官方样卷 + 334 篇开放语料，逐句翻译）"
+ },
+ "sentences": [
+  {
+   "i": 0,
+   "en": "Oleg Gagarin Oleg was the youngest of five children and when he was four years old his father, who liked playing the piano, taught him some traditional Russian music.",
+   "zh": "奥列格·加加林　奥列格是五个孩子中最小的，四岁时，喜欢弹钢琴的父亲教了他一些俄罗斯传统音乐。"
+  },
+  {
+   "i": 1,
+   "en": "When he was six, he started having lessons with a piano teacher who lived in the same city.",
+   "zh": "六岁时，他开始跟同城的一位钢琴老师上课。"
+  },
+  {
+   "i": 2,
+   "en": "Oleg soon began to win prizes for his piano playing.",
+   "zh": "奥列格很快就在钢琴比赛中获奖。"
+  },
+  {
+   "i": 3,
+   "en": "At the age of fourteen, he went to a music college in Austria for two years.",
+   "zh": "十四岁时，他去奥地利的一所音乐学院学了两年。"
+  },
+  {
+   "i": 4,
+   "en": "Later, he returned home to Russia.",
+   "zh": "后来他回到俄罗斯。"
+  }
+ ]
+}

@@ -1,0 +1,59 @@
+{
+ "id": "cefr-a2-8-s1",
+ "title": "8 (A2)（1/2）",
+ "level": "A2",
+ "topic": "reference",
+ "words": 79,
+ "source": {
+  "name": "Cambridge English exams reading corpus (UniversalCEFR/cambridge_exams_en)",
+  "url": "https://huggingface.co/datasets/UniversalCEFR/cambridge_exams_en",
+  "license": "CC BY-NC-SA 4.0",
+  "attribution": "Xia, Kochmar & Briscoe (2016) Cambridge English Readability Dataset；上游版权归 Cambridge University Press & Assessment。个人自学自用，不对外分发。",
+  "adapted": "已切段改编（原长文按句界切为 60~90 词小段）",
+  "packId": "cefr-cambridge",
+  "exam": "A2 Key (KET)",
+  "translation": "zh 为人工译文（14 篇官方样卷 + 334 篇开放语料，逐句翻译）"
+ },
+ "sentences": [
+  {
+   "i": 0,
+   "en": "The Rhino There are five different types of rhino in the world today.",
+   "zh": "犀牛：如今世界上有五种犀牛。"
+  },
+  {
+   "i": 1,
+   "en": "The Black and White Rhino live in the open fields of Africa.",
+   "zh": "黑犀和白犀生活在非洲开阔的原野上。"
+  },
+  {
+   "i": 2,
+   "en": "The others live in forests in Asia.",
+   "zh": "其余的住在亚洲的森林里。"
+  },
+  {
+   "i": 3,
+   "en": "All rhinos have big, heavy bodies.",
+   "zh": "所有犀牛身体都又大又重。"
+  },
+  {
+   "i": 4,
+   "en": "Their skin is very hard and they have very little hair.",
+   "zh": "它们的皮很硬，毛很少。"
+  },
+  {
+   "i": 5,
+   "en": "The great body of the rhino stands on four short legs.",
+   "zh": "犀牛庞大的身躯站在四条短腿上。"
+  },
+  {
+   "i": 6,
+   "en": "Each foot has three toes.",
+   "zh": "每只脚有三个趾。"
+  },
+  {
+   "i": 7,
+   "en": "They usually walk very slowly, but they can run at 50 kilometres an hour.",
+   "zh": "它们通常走得很慢，但奔跑时速可达 50 公里。"
+  }
+ ]
+}

@@ -1,0 +1,64 @@
+{
+ "id": "cefr-a2-15-s1",
+ "title": "15 (A2)（1/2）",
+ "level": "A2",
+ "topic": "reference",
+ "words": 84,
+ "source": {
+  "name": "Cambridge English exams reading corpus (UniversalCEFR/cambridge_exams_en)",
+  "url": "https://huggingface.co/datasets/UniversalCEFR/cambridge_exams_en",
+  "license": "CC BY-NC-SA 4.0",
+  "attribution": "Xia, Kochmar & Briscoe (2016) Cambridge English Readability Dataset；上游版权归 Cambridge University Press & Assessment。个人自学自用，不对外分发。",
+  "adapted": "已切段改编（原长文按句界切为 60~90 词小段）",
+  "packId": "cefr-cambridge",
+  "exam": "A2 Key (KET)",
+  "translation": "zh 为人工译文（14 篇官方样卷 + 334 篇开放语料，逐句翻译）"
+ },
+ "sentences": [
+  {
+   "i": 0,
+   "en": "Dear Sir, I read your advertisement for English courses in the newspaper.",
+   "zh": "尊敬的先生：我在报纸上看到了你们的英语课程广告。"
+  },
+  {
+   "i": 1,
+   "en": "I would like to have some more information.",
+   "zh": "我想了解一些更多信息。"
+  },
+  {
+   "i": 2,
+   "en": "How much does a course cost?",
+   "zh": "一门课要多少钱？"
+  },
+  {
+   "i": 3,
+   "en": "Also, how long is each course and when does the next course start?",
+   "zh": "另外，每门课多长时间，下一期什么时候开课？"
+  },
+  {
+   "i": 4,
+   "en": "Yours, Maria Gonzalez Dear Ms.",
+   "zh": "此致　玛丽亚·冈萨雷斯　尊敬的"
+  },
+  {
+   "i": 5,
+   "en": "Gonzalez, Thank you for your letter.",
+   "zh": "冈萨雷斯女士：感谢您的来信。"
+  },
+  {
+   "i": 6,
+   "en": "Our next course starts in three weeks, on Monday, 9 May.",
+   "zh": "我们的下一期课程三周后开课，5 月 9 日星期一。"
+  },
+  {
+   "i": 7,
+   "en": "This is a 6-week course and it costs PS150.",
+   "zh": "这是一门 6 周的课程，费用 150 英镑。"
+  },
+  {
+   "i": 8,
+   "en": "If you prefer to begin in June, we have another 10-week course for PS200.",
+   "zh": "如果您更想六月开始，我们还有一门 10 周的课程，费用 200 英镑。"
+  }
+ ]
+}

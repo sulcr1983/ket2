@@ -1,0 +1,44 @@
+{
+ "id": "cefr-b1-47-s1",
+ "title": "47 (B1)（1/3）",
+ "level": "B1",
+ "topic": "reference",
+ "words": 86,
+ "source": {
+  "name": "Cambridge English exams reading corpus (UniversalCEFR/cambridge_exams_en)",
+  "url": "https://huggingface.co/datasets/UniversalCEFR/cambridge_exams_en",
+  "license": "CC BY-NC-SA 4.0",
+  "attribution": "Xia, Kochmar & Briscoe (2016) Cambridge English Readability Dataset；上游版权归 Cambridge University Press & Assessment。个人自学自用，不对外分发。",
+  "adapted": "已切段改编（原长文按句界切为 60~90 词小段）",
+  "packId": "cefr-cambridge",
+  "exam": "B1 Preliminary (PET)",
+  "translation": "zh 为人工译文（14 篇官方样卷 + 334 篇开放语料，逐句翻译）"
+ },
+ "sentences": [
+  {
+   "i": 0,
+   "en": "Being an older student At 32, I have just finished my first year at university.",
+   "zh": "做个年长学生：32 岁的我刚读完大学第一年。"
+  },
+  {
+   "i": 1,
+   "en": "As well as attending lectures regularly, I have had to learn to read books quickly and write long essays.",
+   "zh": "除了按时上课，我还得学会快速读书、写长论文。"
+  },
+  {
+   "i": 2,
+   "en": "I decided to go to university after fourteen years away from the classroom.",
+   "zh": "离开课堂十四年后，我决定上大学。"
+  },
+  {
+   "i": 3,
+   "en": "As a secretary, although I was earning a reasonable amount of money, I was bored doing something where I hardly had to think.",
+   "zh": "当秘书时，虽然收入还不错，但做几乎不用动脑的工作让我厌倦。"
+  },
+  {
+   "i": 4,
+   "en": "I became more and more depressed by the idea that I was stuck in the job.",
+   "zh": "想到自己困在这份工作里，我越来越沮丧。"
+  }
+ ]
+}

@@ -1,0 +1,39 @@
+{
+ "id": "cefr-b1-58-s2",
+ "title": "58 (B1)（2/6）",
+ "level": "B1",
+ "topic": "reference",
+ "words": 74,
+ "source": {
+  "name": "Cambridge English exams reading corpus (UniversalCEFR/cambridge_exams_en)",
+  "url": "https://huggingface.co/datasets/UniversalCEFR/cambridge_exams_en",
+  "license": "CC BY-NC-SA 4.0",
+  "attribution": "Xia, Kochmar & Briscoe (2016) Cambridge English Readability Dataset；上游版权归 Cambridge University Press & Assessment。个人自学自用，不对外分发。",
+  "adapted": "已切段改编（原长文按句界切为 60~90 词小段）",
+  "packId": "cefr-cambridge",
+  "exam": "B1 Preliminary (PET)",
+  "translation": "zh 为人工译文（14 篇官方样卷 + 334 篇开放语料，逐句翻译）"
+ },
+ "sentences": [
+  {
+   "i": 0,
+   "en": "And the noise of the building machines was really loud, although the builders often had to stop work because it rained so hard.",
+   "zh": "建筑机器的声音很吵，不过因为雨太大，建筑商常常不得不停工。"
+  },
+  {
+   "i": 1,
+   "en": "We all began to think the building would never be finished.",
+   "zh": "我们都开始觉得这楼永远盖不完。"
+  },
+  {
+   "i": 2,
+   "en": "We have five classrooms now, which are enormous - much bigger than in our previous school next door, which was very old.",
+   "zh": "现在我们有五间教室，非常大——比隔壁那所很旧的原来的学校大得多。"
+  },
+  {
+   "i": 3,
+   "en": "We share one room with people in the town when they want to have meetings and so on.",
+   "zh": "我们有一间房和镇上的人共用，他们开会之类的时候用。"
+  }
+ ]
+}

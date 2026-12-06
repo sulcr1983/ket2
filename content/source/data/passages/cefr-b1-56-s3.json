@@ -1,0 +1,39 @@
+{
+ "id": "cefr-b1-56-s3",
+ "title": "56 (B1)（3/4）",
+ "level": "B1",
+ "topic": "reference",
+ "words": 90,
+ "source": {
+  "name": "Cambridge English exams reading corpus (UniversalCEFR/cambridge_exams_en)",
+  "url": "https://huggingface.co/datasets/UniversalCEFR/cambridge_exams_en",
+  "license": "CC BY-NC-SA 4.0",
+  "attribution": "Xia, Kochmar & Briscoe (2016) Cambridge English Readability Dataset；上游版权归 Cambridge University Press & Assessment。个人自学自用，不对外分发。",
+  "adapted": "已切段改编（原长文按句界切为 60~90 词小段）",
+  "packId": "cefr-cambridge",
+  "exam": "B1 Preliminary (PET)",
+  "translation": "zh 为人工译文（14 篇官方样卷 + 334 篇开放语料，逐句翻译）"
+ },
+ "sentences": [
+  {
+   "i": 0,
+   "en": "This has rented in the band having to cancel their next tour.",
+   "zh": "这导致乐队不得不取消下一轮巡演。"
+  },
+  {
+   "i": 1,
+   "en": "(Anyone who has bought tickets need not worry as dl the concerts will be rearranged as soon as Rob has.",
+   "zh": "（已购票的人不用担心，等罗布恢复后所有音乐会都会重新安排。）"
+  },
+  {
+   "i": 2,
+   "en": ") On this CD Moonshine show they can produce perfect music in a variety of styles from the slow ones we are familiar with to the ones that will keep your feet tapping.",
+   "zh": "在这张 CD 里，Moonshine 展示了他们能做出各种风格的完美音乐，从我们熟悉的慢歌到让你跟着抖脚的快歌。"
+  },
+  {
+   "i": 3,
+   "en": "I did feel though that they put their best songs at the beginning and the last few tracks were not of quite the same quality.",
+   "zh": "不过我觉得他们把最好的歌放在前面，最后几首质量稍逊。"
+  }
+ ]
+}

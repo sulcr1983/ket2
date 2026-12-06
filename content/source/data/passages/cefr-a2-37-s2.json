@@ -1,0 +1,49 @@
+{
+ "id": "cefr-a2-37-s2",
+ "title": "37 (A2)（2/3）",
+ "level": "A2",
+ "topic": "reference",
+ "words": 86,
+ "source": {
+  "name": "Cambridge English exams reading corpus (UniversalCEFR/cambridge_exams_en)",
+  "url": "https://huggingface.co/datasets/UniversalCEFR/cambridge_exams_en",
+  "license": "CC BY-NC-SA 4.0",
+  "attribution": "Xia, Kochmar & Briscoe (2016) Cambridge English Readability Dataset；上游版权归 Cambridge University Press & Assessment。个人自学自用，不对外分发。",
+  "adapted": "已切段改编（原长文按句界切为 60~90 词小段）",
+  "packId": "cefr-cambridge",
+  "exam": "A2 Key (KET)",
+  "translation": "zh 为人工译文（14 篇官方样卷 + 334 篇开放语料，逐句翻译）"
+ },
+ "sentences": [
+  {
+   "i": 0,
+   "en": "I like Britain and I want to return, but my daughter, Felicity, is going to start college here soon, so it won't be for another four years.",
+   "zh": "我喜欢英国，也想回去，但我女儿费莉西蒂很快要在这里上大学，所以还得再等四年。"
+  },
+  {
+   "i": 1,
+   "en": "I have just been to England for six weeks to work on a radio programme about the English language and also to talk about the book I've just written.",
+   "zh": "我刚去英格兰待了六周，做一档关于英语的广播节目，也谈谈我刚写的书。"
+  },
+  {
+   "i": 2,
+   "en": "Most writers don't like doing this;",
+   "zh": "大多数作家不喜欢这样；"
+  },
+  {
+   "i": 3,
+   "en": "they don't like travelling around the country, selling their book.",
+   "zh": "他们不喜欢满国跑着卖书。"
+  },
+  {
+   "i": 4,
+   "en": "I don't mind it.",
+   "zh": "我不介意。"
+  },
+  {
+   "i": 5,
+   "en": "I like visiting new places and meeting lots of people.",
+   "zh": "我喜欢去新地方，见很多人。"
+  }
+ ]
+}

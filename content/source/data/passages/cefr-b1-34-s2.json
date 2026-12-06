@@ -1,0 +1,34 @@
+{
+ "id": "cefr-b1-34-s2",
+ "title": "34 (B1)（2/6）",
+ "level": "B1",
+ "topic": "reference",
+ "words": 79,
+ "source": {
+  "name": "Cambridge English exams reading corpus (UniversalCEFR/cambridge_exams_en)",
+  "url": "https://huggingface.co/datasets/UniversalCEFR/cambridge_exams_en",
+  "license": "CC BY-NC-SA 4.0",
+  "attribution": "Xia, Kochmar & Briscoe (2016) Cambridge English Readability Dataset；上游版权归 Cambridge University Press & Assessment。个人自学自用，不对外分发。",
+  "adapted": "已切段改编（原长文按句界切为 60~90 词小段）",
+  "packId": "cefr-cambridge",
+  "exam": "B1 Preliminary (PET)",
+  "translation": "zh 为人工译文（14 篇官方样卷 + 334 篇开放语料，逐句翻译）"
+ },
+ "sentences": [
+  {
+   "i": 0,
+   "en": "This time, however, she held her breath for over three and a half minutes, which made her the only female in any sport to break the world record of a man.",
+   "zh": "不过这一次，她屏息超过三分半钟，成为任何运动项目中唯一打破男子世界纪录的女性。"
+  },
+  {
+   "i": 1,
+   "en": "A team of fourteen safety divers at different depths watched the dive.",
+   "zh": "一支由十四名安全潜水员组成的队伍在不同深度观看了这次下潜。"
+  },
+  {
+   "i": 2,
+   "en": "Following reports of several serious accidents involving other divers, some people have complained that free-diving is too dangerous a sport, but Tanya doesn't agree, insisting that safety is the most important thing, followed closely by training.",
+   "zh": "在几起涉及其他潜水员的严重事故报道之后，有人抱怨自由潜水太危险，但坦娅不同意，坚持认为安全最重要，紧随其后的是训练。"
+  }
+ ]
+}

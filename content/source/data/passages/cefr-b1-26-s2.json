@@ -1,0 +1,49 @@
+{
+ "id": "cefr-b1-26-s2",
+ "title": "26 (B1)（2/4）",
+ "level": "B1",
+ "topic": "reference",
+ "words": 87,
+ "source": {
+  "name": "Cambridge English exams reading corpus (UniversalCEFR/cambridge_exams_en)",
+  "url": "https://huggingface.co/datasets/UniversalCEFR/cambridge_exams_en",
+  "license": "CC BY-NC-SA 4.0",
+  "attribution": "Xia, Kochmar & Briscoe (2016) Cambridge English Readability Dataset；上游版权归 Cambridge University Press & Assessment。个人自学自用，不对外分发。",
+  "adapted": "已切段改编（原长文按句界切为 60~90 词小段）",
+  "packId": "cefr-cambridge",
+  "exam": "B1 Preliminary (PET)",
+  "translation": "zh 为人工译文（14 篇官方样卷 + 334 篇开放语料，逐句翻译）"
+ },
+ "sentences": [
+  {
+   "i": 0,
+   "en": "While I was in Chile, my mother emailed me to say there were plans to turn the book into a TV drama.",
+   "zh": "我在智利时，妈妈发邮件说有计划把这本书改编成电视剧。"
+  },
+  {
+   "i": 1,
+   "en": "I knew I had to go for the part.",
+   "zh": "我知道自己必须去争取这个角色。"
+  },
+  {
+   "i": 2,
+   "en": "She was surprised at first, but sent my photograph to the director and persuaded him to meet me.",
+   "zh": "她起初很惊讶，但还是把我的照片寄给导演，说服他见我。"
+  },
+  {
+   "i": 3,
+   "en": "I flew back and got the part.",
+   "zh": "我飞回来，拿到了角色。"
+  },
+  {
+   "i": 4,
+   "en": "The outdoor filming started a week into term, so I got permission from the university to be away for three weeks.",
+   "zh": "外景在开学一周后开拍，所以我向学校请了三周假。"
+  },
+  {
+   "i": 5,
+   "en": "Once I was back at university, I got up at.",
+   "zh": "回到学校后，我早上"
+  }
+ ]
+}

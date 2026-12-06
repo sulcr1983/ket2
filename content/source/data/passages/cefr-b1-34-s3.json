@@ -1,0 +1,39 @@
+{
+ "id": "cefr-b1-34-s3",
+ "title": "34 (B1)（3/6）",
+ "level": "B1",
+ "topic": "reference",
+ "words": 80,
+ "source": {
+  "name": "Cambridge English exams reading corpus (UniversalCEFR/cambridge_exams_en)",
+  "url": "https://huggingface.co/datasets/UniversalCEFR/cambridge_exams_en",
+  "license": "CC BY-NC-SA 4.0",
+  "attribution": "Xia, Kochmar & Briscoe (2016) Cambridge English Readability Dataset；上游版权归 Cambridge University Press & Assessment。个人自学自用，不对外分发。",
+  "adapted": "已切段改编（原长文按句界切为 60~90 词小段）",
+  "packId": "cefr-cambridge",
+  "exam": "B1 Preliminary (PET)",
+  "translation": "zh 为人工译文（14 篇官方样卷 + 334 篇开放语料，逐句翻译）"
+ },
+ "sentences": [
+  {
+   "i": 0,
+   "en": "Most free-divers concentrate on one or two types of event within the sport, but whatever Tanya is in training for, her practice timetable remains the same.",
+   "zh": "大多数自由潜水员专注这项运动中的一两种项目，但无论坦娅在为哪种项目训练，她的训练时间表都一样。"
+  },
+  {
+   "i": 1,
+   "en": "Two thirds of the programme is spent doing land-based training at the gym, with the rest divided between the pool and the ocean.",
+   "zh": "三分之二的计划花在健身房的陆上训练，其余分给泳池和海洋。"
+  },
+  {
+   "i": 2,
+   "en": "She uses an exercise bike to help improve the fitness of her heart.",
+   "zh": "她用健身车来改善心肺功能。"
+  },
+  {
+   "i": 3,
+   "en": "However, she doesn't run, whether outdoors or on running machines, because she doesn't want to injure her knees.",
+   "zh": "不过她不跑步，无论在户外还是跑步机上，因为她不想伤到膝盖。"
+  }
+ ]
+}

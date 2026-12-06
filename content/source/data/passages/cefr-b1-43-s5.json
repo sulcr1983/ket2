@@ -1,0 +1,44 @@
+{
+ "id": "cefr-b1-43-s5",
+ "title": "43 (B1)（5/6）",
+ "level": "B1",
+ "topic": "reference",
+ "words": 89,
+ "source": {
+  "name": "Cambridge English exams reading corpus (UniversalCEFR/cambridge_exams_en)",
+  "url": "https://huggingface.co/datasets/UniversalCEFR/cambridge_exams_en",
+  "license": "CC BY-NC-SA 4.0",
+  "attribution": "Xia, Kochmar & Briscoe (2016) Cambridge English Readability Dataset；上游版权归 Cambridge University Press & Assessment。个人自学自用，不对外分发。",
+  "adapted": "已切段改编（原长文按句界切为 60~90 词小段）",
+  "packId": "cefr-cambridge",
+  "exam": "B1 Preliminary (PET)",
+  "translation": "zh 为人工译文（14 篇官方样卷 + 334 篇开放语料，逐句翻译）"
+ },
+ "sentences": [
+  {
+   "i": 0,
+   "en": "The Sandia Mountains protect the balloons from strong winds, and at the same time create gentler currents of wind at different heights.",
+   "zh": "桑迪亚山脉为气球挡住强风，同时在不同高度形成较柔和的气流。"
+  },
+  {
+   "i": 1,
+   "en": "This means that by rising or descending, skilful pilots can control the direction of their balloons.",
+   "zh": "这意味着技术娴熟的飞行员可以通过上升或下降来控制气球方向。"
+  },
+  {
+   "i": 2,
+   "en": "Practical advice Buy your tickets in advance (they are available on line) and save yourself a long wait to get into the festival site.",
+   "zh": "实用建议：提前买票（可在网上购买），免得进场排长队。"
+  },
+  {
+   "i": 3,
+   "en": "Wear several layers of thin clothing.",
+   "zh": "穿几层薄衣服。"
+  },
+  {
+   "i": 4,
+   "en": "At night and in the early morning it can be quite cool, but during the day sunglasses and suncream are essential.",
+   "zh": "夜里和清晨可能相当冷，但白天太阳镜和防晒霜必不可少。"
+  }
+ ]
+}

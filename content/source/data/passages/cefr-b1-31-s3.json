@@ -1,0 +1,49 @@
+{
+ "id": "cefr-b1-31-s3",
+ "title": "31 (B1)（3/6）",
+ "level": "B1",
+ "topic": "reference",
+ "words": 89,
+ "source": {
+  "name": "Cambridge English exams reading corpus (UniversalCEFR/cambridge_exams_en)",
+  "url": "https://huggingface.co/datasets/UniversalCEFR/cambridge_exams_en",
+  "license": "CC BY-NC-SA 4.0",
+  "attribution": "Xia, Kochmar & Briscoe (2016) Cambridge English Readability Dataset；上游版权归 Cambridge University Press & Assessment。个人自学自用，不对外分发。",
+  "adapted": "已切段改编（原长文按句界切为 60~90 词小段）",
+  "packId": "cefr-cambridge",
+  "exam": "B1 Preliminary (PET)",
+  "translation": "zh 为人工译文（14 篇官方样卷 + 334 篇开放语料，逐句翻译）"
+ },
+ "sentences": [
+  {
+   "i": 0,
+   "en": "Although the weather forecast was perfect, with no strong winds, there was still a general feeling of nervousness when we set out.",
+   "zh": "虽然天气预报说天气很好、没有大风，出发时大家还是有些紧张。"
+  },
+  {
+   "i": 1,
+   "en": "Ben Nevis in winter is always a challenge.",
+   "zh": "冬天的本尼维斯始终是个挑战。"
+  },
+  {
+   "i": 2,
+   "en": "The track soon climbed and my legs felt heavy.",
+   "zh": "小路很快变得陡峭，我的腿发沉。"
+  },
+  {
+   "i": 3,
+   "en": "Being the weakest member of the group, I had to rest more frequently.",
+   "zh": "作为队里最弱的一个，我不得不更频繁地休息。"
+  },
+  {
+   "i": 4,
+   "en": "The others sometimes stopped for a break to let me catch up, but as soon as I reached them they set off again.",
+   "zh": "其他人有时停下来歇一歇等我赶上，可我一到他们身边，他们就又出发了。"
+  },
+  {
+   "i": 5,
+   "en": "I promised myself that in future I would always train properly before a climb.",
+   "zh": "我向自己保证，以后登山前一定好好训练。"
+  }
+ ]
+}

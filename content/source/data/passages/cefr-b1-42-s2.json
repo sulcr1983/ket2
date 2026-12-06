@@ -1,0 +1,34 @@
+{
+ "id": "cefr-b1-42-s2",
+ "title": "42 (B1)（2/2）",
+ "level": "B1",
+ "topic": "reference",
+ "words": 76,
+ "source": {
+  "name": "Cambridge English exams reading corpus (UniversalCEFR/cambridge_exams_en)",
+  "url": "https://huggingface.co/datasets/UniversalCEFR/cambridge_exams_en",
+  "license": "CC BY-NC-SA 4.0",
+  "attribution": "Xia, Kochmar & Briscoe (2016) Cambridge English Readability Dataset；上游版权归 Cambridge University Press & Assessment。个人自学自用，不对外分发。",
+  "adapted": "已切段改编（原长文按句界切为 60~90 词小段）",
+  "packId": "cefr-cambridge",
+  "exam": "B1 Preliminary (PET)",
+  "translation": "zh 为人工译文（14 篇官方样卷 + 334 篇开放语料，逐句翻译）"
+ },
+ "sentences": [
+  {
+   "i": 0,
+   "en": "People who think that zoos are a good idea say they provide us with the opportunity to learn about the natural world and be close to wild animals.",
+   "zh": "认为动物园好的人说，它让我们有机会了解自然世界、亲近野生动物。"
+  },
+  {
+   "i": 1,
+   "en": "Both of these would not be possible without zoos.",
+   "zh": "没有动物园，这两点都做不到。"
+  },
+  {
+   "i": 2,
+   "en": "On the other hand, some people disapprove of zoos because they believe it is wrong to put animals in cages, and argue that in zoos which are not managed properly, animals live in dirty conditions and eat unsuitable food.",
+   "zh": "另一方面，有些人不赞成动物园，因为他们认为把动物关进笼子是错的，并指出管理不善的动物园里，动物生活在肮脏的环境中，吃不适合的食物。"
+  }
+ ]
+}

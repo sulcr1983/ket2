@@ -1,0 +1,228 @@
+{
+ "catalogVersion": 1,
+ "updatedAt": 0,
+ "offline": true,
+ "note": "离线兜底目录：网络取不到云端 catalog 时使用；pack 体在本机 data/wordpacks/ 直接读取",
+ "packs": [
+  {
+   "id": "ket-core",
+   "name": "强化词 · KET Part1 必背核心词",
+   "type": "words",
+   "cat": "cambridge",
+   "sub": "ket",
+   "cefrId": "A2",
+   "count": 82,
+   "unit": "词",
+   "version": "1.0.0",
+   "size": "0.1MB",
+   "source": "本机自带（离线可装）",
+   "origin": "local",
+   "localFile": "ket-core.json",
+   "meta": "82 词 · 强化词 · KET Part1 必背核心词",
+   "sources": [
+    {
+     "name": "本机自带（离线可装）"
+    }
+   ],
+   "packBytes": 67041
+  },
+  {
+   "id": "sight-preschool",
+   "name": "幼儿高频词 · Sight Words 92",
+   "type": "words",
+   "cat": "basics",
+   "sub": "sight",
+   "cefrId": "Pre-A1",
+   "count": 92,
+   "unit": "词",
+   "version": "1.0.0",
+   "size": "0.1MB",
+   "source": "本机自带（离线可装）",
+   "origin": "local",
+   "localFile": "sight-preschool.json",
+   "meta": "92 词 · Sight Words · 学前",
+   "sources": [
+    {
+     "name": "本机自带（离线可装）"
+    }
+   ],
+   "packBytes": 64194
+  },
+  {
+   "id": "sight-dolch",
+   "name": "Sight Words 全套 · 道尔奇 315",
+   "type": "words",
+   "cat": "basics",
+   "sub": "sight",
+   "cefrId": "Pre-A1",
+   "count": 315,
+   "unit": "词",
+   "version": "1.0.0",
+   "size": "0.2MB",
+   "source": "本机自带（离线可装）",
+   "origin": "local",
+   "localFile": "sight-dolch.json",
+   "meta": "315 词 · Sight Words · Dolch",
+   "sources": [
+    {
+     "name": "本机自带（离线可装）"
+    }
+   ],
+   "packBytes": 226861
+  },
+  {
+   "id": "yle-movers",
+   "name": "YLE Movers 词表（A1）",
+   "type": "words",
+   "cat": "cambridge",
+   "sub": "yle",
+   "cefrId": "A1",
+   "count": 353,
+   "unit": "词",
+   "version": "1.0.0",
+   "size": "0.2MB",
+   "source": "本机自带（离线可装）",
+   "origin": "local",
+   "localFile": "yle-movers.json",
+   "meta": "353 词 · YLE Movers",
+   "sources": [
+    {
+     "name": "本机自带（离线可装）"
+    }
+   ],
+   "packBytes": 214800
+  },
+  {
+   "id": "yle-starters",
+   "name": "YLE Starters 词表（Pre A1）",
+   "type": "words",
+   "cat": "cambridge",
+   "sub": "yle",
+   "cefrId": "Pre-A1",
+   "count": 441,
+   "unit": "词",
+   "version": "1.0.0",
+   "size": "0.3MB",
+   "source": "本机自带（离线可装）",
+   "origin": "local",
+   "localFile": "yle-starters.json",
+   "meta": "441 词 · YLE Starters",
+   "sources": [
+    {
+     "name": "本机自带（离线可装）"
+    }
+   ],
+   "packBytes": 263158
+  },
+  {
+   "id": "yle-flyers",
+   "name": "YLE Flyers 词表（A2）",
+   "type": "words",
+   "cat": "cambridge",
+   "sub": "yle",
+   "cefrId": "A1+",
+   "count": 504,
+   "unit": "词",
+   "version": "1.0.0",
+   "size": "0.3MB",
+   "source": "本机自带（离线可装）",
+   "origin": "local",
+   "localFile": "yle-flyers.json",
+   "meta": "504 词 · YLE Flyers",
+   "sources": [
+    {
+     "name": "本机自带（离线可装）"
+    }
+   ],
+   "packBytes": 310162
+  },
+  {
+   "id": "sight-fry",
+   "name": "Fry 高频词 1000",
+   "type": "words",
+   "cat": "basics",
+   "sub": "sight",
+   "cefrId": "Pre-A1",
+   "count": 1000,
+   "unit": "词",
+   "version": "1.0.0",
+   "size": "0.7MB",
+   "source": "本机自带（离线可装）",
+   "origin": "local",
+   "localFile": "sight-fry.json",
+   "meta": "1000 词 · Sight Words · Fry",
+   "sources": [
+    {
+     "name": "本机自带（离线可装）"
+    }
+   ],
+   "packBytes": 743074
+  },
+  {
+   "id": "ket-1500",
+   "name": "KET 官方词库",
+   "type": "words",
+   "cat": "cambridge",
+   "sub": "ket",
+   "cefrId": "A2",
+   "count": 1711,
+   "unit": "词",
+   "version": "1.0.0",
+   "size": "1.1MB",
+   "source": "本机自带（离线可装）",
+   "origin": "local",
+   "localFile": "ket-1500.json",
+   "meta": "1711 词 · KET 官方 1500 核心词",
+   "sources": [
+    {
+     "name": "本机自带（离线可装）"
+    }
+   ],
+   "packBytes": 1191503
+  },
+  {
+   "id": "pet-b1",
+   "name": "PET 官方词库（B1）",
+   "type": "words",
+   "cat": "cambridge",
+   "sub": "pet",
+   "cefrId": "B1",
+   "count": 2851,
+   "unit": "词",
+   "version": "1.0.0",
+   "size": "2.1MB",
+   "source": "本机自带（离线可装）",
+   "origin": "local",
+   "localFile": "pet-b1.json",
+   "meta": "2851 词 · PET B1 核心词",
+   "sources": [
+    {
+     "name": "本机自带（离线可装）"
+    }
+   ],
+   "packBytes": 2180263
+  },
+  {
+   "id": "speaking-ket-part1-part2",
+   "name": "口试演练 · KET + PET 全题型",
+   "type": "speaking",
+   "cat": "cambridge",
+   "sub": "ket",
+   "cefrId": "A2",
+   "count": 108,
+   "unit": "题",
+   "version": "2026.11.2",
+   "size": "0.04MB",
+   "source": "本机自带（离线可装）",
+   "origin": "local",
+   "localFile": "speaking-ket-part1-part2.json",
+   "meta": "108 题 · 口试演练 · KET Part1/Part2",
+   "sources": [
+    {
+     "name": "本机自带（离线可装）"
+    }
+   ],
+   "packBytes": 38285
+  }
+ ]
+}

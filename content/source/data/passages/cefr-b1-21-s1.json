@@ -1,0 +1,54 @@
+{
+ "id": "cefr-b1-21-s1",
+ "title": "21 (B1)（1/2）",
+ "level": "B1",
+ "topic": "reference",
+ "words": 86,
+ "source": {
+  "name": "Cambridge English exams reading corpus (UniversalCEFR/cambridge_exams_en)",
+  "url": "https://huggingface.co/datasets/UniversalCEFR/cambridge_exams_en",
+  "license": "CC BY-NC-SA 4.0",
+  "attribution": "Xia, Kochmar & Briscoe (2016) Cambridge English Readability Dataset；上游版权归 Cambridge University Press & Assessment。个人自学自用，不对外分发。",
+  "adapted": "已切段改编（原长文按句界切为 60~90 词小段）",
+  "packId": "cefr-cambridge",
+  "exam": "B1 Preliminary (PET)",
+  "translation": "zh 为人工译文（14 篇官方样卷 + 334 篇开放语料，逐句翻译）"
+ },
+ "sentences": [
+  {
+   "i": 0,
+   "en": "MONEY What is money?",
+   "zh": "钱：钱是什么？"
+  },
+  {
+   "i": 1,
+   "en": "The pound, the dollar or the franc are actually just like a gram or a kilometre.",
+   "zh": "英镑、美元或法郎，其实就像克或公里一样。"
+  },
+  {
+   "i": 2,
+   "en": "The difference is that you can exchange money for something else.",
+   "zh": "区别在于，你可以用钱去换别的东西。"
+  },
+  {
+   "i": 3,
+   "en": "A five pound note may buy a book, a huge bag of sweets, or a couple of cinema tickets.",
+   "zh": "一张五英镑钞票可以买一本书、一大袋糖，或两张电影票。"
+  },
+  {
+   "i": 4,
+   "en": "But the note itself is only a printed piece of paper which costs almost nothing to make.",
+   "zh": "但钞票本身只是一张印出来的纸，制作成本几乎为零。"
+  },
+  {
+   "i": 5,
+   "en": "Thousands of years ago, people didn't have money as we know it.",
+   "zh": "几千年前，人们还没有我们今天所知的货币。"
+  },
+  {
+   "i": 6,
+   "en": "There were no banks or even shops.",
+   "zh": "那时没有银行，甚至没有商店。"
+  }
+ ]
+}

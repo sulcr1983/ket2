@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160" fill="none">
+<defs>
+  <linearGradient id="mdFace" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#F4FFFA"/><stop offset=".45" stop-color="#A7E3C6"/>
+    <stop offset="1" stop-color="#5FB08B"/>
+  </linearGradient>
+  <linearGradient id="mdRib" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#1C644E"/><stop offset="1" stop-color="#0D3B2E"/>
+  </linearGradient>
+</defs>
+
+<ellipse cx="80" cy="140" rx="34" ry="5" fill="#04150F" opacity=".22"/>
+
+<!-- 缎带：两条斜带 + 燕尾 -->
+<path d="M62 96h36l-6 34-12-9-12 9Z" fill="url(#mdRib)" stroke="#08291F" stroke-width="1.4" stroke-linejoin="round"/>
+<path d="M68 100h6l-4 26" stroke="#FFFFFF" stroke-width="1.6" opacity=".18"/>
+
+<!-- 章体：双层圆（外圈深、内圈亮） -->
+<circle cx="80" cy="70" r="34" fill="url(#mdRib)" stroke="#08291F" stroke-width="1.6"/>
+<circle cx="80" cy="70" r="27" fill="url(#mdFace)" stroke="#FFFFFF" stroke-width="2"/>
+<!-- 上缘高光 -->
+<path d="M61 52a26 26 0 0 1 20-9" stroke="#FFFFFF" stroke-width="3.4" stroke-linecap="round" opacity=".85"/>
+
+<!-- 星：五角，奶油色（唯一一处暖色点缀） -->
+<path d="M80 52l5.8 12 13 1.9-9.4 9.2 2.2 13-11.6-6.1-11.6 6.1 2.2-13L61.2 66l13-1.9Z"
+      fill="#FDF3DE" stroke="#D9B274" stroke-width="1.4" stroke-linejoin="round"/>
+<path d="M80 52l5.8 12 13 1.9-9.4 9.2 2.2 13-11.6-6.1Z" fill="#FFFFFF" opacity=".45"/>
+
+<!-- 两侧小光点 -->
+<circle cx="126" cy="46" r="2.4" fill="#8FD3B0" opacity=".55"/>
+<circle cx="36" cy="60" r="1.8" fill="#8FD3B0" opacity=".4"/>
+</svg>

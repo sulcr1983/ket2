@@ -1,0 +1,44 @@
+{
+ "id": "cefr-a2-22-s1",
+ "title": "22 (A2)（1/3）",
+ "level": "A2",
+ "topic": "reference",
+ "words": 87,
+ "source": {
+  "name": "Cambridge English exams reading corpus (UniversalCEFR/cambridge_exams_en)",
+  "url": "https://huggingface.co/datasets/UniversalCEFR/cambridge_exams_en",
+  "license": "CC BY-NC-SA 4.0",
+  "attribution": "Xia, Kochmar & Briscoe (2016) Cambridge English Readability Dataset；上游版权归 Cambridge University Press & Assessment。个人自学自用，不对外分发。",
+  "adapted": "已切段改编（原长文按句界切为 60~90 词小段）",
+  "packId": "cefr-cambridge",
+  "exam": "A2 Key (KET)",
+  "translation": "zh 为人工译文（14 篇官方样卷 + 334 篇开放语料，逐句翻译）"
+ },
+ "sentences": [
+  {
+   "i": 0,
+   "en": "WORKING FOR AN AIRLINE Nicola Peet left school at eighteen, went to college and then worked at a local airport.",
+   "zh": "在航空公司工作：尼古拉·皮特十八岁离开学校，上了大学，然后在当地机场工作。"
+  },
+  {
+   "i": 1,
+   "en": "After nine months, she went to work for Saudi Arabian Airlines and then she joined British Airways as an air hostess.",
+   "zh": "九个月后，她去了沙特阿拉伯航空，之后加入英国航空当空乘。"
+  },
+  {
+   "i": 2,
+   "en": "Four years later, she got her present job as a manager.",
+   "zh": "四年后，她得到了现在这份经理工作。"
+  },
+  {
+   "i": 3,
+   "en": "This is what she told us about her job: My office is at Heathrow Airport, but I spend 60% of my time in the air.",
+   "zh": "她是这样介绍自己工作的：我的办公室在希思罗机场，但我 60% 的时间都在空中。"
+  },
+  {
+   "i": 4,
+   "en": "I teach air hostesses and help them with any problems.",
+   "zh": "我培训空乘，帮她们解决各种问题。"
+  }
+ ]
+}

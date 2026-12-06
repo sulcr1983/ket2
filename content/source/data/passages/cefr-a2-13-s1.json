@@ -1,0 +1,54 @@
+{
+ "id": "cefr-a2-13-s1",
+ "title": "13 (A2)（1/3）",
+ "level": "A2",
+ "topic": "reference",
+ "words": 83,
+ "source": {
+  "name": "Cambridge English exams reading corpus (UniversalCEFR/cambridge_exams_en)",
+  "url": "https://huggingface.co/datasets/UniversalCEFR/cambridge_exams_en",
+  "license": "CC BY-NC-SA 4.0",
+  "attribution": "Xia, Kochmar & Briscoe (2016) Cambridge English Readability Dataset；上游版权归 Cambridge University Press & Assessment。个人自学自用，不对外分发。",
+  "adapted": "已切段改编（原长文按句界切为 60~90 词小段）",
+  "packId": "cefr-cambridge",
+  "exam": "A2 Key (KET)",
+  "translation": "zh 为人工译文（14 篇官方样卷 + 334 篇开放语料，逐句翻译）"
+ },
+ "sentences": [
+  {
+   "i": 0,
+   "en": "CANADA GEESE Canada Geese are large blue and white birds.",
+   "zh": "加拿大雁：加拿大雁是蓝白相间的大型鸟类。"
+  },
+  {
+   "i": 1,
+   "en": "When autumn arrives, they have to fly south where the weather is warmer.",
+   "zh": "秋天一到，它们就得飞往更暖和的南方。"
+  },
+  {
+   "i": 2,
+   "en": "The winters are so cold in Canada that the birds die if they stay there.",
+   "zh": "加拿大的冬天太冷，这些鸟如果留在那里会冻死。"
+  },
+  {
+   "i": 3,
+   "en": "Last spring, Bill Lishman found sixteen young Canada Geese on his farm.",
+   "zh": "去年春天，比尔·利什曼在自家农场发现了十六只小加拿大雁。"
+  },
+  {
+   "i": 4,
+   "en": "They had lost their parents.",
+   "zh": "它们和父母走散了。"
+  },
+  {
+   "i": 5,
+   "en": "Bill thought, These young birds won't know what to do in the autumn.",
+   "zh": "比尔想：这些小雁到了秋天不知道该怎么办。"
+  },
+  {
+   "i": 6,
+   "en": "Bill had a small plane and he decided to teach the birds to follow him.",
+   "zh": "比尔有一架小飞机，他决定教这些雁跟着他飞。"
+  }
+ ]
+}

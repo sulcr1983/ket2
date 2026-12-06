@@ -1,0 +1,59 @@
+{
+ "id": "cefr-b1-29-s2",
+ "title": "29 (B1)（2/4）",
+ "level": "B1",
+ "topic": "reference",
+ "words": 83,
+ "source": {
+  "name": "Cambridge English exams reading corpus (UniversalCEFR/cambridge_exams_en)",
+  "url": "https://huggingface.co/datasets/UniversalCEFR/cambridge_exams_en",
+  "license": "CC BY-NC-SA 4.0",
+  "attribution": "Xia, Kochmar & Briscoe (2016) Cambridge English Readability Dataset；上游版权归 Cambridge University Press & Assessment。个人自学自用，不对外分发。",
+  "adapted": "已切段改编（原长文按句界切为 60~90 词小段）",
+  "packId": "cefr-cambridge",
+  "exam": "B1 Preliminary (PET)",
+  "translation": "zh 为人工译文（14 篇官方样卷 + 334 篇开放语料，逐句翻译）"
+ },
+ "sentences": [
+  {
+   "i": 0,
+   "en": "He talked to me about athletics.",
+   "zh": "他跟我讲田径。"
+  },
+  {
+   "i": 1,
+   "en": "I had no idea what he meant.",
+   "zh": "我完全不懂他在说什么。"
+  },
+  {
+   "i": 2,
+   "en": "The only sport I knew about was football.",
+   "zh": "我唯一知道的运动就是足球。"
+  },
+  {
+   "i": 3,
+   "en": "Then he bought me running shoes and took me training.",
+   "zh": "后来他给我买了跑鞋，带我去训练。"
+  },
+  {
+   "i": 4,
+   "en": "It was such hard work and my legs really ached.",
+   "zh": "那太苦了，我的腿真的疼。"
+  },
+  {
+   "i": 5,
+   "en": "But Jose visited her parents and persuaded them she could be successful and this would help end their poverty.",
+   "zh": "但若泽去见了她父母，说服他们相信她能成功，而这能帮他们摆脱贫困。"
+  },
+  {
+   "i": 6,
+   "en": "They agreed to let him take her away to train.",
+   "zh": "他们同意让他带她走、去训练。"
+  },
+  {
+   "i": 7,
+   "en": "In 1991, she finally accepted an invitation to train in the United States.",
+   "zh": "1991 年，她终于接受了去美国训练的邀请。"
+  }
+ ]
+}

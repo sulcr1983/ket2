@@ -1,0 +1,39 @@
+{
+ "id": "cefr-b1-13-s4",
+ "title": "13 (B1)（4/5）",
+ "level": "B1",
+ "topic": "reference",
+ "words": 84,
+ "source": {
+  "name": "Cambridge English exams reading corpus (UniversalCEFR/cambridge_exams_en)",
+  "url": "https://huggingface.co/datasets/UniversalCEFR/cambridge_exams_en",
+  "license": "CC BY-NC-SA 4.0",
+  "attribution": "Xia, Kochmar & Briscoe (2016) Cambridge English Readability Dataset；上游版权归 Cambridge University Press & Assessment。个人自学自用，不对外分发。",
+  "adapted": "已切段改编（原长文按句界切为 60~90 词小段）",
+  "packId": "cefr-cambridge",
+  "exam": "B1 Preliminary (PET)",
+  "translation": "zh 为人工译文（14 篇官方样卷 + 334 篇开放语料，逐句翻译）"
+ },
+ "sentences": [
+  {
+   "i": 0,
+   "en": "There are three large rooms with twelve beds in each, which can be booked in advance for groups of up to 36 people (minimum 12).",
+   "zh": "有三间大房，每间十二张床，可提前预订给最多 36 人的团体（最少 12 人）。"
+  },
+  {
+   "i": 1,
+   "en": "Summer adventure holidays (for 8-14 years of age) Sailing Climbing Windsurfing Fun Games Safety is of primary importance at the Outdoor Centre.",
+   "zh": "夏季冒险假期（8 至 14 岁）：帆船、攀岩、帆板、趣味游戏。在户外中心，安全是第一位的。"
+  },
+  {
+   "i": 2,
+   "en": "All staff are fully trained in First Aid, and qualified to teach the activities on offer.",
+   "zh": "所有员工都受过急救培训，并具备教授所提供活动的资质。"
+  },
+  {
+   "i": 3,
+   "en": "We also make certain that all children only take part in activities that are suitable for their age and physical abilities.",
+   "zh": "我们还确保所有孩子只参加适合其年龄和体能的活动。"
+  }
+ ]
+}

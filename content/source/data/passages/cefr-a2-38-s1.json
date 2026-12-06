@@ -1,0 +1,54 @@
+{
+ "id": "cefr-a2-38-s1",
+ "title": "38 (A2)（1/2）",
+ "level": "A2",
+ "topic": "reference",
+ "words": 84,
+ "source": {
+  "name": "Cambridge English exams reading corpus (UniversalCEFR/cambridge_exams_en)",
+  "url": "https://huggingface.co/datasets/UniversalCEFR/cambridge_exams_en",
+  "license": "CC BY-NC-SA 4.0",
+  "attribution": "Xia, Kochmar & Briscoe (2016) Cambridge English Readability Dataset；上游版权归 Cambridge University Press & Assessment。个人自学自用，不对外分发。",
+  "adapted": "已切段改编（原长文按句界切为 60~90 词小段）",
+  "packId": "cefr-cambridge",
+  "exam": "A2 Key (KET)",
+  "translation": "zh 为人工译文（14 篇官方样卷 + 334 篇开放语料，逐句翻译）"
+ },
+ "sentences": [
+  {
+   "i": 0,
+   "en": "CROCODILES We can find crocodiles in tropical parts of the world, for example Africa, South America and Northern Australia.",
+   "zh": "鳄鱼：在世界热带地区，比如非洲、南美洲和澳大利亚北部，都能见到鳄鱼。"
+  },
+  {
+   "i": 1,
+   "en": "They spend most of the time in slow-moving water but they can move fast through the water and on land.",
+   "zh": "它们大部分时间待在水流缓慢的地方，但在水里和陆地上都能快速移动。"
+  },
+  {
+   "i": 2,
+   "en": "You often see crocodiles together in large groups.",
+   "zh": "你常能看到鳄鱼成群待在一起。"
+  },
+  {
+   "i": 3,
+   "en": "They eat everything they catch, like fish, birds and small animals.",
+   "zh": "它们把抓到的东西全吃掉，比如鱼、鸟和小动物。"
+  },
+  {
+   "i": 4,
+   "en": "And sometimes they make a meal of large animals or even people.",
+   "zh": "有时它们也会吃大型动物，甚至人。"
+  },
+  {
+   "i": 5,
+   "en": "There are more than ten types of crocodile.",
+   "zh": "鳄鱼有十多个种类。"
+  },
+  {
+   "i": 6,
+   "en": "They all have very sharp teeth.",
+   "zh": "它们的牙齿都非常锋利。"
+  }
+ ]
+}

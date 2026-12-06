@@ -1,0 +1,59 @@
+{
+ "id": "cefr-a2-24-s1",
+ "title": "24 (A2)",
+ "level": "A2",
+ "topic": "reference",
+ "words": 76,
+ "source": {
+  "name": "Cambridge English exams reading corpus (UniversalCEFR/cambridge_exams_en)",
+  "url": "https://huggingface.co/datasets/UniversalCEFR/cambridge_exams_en",
+  "license": "CC BY-NC-SA 4.0",
+  "attribution": "Xia, Kochmar & Briscoe (2016) Cambridge English Readability Dataset；上游版权归 Cambridge University Press & Assessment。个人自学自用，不对外分发。",
+  "adapted": "已切段改编（原长文按句界切为 60~90 词小段）",
+  "packId": "cefr-cambridge",
+  "exam": "A2 Key (KET)",
+  "translation": "zh 为人工译文（14 篇官方样卷 + 334 篇开放语料，逐句翻译）"
+ },
+ "sentences": [
+  {
+   "i": 0,
+   "en": "Dear Mike, I am sorry you could not come to my party yesterday.",
+   "zh": "亲爱的迈克：很遗憾你昨天没能来参加我的聚会。"
+  },
+  {
+   "i": 1,
+   "en": "Jon told me you had a very bad cold and you decided to stay in bed.",
+   "zh": "乔恩说你得了重感冒，决定卧床休息。"
+  },
+  {
+   "i": 2,
+   "en": "Are you feeling better now?",
+   "zh": "你现在好些了吗？"
+  },
+  {
+   "i": 3,
+   "en": "It was a very good party;",
+   "zh": "聚会很棒；"
+  },
+  {
+   "i": 4,
+   "en": "the nicest I have ever had!",
+   "zh": "是我办过最好的一次！"
+  },
+  {
+   "i": 5,
+   "en": "Lots of my friends were there and they gave me some lovely presents.",
+   "zh": "很多朋友都来了，还送了我很棒的礼物。"
+  },
+  {
+   "i": 6,
+   "en": "I will tell you more about the party when you come to school on Monday.",
+   "zh": "周一你来学校时我再多跟你讲讲。"
+  },
+  {
+   "i": 7,
+   "en": "Love, Lorenzo.",
+   "zh": "爱你的　洛伦佐"
+  }
+ ]
+}

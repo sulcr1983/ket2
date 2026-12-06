@@ -1,0 +1,49 @@
+{
+ "id": "cefr-a2-41-s1",
+ "title": "41 (A2)（1/2）",
+ "level": "A2",
+ "topic": "reference",
+ "words": 89,
+ "source": {
+  "name": "Cambridge English exams reading corpus (UniversalCEFR/cambridge_exams_en)",
+  "url": "https://huggingface.co/datasets/UniversalCEFR/cambridge_exams_en",
+  "license": "CC BY-NC-SA 4.0",
+  "attribution": "Xia, Kochmar & Briscoe (2016) Cambridge English Readability Dataset；上游版权归 Cambridge University Press & Assessment。个人自学自用，不对外分发。",
+  "adapted": "已切段改编（原长文按句界切为 60~90 词小段）",
+  "packId": "cefr-cambridge",
+  "exam": "A2 Key (KET)",
+  "translation": "zh 为人工译文（14 篇官方样卷 + 334 篇开放语料，逐句翻译）"
+ },
+ "sentences": [
+  {
+   "i": 0,
+   "en": "BEARS The bear can be a dangerous animal.",
+   "zh": "熊：熊可能是危险的动物。"
+  },
+  {
+   "i": 1,
+   "en": "The adult bear is very strong and it can kill a person.",
+   "zh": "成年熊非常强壮，能杀死人。"
+  },
+  {
+   "i": 2,
+   "en": "Bears are good at climbing trees and they can run very fast.",
+   "zh": "熊很会爬树，也跑得很快。"
+  },
+  {
+   "i": 3,
+   "en": "But they cannot see well and, like most animals, they find food by using their noses.",
+   "zh": "但它们视力不好，而且和大多数动物一样，靠鼻子找食物。"
+  },
+  {
+   "i": 4,
+   "en": "There are seven kinds of bear: The largest is the white polar bear, which is almost three metres tall.",
+   "zh": "熊有七种：最大的是白色北极熊，身高将近三米。"
+  },
+  {
+   "i": 5,
+   "en": "There are two kinds of black bear: One lives in the forests of North America, and the other lives in South-East Asia.",
+   "zh": "黑熊有两种：一种住在北美森林，另一种住在东南亚。"
+  }
+ ]
+}

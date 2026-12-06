@@ -1,0 +1,59 @@
+{
+ "id": "cefr-a2-56-s1",
+ "title": "56 (A2)（1/2）",
+ "level": "A2",
+ "topic": "reference",
+ "words": 79,
+ "source": {
+  "name": "Cambridge English exams reading corpus (UniversalCEFR/cambridge_exams_en)",
+  "url": "https://huggingface.co/datasets/UniversalCEFR/cambridge_exams_en",
+  "license": "CC BY-NC-SA 4.0",
+  "attribution": "Xia, Kochmar & Briscoe (2016) Cambridge English Readability Dataset；上游版权归 Cambridge University Press & Assessment。个人自学自用，不对外分发。",
+  "adapted": "已切段改编（原长文按句界切为 60~90 词小段）",
+  "packId": "cefr-cambridge",
+  "exam": "A2 Key (KET)",
+  "translation": "zh 为人工译文（14 篇官方样卷 + 334 篇开放语料，逐句翻译）"
+ },
+ "sentences": [
+  {
+   "i": 0,
+   "en": "Big cats There are many different kinds of cats.",
+   "zh": "大型猫科动物：猫科动物有很多种。"
+  },
+  {
+   "i": 1,
+   "en": "They are different in size and they do not look or act the same.",
+   "zh": "它们体型不同，长相和习性也不一样。"
+  },
+  {
+   "i": 2,
+   "en": "Tigers are the biggest cats.",
+   "zh": "老虎是最大的猫科动物。"
+  },
+  {
+   "i": 3,
+   "en": "From head to tail they can be.",
+   "zh": "从头到尾可以长达"
+  },
+  {
+   "i": 4,
+   "en": "7m long.",
+   "zh": "7 米。"
+  },
+  {
+   "i": 5,
+   "en": "Most cats don't like water, but tigers will often lie in a pool of water when it is hot!",
+   "zh": "大多数猫科动物不喜欢水，但天气热时老虎常躺在水塘里！"
+  },
+  {
+   "i": 6,
+   "en": "Lions are the only cats that stay together in large family groups.",
+   "zh": "狮子是唯一成群生活在大家庭里的猫科动物。"
+  },
+  {
+   "i": 7,
+   "en": "Several lions may work together to get food for the group.",
+   "zh": "几头狮子可能会合作，为群体获取食物。"
+  }
+ ]
+}

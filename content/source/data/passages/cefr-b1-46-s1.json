@@ -1,0 +1,49 @@
+{
+ "id": "cefr-b1-46-s1",
+ "title": "46 (B1)（1/6）",
+ "level": "B1",
+ "topic": "reference",
+ "words": 82,
+ "source": {
+  "name": "Cambridge English exams reading corpus (UniversalCEFR/cambridge_exams_en)",
+  "url": "https://huggingface.co/datasets/UniversalCEFR/cambridge_exams_en",
+  "license": "CC BY-NC-SA 4.0",
+  "attribution": "Xia, Kochmar & Briscoe (2016) Cambridge English Readability Dataset；上游版权归 Cambridge University Press & Assessment。个人自学自用，不对外分发。",
+  "adapted": "已切段改编（原长文按句界切为 60~90 词小段）",
+  "packId": "cefr-cambridge",
+  "exam": "B1 Preliminary (PET)",
+  "translation": "zh 为人工译文（14 篇官方样卷 + 334 篇开放语料，逐句翻译）"
+ },
+ "sentences": [
+  {
+   "i": 0,
+   "en": "Write a winning story!",
+   "zh": "写出获奖故事！"
+  },
+  {
+   "i": 1,
+   "en": "You could win PS1,000 in this year's Fiction Prize and have your story printed in Keep Writing magazine.",
+   "zh": "你可以在今年的小说奖中赢得 1000 英镑，作品还会刊登在《坚持写作》杂志上。"
+  },
+  {
+   "i": 2,
+   "en": "Ten other lucky people will win a cheque forPS100.",
+   "zh": "另外十位幸运者将获得 100 英镑支票。"
+  },
+  {
+   "i": 3,
+   "en": "Once again, we need people who can write good stories.",
+   "zh": "我们再次寻找会写好故事的人。"
+  },
+  {
+   "i": 4,
+   "en": "The judges, who include Mary Littlejohn, the novelist, Michael Brown, the television reporter, and Susan Hitchins, Keep Writing's editor, are looking for interesting and original stories.",
+   "zh": "评委包括小说家玛丽·利特尔约翰、电视记者迈克尔·布朗和《坚持写作》编辑苏珊·希钦斯，他们在找有趣而原创的故事。"
+  },
+  {
+   "i": 5,
+   "en": "Detective fiction was extremely popular last year, although the competition winner produced a love story.",
+   "zh": "去年侦探小说非常受欢迎，尽管大赛冠军写的是一篇爱情故事。"
+  }
+ ]
+}

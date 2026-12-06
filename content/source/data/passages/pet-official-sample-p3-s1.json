@@ -1,0 +1,44 @@
+{
+ "id": "pet-official-sample-p3-s1",
+ "title": "Artist Peter Fuller talks about his hobby（1/5）",
+ "level": "B1",
+ "topic": "mc",
+ "words": 88,
+ "source": {
+  "name": "Cambridge English B1 Preliminary (PET) 官方免费样题（2022 sample tests：Reading / Writing / Listening）",
+  "url": "https://www.cambridgeenglish.org/exams-and-tests/preliminary/preparation/",
+  "license": "Cambridge 官网公开样题 — 个人自学自用",
+  "attribution": "试卷与音频版权归 Cambridge University Press & Assessment 所有；本包仅为家庭内部学习整理，不对外分发。",
+  "adapted": "已切段改编（原长文按句界切为 60~90 词小段）",
+  "packId": "pet-official-sample",
+  "exam": "B1 Preliminary (PET)",
+  "translation": "zh 为人工译文（14 篇官方样卷）；其余段落为 Cloudflare M2M100 机器翻译，可人工修订"
+ },
+ "sentences": [
+  {
+   "i": 0,
+   "en": "There's a popular idea that artists are not supposed to be into sport, but mountain biking is a huge part of my life.",
+   "zh": "人们普遍认为艺术家不该喜欢运动，但山地自行车是我生活中很重要的一部分。"
+  },
+  {
+   "i": 1,
+   "en": "It gets me out of my studio, and into the countryside.",
+   "zh": "它让我走出画室，走进乡野。"
+  },
+  {
+   "i": 2,
+   "en": "But more importantly, racing along as fast as you can leaves you no time to worry about anything that's going on in your life.",
+   "zh": "但更重要的是，全力飞驰时，你根本没时间去担心生活里的烦心事。"
+  },
+  {
+   "i": 3,
+   "en": "You're too busy concentrating on not crashing.",
+   "zh": "你忙着集中注意力，免得摔车。"
+  },
+  {
+   "i": 4,
+   "en": "The only things you pay attention to are the pain in your legs and the rocks on the path in front of you.",
+   "zh": "你唯一在意的，就是腿上的酸痛和前方路上的石头。"
+  }
+ ]
+}

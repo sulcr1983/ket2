@@ -1,0 +1,59 @@
+{
+ "id": "cefr-b1-25-s5",
+ "title": "25 (B1)（5/5）",
+ "level": "B1",
+ "topic": "reference",
+ "words": 73,
+ "source": {
+  "name": "Cambridge English exams reading corpus (UniversalCEFR/cambridge_exams_en)",
+  "url": "https://huggingface.co/datasets/UniversalCEFR/cambridge_exams_en",
+  "license": "CC BY-NC-SA 4.0",
+  "attribution": "Xia, Kochmar & Briscoe (2016) Cambridge English Readability Dataset；上游版权归 Cambridge University Press & Assessment。个人自学自用，不对外分发。",
+  "adapted": "已切段改编（原长文按句界切为 60~90 词小段）",
+  "packId": "cefr-cambridge",
+  "exam": "B1 Preliminary (PET)",
+  "translation": "zh 为人工译文（14 篇官方样卷 + 334 篇开放语料，逐句翻译）"
+ },
+ "sentences": [
+  {
+   "i": 0,
+   "en": "Its location is in the heart of London, and it is open from.",
+   "zh": "它位于伦敦市中心，周一至周五"
+  },
+  {
+   "i": 1,
+   "en": "00 am to.",
+   "zh": "00 至"
+  },
+  {
+   "i": 2,
+   "en": "00 pm Monday to Friday and.",
+   "zh": "00 开放，周六"
+  },
+  {
+   "i": 3,
+   "en": "00 am to.",
+   "zh": "00 至"
+  },
+  {
+   "i": 4,
+   "en": "00 pm on Saturday.",
+   "zh": "00 开放。"
+  },
+  {
+   "i": 5,
+   "en": "Society members receive discounts on selected products and events.",
+   "zh": "协会会员在部分产品和活动上享有折扣。"
+  },
+  {
+   "i": 6,
+   "en": "Becoming a Member We have members worldwide, and anyone aged eighteen or over is welcome to join.",
+   "zh": "成为会员：我们在世界各地都有会员，18 岁及以上任何人都欢迎加入。"
+  },
+  {
+   "i": 7,
+   "en": "If you are interested in joining The Short Story Society, click here and fill out a registration form.",
+   "zh": "如果你有兴趣加入短篇小说协会，点击这里填写登记表。"
+  }
+ ]
+}

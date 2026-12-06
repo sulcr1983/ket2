@@ -1,0 +1,44 @@
+{
+ "id": "cefr-b1-22-s1",
+ "title": "22 (B1)（1/5）",
+ "level": "B1",
+ "topic": "reference",
+ "words": 88,
+ "source": {
+  "name": "Cambridge English exams reading corpus (UniversalCEFR/cambridge_exams_en)",
+  "url": "https://huggingface.co/datasets/UniversalCEFR/cambridge_exams_en",
+  "license": "CC BY-NC-SA 4.0",
+  "attribution": "Xia, Kochmar & Briscoe (2016) Cambridge English Readability Dataset；上游版权归 Cambridge University Press & Assessment。个人自学自用，不对外分发。",
+  "adapted": "已切段改编（原长文按句界切为 60~90 词小段）",
+  "packId": "cefr-cambridge",
+  "exam": "B1 Preliminary (PET)",
+  "translation": "zh 为人工译文（14 篇官方样卷 + 334 篇开放语料，逐句翻译）"
+ },
+ "sentences": [
+  {
+   "i": 0,
+   "en": "SUNNINGDALE HOTEL The Sunningdale Hotel was built in 1913 and opened by Princess Louise.",
+   "zh": "桑宁代尔酒店：桑宁代尔酒店建于 1913 年，由路易丝公主剪彩开业。"
+  },
+  {
+   "i": 1,
+   "en": "It has provided excellent service for people from all over the world and people of all ages and nationalities have stayed here.",
+   "zh": "它一直为世界各地的人提供优质服务，各个年龄、各个国籍的人都曾在此下榻。"
+  },
+  {
+   "i": 2,
+   "en": "During the past 80years over 50,000 guests from 174different countries have visited Sunningdale.",
+   "zh": "过去八十年里，来自 174 个国家的五万多位客人到访过桑宁代尔。"
+  },
+  {
+   "i": 3,
+   "en": "The hotel is on one of the main roads leading to the town centre.",
+   "zh": "酒店位于通往市中心的一条主路上。"
+  },
+  {
+   "i": 4,
+   "en": "It is about 20 minutes by bus from the centre of town and buses to many other parts of the town stop outside the hotel.",
+   "zh": "坐公交车到市中心大约 20 分钟，开往城里许多地方的公交车就在酒店门口停靠。"
+  }
+ ]
+}

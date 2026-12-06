@@ -1,0 +1,44 @@
+{
+ "id": "cefr-a2-10-s2",
+ "title": "10 (A2)（2/3）",
+ "level": "A2",
+ "topic": "reference",
+ "words": 85,
+ "source": {
+  "name": "Cambridge English exams reading corpus (UniversalCEFR/cambridge_exams_en)",
+  "url": "https://huggingface.co/datasets/UniversalCEFR/cambridge_exams_en",
+  "license": "CC BY-NC-SA 4.0",
+  "attribution": "Xia, Kochmar & Briscoe (2016) Cambridge English Readability Dataset；上游版权归 Cambridge University Press & Assessment。个人自学自用，不对外分发。",
+  "adapted": "已切段改编（原长文按句界切为 60~90 词小段）",
+  "packId": "cefr-cambridge",
+  "exam": "A2 Key (KET)",
+  "translation": "zh 为人工译文（14 篇官方样卷 + 334 篇开放语料，逐句翻译）"
+ },
+ "sentences": [
+  {
+   "i": 0,
+   "en": "But he said that winter afternoons are the best time for burglars because it is dark and they can't be seen easily.",
+   "zh": "但他说冬天的下午是窃贼最理想的时段，因为天已经黑了，他们不容易被发现。"
+  },
+  {
+   "i": 1,
+   "en": "Also many houses are empty at that time, because people are often still at work.",
+   "zh": "而且那时候很多房子都空着，因为人们通常还在上班。"
+  },
+  {
+   "i": 2,
+   "en": "Inspector Saunders said that it is a good idea to leave lights on in living rooms and bedrooms when you go on holiday.",
+   "zh": "桑德斯督察说，外出度假时让客厅和卧室的灯亮着是个好主意。"
+  },
+  {
+   "i": 3,
+   "en": "This will help to keep burglars away.",
+   "zh": "这有助于让窃贼不敢靠近。"
+  },
+  {
+   "i": 4,
+   "en": "He also asked neighbours to watch the other houses in the street when people are not at home.",
+   "zh": "他还请邻居们在别人不在家时帮忙留意街上的其他房子。"
+  }
+ ]
+}

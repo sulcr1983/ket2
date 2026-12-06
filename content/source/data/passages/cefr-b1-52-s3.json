@@ -1,0 +1,39 @@
+{
+ "id": "cefr-b1-52-s3",
+ "title": "52 (B1)（3/6）",
+ "level": "B1",
+ "topic": "reference",
+ "words": 63,
+ "source": {
+  "name": "Cambridge English exams reading corpus (UniversalCEFR/cambridge_exams_en)",
+  "url": "https://huggingface.co/datasets/UniversalCEFR/cambridge_exams_en",
+  "license": "CC BY-NC-SA 4.0",
+  "attribution": "Xia, Kochmar & Briscoe (2016) Cambridge English Readability Dataset；上游版权归 Cambridge University Press & Assessment。个人自学自用，不对外分发。",
+  "adapted": "已切段改编（原长文按句界切为 60~90 词小段）",
+  "packId": "cefr-cambridge",
+  "exam": "B1 Preliminary (PET)",
+  "translation": "zh 为人工译文（14 篇官方样卷 + 334 篇开放语料，逐句翻译）"
+ },
+ "sentences": [
+  {
+   "i": 0,
+   "en": "I sat in a room with a team of young journalists and was amazed by the opportunities they had.",
+   "zh": "我和一队年轻记者坐在一个房间里，被他们拥有的机会惊呆了。"
+  },
+  {
+   "i": 1,
+   "en": "Age wasn't important, they were trusted to do the stories on their own.",
+   "zh": "年龄并不重要，他们被信任可以独立完成报道。"
+  },
+  {
+   "i": 2,
+   "en": "I started going to the Eight-eighteen centre in my city, got some training, then was a member until I was 18.",
+   "zh": "我开始去我所在城市的 Eight-eighteen 中心，接受了一些培训，之后一直是成员，直到 18 岁。"
+  },
+  {
+   "i": 3,
+   "en": "Eight-eighteen has helped me achieve more than I thought possible.",
+   "zh": "Eight-eighteen 帮我取得的成就超出我的想象。"
+  }
+ ]
+}

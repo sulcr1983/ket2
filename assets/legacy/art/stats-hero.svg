@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 170" fill="none">
+<defs>
+  <linearGradient id="gh1" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#A7E3C6"/><stop offset="1" stop-color="#2C8265"/>
+  </linearGradient>
+  <linearGradient id="ch1" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#FDF3DE"/><stop offset="1" stop-color="#F0D6A4"/>
+  </linearGradient>
+  <linearGradient id="wh1" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#F5C86B"/><stop offset="1" stop-color="#D9B274"/>
+  </linearGradient>
+  <filter id="sh1" x="-40%" y="-40%" width="180%" height="180%">
+    <feGaussianBlur stdDeviation="4"/>
+  </filter></defs>
+
+  <ellipse cx="104" cy="156" rx="52" ry="7" fill="#08291F" opacity=".16" filter="url(#sh1)"/>
+  <!-- 上升曲线：成长隐喻，压在人物身后 -->
+  <path d="M28 118c14-26 30-40 48-40 14 0 24 6 34 2" stroke="#A7E3C6" stroke-width="5.5" stroke-linecap="round" opacity=".8"/>
+  <path d="M104 68l14 3-9 11z" fill="#A7E3C6"/>
+
+  <!-- 人物：站姿，抱书；头身比 1:1.6，小尺寸也认得出 -->
+  <g>
+    <!-- 腿/裙 -->
+    <path d="M92 154c0-16 5-28 16-28s16 12 16 28z" fill="url(#gh1)"/>
+    <!-- 手臂 -->
+    <path d="M84 118c-4 8-4 16 0 22" stroke="#F0D6A4" stroke-width="7" stroke-linecap="round"/>
+    <path d="M132 118c4 8 4 16 0 22" stroke="#F0D6A4" stroke-width="7" stroke-linecap="round"/>
+    <!-- 抱着的书（挡住身体下半，读起来就是"抱着"） -->
+    <rect x="88" y="112" width="40" height="30" rx="6" fill="#FDF3DE"/>
+    <rect x="88" y="112" width="40" height="30" rx="6" stroke="#D9B274" stroke-width="2.5"/>
+    <path d="M108 114v26" stroke="#D9B274" stroke-width="2.5"/>
+    <rect x="93" y="119" width="11" height="2.6" rx="1.3" fill="#D9B274" opacity=".85"/>
+    <rect x="112" y="119" width="11" height="2.6" rx="1.3" fill="#D9B274" opacity=".85"/>
+    <rect x="93" y="126" width="11" height="2.6" rx="1.3" fill="#D9B274" opacity=".55"/>
+    <rect x="112" y="126" width="11" height="2.6" rx="1.3" fill="#D9B274" opacity=".55"/>
+    <!-- 头 -->
+    <circle cx="108" cy="84" r="27" fill="#F0D6A4"/>
+    <!-- 头发：齐刘海 + 两个丸子 -->
+    <path d="M81 84c0-18 12-30 27-30s27 12 27 30c-3-9-9-13-15-13-4 5-9 7-12 3-2-3-4-4-7-4-6 0-13 4-20 14z" fill="#0D3B2E"/>
+    <circle cx="82" cy="78" r="10.5" fill="#0D3B2E"/>
+    <circle cx="134" cy="78" r="10.5" fill="#0D3B2E"/>
+    <circle cx="79" cy="74" r="3" fill="#2C8265" opacity=".55"/>
+    <circle cx="137" cy="74" r="3" fill="#2C8265" opacity=".55"/>
+    <!-- 五官：两点眼 + 腮红 + 笑线 -->
+    <circle cx="99" cy="86" r="2.6" fill="#08291F"/>
+    <circle cx="117" cy="86" r="2.6" fill="#08291F"/>
+    <circle cx="92" cy="93" r="4.4" fill="#2C8265" opacity=".2"/>
+    <circle cx="124" cy="93" r="4.4" fill="#2C8265" opacity=".2"/>
+    <path d="M103 94c2.6 2.8 5.8 2.8 8.4 0" stroke="#08291F" stroke-width="1.9" stroke-linecap="round"/>
+  </g>
+
+  <!-- 星星 -->
+  <polygon points="168.0,34.0 170.7,40.3 177.5,40.9 172.4,45.4 173.9,52.1 168.0,48.6 162.1,52.1 163.6,45.4 158.5,40.9 165.3,40.3" fill="#F5C86B" opacity="1"/>
+  <polygon points="40.0,55.5 41.8,59.6 46.2,60.0 42.8,62.9 43.8,67.3 40.0,65.0 36.2,67.3 37.2,62.9 33.8,60.0 38.2,59.6" fill="#D9B274" opacity="0.9"/>
+  <polygon points="160.0,103.0 161.4,106.1 164.8,106.5 162.2,108.7 162.9,112.0 160.0,110.3 157.1,112.0 157.8,108.7 155.2,106.5 158.6,106.1" fill="#D9B274" opacity="0.65"/>
+
+</svg>

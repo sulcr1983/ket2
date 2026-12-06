@@ -1,0 +1,49 @@
+{
+ "id": "cefr-b1-27-s1",
+ "title": "27 (B1)（1/2）",
+ "level": "B1",
+ "topic": "reference",
+ "words": 90,
+ "source": {
+  "name": "Cambridge English exams reading corpus (UniversalCEFR/cambridge_exams_en)",
+  "url": "https://huggingface.co/datasets/UniversalCEFR/cambridge_exams_en",
+  "license": "CC BY-NC-SA 4.0",
+  "attribution": "Xia, Kochmar & Briscoe (2016) Cambridge English Readability Dataset；上游版权归 Cambridge University Press & Assessment。个人自学自用，不对外分发。",
+  "adapted": "已切段改编（原长文按句界切为 60~90 词小段）",
+  "packId": "cefr-cambridge",
+  "exam": "B1 Preliminary (PET)",
+  "translation": "zh 为人工译文（14 篇官方样卷 + 334 篇开放语料，逐句翻译）"
+ },
+ "sentences": [
+  {
+   "i": 0,
+   "en": "Grass Grass is probably the most successful living plant in the world.",
+   "zh": "草：草大概是世界上最成功的活体植物。"
+  },
+  {
+   "i": 1,
+   "en": "There are over 9,000 different types of grasses and they are found in every region on the earth.",
+   "zh": "草有九千多种，地球上每个地区都能找到。"
+  },
+  {
+   "i": 2,
+   "en": "They are the single flowering plants that can exist in the freezing environment of the Arctic and the Antarctic.",
+   "zh": "它们是唯一能在北极和南极冰天雪地中生存的开花植物。"
+  },
+  {
+   "i": 3,
+   "en": "Grasslands support a wide range of animal life, from tiny insects and birds to huge animals like cows and lions.",
+   "zh": "草原养育了各种各样的动物，从微小的昆虫和鸟类，到牛和狮子这样的庞然大物。"
+  },
+  {
+   "i": 4,
+   "en": "All of them depend on grass in one way or another.",
+   "zh": "它们都以某种方式依赖草。"
+  },
+  {
+   "i": 5,
+   "en": "Grass recovers very quickly after it is cut or damaged.",
+   "zh": "草被割掉或损伤后恢复得非常快。"
+  }
+ ]
+}

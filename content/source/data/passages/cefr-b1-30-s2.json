@@ -1,0 +1,39 @@
+{
+ "id": "cefr-b1-30-s2",
+ "title": "30 (B1)（2/2）",
+ "level": "B1",
+ "topic": "reference",
+ "words": 62,
+ "source": {
+  "name": "Cambridge English exams reading corpus (UniversalCEFR/cambridge_exams_en)",
+  "url": "https://huggingface.co/datasets/UniversalCEFR/cambridge_exams_en",
+  "license": "CC BY-NC-SA 4.0",
+  "attribution": "Xia, Kochmar & Briscoe (2016) Cambridge English Readability Dataset；上游版权归 Cambridge University Press & Assessment。个人自学自用，不对外分发。",
+  "adapted": "已切段改编（原长文按句界切为 60~90 词小段）",
+  "packId": "cefr-cambridge",
+  "exam": "B1 Preliminary (PET)",
+  "translation": "zh 为人工译文（14 篇官方样卷 + 334 篇开放语料，逐句翻译）"
+ },
+ "sentences": [
+  {
+   "i": 0,
+   "en": "Honey was of great value to the ancient Egyptians, who used it as payment.",
+   "zh": "蜂蜜对古埃及人很有价值，他们用它当钱用。"
+  },
+  {
+   "i": 1,
+   "en": "Today, honey is produced and eaten in every part of the world.",
+   "zh": "如今世界各地都生产和食用蜂蜜。"
+  },
+  {
+   "i": 2,
+   "en": "Research suggests that it prevents tiredness and improves athletic performance.",
+   "zh": "研究表明它能防止疲劳、提高运动表现。"
+  },
+  {
+   "i": 3,
+   "en": "However, honey is not just food - it can be taken for sore throats and is used in many skin and hair-care 26 A involves products.",
+   "zh": "不过蜂蜜不只是食物——它还能用来缓解喉咙痛，也用于许多护肤护发产品。"
+  }
+ ]
+}

@@ -1,0 +1,59 @@
+{
+ "id": "cefr-a2-29-s1",
+ "title": "29 (A2)（1/2）",
+ "level": "A2",
+ "topic": "reference",
+ "words": 89,
+ "source": {
+  "name": "Cambridge English exams reading corpus (UniversalCEFR/cambridge_exams_en)",
+  "url": "https://huggingface.co/datasets/UniversalCEFR/cambridge_exams_en",
+  "license": "CC BY-NC-SA 4.0",
+  "attribution": "Xia, Kochmar & Briscoe (2016) Cambridge English Readability Dataset；上游版权归 Cambridge University Press & Assessment。个人自学自用，不对外分发。",
+  "adapted": "已切段改编（原长文按句界切为 60~90 词小段）",
+  "packId": "cefr-cambridge",
+  "exam": "A2 Key (KET)",
+  "translation": "zh 为人工译文（14 篇官方样卷 + 334 篇开放语料，逐句翻译）"
+ },
+ "sentences": [
+  {
+   "i": 0,
+   "en": "Otters Not many people have seen an otter.",
+   "zh": "水獭：没多少人见过水獭。"
+  },
+  {
+   "i": 1,
+   "en": "These animals live near rivers and make their homes from small pieces of wood.",
+   "zh": "这种动物住在河边，用小树枝搭窝。"
+  },
+  {
+   "i": 2,
+   "en": "They usually come out of their homes at night.",
+   "zh": "它们通常在夜里出窝。"
+  },
+  {
+   "i": 3,
+   "en": "Otters are very good in the water and can swim at more than 10 kilometres an hour.",
+   "zh": "水獭在水里非常灵活，游泳时速可超过 10 公里。"
+  },
+  {
+   "i": 4,
+   "en": "They have thick brown hair and this keeps them warm in the water.",
+   "zh": "它们有厚厚的棕色毛，在水里能保暖。"
+  },
+  {
+   "i": 5,
+   "en": "An otter can close its ears and nose.",
+   "zh": "水獭能把耳朵和鼻子闭上。"
+  },
+  {
+   "i": 6,
+   "en": "This means otters can stay under water for several minutes.",
+   "zh": "这意味着它们能在水下待好几分钟。"
+  },
+  {
+   "i": 7,
+   "en": "Twenty years ago, there were few otters in Great Britain.",
+   "zh": "二十年前，英国的水獭很少。"
+  }
+ ]
+}

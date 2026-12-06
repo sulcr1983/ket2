@@ -1,0 +1,69 @@
+{
+ "id": "cefr-a2-6-s1",
+ "title": "6 (A2)（1/2）",
+ "level": "A2",
+ "topic": "reference",
+ "words": 87,
+ "source": {
+  "name": "Cambridge English exams reading corpus (UniversalCEFR/cambridge_exams_en)",
+  "url": "https://huggingface.co/datasets/UniversalCEFR/cambridge_exams_en",
+  "license": "CC BY-NC-SA 4.0",
+  "attribution": "Xia, Kochmar & Briscoe (2016) Cambridge English Readability Dataset；上游版权归 Cambridge University Press & Assessment。个人自学自用，不对外分发。",
+  "adapted": "已切段改编（原长文按句界切为 60~90 词小段）",
+  "packId": "cefr-cambridge",
+  "exam": "A2 Key (KET)",
+  "translation": "zh 为人工译文（14 篇官方样卷 + 334 篇开放语料，逐句翻译）"
+ },
+ "sentences": [
+  {
+   "i": 0,
+   "en": "14 Sheffield Road Rotherham 20th May 2002 Dear Mary, I will be in London next Thursday morning.",
+   "zh": "罗瑟勒姆谢菲尔德路 14 号　2002 年 5 月 20 日　亲爱的玛丽：下周四上午我会在伦敦。"
+  },
+  {
+   "i": 1,
+   "en": "Would you like to have lunch with me?",
+   "zh": "愿意和我一起吃午饭吗？"
+  },
+  {
+   "i": 2,
+   "en": "Write and tell me when you are free and where I can meet you.",
+   "zh": "写信告诉我你什么时候有空、我们可以在哪里见。"
+  },
+  {
+   "i": 3,
+   "en": "Hope to see you then.",
+   "zh": "希望到时能见到你。"
+  },
+  {
+   "i": 4,
+   "en": "Yours Joan 20 Didsbury Drive London NW1 22 May 2002 Dear Joan, Thanks for you letter.",
+   "zh": "你的　琼　伦敦迪兹伯里路 20 号 NW1　2002 年 5 月 22 日　亲爱的琼：谢谢你的来信。"
+  },
+  {
+   "i": 5,
+   "en": "I got it this morning.",
+   "zh": "我今天早上收到的。"
+  },
+  {
+   "i": 6,
+   "en": "Yes.",
+   "zh": "好的。"
+  },
+  {
+   "i": 7,
+   "en": "I'd love to see you.",
+   "zh": "我很想见你。"
+  },
+  {
+   "i": 8,
+   "en": "How about meeting outside my office at one o'clock?",
+   "zh": "一点钟在我办公室外面见怎么样？"
+  },
+  {
+   "i": 9,
+   "en": "There's a good Italian restaurant near there.",
+   "zh": "附近有一家不错的意大利餐厅。"
+  }
+ ]
+}

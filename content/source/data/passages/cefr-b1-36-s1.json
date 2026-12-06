@@ -1,0 +1,49 @@
+{
+ "id": "cefr-b1-36-s1",
+ "title": "36 (B1)（1/2）",
+ "level": "B1",
+ "topic": "reference",
+ "words": 82,
+ "source": {
+  "name": "Cambridge English exams reading corpus (UniversalCEFR/cambridge_exams_en)",
+  "url": "https://huggingface.co/datasets/UniversalCEFR/cambridge_exams_en",
+  "license": "CC BY-NC-SA 4.0",
+  "attribution": "Xia, Kochmar & Briscoe (2016) Cambridge English Readability Dataset；上游版权归 Cambridge University Press & Assessment。个人自学自用，不对外分发。",
+  "adapted": "已切段改编（原长文按句界切为 60~90 词小段）",
+  "packId": "cefr-cambridge",
+  "exam": "B1 Preliminary (PET)",
+  "translation": "zh 为人工译文（14 篇官方样卷 + 334 篇开放语料，逐句翻译）"
+ },
+ "sentences": [
+  {
+   "i": 0,
+   "en": "San Francisco San Francisco lies on the coast of northern California.",
+   "zh": "旧金山：旧金山位于北加利福尼亚海岸。"
+  },
+  {
+   "i": 1,
+   "en": "The earliest Europeans to discover the area were led by a Spanish explorer whose name was Gaspar de Portola.",
+   "zh": "最早发现这一地区的欧洲人由一位名叫加斯帕·德·波托拉的西班牙探险家带领。"
+  },
+  {
+   "i": 2,
+   "en": "He first saw it in 1769.",
+   "zh": "他于 1769 年首次看到这里。"
+  },
+  {
+   "i": 3,
+   "en": "Surprisingly, although San Francisco Bay is a wonderful natural harbour, it was discovered by land rather than by sea.",
+   "zh": "令人惊讶的是，尽管旧金山湾是极好的天然良港，它却是从陆路而非海路被发现的。"
+  },
+  {
+   "i": 4,
+   "en": "In 1849, people arrived in San Francisco in their thousands hoping to find gold.",
+   "zh": "1849 年，成千上万的人来到旧金山，希望找到黄金。"
+  },
+  {
+   "i": 5,
+   "en": "However, it was not the men looking for the gold that got rich.",
+   "zh": "然而，发财的并不是那些找金子的人。"
+  }
+ ]
+}

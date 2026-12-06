@@ -1,0 +1,34 @@
+{
+ "id": "cefr-b1-40-s3",
+ "title": "40 (B1)（3/6）",
+ "level": "B1",
+ "topic": "reference",
+ "words": 69,
+ "source": {
+  "name": "Cambridge English exams reading corpus (UniversalCEFR/cambridge_exams_en)",
+  "url": "https://huggingface.co/datasets/UniversalCEFR/cambridge_exams_en",
+  "license": "CC BY-NC-SA 4.0",
+  "attribution": "Xia, Kochmar & Briscoe (2016) Cambridge English Readability Dataset；上游版权归 Cambridge University Press & Assessment。个人自学自用，不对外分发。",
+  "adapted": "已切段改编（原长文按句界切为 60~90 词小段）",
+  "packId": "cefr-cambridge",
+  "exam": "B1 Preliminary (PET)",
+  "translation": "zh 为人工译文（14 篇官方样卷 + 334 篇开放语料，逐句翻译）"
+ },
+ "sentences": [
+  {
+   "i": 0,
+   "en": "They stopped at 'roadhouses' where the drivers could get a warm bed for the night and something to eat for both themselves and their dogs.",
+   "zh": "他们会在“路边客栈”停留，赶狗人能在那里睡个暖和的觉，人和狗也都能吃点东西。"
+  },
+  {
+   "i": 1,
+   "en": "The trail was used every winter until the 1920s when aeroplanes replaced steam boats and dog teams as the main form of transport.",
+   "zh": "这条小道每年冬天都有人使用，直到 1920 年代飞机取代了汽船和狗队成为主要交通方式。"
+  },
+  {
+   "i": 2,
+   "en": "However, the dogs had one last taste of fame in 1925, when a disease called diphtheria hit the city of Nome.",
+   "zh": "不过，这些狗在 1925 年最后一次尝到了成名的滋味，那年一种叫白喉的疾病袭击了诺姆城。"
+  }
+ ]
+}

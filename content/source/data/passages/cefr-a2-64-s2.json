@@ -1,0 +1,29 @@
+{
+ "id": "cefr-a2-64-s2",
+ "title": "64 (A2)（2/2）",
+ "level": "A2",
+ "topic": "reference",
+ "words": 37,
+ "source": {
+  "name": "Cambridge English exams reading corpus (UniversalCEFR/cambridge_exams_en)",
+  "url": "https://huggingface.co/datasets/UniversalCEFR/cambridge_exams_en",
+  "license": "CC BY-NC-SA 4.0",
+  "attribution": "Xia, Kochmar & Briscoe (2016) Cambridge English Readability Dataset；上游版权归 Cambridge University Press & Assessment。个人自学自用，不对外分发。",
+  "adapted": "已切段改编（原长文按句界切为 60~90 词小段）",
+  "packId": "cefr-cambridge",
+  "exam": "A2 Key (KET)",
+  "translation": "zh 为人工译文（14 篇官方样卷 + 334 篇开放语料，逐句翻译）"
+ },
+ "sentences": [
+  {
+   "i": 0,
+   "en": "At the beginning, it can be hot and wet but when climbers reach the top, they find ice and snow and the temperature may be below 20 degrees.",
+   "zh": "一开始可能又热又潮，但登顶时会遇到冰雪，气温可能低于零下 20 度。"
+  },
+  {
+   "i": 1,
+   "en": "Climbers need to pack both sunglasses and warm clothes!",
+   "zh": "登山者既要带太阳镜，也要带保暖衣物！"
+  }
+ ]
+}

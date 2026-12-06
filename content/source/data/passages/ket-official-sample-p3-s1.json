@@ -1,0 +1,49 @@
+{
+ "id": "ket-official-sample-p3-s1",
+ "title": "A family of dancers（1/3）",
+ "level": "A2",
+ "topic": "mc",
+ "words": 89,
+ "source": {
+  "name": "Cambridge English A2 Key (KET) 官方免费样题（2020 sample tests：Reading & Writing / Listening）",
+  "url": "https://www.cambridgeenglish.org/exams-and-tests/key/preparation/",
+  "license": "Cambridge 官网公开样题 — 个人自学自用",
+  "attribution": "试卷与音频版权归 Cambridge University Press & Assessment 所有；本包仅为家庭内部学习整理，不对外分发。",
+  "adapted": "已切段改编（原长文按句界切为 60~90 词小段）",
+  "packId": "ket-official-sample",
+  "exam": "A2 Key (KET)",
+  "translation": "zh 为人工译文（14 篇官方样卷）；其余段落为 Cloudflare M2M100 机器翻译，可人工修订"
+ },
+ "sentences": [
+  {
+   "i": 0,
+   "en": "The women in the Watson family are all crazy about ballet.",
+   "zh": "沃森家的女人们都痴迷芭蕾。"
+  },
+  {
+   "i": 1,
+   "en": "These days, Alice Watson gives ballet lessons, but for many years, she was a dancer with the National Ballet Company.",
+   "zh": "如今爱丽丝·沃森在教芭蕾，但很多年前，她曾是英国国家芭蕾舞团的舞者。"
+  },
+  {
+   "i": 2,
+   "en": "Her mother, Hannah, also had a full-time job there, making costumes for the dancers.",
+   "zh": "她的母亲汉娜也在那里做全职工作，为舞者制作演出服。"
+  },
+  {
+   "i": 3,
+   "en": "Alice's daughter Demi started learning ballet as soon as she could walk.",
+   "zh": "爱丽丝的女儿黛米刚学会走路就开始学芭蕾了。"
+  },
+  {
+   "i": 4,
+   "en": "I never taught her,' says Alice, 'because she never let me.",
+   "zh": "“我从没教过她，”爱丽丝说，“因为她从来不让我教。”"
+  },
+  {
+   "i": 5,
+   "en": "Now aged sixteen, Demi is a member of the ballet company where her mother was the star dancer for many years.",
+   "zh": "如今十六岁的黛米已经加入芭蕾舞团，而她母亲曾在那里当了多年的主演。"
+  }
+ ]
+}

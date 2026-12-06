@@ -1,0 +1,49 @@
+{
+ "id": "cefr-a2-19-s2",
+ "title": "19 (A2)（2/3）",
+ "level": "A2",
+ "topic": "reference",
+ "words": 82,
+ "source": {
+  "name": "Cambridge English exams reading corpus (UniversalCEFR/cambridge_exams_en)",
+  "url": "https://huggingface.co/datasets/UniversalCEFR/cambridge_exams_en",
+  "license": "CC BY-NC-SA 4.0",
+  "attribution": "Xia, Kochmar & Briscoe (2016) Cambridge English Readability Dataset；上游版权归 Cambridge University Press & Assessment。个人自学自用，不对外分发。",
+  "adapted": "已切段改编（原长文按句界切为 60~90 词小段）",
+  "packId": "cefr-cambridge",
+  "exam": "A2 Key (KET)",
+  "translation": "zh 为人工译文（14 篇官方样卷 + 334 篇开放语料，逐句翻译）"
+ },
+ "sentences": [
+  {
+   "i": 0,
+   "en": "You can't wash on the mountain, and in the end I didn't even take a toothbrush.",
+   "zh": "在山上没法洗澡，最后我连牙刷都没带。"
+  },
+  {
+   "i": 1,
+   "en": "I am usually a clean person but there is no water, only snow.",
+   "zh": "我平时挺爱干净的，但那里没有水，只有雪。"
+  },
+  {
+   "i": 2,
+   "en": "Water is very heavy so you only take enough to drink!",
+   "zh": "水很重，所以只带够喝的量！"
+  },
+  {
+   "i": 3,
+   "en": "When Rebecca reached the top of Mount Everest on May 17 1993, it was the best moment of her life.",
+   "zh": "1993 年 5 月 17 日，丽贝卡登上珠峰顶时，那是她一生中最美好的时刻。"
+  },
+  {
+   "i": 4,
+   "en": "Suddenly she became famous.",
+   "zh": "她一下子出名了。"
+  },
+  {
+   "i": 5,
+   "en": "Now she has written a book about the trip and people often ask her to talk about it.",
+   "zh": "现在她把这次经历写成了一本书，常有人请她去讲。"
+  }
+ ]
+}

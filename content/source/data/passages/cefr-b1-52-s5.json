@@ -1,0 +1,44 @@
+{
+ "id": "cefr-b1-52-s5",
+ "title": "52 (B1)（5/6）",
+ "level": "B1",
+ "topic": "reference",
+ "words": 72,
+ "source": {
+  "name": "Cambridge English exams reading corpus (UniversalCEFR/cambridge_exams_en)",
+  "url": "https://huggingface.co/datasets/UniversalCEFR/cambridge_exams_en",
+  "license": "CC BY-NC-SA 4.0",
+  "attribution": "Xia, Kochmar & Briscoe (2016) Cambridge English Readability Dataset；上游版权归 Cambridge University Press & Assessment。个人自学自用，不对外分发。",
+  "adapted": "已切段改编（原长文按句界切为 60~90 词小段）",
+  "packId": "cefr-cambridge",
+  "exam": "B1 Preliminary (PET)",
+  "translation": "zh 为人工译文（14 篇官方样卷 + 334 篇开放语料，逐句翻译）"
+ },
+ "sentences": [
+  {
+   "i": 0,
+   "en": "They train new members and teach them basic journalism skills.",
+   "zh": "他们培训新成员，教基本的新闻技能。"
+  },
+  {
+   "i": 1,
+   "en": "As they become more experienced as trainers, some members present sessions to audiences of young people and adults outside Eight-eighteen, often in youth clubs and summer camps.",
+   "zh": "随着培训经验增加，一些成员会向 Eight-eighteen 之外的年轻人和成年人做讲座，常在青年俱乐部和夏令营。"
+  },
+  {
+   "i": 2,
+   "en": "These young trainers are always supported by older staff who accompany them on these trips.",
+   "zh": "这些年轻培训师出行时总有年长员工陪同支持。"
+  },
+  {
+   "i": 3,
+   "en": "Eight-eighteen News holds training sessions for new members three times a year.",
+   "zh": "Eight-eighteen 新闻每年为新成员举办三次培训。"
+  },
+  {
+   "i": 4,
+   "en": "Our next new-members' training will be in February.",
+   "zh": "下一次新成员培训在二月。"
+  }
+ ]
+}

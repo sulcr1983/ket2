@@ -1,0 +1,39 @@
+{
+ "id": "cefr-a2-52-s1",
+ "title": "52 (A2)（1/3）",
+ "level": "A2",
+ "topic": "reference",
+ "words": 78,
+ "source": {
+  "name": "Cambridge English exams reading corpus (UniversalCEFR/cambridge_exams_en)",
+  "url": "https://huggingface.co/datasets/UniversalCEFR/cambridge_exams_en",
+  "license": "CC BY-NC-SA 4.0",
+  "attribution": "Xia, Kochmar & Briscoe (2016) Cambridge English Readability Dataset；上游版权归 Cambridge University Press & Assessment。个人自学自用，不对外分发。",
+  "adapted": "已切段改编（原长文按句界切为 60~90 词小段）",
+  "packId": "cefr-cambridge",
+  "exam": "A2 Key (KET)",
+  "translation": "zh 为人工译文（14 篇官方样卷 + 334 篇开放语料，逐句翻译）"
+ },
+ "sentences": [
+  {
+   "i": 0,
+   "en": "Piano players - when they were young Ivan Petrov Ivan was born on a farm in Russia, but from the age of twelve to eighteen he studied in Poland.",
+   "zh": "钢琴家们——他们小时候：伊万·彼得罗夫　伊万出生在俄罗斯的一个农场，但十二岁到十八岁在波兰学习。"
+  },
+  {
+   "i": 1,
+   "en": "His first music teacher couldn't play the piano but taught him and his sister songs from the opera.",
+   "zh": "他的第一位音乐老师不会弹钢琴，但教他和他妹妹唱歌剧选段。"
+  },
+  {
+   "i": 2,
+   "en": "His mother began to teach him the piano when he was six.",
+   "zh": "他六岁时母亲开始教他弹钢琴。"
+  },
+  {
+   "i": 3,
+   "en": "At ten, he decided that he wanted to write music too, and he soon started on his first song.",
+   "zh": "十岁时，他决定也要作曲，很快写下了第一首歌。"
+  }
+ ]
+}

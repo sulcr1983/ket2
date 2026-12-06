@@ -1,0 +1,59 @@
+{
+ "id": "cefr-a2-3-s1",
+ "title": "3 (A2)（1/2）",
+ "level": "A2",
+ "topic": "reference",
+ "words": 88,
+ "source": {
+  "name": "Cambridge English exams reading corpus (UniversalCEFR/cambridge_exams_en)",
+  "url": "https://huggingface.co/datasets/UniversalCEFR/cambridge_exams_en",
+  "license": "CC BY-NC-SA 4.0",
+  "attribution": "Xia, Kochmar & Briscoe (2016) Cambridge English Readability Dataset；上游版权归 Cambridge University Press & Assessment。个人自学自用，不对外分发。",
+  "adapted": "已切段改编（原长文按句界切为 60~90 词小段）",
+  "packId": "cefr-cambridge",
+  "exam": "A2 Key (KET)",
+  "translation": "zh 为人工译文（14 篇官方样卷 + 334 篇开放语料，逐句翻译）"
+ },
+ "sentences": [
+  {
+   "i": 0,
+   "en": "28 Long Road Brighton 22nd March Dear Pat, I arrived here three weeks ago.",
+   "zh": "布莱顿长路 28 号　3 月 22 日　亲爱的帕特：我三周前到这里。"
+  },
+  {
+   "i": 1,
+   "en": "I 'm studying at a language school in Brighton.",
+   "zh": "我在布莱顿的一所语言学校学习。"
+  },
+  {
+   "i": 2,
+   "en": "The students come from many different countries and I have made a lot of new friends.",
+   "zh": "学生来自许多不同的国家，我交了很多新朋友。"
+  },
+  {
+   "i": 3,
+   "en": "There are classes for five hours every day.",
+   "zh": "每天有五个小时的课。"
+  },
+  {
+   "i": 4,
+   "en": "I like our teacher very much.",
+   "zh": "我很喜欢我们的老师。"
+  },
+  {
+   "i": 5,
+   "en": "His name is John and he helps me if I make a mistake.",
+   "zh": "他叫约翰，我出错时他会帮我。"
+  },
+  {
+   "i": 6,
+   "en": "I want to visit London next weekend because I am going back to my country on Monday.",
+   "zh": "下周末我想去伦敦，因为我周一就要回国了。"
+  },
+  {
+   "i": 7,
+   "en": "Can I see you there?",
+   "zh": "我能在那里见你吗？"
+  }
+ ]
+}

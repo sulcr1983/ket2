@@ -1,0 +1,39 @@
+{
+ "id": "cefr-a2-37-s1",
+ "title": "37 (A2)（1/3）",
+ "level": "A2",
+ "topic": "reference",
+ "words": 67,
+ "source": {
+  "name": "Cambridge English exams reading corpus (UniversalCEFR/cambridge_exams_en)",
+  "url": "https://huggingface.co/datasets/UniversalCEFR/cambridge_exams_en",
+  "license": "CC BY-NC-SA 4.0",
+  "attribution": "Xia, Kochmar & Briscoe (2016) Cambridge English Readability Dataset；上游版权归 Cambridge University Press & Assessment。个人自学自用，不对外分发。",
+  "adapted": "已切段改编（原长文按句界切为 60~90 词小段）",
+  "packId": "cefr-cambridge",
+  "exam": "A2 Key (KET)",
+  "translation": "zh 为人工译文（14 篇官方样卷 + 334 篇开放语料，逐句翻译）"
+ },
+ "sentences": [
+  {
+   "i": 0,
+   "en": "Bill Bryson I was born in the United States but I have written several travel books about England.",
+   "zh": "比尔·布赖森：我出生在美国，但写过好几本关于英格兰的游记。"
+  },
+  {
+   "i": 1,
+   "en": "I lived there with my wife and four children for 20 years, but for the last three years we have lived in the United States.",
+   "zh": "我和妻子、四个孩子在那里住了二十年，不过最近三年我们住在美国。"
+  },
+  {
+   "i": 2,
+   "en": "Our children are now learning about life in the United States.",
+   "zh": "我们的孩子现在正在了解美国的生活。"
+  },
+  {
+   "i": 3,
+   "en": "I'm sure they will be happier because they have lived in two countries.",
+   "zh": "我相信他们会更快乐，因为他们住过两个国家。"
+  }
+ ]
+}

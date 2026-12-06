@@ -1,0 +1,54 @@
+{
+ "id": "cefr-b1-10-s5",
+ "title": "10 (B1)（5/6）",
+ "level": "B1",
+ "topic": "reference",
+ "words": 74,
+ "source": {
+  "name": "Cambridge English exams reading corpus (UniversalCEFR/cambridge_exams_en)",
+  "url": "https://huggingface.co/datasets/UniversalCEFR/cambridge_exams_en",
+  "license": "CC BY-NC-SA 4.0",
+  "attribution": "Xia, Kochmar & Briscoe (2016) Cambridge English Readability Dataset；上游版权归 Cambridge University Press & Assessment。个人自学自用，不对外分发。",
+  "adapted": "已切段改编（原长文按句界切为 60~90 词小段）",
+  "packId": "cefr-cambridge",
+  "exam": "B1 Preliminary (PET)",
+  "translation": "zh 为人工译文（14 篇官方样卷 + 334 篇开放语料，逐句翻译）"
+ },
+ "sentences": [
+  {
+   "i": 0,
+   "en": "The work can be done while pupils are here or in the classroom.",
+   "zh": "学生在这里或教室里都可以完成作业。"
+  },
+  {
+   "i": 1,
+   "en": "A special educational pack is available, price.",
+   "zh": "我们还提供特别教学资料包，价格"
+  },
+  {
+   "i": 2,
+   "en": "50 plus postage.",
+   "zh": "50 便士另加邮费。"
+  },
+  {
+   "i": 3,
+   "en": "At other times of the year, school parties can hire the train ('Teddy Bear') with up to 3 carriages to travel along the Railway on non-service days.",
+   "zh": "一年中的其他时间，学校团体可在非运营日租用“泰迪熊”号列车，最多挂三节车厢沿线行驶。"
+  },
+  {
+   "i": 4,
+   "en": "One month's prior booking is requested.",
+   "zh": "请提前一个月预订。"
+  },
+  {
+   "i": 5,
+   "en": "There are special low fares for groups of 60 or more pupils.",
+   "zh": "60 人以上的团体有特别优惠票价。"
+  },
+  {
+   "i": 6,
+   "en": "Telephone 01780 784444 for further information.",
+   "zh": "咨询请致电 01780 784444。"
+  }
+ ]
+}

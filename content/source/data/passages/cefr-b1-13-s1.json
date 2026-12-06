@@ -1,0 +1,59 @@
+{
+ "id": "cefr-b1-13-s1",
+ "title": "13 (B1)（1/5）",
+ "level": "B1",
+ "topic": "reference",
+ "words": 90,
+ "source": {
+  "name": "Cambridge English exams reading corpus (UniversalCEFR/cambridge_exams_en)",
+  "url": "https://huggingface.co/datasets/UniversalCEFR/cambridge_exams_en",
+  "license": "CC BY-NC-SA 4.0",
+  "attribution": "Xia, Kochmar & Briscoe (2016) Cambridge English Readability Dataset；上游版权归 Cambridge University Press & Assessment。个人自学自用，不对外分发。",
+  "adapted": "已切段改编（原长文按句界切为 60~90 词小段）",
+  "packId": "cefr-cambridge",
+  "exam": "B1 Preliminary (PET)",
+  "translation": "zh 为人工译文（14 篇官方样卷 + 334 篇开放语料，逐句翻译）"
+ },
+ "sentences": [
+  {
+   "i": 0,
+   "en": "The Outdoor Centre Fees are for car with four people.",
+   "zh": "户外中心：费用按四人一车计。"
+  },
+  {
+   "i": 1,
+   "en": "Each extra person is 50p.",
+   "zh": "每多一人加收 50 便士。"
+  },
+  {
+   "i": 2,
+   "en": "Fees to be paid at main office.",
+   "zh": "费用在主办公室缴纳。"
+  },
+  {
+   "i": 3,
+   "en": "The centre is not a private club;",
+   "zh": "本中心不是私人俱乐部；"
+  },
+  {
+   "i": 4,
+   "en": "it is an organisation whose aim is to provide outdoor sport and recreation facilities for all members of the public.",
+   "zh": "它是一个面向全体公众提供户外运动和休闲设施的组织。"
+  },
+  {
+   "i": 5,
+   "en": "Group visitors are requested to inform the centre in advance of their intended visit.",
+   "zh": "团体访客请提前告知中心预计到访时间。"
+  },
+  {
+   "i": 6,
+   "en": "Windsurfing - One-day course Beginner windsurfing courses are offered on Saturdays and Sundays when the weather is good enough.",
+   "zh": "帆板——一日课程：天气允许时，周六周日开设初学者帆板课。"
+  },
+  {
+   "i": 7,
+   "en": "Learning to windsurf is a lot of fun.",
+   "zh": "学帆板很好玩。"
+  }
+ ]
+}

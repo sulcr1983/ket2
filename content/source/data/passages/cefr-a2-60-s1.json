@@ -1,0 +1,59 @@
+{
+ "id": "cefr-a2-60-s1",
+ "title": "60 (A2)（1/2）",
+ "level": "A2",
+ "topic": "reference",
+ "words": 87,
+ "source": {
+  "name": "Cambridge English exams reading corpus (UniversalCEFR/cambridge_exams_en)",
+  "url": "https://huggingface.co/datasets/UniversalCEFR/cambridge_exams_en",
+  "license": "CC BY-NC-SA 4.0",
+  "attribution": "Xia, Kochmar & Briscoe (2016) Cambridge English Readability Dataset；上游版权归 Cambridge University Press & Assessment。个人自学自用，不对外分发。",
+  "adapted": "已切段改编（原长文按句界切为 60~90 词小段）",
+  "packId": "cefr-cambridge",
+  "exam": "A2 Key (KET)",
+  "translation": "zh 为人工译文（14 篇官方样卷 + 334 篇开放语料，逐句翻译）"
+ },
+ "sentences": [
+  {
+   "i": 0,
+   "en": "Dear Keira, Thank you for your letter.",
+   "zh": "亲爱的基拉：谢谢你的来信。"
+  },
+  {
+   "i": 1,
+   "en": "I had my first day at my new school today.",
+   "zh": "我今天在新学校过了第一天。"
+  },
+  {
+   "i": 2,
+   "en": "A girl called Nicole looked after me and showed me where the classrooms were.",
+   "zh": "一个叫妮可的女孩照顾我，带我看教室在哪里。"
+  },
+  {
+   "i": 3,
+   "en": "She is very nice and I am going to visit her this weekend.",
+   "zh": "她人很好，这个周末我要去看她。"
+  },
+  {
+   "i": 4,
+   "en": "My favourite lesson today was Maths and I was happy because I knew more than the other girls.",
+   "zh": "今天我最喜欢的是数学课，我很开心，因为我比别的女孩懂得多。"
+  },
+  {
+   "i": 5,
+   "en": "I also played hockey for the first time.",
+   "zh": "我还第一次打了曲棍球。"
+  },
+  {
+   "i": 6,
+   "en": "I really enjoyed it.",
+   "zh": "我很喜欢。"
+  },
+  {
+   "i": 7,
+   "en": "Most of the teachers seem friendly but I'm afraid of the head teacher.",
+   "zh": "大多数老师看起来很友好，但我有点怕校长。"
+  }
+ ]
+}

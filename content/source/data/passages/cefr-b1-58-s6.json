@@ -1,0 +1,34 @@
+{
+ "id": "cefr-b1-58-s6",
+ "title": "58 (B1)（6/6）",
+ "level": "B1",
+ "topic": "reference",
+ "words": 79,
+ "source": {
+  "name": "Cambridge English exams reading corpus (UniversalCEFR/cambridge_exams_en)",
+  "url": "https://huggingface.co/datasets/UniversalCEFR/cambridge_exams_en",
+  "license": "CC BY-NC-SA 4.0",
+  "attribution": "Xia, Kochmar & Briscoe (2016) Cambridge English Readability Dataset；上游版权归 Cambridge University Press & Assessment。个人自学自用，不对外分发。",
+  "adapted": "已切段改编（原长文按句界切为 60~90 词小段）",
+  "packId": "cefr-cambridge",
+  "exam": "B1 Preliminary (PET)",
+  "translation": "zh 为人工译文（14 篇官方样卷 + 334 篇开放语料，逐句翻译）"
+ },
+ "sentences": [
+  {
+   "i": 0,
+   "en": "Even though we're already using the school building, there are still some parts to be added to it - for example, at the moment we're putting on a play for parents to come and see, but we still have to walk back to our old school hall to do it.",
+   "zh": "虽然我们已经在用新校舍，但还有些部分要加建——比如现在我们正排一出戏请家长来看，可还得走回老学校的礼堂去演。"
+  },
+  {
+   "i": 1,
+   "en": "The replacement will be ready by next year, though.",
+   "zh": "不过替代的礼堂明年就能建好。"
+  },
+  {
+   "i": 2,
+   "en": "We're so pleased with our new school, and our teachers say we'll all learn much faster now we're in it!",
+   "zh": "我们对新学校太满意了，老师说我们搬进来后都会学得快得多！"
+  }
+ ]
+}

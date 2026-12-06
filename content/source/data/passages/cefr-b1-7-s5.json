@@ -1,0 +1,34 @@
+{
+ "id": "cefr-b1-7-s5",
+ "title": "7 (B1)（5/6）",
+ "level": "B1",
+ "topic": "reference",
+ "words": 83,
+ "source": {
+  "name": "Cambridge English exams reading corpus (UniversalCEFR/cambridge_exams_en)",
+  "url": "https://huggingface.co/datasets/UniversalCEFR/cambridge_exams_en",
+  "license": "CC BY-NC-SA 4.0",
+  "attribution": "Xia, Kochmar & Briscoe (2016) Cambridge English Readability Dataset；上游版权归 Cambridge University Press & Assessment。个人自学自用，不对外分发。",
+  "adapted": "已切段改编（原长文按句界切为 60~90 词小段）",
+  "packId": "cefr-cambridge",
+  "exam": "B1 Preliminary (PET)",
+  "translation": "zh 为人工译文（14 篇官方样卷 + 334 篇开放语料，逐句翻译）"
+ },
+ "sentences": [
+  {
+   "i": 0,
+   "en": "The people of Norwich lived with a very large hole in the middle of their city for over two years, as builders dug up the main car park.",
+   "zh": "诺里奇市民曾两年多来忍受市中心一个巨大的坑，因为建筑商挖开了主停车场。"
+  },
+  {
+   "i": 1,
+   "en": "Lorries moved nearly a million tons of earth so that the roof of the Mall could become a city centre park, with attractive water pools and hundreds of trees.",
+   "zh": "卡车运走了近百万吨土，好让购物中心的屋顶变成市中心公园，有迷人的水池和数百棵树。"
+  },
+  {
+   "i": 2,
+   "en": "But the local people are really pleased that the old open market remains, right in the heart of the city and next to the new development.",
+   "zh": "但当地人很高兴，那个老露天市场还在，就在城市正中心、紧邻新开发项目。"
+  }
+ ]
+}

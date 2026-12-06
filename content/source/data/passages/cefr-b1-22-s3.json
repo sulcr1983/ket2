@@ -1,0 +1,64 @@
+{
+ "id": "cefr-b1-22-s3",
+ "title": "22 (B1)（3/5）",
+ "level": "B1",
+ "topic": "reference",
+ "words": 78,
+ "source": {
+  "name": "Cambridge English exams reading corpus (UniversalCEFR/cambridge_exams_en)",
+  "url": "https://huggingface.co/datasets/UniversalCEFR/cambridge_exams_en",
+  "license": "CC BY-NC-SA 4.0",
+  "attribution": "Xia, Kochmar & Briscoe (2016) Cambridge English Readability Dataset；上游版权归 Cambridge University Press & Assessment。个人自学自用，不对外分发。",
+  "adapted": "已切段改编（原长文按句界切为 60~90 词小段）",
+  "packId": "cefr-cambridge",
+  "exam": "B1 Preliminary (PET)",
+  "translation": "zh 为人工译文（14 篇官方样卷 + 334 篇开放语料，逐句翻译）"
+ },
+ "sentences": [
+  {
+   "i": 0,
+   "en": "There are spaces to park cars in the hotel drive.",
+   "zh": "酒店车道上可以停车。"
+  },
+  {
+   "i": 1,
+   "en": "Daily newspapers are provided free and stamps can be bought at the.",
+   "zh": "每日报纸免费提供，邮票可在"
+  },
+  {
+   "i": 2,
+   "en": "Guests who stay for long periods must pay for their accommodation weekly in advance and one week's notice is required for departures.",
+   "zh": "长期住宿的客人须每周预付住宿费，退房需提前一周通知。"
+  },
+  {
+   "i": 3,
+   "en": "Short or long term guests are welcome but long term guests are offered rooms first.",
+   "zh": "短期和长期客人都欢迎，但长期客人优先安排房间。"
+  },
+  {
+   "i": 4,
+   "en": "Meal times are: breakfast 7 am -.",
+   "zh": "用餐时间：早餐 7 点至"
+  },
+  {
+   "i": 5,
+   "en": "30 am;",
+   "zh": "30 分；"
+  },
+  {
+   "i": 6,
+   "en": "lunch 1 pm - 2pm;",
+   "zh": "午餐下午 1 点至 2 点；"
+  },
+  {
+   "i": 7,
+   "en": "dinner.",
+   "zh": "晚餐"
+  },
+  {
+   "i": 8,
+   "en": "30pm - 7 pm.",
+   "zh": "30 分至 7 点。"
+  }
+ ]
+}

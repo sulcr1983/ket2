@@ -1,0 +1,39 @@
+{
+ "id": "cefr-b1-1-s3",
+ "title": "1 (B1)（3/4）",
+ "level": "B1",
+ "topic": "reference",
+ "words": 80,
+ "source": {
+  "name": "Cambridge English exams reading corpus (UniversalCEFR/cambridge_exams_en)",
+  "url": "https://huggingface.co/datasets/UniversalCEFR/cambridge_exams_en",
+  "license": "CC BY-NC-SA 4.0",
+  "attribution": "Xia, Kochmar & Briscoe (2016) Cambridge English Readability Dataset；上游版权归 Cambridge University Press & Assessment。个人自学自用，不对外分发。",
+  "adapted": "已切段改编（原长文按句界切为 60~90 词小段）",
+  "packId": "cefr-cambridge",
+  "exam": "B1 Preliminary (PET)",
+  "translation": "zh 为人工译文（14 篇官方样卷 + 334 篇开放语料，逐句翻译）"
+ },
+ "sentences": [
+  {
+   "i": 0,
+   "en": "Visit the mysterious Olgas and Ayers Rock with its caves and Aboriginal rock paintings.",
+   "zh": "参观神秘的奥尔加斯岩群，以及有洞穴和原住民岩画的艾尔斯岩。"
+  },
+  {
+   "i": 1,
+   "en": "Fly on to the lively seaside town of Cairns and relax in the sun.",
+   "zh": "再飞往热闹的海滨小镇凯恩斯，在阳光下放松。"
+  },
+  {
+   "i": 2,
+   "en": "GREAT BARRIER REEF We've included a full day's boat trip on the famous reef with the chance to see amazing, brightly coloured fish and other sea creatures.",
+   "zh": "大堡礁：我们安排了在著名礁区一整天的游船，有机会看到色彩绚丽的鱼类和其他海洋生物。"
+  },
+  {
+   "i": 3,
+   "en": "SYDNEY You'll love the excitement and beauty of Australia's biggest city - we've included a sightseeing tour and a visit to the famous Opera House.",
+   "zh": "悉尼：你会爱上澳大利亚最大城市的活力与美丽——我们含观光，并参观著名的歌剧院。"
+  }
+ ]
+}

@@ -1,0 +1,54 @@
+{
+ "id": "cefr-b1-18-s1",
+ "title": "18 (B1)（1/2）",
+ "level": "B1",
+ "topic": "reference",
+ "words": 78,
+ "source": {
+  "name": "Cambridge English exams reading corpus (UniversalCEFR/cambridge_exams_en)",
+  "url": "https://huggingface.co/datasets/UniversalCEFR/cambridge_exams_en",
+  "license": "CC BY-NC-SA 4.0",
+  "attribution": "Xia, Kochmar & Briscoe (2016) Cambridge English Readability Dataset；上游版权归 Cambridge University Press & Assessment。个人自学自用，不对外分发。",
+  "adapted": "已切段改编（原长文按句界切为 60~90 词小段）",
+  "packId": "cefr-cambridge",
+  "exam": "B1 Preliminary (PET)",
+  "translation": "zh 为人工译文（14 篇官方样卷 + 334 篇开放语料，逐句翻译）"
+ },
+ "sentences": [
+  {
+   "i": 0,
+   "en": "LITTLE CAT, LITTLE CAT, WHERE HAVE YOU BEEN?",
+   "zh": "小猫，小猫，你去哪儿了？"
+  },
+  {
+   "i": 1,
+   "en": "When Bo the cat decided to explore a furniture van, she had a bigger adventure than she expected.",
+   "zh": "猫咪波决定钻进一辆家具货车探险时，经历的冒险比她预想的要大。"
+  },
+  {
+   "i": 2,
+   "en": "She was discovered by the driver, after he had completed a trip of over 500 kilometres.",
+   "zh": "司机跑完五百多公里的路程后才发现她。"
+  },
+  {
+   "i": 3,
+   "en": "It was the end of a long day.",
+   "zh": "那是漫长一天的尾声。"
+  },
+  {
+   "i": 4,
+   "en": "The driver and the cat were both.",
+   "zh": "司机和猫都"
+  },
+  {
+   "i": 5,
+   "en": "He gave her some milk and started making enquiries.",
+   "zh": "他给了她一些牛奶，开始打听。"
+  },
+  {
+   "i": 6,
+   "en": "He telephoned his last customers, but they had not lost a cat.",
+   "zh": "他给最后几位客户打了电话，但他们并没有丢猫。"
+  }
+ ]
+}

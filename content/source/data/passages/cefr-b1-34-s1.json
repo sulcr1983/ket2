@@ -1,0 +1,34 @@
+{
+ "id": "cefr-b1-34-s1",
+ "title": "34 (B1)（1/6）",
+ "level": "B1",
+ "topic": "reference",
+ "words": 76,
+ "source": {
+  "name": "Cambridge English exams reading corpus (UniversalCEFR/cambridge_exams_en)",
+  "url": "https://huggingface.co/datasets/UniversalCEFR/cambridge_exams_en",
+  "license": "CC BY-NC-SA 4.0",
+  "attribution": "Xia, Kochmar & Briscoe (2016) Cambridge English Readability Dataset；上游版权归 Cambridge University Press & Assessment。个人自学自用，不对外分发。",
+  "adapted": "已切段改编（原长文按句界切为 60~90 词小段）",
+  "packId": "cefr-cambridge",
+  "exam": "B1 Preliminary (PET)",
+  "translation": "zh 为人工译文（14 篇官方样卷 + 334 篇开放语料，逐句翻译）"
+ },
+ "sentences": [
+  {
+   "i": 0,
+   "en": "Free-diving in the Caribbean Tanya Streeter holds four world records in free-diving, the sport in which competitors reach extraordinary depths on only one breath of air.",
+   "zh": "加勒比自由潜水：坦娅·斯特里特保持着四项自由潜水世界纪录，这项运动的选手只凭一口气就能潜到极深的地方。"
+  },
+  {
+   "i": 1,
+   "en": "In 2003, Tanya Streeter made history when she became the first person to dive 120 metres into the ocean while holding her breath, and come back up to the top without help.",
+   "zh": "2003 年，坦娅·斯特里特创造了历史，成为第一个屏住呼吸潜入海中 120 米、再无需帮助回到水面的人。"
+  },
+  {
+   "i": 2,
+   "en": "She had been deeper a year before but on that occasion she swam back up using a balloon.",
+   "zh": "一年前她潜得更深，但那次是靠气球游回来的。"
+  }
+ ]
+}

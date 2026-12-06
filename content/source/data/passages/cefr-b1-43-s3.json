@@ -1,0 +1,39 @@
+{
+ "id": "cefr-b1-43-s3",
+ "title": "43 (B1)（3/6）",
+ "level": "B1",
+ "topic": "reference",
+ "words": 82,
+ "source": {
+  "name": "Cambridge English exams reading corpus (UniversalCEFR/cambridge_exams_en)",
+  "url": "https://huggingface.co/datasets/UniversalCEFR/cambridge_exams_en",
+  "license": "CC BY-NC-SA 4.0",
+  "attribution": "Xia, Kochmar & Briscoe (2016) Cambridge English Readability Dataset；上游版权归 Cambridge University Press & Assessment。个人自学自用，不对外分发。",
+  "adapted": "已切段改编（原长文按句界切为 60~90 词小段）",
+  "packId": "cefr-cambridge",
+  "exam": "B1 Preliminary (PET)",
+  "translation": "zh 为人工译文（14 篇官方样卷 + 334 篇开放语料，逐句翻译）"
+ },
+ "sentences": [
+  {
+   "i": 0,
+   "en": "During the day, you can walk around among the balloons and chat to the pilots as they prepare for take-off.",
+   "zh": "白天，你可以在气球之间走走，和准备起飞的飞行员聊天。"
+  },
+  {
+   "i": 1,
+   "en": "The balloons come in all sizes and colours, some in the shapes of animals or cartoon characters and, of course, well-known products such as varieties of soft drinks and fast food.",
+   "zh": "热气球大小颜色各异，有些做成动物或卡通人物的形状，当然也有各种软饮料和快餐等知名产品的造型。"
+  },
+  {
+   "i": 2,
+   "en": "Kids will love it.",
+   "zh": "孩子们会喜欢。"
+  },
+  {
+   "i": 3,
+   "en": "In the afternoon, why not take to the sky yourself by arranging a balloon flight over the desert with one of the many companies offering balloon rides?",
+   "zh": "下午，何不自己也飞上天空，找一家提供热气球体验的公司安排一次沙漠上空飞行？"
+  }
+ ]
+}

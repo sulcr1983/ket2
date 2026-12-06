@@ -1,0 +1,49 @@
+{
+ "id": "pet-schools-sample-p3-s4",
+ "title": "Play to win — 16-year-old Harry Moore writes about his hobby, tennis（4/5）",
+ "level": "B1",
+ "topic": "mc",
+ "words": 81,
+ "source": {
+  "name": "Cambridge English B1 Preliminary for Schools 官方免费样题（2022 sample tests）",
+  "url": "https://www.cambridgeenglish.org/exams-and-tests/preliminary-for-schools/preparation/",
+  "license": "Cambridge 官网公开样题 — 个人自学自用",
+  "attribution": "试卷与音频版权归 Cambridge University Press & Assessment 所有；本包仅为家庭内部学习整理，不对外分发。",
+  "adapted": "已切段改编（原长文按句界切为 60~90 词小段）",
+  "packId": "pet-schools-sample",
+  "exam": "B1 Preliminary for Schools",
+  "translation": "zh 为人工译文（14 篇官方样卷）；其余段落为 Cloudflare M2M100 机器翻译，可人工修订"
+ },
+ "sentences": [
+  {
+   "i": 0,
+   "en": "At tournaments, it's impossible to avoid players who explode in anger.",
+   "zh": "在比赛里，你躲不开那些会突然发火的选手。"
+  },
+  {
+   "i": 1,
+   "en": "Lots of players can be negative - including myself sometimes.",
+   "zh": "很多选手都会消极——有时也包括我自己。"
+  },
+  {
+   "i": 2,
+   "en": "Once I got so angry that I nearly broke my racket!",
+   "zh": "有一次我气得差点把球拍摔断！"
+  },
+  {
+   "i": 3,
+   "en": "But my coach has helped me develop ways to control those feelings.",
+   "zh": "但教练帮我找到了控制这些情绪的方法。"
+  },
+  {
+   "i": 4,
+   "en": "After all, the judges have a hard job and you just have to accept their decisions.",
+   "zh": "毕竟裁判的工作很难，你只能接受他们的判罚。"
+  },
+  {
+   "i": 5,
+   "en": "My coach demands that I train in the gym to make sure I'm strong right to the end of a tournament.",
+   "zh": "教练要求我在健身房训练，确保我到锦标赛最后一场都还有体力。"
+  }
+ ]
+}

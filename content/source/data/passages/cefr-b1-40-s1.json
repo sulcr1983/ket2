@@ -1,0 +1,44 @@
+{
+ "id": "cefr-b1-40-s1",
+ "title": "40 (B1)（1/6）",
+ "level": "B1",
+ "topic": "reference",
+ "words": 74,
+ "source": {
+  "name": "Cambridge English exams reading corpus (UniversalCEFR/cambridge_exams_en)",
+  "url": "https://huggingface.co/datasets/UniversalCEFR/cambridge_exams_en",
+  "license": "CC BY-NC-SA 4.0",
+  "attribution": "Xia, Kochmar & Briscoe (2016) Cambridge English Readability Dataset；上游版权归 Cambridge University Press & Assessment。个人自学自用，不对外分发。",
+  "adapted": "已切段改编（原长文按句界切为 60~90 词小段）",
+  "packId": "cefr-cambridge",
+  "exam": "B1 Preliminary (PET)",
+  "translation": "zh 为人工译文（14 篇官方样卷 + 334 篇开放语料，逐句翻译）"
+ },
+ "sentences": [
+  {
+   "i": 0,
+   "en": "THE HISTORY OF THE IDITAROD - THE LAST GREAT RACE ON EARTH In the 1880s, gold was discovered in what is now the most northern state of the USA, Alaska.",
+   "zh": "艾迪塔罗德史——地球上最后一场伟大比赛：1880 年代，在美国如今最北部的阿拉斯加州发现了黄金。"
+  },
+  {
+   "i": 1,
+   "en": "Many people came to the area hoping to get rich.",
+   "zh": "许多人来到这一带，希望发财。"
+  },
+  {
+   "i": 2,
+   "en": "New towns were built and grew quickly.",
+   "zh": "新城镇建起来，发展很快。"
+  },
+  {
+   "i": 3,
+   "en": "One such town was called Iditarod, which means 'far, distant place'.",
+   "zh": "其中一座叫艾迪塔罗德，意思是“遥远的地方”。"
+  },
+  {
+   "i": 4,
+   "en": "This town grew so quickly during 1909 that it briefly became the largest city in Alaska.",
+   "zh": "这座城镇在 1909 年发展得太快，一度成为阿拉斯加最大的城市。"
+  }
+ ]
+}

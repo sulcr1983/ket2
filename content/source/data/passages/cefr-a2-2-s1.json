@@ -1,0 +1,49 @@
+{
+ "id": "cefr-a2-2-s1",
+ "title": "2 (A2)（1/2）",
+ "level": "A2",
+ "topic": "reference",
+ "words": 73,
+ "source": {
+  "name": "Cambridge English exams reading corpus (UniversalCEFR/cambridge_exams_en)",
+  "url": "https://huggingface.co/datasets/UniversalCEFR/cambridge_exams_en",
+  "license": "CC BY-NC-SA 4.0",
+  "attribution": "Xia, Kochmar & Briscoe (2016) Cambridge English Readability Dataset；上游版权归 Cambridge University Press & Assessment。个人自学自用，不对外分发。",
+  "adapted": "已切段改编（原长文按句界切为 60~90 词小段）",
+  "packId": "cefr-cambridge",
+  "exam": "A2 Key (KET)",
+  "translation": "zh 为人工译文（14 篇官方样卷 + 334 篇开放语料，逐句翻译）"
+ },
+ "sentences": [
+  {
+   "i": 0,
+   "en": "Schnauzer Dogs There are three sizes of Schnauzer dog.",
+   "zh": "雪纳瑞犬：雪纳瑞犬有三种体型。"
+  },
+  {
+   "i": 1,
+   "en": "The two smaller sizes first came to England over 50 years ago, but the Giant Schnauzer has not been here very long.",
+   "zh": "较小的两种五十多年前就传到了英国，但巨型雪纳瑞来这里的时间还不长。"
+  },
+  {
+   "i": 2,
+   "en": "The name Giant is a good one because the dogs are 65 to.",
+   "zh": "“巨型”这名字名副其实，因为这种狗身高 65 到"
+  },
+  {
+   "i": 3,
+   "en": "5 cm high.",
+   "zh": "5 厘米。"
+  },
+  {
+   "i": 4,
+   "en": "All the dogs have long hair, which should be cut quite often.",
+   "zh": "所有雪纳瑞都是长毛，需要经常修剪。"
+  },
+  {
+   "i": 5,
+   "en": "Most smaller Schnauzers are grey in colour, but the Giant Schnauzer is usually black.",
+   "zh": "较小的雪纳瑞多为灰色，而巨型雪纳瑞通常是黑色。"
+  }
+ ]
+}

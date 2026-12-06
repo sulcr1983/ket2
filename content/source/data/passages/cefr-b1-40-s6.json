@@ -1,0 +1,39 @@
+{
+ "id": "cefr-b1-40-s6",
+ "title": "40 (B1)（6/6）",
+ "level": "B1",
+ "topic": "reference",
+ "words": 65,
+ "source": {
+  "name": "Cambridge English exams reading corpus (UniversalCEFR/cambridge_exams_en)",
+  "url": "https://huggingface.co/datasets/UniversalCEFR/cambridge_exams_en",
+  "license": "CC BY-NC-SA 4.0",
+  "attribution": "Xia, Kochmar & Briscoe (2016) Cambridge English Readability Dataset；上游版权归 Cambridge University Press & Assessment。个人自学自用，不对外分发。",
+  "adapted": "已切段改编（原长文按句界切为 60~90 词小段）",
+  "packId": "cefr-cambridge",
+  "exam": "B1 Preliminary (PET)",
+  "translation": "zh 为人工译文（14 篇官方样卷 + 334 篇开放语料，逐句翻译）"
+ },
+ "sentences": [
+  {
+   "i": 0,
+   "en": "At one point Balto refused to go any further, and saved the team from falling into icy water.",
+   "zh": "有一处巴尔托拒绝再往前走，从而救了整队狗免于掉进冰水。"
+  },
+  {
+   "i": 1,
+   "en": "The diphtheria was stopped and Balto became a hero.",
+   "zh": "白喉疫情被控制住了，巴尔托成了英雄。"
+  },
+  {
+   "i": 2,
+   "en": "Nowadays a dog sled race is held every year from Anchorage to Nome, following the route of that famous journey in 1925.",
+   "zh": "如今每年都举行从安克雷奇到诺姆的狗拉雪橇比赛，沿着 1925 年那次著名行程的路线。"
+  },
+  {
+   "i": 3,
+   "en": "It is called the Iditarod and has become known as The Last Great Race on Earth'.",
+   "zh": "比赛叫艾迪塔罗德，被称为“地球上最后一场伟大比赛”。"
+  }
+ ]
+}
