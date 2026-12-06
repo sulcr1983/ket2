@@ -15,6 +15,10 @@ node_modules/
 tests/node_modules/
 .pnpm-store/
 
+# ---- generated type declarations (Nuxt UI Vite plugin) ----
+auto-imports.d.ts
+components.d.ts
+
 # ---- build / caches ----
 dist/
 build/

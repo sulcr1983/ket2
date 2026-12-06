@@ -1,0 +1,28 @@
+{
+  "chrome": "156.0.8078.80",
+  "url": "http://127.0.0.1:5173/",
+  "viewports": [
+    {
+      "viewport": "412x915",
+      "scrollWidth": 412,
+      "clientWidth": 412,
+      "overflow": false
+    },
+    {
+      "viewport": "768x1024",
+      "scrollWidth": 768,
+      "clientWidth": 768,
+      "overflow": false
+    },
+    {
+      "viewport": "1024x768",
+      "scrollWidth": 1024,
+      "clientWidth": 1024,
+      "overflow": false
+    }
+  ],
+  "idb": "ready",
+  "cards": 0,
+  "errors": [],
+  "note": "Dev server was running during this check; screenshots skeleton-start-*.png."
+}

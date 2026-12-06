@@ -4,7 +4,7 @@
 
 > **冲突**：当前活跃文档（README/PRODUCT/DECISIONS/DESIGN/ENGINEERING）优先；归档只读，仅用于追溯。
 
-> **日期**：2026-12-06　**总数**：D-001～D-068。
+> **日期**：2026-12-06　**总数**：D-001～D-069。
 
 
 ---
@@ -77,7 +77,7 @@
 
 ---
 
-## 2. 当前新增决策 D-059～D-068
+## 2. 当前新增决策 D-059～D-069
 
 #### D-059　MVP-1 范围：phase1 全量保留，朗读与两种拼写必做
 - **状态**：已冻结（用户 2026-12-06 二次确认：全部要做）
@@ -209,6 +209,16 @@
 - **理由**：保留原始素材可避免重新搜集；源数据可审计、可复现；大音频不进 Git 避免仓库膨胀。
 - **影响**：`content/source/README.md`、`manifest.json`、`.gitignore`、S3 内容管线。
 - **关联**：D-025、D-032、D-044、D-054、D-058、D-061、D-065。
+
+#### D-069　`src/core` 允许纯第三方依赖（FSRS）
+- **状态**：已冻结（S3 开工前修正）
+- **来源**：S3 开工检查发现 D-067 “core 只能 import kernel” 与 FSRS adapter 必须 import `ts-fsrs` 冲突。
+- **决策内容**：
+  1. `src/core` 可 import `kernel` **和纯第三方库**（当前为 `ts-fsrs@5.4.2`）；仍不得 import `platform`/`services`/`modules`/`ui`/`shell`，不得碰 DOM/IDB/网络。
+  2. `platform` 不 import `core`；`services`/`modules` 可 import `core`；测试可 import `core`。
+  3. D-067 第 1 条按本决策更正；其余“不是第 7 层”的定位不变。
+- **影响**：DESIGN §1、ENGINEERING §1/§4；`src/core/fsrs.ts`。
+- **关联**：D-066、D-067。
 
 ---
 

@@ -12,16 +12,23 @@
 - Cloudflare Pages + 1 Worker（S5）+ R2 内容/备份桶；服务端只存密文，不计算 FSRS/不判分。
 - 不用 Pinia、图表库、CRDT；页面不直写 IDB/FSRS/Cache。
 
-**S3 目录（六层，D-065/D-067）**：`src/{shell,ui,modules,services,platform,kernel}`；`src/core` 是共享纯函数模块，不是第 7 层；`core` 只 import `kernel`，`services`/`modules` 可 import `core`，`core` 不碰 platform/DOM/IDB。模块 = 1 目录 + 1 行常量注册；不建插件/生命周期。
+**实际锁定版本**：Vue `3.5.47`、Vite `8.4.1`、`@vitejs/plugin-vue` `6.1.1`、Tailwind CSS `4.3.5`、`@tailwindcss/vite` `4.3.5`、Nuxt UI `4.13.1`、Vue Router `5.6.1`、TypeScript `5.9.3`、Vitest `5.1.2`、ts-fsrs `5.4.2`。TypeScript 7 与 vue-tsc 3.4 不兼容，暂锁 5.9。
+
+**S3 目录（六层，D-065/D-067/D-069）**：`src/{shell,ui,modules,services,platform,kernel}`；`src/core` 是共享纯函数模块，不是第 7 层；`core` 可 import `kernel` 和纯第三方库（当前 `ts-fsrs`），`services`/`modules` 可 import `core`，`core` 不碰 platform/DOM/IDB。模块 = 1 目录 + 1 行常量注册；不建插件/生命周期。
 
 ---
 
 ## 2. 命令与环境
 
 ```bash
-cd tests && npm test                 # S2.1 参考基线 83: 82 pass / 1 skip / 0 fail；S3 起以 results/summary.json 为准
+npm install
+npm run dev
+NODE_OPTIONS= npm run build          # 本机必须清空 NODE_OPTIONS
+npm run typecheck
+npm test                             # 生产测试（当前 5/5）
+cd tests && npm test                 # S2.1 参考基线 83: 82 pass / 1 skip / 0 fail
 cd tests && node scripts/real-pool-smoke.mjs
-KET_V1_POOL=/path/to/ket/pool/lex/2026.12.5.json node content/scripts/convert-v1-pool.mjs
+KET_V1_POOL=content/source/pool/lex/2026.12.5.json node content/scripts/convert-v1-pool.mjs
 KET_V1_ROOT=/path/to/ket node tests/scripts/generate-fsrs-fixture.mjs
 ```
 
@@ -48,6 +55,14 @@ KET_V1_ROOT=/path/to/ket node tests/scripts/generate-fsrs-fixture.mjs
 - 测试层：core 单元 → data 集成（fake-IDB）→ E2E（Playwright 系统 Chrome）。
 - 失败不允许删除/跳过；未运行必须标注；skip/unrun 不算通过。
 
+### 3.3 当前生产骨架证据
+
+- `src/core/fsrs.test.ts`：3 项，直接 import `src/core/fsrs.ts`；V1 oracle 13 步 + 真实样本 Good/Again 全部匹配。
+- `src/platform/idb.test.ts`：2 项，直接 import `src/platform/idb.ts`；10 个店/index 创建与 put/get/count 通过。
+- `npm test`：5/5；`npm run typecheck` 通过；`NODE_OPTIONS= npm run build` 通过。
+- Chrome 156 系统浏览器：启动页 IndexedDB 已就绪、cards=0；412/768/1024 三档无横向溢出，无 console error；截图在 `tests/results/skeleton-start-*.png`。
+- 这不是 MVP 验收；只是 S3 生产地基。
+
 ---
 
 ## 4. 门禁
@@ -55,7 +70,7 @@ KET_V1_ROOT=/path/to/ket node tests/scripts/generate-fsrs-fixture.mjs
 ### 4.1 自动 4 条（D-066）
 
 1. build + test 通过。
-2. 依赖方向（ESLint `no-restricted-imports` 或脚本）：core 只 import kernel；core 不 import platform/services/modules/ui/shell；模块间不 import（D-067）。
+2. 依赖方向（ESLint `no-restricted-imports` 或脚本）：core 可 import kernel/纯第三方库；core 不 import platform/services/modules/ui/shell；模块间不 import（D-067/D-069）。
 3. 密钥扫描：`.env`/token/私钥不进入 tracked 文件。
 4. 备份白名单测试：secrets/deviceId/媒体/池/录音/backups 不导出。
 
@@ -113,4 +128,13 @@ KET_V1_ROOT=/path/to/ket node tests/scripts/generate-fsrs-fixture.mjs
 | 2026-12-20 | 全量 MVP-1（全部 phase1 功能）在真实浏览器可用（**目标，非承诺**；未达按 D-064 调日期，不砍功能） |
 | S5 | 云同步（交替设备）；MVP 用导出/导入换机 |
 
-**当前**：文档已压缩为 5 份；无 `src/`；S2.1 参考测试 83/82/1（S3 起以 `results/summary.json` 为准）；应用/Worker 未部署。
+**当前**：文档已压缩；`src/` 最小骨架已建立；生产骨架测试 5/5，S2.1 参考测试 83/82/1；真实池/浏览器 MVP 功能未接入；应用/Worker 未部署。
+
+---
+
+## 9. 第一条纵切（S3-01 目标，尚未实现）
+
+- **数据**：从 `content/source/` 的池/包生成一个小型 V3 内置包（先用 `ket-core` 82 词），写入 `packs`/`entries`/`meta.pool`。
+- **接口**：`platform/idb`（已建）+ `core/fsrs`（已建）+ `services/learning`（待建）+ `modules/words` 页面（待建）。
+- **验收**：安装一个内置包；识别 `en2zh` 首答写 `cards+reviews`；刷新后卡状态保持；导出/导入后进度不丢；页面不直写 IDB。
+- **当前**：只有启动页/IDB/FSRS adapter，纵切业务尚未开始。

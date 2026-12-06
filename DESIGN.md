@@ -21,7 +21,7 @@ shell → ui → modules → services → platform → kernel
 | platform | IDB/Cache/加密/网络/设备 | 业务语义 |
 | kernel | 纯常量/工具/类型；无业务词 | DOM/IDB/网络 |
 
-依赖只向下；模块间禁止 import。`src/core` 是共享纯函数模块，**不是第 7 个运行时层**（D-067）：它只能 import `kernel`；`services`/`modules` 可 import `core`；`core` 不得 import `platform`/上层，不得碰 DOM/IDB/网络；`platform` 不 import `core`。测试直接 import `src/core`；`tests/helpers/` 只作参考 oracle（D-066）。审计建议的 6→3 层、10→7 店本阶段不采纳（D-065）。
+依赖只向下；模块间禁止 import。`src/core` 是共享纯函数模块，**不是第 7 个运行时层**（D-067/D-069）：可 import `kernel` 和纯第三方库（当前 `ts-fsrs@5.4.2`）；`services`/`modules` 可 import `core`；`core` 不得 import `platform`/上层，不得碰 DOM/IDB/网络；`platform` 不 import `core`。测试直接 import `src/core`；`tests/helpers/` 只作参考 oracle（D-066）。审计建议的 6→3 层、10→7 店本阶段不采纳（D-065）。
 
 模块注册只保留常量表；phase1 不建插件/生命周期/动态加载（D-002）。
 
