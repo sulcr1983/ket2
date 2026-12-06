@@ -1,0 +1,45 @@
+# ---- secrets ----
+.env
+.env.*
+!.env.example
+.dev.vars
+.dev.vars.*
+*.pem
+*.key
+*.pfx
+*.p12
+secrets.json
+
+# ---- dependencies ----
+node_modules/
+tests/node_modules/
+.pnpm-store/
+
+# ---- build / caches ----
+dist/
+build/
+.vite/
+coverage/
+playwright-report/
+test-results/
+.nyc_output/
+*.tsbuildinfo
+.wrangler/
+.wrangler*/
+.wrangler-*/
+
+# ---- OS / editor ----
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+
+# ---- logs / temp ----
+*.log
+*.tmp
+
+# ---- generated content (large; regenerate with registry/scripts) ----
+content/pool/
+
+# ---- delivery snapshots / one-off audit bundles (not source) ----
+delivery/

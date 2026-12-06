@@ -1,0 +1,24 @@
+{
+  "name": "xiaos3-s2-tests",
+  "private": true,
+  "type": "module",
+  "description": "S2 architecture verification tests for 小S英语 V3. No business UI; tests and reference simulations only.",
+  "scripts": {
+    "test": "node --test --test-reporter=spec",
+    "test:fsrs": "node --test --test-reporter=spec fsrs.test.mjs",
+    "test:idb": "node --test --test-reporter=spec idb-transaction.test.mjs multi-tab.test.mjs",
+    "test:sync": "node --test --test-reporter=spec sync.test.mjs",
+    "test:pool": "node --test --test-reporter=spec pool-lifecycle.test.mjs",
+    "test:backup": "node --test --test-reporter=spec backup.test.mjs",
+    "test:migration": "node --test --test-reporter=spec migration.test.mjs",
+    "test:contract": "node --test --test-reporter=spec contract.test.mjs",
+    "test:browser": "node browser/run-experiment.mjs"
+  },
+  "dependencies": {
+    "fake-indexeddb": "^6.0.0",
+    "ts-fsrs": "5.4.2"
+  },
+  "devDependencies": {
+    "playwright-core": "^1.65.2"
+  }
+}

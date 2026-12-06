@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+  <xml_result>
+      <read_word lan="en" type="study" version="7.0.0.1020">
+          <rec_paper>
+              <read_word accuracy_score="4.640765" beg_pos="0" content="available" end_pos="143" except_info="0" is_rejected="false" reject_type="0" standard_score="0.000000" total_score="4.640765">
+                  <sentence beg_pos="0" content="available" end_pos="143" index="0">
+                      <word beg_pos="5" content="available" dp_message="0" end_pos="68" global_index="0" index="0" no_plo_word="0" pitch="  177.98  177.98  175.84  172.55  168.03  165.84  166.33  168.00  168.94  171.74  173.76  175.30  174.16  174.44  174.54  174.43  174.27  173.93  173.09  172.27  171.64  171.21  170.54  169.59  168.80  168.34  168.23  168.32  168.29  167.80  166.43  164.17  160.47  157.69  156.22  155.24  154.44  155.61  158.05  160.17  159.59  158.60  156.82  155.13  153.31  151.98  150.36  149.08  147.78  146.81  145.63  144.22  142.94  142.48  142.90  143.34  143.34" pitch_beg="10" pitch_end="67" property="0" total_score="4.640765">
+                          <syll beg_pos="5" content="ax" dur_value="0.833333" end_pos="15" magnitude_value="0.375423" pitch_value="1.000000" serr_msg="0" syll_accent="0" syll_score="4.277712">
+                              <phone beg_pos="5" content="ax" dp_message="0" end_pos="15" gwpp="-0.414387"></phone>
+                          </syll>
+                          <syll beg_pos="15" content="v ey" dur_value="1.000000" end_pos="34" magnitude_value="1.000000" pitch_value="0.993822" serr_msg="0" syll_accent="1" syll_score="4.433843">
+                              <phone beg_pos="15" content="v" dp_message="0" end_pos="22" gwpp="-0.374906"></phone>
+                              <phone beg_pos="22" content="ey" dp_message="0" end_pos="34" gwpp="-0.488755"></phone>
+                          </syll>
+                          <syll beg_pos="34" content="l ax" dur_value="0.500000" end_pos="45" magnitude_value="0.941800" pitch_value="0.929240" serr_msg="0" syll_accent="0" syll_score="4.466372">
+                              <phone beg_pos="34" content="l" dp_message="0" end_pos="39" gwpp="-0.598603"></phone>
+                              <phone beg_pos="39" content="ax" dp_message="0" end_pos="45" gwpp="-0.018722"></phone>
+                          </syll>
+                          <syll beg_pos="45" content="b ax l" dur_value="0.750000" end_pos="68" magnitude_value="0.824725" pitch_value="0.880509" serr_msg="0" syll_accent="0" syll_score="4.943505">
+                              <phone beg_pos="45" content="b" dp_message="0" end_pos="50" gwpp="-0.005167"></phone>
+                              <phone beg_pos="50" content="ax" dp_message="0" end_pos="59" gwpp="-0.069771"></phone>
+                              <phone beg_pos="59" content="l" dp_message="0" end_pos="68" gwpp="-0.008967"></phone>
+                          </syll>
+                      </word>
+                  </sentence>
+              </read_word>
+          </rec_paper>
+      </read_word>
+  </xml_result>

@@ -1,0 +1,147 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1500" height="900" viewBox="0 0 1500 900" font-family="Segoe UI, Microsoft YaHei, sans-serif">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#2f5a49"/>
+    </marker>
+    <marker id="b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#7a5a2e"/>
+    </marker>
+  </defs>
+  <rect width="1500" height="900" fill="#fbfaf5"/>
+  <text x="60" y="52" font-size="26" font-weight="700" fill="#1f3d32">小S英语 V3 · 数据流（用户操作 → 本地保存 → 云端同步）</text>
+  <text x="60" y="80" font-size="14" fill="#5b6f65">日常学习只写本地 IndexedDB；网络失败不阻断；同步是后台、可重试、确定性合并。</text>
+
+  <!-- Learning path -->
+  <g>
+    <rect x="50" y="120" width="180" height="76" rx="10" fill="#e8f1ec" stroke="#2f5a49" stroke-width="1.6"/>
+    <text x="70" y="150" font-size="16" font-weight="700" fill="#1f3d32">① 用户操作</text>
+    <text x="70" y="172" font-size="12" fill="#3f6152">识别/词卡/朗读/拼写</text>
+    <text x="70" y="188" font-size="12" fill="#3f6152">退出/结算/备份</text>
+
+    <rect x="270" y="120" width="190" height="76" rx="10" fill="#eef4ef" stroke="#2f5a49" stroke-width="1.6"/>
+    <text x="290" y="150" font-size="16" font-weight="700" fill="#1f3d32">② words 模块</text>
+    <text x="290" y="172" font-size="12" fill="#3f6152">页面/用例/队列</text>
+    <text x="290" y="188" font-size="12" fill="#3f6152">不直接写 IDB</text>
+
+    <rect x="500" y="120" width="210" height="76" rx="10" fill="#e9eef7" stroke="#4e6490" stroke-width="1.6"/>
+    <text x="520" y="150" font-size="16" font-weight="700" fill="#263a63">③ learning 服务</text>
+    <text x="520" y="172" font-size="12" fill="#4e6490">FSRS 两档 · 卡键 · 首答</text>
+    <text x="520" y="188" font-size="12" fill="#4e6490">card+review 原子事务</text>
+
+    <rect x="750" y="120" width="250" height="76" rx="10" fill="#f0ece4" stroke="#7b6a4a" stroke-width="1.6"/>
+    <text x="770" y="150" font-size="16" font-weight="700" fill="#4a3a1a">④ IndexedDB xiaos3</text>
+    <text x="770" y="172" font-size="12" fill="#6a5a3a">cards + reviews + meta.wordDay</text>
+    <text x="770" y="188" font-size="12" fill="#6a5a3a">同事务；失败全回滚</text>
+
+    <rect x="1040" y="120" width="190" height="76" rx="10" fill="#f0ece4" stroke="#7b6a4a" stroke-width="1.6"/>
+    <text x="1060" y="150" font-size="16" font-weight="700" fill="#4a3a1a">events / pet</text>
+    <text x="1060" y="172" font-size="12" fill="#6a5a3a">朗读/拼写/结算事实</text>
+    <text x="1060" y="188" font-size="12" fill="#6a5a3a">append-only + opId</text>
+
+    <rect x="1270" y="120" width="180" height="76" rx="10" fill="#f6f0e4" stroke="#7a5a2e" stroke-width="1.6"/>
+    <text x="1290" y="150" font-size="16" font-weight="700" fill="#5b4217">⑤ outbox</text>
+    <text x="1290" y="172" font-size="12" fill="#7a5a2e">待同步标记</text>
+    <text x="1290" y="188" font-size="12" fill="#7a5a2e">不阻塞学习</text>
+  </g>
+
+  <g stroke="#2f5a49" stroke-width="2" fill="none">
+    <path d="M230 158 L270 158" marker-end="url(#a)"/>
+    <path d="M460 158 L500 158" marker-end="url(#a)"/>
+    <path d="M710 158 L750 158" marker-end="url(#a)"/>
+    <path d="M1000 158 L1040 158" marker-end="url(#a)"/>
+    <path d="M1230 158 L1270 158" marker-end="url(#a)"/>
+  </g>
+
+  <!-- Sync path -->
+  <g>
+    <rect x="50" y="300" width="190" height="94" rx="10" fill="#f6f0e4" stroke="#7a5a2e" stroke-width="1.6"/>
+    <text x="70" y="330" font-size="16" font-weight="700" fill="#5b4217">⑥ sync 服务</text>
+    <text x="70" y="352" font-size="12" fill="#7a5a2e">拉取 index / 解密快照</text>
+    <text x="70" y="368" font-size="12" fill="#7a5a2e">合并（不整份覆盖）</text>
+    <text x="70" y="384" font-size="12" fill="#7a5a2e">提交本地事务</text>
+
+    <rect x="300" y="290" width="260" height="114" rx="10" fill="#eef4ef" stroke="#2f5a49" stroke-width="1.8"/>
+    <text x="320" y="318" font-size="16" font-weight="700" fill="#1f3d32">⑦ 合并引擎</text>
+    <text x="320" y="342" font-size="12" fill="#3f6152">reviews/events 按 opId 并集</text>
+    <text x="320" y="360" font-size="12" fill="#3f6152">卡片按 (ts, opId) 确定性重放</text>
+    <text x="320" y="378" font-size="12" fill="#3f6152">legacy 基线相同才重放</text>
+    <text x="320" y="396" font-size="12" fill="#3f6152">无法重放 → 保留双记录 + 报告</text>
+
+    <rect x="620" y="290" width="240" height="114" rx="10" fill="#fbf3e6" stroke="#b28a3a" stroke-width="1.6"/>
+    <text x="640" y="318" font-size="16" font-weight="700" fill="#5b4217">⑧ 加密快照</text>
+    <text x="640" y="342" font-size="12" fill="#7a5a2e">AES-GCM · PBKDF2/HKDF</text>
+    <text x="640" y="360" font-size="12" fill="#7a5a2e">白名单载荷（无媒体/池/密钥）</text>
+    <text x="640" y="378" font-size="12" fill="#7a5a2e">revision + baseRevision</text>
+    <text x="640" y="396" font-size="12" fill="#7a5a2e">快照不可变</text>
+
+    <rect x="920" y="290" width="250" height="114" rx="10" fill="#f6f0e4" stroke="#7a5a2e" stroke-width="1.8"/>
+    <text x="940" y="318" font-size="16" font-weight="700" fill="#5b4217">⑨ R2 备份桶</text>
+    <text x="940" y="342" font-size="12" fill="#7a5a2e">index.json（If-Match）</text>
+    <text x="940" y="360" font-size="12" fill="#7a5a2e">s/&lt;revision&gt;.json 密文</text>
+    <text x="940" y="378" font-size="12" fill="#7a5a2e">后到者 412</text>
+    <text x="940" y="396" font-size="12" fill="#7a5a2e">保留最近 5 版</text>
+
+    <rect x="1230" y="290" width="220" height="114" rx="10" fill="#f6f0e4" stroke="#7a5a2e" stroke-width="1.6"/>
+    <text x="1250" y="318" font-size="16" font-weight="700" fill="#5b4217">⑩ 恢复/换机</text>
+    <text x="1250" y="342" font-size="12" fill="#7a5a2e">空设备直接采用</text>
+    <text x="1250" y="360" font-size="12" fill="#7a5a2e">非空先归档再合并</text>
+    <text x="1250" y="378" font-size="12" fill="#7a5a2e">本机导出兜底</text>
+    <text x="1250" y="396" font-size="12" fill="#7a5a2e">密钥丢失不可解</text>
+  </g>
+
+  <g stroke="#7a5a2e" stroke-width="2" fill="none">
+    <path d="M240 347 L300 347" marker-end="url(#b)"/>
+    <path d="M560 347 L620 347" marker-end="url(#b)"/>
+    <path d="M860 347 L920 347" marker-end="url(#b)"/>
+    <path d="M1170 347 L1230 347" marker-end="url(#b)"/>
+    <path d="M1340 290 C1340 240 1360 210 1360 196" marker-end="url(#b)"/>
+    <path d="M145 290 L145 200" marker-end="url(#b)"/>
+  </g>
+  <text x="1180" y="270" font-size="11" fill="#7a5a2e">拉取 / 恢复</text>
+  <text x="92" y="278" font-size="11" fill="#7a5a2e">outbox 触发</text>
+
+  <!-- Content path -->
+  <g>
+    <rect x="50" y="500" width="190" height="80" rx="10" fill="#f6f0e4" stroke="#7a5a2e" stroke-width="1.6"/>
+    <text x="70" y="530" font-size="16" font-weight="700" fill="#5b4217">内容云端</text>
+    <text x="70" y="552" font-size="12" fill="#7a5a2e">池/包/媒体不可变版本</text>
+    <text x="70" y="568" font-size="12" fill="#7a5a2e">SHA-256 校验</text>
+
+    <rect x="300" y="500" width="210" height="80" rx="10" fill="#e9eef7" stroke="#4e6490" stroke-width="1.6"/>
+    <text x="320" y="530" font-size="16" font-weight="700" fill="#263a63">⑪ 安装服务</text>
+    <text x="320" y="552" font-size="12" fill="#4e6490">下载 → 验 SHA → 解析</text>
+    <text x="320" y="568" font-size="12" fill="#4e6490">旧池可用到新池提交成功</text>
+
+    <rect x="570" y="500" width="210" height="80" rx="10" fill="#f0ece4" stroke="#7b6a4a" stroke-width="1.6"/>
+    <text x="590" y="530" font-size="16" font-weight="700" fill="#4a3a1a">IDB entries</text>
+    <text x="590" y="552" font-size="12" fill="#6a5a3a">当前单池物化视图</text>
+    <text x="590" y="568" font-size="12" fill="#6a5a3a">事务替换/回滚</text>
+
+    <rect x="840" y="500" width="230" height="80" rx="10" fill="#f0ece4" stroke="#7b6a4a" stroke-width="1.6"/>
+    <text x="860" y="530" font-size="16" font-weight="700" fill="#4a3a1a">Cache Storage</text>
+    <text x="860" y="552" font-size="12" fill="#6a5a3a">池工件/词音/图片</text>
+    <text x="860" y="568" font-size="12" fill="#6a5a3a">可重建；非学习数据</text>
+
+    <rect x="1130" y="500" width="230" height="80" rx="10" fill="#eef4ef" stroke="#2f5a49" stroke-width="1.6"/>
+    <text x="1150" y="530" font-size="16" font-weight="700" fill="#1f3d32">学习数据不受影响</text>
+    <text x="1150" y="552" font-size="12" fill="#3f6152">cards/reviews 不因内容操作改</text>
+    <text x="1150" y="568" font-size="12" fill="#3f6152">缺 eid → 归档，不删除</text>
+  </g>
+  <g stroke="#4e6490" stroke-width="2" fill="none">
+    <path d="M240 540 L300 540" marker-end="url(#a)"/>
+    <path d="M510 540 L570 540" marker-end="url(#a)"/>
+    <path d="M780 540 L840 540" marker-end="url(#a)"/>
+    <path d="M1070 540 L1130 540" marker-end="url(#a)"/>
+  </g>
+
+  <!-- Bottom rules -->
+  <g>
+    <rect x="50" y="650" width="1400" height="160" rx="12" fill="#f4f1e8" stroke="#b8ad8e" stroke-width="1.2"/>
+    <text x="72" y="682" font-size="17" font-weight="700" fill="#4a3a1a">数据流不变量（S2 验证）</text>
+    <text x="72" y="710" font-size="13" fill="#5f5847">1. 学习写入先本地；网络断开不阻断。2. card+review 同事务；新词再带 meta.wordDay；拼写 card+event 同事务。</text>
+    <text x="72" y="734" font-size="13" fill="#5f5847">3. 同步是客户端并集+重放；服务端只存密文与 revision，不合并、不判分。4. 412 先拉取合并再重传。</text>
+    <text x="72" y="758" font-size="13" fill="#5f5847">5. 学习数据唯一真源=IDB；Cache 只存可重建内容/音频。6. 旧池在新池完整校验并提交前继续可用；失败不破坏学习。</text>
+    <text x="72" y="782" font-size="13" fill="#5f5847">7. 宠物/统计只读事实；页面不直写 IDB；备份不含 secrets/媒体/池/当前 deviceId。</text>
+  </g>
+  <text x="60" y="850" font-size="12" fill="#6a6a6a">对应文档：docs/架构设计.md §3；docs/同步算法设计.md；docs/词池生命周期设计.md；docs/契约-ID与存储.md §3–§6。</text>
+</svg>

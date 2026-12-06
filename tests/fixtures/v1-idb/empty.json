@@ -1,0 +1,21 @@
+{
+ "schemaVersion": 1,
+ "appVersion": "0.84.0",
+ "exportedAt": 1796189112155,
+ "progress": {
+  "studyDaysLegacy": []
+ },
+ "events": [],
+ "settings": {},
+ "wordlists": [],
+ "wordOverlay": null,
+ "overlays": {},
+ "speakingPrefs": null,
+ "kidFeedback": null,
+ "libPointers": {
+  "words": null,
+  "quiz": null,
+  "speaking": null,
+  "writing": null
+ }
+}

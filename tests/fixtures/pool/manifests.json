@@ -1,0 +1,22 @@
+{
+  "test-v1": {
+    "ver": "test-v1",
+    "sha256": "0a3f51b1bb397612cbebff1b99ff161d113931ecde9a327b220abd7dd99be533",
+    "count": 4
+  },
+  "test-v2": {
+    "ver": "test-v2",
+    "sha256": "f79aaa5bb93535b9c46b23d56d789631f3ca3ace8af27effd85034e51978fa85",
+    "count": 5
+  },
+  "test-v3": {
+    "ver": "test-v3",
+    "sha256": "6b1c96c79113594c56d07567ac19868a47f283c214406c636d4a499c44c20f71",
+    "count": 3
+  },
+  "test-v4": {
+    "ver": "test-v4",
+    "sha256": "596720e5b4d7de029a742cdd122a04fd2df1797805f2bf95b3b631cb6bfeedef",
+    "count": 3
+  }
+}

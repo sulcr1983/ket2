@@ -1,0 +1,102 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>S2 browser experiment</title>
+<script>
+const DB_NAME = 'xiaos3-browser-exp';
+const DB_VERSION = 1;
+let seq = 0;
+
+function openDb() {
+  return new Promise((resolve, reject) => {
+    const req = indexedDB.open(DB_NAME, DB_VERSION);
+    req.onupgradeneeded = () => {
+      const db = req.result;
+      if (!db.objectStoreNames.contains('cards')) db.createObjectStore('cards', { keyPath: 'key' });
+      if (!db.objectStoreNames.contains('reviews')) db.createObjectStore('reviews', { keyPath: 'opId' });
+      if (!db.objectStoreNames.contains('meta')) db.createObjectStore('meta', { keyPath: 'k' });
+    };
+    req.onsuccess = () => resolve(req.result);
+    req.onerror = () => reject(req.error);
+  });
+}
+
+function reqp(r) {
+  return new Promise((resolve, reject) => {
+    r.onsuccess = () => resolve(r.result);
+    r.onerror = () => reject(r.error);
+  });
+}
+
+async function counts() {
+  const db = await openDb();
+  const tx = db.transaction(['cards', 'reviews', 'meta'], 'readonly');
+  const out = {
+    cards: await reqp(tx.objectStore('cards').count()),
+    reviews: await reqp(tx.objectStore('reviews').count()),
+    meta: await reqp(tx.objectStore('meta').count()),
+  };
+  db.close();
+  return out;
+}
+
+async function runAtomic({ fail = false } = {}) {
+  const db = await openDb();
+  const n = ++seq;
+  return new Promise((resolve) => {
+    const tx = db.transaction(['cards', 'reviews', 'meta'], 'readwrite');
+    tx.oncomplete = () => { db.close(); resolve({ committed: true }); };
+    tx.onabort = () => { db.close(); resolve({ committed: false }); };
+    tx.onerror = () => {};
+    tx.objectStore('cards').put({ key: `w:exp:e_aaaaaa22`, reps: n, seen: n });
+    if (fail) { tx.abort(); return; }
+    tx.objectStore('reviews').add({ opId: `op_browser_${String(n).padStart(4, '0')}_aaaa`, cardKey: 'w:exp:e_aaaaaa22', rating: 'good' });
+    tx.objectStore('meta').put({ k: `wordDay:exp:${n}`, learned: 1 });
+  });
+}
+
+async function storageInfo() {
+  const est = await navigator.storage.estimate();
+  let persist = null;
+  try { persist = await navigator.storage.persist(); } catch (e) { persist = `error:${e.name}`; }
+  return { usage: est.usage, quota: est.quota, persist };
+}
+
+async function cacheInfo() {
+  if (!('caches' in window)) return { supported: false };
+  const c = await caches.open('s2-exp-cache');
+  await c.put('/s2-exp-asset', new Response('ok', { headers: { 'content-type': 'text/plain' } }));
+  const hit = await c.match('/s2-exp-asset');
+  return { supported: true, hit: !!hit, text: hit ? await hit.text() : null };
+}
+
+async function acquireLock() {
+  return new Promise((resolve) => {
+    navigator.locks.request('xiaos3-writer', async () => {
+      resolve('acquired');
+      await new Promise((r) => { window.__releaseLock = r; });
+    });
+  });
+}
+function releaseLock() { if (window.__releaseLock) window.__releaseLock(); }
+function tryLock() {
+  return navigator.locks.request('xiaos3-writer', { mode: 'exclusive', ifAvailable: true }, (lock) => lock ? 'granted' : 'denied');
+}
+
+function resetDb() {
+  return new Promise((resolve, reject) => {
+    const r = indexedDB.deleteDatabase(DB_NAME);
+    r.onsuccess = () => resolve();
+    r.onerror = () => reject(r.error);
+    r.onblocked = () => resolve('blocked');
+  });
+}
+
+window.runAtomic = runAtomic;
+window.counts = counts;
+window.resetDb = resetDb;
+window.storageInfo = storageInfo;
+window.cacheInfo = cacheInfo;
+window.acquireLock = acquireLock;
+window.releaseLock = releaseLock;
+window.tryLock = tryLock;
+</script>

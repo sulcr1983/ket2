@@ -1,0 +1,64 @@
+{
+  "pack-a": {
+    "packId": "pack-a",
+    "version": "1.0.0",
+    "name": "A",
+    "modules": [
+      "words"
+    ],
+    "poolRef": {
+      "ver": "test-v1",
+      "sha256": "0a3f51b1bb397612cbebff1b99ff161d113931ecde9a327b220abd7dd99be533"
+    },
+    "words": [
+      {
+        "eid": "e_aaaaaa22",
+        "order": 1
+      },
+      {
+        "eid": "e_bbbbbb22",
+        "order": 2
+      }
+    ]
+  },
+  "pack-b": {
+    "packId": "pack-b",
+    "version": "1.0.0",
+    "name": "B",
+    "modules": [
+      "words"
+    ],
+    "poolRef": {
+      "ver": "test-v1",
+      "sha256": "0a3f51b1bb397612cbebff1b99ff161d113931ecde9a327b220abd7dd99be533"
+    },
+    "words": [
+      {
+        "eid": "e_bbbbbb22",
+        "order": 1
+      },
+      {
+        "eid": "e_cccccc22",
+        "order": 2
+      }
+    ]
+  },
+  "pack-c": {
+    "packId": "pack-c",
+    "version": "1.0.0",
+    "name": "C",
+    "modules": [
+      "words"
+    ],
+    "poolRef": {
+      "ver": "test-v2",
+      "sha256": "f79aaa5bb93535b9c46b23d56d789631f3ca3ace8af27effd85034e51978fa85"
+    },
+    "words": [
+      {
+        "eid": "e_eeeeee22",
+        "order": 1
+      }
+    ]
+  }
+}

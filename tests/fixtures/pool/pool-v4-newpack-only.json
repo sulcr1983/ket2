@@ -1,0 +1,62 @@
+{
+  "poolId": "lexicon",
+  "ver": "test-v4",
+  "schemaVersion": 1,
+  "count": 3,
+  "entries": [
+    {
+      "eid": "e_aaaaaa22",
+      "w": "apple",
+      "aliases": [],
+      "phUk": "",
+      "phUs": "",
+      "senses": [
+        {
+          "sid": "s_a2b3",
+          "pos": "n.",
+          "zh": "苹果",
+          "kidZh": "苹果"
+        }
+      ],
+      "forms": [],
+      "media": {},
+      "deprecated": false
+    },
+    {
+      "eid": "e_dddddd22",
+      "w": "dog",
+      "aliases": [],
+      "phUk": "",
+      "phUs": "",
+      "senses": [
+        {
+          "sid": "s_a2b3",
+          "pos": "n.",
+          "zh": "狗",
+          "kidZh": "狗"
+        }
+      ],
+      "forms": [],
+      "media": {},
+      "deprecated": false
+    },
+    {
+      "eid": "e_eeeeee22",
+      "w": "egg",
+      "aliases": [],
+      "phUk": "",
+      "phUs": "",
+      "senses": [
+        {
+          "sid": "s_a2b3",
+          "pos": "n.",
+          "zh": "蛋",
+          "kidZh": "蛋"
+        }
+      ],
+      "forms": [],
+      "media": {},
+      "deprecated": false
+    }
+  ]
+}
