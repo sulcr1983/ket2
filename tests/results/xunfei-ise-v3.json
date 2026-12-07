@@ -1,0 +1,21 @@
+{
+  "startedAt": "2026-12-07T09:43:06.068Z",
+  "finishedAt": "2026-12-07T09:43:07.413Z",
+  "outcome": {
+    "ok": true,
+    "result": {
+      "score": 93,
+      "accuracy": 93,
+      "fluency": null,
+      "completeness": null,
+      "standard": 0,
+      "words": [
+        {
+          "word": "available",
+          "score": 93,
+          "dpMessage": 0
+        }
+      ]
+    }
+  }
+}
