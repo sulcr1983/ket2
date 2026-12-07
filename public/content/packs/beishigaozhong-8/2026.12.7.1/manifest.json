@@ -4,17 +4,17 @@
   "schemaVersion": 1,
   "name": "北师大版高中选修八",
   "count": 364,
-  "sha256": "f758868a29ab0e57882e4f9365080112410952a3fd086e4131e52d3b4b7f1eca",
+  "sha256": "a0f988f703c7bc6aac629578e5caedc1e820f2c276fec9e24c9408f544c95172",
   "rawBytes": 12150,
   "path": "pack.json",
   "poolRef": {
     "ver": "2026.12.5.1",
-    "sha256": "46a58111d2b7a1978ff5860d798857127f9b44286e2c93c70067d907a03f9335"
+    "sha256": "0b5f8cde7fbb59c4fa1c5a124dac81e1dc67e1680c3c14d6e94e87c37cd6fbda"
   },
   "pool": {
     "manifestPath": "/content/pool/2026.12.5.1.manifest.json",
     "path": "/content/pool/2026.12.5.1.json"
   },
   "source": "content/source/packs-v1/p/beishigaozhong-8/2026.10.1/pack.json",
-  "generatedAt": "2026-12-07T10:27:58.851Z"
+  "generatedAt": "2026-12-07T10:40:43.862Z"
 }

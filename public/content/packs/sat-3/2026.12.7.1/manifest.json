@@ -4,17 +4,17 @@
   "schemaVersion": 1,
   "name": "新东方SAT词汇",
   "count": 4456,
-  "sha256": "4abdf170db053454c03bfe7a738905dfe605a0c4ac5d823359f715d6fa503a72",
+  "sha256": "cc92dd8d8eef93961ffd5083056d7a6b29a48f0a675ce0702041114030eee3e5",
   "rawBytes": 150623,
   "path": "pack.json",
   "poolRef": {
     "ver": "2026.12.5.1",
-    "sha256": "46a58111d2b7a1978ff5860d798857127f9b44286e2c93c70067d907a03f9335"
+    "sha256": "0b5f8cde7fbb59c4fa1c5a124dac81e1dc67e1680c3c14d6e94e87c37cd6fbda"
   },
   "pool": {
     "manifestPath": "/content/pool/2026.12.5.1.manifest.json",
     "path": "/content/pool/2026.12.5.1.json"
   },
   "source": "content/source/packs-v1/p/sat-3/2026.10.1/pack.json",
-  "generatedAt": "2026-12-07T10:27:59.506Z"
+  "generatedAt": "2026-12-07T10:40:44.451Z"
 }

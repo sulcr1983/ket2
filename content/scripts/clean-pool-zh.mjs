@@ -207,6 +207,19 @@ for (const entry of pool.entries) {
 }
 report.duplicateWordGroupsRemaining = [...duplicates.values()].filter((group) => group.length > 1).length
 
+const bigVariant = pool.entries.find((entry) => entry.slug === 'big_bigger')
+const bigCanonical = pool.entries.find((entry) => entry.slug === 'bigger')
+if (bigVariant && bigCanonical) {
+  bigVariant.zh = bigCanonical.zh
+  if (bigCanonical.kidZh) bigVariant.kidZh = bigCanonical.kidZh
+  if (bigVariant.senses?.[0]) {
+    bigVariant.senses[0].zh = splitPos(String(bigCanonical.zh ?? '')).text
+    if (bigCanonical.kidZh) bigVariant.senses[0].kidZh = bigCanonical.kidZh
+  }
+  report.warnings = report.warnings.filter((item) => item.slug !== 'big_bigger')
+  report.variantFixed = [{ slug: 'big_bigger', from: 'bigger', fields: ['zh', 'kidZh'] }]
+}
+
 if (!existsSync(resolve(root, 'content/pool/2026.12.5.1.before-zh-clean.json'))) {
   copyFileSync(resolve(root, poolPath), resolve(root, 'content/pool/2026.12.5.1.before-zh-clean.json'))
 }

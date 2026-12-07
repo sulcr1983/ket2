@@ -4,17 +4,17 @@
   "schemaVersion": 1,
   "name": "四级真题核心词（正序版）",
   "count": 1162,
-  "sha256": "9b05f99b326392a1af6a7c46325a7660907dbbc89e05de3d3c4fcd924e1c5ef3",
+  "sha256": "90255548b7da47821adcc238af39074af5c2489febe5a12f32e091a07655c197",
   "rawBytes": 38646,
   "path": "pack.json",
   "poolRef": {
     "ver": "2026.12.5.1",
-    "sha256": "46a58111d2b7a1978ff5860d798857127f9b44286e2c93c70067d907a03f9335"
+    "sha256": "0b5f8cde7fbb59c4fa1c5a124dac81e1dc67e1680c3c14d6e94e87c37cd6fbda"
   },
   "pool": {
     "manifestPath": "/content/pool/2026.12.5.1.manifest.json",
     "path": "/content/pool/2026.12.5.1.json"
   },
   "source": "content/source/packs-v1/p/cet4-1/2026.10.1/pack.json",
-  "generatedAt": "2026-12-07T10:27:58.867Z"
+  "generatedAt": "2026-12-07T10:40:43.870Z"
 }

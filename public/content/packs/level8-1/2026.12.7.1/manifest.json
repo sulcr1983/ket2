@@ -4,17 +4,17 @@
   "schemaVersion": 1,
   "name": "专八真题高频词",
   "count": 682,
-  "sha256": "ad05e7d67c826caf877d15268f16f3e980bf1898ab9760bb2adab2ca6dfc76fd",
+  "sha256": "a45d1731db08a32830da3f91c143c0d6533c7d28c5039517abc3f2d4135fa54f",
   "rawBytes": 22630,
   "path": "pack.json",
   "poolRef": {
     "ver": "2026.12.5.1",
-    "sha256": "46a58111d2b7a1978ff5860d798857127f9b44286e2c93c70067d907a03f9335"
+    "sha256": "0b5f8cde7fbb59c4fa1c5a124dac81e1dc67e1680c3c14d6e94e87c37cd6fbda"
   },
   "pool": {
     "manifestPath": "/content/pool/2026.12.5.1.manifest.json",
     "path": "/content/pool/2026.12.5.1.json"
   },
   "source": "content/source/packs-v1/p/level8-1/2026.10.1/pack.json",
-  "generatedAt": "2026-12-07T10:27:59.230Z"
+  "generatedAt": "2026-12-07T10:40:44.224Z"
 }

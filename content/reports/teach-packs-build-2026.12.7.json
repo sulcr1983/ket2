@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-07T10:27:58.376Z",
+  "generatedAt": "2026-12-07T10:40:43.440Z",
   "version": "2026.12.7.1",
   "poolVer": "2026.12.5.1",
   "built": 13,
@@ -9,7 +9,7 @@
       "packId": "ket-1500",
       "name": "KET 官方词库",
       "words": 1711,
-      "sha256": "09e5fedde983e7cc92ff8bd2bdf660fd1bdcac0032c0e38f3d4f59b39eb5ef0b",
+      "sha256": "7733e55efde2ef462f46c63bddc5c001ba51701c4e851f07c1e95bf2e5502cdb",
       "rawBytes": 57294,
       "outDir": "D:\\test\\ket2\\public\\content\\packs\\ket-1500\\2026.12.7.1"
     },
@@ -17,7 +17,7 @@
       "packId": "ket-core",
       "name": "强化词 · KET Part1 必背核心词",
       "words": 82,
-      "sha256": "1b644552d0a0247c7281306d5f3179374bb88735def314eab33727405bdb0539",
+      "sha256": "5011ff22f90bb6ee9c32a81d0182b2a7b8446b8aece9f89136a34860555ea338",
       "rawBytes": 2864,
       "outDir": "D:\\test\\ket2\\public\\content\\packs\\ket-core\\2026.12.7.1"
     },
@@ -25,7 +25,7 @@
       "packId": "ket-topic-all",
       "name": "KET 考试配搭词库",
       "words": 372,
-      "sha256": "ee5105b360134a267cb5aeb41d04ed798a62a481f6fb963c48c0203cee041c9a",
+      "sha256": "433dd9f896cabda022758423486c1712a96abc628fdd952ca9d8be8a6cafcb35",
       "rawBytes": 12406,
       "outDir": "D:\\test\\ket2\\public\\content\\packs\\ket-topic-all\\2026.12.7.1"
     },
@@ -33,7 +33,7 @@
       "packId": "pet-b1",
       "name": "PET 官方词库（B1）",
       "words": 2851,
-      "sha256": "d66185b24f81d6a093171b86b4c6f46f6cfe404dbda036ff2df3061c08d4dabd",
+      "sha256": "ab5bbc54a482ff523f80aecfda8c7279fc0eec356f61743c29f5c56ab526fa59",
       "rawBytes": 96060,
       "outDir": "D:\\test\\ket2\\public\\content\\packs\\pet-b1\\2026.12.7.1"
     },
@@ -41,7 +41,7 @@
       "packId": "px-ket-listen",
       "name": "培训机构 KET 听力讲义 · 真题高频词",
       "words": 904,
-      "sha256": "264dca704b33312d85df56b8496c49d3b37c49dba9a3b71fd2f77480cf9cdb83",
+      "sha256": "92607b749725821c18b3538237923b2cbf22e309cc3f037a82bade9cef4f83e0",
       "rawBytes": 29988,
       "outDir": "D:\\test\\ket2\\public\\content\\packs\\px-ket-listen\\2026.12.7.1"
     },
@@ -49,7 +49,7 @@
       "packId": "px-ket-read",
       "name": "培训机构 KET 阅读讲义 · 真题高频词",
       "words": 646,
-      "sha256": "f6dcdfa46024b3518392e2e9fa15ea615b40942e16b68ac0ae667e99b2f80d75",
+      "sha256": "f651dea90fda5e89d81dc346c07c9a6d453b735d111927c4c9e6039f7107f378",
       "rawBytes": 21472,
       "outDir": "D:\\test\\ket2\\public\\content\\packs\\px-ket-read\\2026.12.7.1"
     },
@@ -57,7 +57,7 @@
       "packId": "sight-dolch",
       "name": "Sight Words 全套 · 道尔奇 315",
       "words": 315,
-      "sha256": "3c1145144ece5d21e20e2ab68ce6c9fbd940e6de1ce246f8d8c5af3070b8ccd8",
+      "sha256": "958a687c018ac355dc3d62e620ed383a9dcbbb39a47b67023febb6502f5a76e4",
       "rawBytes": 10536,
       "outDir": "D:\\test\\ket2\\public\\content\\packs\\sight-dolch\\2026.12.7.1"
     },
@@ -65,7 +65,7 @@
       "packId": "sight-fry",
       "name": "Fry 高频词 1000",
       "words": 1000,
-      "sha256": "a03642ca48dbdb79358053c8f91a04f71cab18d1454f06520bcc3e47dcc9e579",
+      "sha256": "11fce6077cd27a292098a6580f44419f45a0e178c2bab71fddb7ddd4f39ff516",
       "rawBytes": 33123,
       "outDir": "D:\\test\\ket2\\public\\content\\packs\\sight-fry\\2026.12.7.1"
     },
@@ -73,7 +73,7 @@
       "packId": "sight-preschool",
       "name": "幼儿高频词 · Sight Words 92",
       "words": 92,
-      "sha256": "73328cf0fa0249d2469f3b523e8612315acc8d6161022d882af5789aa394d011",
+      "sha256": "d92cb49f71e5b4d62a307f42f1cccb2c13f03d47f86007dd841c0d34d8f69ef0",
       "rawBytes": 3186,
       "outDir": "D:\\test\\ket2\\public\\content\\packs\\sight-preschool\\2026.12.7.1"
     },
@@ -81,7 +81,7 @@
       "packId": "vocab",
       "name": "基础词汇",
       "words": 380,
-      "sha256": "731ee515f129b20e3ef54509d694a4c18477e7fcce2513468c48e77d11653288",
+      "sha256": "c27c3645d5c6e45f265e456cb258b1c038873a7ce94bf293d49e4586e838c81a",
       "rawBytes": 12652,
       "outDir": "D:\\test\\ket2\\public\\content\\packs\\vocab\\2026.12.7.1"
     },
@@ -89,7 +89,7 @@
       "packId": "yle-flyers",
       "name": "YLE Flyers 词表（A2）",
       "words": 504,
-      "sha256": "0b857a65f469d8e1326f91628132d8217f8027919cb41757b1a1e67fa48ddcbd",
+      "sha256": "d904ad1b28206fcfab85f3f692827378154f9d8090072823939d839ab28bfa7e",
       "rawBytes": 16762,
       "outDir": "D:\\test\\ket2\\public\\content\\packs\\yle-flyers\\2026.12.7.1"
     },
@@ -97,7 +97,7 @@
       "packId": "yle-movers",
       "name": "YLE Movers 词表（A1）",
       "words": 353,
-      "sha256": "d61e13a0a27ab6a12f1656253655eeba54e4b8ba4c31c378038c8f5267262a2c",
+      "sha256": "b2ca84b657a7cf535084c7ba06421f01fb2b13275be5e4f7d939e950dba8752f",
       "rawBytes": 11779,
       "outDir": "D:\\test\\ket2\\public\\content\\packs\\yle-movers\\2026.12.7.1"
     },
@@ -105,7 +105,7 @@
       "packId": "yle-starters",
       "name": "YLE Starters 词表（Pre A1）",
       "words": 441,
-      "sha256": "642dd21c720731478db6021bb9363a8aac923ea113361fb5749b00fd948bb4c8",
+      "sha256": "edbe6f34267be809ecaa72121acde9febd4acd3a93e4fc2f71cdff27a43153b4",
       "rawBytes": 14691,
       "outDir": "D:\\test\\ket2\\public\\content\\packs\\yle-starters\\2026.12.7.1"
     }

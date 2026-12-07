@@ -4,17 +4,17 @@
   "schemaVersion": 1,
   "name": "KET 考试配搭词库",
   "count": 372,
-  "sha256": "ee5105b360134a267cb5aeb41d04ed798a62a481f6fb963c48c0203cee041c9a",
+  "sha256": "433dd9f896cabda022758423486c1712a96abc628fdd952ca9d8be8a6cafcb35",
   "rawBytes": 12406,
   "path": "pack.json",
   "poolRef": {
     "ver": "2026.12.5.1",
-    "sha256": "46a58111d2b7a1978ff5860d798857127f9b44286e2c93c70067d907a03f9335"
+    "sha256": "0b5f8cde7fbb59c4fa1c5a124dac81e1dc67e1680c3c14d6e94e87c37cd6fbda"
   },
   "pool": {
     "manifestPath": "/content/pool/2026.12.5.1.manifest.json",
     "path": "/content/pool/2026.12.5.1.json"
   },
   "source": "content/source/teach/ket-topic-all.json",
-  "generatedAt": "2026-12-07T10:27:58.249Z"
+  "generatedAt": "2026-12-07T10:40:43.367Z"
 }

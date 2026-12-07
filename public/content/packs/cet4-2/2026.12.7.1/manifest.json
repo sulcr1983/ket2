@@ -4,17 +4,17 @@
   "schemaVersion": 1,
   "name": "四级英语词汇（正序版）",
   "count": 3739,
-  "sha256": "aa60d48fdf427992f42e75875f283b16fae490ce12a2fca8aa358a0f934f0a53",
+  "sha256": "4d11df1f8a63e0b15646ebbe8e40469618dc3dd852fde25beabb0289bca38b21",
   "rawBytes": 126261,
   "path": "pack.json",
   "poolRef": {
     "ver": "2026.12.5.1",
-    "sha256": "46a58111d2b7a1978ff5860d798857127f9b44286e2c93c70067d907a03f9335"
+    "sha256": "0b5f8cde7fbb59c4fa1c5a124dac81e1dc67e1680c3c14d6e94e87c37cd6fbda"
   },
   "pool": {
     "manifestPath": "/content/pool/2026.12.5.1.manifest.json",
     "path": "/content/pool/2026.12.5.1.json"
   },
   "source": "content/source/packs-v1/p/cet4-2/2026.10.1/pack.json",
-  "generatedAt": "2026-12-07T10:27:58.886Z"
+  "generatedAt": "2026-12-07T10:40:43.892Z"
 }

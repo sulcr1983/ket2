@@ -4,17 +4,17 @@
   "schemaVersion": 1,
   "name": "人教版小学英语-三年级下册",
   "count": 72,
-  "sha256": "19c4f6974bf2d96d1d596204200b80e8a7c8c172dc1a5f93c0f2b1ae47d63467",
+  "sha256": "e4398b7d9b51c40c5005c9889ffdde674a02f94e6215cccffa16c4c063afd70e",
   "rawBytes": 2550,
   "path": "pack.json",
   "poolRef": {
     "ver": "2026.12.5.1",
-    "sha256": "46a58111d2b7a1978ff5860d798857127f9b44286e2c93c70067d907a03f9335"
+    "sha256": "0b5f8cde7fbb59c4fa1c5a124dac81e1dc67e1680c3c14d6e94e87c37cd6fbda"
   },
   "pool": {
     "manifestPath": "/content/pool/2026.12.5.1.manifest.json",
     "path": "/content/pool/2026.12.5.1.json"
   },
   "source": "content/source/packs-v1/p/pep-xiaoxue-3-2/2026.11.1/pack.json",
-  "generatedAt": "2026-12-07T10:27:59.348Z"
+  "generatedAt": "2026-12-07T10:40:44.340Z"
 }

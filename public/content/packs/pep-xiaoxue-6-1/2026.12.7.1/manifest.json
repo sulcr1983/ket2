@@ -4,17 +4,17 @@
   "schemaVersion": 1,
   "name": "人教版小学英语-六年级上册",
   "count": 124,
-  "sha256": "31c0e43756b135c4defda6c90a8453602638c33a06c82decee9ff90cfb387b17",
+  "sha256": "c991a1846e75f93aff3c1bf41a70176c029f5447cac6baac9350f007c3a2cfdb",
   "rawBytes": 4239,
   "path": "pack.json",
   "poolRef": {
     "ver": "2026.12.5.1",
-    "sha256": "46a58111d2b7a1978ff5860d798857127f9b44286e2c93c70067d907a03f9335"
+    "sha256": "0b5f8cde7fbb59c4fa1c5a124dac81e1dc67e1680c3c14d6e94e87c37cd6fbda"
   },
   "pool": {
     "manifestPath": "/content/pool/2026.12.5.1.manifest.json",
     "path": "/content/pool/2026.12.5.1.json"
   },
   "source": "content/source/packs-v1/p/pep-xiaoxue-6-1/2026.11.1/pack.json",
-  "generatedAt": "2026-12-07T10:27:59.359Z"
+  "generatedAt": "2026-12-07T10:40:44.352Z"
 }

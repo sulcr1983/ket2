@@ -4,17 +4,17 @@
   "schemaVersion": 1,
   "name": "SAT词汇",
   "count": 4418,
-  "sha256": "48cfe0b38ab71bd49ee53a9078100c761587d4d786f07710bac02142189d830d",
+  "sha256": "3d7d8d44478ddd4e26c0b206b75cdc24b20ff00de301bc9b3b71a37e8728a03b",
   "rawBytes": 149322,
   "path": "pack.json",
   "poolRef": {
     "ver": "2026.12.5.1",
-    "sha256": "46a58111d2b7a1978ff5860d798857127f9b44286e2c93c70067d907a03f9335"
+    "sha256": "0b5f8cde7fbb59c4fa1c5a124dac81e1dc67e1680c3c14d6e94e87c37cd6fbda"
   },
   "pool": {
     "manifestPath": "/content/pool/2026.12.5.1.manifest.json",
     "path": "/content/pool/2026.12.5.1.json"
   },
   "source": "content/source/packs-v1/p/sat-2/2026.10.1/pack.json",
-  "generatedAt": "2026-12-07T10:27:59.482Z"
+  "generatedAt": "2026-12-07T10:40:44.436Z"
 }
