@@ -52,3 +52,6 @@ public/content/audio/
 
 # ---- delivery snapshots / one-off audit bundles (not source) ----
 delivery/
+
+# ---- generated V3 word images (local playback/build; source stays in assets/legacy) ----
+public/content/images/
