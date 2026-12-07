@@ -1,0 +1,20 @@
+{
+  "packId": "cet4-1",
+  "version": "2026.12.7.1",
+  "schemaVersion": 1,
+  "name": "四级真题核心词（正序版）",
+  "count": 1162,
+  "sha256": "c748601a7eae12b3414e2c44a600d3322eeed51bcb193ec486533fc8f729c33c",
+  "rawBytes": 38646,
+  "path": "pack.json",
+  "poolRef": {
+    "ver": "2026.12.5.1",
+    "sha256": "67050a68b204a55a4b1825ecf4adadc550855e52e2dfa022f2439bd416e0cb91"
+  },
+  "pool": {
+    "manifestPath": "/content/pool/2026.12.5.1.manifest.json",
+    "path": "/content/pool/2026.12.5.1.json"
+  },
+  "source": "content/source/packs-v1/p/cet4-1/2026.10.1/pack.json",
+  "generatedAt": "2026-12-07T10:15:01.646Z"
+}

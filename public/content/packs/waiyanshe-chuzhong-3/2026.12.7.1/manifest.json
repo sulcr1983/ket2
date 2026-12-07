@@ -1,0 +1,20 @@
+{
+  "packId": "waiyanshe-chuzhong-3",
+  "version": "2026.12.7.1",
+  "schemaVersion": 1,
+  "name": "外研社版初中英语-八年级上册",
+  "count": 305,
+  "sha256": "b12312aa3ce55028bf57e8b45180869eec1b783b26dd6d3a494447a8dfca70f6",
+  "rawBytes": 10220,
+  "path": "pack.json",
+  "poolRef": {
+    "ver": "2026.12.5.1",
+    "sha256": "67050a68b204a55a4b1825ecf4adadc550855e52e2dfa022f2439bd416e0cb91"
+  },
+  "pool": {
+    "manifestPath": "/content/pool/2026.12.5.1.manifest.json",
+    "path": "/content/pool/2026.12.5.1.json"
+  },
+  "source": "content/source/packs-v1/p/waiyanshe-chuzhong-3/2026.11.1/pack.json",
+  "generatedAt": "2026-12-07T10:15:02.374Z"
+}

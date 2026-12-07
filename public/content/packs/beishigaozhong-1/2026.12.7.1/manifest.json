@@ -1,0 +1,20 @@
+{
+  "packId": "beishigaozhong-1",
+  "version": "2026.12.7.1",
+  "schemaVersion": 1,
+  "name": "北师大版高中必修一",
+  "count": 226,
+  "sha256": "17f3fbe57626a5dcd0ef699460af72f7fba7be7b398cff55ec7658e8c7f3318f",
+  "rawBytes": 7596,
+  "path": "pack.json",
+  "poolRef": {
+    "ver": "2026.12.5.1",
+    "sha256": "67050a68b204a55a4b1825ecf4adadc550855e52e2dfa022f2439bd416e0cb91"
+  },
+  "pool": {
+    "manifestPath": "/content/pool/2026.12.5.1.manifest.json",
+    "path": "/content/pool/2026.12.5.1.json"
+  },
+  "source": "content/source/packs-v1/p/beishigaozhong-1/2026.10.1/pack.json",
+  "generatedAt": "2026-12-07T10:15:01.589Z"
+}

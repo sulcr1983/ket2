@@ -1,0 +1,20 @@
+{
+  "packId": "bec-3",
+  "version": "2026.12.7.1",
+  "schemaVersion": 1,
+  "name": "新东方BEC词汇",
+  "count": 2825,
+  "sha256": "4e703408f2db4b69c3334dc4181e8f1a1bf5c0080692ee137ea29131fed8fc25",
+  "rawBytes": 95169,
+  "path": "pack.json",
+  "poolRef": {
+    "ver": "2026.12.5.1",
+    "sha256": "67050a68b204a55a4b1825ecf4adadc550855e52e2dfa022f2439bd416e0cb91"
+  },
+  "pool": {
+    "manifestPath": "/content/pool/2026.12.5.1.manifest.json",
+    "path": "/content/pool/2026.12.5.1.json"
+  },
+  "source": "content/source/packs-v1/p/bec-3/2026.10.1/pack.json",
+  "generatedAt": "2026-12-07T10:15:01.584Z"
+}

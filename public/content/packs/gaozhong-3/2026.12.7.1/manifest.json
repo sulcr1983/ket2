@@ -1,0 +1,20 @@
+{
+  "packId": "gaozhong-3",
+  "version": "2026.12.7.1",
+  "schemaVersion": 1,
+  "name": "新东方高中词汇",
+  "count": 2340,
+  "sha256": "0805475ebc0753ba464f3f8edf01b63363f0c5c00838e02739858a44a36cb61a",
+  "rawBytes": 78687,
+  "path": "pack.json",
+  "poolRef": {
+    "ver": "2026.12.5.1",
+    "sha256": "67050a68b204a55a4b1825ecf4adadc550855e52e2dfa022f2439bd416e0cb91"
+  },
+  "pool": {
+    "manifestPath": "/content/pool/2026.12.5.1.manifest.json",
+    "path": "/content/pool/2026.12.5.1.json"
+  },
+  "source": "content/source/packs-v1/p/gaozhong-3/2026.10.1/pack.json",
+  "generatedAt": "2026-12-07T10:15:01.772Z"
+}

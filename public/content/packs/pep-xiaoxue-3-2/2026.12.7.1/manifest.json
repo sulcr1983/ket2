@@ -1,0 +1,20 @@
+{
+  "packId": "pep-xiaoxue-3-2",
+  "version": "2026.12.7.1",
+  "schemaVersion": 1,
+  "name": "人教版小学英语-三年级下册",
+  "count": 72,
+  "sha256": "528e026d3e2e29f5fedefad377323454c7154a46c0293eaa218d0600580ab640",
+  "rawBytes": 2550,
+  "path": "pack.json",
+  "poolRef": {
+    "ver": "2026.12.5.1",
+    "sha256": "67050a68b204a55a4b1825ecf4adadc550855e52e2dfa022f2439bd416e0cb91"
+  },
+  "pool": {
+    "manifestPath": "/content/pool/2026.12.5.1.manifest.json",
+    "path": "/content/pool/2026.12.5.1.json"
+  },
+  "source": "content/source/packs-v1/p/pep-xiaoxue-3-2/2026.11.1/pack.json",
+  "generatedAt": "2026-12-07T10:15:02.201Z"
+}

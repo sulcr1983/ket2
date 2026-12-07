@@ -1,0 +1,20 @@
+{
+  "packId": "cet6-1",
+  "version": "2026.12.7.1",
+  "schemaVersion": 1,
+  "name": "六级真题核心词（正序版）",
+  "count": 1228,
+  "sha256": "d75238ff0fe271488d048a600f231d10f11338a46d5721fd7c26258f7c0971bc",
+  "rawBytes": 40890,
+  "path": "pack.json",
+  "poolRef": {
+    "ver": "2026.12.5.1",
+    "sha256": "67050a68b204a55a4b1825ecf4adadc550855e52e2dfa022f2439bd416e0cb91"
+  },
+  "pool": {
+    "manifestPath": "/content/pool/2026.12.5.1.manifest.json",
+    "path": "/content/pool/2026.12.5.1.json"
+  },
+  "source": "content/source/packs-v1/p/cet6-1/2026.10.1/pack.json",
+  "generatedAt": "2026-12-07T10:15:01.691Z"
+}

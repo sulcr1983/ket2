@@ -1,0 +1,20 @@
+{
+  "packId": "gaozhong-2",
+  "version": "2026.12.7.1",
+  "schemaVersion": 1,
+  "name": "高中英语词汇（正序版）",
+  "count": 3665,
+  "sha256": "22302019a330b5b4d1d99936481ee936d15f743c7591f5f60723d50a15ab7dd6",
+  "rawBytes": 123749,
+  "path": "pack.json",
+  "poolRef": {
+    "ver": "2026.12.5.1",
+    "sha256": "67050a68b204a55a4b1825ecf4adadc550855e52e2dfa022f2439bd416e0cb91"
+  },
+  "pool": {
+    "manifestPath": "/content/pool/2026.12.5.1.manifest.json",
+    "path": "/content/pool/2026.12.5.1.json"
+  },
+  "source": "content/source/packs-v1/p/gaozhong-2/2026.10.1/pack.json",
+  "generatedAt": "2026-12-07T10:15:01.760Z"
+}
