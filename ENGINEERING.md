@@ -28,7 +28,7 @@ AGENTS.md            AI 编程基准（原则/硬约束/治理）
 TASKS.md             唯一执行任务清单（T-xxx）
 BLUEPRINT.md         总蓝图
 PRODUCT.md           产品/验收
-DECISIONS.md         决策入口（D-001～D-083）
+DECISIONS.md         决策入口（D-001～D-084）
 DESIGN.md            架构/数据契约
 ENGINEERING.md       本文件：工程入口
 docs/spec/           00-目录约定 / 01-背词 … 10-UI与验收 / 11-工程运行 / 12-前端UI设计 / 13-AI上下文与规则审计
@@ -125,7 +125,7 @@ KET_V1_ROOT=/path/to/ket node tests/scripts/generate-fsrs-fixture.mjs
 | 2026-12-20 | 全量 MVP-1（内容包优先/Part、任务内增减、全量结果页 + phase1 全部功能）在真实浏览器可用（**目标，非承诺**；范围扩大，未达按 D-064 调日期，不砍功能） |
 | L7/S5 | 云同步（普通云存储，D-074）；MVP 用导出/导入换机 |
 
-**当前**：S3-2 第一条真实纵切已完成；S3-3 核心契约已完成；S3-4A 底座服务已完成；S3-4B 拼写服务已完成；S3-4C 会话续练已完成；S3-4D 结算/奖励服务已完成；S3-4E 识别变体已完成；S3-4F 关卡三层配置已完成；S3-4G 朗读评测已完成；S3-4H 任务内增减额度已完成；S3-5A 多 Part 内容包与首启套装已完成；S3-5B 内容包下载已完成；S3-5C 更新/卸载/回滚已完成；S3-6A 词音缓存与预取已完成；S3-6B 词汇/错题/收藏聚合已完成；S3-6C 导出/导入已完成；S3-6D 最小统计已完成；S3-7A PWA 应用壳已完成；S3-8A 密钥/存储/宠物设置已完成；S3-9A 启动引导已完成；S3-10A 非 UI 验证与工具已完成；S3-10B 内容清洗与引用式教学包已完成；S3-10C 全量词包与媒体资产清洗已完成；生产测试 145/145，S2.1 参考测试 83/82/1；MVP-1 UI 设计文档已产出，待 Stitch 设计；生产 UI 未接入；应用/Worker 未部署。
+**当前**：S3-2 第一条真实纵切已完成；S3-3 核心契约已完成；S3-4A 底座服务已完成；S3-4B 拼写服务已完成；S3-4C 会话续练已完成；S3-4D 结算/奖励服务已完成；S3-4E 识别变体已完成；S3-4F 关卡三层配置已完成；S3-4G 朗读评测已完成；S3-4H 任务内增减额度已完成；S3-5A 多 Part 内容包与首启套装已完成；S3-5B 内容包下载已完成；S3-5C 更新/卸载/回滚已完成；S3-6A 词音缓存与预取已完成；S3-6B 词汇/错题/收藏聚合已完成；S3-6C 导出/导入已完成；S3-6D 最小统计已完成；S3-7A PWA 应用壳已完成；S3-8A 密钥/存储/宠物设置已完成；S3-9A 启动引导已完成；S3-10A 非 UI 验证与工具已完成；S3-10B 内容清洗与引用式教学包已完成；S3-10C 全量词包与媒体资产清洗已完成；S3-10D 中文语义补全与开源词图已完成；生产测试 145/145，S2.1 参考测试 83/82/1；MVP-1 UI 设计文档已产出，待 Stitch 设计；生产 UI 未接入；应用/Worker 未部署。
 
 ---
 
@@ -290,3 +290,10 @@ KET_V1_ROOT=/path/to/ket node tests/scripts/generate-fsrs-fixture.mjs
 - **媒体映射**：词音 3,704/24,079、例句音 3,630、词图 240；教学层词音≈100%，词图部分覆盖；q 221、s 235、passage 2,651 与 speaking/writing 图已盘点。
 - **清洗副本**：240 张词图复制到本地 `public/content/images`（ignore，不进 Git）；音频保留本地源，发布时走静态/R2。
 - **报告**：`content/reports/media-assets-audit-2026.12.7.json`、`content/reports/v1-packs-build-2026.12.7.json`；测试 145/145。
+
+## 32. 中文语义补全与开源词图（S3-10D，已完成）
+
+- **语义**：12,321 回退义项补 pos 11,049、kidZh 12,321、示例 3；ECDICT（MIT，仅中文）补 `zhMore` 3,896；仍单义 412；13 组重复词形改为唯一展示（bigger（比较级）/ centre / center / make / made 等）。
+- **池**：验证版池原地重建（未发布），SHA `46a58111…`、gzip 3.72MB；全部 83 包/84 版本同步新 poolRef 并通过 pack-files 校验。正式发布仍需新版本号与发布门禁。
+- **词图**：OpenMoji（CC BY-SA 4.0）只按注释精确匹配，命中 572、补 512；本地词图 752（240 原生 + 512 OpenMoji）；歧义标签未采用。
+- **声明/报告**：`content/source/NOTICE-ECDICT.md`、`NOTICE-OpenMoji.md`；`pool-zh-clean`、`openmoji-images`、`media-assets-audit` 报告；测试 145/145。
