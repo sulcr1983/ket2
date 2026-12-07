@@ -1,0 +1,167 @@
+{
+  "generatedAt": "2026-12-07T10:29:50.194Z",
+  "openmoji": {
+    "source": "https://github.com/hfg-gmuend/openmoji",
+    "license": "CC BY-SA 4.0"
+  },
+  "pool": {
+    "ver": "2026.12.5.1",
+    "entries": 24079
+  },
+  "matched": 572,
+  "added": 512,
+  "skippedExisting": 60,
+  "missingFile": 0,
+  "addedSample": [
+    {
+      "slug": "abacus",
+      "w": "abacus",
+      "emoji": "abacus"
+    },
+    {
+      "slug": "accordion",
+      "w": "accordion",
+      "emoji": "accordion"
+    },
+    {
+      "slug": "airplane",
+      "w": "airplane",
+      "emoji": "airplane"
+    },
+    {
+      "slug": "alarm_clock",
+      "w": "alarm clock",
+      "emoji": "alarm clock"
+    },
+    {
+      "slug": "alien",
+      "w": "alien",
+      "emoji": "alien"
+    },
+    {
+      "slug": "ambulance",
+      "w": "ambulance",
+      "emoji": "ambulance"
+    },
+    {
+      "slug": "anchor",
+      "w": "anchor",
+      "emoji": "anchor"
+    },
+    {
+      "slug": "android",
+      "w": "android",
+      "emoji": "android"
+    },
+    {
+      "slug": "ant",
+      "w": "ant",
+      "emoji": "ant"
+    },
+    {
+      "slug": "archive",
+      "w": "archive",
+      "emoji": "archive"
+    },
+    {
+      "slug": "armchair",
+      "w": "armchair",
+      "emoji": "armchair"
+    },
+    {
+      "slug": "artist",
+      "w": "artist",
+      "emoji": "artist"
+    },
+    {
+      "slug": "asexual",
+      "w": "asexual",
+      "emoji": "asexual"
+    },
+    {
+      "slug": "astronaut",
+      "w": "astronaut",
+      "emoji": "astronaut"
+    },
+    {
+      "slug": "authority",
+      "w": "authority",
+      "emoji": "authority"
+    },
+    {
+      "slug": "automobile",
+      "w": "automobile",
+      "emoji": "automobile"
+    },
+    {
+      "slug": "avalanche",
+      "w": "avalanche",
+      "emoji": "avalanche"
+    },
+    {
+      "slug": "axe",
+      "w": "axe",
+      "emoji": "axe"
+    },
+    {
+      "slug": "baby",
+      "w": "baby",
+      "emoji": "baby"
+    },
+    {
+      "slug": "backache",
+      "w": "backache",
+      "emoji": "backache"
+    },
+    {
+      "slug": "bacon",
+      "w": "bacon",
+      "emoji": "bacon"
+    },
+    {
+      "slug": "badger",
+      "w": "badger",
+      "emoji": "badger"
+    },
+    {
+      "slug": "badminton",
+      "w": "badminton",
+      "emoji": "badminton"
+    },
+    {
+      "slug": "bagel",
+      "w": "bagel",
+      "emoji": "bagel"
+    },
+    {
+      "slug": "bald",
+      "w": "bald",
+      "emoji": "bald"
+    },
+    {
+      "slug": "balloon",
+      "w": "balloon",
+      "emoji": "balloon"
+    },
+    {
+      "slug": "banjo",
+      "w": "banjo",
+      "emoji": "banjo"
+    },
+    {
+      "slug": "bank",
+      "w": "bank",
+      "emoji": "bank"
+    },
+    {
+      "slug": "barcode",
+      "w": "barcode",
+      "emoji": "barcode"
+    },
+    {
+      "slug": "baseball",
+      "w": "baseball",
+      "emoji": "baseball"
+    }
+  ]
+}

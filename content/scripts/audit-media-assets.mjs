@@ -20,7 +20,9 @@ const readJson = (path) => JSON.parse(readFileSync(resolve(root, path), 'utf8'))
 
 const pool = readJson(arg('pool', 'content/pool/2026.12.5.1.json'))
 const audioDir = resolve(root, arg('audio', 'content/source/audio'))
-const imageDir = resolve(root, arg('images', 'assets/legacy/img'))
+const imageDirs = arg('images', 'assets/legacy/img')
+  .split(',')
+  .map((item) => resolve(root, item.trim()))
 const packsRoot = resolve(root, arg('packs', 'public/content/packs'))
 const copyImages = arg('copy-images') ? resolve(root, arg('copy-images')) : undefined
 const reportPath = arg('report', 'content/reports/media-assets-audit-2026.12.7.json')
@@ -54,9 +56,11 @@ const inventory = {
     passage: countFiles(join(audioDir, 'passage'), true),
   },
   images: {
-    wordImages: countImages(imageDir),
-    speaking: countFiles(join(imageDir, 'speaking')),
-    writing: countFiles(join(imageDir, 'writing')),
+    wordImagesByDir: Object.fromEntries(
+      imageDirs.map((dir) => [dir.replace(root, '').replace(/\\/g, '/'), countImages(dir)]),
+    ),
+    speaking: countFiles(join(imageDirs[0], 'speaking')),
+    writing: countFiles(join(imageDirs[0], 'writing')),
     art: countFiles(join(legacy, 'art')),
     pet: countFiles(join(legacy, 'pet'), true),
     brand: countFiles(join(legacy, 'brand'), true),
@@ -67,9 +71,11 @@ const inventory = {
 
 function findImage(slug) {
   if (!slug) return undefined
-  for (const ext of IMAGE_EXT) {
-    const path = join(imageDir, `${slug}.${ext}`)
-    if (existsSync(path)) return { path, ext }
+  for (const dir of imageDirs) {
+    for (const ext of IMAGE_EXT) {
+      const path = join(dir, `${slug}.${ext}`)
+      if (existsSync(path)) return { path, ext }
+    }
   }
   return undefined
 }
@@ -154,7 +160,10 @@ if (existsSync(packsRoot)) {
 const report = {
   generatedAt: new Date().toISOString(),
   poolVer: pool.ver,
-  sources: { audioDir: arg('audio', 'content/source/audio'), imageDir: arg('images', 'assets/legacy/img') },
+  sources: {
+    audioDir: arg('audio', 'content/source/audio'),
+    imageDirs: imageDirs.map((dir) => dir.replace(root, '').replace(/\\/g, '/')),
+  },
   inventory,
   totals: {
     ...totals,
