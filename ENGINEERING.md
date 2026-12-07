@@ -125,7 +125,7 @@ KET_V1_ROOT=/path/to/ket node tests/scripts/generate-fsrs-fixture.mjs
 | 2026-12-20 | 全量 MVP-1（内容包优先/Part、任务内增减、全量结果页 + phase1 全部功能）在真实浏览器可用（**目标，非承诺**；范围扩大，未达按 D-064 调日期，不砍功能） |
 | L7/S5 | 云同步（普通云存储，D-074）；MVP 用导出/导入换机 |
 
-**当前**：S3-2 第一条真实纵切已完成；S3-3 核心契约已完成；S3-4A 底座服务已完成；S3-4B 拼写服务已完成；S3-4C 会话续练已完成；S3-4D 结算/奖励服务已完成；S3-4E 识别变体已完成；S3-4F 关卡三层配置已完成；S3-4G 朗读评测已完成；S3-5A 多 Part 内容包与首启套装已完成；S3-5B 内容包下载已完成；S3-5C 更新/卸载/回滚已完成；S3-6A 词音缓存与预取已完成；生产测试 113/113，S2.1 参考测试 83/82/1；MVP-1 UI 设计文档已产出，待 Stitch 设计；生产 UI 未接入；应用/Worker 未部署。
+**当前**：S3-2 第一条真实纵切已完成；S3-3 核心契约已完成；S3-4A 底座服务已完成；S3-4B 拼写服务已完成；S3-4C 会话续练已完成；S3-4D 结算/奖励服务已完成；S3-4E 识别变体已完成；S3-4F 关卡三层配置已完成；S3-4G 朗读评测已完成；S3-5A 多 Part 内容包与首启套装已完成；S3-5B 内容包下载已完成；S3-5C 更新/卸载/回滚已完成；S3-6A 词音缓存与预取已完成；S3-6B 词汇/错题/收藏聚合已完成；生产测试 118/118，S2.1 参考测试 83/82/1；MVP-1 UI 设计文档已产出，待 Stitch 设计；生产 UI 未接入；应用/Worker 未部署。
 
 ---
 
@@ -225,3 +225,10 @@ KET_V1_ROOT=/path/to/ket node tests/scripts/generate-fsrs-fixture.mjs
 - **缓存**：`platform/cache.ts` 封装 Cache Storage（`ket2-audio-v1`）；缓存只做可重建内容，不写 IDB/备份。
 - **服务**：`services/audio/word-audio.ts`：单字播放取缓存或网络；缺失/失败/离线三态；`prefetchWordAudio`/`prefetchPackWordAudio` 批量预取并汇总。
 - **测试**：URL/缓存命中、失败与离线、缺失、预取与重建 4 项；生产测试总计 113/113；真实音频文件未入库，真实播放未验证。
+
+## 22. 词汇/错题/收藏聚合（S3-6B，已完成）
+
+- **词汇表**：`core/mastery.ts` 分桶（未掌握/学习中/已掌握）+ `services/learning/library.ts` 按字母排序、按包过滤、带词条教学字段；“已掌握”阈值仍为 spec 07 未决，MVP-1 暂按 `state=Review`，可传 `masteredMinStability` 收紧。
+- **错题本**：由 cards 业务字段聚合（`wrong/wrongCount/wrongStreak/wrongUpdatedAt`），按最近错误倒序；移出不删历史。
+- **收藏**：按包独立；`setFavorite` 只写 fav 字段，新建卡不带 FSRS 字段；不改 due/state/reviews。
+- **测试**：分桶/筛选、错词移出保留、收藏不改 FSRS 等 5 项；生产测试总计 118/118；未接 UI。
