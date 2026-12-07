@@ -20,6 +20,7 @@ export interface InstallData {
   poolManifest: PoolManifest
   now?: number
   faultAfterEntries?: boolean
+  snapshot?: boolean
 }
 
 export interface InstallResult {
@@ -45,25 +46,26 @@ function verifyManifestLinks(
 }
 
 export async function installPackData(db: IDBDatabase, input: InstallData): Promise<InstallResult> {
-  const { pack, packManifest, pool, poolManifest, now = Date.now(), faultAfterEntries = false } = input
+  const { pack, packManifest, pool, poolManifest, now = Date.now(), faultAfterEntries = false, snapshot = false } = input
   assertPack(pack)
   assertPackManifest(packManifest)
   assertPool(pool)
   assertPoolManifest(poolManifest)
   verifyManifestLinks(pack, packManifest, pool, poolManifest)
 
-  const tx = db.transaction(['packs', 'entries', 'meta', 'settings'], 'readwrite')
+  const tx = db.transaction(['packs', 'entries', 'meta', 'settings', 'backups'], 'readwrite')
   const done = txDone(tx)
   const packs = tx.objectStore('packs')
   const entries = tx.objectStore('entries')
   const meta = tx.objectStore('meta')
   const settings = tx.objectStore('settings')
+  const backups = tx.objectStore('backups')
 
   const existing = (await idbRequest(packs.get(pack.packId))) as
-    | { version?: string; status?: string }
+    | (Record<string, unknown> & { version?: string; status?: string })
     | undefined
   const currentPool = (await idbRequest(meta.get('pool'))) as
-    | { ver?: string; sha256?: string }
+    | (Record<string, unknown> & { ver?: string; sha256?: string })
     | undefined
 
   if (
@@ -84,6 +86,22 @@ export async function installPackData(db: IDBDatabase, input: InstallData): Prom
 
   const learning = ((await idbRequest(settings.get('learning'))) as Record<string, unknown> | undefined) ?? {
     k: 'learning',
+  }
+
+  if (snapshot && existing) {
+    const previousEntries = (await idbRequest(entries.getAll())) as unknown[]
+    await idbRequest(
+      backups.put({
+        k: `poolSnapshot:${pack.packId}`,
+        packId: pack.packId,
+        createdAt: now,
+        pack: existing,
+        pool: currentPool,
+        entries: previousEntries,
+        settingsCurrentPackId:
+          typeof learning.currentPackId === 'string' ? learning.currentPackId : undefined,
+      }),
+    )
   }
 
   const requests: IDBRequest[] = [entries.clear()]

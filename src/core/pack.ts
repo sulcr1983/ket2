@@ -214,6 +214,19 @@ export function assertPackMatchesManifest(pack: WordPack, manifest: PackManifest
   }
 }
 
+export function compareVersions(a: string, b: string): number {
+  if (!VERSION.test(a) || !VERSION.test(b)) throw new Error('version must be numeric')
+  const left = a.split('.').map(Number)
+  const right = b.split('.').map(Number)
+  const length = Math.max(left.length, right.length)
+  for (let index = 0; index < length; index += 1) {
+    const x = left[index] ?? 0
+    const y = right[index] ?? 0
+    if (x !== y) return x > y ? 1 : -1
+  }
+  return 0
+}
+
 export function assertPackCoverage(pack: WordPack, pool: PoolData): void {
   if (pool.ver !== pack.poolRef.ver) fail('pool version mismatch')
   const eids = new Set(pool.entries.map((entry) => entry.eid))

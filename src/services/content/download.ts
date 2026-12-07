@@ -10,7 +10,7 @@ import {
   type WordPack,
 } from '@/core/pack'
 import { fetchJson, sha256Hex } from '@/platform/http'
-import { get } from '@/platform/idb'
+import { get, put } from '@/platform/idb'
 import { installPackData, type InstallResult } from './install'
 
 export type NetworkKind = 'wifi' | 'cellular' | 'unknown'
@@ -33,6 +33,7 @@ export interface DownloadOptions {
   baseUrl?: string
   network?: NetworkKind
   allowCellular?: boolean
+  deferApply?: boolean
   estimate?: () => Promise<StorageEstimate | undefined>
   onProgress?: (progress: DownloadProgress) => void
   now?: number
@@ -43,6 +44,7 @@ export type DownloadSkipReason = 'installed' | 'cellular-confirmation' | 'insuff
 export interface DownloadResult {
   installed: boolean
   skipped: boolean
+  staged?: boolean
   reason?: DownloadSkipReason
   packId: string
   version: string
@@ -173,6 +175,26 @@ export async function downloadPack(
   if ((await sha256Hex(poolBytes)) !== poolManifest.sha256) throw new Error('pool sha256 mismatch')
   const pool = JSON.parse(new TextDecoder().decode(poolBytes)) as PoolData
   assertPool(pool)
+
+  if (options.deferApply) {
+    await put(db, 'backups', {
+      k: `pendingUpdate:${pack.packId}`,
+      packId: pack.packId,
+      version: pack.version,
+      downloadedAt: options.now ?? Date.now(),
+      pack,
+      packManifest: manifest,
+      pool,
+      poolManifest,
+    })
+    return {
+      installed: false,
+      skipped: false,
+      staged: true,
+      packId: pack.packId,
+      version: pack.version,
+    }
+  }
 
   const result: InstallResult = await installPackData(db, {
     pack,

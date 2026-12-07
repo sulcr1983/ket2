@@ -125,7 +125,7 @@ KET_V1_ROOT=/path/to/ket node tests/scripts/generate-fsrs-fixture.mjs
 | 2026-12-20 | 全量 MVP-1（内容包优先/Part、任务内增减、全量结果页 + phase1 全部功能）在真实浏览器可用（**目标，非承诺**；范围扩大，未达按 D-064 调日期，不砍功能） |
 | L7/S5 | 云同步（普通云存储，D-074）；MVP 用导出/导入换机 |
 
-**当前**：S3-2 第一条真实纵切已完成；S3-3 核心契约已完成；S3-4A 底座服务已完成；S3-4B 拼写服务已完成；S3-4C 会话续练已完成；S3-4D 结算/奖励服务已完成；S3-4E 识别变体已完成；S3-4F 关卡三层配置已完成；S3-5A 多 Part 内容包与首启套装已完成；S3-5B 内容包下载已完成；生产测试 93/93，S2.1 参考测试 83/82/1；MVP-1 UI 设计文档已产出，待 Stitch 设计；生产 UI 未接入；应用/Worker 未部署。
+**当前**：S3-2 第一条真实纵切已完成；S3-3 核心契约已完成；S3-4A 底座服务已完成；S3-4B 拼写服务已完成；S3-4C 会话续练已完成；S3-4D 结算/奖励服务已完成；S3-4E 识别变体已完成；S3-4F 关卡三层配置已完成；S3-5A 多 Part 内容包与首启套装已完成；S3-5B 内容包下载已完成；S3-5C 更新/卸载/回滚已完成；生产测试 99/99，S2.1 参考测试 83/82/1；MVP-1 UI 设计文档已产出，待 Stitch 设计；生产 UI 未接入；应用/Worker 未部署。
 
 ---
 
@@ -202,3 +202,11 @@ KET_V1_ROOT=/path/to/ket node tests/scripts/generate-fsrs-fixture.mjs
 - **服务**：`services/content/download.ts`：Wi-Fi 自动下载；移动数据/未知网络需确认；`createDownloadQueue` 串行排队；进度回调（pack/pool）；下载前按池大小检查剩余空间。
 - **校验与半装**：先校验 manifest/rawBytes/SHA 再解析，最后才调用原子安装；失败不写 packs/指针，可整包重试。
 - **测试**：成功/网络门控/空间不足/失败重试/串行队列 5 项；生产测试总计 93/93；未接 UI。
+
+## 19. 内容包更新/卸载/回滚（S3-5C，已完成）
+
+- **检测**：`core/pack.compareVersions` 按数字段比较（缺段为 0）；`services/content/update.ts` 的 `checkPackUpdate` 读取远端 manifest 判断是否有新版本。
+- **切换**：`applyPackUpdate` 走安装事务并在同事务内写 `backups.poolSnapshot:<packId>`；失败（含 abort）保留旧池与旧指针；`rollbackPackUpdate` 用快照恢复 entries/pack/meta.pool/指针后删快照。
+- **稍后切换**：`downloadPack({deferApply:true})` 把已验证包存 `pendingUpdate:<packId>`；`applyPendingUpdate`/`discardPendingUpdate` 处理。
+- **卸载**：`uninstallPack` 只删包记录并清理指向它的 currentPackId；entries/cards/reviews/events 保留，重装恢复。
+- **测试**：版本检测、切换+回滚、事务失败保留旧版、卸载保历史、暂存更新 5 项；生产测试总计 99/99；未接 UI。

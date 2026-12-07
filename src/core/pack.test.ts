@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest'
 import {
   assertPack,
   assertPackMatchesManifest,
+  compareVersions,
   type PackManifest,
   type WordPack,
 } from './pack'
@@ -74,5 +75,12 @@ describe('pack parts contract', () => {
 
   it('rejects schemaVersion mismatch between pack and manifest', () => {
     expect(() => assertPackMatchesManifest(pack({ schemaVersion: 2 }), manifest())).toThrow(/schemaVersion mismatch/)
+  })
+
+  it('compares numeric versions with missing segments as zero', () => {
+    expect(compareVersions('2026.12.10', '2026.12.5')).toBe(1)
+    expect(compareVersions('2026.12', '2026.12.0')).toBe(0)
+    expect(compareVersions('2026.11.9', '2026.12.0')).toBe(-1)
+    expect(() => compareVersions('2026.a.1', '2026.12.1')).toThrow(/numeric/)
   })
 })
