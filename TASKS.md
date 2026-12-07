@@ -68,7 +68,7 @@
 
 | 状态 | 数量 | 任务 |
 |---|---:|---|
-| 已完成 | 33 | T-001～T-013、T-019～T-022、T-024～T-039 |
+| 已完成 | 34 | T-001～T-013、T-019～T-022、T-024～T-040 |
 | 待办 | 0 | — |
 | 阻塞 | 4 | T-014～T-017（等 Stitch 设计） |
 | 末位验收 | 1 | T-018（依赖 T-014～T-017） |
@@ -145,9 +145,11 @@
 - [x] **T-037 音频/图片资产映射审计** — DONE 2026-12-07
   - 证据：`audit-media-assets.mjs`；词音 3,704、例句音 3,630、词图 240（教学层词音≈100%，词图部分覆盖）；q 221、s 235、passage 2,651 及 speaking/writing 图已盘点；240 张词图清洗到本地 `public/content/images`（已 ignore）；报告 `content/reports/media-assets-audit-2026.12.7.json`。
 - [x] **T-038 中文语义层补全** — DONE 2026-12-07
-  - 证据：`clean-pool-zh.mjs`；12,321 回退义项补 pos 11,049、kidZh 12,321、示例 3；ECDICT（MIT，仅中文）补 `zhMore` 3,896；仍单义 412；13 组重复词形全部修正为唯一展示；验证版池原地重建（未发布，SHA `46a58111…`，gzip 3.72MB），全部 83 包同步新 poolRef；报告 `content/reports/pool-zh-clean-2026.12.5.1.json`。
+  - 证据：`clean-pool-zh.mjs`；12,321 回退义项补 pos 11,049、kidZh 12,321、示例 3；ECDICT（MIT，仅中文）补 `zhMore` 3,896；仍单义 412；13 组重复词形全部修正为唯一展示；`big_bigger` 中文按 `bigger` 修正；验证版池原地重建（未发布，SHA `0b5f8cde…`，gzip 3.72MB），全部 83 包同步新 poolRef；报告 `content/reports/pool-zh-clean-2026.12.5.1.json`。
 - [x] **T-039 开源词图补全（OpenMoji）** — DONE 2026-12-07
-  - 证据：`enrich-word-images.mjs`；OpenMoji（CC BY-SA 4.0）仅按注释精确匹配 572 词，补 512 张；本地词图 752（240 原生 + 512 OpenMoji）；歧义标签未采用；来源声明 `content/source/NOTICE-OpenMoji.md`；报告 `content/reports/openmoji-images-2026.12.7.json`。
+  - 证据：`enrich-word-images.mjs`；OpenMoji（CC BY-SA 4.0）精确匹配补 512 张、头词匹配补 275 张；歧义标签未采用；来源声明 `content/source/NOTICE-OpenMoji.md`；报告 `content/reports/openmoji-images-2026.12.7.json`。
+- [x] **T-040 词图扩展与逐词映射** — DONE 2026-12-07
+  - 证据：Mulberry（CC BY-SA 4.0）精确 661 + 变体 364；ARASAAC（CC BY-NC-SA 4.0，家庭自用）部分补量约 574（缓存 668 词可续）；加原生 240、OpenMoji 787，总词图 **2,626**；逐词映射 `content/reports/word-media-map-2026.12.7.json`（4,514 词有媒体）；教学层覆盖 KET 80.7%、YLE 76–87%、PET 54.8%；来源声明 `NOTICE-Mulberry/ARASAAC`；报告 `media-assets-audit-2026.12.7.json`。
 
 ---
 
