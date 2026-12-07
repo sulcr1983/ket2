@@ -382,6 +382,7 @@ docs/spec/   00-目录约定 / 01-背词 … 10-UI与验收 / 11-工程运行 / 
 - S3-6D 最小统计已完成：今日新词/复习/正确率以 review 为准、连签取 pet、drill/browse 不计；生产测试 127/127。
 - S3-4H 任务内增减与端到端服务测试已完成：改大补词/改小移除未练、跳词不回流；装包→首答→结算→统计→导出全链路通过；真实讯飞 smoke 通过（score 93）；生产测试 131/131。
 - S3-7A PWA 应用壳已完成：vite-plugin-pwa 2.0.0 + Workbox 7.4.1、generateSW/prompt、壳预缓存与更新句柄；安装/真机更新待验证。
+- S3-8A 密钥/存储/宠物设置已完成：secrets ise 本地存取、persist/estimate 与下载接线、petEnabled/petName 分区读写；生产测试 140/140。
 - MVP-1 UI 设计文档已产出（`docs/spec/12-前端UI设计.md`），待 Stitch 设计；参考模型 83/82/1；真实浏览器证据在 `tests/results/s3-2-*`。
 - 未完成：生产 UI、read 服务、结果页/奖励页数据、导出/导入、真机、部署。
 

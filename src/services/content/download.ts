@@ -11,6 +11,7 @@ import {
 } from '@/core/pack'
 import { fetchJson, sha256Hex } from '@/platform/http'
 import { get, put } from '@/platform/idb'
+import { getStorageInfo } from '@/services/system/storage'
 import { installPackData, type InstallResult } from './install'
 
 export type NetworkKind = 'wifi' | 'cellular' | 'unknown'
@@ -54,9 +55,9 @@ export interface DownloadResult {
 }
 
 async function defaultEstimate(): Promise<StorageEstimate | undefined> {
-  const storage = globalThis.navigator?.storage
-  if (!storage?.estimate) return undefined
-  return storage.estimate()
+  const info = await getStorageInfo()
+  if (!info.supported) return undefined
+  return { quota: info.quota, usage: info.usage }
 }
 
 async function fetchWithProgress(

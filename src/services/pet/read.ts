@@ -1,4 +1,5 @@
 import { get } from '@/platform/idb'
+import { getPetSettings } from './settings'
 
 export interface PetState {
   energy: number
@@ -40,10 +41,9 @@ export function normalizePet(value: unknown): PetState {
 
 export async function getPetView(db: IDBDatabase): Promise<PetView> {
   const state = normalizePet(await get<Record<string, unknown>>(db, 'pet', 'state'))
-  const settings =
-    (await get<Record<string, unknown>>(db, 'settings', 'pet')) ?? {}
+  const settings = await getPetSettings(db)
   return {
-    enabled: settings.petEnabled !== false,
+    enabled: settings.petEnabled,
     state: state ?? DEFAULT_PET,
   }
 }
