@@ -1,0 +1,78 @@
+import { describe, expect, it } from 'vitest'
+import {
+  assertPack,
+  assertPackMatchesManifest,
+  type PackManifest,
+  type WordPack,
+} from './pack'
+
+const poolRef = { ver: '2026.12.5.1', sha256: 'a'.repeat(64) }
+const parts = [
+  { partId: 'p1', name: 'Part 1', order: 1 },
+  { partId: 'p2', name: 'Part 2', theme: 'school', order: 2 },
+]
+const words = [
+  { eid: 'e_aaaaaaaa', order: 1, partId: 'p1' },
+  { eid: 'e_aaaaaaab', order: 2, partId: 'p1' },
+  { eid: 'e_aaaaaaac', order: 3, partId: 'p2' },
+  { eid: 'e_aaaaaaad', order: 4, partId: 'p2' },
+]
+
+function pack(overrides: Partial<WordPack> = {}): WordPack {
+  return {
+    packId: 'demo-pack',
+    version: '1.0.0',
+    schemaVersion: 1,
+    name: 'Demo',
+    modules: ['words'],
+    poolRef,
+    parts,
+    words,
+    ...overrides,
+  }
+}
+
+function manifest(overrides: Partial<PackManifest> = {}): PackManifest {
+  return {
+    packId: 'demo-pack',
+    version: '1.0.0',
+    schemaVersion: 1,
+    count: 4,
+    sha256: 'b'.repeat(64),
+    rawBytes: 100,
+    path: 'pack.json',
+    poolRef,
+    pool: { manifestPath: 'pool.manifest.json', path: 'pool.json' },
+    ...overrides,
+  }
+}
+
+describe('pack parts contract', () => {
+  it('accepts a pack with ordered parts and assigned words', () => {
+    expect(() => assertPack(pack())).not.toThrow()
+    expect(() => assertPackMatchesManifest(pack(), manifest())).not.toThrow()
+  })
+
+  it('accepts a pack without parts and without word.partId', () => {
+    const plain = pack({ parts: undefined, words: words.map(({ partId: _partId, ...word }) => word) })
+    expect(() => assertPack(plain)).not.toThrow()
+  })
+
+  it('rejects a word without partId when parts exist', () => {
+    const broken = pack({ words: words.map((word, index) => (index === 0 ? { ...word, partId: undefined } : word)) })
+    expect(() => assertPack(broken)).toThrow(/missing partId/)
+  })
+
+  it('rejects an unknown or invalid partId', () => {
+    expect(() => assertPack(pack({ words: [{ ...words[0], partId: 'p9' }, ...words.slice(1)] }))).toThrow(
+      /unknown partId/,
+    )
+    expect(() => assertPack(pack({ parts: [{ partId: 'P1', name: 'Bad', order: 1 }], words: [] }))).toThrow(
+      /invalid partId|words must be non-empty/,
+    )
+  })
+
+  it('rejects schemaVersion mismatch between pack and manifest', () => {
+    expect(() => assertPackMatchesManifest(pack({ schemaVersion: 2 }), manifest())).toThrow(/schemaVersion mismatch/)
+  })
+})

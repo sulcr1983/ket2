@@ -104,9 +104,11 @@ export async function installPackData(db: IDBDatabase, input: InstallData): Prom
     packs.put({
       packId: pack.packId,
       version: pack.version,
+      schemaVersion: pack.schemaVersion ?? 1,
       name: pack.name,
       modules: pack.modules,
       poolRef: pack.poolRef,
+      parts: pack.parts,
       words: pack.words,
       status: 'installed',
       installedAt,

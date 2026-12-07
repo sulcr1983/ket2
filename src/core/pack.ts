@@ -1,21 +1,32 @@
+export interface PackPart {
+  partId: string
+  name: string
+  theme?: string
+  order: number
+}
+
 export interface PackWord {
   eid: string
   order: number
   task?: string
+  partId?: string
 }
 
 export interface WordPack {
   packId: string
   version: string
+  schemaVersion?: number
   name: string
   modules: string[]
   poolRef: { ver: string; sha256: string }
+  parts?: PackPart[]
   words: PackWord[]
 }
 
 export interface PackManifest {
   packId: string
   version: string
+  schemaVersion?: number
   name?: string
   count: number
   sha256: string
@@ -60,6 +71,7 @@ export interface PoolManifest {
 }
 
 const PACK_ID = /^[a-z][a-z0-9-]{2,39}$/
+const PART_ID = /^[a-z][a-z0-9-]{0,39}$/
 const EID = /^e_[a-z2-7]{8}$/
 const SID = /^s_[a-z2-7]{4}$/
 const VERSION = /^\d+(?:\.\d+)*$/
@@ -88,6 +100,12 @@ export function assertPackManifest(value: unknown): asserts value is PackManifes
   const manifest = object(value, 'manifest')
   string(manifest.packId, 'manifest.packId')
   string(manifest.version, 'manifest.version')
+  if (manifest.schemaVersion !== undefined) {
+    const schemaVersion = number(manifest.schemaVersion, 'manifest.schemaVersion')
+    if (!Number.isInteger(schemaVersion) || schemaVersion < 1) {
+      fail('manifest.schemaVersion must be a positive integer')
+    }
+  }
   number(manifest.count, 'manifest.count')
   if (!SHA256.test(string(manifest.sha256, 'manifest.sha256'))) fail('manifest.sha256 must be sha256 hex')
   number(manifest.rawBytes, 'manifest.rawBytes')
@@ -104,11 +122,33 @@ export function assertPack(value: unknown): asserts value is WordPack {
   const pack = object(value, 'pack')
   if (!PACK_ID.test(string(pack.packId, 'pack.packId'))) fail('invalid packId')
   string(pack.version, 'pack.version')
+  if (pack.schemaVersion !== undefined) {
+    const schemaVersion = number(pack.schemaVersion, 'pack.schemaVersion')
+    if (!Number.isInteger(schemaVersion) || schemaVersion < 1) {
+      fail('pack.schemaVersion must be a positive integer')
+    }
+  }
   string(pack.name, 'pack.name')
   if (!Array.isArray(pack.modules) || !pack.modules.includes('words')) fail('pack.modules must include words')
   const poolRef = object(pack.poolRef, 'pack.poolRef')
   if (!VERSION.test(string(poolRef.ver, 'pack.poolRef.ver'))) fail('pack.poolRef.ver must be numeric')
   if (!SHA256.test(string(poolRef.sha256, 'pack.poolRef.sha256'))) fail('pack.poolRef.sha256 must be sha256 hex')
+
+  const partIds = new Set<string>()
+  if (pack.parts !== undefined) {
+    if (!Array.isArray(pack.parts) || pack.parts.length === 0) fail('pack.parts must be a non-empty array')
+    pack.parts.forEach((raw, index) => {
+      const part = object(raw, `pack.parts[${index}]`)
+      const partId = string(part.partId, `pack.parts[${index}].partId`)
+      if (!PART_ID.test(partId)) fail(`invalid partId at ${index}`)
+      if (partIds.has(partId)) fail('duplicate partId in pack')
+      partIds.add(partId)
+      string(part.name, `pack.parts[${index}].name`)
+      if (part.theme !== undefined) string(part.theme, `pack.parts[${index}].theme`)
+      if (part.order !== index + 1) fail('pack.parts order must be 1..n')
+    })
+  }
+
   if (!Array.isArray(pack.words) || pack.words.length === 0) fail('pack.words must be non-empty')
   const seen = new Set<string>()
   pack.words.forEach((raw, index) => {
@@ -116,6 +156,14 @@ export function assertPack(value: unknown): asserts value is WordPack {
     if (!EID.test(string(word.eid, `pack.words[${index}].eid`))) fail(`invalid eid at ${index}`)
     if (word.task !== undefined && (typeof word.task !== 'string' || !word.task || word.task.includes(':'))) {
       fail(`invalid task at ${index}`)
+    }
+    if (word.partId !== undefined) {
+      if (partIds.size === 0) fail(`word partId without pack.parts at ${index}`)
+      const partId = string(word.partId, `pack.words[${index}].partId`)
+      if (!PART_ID.test(partId)) fail(`invalid word partId at ${index}`)
+      if (!partIds.has(partId)) fail(`unknown partId at ${index}: ${partId}`)
+    } else if (partIds.size > 0) {
+      fail(`word missing partId at ${index}`)
     }
     if (word.order !== index + 1) fail('pack.words order must be 1..n')
     if (seen.has(word.eid as string)) fail('duplicate eid in pack')
@@ -159,6 +207,7 @@ export function assertPool(value: unknown): asserts value is PoolData {
 export function assertPackMatchesManifest(pack: WordPack, manifest: PackManifest): void {
   if (pack.packId !== manifest.packId) fail('packId mismatch')
   if (pack.version !== manifest.version) fail('version mismatch')
+  if ((pack.schemaVersion ?? 1) !== (manifest.schemaVersion ?? 1)) fail('schemaVersion mismatch')
   if (pack.words.length !== manifest.count) fail('count mismatch')
   if (pack.poolRef.ver !== manifest.poolRef.ver || pack.poolRef.sha256 !== manifest.poolRef.sha256) {
     fail('poolRef mismatch')
