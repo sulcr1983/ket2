@@ -1,0 +1,282 @@
+import { replayPetSettlements, type SettlementEventRecord } from '@/core/pet-replay'
+import { localDayKey } from '@/kernel/day'
+import { getAll, get, idbRequest, put, txDone } from '@/platform/idb'
+
+export const BACKUP_FORMAT = 'xiaos3-backup'
+export const BACKUP_VERSION = 1
+
+type RecordValue = Record<string, unknown>
+
+export interface BackupDocument {
+  format: typeof BACKUP_FORMAT
+  version: number
+  exportedAt: number
+  meta: {
+    schema?: unknown
+    poolVer?: string
+  }
+  cards: RecordValue[]
+  reviews: RecordValue[]
+  events: RecordValue[]
+  pet: RecordValue | null
+  settings: RecordValue[]
+  wordDay: RecordValue[]
+  partProgress: RecordValue[]
+}
+
+export interface ImportOptions {
+  mode?: 'merge' | 'replace'
+  now?: number
+}
+
+export interface ImportResult {
+  mode: 'merge' | 'replace'
+  snapshotKey: string
+  cards: number
+  reviews: number
+  events: number
+  settings: number
+  wordDay: number
+  partProgress: number
+}
+
+export class BackupVersionError extends Error {}
+
+function isObject(value: unknown): value is RecordValue {
+  return Boolean(value) && typeof value === 'object' && !Array.isArray(value)
+}
+
+function isStringArray(value: unknown): value is RecordValue[] {
+  return Array.isArray(value) && value.every(isObject)
+}
+
+export function assertBackupDocument(value: unknown): asserts value is BackupDocument {
+  if (!isObject(value) || value.format !== BACKUP_FORMAT) {
+    throw new Error('unsupported backup format')
+  }
+  const version = Number(value.version)
+  if (!Number.isInteger(version) || version < 1) throw new Error('invalid backup version')
+  if (version > BACKUP_VERSION) throw new BackupVersionError('backup schema is newer than app')
+  for (const key of ['cards', 'reviews', 'events', 'settings', 'wordDay', 'partProgress']) {
+    if (!isStringArray(value[key])) throw new Error(`invalid backup section: ${key}`)
+  }
+  if (value.pet !== null && !isObject(value.pet)) throw new Error('invalid backup section: pet')
+}
+
+export async function exportBackup(db: IDBDatabase, now = Date.now()): Promise<BackupDocument> {
+  const [cards, reviews, events, settings, metaRecords, pet] = await Promise.all([
+    getAll<RecordValue>(db, 'cards'),
+    getAll<RecordValue>(db, 'reviews'),
+    getAll<RecordValue>(db, 'events'),
+    getAll<RecordValue>(db, 'settings'),
+    getAll<RecordValue>(db, 'meta'),
+    get<RecordValue>(db, 'pet', 'state'),
+  ])
+  const meta = await get<RecordValue>(db, 'meta', 'pool')
+  const metaByKey = new Map(metaRecords.map((record) => [String(record.k), record]))
+  const wordDay = metaRecords.filter((record) => String(record.k ?? '').startsWith('wordDay:'))
+  const partProgress = metaRecords.filter((record) =>
+    String(record.k ?? '').startsWith('partProgress:'),
+  )
+
+  return {
+    format: BACKUP_FORMAT,
+    version: BACKUP_VERSION,
+    exportedAt: now,
+    meta: {
+      schema: metaByKey.get('schema'),
+      poolVer: typeof meta?.ver === 'string' ? meta.ver : undefined,
+    },
+    cards,
+    reviews,
+    events,
+    pet: pet ?? null,
+    settings,
+    wordDay,
+    partProgress,
+  }
+}
+
+function cardTimestamp(card: RecordValue): number {
+  const value = Number(card.updatedAt ?? card.createdAt ?? 0)
+  return Number.isFinite(value) ? value : 0
+}
+
+function petTimestamp(pet: RecordValue | null): number {
+  const value = Number(pet?.lastSettledAt ?? 0)
+  return Number.isFinite(value) ? value : 0
+}
+
+async function snapshotBeforeImport(db: IDBDatabase, now: number): Promise<string> {
+  const key = 'preImport'
+  const document = await exportBackup(db, now)
+  await put(db, 'backups', { k: key, createdAt: now, document })
+  return key
+}
+
+function mergePet(
+  localPet: RecordValue | null,
+  importedPet: RecordValue | null,
+  events: RecordValue[],
+): RecordValue | null {
+  const replayed = replayPetSettlements(events as unknown as SettlementEventRecord[])
+  if (replayed) {
+    return {
+      ...(localPet ?? {}),
+      ...(importedPet ?? {}),
+      k: 'state',
+      ...replayed,
+      name:
+        typeof importedPet?.name === 'string'
+          ? importedPet.name
+          : typeof localPet?.name === 'string'
+            ? localPet.name
+            : undefined,
+    }
+  }
+  if (!localPet) return importedPet
+  if (!importedPet) return localPet
+  return petTimestamp(importedPet) > petTimestamp(localPet) ? importedPet : localPet
+}
+
+export async function importBackup(
+  db: IDBDatabase,
+  document: BackupDocument,
+  options: ImportOptions = {},
+): Promise<ImportResult> {
+  assertBackupDocument(document)
+  const now = options.now ?? Date.now()
+  const mode = options.mode ?? 'merge'
+  const snapshotKey = await snapshotBeforeImport(db, now)
+
+  const tx = db.transaction(
+    ['cards', 'reviews', 'events', 'pet', 'settings', 'meta'],
+    'readwrite',
+  )
+  const done = txDone(tx)
+  const cards = tx.objectStore('cards')
+  const reviews = tx.objectStore('reviews')
+  const events = tx.objectStore('events')
+  const petStore = tx.objectStore('pet')
+  const settings = tx.objectStore('settings')
+  const meta = tx.objectStore('meta')
+
+  try {
+    const localCards = (await idbRequest(cards.getAll())) as RecordValue[]
+    const localReviews = (await idbRequest(reviews.getAll())) as RecordValue[]
+    const localEvents = (await idbRequest(events.getAll())) as RecordValue[]
+    const localPet = (await idbRequest(petStore.get('state'))) as RecordValue | undefined
+    const localSettings = (await idbRequest(settings.getAll())) as RecordValue[]
+    const localMeta = (await idbRequest(meta.getAll())) as RecordValue[]
+
+    const applyCards = async (): Promise<number> => {
+      if (mode === 'replace') {
+        await idbRequest(cards.clear())
+        for (const card of document.cards) await idbRequest(cards.put(card))
+        return document.cards.length
+      }
+      const byKey = new Map(localCards.map((card) => [String(card.key), card]))
+      let written = 0
+      for (const incoming of document.cards) {
+        const key = String(incoming.key ?? '')
+        if (!key) continue
+        const local = byKey.get(key)
+        if (!local || cardTimestamp(incoming) > cardTimestamp(local)) {
+          await idbRequest(cards.put(incoming))
+          written += 1
+        }
+      }
+      return written
+    }
+
+    const applyUnion = async (
+      store: typeof reviews,
+      incoming: RecordValue[],
+      local: RecordValue[],
+    ): Promise<number> => {
+      if (mode === 'replace') {
+        await idbRequest(store.clear())
+        for (const record of incoming) await idbRequest(store.put(record))
+        return incoming.length
+      }
+      const existing = new Set(local.map((record) => String(record.opId)))
+      let written = 0
+      for (const record of incoming) {
+        if (existing.has(String(record.opId))) continue
+        await idbRequest(store.put(record))
+        written += 1
+      }
+      return written
+    }
+
+    const writtenCards = await applyCards()
+    const writtenReviews = await applyUnion(reviews, document.reviews, localReviews)
+    const writtenEvents = await applyUnion(events, document.events, localEvents)
+
+    const unionEvents =
+      mode === 'replace'
+        ? document.events
+        : [
+            ...new Map(
+              [...localEvents, ...document.events].map((record) => [String(record.opId), record]),
+            ).values(),
+          ]
+    const pet = mergePet(localPet ?? null, document.pet, unionEvents)
+    if (pet) await idbRequest(petStore.put(pet))
+    else if (mode === 'replace') await idbRequest(petStore.clear())
+
+    await idbRequest(settings.clear())
+    for (const record of document.settings) await idbRequest(settings.put(record))
+
+    const localDay = new Map(localMeta.map((record) => [String(record.k), record]))
+    if (mode === 'replace') {
+      for (const record of localMeta) {
+        const key = String(record.k ?? '')
+        if (key.startsWith('wordDay:') || key.startsWith('partProgress:')) {
+          await idbRequest(meta.delete(key))
+        }
+      }
+      for (const record of [...document.wordDay, ...document.partProgress]) {
+        await idbRequest(meta.put(record))
+      }
+    } else {
+      for (const record of document.wordDay) {
+        const key = String(record.k ?? '')
+        if (!key) continue
+        const existing = localDay.get(key)
+        const learned = Number(record.learned ?? 0)
+        const current = Number(existing?.learned ?? 0)
+        if (!existing || learned > current) await idbRequest(meta.put(record))
+      }
+      for (const record of document.partProgress) {
+        await idbRequest(meta.put(record))
+      }
+    }
+
+    await done
+    return {
+      mode,
+      snapshotKey,
+      cards: writtenCards,
+      reviews: writtenReviews,
+      events: writtenEvents,
+      settings: document.settings.length,
+      wordDay: document.wordDay.length,
+      partProgress: document.partProgress.length,
+    }
+  } catch (error) {
+    try {
+      tx.abort()
+    } catch {
+      // already completed/aborted
+    }
+    await done.catch(() => {})
+    throw error
+  }
+}
+
+export function backupFileName(now = Date.now()): string {
+  const day = localDayKey(new Date(now))
+  const time = new Date(now).toTimeString().slice(0, 8).replace(/:/g, '')
+  return `xiaos3-backup-${day}-${time}.json`
+}

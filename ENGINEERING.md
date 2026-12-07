@@ -125,7 +125,7 @@ KET_V1_ROOT=/path/to/ket node tests/scripts/generate-fsrs-fixture.mjs
 | 2026-12-20 | 全量 MVP-1（内容包优先/Part、任务内增减、全量结果页 + phase1 全部功能）在真实浏览器可用（**目标，非承诺**；范围扩大，未达按 D-064 调日期，不砍功能） |
 | L7/S5 | 云同步（普通云存储，D-074）；MVP 用导出/导入换机 |
 
-**当前**：S3-2 第一条真实纵切已完成；S3-3 核心契约已完成；S3-4A 底座服务已完成；S3-4B 拼写服务已完成；S3-4C 会话续练已完成；S3-4D 结算/奖励服务已完成；S3-4E 识别变体已完成；S3-4F 关卡三层配置已完成；S3-4G 朗读评测已完成；S3-5A 多 Part 内容包与首启套装已完成；S3-5B 内容包下载已完成；S3-5C 更新/卸载/回滚已完成；S3-6A 词音缓存与预取已完成；S3-6B 词汇/错题/收藏聚合已完成；生产测试 118/118，S2.1 参考测试 83/82/1；MVP-1 UI 设计文档已产出，待 Stitch 设计；生产 UI 未接入；应用/Worker 未部署。
+**当前**：S3-2 第一条真实纵切已完成；S3-3 核心契约已完成；S3-4A 底座服务已完成；S3-4B 拼写服务已完成；S3-4C 会话续练已完成；S3-4D 结算/奖励服务已完成；S3-4E 识别变体已完成；S3-4F 关卡三层配置已完成；S3-4G 朗读评测已完成；S3-5A 多 Part 内容包与首启套装已完成；S3-5B 内容包下载已完成；S3-5C 更新/卸载/回滚已完成；S3-6A 词音缓存与预取已完成；S3-6B 词汇/错题/收藏聚合已完成；S3-6C 导出/导入已完成；生产测试 124/124，S2.1 参考测试 83/82/1；MVP-1 UI 设计文档已产出，待 Stitch 设计；生产 UI 未接入；应用/Worker 未部署。
 
 ---
 
@@ -232,3 +232,9 @@ KET_V1_ROOT=/path/to/ket node tests/scripts/generate-fsrs-fixture.mjs
 - **错题本**：由 cards 业务字段聚合（`wrong/wrongCount/wrongStreak/wrongUpdatedAt`），按最近错误倒序；移出不删历史。
 - **收藏**：按包独立；`setFavorite` 只写 fav 字段，新建卡不带 FSRS 字段；不改 due/state/reviews。
 - **测试**：分桶/筛选、错词移出保留、收藏不改 FSRS 等 5 项；生产测试总计 118/118；未接 UI。
+
+## 23. 导出/导入（S3-6C，已完成）
+
+- **白名单**：`services/backup.ts` 导出 cards/reviews/events/pet/settings/wordDay/partProgress/元信息；不含 secrets/deviceId/媒体/池/包体/录音/backups。
+- **恢复**：导入前自动写 `backups.preImport` 快照；合并规则按 D-053（设置采用导入方、cards 取较新、reviews/events 并集、宠物有结算事件则按序重放，否则取较新快照）；另提供完整替换；schema 过新拒绝、事务失败回滚。
+- **测试**：白名单隐私、清空后逐字段恢复、合并/宠物重放、新版本拒绝 6 项；生产测试总计 124/124；未接 UI。
