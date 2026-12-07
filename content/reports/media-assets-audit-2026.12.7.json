@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-07T10:31:19.399Z",
+  "generatedAt": "2026-12-07T10:44:47.790Z",
   "poolVer": "2026.12.5.1",
   "sources": {
     "audioDir": "content/source/audio",
@@ -20,7 +20,7 @@
     "images": {
       "wordImagesByDir": {
         "/assets/legacy/img": 246,
-        "/public/content/images/w": 752
+        "/public/content/images/w": 2626
       },
       "speaking": 12,
       "writing": 3,
@@ -35,10 +35,10 @@
     "entries": 24079,
     "wordAudio": 3704,
     "exampleAudio": 3630,
-    "image": 752,
+    "image": 2626,
     "wordAudioCoverage": 0.15382698617052204,
     "exampleAudioCoverage": 0.1507537688442211,
-    "imageCoverage": 0.031230532829436438
+    "imageCoverage": 0.10905768511981395
   },
   "missingSamples": {
     "wordAudio": [
@@ -86,11 +86,9 @@
       "abask"
     ],
     "image": [
-      "a",
       "a_bit",
       "a_calculated_crime",
       "a_couple_of",
-      "a_few",
       "a_glass_of_water",
       "a_good_idea",
       "a_good_many",
@@ -102,10 +100,12 @@
       "a_long_way",
       "a_lot",
       "a_lot_of",
-      "a_m",
       "a_number_of",
       "a_pair_of",
-      "a_piece_of"
+      "a_piece_of",
+      "a_series_of",
+      "a_set_of",
+      "a_wolf_in_sheep_s_clothing"
     ]
   },
   "packs": [
@@ -115,10 +115,10 @@
       "words": 2752,
       "wordAudio": 974,
       "exampleAudio": 951,
-      "image": 125,
+      "image": 507,
       "wordAudioCoverage": 0.3539244186046512,
       "exampleAudioCoverage": 0.34556686046511625,
-      "imageCoverage": 0.045421511627906974
+      "imageCoverage": 0.1842296511627907
     },
     {
       "packId": "bec-3",
@@ -126,10 +126,10 @@
       "words": 2825,
       "wordAudio": 977,
       "exampleAudio": 954,
-      "image": 126,
+      "image": 508,
       "wordAudioCoverage": 0.34584070796460176,
       "exampleAudioCoverage": 0.33769911504424777,
-      "imageCoverage": 0.04460176991150443
+      "imageCoverage": 0.17982300884955751
     },
     {
       "packId": "beishigaozhong-1",
@@ -137,10 +137,10 @@
       "words": 226,
       "wordAudio": 142,
       "exampleAudio": 141,
-      "image": 21,
+      "image": 77,
       "wordAudioCoverage": 0.6283185840707964,
       "exampleAudioCoverage": 0.6238938053097345,
-      "imageCoverage": 0.09292035398230089
+      "imageCoverage": 0.3407079646017699
     },
     {
       "packId": "beishigaozhong-10",
@@ -148,10 +148,10 @@
       "words": 266,
       "wordAudio": 22,
       "exampleAudio": 19,
-      "image": 4,
+      "image": 18,
       "wordAudioCoverage": 0.08270676691729323,
       "exampleAudioCoverage": 0.07142857142857142,
-      "imageCoverage": 0.015037593984962405
+      "imageCoverage": 0.06766917293233082
     },
     {
       "packId": "beishigaozhong-11",
@@ -159,10 +159,10 @@
       "words": 329,
       "wordAudio": 19,
       "exampleAudio": 19,
-      "image": 9,
+      "image": 26,
       "wordAudioCoverage": 0.057750759878419454,
       "exampleAudioCoverage": 0.057750759878419454,
-      "imageCoverage": 0.02735562310030395
+      "imageCoverage": 0.0790273556231003
     },
     {
       "packId": "beishigaozhong-2",
@@ -170,10 +170,10 @@
       "words": 243,
       "wordAudio": 130,
       "exampleAudio": 129,
-      "image": 18,
+      "image": 68,
       "wordAudioCoverage": 0.5349794238683128,
       "exampleAudioCoverage": 0.5308641975308642,
-      "imageCoverage": 0.07407407407407407
+      "imageCoverage": 0.27983539094650206
     },
     {
       "packId": "beishigaozhong-3",
@@ -181,10 +181,10 @@
       "words": 294,
       "wordAudio": 168,
       "exampleAudio": 167,
-      "image": 27,
+      "image": 81,
       "wordAudioCoverage": 0.5714285714285714,
       "exampleAudioCoverage": 0.5680272108843537,
-      "imageCoverage": 0.09183673469387756
+      "imageCoverage": 0.2755102040816326
     },
     {
       "packId": "beishigaozhong-4",
@@ -192,10 +192,10 @@
       "words": 336,
       "wordAudio": 186,
       "exampleAudio": 183,
-      "image": 45,
+      "image": 101,
       "wordAudioCoverage": 0.5535714285714286,
       "exampleAudioCoverage": 0.5446428571428571,
-      "imageCoverage": 0.13392857142857142
+      "imageCoverage": 0.3005952380952381
     },
     {
       "packId": "beishigaozhong-5",
@@ -203,10 +203,10 @@
       "words": 327,
       "wordAudio": 142,
       "exampleAudio": 136,
-      "image": 18,
+      "image": 78,
       "wordAudioCoverage": 0.43425076452599387,
       "exampleAudioCoverage": 0.41590214067278286,
-      "imageCoverage": 0.05504587155963303
+      "imageCoverage": 0.23853211009174313
     },
     {
       "packId": "beishigaozhong-6",
@@ -214,10 +214,10 @@
       "words": 271,
       "wordAudio": 56,
       "exampleAudio": 55,
-      "image": 9,
+      "image": 38,
       "wordAudioCoverage": 0.2066420664206642,
       "exampleAudioCoverage": 0.2029520295202952,
-      "imageCoverage": 0.033210332103321034
+      "imageCoverage": 0.14022140221402213
     },
     {
       "packId": "beishigaozhong-7",
@@ -225,10 +225,10 @@
       "words": 333,
       "wordAudio": 91,
       "exampleAudio": 86,
-      "image": 21,
+      "image": 62,
       "wordAudioCoverage": 0.2732732732732733,
       "exampleAudioCoverage": 0.25825825825825827,
-      "imageCoverage": 0.06306306306306306
+      "imageCoverage": 0.18618618618618618
     },
     {
       "packId": "beishigaozhong-8",
@@ -236,10 +236,10 @@
       "words": 364,
       "wordAudio": 69,
       "exampleAudio": 68,
-      "image": 15,
+      "image": 64,
       "wordAudioCoverage": 0.18956043956043955,
       "exampleAudioCoverage": 0.18681318681318682,
-      "imageCoverage": 0.04120879120879121
+      "imageCoverage": 0.17582417582417584
     },
     {
       "packId": "beishigaozhong-9",
@@ -247,10 +247,10 @@
       "words": 299,
       "wordAudio": 32,
       "exampleAudio": 31,
-      "image": 5,
+      "image": 33,
       "wordAudioCoverage": 0.10702341137123746,
       "exampleAudioCoverage": 0.10367892976588629,
-      "imageCoverage": 0.016722408026755852
+      "imageCoverage": 0.11036789297658862
     },
     {
       "packId": "cet4-1",
@@ -258,10 +258,10 @@
       "words": 1162,
       "wordAudio": 336,
       "exampleAudio": 324,
-      "image": 32,
+      "image": 132,
       "wordAudioCoverage": 0.2891566265060241,
       "exampleAudioCoverage": 0.27882960413080893,
-      "imageCoverage": 0.027538726333907058
+      "imageCoverage": 0.11359724612736662
     },
     {
       "packId": "cet4-2",
@@ -269,10 +269,10 @@
       "words": 3739,
       "wordAudio": 1940,
       "exampleAudio": 1915,
-      "image": 332,
+      "image": 1347,
       "wordAudioCoverage": 0.5188553089061246,
       "exampleAudioCoverage": 0.5121690291521798,
-      "imageCoverage": 0.08879379513238835
+      "imageCoverage": 0.3602567531425515
     },
     {
       "packId": "cet4-3",
@@ -280,10 +280,10 @@
       "words": 2607,
       "wordAudio": 858,
       "exampleAudio": 831,
-      "image": 142,
+      "image": 494,
       "wordAudioCoverage": 0.3291139240506329,
       "exampleAudioCoverage": 0.3187571921749137,
-      "imageCoverage": 0.05446873801304181
+      "imageCoverage": 0.18948983505945532
     },
     {
       "packId": "cet6-1",
@@ -291,10 +291,10 @@
       "words": 1228,
       "wordAudio": 184,
       "exampleAudio": 174,
-      "image": 25,
+      "image": 101,
       "wordAudioCoverage": 0.1498371335504886,
       "exampleAudioCoverage": 0.14169381107491857,
-      "imageCoverage": 0.02035830618892508
+      "imageCoverage": 0.08224755700325732
     },
     {
       "packId": "cet6-2",
@@ -302,10 +302,10 @@
       "words": 2077,
       "wordAudio": 362,
       "exampleAudio": 354,
-      "image": 97,
+      "image": 329,
       "wordAudioCoverage": 0.17428984111699566,
       "exampleAudioCoverage": 0.17043813192103996,
-      "imageCoverage": 0.046701974000962924
+      "imageCoverage": 0.15840154068367837
     },
     {
       "packId": "cet6-3",
@@ -313,10 +313,10 @@
       "words": 2342,
       "wordAudio": 357,
       "exampleAudio": 339,
-      "image": 61,
+      "image": 228,
       "wordAudioCoverage": 0.1524338172502135,
       "exampleAudioCoverage": 0.14474807856532879,
-      "imageCoverage": 0.02604611443210931
+      "imageCoverage": 0.09735269000853972
     },
     {
       "packId": "chuzhong-2",
@@ -324,10 +324,10 @@
       "words": 1413,
       "wordAudio": 1292,
       "exampleAudio": 1287,
-      "image": 261,
+      "image": 946,
       "wordAudioCoverage": 0.9143665958952583,
       "exampleAudioCoverage": 0.910828025477707,
-      "imageCoverage": 0.18471337579617833
+      "imageCoverage": 0.6694975230007078
     },
     {
       "packId": "chuzhong-3",
@@ -335,10 +335,10 @@
       "words": 1799,
       "wordAudio": 1569,
       "exampleAudio": 1564,
-      "image": 295,
+      "image": 1109,
       "wordAudioCoverage": 0.8721511951083936,
       "exampleAudioCoverage": 0.8693718732629239,
-      "imageCoverage": 0.16397998888271262
+      "imageCoverage": 0.6164535853251807
     },
     {
       "packId": "gaozhong-2",
@@ -346,10 +346,10 @@
       "words": 3665,
       "wordAudio": 2371,
       "exampleAudio": 2352,
-      "image": 437,
+      "image": 1599,
       "wordAudioCoverage": 0.6469304229195089,
       "exampleAudioCoverage": 0.6417462482946794,
-      "imageCoverage": 0.11923601637107777
+      "imageCoverage": 0.4362892223738063
     },
     {
       "packId": "gaozhong-3",
@@ -357,10 +357,10 @@
       "words": 2340,
       "wordAudio": 1416,
       "exampleAudio": 1402,
-      "image": 157,
+      "image": 817,
       "wordAudioCoverage": 0.6051282051282051,
       "exampleAudioCoverage": 0.5991452991452991,
-      "imageCoverage": 0.06709401709401709
+      "imageCoverage": 0.3491452991452991
     },
     {
       "packId": "gmat-2",
@@ -368,10 +368,10 @@
       "words": 3253,
       "wordAudio": 277,
       "exampleAudio": 265,
-      "image": 78,
+      "image": 240,
       "wordAudioCoverage": 0.085152167230249,
       "exampleAudioCoverage": 0.08146326467875807,
-      "imageCoverage": 0.023977866584691053
+      "imageCoverage": 0.07377805102981863
     },
     {
       "packId": "gmat-3",
@@ -379,10 +379,10 @@
       "words": 3046,
       "wordAudio": 230,
       "exampleAudio": 218,
-      "image": 69,
+      "image": 199,
       "wordAudioCoverage": 0.07550886408404466,
       "exampleAudioCoverage": 0.07156927117531188,
-      "imageCoverage": 0.022652659225213395
+      "imageCoverage": 0.06533158240315168
     },
     {
       "packId": "gre-2",
@@ -390,10 +390,10 @@
       "words": 7169,
       "wordAudio": 157,
       "exampleAudio": 148,
-      "image": 89,
+      "image": 268,
       "wordAudioCoverage": 0.0218998465615846,
       "exampleAudioCoverage": 0.020644441344678476,
-      "imageCoverage": 0.012414562700516111
+      "imageCoverage": 0.037383177570093455
     },
     {
       "packId": "gre-3",
@@ -401,10 +401,10 @@
       "words": 6513,
       "wordAudio": 263,
       "exampleAudio": 251,
-      "image": 58,
+      "image": 269,
       "wordAudioCoverage": 0.040380776907723015,
       "exampleAudioCoverage": 0.038538307999385846,
-      "imageCoverage": 0.00890526639029633
+      "imageCoverage": 0.0413020113618916
     },
     {
       "packId": "ielts-2",
@@ -412,10 +412,10 @@
       "words": 3421,
       "wordAudio": 569,
       "exampleAudio": 550,
-      "image": 99,
+      "image": 436,
       "wordAudioCoverage": 0.166325635779012,
       "exampleAudioCoverage": 0.1607717041800643,
-      "imageCoverage": 0.028938906752411574
+      "imageCoverage": 0.12744811458637825
     },
     {
       "packId": "ielts-3",
@@ -423,10 +423,10 @@
       "words": 3572,
       "wordAudio": 737,
       "exampleAudio": 708,
-      "image": 122,
+      "image": 432,
       "wordAudioCoverage": 0.20632698768197089,
       "exampleAudioCoverage": 0.19820828667413215,
-      "imageCoverage": 0.0341545352743561
+      "imageCoverage": 0.12094064949608063
     },
     {
       "packId": "kaoyan-1",
@@ -434,10 +434,10 @@
       "words": 1340,
       "wordAudio": 504,
       "exampleAudio": 496,
-      "image": 67,
+      "image": 281,
       "wordAudioCoverage": 0.3761194029850746,
       "exampleAudioCoverage": 0.3701492537313433,
-      "imageCoverage": 0.05
+      "imageCoverage": 0.20970149253731343
     },
     {
       "packId": "kaoyan-2",
@@ -445,10 +445,10 @@
       "words": 4532,
       "wordAudio": 1704,
       "exampleAudio": 1673,
-      "image": 368,
+      "image": 1185,
       "wordAudioCoverage": 0.3759929390997352,
       "exampleAudioCoverage": 0.3691526919682259,
-      "imageCoverage": 0.08120035304501325
+      "imageCoverage": 0.2614739629302736
     },
     {
       "packId": "kaoyan-3",
@@ -456,10 +456,10 @@
       "words": 3700,
       "wordAudio": 837,
       "exampleAudio": 809,
-      "image": 180,
+      "image": 586,
       "wordAudioCoverage": 0.2262162162162162,
       "exampleAudioCoverage": 0.21864864864864864,
-      "imageCoverage": 0.04864864864864865
+      "imageCoverage": 0.15837837837837837
     },
     {
       "packId": "ket-1500",
@@ -467,10 +467,10 @@
       "words": 1711,
       "wordAudio": 1711,
       "exampleAudio": 1710,
-      "image": 388,
+      "image": 1381,
       "wordAudioCoverage": 1,
       "exampleAudioCoverage": 0.9994155464640561,
-      "imageCoverage": 0.22676797194623027
+      "imageCoverage": 0.8071303331385155
     },
     {
       "packId": "ket-core",
@@ -478,10 +478,10 @@
       "words": 82,
       "wordAudio": 82,
       "exampleAudio": 82,
-      "image": 62,
+      "image": 69,
       "wordAudioCoverage": 1,
       "exampleAudioCoverage": 1,
-      "imageCoverage": 0.7560975609756098
+      "imageCoverage": 0.8414634146341463
     },
     {
       "packId": "ket-core",
@@ -489,10 +489,10 @@
       "words": 82,
       "wordAudio": 82,
       "exampleAudio": 82,
-      "image": 62,
+      "image": 69,
       "wordAudioCoverage": 1,
       "exampleAudioCoverage": 1,
-      "imageCoverage": 0.7560975609756098
+      "imageCoverage": 0.8414634146341463
     },
     {
       "packId": "ket-core-parts",
@@ -500,10 +500,10 @@
       "words": 82,
       "wordAudio": 82,
       "exampleAudio": 82,
-      "image": 62,
+      "image": 69,
       "wordAudioCoverage": 1,
       "exampleAudioCoverage": 1,
-      "imageCoverage": 0.7560975609756098
+      "imageCoverage": 0.8414634146341463
     },
     {
       "packId": "ket-topic-all",
@@ -511,10 +511,10 @@
       "words": 372,
       "wordAudio": 372,
       "exampleAudio": 372,
-      "image": 176,
+      "image": 340,
       "wordAudioCoverage": 1,
       "exampleAudioCoverage": 1,
-      "imageCoverage": 0.4731182795698925
+      "imageCoverage": 0.9139784946236559
     },
     {
       "packId": "level4-1",
@@ -522,10 +522,10 @@
       "words": 594,
       "wordAudio": 82,
       "exampleAudio": 72,
-      "image": 20,
+      "image": 55,
       "wordAudioCoverage": 0.13804713804713806,
       "exampleAudioCoverage": 0.12121212121212122,
-      "imageCoverage": 0.03367003367003367
+      "imageCoverage": 0.09259259259259259
     },
     {
       "packId": "level4-2",
@@ -533,10 +533,10 @@
       "words": 4019,
       "wordAudio": 618,
       "exampleAudio": 591,
-      "image": 150,
+      "image": 564,
       "wordAudioCoverage": 0.15376959442647425,
       "exampleAudioCoverage": 0.14705150534958944,
-      "imageCoverage": 0.03732271709380443
+      "imageCoverage": 0.14033341627270465
     },
     {
       "packId": "level8-1",
@@ -544,10 +544,10 @@
       "words": 682,
       "wordAudio": 12,
       "exampleAudio": 11,
-      "image": 12,
+      "image": 36,
       "wordAudioCoverage": 0.017595307917888565,
       "exampleAudioCoverage": 0.016129032258064516,
-      "imageCoverage": 0.017595307917888565
+      "imageCoverage": 0.05278592375366569
     },
     {
       "packId": "level8-2",
@@ -555,10 +555,10 @@
       "words": 12186,
       "wordAudio": 2799,
       "exampleAudio": 2757,
-      "image": 615,
+      "image": 2186,
       "wordAudioCoverage": 0.22968980797636632,
       "exampleAudioCoverage": 0.22624322993599214,
-      "imageCoverage": 0.05046774987690793
+      "imageCoverage": 0.17938618086328573
     },
     {
       "packId": "pep-chuzhong-7-1",
@@ -566,10 +566,10 @@
       "words": 368,
       "wordAudio": 333,
       "exampleAudio": 332,
-      "image": 81,
+      "image": 286,
       "wordAudioCoverage": 0.904891304347826,
       "exampleAudioCoverage": 0.9021739130434783,
-      "imageCoverage": 0.22010869565217392
+      "imageCoverage": 0.7771739130434783
     },
     {
       "packId": "pep-chuzhong-7-2",
@@ -577,10 +577,10 @@
       "words": 441,
       "wordAudio": 378,
       "exampleAudio": 373,
-      "image": 93,
+      "image": 312,
       "wordAudioCoverage": 0.8571428571428571,
       "exampleAudioCoverage": 0.8458049886621315,
-      "imageCoverage": 0.2108843537414966
+      "imageCoverage": 0.7074829931972789
     },
     {
       "packId": "pep-chuzhong-8-1",
@@ -588,10 +588,10 @@
       "words": 403,
       "wordAudio": 318,
       "exampleAudio": 315,
-      "image": 51,
+      "image": 213,
       "wordAudioCoverage": 0.7890818858560794,
       "exampleAudioCoverage": 0.7816377171215881,
-      "imageCoverage": 0.12655086848635236
+      "imageCoverage": 0.5285359801488834
     },
     {
       "packId": "pep-chuzhong-9-1",
@@ -599,10 +599,10 @@
       "words": 519,
       "wordAudio": 333,
       "exampleAudio": 331,
-      "image": 61,
+      "image": 210,
       "wordAudioCoverage": 0.6416184971098265,
       "exampleAudioCoverage": 0.6377649325626205,
-      "imageCoverage": 0.11753371868978806
+      "imageCoverage": 0.4046242774566474
     },
     {
       "packId": "pep-gaozhong-1",
@@ -610,10 +610,10 @@
       "words": 311,
       "wordAudio": 133,
       "exampleAudio": 131,
-      "image": 6,
+      "image": 51,
       "wordAudioCoverage": 0.42765273311897106,
       "exampleAudioCoverage": 0.4212218649517685,
-      "imageCoverage": 0.01929260450160772
+      "imageCoverage": 0.1639871382636656
     },
     {
       "packId": "pep-gaozhong-10",
@@ -621,10 +621,10 @@
       "words": 361,
       "wordAudio": 67,
       "exampleAudio": 65,
-      "image": 12,
+      "image": 43,
       "wordAudioCoverage": 0.18559556786703602,
       "exampleAudioCoverage": 0.18005540166204986,
-      "imageCoverage": 0.0332409972299169
+      "imageCoverage": 0.11911357340720222
     },
     {
       "packId": "pep-gaozhong-11",
@@ -632,10 +632,10 @@
       "words": 309,
       "wordAudio": 41,
       "exampleAudio": 38,
-      "image": 8,
+      "image": 41,
       "wordAudioCoverage": 0.13268608414239483,
       "exampleAudioCoverage": 0.12297734627831715,
-      "imageCoverage": 0.025889967637540454
+      "imageCoverage": 0.13268608414239483
     },
     {
       "packId": "pep-gaozhong-2",
@@ -643,10 +643,10 @@
       "words": 318,
       "wordAudio": 147,
       "exampleAudio": 145,
-      "image": 21,
+      "image": 78,
       "wordAudioCoverage": 0.46226415094339623,
       "exampleAudioCoverage": 0.4559748427672956,
-      "imageCoverage": 0.0660377358490566
+      "imageCoverage": 0.24528301886792453
     },
     {
       "packId": "pep-gaozhong-3",
@@ -654,10 +654,10 @@
       "words": 366,
       "wordAudio": 122,
       "exampleAudio": 121,
-      "image": 25,
+      "image": 79,
       "wordAudioCoverage": 0.3333333333333333,
       "exampleAudioCoverage": 0.33060109289617484,
-      "imageCoverage": 0.06830601092896176
+      "imageCoverage": 0.21584699453551912
     },
     {
       "packId": "pep-gaozhong-4",
@@ -665,10 +665,10 @@
       "words": 307,
       "wordAudio": 102,
       "exampleAudio": 102,
-      "image": 8,
+      "image": 47,
       "wordAudioCoverage": 0.3322475570032573,
       "exampleAudioCoverage": 0.3322475570032573,
-      "imageCoverage": 0.026058631921824105
+      "imageCoverage": 0.15309446254071662
     },
     {
       "packId": "pep-gaozhong-5",
@@ -676,10 +676,10 @@
       "words": 357,
       "wordAudio": 131,
       "exampleAudio": 126,
-      "image": 19,
+      "image": 65,
       "wordAudioCoverage": 0.36694677871148457,
       "exampleAudioCoverage": 0.35294117647058826,
-      "imageCoverage": 0.05322128851540616
+      "imageCoverage": 0.18207282913165265
     },
     {
       "packId": "pep-gaozhong-6",
@@ -687,10 +687,10 @@
       "words": 391,
       "wordAudio": 103,
       "exampleAudio": 99,
-      "image": 17,
+      "image": 55,
       "wordAudioCoverage": 0.26342710997442453,
       "exampleAudioCoverage": 0.2531969309462916,
-      "imageCoverage": 0.043478260869565216
+      "imageCoverage": 0.14066496163682865
     },
     {
       "packId": "pep-gaozhong-7",
@@ -698,10 +698,10 @@
       "words": 384,
       "wordAudio": 122,
       "exampleAudio": 116,
-      "image": 28,
+      "image": 72,
       "wordAudioCoverage": 0.3177083333333333,
       "exampleAudioCoverage": 0.3020833333333333,
-      "imageCoverage": 0.07291666666666667
+      "imageCoverage": 0.1875
     },
     {
       "packId": "pep-gaozhong-8",
@@ -709,10 +709,10 @@
       "words": 420,
       "wordAudio": 103,
       "exampleAudio": 102,
-      "image": 32,
+      "image": 82,
       "wordAudioCoverage": 0.24523809523809523,
       "exampleAudioCoverage": 0.24285714285714285,
-      "imageCoverage": 0.0761904761904762
+      "imageCoverage": 0.19523809523809524
     },
     {
       "packId": "pep-gaozhong-9",
@@ -720,10 +720,10 @@
       "words": 352,
       "wordAudio": 81,
       "exampleAudio": 80,
-      "image": 14,
+      "image": 44,
       "wordAudioCoverage": 0.23011363636363635,
       "exampleAudioCoverage": 0.22727272727272727,
-      "imageCoverage": 0.03977272727272727
+      "imageCoverage": 0.125
     },
     {
       "packId": "pep-xiaoxue-3-1",
@@ -731,10 +731,10 @@
       "words": 62,
       "wordAudio": 60,
       "exampleAudio": 60,
-      "image": 35,
+      "image": 61,
       "wordAudioCoverage": 0.967741935483871,
       "exampleAudioCoverage": 0.967741935483871,
-      "imageCoverage": 0.5645161290322581
+      "imageCoverage": 0.9838709677419355
     },
     {
       "packId": "pep-xiaoxue-3-2",
@@ -742,10 +742,10 @@
       "words": 72,
       "wordAudio": 59,
       "exampleAudio": 59,
-      "image": 24,
+      "image": 63,
       "wordAudioCoverage": 0.8194444444444444,
       "exampleAudioCoverage": 0.8194444444444444,
-      "imageCoverage": 0.3333333333333333
+      "imageCoverage": 0.875
     },
     {
       "packId": "pep-xiaoxue-4-1",
@@ -753,10 +753,10 @@
       "words": 79,
       "wordAudio": 75,
       "exampleAudio": 75,
-      "image": 26,
+      "image": 68,
       "wordAudioCoverage": 0.9493670886075949,
       "exampleAudioCoverage": 0.9493670886075949,
-      "imageCoverage": 0.3291139240506329
+      "imageCoverage": 0.8607594936708861
     },
     {
       "packId": "pep-xiaoxue-4-2",
@@ -764,10 +764,10 @@
       "words": 94,
       "wordAudio": 74,
       "exampleAudio": 74,
-      "image": 27,
+      "image": 64,
       "wordAudioCoverage": 0.7872340425531915,
       "exampleAudioCoverage": 0.7872340425531915,
-      "imageCoverage": 0.2872340425531915
+      "imageCoverage": 0.6808510638297872
     },
     {
       "packId": "pep-xiaoxue-5-1",
@@ -775,10 +775,10 @@
       "words": 118,
       "wordAudio": 109,
       "exampleAudio": 107,
-      "image": 26,
+      "image": 83,
       "wordAudioCoverage": 0.923728813559322,
       "exampleAudioCoverage": 0.9067796610169492,
-      "imageCoverage": 0.22033898305084745
+      "imageCoverage": 0.7033898305084746
     },
     {
       "packId": "pep-xiaoxue-5-2",
@@ -786,10 +786,10 @@
       "words": 135,
       "wordAudio": 108,
       "exampleAudio": 107,
-      "image": 8,
+      "image": 84,
       "wordAudioCoverage": 0.8,
       "exampleAudioCoverage": 0.7925925925925926,
-      "imageCoverage": 0.05925925925925926
+      "imageCoverage": 0.6222222222222222
     },
     {
       "packId": "pep-xiaoxue-6-1",
@@ -797,10 +797,10 @@
       "words": 124,
       "wordAudio": 100,
       "exampleAudio": 98,
-      "image": 19,
+      "image": 81,
       "wordAudioCoverage": 0.8064516129032258,
       "exampleAudioCoverage": 0.7903225806451613,
-      "imageCoverage": 0.1532258064516129
+      "imageCoverage": 0.6532258064516129
     },
     {
       "packId": "pep-xiaoxue-6-2",
@@ -808,10 +808,10 @@
       "words": 103,
       "wordAudio": 71,
       "exampleAudio": 71,
-      "image": 13,
+      "image": 52,
       "wordAudioCoverage": 0.6893203883495146,
       "exampleAudioCoverage": 0.6893203883495146,
-      "imageCoverage": 0.1262135922330097
+      "imageCoverage": 0.5048543689320388
     },
     {
       "packId": "pet-b1",
@@ -819,10 +819,10 @@
       "words": 2851,
       "wordAudio": 2851,
       "exampleAudio": 2851,
-      "image": 432,
+      "image": 1562,
       "wordAudioCoverage": 1,
       "exampleAudioCoverage": 1,
-      "imageCoverage": 0.15152578042792003
+      "imageCoverage": 0.5478779375657664
     },
     {
       "packId": "px-ket-listen",
@@ -830,10 +830,10 @@
       "words": 904,
       "wordAudio": 904,
       "exampleAudio": 892,
-      "image": 189,
+      "image": 617,
       "wordAudioCoverage": 1,
       "exampleAudioCoverage": 0.9867256637168141,
-      "imageCoverage": 0.20907079646017698
+      "imageCoverage": 0.6825221238938053
     },
     {
       "packId": "px-ket-read",
@@ -841,10 +841,10 @@
       "words": 646,
       "wordAudio": 646,
       "exampleAudio": 629,
-      "image": 73,
+      "image": 339,
       "wordAudioCoverage": 1,
       "exampleAudioCoverage": 0.9736842105263158,
-      "imageCoverage": 0.1130030959752322
+      "imageCoverage": 0.5247678018575851
     },
     {
       "packId": "sat-2",
@@ -852,10 +852,10 @@
       "words": 4418,
       "wordAudio": 263,
       "exampleAudio": 252,
-      "image": 61,
+      "image": 197,
       "wordAudioCoverage": 0.05952919873245813,
       "exampleAudioCoverage": 0.057039384336803986,
-      "imageCoverage": 0.013807152557718425
+      "imageCoverage": 0.04459031235853327
     },
     {
       "packId": "sat-3",
@@ -863,10 +863,10 @@
       "words": 4456,
       "wordAudio": 265,
       "exampleAudio": 254,
-      "image": 63,
+      "image": 201,
       "wordAudioCoverage": 0.05947037701974865,
       "exampleAudioCoverage": 0.057001795332136444,
-      "imageCoverage": 0.014138240574506284
+      "imageCoverage": 0.04510771992818671
     },
     {
       "packId": "sight-dolch",
@@ -874,10 +874,10 @@
       "words": 315,
       "wordAudio": 315,
       "exampleAudio": 315,
-      "image": 58,
+      "image": 252,
       "wordAudioCoverage": 1,
       "exampleAudioCoverage": 1,
-      "imageCoverage": 0.18412698412698414
+      "imageCoverage": 0.8
     },
     {
       "packId": "sight-fry",
@@ -885,10 +885,10 @@
       "words": 1000,
       "wordAudio": 1000,
       "exampleAudio": 999,
-      "image": 106,
+      "image": 604,
       "wordAudioCoverage": 1,
       "exampleAudioCoverage": 0.999,
-      "imageCoverage": 0.106
+      "imageCoverage": 0.604
     },
     {
       "packId": "sight-preschool",
@@ -896,10 +896,10 @@
       "words": 92,
       "wordAudio": 92,
       "exampleAudio": 92,
-      "image": 4,
+      "image": 67,
       "wordAudioCoverage": 1,
       "exampleAudioCoverage": 1,
-      "imageCoverage": 0.043478260869565216
+      "imageCoverage": 0.7282608695652174
     },
     {
       "packId": "toefl-2",
@@ -907,10 +907,10 @@
       "words": 9211,
       "wordAudio": 1914,
       "exampleAudio": 1881,
-      "image": 405,
+      "image": 1431,
       "wordAudioCoverage": 0.20779502768429053,
       "exampleAudioCoverage": 0.20421235479318206,
-      "imageCoverage": 0.04396916729996743
+      "imageCoverage": 0.1553577244598849
     },
     {
       "packId": "toefl-3",
@@ -918,10 +918,10 @@
       "words": 4262,
       "wordAudio": 657,
       "exampleAudio": 631,
-      "image": 139,
+      "image": 476,
       "wordAudioCoverage": 0.15415297982167997,
       "exampleAudioCoverage": 0.14805255748474894,
-      "imageCoverage": 0.0326137963397466
+      "imageCoverage": 0.11168465509150634
     },
     {
       "packId": "vocab",
@@ -929,10 +929,10 @@
       "words": 380,
       "wordAudio": 378,
       "exampleAudio": 335,
-      "image": 95,
+      "image": 255,
       "wordAudioCoverage": 0.9947368421052631,
       "exampleAudioCoverage": 0.881578947368421,
-      "imageCoverage": 0.25
+      "imageCoverage": 0.6710526315789473
     },
     {
       "packId": "waiyanshe-chuzhong-1",
@@ -940,10 +940,10 @@
       "words": 591,
       "wordAudio": 532,
       "exampleAudio": 528,
-      "image": 121,
+      "image": 460,
       "wordAudioCoverage": 0.9001692047377327,
       "exampleAudioCoverage": 0.8934010152284264,
-      "imageCoverage": 0.20473773265651438
+      "imageCoverage": 0.7783417935702199
     },
     {
       "packId": "waiyanshe-chuzhong-2",
@@ -951,10 +951,10 @@
       "words": 406,
       "wordAudio": 356,
       "exampleAudio": 354,
-      "image": 66,
+      "image": 275,
       "wordAudioCoverage": 0.8768472906403941,
       "exampleAudioCoverage": 0.8719211822660099,
-      "imageCoverage": 0.1625615763546798
+      "imageCoverage": 0.6773399014778325
     },
     {
       "packId": "waiyanshe-chuzhong-3",
@@ -962,10 +962,10 @@
       "words": 305,
       "wordAudio": 261,
       "exampleAudio": 257,
-      "image": 42,
+      "image": 164,
       "wordAudioCoverage": 0.8557377049180328,
       "exampleAudioCoverage": 0.8426229508196721,
-      "imageCoverage": 0.1377049180327869
+      "imageCoverage": 0.5377049180327869
     },
     {
       "packId": "waiyanshe-chuzhong-4",
@@ -973,10 +973,10 @@
       "words": 250,
       "wordAudio": 210,
       "exampleAudio": 209,
-      "image": 23,
+      "image": 132,
       "wordAudioCoverage": 0.84,
       "exampleAudioCoverage": 0.836,
-      "imageCoverage": 0.092
+      "imageCoverage": 0.528
     },
     {
       "packId": "waiyanshe-chuzhong-5",
@@ -984,10 +984,10 @@
       "words": 356,
       "wordAudio": 252,
       "exampleAudio": 247,
-      "image": 28,
+      "image": 145,
       "wordAudioCoverage": 0.7078651685393258,
       "exampleAudioCoverage": 0.6938202247191011,
-      "imageCoverage": 0.07865168539325842
+      "imageCoverage": 0.40730337078651685
     },
     {
       "packId": "waiyanshe-chuzhong-6",
@@ -995,10 +995,10 @@
       "words": 126,
       "wordAudio": 91,
       "exampleAudio": 91,
-      "image": 19,
+      "image": 54,
       "wordAudioCoverage": 0.7222222222222222,
       "exampleAudioCoverage": 0.7222222222222222,
-      "imageCoverage": 0.15079365079365079
+      "imageCoverage": 0.42857142857142855
     },
     {
       "packId": "yle-flyers",
@@ -1006,10 +1006,10 @@
       "words": 504,
       "wordAudio": 504,
       "exampleAudio": 504,
-      "image": 113,
+      "image": 399,
       "wordAudioCoverage": 1,
       "exampleAudioCoverage": 1,
-      "imageCoverage": 0.22420634920634921
+      "imageCoverage": 0.7916666666666666
     },
     {
       "packId": "yle-movers",
@@ -1017,10 +1017,10 @@
       "words": 353,
       "wordAudio": 353,
       "exampleAudio": 353,
-      "image": 75,
+      "image": 292,
       "wordAudioCoverage": 1,
       "exampleAudioCoverage": 1,
-      "imageCoverage": 0.21246458923512748
+      "imageCoverage": 0.8271954674220963
     },
     {
       "packId": "yle-starters",
@@ -1028,10 +1028,10 @@
       "words": 441,
       "wordAudio": 441,
       "exampleAudio": 441,
-      "image": 147,
+      "image": 384,
       "wordAudioCoverage": 1,
       "exampleAudioCoverage": 1,
-      "imageCoverage": 0.3333333333333333
+      "imageCoverage": 0.8707482993197279
     }
   ]
 }

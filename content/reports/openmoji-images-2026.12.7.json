@@ -1,167 +1,226 @@
 {
-  "generatedAt": "2026-12-07T10:29:50.194Z",
-  "openmoji": {
-    "source": "https://github.com/hfg-gmuend/openmoji",
-    "license": "CC BY-SA 4.0"
+  "generatedAt": "2026-12-07T10:42:27.205Z",
+  "sources": {
+    "mulberry": {
+      "path": "D:\\test\\_refs\\mulberry-symbols\\EN",
+      "license": "CC BY-SA 4.0"
+    },
+    "openmoji": {
+      "path": "D:\\test\\_refs\\openmoji",
+      "license": "CC BY-SA 4.0"
+    }
   },
   "pool": {
     "ver": "2026.12.5.1",
     "entries": 24079
   },
-  "matched": 572,
-  "added": 512,
-  "skippedExisting": 60,
-  "missingFile": 0,
+  "before": 2059,
+  "mulberryAdded": 0,
+  "mulberryPrefixAdded": 364,
+  "openmojiExactAdded": 0,
+  "openmojiHeadAdded": 0,
   "addedSample": [
     {
-      "slug": "abacus",
-      "w": "abacus",
-      "emoji": "abacus"
+      "slug": "acne",
+      "source": "mulberry-prefix",
+      "file": "acne_spots"
     },
     {
-      "slug": "accordion",
-      "w": "accordion",
-      "emoji": "accordion"
+      "slug": "aerial",
+      "source": "mulberry-prefix",
+      "file": "aerial_indoor"
     },
     {
-      "slug": "airplane",
-      "w": "airplane",
-      "emoji": "airplane"
+      "slug": "aerobics",
+      "source": "mulberry-prefix",
+      "file": "aerobics_dance"
     },
     {
-      "slug": "alarm_clock",
-      "w": "alarm clock",
-      "emoji": "alarm clock"
+      "slug": "algebra",
+      "source": "mulberry-prefix",
+      "file": "algebra_class"
     },
     {
-      "slug": "alien",
-      "w": "alien",
-      "emoji": "alien"
+      "slug": "arch",
+      "source": "mulberry-prefix",
+      "file": "arch_lever_file"
     },
     {
-      "slug": "ambulance",
-      "w": "ambulance",
-      "emoji": "ambulance"
+      "slug": "army",
+      "source": "mulberry-prefix",
+      "file": "army_tank"
     },
     {
-      "slug": "anchor",
-      "w": "anchor",
-      "emoji": "anchor"
+      "slug": "arrest",
+      "source": "mulberry-prefix",
+      "file": "arrest_,_to"
     },
     {
-      "slug": "android",
-      "w": "android",
-      "emoji": "android"
+      "slug": "attract",
+      "source": "mulberry-prefix",
+      "file": "attract_,_to"
     },
     {
-      "slug": "ant",
-      "w": "ant",
-      "emoji": "ant"
+      "slug": "baked",
+      "source": "mulberry-prefix",
+      "file": "baked_beans"
     },
     {
-      "slug": "archive",
-      "w": "archive",
-      "emoji": "archive"
+      "slug": "baker",
+      "source": "mulberry-prefix",
+      "file": "baker_1a"
     },
     {
-      "slug": "armchair",
-      "w": "armchair",
-      "emoji": "armchair"
+      "slug": "banquet",
+      "source": "mulberry-prefix",
+      "file": "banquet_buffet"
     },
     {
-      "slug": "artist",
-      "w": "artist",
-      "emoji": "artist"
+      "slug": "base",
+      "source": "mulberry-prefix",
+      "file": "base_rock"
     },
     {
-      "slug": "asexual",
-      "w": "asexual",
-      "emoji": "asexual"
+      "slug": "bathe",
+      "source": "mulberry-prefix",
+      "file": "bathe_,_to"
     },
     {
-      "slug": "astronaut",
-      "w": "astronaut",
-      "emoji": "astronaut"
+      "slug": "beaker",
+      "source": "mulberry-prefix",
+      "file": "beaker_1"
     },
     {
-      "slug": "authority",
-      "w": "authority",
-      "emoji": "authority"
+      "slug": "bend",
+      "source": "mulberry-prefix",
+      "file": "bend_,_to"
     },
     {
-      "slug": "automobile",
-      "w": "automobile",
-      "emoji": "automobile"
+      "slug": "bite",
+      "source": "mulberry-prefix",
+      "file": "bite_,_to"
     },
     {
-      "slug": "avalanche",
-      "w": "avalanche",
-      "emoji": "avalanche"
+      "slug": "blender",
+      "source": "mulberry-prefix",
+      "file": "blender_drinks"
     },
     {
-      "slug": "axe",
-      "w": "axe",
-      "emoji": "axe"
+      "slug": "bless",
+      "source": "mulberry-prefix",
+      "file": "bless_,_to"
     },
     {
-      "slug": "baby",
-      "w": "baby",
-      "emoji": "baby"
+      "slug": "blink",
+      "source": "mulberry-prefix",
+      "file": "blink_,_to"
     },
     {
-      "slug": "backache",
-      "w": "backache",
-      "emoji": "backache"
+      "slug": "blow",
+      "source": "mulberry-prefix",
+      "file": "blow_,_to"
     },
     {
-      "slug": "bacon",
-      "w": "bacon",
-      "emoji": "bacon"
+      "slug": "bounce",
+      "source": "mulberry-prefix",
+      "file": "bounce_,_to"
     },
     {
-      "slug": "badger",
-      "w": "badger",
-      "emoji": "badger"
+      "slug": "bowler",
+      "source": "mulberry-prefix",
+      "file": "bowler_1"
     },
     {
-      "slug": "badminton",
-      "w": "badminton",
-      "emoji": "badminton"
+      "slug": "boxer",
+      "source": "mulberry-prefix",
+      "file": "boxer_shorts"
     },
     {
-      "slug": "bagel",
-      "w": "bagel",
-      "emoji": "bagel"
+      "slug": "brazil",
+      "source": "mulberry-prefix",
+      "file": "brazil_nut"
     },
     {
-      "slug": "bald",
-      "w": "bald",
-      "emoji": "bald"
+      "slug": "broad",
+      "source": "mulberry-prefix",
+      "file": "broad_beans"
     },
     {
-      "slug": "balloon",
-      "w": "balloon",
-      "emoji": "balloon"
+      "slug": "bun",
+      "source": "mulberry-prefix",
+      "file": "bun_currant"
     },
     {
-      "slug": "banjo",
-      "w": "banjo",
-      "emoji": "banjo"
+      "slug": "bunk",
+      "source": "mulberry-prefix",
+      "file": "bunk_beds"
     },
     {
-      "slug": "bank",
-      "w": "bank",
-      "emoji": "bank"
+      "slug": "care",
+      "source": "mulberry-prefix",
+      "file": "care_assistant_1a"
     },
     {
-      "slug": "barcode",
-      "w": "barcode",
-      "emoji": "barcode"
+      "slug": "caretaker",
+      "source": "mulberry-prefix",
+      "file": "caretaker_1a"
     },
     {
-      "slug": "baseball",
-      "w": "baseball",
-      "emoji": "baseball"
+      "slug": "carol",
+      "source": "mulberry-prefix",
+      "file": "carol_singer"
+    },
+    {
+      "slug": "carpenter",
+      "source": "mulberry-prefix",
+      "file": "carpenter_1a"
+    },
+    {
+      "slug": "carton",
+      "source": "mulberry-prefix",
+      "file": "carton_1"
+    },
+    {
+      "slug": "carve",
+      "source": "mulberry-prefix",
+      "file": "carve_meat_,_to"
+    },
+    {
+      "slug": "cassette",
+      "source": "mulberry-prefix",
+      "file": "cassette_tape"
+    },
+    {
+      "slug": "catherine",
+      "source": "mulberry-prefix",
+      "file": "catherine_wheel"
+    },
+    {
+      "slug": "cement",
+      "source": "mulberry-prefix",
+      "file": "cement_mixer"
+    },
+    {
+      "slug": "chaise",
+      "source": "mulberry-prefix",
+      "file": "chaise_lounge"
+    },
+    {
+      "slug": "chase",
+      "source": "mulberry-prefix",
+      "file": "chase_,_to"
+    },
+    {
+      "slug": "cheat",
+      "source": "mulberry-prefix",
+      "file": "cheat_,_to"
+    },
+    {
+      "slug": "chew",
+      "source": "mulberry-prefix",
+      "file": "chew_,_to"
     }
-  ]
+  ],
+  "after": 2449,
+  "totalImages": 2456
 }

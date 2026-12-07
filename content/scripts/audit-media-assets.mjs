@@ -27,8 +27,10 @@ const packsRoot = resolve(root, arg('packs', 'public/content/packs'))
 const copyImages = arg('copy-images') ? resolve(root, arg('copy-images')) : undefined
 const reportPath = arg('report', 'content/reports/media-assets-audit-2026.12.7.json')
 
-const IMAGE_EXT = ['png', 'jpg', 'jpeg', 'webp']
+const IMAGE_EXT = ['png', 'jpg', 'jpeg', 'webp', 'svg']
 const byEid = new Map((pool.entries ?? []).map((entry) => [entry.eid, entry]))
+const mapReportPath = arg('map-report', 'content/reports/word-media-map-2026.12.7.json')
+const mediaMap = []
 
 function countFiles(dir, recursive = false) {
   if (!existsSync(dir)) return 0
@@ -80,12 +82,21 @@ function findImage(slug) {
   return undefined
 }
 
+function exampleAudioPath(slug) {
+  if (!existsSync(audioDir)) return undefined
+  const candidates = [
+    ['w', `${slug}_0.mp3`],
+    ['e2', `${slug}_0.mp3`],
+    ['e', `${slug}.mp3`],
+  ]
+  for (const [dir, file] of candidates) {
+    if (existsSync(join(audioDir, dir, file))) return `/content/audio/${dir}/${file}`
+  }
+  return undefined
+}
+
 function hasExampleAudio(slug) {
-  if (!existsSync(audioDir)) return false
-  if (existsSync(join(audioDir, 'w', `${slug}_0.mp3`))) return true
-  if (existsSync(join(audioDir, 'e2', `${slug}_0.mp3`))) return true
-  if (existsSync(join(audioDir, 'e', `${slug}.mp3`))) return true
-  return false
+  return Boolean(exampleAudioPath(slug))
 }
 
 const totals = { entries: pool.entries.length, wordAudio: 0, exampleAudio: 0, image: 0 }
@@ -95,13 +106,25 @@ const copiedImages = []
 for (const entry of pool.entries ?? []) {
   const slug = entry.slug
   if (!slug) continue
-  if (existsSync(join(audioDir, 'w', `${slug}.mp3`))) totals.wordAudio += 1
+  const wordAudio = existsSync(join(audioDir, 'w', `${slug}.mp3`))
+  const exampleAudio = exampleAudioPath(slug)
+  const image = findImage(slug)
+  if (wordAudio || exampleAudio || image) {
+    mediaMap.push({
+      eid: entry.eid,
+      slug,
+      w: entry.w,
+      wordAudio: wordAudio ? `/content/audio/w/${slug}.mp3` : undefined,
+      exampleAudio,
+      image: image ? `/content/images/w/${slug}.${image.ext}` : undefined,
+    })
+  }
+  if (wordAudio) totals.wordAudio += 1
   else if (missingSamples.wordAudio.length < 20) missingSamples.wordAudio.push(slug)
 
-  if (hasExampleAudio(slug)) totals.exampleAudio += 1
+  if (exampleAudio) totals.exampleAudio += 1
   else if (missingSamples.exampleAudio.length < 20) missingSamples.exampleAudio.push(slug)
 
-  const image = findImage(slug)
   if (image) {
     totals.image += 1
     if (copyImages) {
@@ -177,6 +200,12 @@ const report = {
 }
 mkdirSync(dirname(resolve(root, reportPath)), { recursive: true })
 writeFileSync(resolve(root, reportPath), JSON.stringify(report, null, 2) + '\n')
+mkdirSync(dirname(resolve(root, mapReportPath)), { recursive: true })
+writeFileSync(
+  resolve(root, mapReportPath),
+  JSON.stringify({ generatedAt: report.generatedAt, poolVer: pool.ver, entries: mediaMap }, null, 2) +
+    '\n',
+)
 console.log(
   JSON.stringify(
     {
