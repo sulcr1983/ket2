@@ -2,7 +2,7 @@
 
 > **地位**：MVP-1 的唯一执行任务板；不是产品/契约真源。任务范围、验收以 BLUEPRINT、PRODUCT、DECISIONS、docs/spec 为准。
 >
-> **当前**：2026-12-07；生产测试 **127/127**；下一项 **T-014（BLOCKED，等 Stitch 设计稿）**。
+> **当前**：2026-12-07；生产测试 **131/131**；下一项 **T-014（BLOCKED，等 Stitch 设计稿）**。
 
 ---
 
@@ -68,7 +68,7 @@
 
 | 状态 | 数量 | 任务 |
 |---|---:|---|
-| 已完成 | 17 | T-001～T-013、T-019～T-022 |
+| 已完成 | 18 | T-001～T-013、T-019～T-022、T-024 |
 | 待办 | 0 | — |
 | 阻塞 | 4 | T-014～T-017（等 Stitch 设计） |
 | 末位验收 | 1 | T-018（依赖 T-014～T-017） |
@@ -107,7 +107,7 @@
 - [x] **T-009 内容包更新/卸载/回滚** — DONE 2026-12-07
   - 证据：`services/content/update.ts` + install 快照；版本检测、暂存/立即切换、旧池快照回滚、失败保留旧版、卸载只删包记录且历史保留；99/99 测试；`npm run check` 通过。
 - [x] **T-010 朗读/讯飞服务** — DONE 2026-12-07
-  - 证据：`core/ise.ts` + `platform/ise.ts`（参考 V1 `speech.js` 与讯飞官方 WebAPI）+ `services/learning/reading.ts`；签名/推流/48195/无密钥降级、只写 `words/read`、不假造分数、不改 FSRS；10 项测试，总计 109/109，`npm run check` 通过。真实讯飞 smoke 本次**未跑**（无本机密钥/录音），沿用 ART-010 历史证据并标注未验证。
+  - 证据：`core/ise.ts` + `platform/ise.ts`（参考 V1 `speech.js` 与讯飞官方 WebAPI）+ `services/learning/reading.ts`；签名/推流/48195/无密钥降级、只写 `words/read`、不假造分数、不改 FSRS；10 项测试，总计 109/109，`npm run check` 通过。真实讯飞 smoke **已跑**：生产 `evaluateWord` 对 `available.wav` 得分 93（`tests/results/xunfei-ise-v3.json`，1.35s）。
 - [x] **T-011 音频与词音预取** — DONE 2026-12-07
   - 证据：`platform/cache.ts` + `services/audio/word-audio.ts`；V1 兼容 `w/<slug>.mp3`、Cache Storage 可重建、缺失/失败/离线三态、预取不做引用计数、不写学习数据；4 项测试，总计 113/113，`npm run check` 通过。真实音频文件未进仓库，真实播放**未验证**。
 - [x] **T-022 词汇表/错题本/收藏聚合服务** — DONE 2026-12-07
@@ -116,6 +116,8 @@
   - 证据：`services/backup.ts` + `core/pet-replay.ts`；白名单导出、导入前自动快照、合并（cards 较新/日志并集/设置导入方/宠物事件重放）与完整替换、schema 过新拒绝；6 项测试，总计 124/124，`npm run check` 通过。
 - [x] **T-013 最小统计** — DONE 2026-12-07
   - 证据：`services/stats.ts`；今日新词/复习/正确率以 review 事实为准（ts 索引）、连签取 pet.dayStreak、drill/browse 不计入、不用时估算；3 项测试，总计 127/127，`npm run check` 通过。
+- [x] **T-024 任务内增减额度** — DONE 2026-12-07
+  - 证据：`services/learning/quota.ts` + `core/session.ts` exclude；改大按序补词、改小只移除未练、已学不回收、跳词不回流；服务级全链路测试 2 项；总计 131/131，`npm run check` 通过。
 
 ---
 
@@ -161,7 +163,7 @@
 - [ ] **T-017 PWA/离线/响应式整合** — BLOCKED · P0 · M · L4/L9
   - 阻塞原因：等待 UI 页面。
   - 依赖：T-014～T-016、T-021。
-  - 依据：PRODUCT §3.6；`10-UI与验收.md` §4
+  - 依据：PRODUCT §3.6；`10-UI与验收.md` §4；PWA 调研：vite-plugin-pwa 2.0.0 / Workbox 7.4.1（peer 支持 Vite 8）
   - 交付：离线壳、更新提示、存储页、三档布局、低性能降动效、字体大模式。
   - 验收：离线可用；三档无溢出；0 console error；PWA 更新不打断学习。
   - 证据：待补（阻塞中）。

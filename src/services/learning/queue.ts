@@ -33,6 +33,7 @@ export interface SessionPlan {
 export interface NewSessionOptions {
   partId?: string
   now?: number
+  excludeEids?: Iterable<string>
 }
 
 export interface ReviewSessionOptions {
@@ -86,7 +87,11 @@ export async function buildNewSessionPlan(
   const now = options.now ?? Date.now()
   const cards = await loadPackCards(db, packId)
   const remaining = await remainingNewQuota(db, packId, settings.wordPerDay, now)
-  const words = buildNewQueue(pack, cards, { partId: options.partId, quota: remaining })
+  const words = buildNewQueue(pack, cards, {
+    partId: options.partId,
+    quota: remaining,
+    exclude: options.excludeEids,
+  })
   return {
     kind: 'new',
     pack,

@@ -16,6 +16,7 @@ export interface SessionCard {
 export interface NewQueueOptions {
   partId?: string
   quota: number
+  exclude?: Iterable<string>
 }
 
 export interface ReviewQueueOptions {
@@ -57,7 +58,11 @@ export function buildNewQueue(
 ): PackWord[] {
   const words = options.partId ? wordsForPart(pack, options.partId) : pack.words
   const byKey = new Map([...cards].map((card) => [card.key, card]))
-  const fresh = words.filter((word) => isNewWord(byKey.get(cardKeyFor(pack.packId, word))))
+  const excluded = new Set(options.exclude ?? [])
+  const fresh = words.filter(
+    (word) =>
+      !excluded.has(word.eid) && isNewWord(byKey.get(cardKeyFor(pack.packId, word))),
+  )
   if (!Number.isFinite(options.quota)) return fresh
   return fresh.slice(0, Math.max(0, Math.floor(options.quota)))
 }
