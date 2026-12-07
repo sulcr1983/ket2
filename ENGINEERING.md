@@ -1,7 +1,8 @@
 # 小S英语 V3 · 工程与运行（活跃）
 
-> **地位**：技术栈、测试、门禁、部署与 Git 的当前真源；详细历史验证见 `docs/archive/技术验证报告.md` 等。
-> **决策**：D-041/D-043/D-056/D-063/D-064/D-066。
+> **地位**：工程入口与当前状态真源；实现 BLUEPRINT 与 D-070～D-078。Git/测试/门禁/发布细则以 `docs/spec/11-工程运行规范.md` 为准。
+>
+> **决策**：D-041/D-043/D-056/D-063/D-064/D-066/D-070/D-072/D-074/D-075/D-076/D-077/D-078/D-079。
 
 ---
 
@@ -9,23 +10,53 @@
 
 - Vue 3 + Vite + Tailwind CSS 4 + Nuxt UI 4（纯 Vite 插件 `@nuxt/ui/vite`）；hash 路由。
 - IndexedDB `xiaos3`；Cache Storage；PWA（离线壳/更新提示）。
-- Cloudflare Pages + 1 Worker（S5）+ R2 内容/备份桶；服务端只存密文，不计算 FSRS/不判分。
+- Cloudflare Pages + 1 Worker（L7/S5）+ R2 内容/备份桶；服务端只存/转发，不计算 FSRS/不判分。
+- 同步为普通云存储、不做端到端加密（D-074）；产品文案不得宣称 E2E。
 - 不用 Pinia、图表库、CRDT；页面不直写 IDB/FSRS/Cache。
 
 **实际锁定版本**：Vue `3.5.47`、Vite `8.4.1`、`@vitejs/plugin-vue` `6.1.1`、Tailwind CSS `4.3.5`、`@tailwindcss/vite` `4.3.5`、Nuxt UI `4.13.1`、Vue Router `5.6.1`、TypeScript `5.9.3`、Vitest `5.1.2`、ts-fsrs `5.4.2`。TypeScript 7 与 vue-tsc 3.4 不兼容，暂锁 5.9。
 
-**S3 目录（六层，D-065/D-067/D-069）**：`src/{shell,ui,modules,services,platform,kernel}`；`src/core` 是共享纯函数模块，不是第 7 层；`core` 可 import `kernel` 和纯第三方库（当前 `ts-fsrs`），`services`/`modules` 可 import `core`，`core` 不碰 platform/DOM/IDB。模块 = 1 目录 + 1 行常量注册；不建插件/生命周期。
+**目录（六层 + core，D-065/D-067/D-069/D-075）**：`src/{shell,ui,modules,services,platform,kernel}`；`src/core` 是共享纯函数模块，不是第 7 层；`core` 可 import `kernel` 和纯第三方库（当前 `ts-fsrs`），`services`/`modules` 可 import `core`，`core` 不碰 platform/DOM/IDB。模块 = 1 目录 + 1 行常量注册；不建插件/生命周期。不新增 stores/database/sync 顶层。
 
 ---
 
-## 2. 命令与环境
+## 2. 文档与仓库结构
+
+```text
+README.md            入口
+AGENTS.md            AI 编程基准（原则/硬约束/治理）
+BLUEPRINT.md         总蓝图
+PRODUCT.md           产品/验收
+DECISIONS.md         决策入口（D-001～D-079）
+DESIGN.md            架构/数据契约
+ENGINEERING.md       本文件：工程入口
+docs/spec/           00-目录约定 / 01-背词 … 10-UI与验收 / 11-工程运行 / 12-前端UI设计 / 13-AI上下文与规则审计
+docs/layout.manifest.json  目录检查机器规则
+scripts/check-layout.mjs   npm run check:layout
+docs/archive/        只读历史
+content/             源素材/转换/注册表
+tests/               参考模型/夹具/结果
+src/                 生产代码
+```
+
+- 根活跃文档 + BLUEPRINT + `docs/spec/` 分册；归档只读。
+- AI 编程先读 `AGENTS.md`；规则/上下文审计按 `docs/spec/13-AI上下文与规则审计.md`（按需加载）。
+- 新需求先追加 D-xxx；冲突按 README → BLUEPRINT → PRODUCT → DECISIONS → DESIGN → ENGINEERING → docs/spec。
+- 目录/产出物规则见 `docs/spec/00-目录与产出物约定.md`；`npm run check:layout` 必过。
+
+---
+
+## 3. 命令与环境
 
 ```bash
 npm install
 npm run dev
 NODE_OPTIONS= npm run build          # 本机必须清空 NODE_OPTIONS
 npm run typecheck
-npm test                             # 生产测试（当前 5/5）
+npm test                             # 生产测试（当前 49/49）
+npm run check:layout                 # 目录/命名/白名单/脚本标记检查
+npm run check                        # layout + typecheck + test
+
 cd tests && npm test                 # S2.1 参考基线 83: 82 pass / 1 skip / 0 fail
 cd tests && node scripts/real-pool-smoke.mjs
 KET_V1_POOL=content/source/pool/lex/2026.12.5.json node content/scripts/convert-v1-pool.mjs
@@ -39,98 +70,60 @@ KET_V1_ROOT=/path/to/ket node tests/scripts/generate-fsrs-fixture.mjs
 
 ---
 
-## 3. 测试
+## 4. 测试入口
 
-### 3.1 当前（S2/S2.1 参考模型）
-
-- `tests/helpers/` 是参考实现，不是生产代码；83 项通过证明参考模型自洽与 V1 行为对齐。
-- 覆盖：FSRS 9、IDB 7、多标签 3（1 skip）、池 12、迁移 7、同步 15、备份 9、契约 7、内容所有权 2、宠物 7、额度 2、转换 3。
-- 结果：`tests/results/summary.json`、`all-tests.txt`；skip 不计 pass。
-- 真实证据：fake-indexeddb 真实池冒烟；Chrome 156 IDB/锁/缓存；讯飞 word 4.640765。
-
-### 3.2 S3 起（D-066）
-
-- 纯逻辑写 `src/core`，测试直接 import 生产代码；`tests/helpers` 冻结为 oracle，生产测试绿后归档。
-- `tests/fixtures/fsrs/expected-cards.json` 是**冻结**的 FSRS 期望值真源；生成脚本只在决策变更/FSRS 版本升级时手动运行；测试只读 fixture，不重新生成（D-067）。
-- 测试层：core 单元 → data 集成（fake-IDB）→ E2E（Playwright 系统 Chrome）。
-- 失败不允许删除/跳过；未运行必须标注；skip/unrun 不算通过。
-
-### 3.3 当前生产骨架证据
-
-- `src/core/fsrs.test.ts`：3 项，直接 import `src/core/fsrs.ts`；V1 oracle 13 步 + 真实样本 Good/Again 全部匹配。
-- `src/platform/idb.test.ts`：2 项，直接 import `src/platform/idb.ts`；10 个店/index 创建与 put/get/count 通过。
-- `src/services/content/install.test.ts`：5 项真实 `ket-core` + 24,079 池安装、manifest SHA、重复安装、缺 eid 拒绝、安装中断回滚。
-- `src/services/learning/answer.test.ts`：3 项首答 card/review 同事务、重复 opId 幂等、关闭/重开 DB 恢复。
-- `npm test`：**13/13**；`npm run typecheck` 通过；`NODE_OPTIONS= npm run build` 通过。
-- Chrome 156 系统浏览器：真实安装 24,079 条池 + `ket-core` 82 词；答 `available` 后 cards=1/reviews=1；刷新恢复同卡；0 console error；截图在 `tests/results/s3-2-*.png`，证据在 `tests/results/s3-2-browser.json`。
-- 这不是 MVP 验收；只是 S3-2 第一条纵切。
+- 生产测试：`src/**/*.test.ts` 直接 import 生产代码；当前 49/49。
+- 参考模型：`cd tests && npm test`，83/82/1；`tests/helpers` 冻结为 oracle（D-066）。
+- FSRS 期望值：`tests/fixtures/fsrs/expected-cards.json` 只读；生成脚本只在决策/版本变更时运行（D-067）。
+- 测试层、夹具清单、未运行项、证据规则：见 `docs/spec/11-工程运行规范.md` §2。
 
 ---
 
-## 4. 门禁
+## 5. 门禁入口
 
-### 4.1 自动 4 条（D-066）
-
-1. build + test 通过。
-2. 依赖方向（ESLint `no-restricted-imports` 或脚本）：core 可 import kernel/纯第三方库；core 不 import platform/services/modules/ui/shell；模块间不 import（D-067/D-069）。
-3. 密钥扫描：`.env`/token/私钥不进入 tracked 文件。
-4. 备份白名单测试：secrets/deviceId/媒体/池/录音/backups 不导出。
-
-### 4.2 人工/发布
-
-- 决策编号、模块注册、事件命名空间、键形状、数据所有权、事务边界、单池/SHA、测试口径按归档门禁清单人工核对；**S3 新增门禁在本文件追加一节**，不依赖归档更新（D-067）；不再宣称全自动。
-- 发布前：全量测试、真实池 SHA/gzip、真实浏览器冒烟、备份/恢复、回滚目标、`.env` 未泄露。
+- 自动 4 条（D-066）：build+test；依赖方向；密钥扫描；备份白名单。
+- 目录门禁：`npm run check:layout`（顶层白名单、命名、front matter、脚本标记、生成物/密钥）。
+- 人工/发布：G-01～G-12、开工/阶段/发布门禁见 `docs/spec/11-工程运行规范.md` §3。
+- 未验证项不得写成已验证；skip/unrun 不计 pass。
 
 ---
 
-## 5. 内容发布与 Cloudflare
+## 6. 内容发布与 Cloudflare
 
 | 资源 | 当前 |
 |---|---|
 | Pages | `ket2`（未部署） |
 | R2 内容 | `ket2-cloud-packs` |
 | R2 备份 | `ket2-cloud-backup` |
-| Worker | `ket2-cloud`（计划，S5；未创建/部署） |
+| Worker | `ket2-cloud`（计划，L7/S5；未创建/部署） |
 | 域名 | Worker 计划 `ket2-cloud.tizifree.ccwu.cc` |
 
-- 池发布：不可变版本 + manifest + SHA；客户端先验整文件 SHA 再解析；单当前池。
+- 池发布：不可变版本 + manifest + SHA；客户端先验整文件 SHA 再解析；单当前池 + 快照回滚。
 - 内容版本不可原地改；改内容升版本。
 - 不触碰 V1 `ket`/`ket-cloud` 资源；V1 `.env` 不打印/不导出。
 - 应用/Worker 未部署，不创建空部署。
+- 发布/回滚细则见 `docs/spec/11-工程运行规范.md` §4。
 
 ---
 
-## 6. Git 与仓库
+## 7. Git 与部署
 
-- 私有 `sulcr1983/ket2`，`main` 跟踪 `origin/main`；分支 `feat/fix/docs/test/chore/<主题>`。
-- 提交 `type(scope): 一句话`；一个提交一件事；禁止 `git add -A` 与 force push 已发布历史。
-- `.env`/`.env.*`（`.env.example` 除外）、`node_modules`、构建/缓存、`.wrangler*`、日志、`content/pool/`、`delivery/` 不进 Git。
-- `content/registry/identity-registry.json` 必须入库并额外备份；`tests/results` 作为证据保留。
-- `content/source/pool/lex/2026.12.5.json` 11.2MB 为复现必需，作为 5MB 规则的明确例外入库；`content/source/packs-v1/` 约 54.7MB、`content/source/teach/` 约 4.6MB 为课程素材，随私有库归档；`content/source/audio/` 295MB 只本地保留，不进 Git（D-068）。
-- 真实夹具（`tests/fixtures/v1-idb/`、`available.wav`）仅私有，不公开/不脱敏不得外发（D-062）。
-- 不复制 V1/V2 运行时代码；`ket` 只读。
+- 私有 `sulcr1983/ket2`；分支 `feat/fix/docs/test/chore/<主题>`；提交 `type(scope): 一句话`；禁止 `git add -A` 与 force push 已发布历史。
+- `.env`/密钥/依赖/构建产物/大生成物/`delivery/` 不进 Git；注册表必须入库并额外备份。
+- 发布前测试快照、池 SHA、真实池冒烟、回滚目标；第一次真实部署前需用户明确授权。
+- Git/发布/回滚细则见 `docs/spec/11-工程运行规范.md` §1/§4。
 
 ---
 
-## 7. 部署/回滚（未执行）
-
-1. 发布前测试快照存 `tests/results/release-<版本>-<日期>/`。
-2. 内容池/PWA 静态资源按版本发布；旧版本保留回滚入口。
-3. Cloudflare 只用 `ket2` 资源；V1 资源不动。
-4. 恢复/回滚目标明确；失败不删除本地数据。
-5. 第一次真实部署前需用户明确授权；当前仅空资源。
-
----
-
-## 8. 当前阶段与时间盒（D-064 B）
+## 8. 当前阶段与时间盒（D-064 B / D-070）
 
 | 日期 | 目标 |
 |---|---|
-| 2026-12-13 | 文档压缩、`src` 骨架、core 测试、4 条自动门禁、首条纵切 |
-| 2026-12-20 | 全量 MVP-1（全部 phase1 功能）在真实浏览器可用（**目标，非承诺**；未达按 D-064 调日期，不砍功能） |
-| S5 | 云同步（交替设备）；MVP 用导出/导入换机 |
+| 2026-12-13 | 文档压缩/总蓝图、`src` 骨架、core 测试、4 条自动门禁、首条纵切（已完成/持续） |
+| 2026-12-20 | 全量 MVP-1（内容包优先/Part、任务内增减、全量结果页 + phase1 全部功能）在真实浏览器可用（**目标，非承诺**；范围扩大，未达按 D-064 调日期，不砍功能） |
+| L7/S5 | 云同步（普通云存储，D-074）；MVP 用导出/导入换机 |
 
-**当前**：文档已压缩；S3-2 第一条真实纵切已完成；生产测试 13/13，S2.1 参考测试 83/82/1；其余 MVP 功能未接入；应用/Worker 未部署。
+**当前**：S3-2 第一条真实纵切已完成；S3-3 核心契约已完成；S3-4A 底座服务已完成；生产测试 49/49，S2.1 参考测试 83/82/1；MVP-1 UI 设计文档已产出，待 Stitch 设计；生产 UI 未接入；应用/Worker 未部署。
 
 ---
 
@@ -139,4 +132,24 @@ KET_V1_ROOT=/path/to/ket node tests/scripts/generate-fsrs-fixture.mjs
 - **数据**：真实 `ket-core` 82 词 → V3 pack `ket-core@2026.12.6.1`，引用 V3 池 `2026.12.5.1` 的稳定 eid；池 24,079 条。
 - **接口**：`services/content/install`（manifest/pack/池 SHA 校验、覆盖检查、单事务、幂等、回滚）+ `services/learning/answer`（首答 card+review 同事务、opId 幂等）+ 识别 `en2zh` 页面。
 - **验收结果**：真实安装 cards=0；答一题 cards=1/reviews=1；刷新后同一卡状态恢复；Chrome 412/768/1024 无横向溢出、0 console error。
-- **未包含**：导出/导入、其他练习模式、错词/结算、朗读、拼写、真机。下一条练习模式再扩展。
+- **未包含**：内容包优先/Part UI、导出/导入、其他练习模式、drill、错词/结算、结果页、朗读、拼写、真机。下一条练习模式再扩展。
+
+## 10. 核心契约（S3-3，已完成）
+
+- **Pack**：`schemaVersion` 可选正整数；`parts[]` 可选；有 parts 时每个词必须有有效 `partId`，无 parts 时词不得带 `partId`；`partId` 形状 `^[a-z][a-z0-9-]{0,39}$`；pack/manifest `schemaVersion` 默认 1 且必须一致。
+- **Part 进度**：`src/core/part.ts` 计算 part 词表/进度/完成；`services/learning/session.ts` 在 new 会话完成时写 `meta.partProgress:<packId>`（`{doneAt?, lastAt}`）。
+- **会话**：`src/core/session.ts` 提供 new（仅新词、按 Part/词表、日额度）、review（仅到期、due 排序、软上限+more）、drill、browse；`new/review` 才评分/结算。
+- **跳过**：`src/core/rules.ts` + `services/learning/skip.ts`；无确认、不评 FSRS、不计额度、强制入错词本、本任务不再出现；opId 幂等。
+- **纠错**：拼写错误累计、5 入、连对 2 出、连错 4 显示答案；均为核心纯函数。
+- **结果**：`src/core/result.ts` 汇总完成/正确/跳过/真实用时/薄弱词；跳过不进薄弱词列表。
+- **测试**：S3-3 提交时 37/37；含底座服务后总计 49/49；新增 pack/part/session/rules/result/skip/session-service 用例；未接入 UI。
+- **未包含**：内容包优先/Part 页面、真实 spelling/read 服务、结果页/奖励页、导出/导入、真机。
+
+## 11. 底座服务与 UI 设计输入（S3-4A，已完成）
+
+- **内容目录**：`services/content/catalog.ts`：内容包列表、详情、Part 进度、整体进度、`partProgress` 读取。
+- **学习设置**：`services/settings.ts`：`wordPerDay/revLimit/stepOrder/spellMode/autoSpeak/fontSize/currentPackId` 读取/更新/校验。
+- **会话装配**：`services/learning/queue.ts`：new（日额度+Part）、review（due+软上限）、drill、browse 的队列计划与条目装配。
+- **宠物只读**：`services/pet/read.ts`：宠物状态与开关读取；不结算。
+- **UI 设计输入**：`docs/spec/12-前端UI设计.md`（D-078）；生产 UI 待 Stitch 方案确认后实现。
+- **测试**：含底座服务总计 49/49；未改任何页面。

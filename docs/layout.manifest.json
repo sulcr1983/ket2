@@ -1,0 +1,111 @@
+{
+  "version": 1,
+  "rootFiles": [
+    "README.md",
+    "AGENTS.md",
+    "BLUEPRINT.md",
+    "PRODUCT.md",
+    "DECISIONS.md",
+    "DESIGN.md",
+    "ENGINEERING.md",
+    ".editorconfig",
+    ".env.example",
+    ".gitattributes",
+    ".gitignore",
+    "index.html",
+    "package.json",
+    "package-lock.json",
+    "tsconfig.json",
+    "vite.config.ts",
+    "vitest.config.ts"
+  ],
+  "rootDirs": [
+    "src",
+    "tests",
+    "docs",
+    "content",
+    "assets",
+    "public",
+    "cloudflare",
+    "scripts"
+  ],
+  "allow": [
+    "^(README|AGENTS|BLUEPRINT|PRODUCT|DECISIONS|DESIGN|ENGINEERING)\\.md$",
+    "^\\.(editorconfig|env\\.example|gitattributes|gitignore)$",
+    "^(index\\.html|package(-lock)?\\.json|tsconfig\\.json|vite\\.config\\.ts|vitest\\.config\\.ts)$",
+    "^docs/spec/\\d{2}-.+\\.md$",
+    "^docs/layout\\.manifest\\.json$",
+    "^docs/archive/.+\\.md$",
+    "^docs/assets/.+\\.(svg|png|jpg|jpeg|webp)$",
+    "^src/.+\\.(ts|vue|css)$",
+    "^tests/.+\\.(mjs|json|wav|png|jpg|jpeg|html|txt|xml|md)$",
+    "^content/README\\.md$",
+    "^content/(registry|reports|scripts|source)/.+$",
+    "^assets/.+$",
+    "^public/.+$",
+    "^cloudflare/README\\.md$",
+    "^scripts/.+\\.mjs$"
+  ],
+  "forbidden": [
+    "^(\\.env(?!\\.example$)|\\.dev\\.vars)",
+    "(^|/)node_modules/",
+    "^dist/",
+    "^delivery/",
+    "^content/pool/",
+    "^public/content/pool/",
+    "^tests/node_modules/",
+    "^(auto-imports|components)\\.d\\.ts$",
+    "\\.(pem|key|pfx|p12)$",
+    "(^|/)secrets\\.json$"
+  ],
+  "required": [
+    "README.md",
+    "AGENTS.md",
+    "BLUEPRINT.md",
+    "PRODUCT.md",
+    "DECISIONS.md",
+    "DESIGN.md",
+    "ENGINEERING.md",
+    "docs/spec/00-目录与产出物约定.md",
+    "docs/spec/01-背词.md",
+    "docs/spec/02-真题.md",
+    "docs/spec/03-口语.md",
+    "docs/spec/04-阅读.md",
+    "docs/spec/05-词汇与错题.md",
+    "docs/spec/06-内容包与Part.md",
+    "docs/spec/07-数据与FSRS.md",
+    "docs/spec/08-同步与备份.md",
+    "docs/spec/09-统计与奖励.md",
+    "docs/spec/10-UI与验收.md",
+    "docs/spec/11-工程运行规范.md",
+    "docs/spec/12-前端UI设计.md",
+    "docs/spec/13-AI上下文与规则审计.md"
+  ],
+  "activeDocs": [
+    "README.md",
+    "BLUEPRINT.md",
+    "PRODUCT.md",
+    "DECISIONS.md",
+    "DESIGN.md",
+    "ENGINEERING.md"
+  ],
+  "activeDocMarker": "地位",
+  "specIndexFiles": [
+    "README.md",
+    "BLUEPRINT.md",
+    "docs/spec/00-目录与产出物约定.md"
+  ],
+  "scriptMarkerDirs": [
+    "content/scripts",
+    "tests/scripts",
+    "tests/browser"
+  ],
+  "scriptMarkers": [
+    "ONE-OFF",
+    "RECURRING"
+  ],
+  "generatedRootWarnings": [
+    "auto-imports.d.ts",
+    "components.d.ts"
+  ]
+}
