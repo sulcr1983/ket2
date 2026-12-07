@@ -68,7 +68,7 @@
 
 | 状态 | 数量 | 任务 |
 |---|---:|---|
-| 已完成 | 34 | T-001～T-013、T-019～T-022、T-024～T-040 |
+| 已完成 | 35 | T-001～T-013、T-019～T-022、T-024～T-041 |
 | 待办 | 0 | — |
 | 阻塞 | 4 | T-014～T-017（等 Stitch 设计） |
 | 末位验收 | 1 | T-018（依赖 T-014～T-017） |
@@ -149,7 +149,9 @@
 - [x] **T-039 开源词图补全（OpenMoji）** — DONE 2026-12-07
   - 证据：`enrich-word-images.mjs`；OpenMoji（CC BY-SA 4.0）精确匹配补 512 张、头词匹配补 275 张；歧义标签未采用；来源声明 `content/source/NOTICE-OpenMoji.md`；报告 `content/reports/openmoji-images-2026.12.7.json`。
 - [x] **T-040 词图扩展与逐词映射** — DONE 2026-12-07
-  - 证据：Mulberry（CC BY-SA 4.0）精确 661 + 变体 364；ARASAAC（CC BY-NC-SA 4.0，家庭自用）部分补量约 574（缓存 668 词可续）；加原生 240、OpenMoji 787，总词图 **2,626**；逐词映射 `content/reports/word-media-map-2026.12.7.json`（4,514 词有媒体）；教学层覆盖 KET 80.7%、YLE 76–87%、PET 54.8%；来源声明 `NOTICE-Mulberry/ARASAAC`；报告 `media-assets-audit-2026.12.7.json`。
+  - 证据：Mulberry（CC BY-SA 4.0）精确 661 + 变体 364；ARASAAC（CC BY-NC-SA 4.0，家庭自用）部分补量约 574（缓存 668 词可续）；加原生 240、OpenMoji 787，扩展后 2,626（质检前）；经 T-041 清理后最终 **2,477**；逐词映射 `content/reports/word-media-map-2026.12.7.json`（4,498 词有媒体）；最终 KET 73.3%、ket-core 81.7%、YLE 84.4%、PET 51.4%；来源声明 `NOTICE-Mulberry/ARASAAC`；报告 `media-assets-audit-2026.12.7.json`。
+- [x] **T-041 词图错图审查与黑名单** — DONE 2026-12-07
+  - 证据：逐张复核原生 240 + Mulberry 变体 364；ARASAAC 按缓存精确关键词复核 574；移除 153 张（原生 1、Mulberry 变体 30、ARASAAC 无精确关键词兜底 122）；黑名单 `content/source/image-blacklist.json`；审计/补图脚本已接入（ARASAAC 后续只收精确关键词）；报告 `content/reports/image-quality-audit-2026.12.7.json`。
 
 ---
 
