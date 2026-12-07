@@ -1,0 +1,51 @@
+import { get } from '@/platform/idb'
+
+export interface MediaEntry {
+  image?: string
+  wordAudio?: string
+  exampleAudio?: string
+}
+
+export interface MediaIndex {
+  schemaVersion?: number
+  poolVer?: string
+  entries?: Record<string, MediaEntry>
+}
+
+export interface WordMedia {
+  slug: string
+  image?: string
+  wordAudio?: string
+  exampleAudio?: string
+}
+
+export type MediaIndexLoader = () => Promise<MediaIndex | undefined>
+
+let cached: Promise<MediaIndex | undefined> | null = null
+
+export function loadMediaIndexFromPublic(): Promise<MediaIndex | undefined> {
+  cached ??= fetch('/content/media-index.json')
+    .then((response) => (response.ok ? (response.json() as Promise<MediaIndex>) : undefined))
+    .catch(() => undefined)
+  return cached
+}
+
+export function createWordMediaResolver(loadIndex: MediaIndexLoader = loadMediaIndexFromPublic) {
+  return async function getWordMedia(
+    db: IDBDatabase,
+    eid: string,
+  ): Promise<WordMedia | null> {
+    const entry = await get<{ slug?: string }>(db, 'entries', eid)
+    if (!entry?.slug) return null
+    const index = await loadIndex().catch(() => undefined)
+    const media = index?.entries?.[entry.slug]
+    return {
+      slug: entry.slug,
+      image: media?.image,
+      wordAudio: media?.wordAudio ?? (index ? undefined : `/content/audio/w/${entry.slug}.mp3`),
+      exampleAudio: media?.exampleAudio,
+    }
+  }
+}
+
+export const getWordMedia = createWordMediaResolver()
