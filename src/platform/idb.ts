@@ -129,6 +129,18 @@ export async function count(db: IDBDatabase, storeName: StoreName): Promise<numb
   return result
 }
 
+export async function getAll<T>(
+  db: IDBDatabase,
+  storeName: StoreName,
+  query?: IDBValidKey | IDBKeyRange | null,
+): Promise<T[]> {
+  const tx = db.transaction(storeName, 'readonly')
+  const done = txDone(tx)
+  const result = await request(tx.objectStore(storeName).getAll(query) as IDBRequest<T[]>)
+  await done
+  return result
+}
+
 export function closeDatabase(db: IDBDatabase): void {
   db.close()
 }
