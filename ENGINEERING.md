@@ -2,7 +2,7 @@
 
 > **地位**：工程入口与当前状态真源；实现 BLUEPRINT 与 D-070～D-078。Git/测试/门禁/发布细则以 `docs/spec/11-工程运行规范.md` 为准。
 >
-> **决策**：D-041/D-043/D-056/D-063/D-064/D-066/D-070/D-072/D-074/D-075/D-076/D-077/D-078/D-079。
+> **决策**：D-041/D-043/D-056/D-063/D-064/D-066/D-070/D-072/D-074/D-075/D-076/D-077/D-078/D-079/D-080。
 
 ---
 
@@ -27,7 +27,7 @@ README.md            入口
 AGENTS.md            AI 编程基准（原则/硬约束/治理）
 BLUEPRINT.md         总蓝图
 PRODUCT.md           产品/验收
-DECISIONS.md         决策入口（D-001～D-079）
+DECISIONS.md         决策入口（D-001～D-080）
 DESIGN.md            架构/数据契约
 ENGINEERING.md       本文件：工程入口
 docs/spec/           00-目录约定 / 01-背词 … 10-UI与验收 / 11-工程运行 / 12-前端UI设计 / 13-AI上下文与规则审计
@@ -41,7 +41,7 @@ src/                 生产代码
 
 - 根活跃文档 + BLUEPRINT + `docs/spec/` 分册；归档只读。
 - AI 编程先读 `AGENTS.md`；规则/上下文审计按 `docs/spec/13-AI上下文与规则审计.md`（按需加载）。
-- 新需求先追加 D-xxx；冲突按 README → BLUEPRINT → PRODUCT → DECISIONS → DESIGN → ENGINEERING → docs/spec。
+- 新需求先追加 D-xxx；**文档冲突优先级（唯一真源，D-080）**：README → BLUEPRINT → PRODUCT → DECISIONS → DESIGN → ENGINEERING → docs/spec；仍冲突则停止施工，先补决策。其他文档只引用本条，不复制全链。
 - 目录/产出物规则见 `docs/spec/00-目录与产出物约定.md`；`npm run check:layout` 必过。
 
 ---
@@ -81,8 +81,9 @@ KET_V1_ROOT=/path/to/ket node tests/scripts/generate-fsrs-fixture.mjs
 
 ## 5. 门禁入口
 
-- 自动 4 条（D-066）：build+test；依赖方向；密钥扫描；备份白名单。
-- 目录门禁：`npm run check:layout`（顶层白名单、命名、front matter、脚本标记、生成物/密钥）。
+- 自动门禁（D-066，表述经 D-080 修正）：`npm run check` = 目录检查 + typecheck + 生产测试；目录检查含顶层白名单、命名、front matter、脚本标记、密钥文件/生成物/备份工件禁止路径。
+- 依赖方向：**人工门禁 G-02，未自动化**；不得写成自动门禁。
+- 备份白名单：行为级（secrets/deviceId/媒体/池/录音不导出）由参考模型 `tests/backup.test.mjs` 与人工 G-09 覆盖，不在 `npm run check` 内。
 - 人工/发布：G-01～G-12、开工/阶段/发布门禁见 `docs/spec/11-工程运行规范.md` §3。
 - 未验证项不得写成已验证；skip/unrun 不计 pass。
 
