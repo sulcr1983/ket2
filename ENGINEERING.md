@@ -125,7 +125,7 @@ KET_V1_ROOT=/path/to/ket node tests/scripts/generate-fsrs-fixture.mjs
 | 2026-12-20 | 全量 MVP-1（内容包优先/Part、任务内增减、全量结果页 + phase1 全部功能）在真实浏览器可用（**目标，非承诺**；范围扩大，未达按 D-064 调日期，不砍功能） |
 | L7/S5 | 云同步（普通云存储，D-074）；MVP 用导出/导入换机 |
 
-**当前**：S3-2 第一条真实纵切已完成；S3-3 核心契约已完成；S3-4A 底座服务已完成；S3-4B 拼写服务已完成；S3-4C 会话续练已完成；S3-4D 结算/奖励服务已完成；S3-4E 识别变体已完成；S3-4F 关卡三层配置已完成；S3-5A 多 Part 内容包与首启套装已完成；S3-5B 内容包下载已完成；S3-5C 更新/卸载/回滚已完成；生产测试 99/99，S2.1 参考测试 83/82/1；MVP-1 UI 设计文档已产出，待 Stitch 设计；生产 UI 未接入；应用/Worker 未部署。
+**当前**：S3-2 第一条真实纵切已完成；S3-3 核心契约已完成；S3-4A 底座服务已完成；S3-4B 拼写服务已完成；S3-4C 会话续练已完成；S3-4D 结算/奖励服务已完成；S3-4E 识别变体已完成；S3-4F 关卡三层配置已完成；S3-4G 朗读评测已完成；S3-5A 多 Part 内容包与首启套装已完成；S3-5B 内容包下载已完成；S3-5C 更新/卸载/回滚已完成；生产测试 109/109，S2.1 参考测试 83/82/1；MVP-1 UI 设计文档已产出，待 Stitch 设计；生产 UI 未接入；应用/Worker 未部署。
 
 ---
 
@@ -210,3 +210,11 @@ KET_V1_ROOT=/path/to/ket node tests/scripts/generate-fsrs-fixture.mjs
 - **稍后切换**：`downloadPack({deferApply:true})` 把已验证包存 `pendingUpdate:<packId>`；`applyPendingUpdate`/`discardPendingUpdate` 处理。
 - **卸载**：`uninstallPack` 只删包记录并清理指向它的 currentPackId；entries/cards/reviews/events 保留，重装恢复。
 - **测试**：版本检测、切换+回滚、事务失败保留旧版、卸载保历史、暂存更新 5 项；生产测试总计 99/99；未接 UI。
+
+## 20. 朗读评测（S3-4G，已完成）
+
+- **参考**：V1 已跑通的 `ket/speech.js`（本地 HMAC 签名、`wss://ise-api.xfyun.cn/v2/open-ise`、1280B 分片推流、48195 处理）与讯飞 ISE 官方 WebAPI 文档；不自造协议。
+- **解析**：`src/core/ise.ts`：read_* 总分/准确度/流畅度/完整度/标准度 → 百分制；跳过 sil/fil 伪词；无 total_score 返回 null。
+- **评测**：`src/platform/ise.ts`：本地签名直连、WebSocket 推流、超时/断网/48195/无密钥/短音频均返回明确降级原因，不假造分数。
+- **落库**：`services/learning/reading.ts`：仅写 `events(words/read)`；不写 cards/reviews/FSRS，不落原始录音；opId 幂等。
+- **测试**：解析/协议 mock/服务 10 项；生产测试总计 109/109；真实讯飞 smoke 未跑（无本机密钥/录音），标未验证。
