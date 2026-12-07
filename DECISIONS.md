@@ -4,7 +4,7 @@
 
 > **冲突**：按 `ENGINEERING.md` §2 冲突优先级（D-080 单一真源）；归档只读，仅用于追溯。
 
-> **日期**：2026-12-07　**总数**：D-001～D-083。
+> **日期**：2026-12-07　**总数**：D-001～D-084。
 
 
 ---
@@ -422,6 +422,16 @@
   5. 后续升级插件或 Workbox 主版本需新决策。
 - **影响**：package.json/lock、vite.config.ts、`src/shell/pwa.ts`、main.ts、TASKS、ENGINEERING、BLUEPRINT、spec 10。
 - **关联**：D-041、D-064、D-080。
+
+#### D-084　设计工具本地输出目录 vibe_images/ 本地忽略
+- **状态**：已冻结（2026-12-07）
+- **来源**：Stitch 风格板/关键页稿在根目录 `vibe_images/` 持续生成，触发目录门禁；文件为用户设计输入，不得删除。
+- **决策内容**：
+  1. 允许根目录 `vibe_images/` 物理存在，仅作设计工具本地输出；Git 忽略，不作为真源/发布物。
+  2. layout 检查器放行该目录；spec 00 记录；选定方向后由用户/设计流程归档到 `assets/design-directions/`。
+  3. 不改变 D-076 根目录白名单原则：其他新根目录仍需 D-xxx。
+- **影响**：`docs/layout.manifest.json`、spec 00、`.gitignore`；不影响产品/代码。
+- **关联**：D-076、D-081。
 
 ---
 

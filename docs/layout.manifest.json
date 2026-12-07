@@ -28,7 +28,8 @@
     "assets",
     "public",
     "cloudflare",
-    "scripts"
+    "scripts",
+    "vibe_images"
   ],
   "allow": [
     "^(README|AGENTS|TASKS|BLUEPRINT|PRODUCT|DECISIONS|DESIGN|ENGINEERING)\\.md$",
@@ -43,6 +44,7 @@
     "^content/README\\.md$",
     "^content/(registry|reports|scripts|source)/.+$",
     "^assets/.+$",
+    "^vibe_images/.+$",
     "^public/.+$",
     "^cloudflare/README\\.md$",
     "^scripts/.+\\.mjs$"

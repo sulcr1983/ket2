@@ -16,7 +16,7 @@
 
 1. [BLUEPRINT.md](BLUEPRINT.md) — 总蓝图、长期路线、跨模块原则
 2. [PRODUCT.md](PRODUCT.md) — 产品范围、用户旅程、MVP-1 验收口径
-3. [DECISIONS.md](DECISIONS.md) — 唯一决策入口；D-001～D-083
+3. [DECISIONS.md](DECISIONS.md) — 唯一决策入口；D-001～D-084
 4. [DESIGN.md](DESIGN.md) — 架构、ID/存储、事务、同步、词池
 5. [ENGINEERING.md](ENGINEERING.md) — 技术栈、测试、门禁、部署、Git
 6. 本 README

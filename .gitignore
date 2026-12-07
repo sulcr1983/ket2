@@ -55,3 +55,6 @@ delivery/
 
 # ---- generated V3 word images (local playback/build; source stays in assets/legacy) ----
 public/content/images/
+
+# ---- design tool local output (D-084) ----
+vibe_images/
