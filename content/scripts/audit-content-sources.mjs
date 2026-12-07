@@ -26,7 +26,9 @@ const convertReport = readJson(arg('convert-report', 'content/reports/convert-20
 const reportPath = arg('report', 'content/reports/content-sources-audit-2026.12.7.json')
 
 const fallbackSlugs = new Set(
-  (convertReport.entriesWithNoSenses ?? []).map((entry) => entry.slug),
+  (pool.entries ?? [])
+    .filter((entry) => entry.senses?.[0]?.synthesized || entry.senses?.[0]?.synthesizedFrom)
+    .map((entry) => entry.slug),
 )
 const byKey = new Map()
 const bySlug = new Map()
@@ -265,7 +267,7 @@ const report = {
     v1StorePacks: '仅作源档案；词包 81、题目型 11，未发布到 V3',
     notes: [
       'V1 词包正文不是 V3 格式，发布前必须按 teach 或既有转换脚本重建成 eid 引用包',
-      'V2 teach 的 6 个包含少量回退义项（合计 64 词），发布前需人工复核',
+      '回退义项已在 pool-zh-clean 中补充中文结构（pos/kid/多义项），当前回退 0',
       'topOverlaps 中 Jaccard > 0.95 的包视为重复候选，保留一个即可',
     ],
   },

@@ -4,17 +4,17 @@
   "schemaVersion": 1,
   "name": "人教版小学英语-四年级下册",
   "count": 94,
-  "sha256": "f79e1ab0dbacaca9b372aa9d964345151e20efb5a46d1041a011e0ab8e604afa",
+  "sha256": "81e999d3255823d037d5ca8c5f165fbfbf4493091fc5339154e3069fcbfcdf38",
   "rawBytes": 3254,
   "path": "pack.json",
   "poolRef": {
     "ver": "2026.12.5.1",
-    "sha256": "67050a68b204a55a4b1825ecf4adadc550855e52e2dfa022f2439bd416e0cb91"
+    "sha256": "46a58111d2b7a1978ff5860d798857127f9b44286e2c93c70067d907a03f9335"
   },
   "pool": {
     "manifestPath": "/content/pool/2026.12.5.1.manifest.json",
     "path": "/content/pool/2026.12.5.1.json"
   },
   "source": "content/source/packs-v1/p/pep-xiaoxue-4-2/2026.11.1/pack.json",
-  "generatedAt": "2026-12-07T10:15:02.209Z"
+  "generatedAt": "2026-12-07T10:27:59.353Z"
 }

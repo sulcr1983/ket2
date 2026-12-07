@@ -4,17 +4,17 @@
   "schemaVersion": 1,
   "name": "人教版高中英语-选修8",
   "count": 420,
-  "sha256": "f18e8f4f6200144d667c5d94b372698243a123558133a66c5c0c759f7498d392",
+  "sha256": "ec65ad3c8e2777529e800cdd772656aa896dfcdf38429f7dc91c606c9911a38a",
   "rawBytes": 13998,
   "path": "pack.json",
   "poolRef": {
     "ver": "2026.12.5.1",
-    "sha256": "67050a68b204a55a4b1825ecf4adadc550855e52e2dfa022f2439bd416e0cb91"
+    "sha256": "46a58111d2b7a1978ff5860d798857127f9b44286e2c93c70067d907a03f9335"
   },
   "pool": {
     "manifestPath": "/content/pool/2026.12.5.1.manifest.json",
     "path": "/content/pool/2026.12.5.1.json"
   },
   "source": "content/source/packs-v1/p/pep-gaozhong-8/2026.10.1/pack.json",
-  "generatedAt": "2026-12-07T10:15:02.189Z"
+  "generatedAt": "2026-12-07T10:27:59.342Z"
 }

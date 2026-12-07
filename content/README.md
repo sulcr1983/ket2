@@ -44,3 +44,15 @@ KET_V1_POOL=content/source/pool/lex/2026.12.5.json node content/scripts/convert-
 - 这是 **S2.2 验证版转换**，用于证明身份稳定与结构可行；正式 S3 内容管线应在同一注册表上继续，不得另起随机 ID。
 - 转换输出未发布到 Cloudflare；S3 再走内容发布门禁。
 - 源池路径不写死：用 `--input=` 或 `KET_V1_POOL`；注册表须双备份，正式发布前归档源池 SHA（D-061）。
+
+---
+
+## 2. V3 内容清洗管线（2026-12-07）
+
+1. `convert-v1-pool.mjs`：V1 池 → V3 eid/sid 池（身份稳定，registry 必须存在）。
+2. `clean-pool-zh.mjs`：验证版池中文语义补全（pos/kid/多义项），修正 13 组重复展示词形；ECDICT 仅补中文多义项，不用英英释义。
+3. `build-ket-core-pack.mjs` / `build-multipart-pack.mjs` / `build-teach-packs.mjs` / `build-v1-packs.mjs`：生成纯 `eid/order` 引用包；教学内容一律来自池。
+4. `audit-content-sources.mjs` / `audit-media-assets.mjs` / `audit-v3-pool.mjs`：内容与媒体报告。
+5. `check-word-audio.mjs` / `enrich-word-images.mjs`：词音覆盖与 OpenMoji 精确匹配词图（媒体本地生成，不进 Git）。
+
+> 媒体来源与许可：ECDICT（MIT，仅中文）、OpenMoji（CC BY-SA 4.0，精确匹配），见 `content/source/NOTICE-*.md`。

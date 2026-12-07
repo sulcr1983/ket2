@@ -4,17 +4,17 @@
   "schemaVersion": 1,
   "name": "北师大版高中选修十",
   "count": 266,
-  "sha256": "77092bffb42537ec8ae343e7c2254f46eb094f3dfed8663f4f120fa9b8d53f50",
+  "sha256": "5153c4d50c95a9ded991de647b714972a3c94c5cf989822f19a32c9989b57b12",
   "rawBytes": 8917,
   "path": "pack.json",
   "poolRef": {
     "ver": "2026.12.5.1",
-    "sha256": "67050a68b204a55a4b1825ecf4adadc550855e52e2dfa022f2439bd416e0cb91"
+    "sha256": "46a58111d2b7a1978ff5860d798857127f9b44286e2c93c70067d907a03f9335"
   },
   "pool": {
     "manifestPath": "/content/pool/2026.12.5.1.manifest.json",
     "path": "/content/pool/2026.12.5.1.json"
   },
   "source": "content/source/packs-v1/p/beishigaozhong-10/2026.10.1/pack.json",
-  "generatedAt": "2026-12-07T10:15:01.593Z"
+  "generatedAt": "2026-12-07T10:27:58.796Z"
 }

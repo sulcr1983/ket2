@@ -1,0 +1,75 @@
+{
+  "poolVer": "2026.12.5.1",
+  "fallbackTotal": 12321,
+  "enrichedPos": 11049,
+  "enrichedKid": 12321,
+  "enrichedExample": 3,
+  "zhMoreFromEcdict": 3896,
+  "ecdictHits": 12031,
+  "fallbackStillSingle": 412,
+  "wFixed": [
+    {
+      "slug": "abit",
+      "w": "abit"
+    },
+    {
+      "slug": "alot",
+      "w": "alot"
+    },
+    {
+      "slug": "as_well_as",
+      "w": "as well as"
+    },
+    {
+      "slug": "big_bigger",
+      "w": "bigger（比较级）"
+    },
+    {
+      "slug": "centre_center",
+      "w": "centre / center"
+    },
+    {
+      "slug": "deep_deeper_deepest",
+      "w": "deeper / deepest"
+    },
+    {
+      "slug": "easy_easier_easiest",
+      "w": "easier / easiest"
+    },
+    {
+      "slug": "kilogramme_kg",
+      "w": "kg"
+    },
+    {
+      "slug": "kilometer_km",
+      "w": "km"
+    },
+    {
+      "slug": "make_made",
+      "w": "make / made"
+    },
+    {
+      "slug": "make_sure_that",
+      "w": "make sure that"
+    },
+    {
+      "slug": "sell_sold_sold",
+      "w": "sold"
+    },
+    {
+      "slug": "wide_wider_widest",
+      "w": "wider / widest"
+    }
+  ],
+  "warnings": [
+    {
+      "slug": "big_bigger",
+      "reason": "zh 与词形可能不匹配，需人工复核"
+    }
+  ],
+  "ecdictSource": "D:/test/_refs/ECDICT/ecdict.csv",
+  "duplicateWordGroupsRemaining": 0,
+  "poolSha256": "46a58111d2b7a1978ff5860d798857127f9b44286e2c93c70067d907a03f9335",
+  "poolRawBytes": 13343104,
+  "poolGzipBytes": 3724286
+}

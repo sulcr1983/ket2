@@ -4,17 +4,17 @@
   "schemaVersion": 1,
   "name": "人教版初中英语-九年级全册",
   "count": 519,
-  "sha256": "a8f6a55c4101538b771692183106fe172c0450078938035880acb2aefb1f95a0",
+  "sha256": "26db5dca010ebfa3d73df6e36313e728dfd641ac81fa7602dde60825d574f1d5",
   "rawBytes": 17275,
   "path": "pack.json",
   "poolRef": {
     "ver": "2026.12.5.1",
-    "sha256": "67050a68b204a55a4b1825ecf4adadc550855e52e2dfa022f2439bd416e0cb91"
+    "sha256": "46a58111d2b7a1978ff5860d798857127f9b44286e2c93c70067d907a03f9335"
   },
   "pool": {
     "manifestPath": "/content/pool/2026.12.5.1.manifest.json",
     "path": "/content/pool/2026.12.5.1.json"
   },
   "source": "content/source/packs-v1/p/pep-chuzhong-9-1/2026.11.1/pack.json",
-  "generatedAt": "2026-12-07T10:15:02.146Z"
+  "generatedAt": "2026-12-07T10:27:59.311Z"
 }

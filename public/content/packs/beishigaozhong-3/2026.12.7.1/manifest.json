@@ -4,17 +4,17 @@
   "schemaVersion": 1,
   "name": "北师大版高中必修三",
   "count": 294,
-  "sha256": "a96d73327ceacc77728eb1bd24555d96225f54b568b6d10532754dd47889984a",
+  "sha256": "6e772bb0fd4c188b244b3498814c6d263c00e95a2c07b98d150b5954dc2f02e9",
   "rawBytes": 9840,
   "path": "pack.json",
   "poolRef": {
     "ver": "2026.12.5.1",
-    "sha256": "67050a68b204a55a4b1825ecf4adadc550855e52e2dfa022f2439bd416e0cb91"
+    "sha256": "46a58111d2b7a1978ff5860d798857127f9b44286e2c93c70067d907a03f9335"
   },
   "pool": {
     "manifestPath": "/content/pool/2026.12.5.1.manifest.json",
     "path": "/content/pool/2026.12.5.1.json"
   },
   "source": "content/source/packs-v1/p/beishigaozhong-3/2026.10.1/pack.json",
-  "generatedAt": "2026-12-07T10:15:01.607Z"
+  "generatedAt": "2026-12-07T10:27:58.817Z"
 }

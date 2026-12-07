@@ -4,17 +4,17 @@
   "schemaVersion": 1,
   "name": "新东方TOEFL词汇",
   "count": 4262,
-  "sha256": "056008a7967a17779ecccda6a13bfd681a34c63b799425a46866fe01857fdca0",
+  "sha256": "e937405dac1309f7176388e99eca4dd0ec982b12b4f6bbd438c544c01a5edd14",
   "rawBytes": 144031,
   "path": "pack.json",
   "poolRef": {
     "ver": "2026.12.5.1",
-    "sha256": "67050a68b204a55a4b1825ecf4adadc550855e52e2dfa022f2439bd416e0cb91"
+    "sha256": "46a58111d2b7a1978ff5860d798857127f9b44286e2c93c70067d907a03f9335"
   },
   "pool": {
     "manifestPath": "/content/pool/2026.12.5.1.manifest.json",
     "path": "/content/pool/2026.12.5.1.json"
   },
   "source": "content/source/packs-v1/p/toefl-3/2026.10.1/pack.json",
-  "generatedAt": "2026-12-07T10:15:02.358Z"
+  "generatedAt": "2026-12-07T10:27:59.563Z"
 }

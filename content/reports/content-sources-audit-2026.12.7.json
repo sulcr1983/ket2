@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-07T10:11:15.512Z",
+  "generatedAt": "2026-12-07T10:30:20.964Z",
   "pool": {
     "ver": "2026.12.5.1",
     "count": 24079,
@@ -8,226 +8,17 @@
       "withKidZh": 24073,
       "withKidEx": 3326,
       "withDefEn": 19759,
-      "fallbackSenses": 12321
+      "fallbackSenses": 0
     },
-    "ketFallback": 2
+    "ketFallback": 0
   },
   "quality": {
     "deprecated": 0,
     "missingSenses": 0,
     "missingZh": 0,
-    "duplicateWordGroups": 13,
-    "duplicateEntries": 26,
-    "duplicateGroups": [
-      {
-        "word": "a bit",
-        "count": 2,
-        "entries": [
-          {
-            "eid": "e_zqshezzx",
-            "slug": "a_bit",
-            "zh": "一点儿；有一点儿"
-          },
-          {
-            "eid": "e_a3ppvw5m",
-            "slug": "abit",
-            "zh": "一点"
-          }
-        ]
-      },
-      {
-        "word": "a lot",
-        "count": 2,
-        "entries": [
-          {
-            "eid": "e_rkon5hz7",
-            "slug": "a_lot",
-            "zh": "很多、许多、常"
-          },
-          {
-            "eid": "e_fhjmowcx",
-            "slug": "alot",
-            "zh": "很多、许多、常"
-          }
-        ]
-      },
-      {
-        "word": "as well",
-        "count": 2,
-        "entries": [
-          {
-            "eid": "e_56n2uhiu",
-            "slug": "as_well",
-            "zh": "adv. 也"
-          },
-          {
-            "eid": "e_b5ykixp4",
-            "slug": "as_well_as",
-            "zh": "prep. 还有、以及"
-          }
-        ]
-      },
-      {
-        "word": "big",
-        "count": 2,
-        "entries": [
-          {
-            "eid": "e_ndx7qzhh",
-            "slug": "big",
-            "zh": "a. 大的、重要的"
-          },
-          {
-            "eid": "e_ssptm35s",
-            "slug": "big_bigger",
-            "zh": "双、两个、双倍的"
-          }
-        ]
-      },
-      {
-        "word": "centre",
-        "count": 2,
-        "entries": [
-          {
-            "eid": "e_d4apsoea",
-            "slug": "centre",
-            "zh": "n. 中心、中心点、中锋"
-          },
-          {
-            "eid": "e_7p6l4lnk",
-            "slug": "centre_center",
-            "zh": "中心"
-          }
-        ]
-      },
-      {
-        "word": "deep",
-        "count": 2,
-        "entries": [
-          {
-            "eid": "e_36jqzmaq",
-            "slug": "deep",
-            "zh": "a. 深的"
-          },
-          {
-            "eid": "e_zxrgiuqh",
-            "slug": "deep_deeper_deepest",
-            "zh": "深的-更深的-最深的"
-          }
-        ]
-      },
-      {
-        "word": "easy",
-        "count": 2,
-        "entries": [
-          {
-            "eid": "e_cxwxgsw4",
-            "slug": "easy",
-            "zh": "a. 容易的、缓缓的、舒适的、从容的、宽容的、流畅的、随便的、自在的、疲软的"
-          },
-          {
-            "eid": "e_3mdacrc4",
-            "slug": "easy_easier_easiest",
-            "zh": "容易的、简单的"
-          }
-        ]
-      },
-      {
-        "word": "kilogramme",
-        "count": 2,
-        "entries": [
-          {
-            "eid": "e_y5boyrr6",
-            "slug": "kilogramme",
-            "zh": "n. 公斤、千克"
-          },
-          {
-            "eid": "e_7ksquum6",
-            "slug": "kilogramme_kg",
-            "zh": "公斤、千克"
-          }
-        ]
-      },
-      {
-        "word": "kilometer",
-        "count": 2,
-        "entries": [
-          {
-            "eid": "e_qz35gh7h",
-            "slug": "kilometer",
-            "zh": "n. 千米、 公里\\n 千米、 公里"
-          },
-          {
-            "eid": "e_46iqyx4u",
-            "slug": "kilometer_km",
-            "zh": "公里"
-          }
-        ]
-      },
-      {
-        "word": "make",
-        "count": 2,
-        "entries": [
-          {
-            "eid": "e_uoyxtztr",
-            "slug": "make",
-            "zh": "vt. 制造、安排、创造、构成、使得、产生、造成、整理、布置、引起、到达、进行"
-          },
-          {
-            "eid": "e_xa7dl32a",
-            "slug": "make_made",
-            "zh": "制作（make 的过去式 made）"
-          }
-        ]
-      },
-      {
-        "word": "make sure",
-        "count": 2,
-        "entries": [
-          {
-            "eid": "e_xyf4raly",
-            "slug": "make_sure",
-            "zh": "确定"
-          },
-          {
-            "eid": "e_nnoecbe6",
-            "slug": "make_sure_that",
-            "zh": "v. 确保、查明"
-          }
-        ]
-      },
-      {
-        "word": "sell",
-        "count": 2,
-        "entries": [
-          {
-            "eid": "e_btqyckfh",
-            "slug": "sell",
-            "zh": "vt. 卖、背叛、销售、出卖"
-          },
-          {
-            "eid": "e_nwlqostb",
-            "slug": "sell_sold_sold",
-            "zh": "卖"
-          }
-        ]
-      },
-      {
-        "word": "wide",
-        "count": 2,
-        "entries": [
-          {
-            "eid": "e_v4yarhtx",
-            "slug": "wide",
-            "zh": "a. 宽的、广阔的、普遍的、宽阔的、广泛的、一般的"
-          },
-          {
-            "eid": "e_uxxpgaui",
-            "slug": "wide_wider_widest",
-            "zh": "宽阔的"
-          }
-        ]
-      }
-    ]
+    "duplicateWordGroups": 0,
+    "duplicateEntries": 0,
+    "duplicateGroups": []
   },
   "v1Catalog": {
     "packs": [
@@ -1940,11 +1731,8 @@
         "missing": 0,
         "missingSample": [],
         "duplicateEids": 0,
-        "fallbackSenses": 2,
-        "fallbackWords": [
-          "among",
-          "in_front_of"
-        ],
+        "fallbackSenses": 0,
+        "fallbackWords": [],
         "withKidZh": 1711,
         "withKidScene": 1711,
         "withSenseKid": 1709
@@ -1988,12 +1776,8 @@
         "missing": 0,
         "missingSample": [],
         "duplicateEids": 0,
-        "fallbackSenses": 3,
-        "fallbackWords": [
-          "among",
-          "beneath",
-          "versus"
-        ],
+        "fallbackSenses": 0,
+        "fallbackWords": [],
         "withKidZh": 2851,
         "withKidScene": 2851,
         "withSenseKid": 2848
@@ -2007,21 +1791,8 @@
         "missing": 0,
         "missingSample": [],
         "duplicateEids": 0,
-        "fallbackSenses": 12,
-        "fallbackWords": [
-          "in_fact",
-          "hand_in",
-          "get_lost",
-          "on_time",
-          "sort_of",
-          "make_sure",
-          "a_couple_of",
-          "in_the_end",
-          "last_name",
-          "next_week",
-          "caf",
-          "socks"
-        ],
+        "fallbackSenses": 0,
+        "fallbackWords": [],
         "withKidZh": 904,
         "withKidScene": 904,
         "withSenseKid": 892
@@ -2035,26 +1806,8 @@
         "missing": 0,
         "missingSample": [],
         "duplicateEids": 0,
-        "fallbackSenses": 17,
-        "fallbackWords": [
-          "make_a_difference",
-          "with_the_help_of",
-          "greece",
-          "thailand",
-          "thousands_of",
-          "worry_about",
-          "chase",
-          "more_than",
-          "at_the_end_of",
-          "a_bit",
-          "follower",
-          "get_used_to",
-          "telescope",
-          "american",
-          "make_a_mistake",
-          "organize",
-          "tennessee"
-        ],
+        "fallbackSenses": 0,
+        "fallbackWords": [],
         "withKidZh": 646,
         "withKidScene": 646,
         "withSenseKid": 629
@@ -2083,11 +1836,8 @@
         "missing": 0,
         "missingSample": [],
         "duplicateEids": 0,
-        "fallbackSenses": 2,
-        "fallbackWords": [
-          "among",
-          "doesn_t"
-        ],
+        "fallbackSenses": 0,
+        "fallbackWords": [],
         "withKidZh": 1000,
         "withKidScene": 1000,
         "withSenseKid": 998
@@ -2116,37 +1866,8 @@
         "missing": 0,
         "missingSample": [],
         "duplicateEids": 0,
-        "fallbackSenses": 28,
-        "fallbackWords": [
-          "agenda",
-          "appropriate",
-          "aquarium",
-          "assignment",
-          "campus",
-          "client",
-          "competitive",
-          "consume",
-          "corridor",
-          "counter",
-          "drill",
-          "due_to",
-          "exhibit",
-          "facility",
-          "flash",
-          "footwear",
-          "grocery",
-          "inconvenience",
-          "manual",
-          "pony",
-          "purchase",
-          "renew",
-          "stapler",
-          "status",
-          "submit",
-          "trolley",
-          "tutor",
-          "warm_up"
-        ],
+        "fallbackSenses": 0,
+        "fallbackWords": [],
         "withKidZh": 368,
         "withKidScene": 323,
         "withSenseKid": 340
@@ -2199,323 +1920,19 @@
     ],
     "totalWords": 9651,
     "fullCoveragePacks": 13,
-    "packsWithFallback": 6
+    "packsWithFallback": 0
   },
   "curation": {
     "canonicalTeachingLayer": "content/source/teach（13 包，全部映射到 V3 eid）",
     "v1StorePacks": "仅作源档案；词包 81、题目型 11，未发布到 V3",
     "notes": [
       "V1 词包正文不是 V3 格式，发布前必须按 teach 或既有转换脚本重建成 eid 引用包",
-      "V2 teach 的 6 个包含少量回退义项（合计 64 词），发布前需人工复核",
+      "回退义项已在 pool-zh-clean 中补充中文结构（pos/kid/多义项），当前回退 0",
       "topOverlaps 中 Jaccard > 0.95 的包视为重复候选，保留一个即可"
     ]
   },
   "review": {
-    "duplicateWordGroups": [
-      {
-        "word": "a bit",
-        "count": 2,
-        "entries": [
-          {
-            "eid": "e_zqshezzx",
-            "slug": "a_bit",
-            "zh": "一点儿；有一点儿"
-          },
-          {
-            "eid": "e_a3ppvw5m",
-            "slug": "abit",
-            "zh": "一点"
-          }
-        ]
-      },
-      {
-        "word": "a lot",
-        "count": 2,
-        "entries": [
-          {
-            "eid": "e_rkon5hz7",
-            "slug": "a_lot",
-            "zh": "很多、许多、常"
-          },
-          {
-            "eid": "e_fhjmowcx",
-            "slug": "alot",
-            "zh": "很多、许多、常"
-          }
-        ]
-      },
-      {
-        "word": "as well",
-        "count": 2,
-        "entries": [
-          {
-            "eid": "e_56n2uhiu",
-            "slug": "as_well",
-            "zh": "adv. 也"
-          },
-          {
-            "eid": "e_b5ykixp4",
-            "slug": "as_well_as",
-            "zh": "prep. 还有、以及"
-          }
-        ]
-      },
-      {
-        "word": "big",
-        "count": 2,
-        "entries": [
-          {
-            "eid": "e_ndx7qzhh",
-            "slug": "big",
-            "zh": "a. 大的、重要的"
-          },
-          {
-            "eid": "e_ssptm35s",
-            "slug": "big_bigger",
-            "zh": "双、两个、双倍的"
-          }
-        ]
-      },
-      {
-        "word": "centre",
-        "count": 2,
-        "entries": [
-          {
-            "eid": "e_d4apsoea",
-            "slug": "centre",
-            "zh": "n. 中心、中心点、中锋"
-          },
-          {
-            "eid": "e_7p6l4lnk",
-            "slug": "centre_center",
-            "zh": "中心"
-          }
-        ]
-      },
-      {
-        "word": "deep",
-        "count": 2,
-        "entries": [
-          {
-            "eid": "e_36jqzmaq",
-            "slug": "deep",
-            "zh": "a. 深的"
-          },
-          {
-            "eid": "e_zxrgiuqh",
-            "slug": "deep_deeper_deepest",
-            "zh": "深的-更深的-最深的"
-          }
-        ]
-      },
-      {
-        "word": "easy",
-        "count": 2,
-        "entries": [
-          {
-            "eid": "e_cxwxgsw4",
-            "slug": "easy",
-            "zh": "a. 容易的、缓缓的、舒适的、从容的、宽容的、流畅的、随便的、自在的、疲软的"
-          },
-          {
-            "eid": "e_3mdacrc4",
-            "slug": "easy_easier_easiest",
-            "zh": "容易的、简单的"
-          }
-        ]
-      },
-      {
-        "word": "kilogramme",
-        "count": 2,
-        "entries": [
-          {
-            "eid": "e_y5boyrr6",
-            "slug": "kilogramme",
-            "zh": "n. 公斤、千克"
-          },
-          {
-            "eid": "e_7ksquum6",
-            "slug": "kilogramme_kg",
-            "zh": "公斤、千克"
-          }
-        ]
-      },
-      {
-        "word": "kilometer",
-        "count": 2,
-        "entries": [
-          {
-            "eid": "e_qz35gh7h",
-            "slug": "kilometer",
-            "zh": "n. 千米、 公里\\n 千米、 公里"
-          },
-          {
-            "eid": "e_46iqyx4u",
-            "slug": "kilometer_km",
-            "zh": "公里"
-          }
-        ]
-      },
-      {
-        "word": "make",
-        "count": 2,
-        "entries": [
-          {
-            "eid": "e_uoyxtztr",
-            "slug": "make",
-            "zh": "vt. 制造、安排、创造、构成、使得、产生、造成、整理、布置、引起、到达、进行"
-          },
-          {
-            "eid": "e_xa7dl32a",
-            "slug": "make_made",
-            "zh": "制作（make 的过去式 made）"
-          }
-        ]
-      },
-      {
-        "word": "make sure",
-        "count": 2,
-        "entries": [
-          {
-            "eid": "e_xyf4raly",
-            "slug": "make_sure",
-            "zh": "确定"
-          },
-          {
-            "eid": "e_nnoecbe6",
-            "slug": "make_sure_that",
-            "zh": "v. 确保、查明"
-          }
-        ]
-      },
-      {
-        "word": "sell",
-        "count": 2,
-        "entries": [
-          {
-            "eid": "e_btqyckfh",
-            "slug": "sell",
-            "zh": "vt. 卖、背叛、销售、出卖"
-          },
-          {
-            "eid": "e_nwlqostb",
-            "slug": "sell_sold_sold",
-            "zh": "卖"
-          }
-        ]
-      },
-      {
-        "word": "wide",
-        "count": 2,
-        "entries": [
-          {
-            "eid": "e_v4yarhtx",
-            "slug": "wide",
-            "zh": "a. 宽的、广阔的、普遍的、宽阔的、广泛的、一般的"
-          },
-          {
-            "eid": "e_uxxpgaui",
-            "slug": "wide_wider_widest",
-            "zh": "宽阔的"
-          }
-        ]
-      }
-    ],
-    "teachFallbackWords": [
-      {
-        "packId": "ket-1500",
-        "words": [
-          "among",
-          "in_front_of"
-        ]
-      },
-      {
-        "packId": "pet-b1",
-        "words": [
-          "among",
-          "beneath",
-          "versus"
-        ]
-      },
-      {
-        "packId": "px-ket-listen",
-        "words": [
-          "in_fact",
-          "hand_in",
-          "get_lost",
-          "on_time",
-          "sort_of",
-          "make_sure",
-          "a_couple_of",
-          "in_the_end",
-          "last_name",
-          "next_week",
-          "caf",
-          "socks"
-        ]
-      },
-      {
-        "packId": "px-ket-read",
-        "words": [
-          "make_a_difference",
-          "with_the_help_of",
-          "greece",
-          "thailand",
-          "thousands_of",
-          "worry_about",
-          "chase",
-          "more_than",
-          "at_the_end_of",
-          "a_bit",
-          "follower",
-          "get_used_to",
-          "telescope",
-          "american",
-          "make_a_mistake",
-          "organize",
-          "tennessee"
-        ]
-      },
-      {
-        "packId": "sight-fry",
-        "words": [
-          "among",
-          "doesn_t"
-        ]
-      },
-      {
-        "packId": "vocab",
-        "words": [
-          "agenda",
-          "appropriate",
-          "aquarium",
-          "assignment",
-          "campus",
-          "client",
-          "competitive",
-          "consume",
-          "corridor",
-          "counter",
-          "drill",
-          "due_to",
-          "exhibit",
-          "facility",
-          "flash",
-          "footwear",
-          "grocery",
-          "inconvenience",
-          "manual",
-          "pony",
-          "purchase",
-          "renew",
-          "stapler",
-          "status",
-          "submit",
-          "trolley",
-          "tutor",
-          "warm_up"
-        ]
-      }
-    ]
+    "duplicateWordGroups": [],
+    "teachFallbackWords": []
   }
 }

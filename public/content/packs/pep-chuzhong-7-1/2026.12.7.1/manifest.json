@@ -4,17 +4,17 @@
   "schemaVersion": 1,
   "name": "人教版初中英语-七年级上册",
   "count": 368,
-  "sha256": "22222bb2980ad55eb88fc2f5a25f20fe005b6d3911aeeef81bcc1ce55f3a9a82",
+  "sha256": "dd0b85f9a5998a59a939be61182fa3d82aa4564df0ec2cf61c5618fe5185b1df",
   "rawBytes": 12292,
   "path": "pack.json",
   "poolRef": {
     "ver": "2026.12.5.1",
-    "sha256": "67050a68b204a55a4b1825ecf4adadc550855e52e2dfa022f2439bd416e0cb91"
+    "sha256": "46a58111d2b7a1978ff5860d798857127f9b44286e2c93c70067d907a03f9335"
   },
   "pool": {
     "manifestPath": "/content/pool/2026.12.5.1.manifest.json",
     "path": "/content/pool/2026.12.5.1.json"
   },
   "source": "content/source/packs-v1/p/pep-chuzhong-7-1/2026.11.1/pack.json",
-  "generatedAt": "2026-12-07T10:15:02.126Z"
+  "generatedAt": "2026-12-07T10:27:59.296Z"
 }

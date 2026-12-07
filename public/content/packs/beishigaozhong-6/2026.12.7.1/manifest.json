@@ -4,17 +4,17 @@
   "schemaVersion": 1,
   "name": "北师大版高中选修六",
   "count": 271,
-  "sha256": "d3d42dd8379df2ab2f2270f67d27b63debf6787fc4913c6eb80c519d31c190dd",
+  "sha256": "1ed3df9a66d9b513e913e4c4f9e65e9842ac5ca91d157c73872528256d789f69",
   "rawBytes": 9081,
   "path": "pack.json",
   "poolRef": {
     "ver": "2026.12.5.1",
-    "sha256": "67050a68b204a55a4b1825ecf4adadc550855e52e2dfa022f2439bd416e0cb91"
+    "sha256": "46a58111d2b7a1978ff5860d798857127f9b44286e2c93c70067d907a03f9335"
   },
   "pool": {
     "manifestPath": "/content/pool/2026.12.5.1.manifest.json",
     "path": "/content/pool/2026.12.5.1.json"
   },
   "source": "content/source/packs-v1/p/beishigaozhong-6/2026.10.1/pack.json",
-  "generatedAt": "2026-12-07T10:15:01.624Z"
+  "generatedAt": "2026-12-07T10:27:58.838Z"
 }

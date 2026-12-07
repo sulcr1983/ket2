@@ -4,17 +4,17 @@
   "schemaVersion": 1,
   "name": "PET 官方词库（B1）",
   "count": 2851,
-  "sha256": "d6613b51274e1beca22195c99b752ea041646df7ea44760efcda449cfdda0b1e",
+  "sha256": "d66185b24f81d6a093171b86b4c6f46f6cfe404dbda036ff2df3061c08d4dabd",
   "rawBytes": 96060,
   "path": "pack.json",
   "poolRef": {
     "ver": "2026.12.5.1",
-    "sha256": "67050a68b204a55a4b1825ecf4adadc550855e52e2dfa022f2439bd416e0cb91"
+    "sha256": "46a58111d2b7a1978ff5860d798857127f9b44286e2c93c70067d907a03f9335"
   },
   "pool": {
     "manifestPath": "/content/pool/2026.12.5.1.manifest.json",
     "path": "/content/pool/2026.12.5.1.json"
   },
   "source": "content/source/teach/pet-b1.json",
-  "generatedAt": "2026-12-07T10:09:00.848Z"
+  "generatedAt": "2026-12-07T10:27:58.275Z"
 }

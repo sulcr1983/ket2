@@ -4,17 +4,17 @@
   "schemaVersion": 1,
   "name": "人教版高中英语-选修10",
   "count": 361,
-  "sha256": "c3e0a105ba9e69172b9eca2c74916a150423d3a09012c7d3a809fb7fdbdce11d",
+  "sha256": "18e91ec56c7a2de89ace6fc944200fe5e4f1d54e18601a72b362ab312508a21e",
   "rawBytes": 12053,
   "path": "pack.json",
   "poolRef": {
     "ver": "2026.12.5.1",
-    "sha256": "67050a68b204a55a4b1825ecf4adadc550855e52e2dfa022f2439bd416e0cb91"
+    "sha256": "46a58111d2b7a1978ff5860d798857127f9b44286e2c93c70067d907a03f9335"
   },
   "pool": {
     "manifestPath": "/content/pool/2026.12.5.1.manifest.json",
     "path": "/content/pool/2026.12.5.1.json"
   },
   "source": "content/source/packs-v1/p/pep-gaozhong-10/2026.10.1/pack.json",
-  "generatedAt": "2026-12-07T10:15:02.154Z"
+  "generatedAt": "2026-12-07T10:27:59.320Z"
 }

@@ -4,17 +4,17 @@
   "schemaVersion": 1,
   "name": "基础词汇",
   "count": 380,
-  "sha256": "1c8a175f1843b2a6908edaffa32cb9344d7960a51238907c6b2150cc51746fbd",
+  "sha256": "731ee515f129b20e3ef54509d694a4c18477e7fcce2513468c48e77d11653288",
   "rawBytes": 12652,
   "path": "pack.json",
   "poolRef": {
     "ver": "2026.12.5.1",
-    "sha256": "67050a68b204a55a4b1825ecf4adadc550855e52e2dfa022f2439bd416e0cb91"
+    "sha256": "46a58111d2b7a1978ff5860d798857127f9b44286e2c93c70067d907a03f9335"
   },
   "pool": {
     "manifestPath": "/content/pool/2026.12.5.1.manifest.json",
     "path": "/content/pool/2026.12.5.1.json"
   },
   "source": "content/source/teach/vocab.json",
-  "generatedAt": "2026-12-07T10:09:00.890Z"
+  "generatedAt": "2026-12-07T10:27:58.341Z"
 }

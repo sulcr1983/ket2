@@ -4,17 +4,17 @@
   "schemaVersion": 1,
   "name": "GMAT词汇（正序版）",
   "count": 3253,
-  "sha256": "237cc77f6a72b411767abb7953f07999508190fa92b06ac364e02a3790e66a08",
+  "sha256": "feee3763286d34808e268bc532b340c4148efa8e2be2b2bb085e26a454a9e9b1",
   "rawBytes": 109729,
   "path": "pack.json",
   "poolRef": {
     "ver": "2026.12.5.1",
-    "sha256": "67050a68b204a55a4b1825ecf4adadc550855e52e2dfa022f2439bd416e0cb91"
+    "sha256": "46a58111d2b7a1978ff5860d798857127f9b44286e2c93c70067d907a03f9335"
   },
   "pool": {
     "manifestPath": "/content/pool/2026.12.5.1.manifest.json",
     "path": "/content/pool/2026.12.5.1.json"
   },
   "source": "content/source/packs-v1/p/gmat-2/2026.10.1/pack.json",
-  "generatedAt": "2026-12-07T10:15:01.790Z"
+  "generatedAt": "2026-12-07T10:27:59.010Z"
 }

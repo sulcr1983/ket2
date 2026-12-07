@@ -4,17 +4,17 @@
   "schemaVersion": 1,
   "name": "YLE Movers 词表（A1）",
   "count": 353,
-  "sha256": "06d2d08e1ea477d6896111d44bea00341840a99ff414884dd689208d017a8a05",
+  "sha256": "d61e13a0a27ab6a12f1656253655eeba54e4b8ba4c31c378038c8f5267262a2c",
   "rawBytes": 11779,
   "path": "pack.json",
   "poolRef": {
     "ver": "2026.12.5.1",
-    "sha256": "67050a68b204a55a4b1825ecf4adadc550855e52e2dfa022f2439bd416e0cb91"
+    "sha256": "46a58111d2b7a1978ff5860d798857127f9b44286e2c93c70067d907a03f9335"
   },
   "pool": {
     "manifestPath": "/content/pool/2026.12.5.1.manifest.json",
     "path": "/content/pool/2026.12.5.1.json"
   },
   "source": "content/source/teach/yle-movers.json",
-  "generatedAt": "2026-12-07T10:09:00.901Z"
+  "generatedAt": "2026-12-07T10:27:58.361Z"
 }

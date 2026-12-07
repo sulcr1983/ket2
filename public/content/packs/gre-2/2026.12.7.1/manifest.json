@@ -4,17 +4,17 @@
   "schemaVersion": 1,
   "name": "GRE词汇",
   "count": 7169,
-  "sha256": "842dbeb3c0ff097f3699116d6b86e9d793a38b0d061119f96e7c8df8646bf305",
+  "sha256": "2a98fe45b15d471dc8a8562c72c1ab6a601e77d70cb5290fbd0689858964af46",
   "rawBytes": 242856,
   "path": "pack.json",
   "poolRef": {
     "ver": "2026.12.5.1",
-    "sha256": "67050a68b204a55a4b1825ecf4adadc550855e52e2dfa022f2439bd416e0cb91"
+    "sha256": "46a58111d2b7a1978ff5860d798857127f9b44286e2c93c70067d907a03f9335"
   },
   "pool": {
     "manifestPath": "/content/pool/2026.12.5.1.manifest.json",
     "path": "/content/pool/2026.12.5.1.json"
   },
   "source": "content/source/packs-v1/p/gre-2/2026.10.1/pack.json",
-  "generatedAt": "2026-12-07T10:15:01.847Z"
+  "generatedAt": "2026-12-07T10:27:59.041Z"
 }

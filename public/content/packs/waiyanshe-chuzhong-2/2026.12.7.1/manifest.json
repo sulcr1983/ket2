@@ -4,17 +4,17 @@
   "schemaVersion": 1,
   "name": "外研社版初中英语-七年级下册",
   "count": 406,
-  "sha256": "a90b34cb88f4fc90d36be89bbebfe6d1e9867246b9b1f33b2af0018526c44ffc",
+  "sha256": "ef6a6ffaee6aae7c9931635df989a794c8b3a2ba561d8ba11c66d2495fd4f343",
   "rawBytes": 13553,
   "path": "pack.json",
   "poolRef": {
     "ver": "2026.12.5.1",
-    "sha256": "67050a68b204a55a4b1825ecf4adadc550855e52e2dfa022f2439bd416e0cb91"
+    "sha256": "46a58111d2b7a1978ff5860d798857127f9b44286e2c93c70067d907a03f9335"
   },
   "pool": {
     "manifestPath": "/content/pool/2026.12.5.1.manifest.json",
     "path": "/content/pool/2026.12.5.1.json"
   },
   "source": "content/source/packs-v1/p/waiyanshe-chuzhong-2/2026.11.1/pack.json",
-  "generatedAt": "2026-12-07T10:15:02.370Z"
+  "generatedAt": "2026-12-07T10:27:59.574Z"
 }

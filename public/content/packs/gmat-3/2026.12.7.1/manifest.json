@@ -4,17 +4,17 @@
   "schemaVersion": 1,
   "name": "新东方GMAT词汇",
   "count": 3046,
-  "sha256": "037d6b638523cbd92f1b73300c51e73ef21406255b9ce67dead41712508b04bc",
+  "sha256": "4cb7311adf44de6cdc0390a471cd8c1c25baa5997ee3e713bc7437ed4aa20545",
   "rawBytes": 102685,
   "path": "pack.json",
   "poolRef": {
     "ver": "2026.12.5.1",
-    "sha256": "67050a68b204a55a4b1825ecf4adadc550855e52e2dfa022f2439bd416e0cb91"
+    "sha256": "46a58111d2b7a1978ff5860d798857127f9b44286e2c93c70067d907a03f9335"
   },
   "pool": {
     "manifestPath": "/content/pool/2026.12.5.1.manifest.json",
     "path": "/content/pool/2026.12.5.1.json"
   },
   "source": "content/source/packs-v1/p/gmat-3/2026.10.1/pack.json",
-  "generatedAt": "2026-12-07T10:15:01.815Z"
+  "generatedAt": "2026-12-07T10:27:59.021Z"
 }

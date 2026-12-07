@@ -4,17 +4,17 @@
   "schemaVersion": 1,
   "name": "Fry 高频词 1000",
   "count": 1000,
-  "sha256": "9c21dd408884102680abab3b4410cdf7be0c41c5eb1055aceddee5d47b747d07",
+  "sha256": "a03642ca48dbdb79358053c8f91a04f71cab18d1454f06520bcc3e47dcc9e579",
   "rawBytes": 33123,
   "path": "pack.json",
   "poolRef": {
     "ver": "2026.12.5.1",
-    "sha256": "67050a68b204a55a4b1825ecf4adadc550855e52e2dfa022f2439bd416e0cb91"
+    "sha256": "46a58111d2b7a1978ff5860d798857127f9b44286e2c93c70067d907a03f9335"
   },
   "pool": {
     "manifestPath": "/content/pool/2026.12.5.1.manifest.json",
     "path": "/content/pool/2026.12.5.1.json"
   },
   "source": "content/source/teach/sight-fry.json",
-  "generatedAt": "2026-12-07T10:09:00.881Z"
+  "generatedAt": "2026-12-07T10:27:58.324Z"
 }

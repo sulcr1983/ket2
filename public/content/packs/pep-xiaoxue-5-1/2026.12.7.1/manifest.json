@@ -4,17 +4,17 @@
   "schemaVersion": 1,
   "name": "人教版小学英语-五年级上册",
   "count": 118,
-  "sha256": "b3a14605dbc65f155b3e3ad32490f2b862d9ea93bd3035cf727512a69265b11e",
+  "sha256": "65757215552225a776b4992426595f2d1d7bb28bf316aaf69f76f42bfe3366ee",
   "rawBytes": 4041,
   "path": "pack.json",
   "poolRef": {
     "ver": "2026.12.5.1",
-    "sha256": "67050a68b204a55a4b1825ecf4adadc550855e52e2dfa022f2439bd416e0cb91"
+    "sha256": "46a58111d2b7a1978ff5860d798857127f9b44286e2c93c70067d907a03f9335"
   },
   "pool": {
     "manifestPath": "/content/pool/2026.12.5.1.manifest.json",
     "path": "/content/pool/2026.12.5.1.json"
   },
   "source": "content/source/packs-v1/p/pep-xiaoxue-5-1/2026.11.1/pack.json",
-  "generatedAt": "2026-12-07T10:15:02.213Z"
+  "generatedAt": "2026-12-07T10:27:59.355Z"
 }

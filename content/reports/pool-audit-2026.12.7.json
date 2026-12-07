@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-07T10:03:14.586Z",
+  "generatedAt": "2026-12-07T10:30:21.482Z",
   "pool": {
     "ver": "2026.12.5.1",
     "count": 24079
@@ -8,114 +8,9 @@
     "deprecated": 0,
     "missingSenses": 0,
     "missingZh": 0,
-    "duplicateWordGroups": 13,
-    "duplicateEntries": 26,
-    "duplicateSample": [
-      {
-        "word": "a bit",
-        "count": 2,
-        "eids": [
-          "e_zqshezzx",
-          "e_a3ppvw5m"
-        ]
-      },
-      {
-        "word": "a lot",
-        "count": 2,
-        "eids": [
-          "e_rkon5hz7",
-          "e_fhjmowcx"
-        ]
-      },
-      {
-        "word": "as well",
-        "count": 2,
-        "eids": [
-          "e_56n2uhiu",
-          "e_b5ykixp4"
-        ]
-      },
-      {
-        "word": "big",
-        "count": 2,
-        "eids": [
-          "e_ndx7qzhh",
-          "e_ssptm35s"
-        ]
-      },
-      {
-        "word": "centre",
-        "count": 2,
-        "eids": [
-          "e_d4apsoea",
-          "e_7p6l4lnk"
-        ]
-      },
-      {
-        "word": "deep",
-        "count": 2,
-        "eids": [
-          "e_36jqzmaq",
-          "e_zxrgiuqh"
-        ]
-      },
-      {
-        "word": "easy",
-        "count": 2,
-        "eids": [
-          "e_cxwxgsw4",
-          "e_3mdacrc4"
-        ]
-      },
-      {
-        "word": "kilogramme",
-        "count": 2,
-        "eids": [
-          "e_y5boyrr6",
-          "e_7ksquum6"
-        ]
-      },
-      {
-        "word": "kilometer",
-        "count": 2,
-        "eids": [
-          "e_qz35gh7h",
-          "e_46iqyx4u"
-        ]
-      },
-      {
-        "word": "make",
-        "count": 2,
-        "eids": [
-          "e_uoyxtztr",
-          "e_xa7dl32a"
-        ]
-      },
-      {
-        "word": "make sure",
-        "count": 2,
-        "eids": [
-          "e_xyf4raly",
-          "e_nnoecbe6"
-        ]
-      },
-      {
-        "word": "sell",
-        "count": 2,
-        "eids": [
-          "e_btqyckfh",
-          "e_nwlqostb"
-        ]
-      },
-      {
-        "word": "wide",
-        "count": 2,
-        "eids": [
-          "e_v4yarhtx",
-          "e_uxxpgaui"
-        ]
-      }
-    ]
+    "duplicateWordGroups": 0,
+    "duplicateEntries": 0,
+    "duplicateSample": []
   },
   "ketCandidate": {
     "source": "content/source/teach/ket-1500.json",

@@ -4,17 +4,17 @@
   "schemaVersion": 1,
   "name": "人教版高中英语-必修1",
   "count": 311,
-  "sha256": "82944b7a9034cb556410b8e73326f030ed2d8f817f3157756cdb656f869ffedb",
+  "sha256": "c7c7bd92c13730ac895be8c1c95f9795938c9d870d5f86b8d0a3f9363ae35d81",
   "rawBytes": 10401,
   "path": "pack.json",
   "poolRef": {
     "ver": "2026.12.5.1",
-    "sha256": "67050a68b204a55a4b1825ecf4adadc550855e52e2dfa022f2439bd416e0cb91"
+    "sha256": "46a58111d2b7a1978ff5860d798857127f9b44286e2c93c70067d907a03f9335"
   },
   "pool": {
     "manifestPath": "/content/pool/2026.12.5.1.manifest.json",
     "path": "/content/pool/2026.12.5.1.json"
   },
   "source": "content/source/packs-v1/p/pep-gaozhong-1/2026.10.1/pack.json",
-  "generatedAt": "2026-12-07T10:15:02.150Z"
+  "generatedAt": "2026-12-07T10:27:59.316Z"
 }

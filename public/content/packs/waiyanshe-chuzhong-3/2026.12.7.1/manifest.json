@@ -4,17 +4,17 @@
   "schemaVersion": 1,
   "name": "外研社版初中英语-八年级上册",
   "count": 305,
-  "sha256": "b12312aa3ce55028bf57e8b45180869eec1b783b26dd6d3a494447a8dfca70f6",
+  "sha256": "6362c31a743f68566f72b477778f167262d515ff571184ebb3374aa31c664922",
   "rawBytes": 10220,
   "path": "pack.json",
   "poolRef": {
     "ver": "2026.12.5.1",
-    "sha256": "67050a68b204a55a4b1825ecf4adadc550855e52e2dfa022f2439bd416e0cb91"
+    "sha256": "46a58111d2b7a1978ff5860d798857127f9b44286e2c93c70067d907a03f9335"
   },
   "pool": {
     "manifestPath": "/content/pool/2026.12.5.1.manifest.json",
     "path": "/content/pool/2026.12.5.1.json"
   },
   "source": "content/source/packs-v1/p/waiyanshe-chuzhong-3/2026.11.1/pack.json",
-  "generatedAt": "2026-12-07T10:15:02.374Z"
+  "generatedAt": "2026-12-07T10:27:59.577Z"
 }
