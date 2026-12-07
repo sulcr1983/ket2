@@ -125,7 +125,7 @@ KET_V1_ROOT=/path/to/ket node tests/scripts/generate-fsrs-fixture.mjs
 | 2026-12-20 | 全量 MVP-1（内容包优先/Part、任务内增减、全量结果页 + phase1 全部功能）在真实浏览器可用（**目标，非承诺**；范围扩大，未达按 D-064 调日期，不砍功能） |
 | L7/S5 | 云同步（普通云存储，D-074）；MVP 用导出/导入换机 |
 
-**当前**：S3-2 第一条真实纵切已完成；S3-3 核心契约已完成；S3-4A 底座服务已完成；S3-4B 拼写服务已完成；S3-4C 会话续练已完成；S3-4D 结算/奖励服务已完成；S3-4E 识别变体已完成；生产测试 80/80，S2.1 参考测试 83/82/1；MVP-1 UI 设计文档已产出，待 Stitch 设计；生产 UI 未接入；应用/Worker 未部署。
+**当前**：S3-2 第一条真实纵切已完成；S3-3 核心契约已完成；S3-4A 底座服务已完成；S3-4B 拼写服务已完成；S3-4C 会话续练已完成；S3-4D 结算/奖励服务已完成；S3-4E 识别变体已完成；S3-4F 关卡三层配置已完成；生产测试 85/85，S2.1 参考测试 83/82/1；MVP-1 UI 设计文档已产出，待 Stitch 设计；生产 UI 未接入；应用/Worker 未部署。
 
 ---
 
@@ -183,3 +183,10 @@ KET_V1_ROOT=/path/to/ket node tests/scripts/generate-fsrs-fixture.mjs
 - **手动切换**：按 item key 覆盖当前词，下一词回到系统安排；纯内存、不写设置/卡片。
 - **降级**：listening 音频不可用时降为 en2zh 并标记 degraded，等待 UI 明示。
 - **测试**：5 项；生产测试总计 80/80；未接 UI。
+
+## 16. 关卡三层配置（S3-4F，已完成）
+
+- **层级**：`src/core/gates.ts`：模块开关按 L3 单次 > L2 单库 > L1 全局 > 出厂解析；排序 `stepOrder` 独立，解析时补齐缺项并按开关过滤；识别关不可关闭。
+- **设置**：`services/settings.ts` 增 `modulesL1`/`byPack`，保留 `stepOrder`；`getGateConfig`/`updatePackGateModules`/`applyGatePreset`；非法层级与缺识别关拒绝。
+- **预设**：全套 / 只识别 / 识别+默写（`GATE_PRESETS`）。
+- **测试**：核心 + 设置用例 5 项；生产测试总计 85/85；未接 UI。
