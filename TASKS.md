@@ -68,7 +68,7 @@
 
 | 状态 | 数量 | 任务 |
 |---|---:|---|
-| 已完成 | 29 | T-001～T-013、T-019～T-022、T-024～T-035 |
+| 已完成 | 31 | T-001～T-013、T-019～T-022、T-024～T-037 |
 | 待办 | 0 | — |
 | 阻塞 | 4 | T-014～T-017（等 Stitch 设计） |
 | 末位验收 | 1 | T-018（依赖 T-014～T-017） |
@@ -140,6 +140,10 @@
   - 证据：`build-teach-packs.mjs` 生成 13 包（ket-1500 / ket-core / pet-b1 / sight / yle 等，合计 9,651 词 @2026.12.7.1）；pack 仅含 eid/order，教学字段全部来自池；`pack-files.test.ts` 校验 14+ 包的 SHA/清单/池覆盖/无内嵌字段；145/145。
 - [x] **T-035 内容源清洗审计** — DONE 2026-12-07
   - 证据：`audit-content-sources.mjs` 审计 92 个 V1 包（81 词包 + 11 题目包）与 13 个 V2 教学包；0 缺文件/0 SHA 错；`px-ket-listen` 7 个不规则词形缺池；V1 内嵌正文不属 V3 引用格式；报告 `content/reports/content-sources-audit-2026.12.7.json`，含 13 组重复词明细与 6 包 64 个回退词待复核清单。
+- [x] **T-036 V1 全部词包清洗为引用包** — DONE 2026-12-07
+  - 证据：`build-v1-packs.mjs` 将 69 个 V1 词包转为纯 eid 引用包（+12 个教学层规范包 = 81 个词包）；11 个非词包（题目/课文/口语/写作）保留源档案；83 包/84 版本全部通过 `pack-files` 引用校验；报告 `content/reports/v1-packs-build-2026.12.7.json`。
+- [x] **T-037 音频/图片资产映射审计** — DONE 2026-12-07
+  - 证据：`audit-media-assets.mjs`；词音 3,704、例句音 3,630、词图 240（教学层词音≈100%，词图部分覆盖）；q 221、s 235、passage 2,651 及 speaking/writing 图已盘点；240 张词图清洗到本地 `public/content/images`（已 ignore）；报告 `content/reports/media-assets-audit-2026.12.7.json`。
 
 ---
 
