@@ -113,7 +113,7 @@ phase1 不建真题/阅读/口语表，但冻结命名空间，避免未来迁�
 
 - phase1 `module ∈ {words, pet}`；words 类型：
   - `read`（朗读/播放失败）
-  - `spelling`（拼写对错）
+  - `spelling`（拼写对错；`payload{sessionErrors,revealAnswer}`）
   - `skip`（跳过）
   - `drill`（drill 识别/行为）
   - `session`（会话完成：kind/counts/dur/accuracy/partId?）

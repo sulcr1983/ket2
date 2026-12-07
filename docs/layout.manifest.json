@@ -3,6 +3,7 @@
   "rootFiles": [
     "README.md",
     "AGENTS.md",
+    "TASKS.md",
     "BLUEPRINT.md",
     "PRODUCT.md",
     "DECISIONS.md",
@@ -30,7 +31,7 @@
     "scripts"
   ],
   "allow": [
-    "^(README|AGENTS|BLUEPRINT|PRODUCT|DECISIONS|DESIGN|ENGINEERING)\\.md$",
+    "^(README|AGENTS|TASKS|BLUEPRINT|PRODUCT|DECISIONS|DESIGN|ENGINEERING)\\.md$",
     "^\\.(editorconfig|env\\.example|gitattributes|gitignore)$",
     "^(index\\.html|package(-lock)?\\.json|tsconfig\\.json|vite\\.config\\.ts|vitest\\.config\\.ts)$",
     "^docs/spec/\\d{2}-.+\\.md$",
@@ -61,6 +62,7 @@
   "required": [
     "README.md",
     "AGENTS.md",
+    "TASKS.md",
     "BLUEPRINT.md",
     "PRODUCT.md",
     "DECISIONS.md",

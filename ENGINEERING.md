@@ -1,8 +1,8 @@
 # 小S英语 V3 · 工程与运行（活跃）
 
-> **地位**：工程入口与当前状态真源；实现 BLUEPRINT 与 D-070～D-078。Git/测试/门禁/发布细则以 `docs/spec/11-工程运行规范.md` 为准。
+> **地位**：工程入口与当前状态真源；实现 BLUEPRINT 与 D-070～D-082。Git/测试/门禁/发布细则以 `docs/spec/11-工程运行规范.md` 为准。
 >
-> **决策**：D-041/D-043/D-056/D-063/D-064/D-066/D-070/D-072/D-074/D-075/D-076/D-077/D-078/D-079/D-080。
+> **决策**：D-041/D-043/D-056/D-063/D-064/D-066/D-070/D-072/D-074/D-075/D-076/D-077/D-078/D-079/D-080/D-081/D-082。
 
 ---
 
@@ -25,9 +25,10 @@
 ```text
 README.md            入口
 AGENTS.md            AI 编程基准（原则/硬约束/治理）
+TASKS.md             唯一执行任务清单（T-xxx）
 BLUEPRINT.md         总蓝图
 PRODUCT.md           产品/验收
-DECISIONS.md         决策入口（D-001～D-080）
+DECISIONS.md         决策入口（D-001～D-082）
 DESIGN.md            架构/数据契约
 ENGINEERING.md       本文件：工程入口
 docs/spec/           00-目录约定 / 01-背词 … 10-UI与验收 / 11-工程运行 / 12-前端UI设计 / 13-AI上下文与规则审计
@@ -40,7 +41,7 @@ src/                 生产代码
 ```
 
 - 根活跃文档 + BLUEPRINT + `docs/spec/` 分册；归档只读。
-- AI 编程先读 `AGENTS.md`；规则/上下文审计按 `docs/spec/13-AI上下文与规则审计.md`（按需加载）。
+- AI 编程先读 `AGENTS.md`，再读 `TASKS.md` 的当前 `T-xxx`；规则/上下文审计按 `docs/spec/13-AI上下文与规则审计.md`（按需加载）。
 - 新需求先追加 D-xxx；**文档冲突优先级（唯一真源，D-080）**：README → BLUEPRINT → PRODUCT → DECISIONS → DESIGN → ENGINEERING → docs/spec；仍冲突则停止施工，先补决策。其他文档只引用本条，不复制全链。
 - 目录/产出物规则见 `docs/spec/00-目录与产出物约定.md`；`npm run check:layout` 必过。
 
@@ -53,7 +54,7 @@ npm install
 npm run dev
 NODE_OPTIONS= npm run build          # 本机必须清空 NODE_OPTIONS
 npm run typecheck
-npm test                             # 生产测试（当前 49/49）
+npm test                             # 生产测试（当前 64/64）
 npm run check:layout                 # 目录/命名/白名单/脚本标记检查
 npm run check                        # layout + typecheck + test
 
@@ -72,7 +73,7 @@ KET_V1_ROOT=/path/to/ket node tests/scripts/generate-fsrs-fixture.mjs
 
 ## 4. 测试入口
 
-- 生产测试：`src/**/*.test.ts` 直接 import 生产代码；当前 49/49。
+- 生产测试：`src/**/*.test.ts` 直接 import 生产代码；当前 64/64。
 - 参考模型：`cd tests && npm test`，83/82/1；`tests/helpers` 冻结为 oracle（D-066）。
 - FSRS 期望值：`tests/fixtures/fsrs/expected-cards.json` 只读；生成脚本只在决策/版本变更时运行（D-067）。
 - 测试层、夹具清单、未运行项、证据规则：见 `docs/spec/11-工程运行规范.md` §2。
@@ -124,7 +125,7 @@ KET_V1_ROOT=/path/to/ket node tests/scripts/generate-fsrs-fixture.mjs
 | 2026-12-20 | 全量 MVP-1（内容包优先/Part、任务内增减、全量结果页 + phase1 全部功能）在真实浏览器可用（**目标，非承诺**；范围扩大，未达按 D-064 调日期，不砍功能） |
 | L7/S5 | 云同步（普通云存储，D-074）；MVP 用导出/导入换机 |
 
-**当前**：S3-2 第一条真实纵切已完成；S3-3 核心契约已完成；S3-4A 底座服务已完成；生产测试 49/49，S2.1 参考测试 83/82/1；MVP-1 UI 设计文档已产出，待 Stitch 设计；生产 UI 未接入；应用/Worker 未部署。
+**当前**：S3-2 第一条真实纵切已完成；S3-3 核心契约已完成；S3-4A 底座服务已完成；S3-4B 拼写服务已完成；S3-4C 会话续练已完成；生产测试 64/64，S2.1 参考测试 83/82/1；MVP-1 UI 设计文档已产出，待 Stitch 设计；生产 UI 未接入；应用/Worker 未部署。
 
 ---
 
@@ -143,8 +144,8 @@ KET_V1_ROOT=/path/to/ket node tests/scripts/generate-fsrs-fixture.mjs
 - **跳过**：`src/core/rules.ts` + `services/learning/skip.ts`；无确认、不评 FSRS、不计额度、强制入错词本、本任务不再出现；opId 幂等。
 - **纠错**：拼写错误累计、5 入、连对 2 出、连错 4 显示答案；均为核心纯函数。
 - **结果**：`src/core/result.ts` 汇总完成/正确/跳过/真实用时/薄弱词；跳过不进薄弱词列表。
-- **测试**：S3-3 提交时 37/37；含底座服务后总计 49/49；新增 pack/part/session/rules/result/skip/session-service 用例；未接入 UI。
-- **未包含**：内容包优先/Part 页面、真实 spelling/read 服务、结果页/奖励页、导出/导入、真机。
+- **测试**：S3-3 提交时 37/37；含底座/拼写/续练后总计 64/64；新增 pack/part/session/rules/result/skip/session-service/spelling/resume 用例；未接入 UI。
+- **未包含**：内容包优先/Part 页面、read 服务、结果页/奖励页、导出/导入、真机。
 
 ## 11. 底座服务与 UI 设计输入（S3-4A，已完成）
 
@@ -153,4 +154,18 @@ KET_V1_ROOT=/path/to/ket node tests/scripts/generate-fsrs-fixture.mjs
 - **会话装配**：`services/learning/queue.ts`：new（日额度+Part）、review（due+软上限）、drill、browse 的队列计划与条目装配。
 - **宠物只读**：`services/pet/read.ts`：宠物状态与开关读取；不结算。
 - **UI 设计输入**：`docs/spec/12-前端UI设计.md`（D-078）；生产 UI 待 Stitch 方案确认后实现。
-- **测试**：含底座服务总计 49/49；未改任何页面。
+- **测试**：底座提交时 49/49；含后续拼写/续练总计 64/64；未改任何页面。
+
+## 12. 拼写服务（S3-4B，已完成）
+
+- **规范化**：`src/core/spelling.ts`：全角→半角、大小写不敏感、首尾/连续空格归一；接受 `w` + `forms` + `aliases`；不做自动纠错。
+- **提交**：`src/services/learning/spelling.ts`：`submitSpelling` 写卡片业务字段 + `words/spelling` 事件；不写 review、不改 FSRS、不占新词额度。
+- **错词/连错**：错误累计 5 入、连对 2 出；`sessionErrors` 由会话内存传入，连错 4 显示答案；opId 幂等。
+- **测试**：核心 + 服务用例；拼写提交时 56/56；未接 UI。
+
+## 13. 会话续练（S3-4C，已完成）
+
+- **状态**：`src/core/session-state.ts`：`DrillSessionRecord`、48h TTL、config key、剩余项过滤。
+- **服务**：`src/services/learning/resume.ts`：保存/读取/清除 `meta.drillSession`；`evaluateResume` 校验过期、配置失配、包/Part、剩余 eid；new 会话按当前额度过滤；`buildResumeSessionPlan` 输出恢复计划。
+- **记录**：packId/partId?/kind/items/savedAt/activeMs/config(stepOrder/spellMode)；同一时间只保留一份。
+- **测试**：核心 + 服务用例；生产测试总计 64/64；未接 UI。

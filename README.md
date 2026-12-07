@@ -5,21 +5,22 @@
 家庭自用英语学习 PWA，V3 全新重构。`ket`（V1 线上 / V2 冻结）只读，不修改、不复制运行时代码。
 
 - **仓库**：私有 `sulcr1983/ket2`；`main` 跟踪 `origin/main`；当前分支 `feat/s3-foundation`
-- **当前阶段**：S3-3 核心契约 + S3-4A 底座服务已完成（内容目录/Part 进度、学习设置、会话队列装配、宠物只读）；S3-2 纵切保留；MVP-1 UI 设计文档已产出（docs/spec/12），待 Stitch 设计；生产测试 49/49
+- **当前阶段**：S3-3 核心契约 + S3-4A 底座服务 + S3-4B 拼写服务 + S3-4C 会话续练已完成（内容目录/Part 进度、学习设置、会话队列、宠物只读、拼写、drillSession 续练）；S3-2 纵切保留；MVP-1 UI 设计文档已产出（docs/spec/12），待 Stitch 设计；生产测试 64/64
 - **总蓝图**：[BLUEPRINT.md](BLUEPRINT.md)（2026-12-07 整合 18 项拍板；长期阶段 L0–L10）
 - **MVP-1**：完整 phase1 背词 + 内容包优先/Part + 任务内增减 + 全量结果页；朗读、双拼写、zh2en 全部保留（D-059/D-070/D-071）
 - **时间盒 B**：2026-12-20 全量 MVP-1（目标，非承诺；范围较 D-059 扩大，按 D-064 功能不砍、日期可调）
 - **同步**：普通云存储、不做 E2E（D-074）；L7/S5 实现；MVP-1 先用导出/导入换机；D-009 精确合并保留
 - **近期不做**：真题、口语、阅读、自建词库、完整统计、宠物装饰/动作解锁、云同步
 
-## 活跃文档（先读这 6 份 + AI 基准 + 分册）
+## 活跃文档（先读这 6 份 + AI 基准 + 任务清单 + 分册）
 
 1. [BLUEPRINT.md](BLUEPRINT.md) — 总蓝图、长期路线、跨模块原则
 2. [PRODUCT.md](PRODUCT.md) — 产品范围、用户旅程、MVP-1 验收口径
-3. [DECISIONS.md](DECISIONS.md) — 唯一决策入口；D-001～D-080
+3. [DECISIONS.md](DECISIONS.md) — 唯一决策入口；D-001～D-082
 4. [DESIGN.md](DESIGN.md) — 架构、ID/存储、事务、同步、词池
 5. [ENGINEERING.md](ENGINEERING.md) — 技术栈、测试、门禁、部署、Git
 6. 本 README
+7. [TASKS.md](TASKS.md) — 唯一执行任务清单；当前 `T-xxx`、验收与证据
 
 > AI 编程基准：[AGENTS.md](AGENTS.md) — 工作原则、工程硬约束、规则治理；审计流程见 [13-AI上下文与规则审计](docs/spec/13-AI上下文与规则审计.md)。
 
@@ -46,7 +47,7 @@ npm install
 npm run dev
 NODE_OPTIONS= npm run build
 npm run typecheck
-npm test                         # 生产测试 49/49
+npm test                         # 生产测试 64/64
 npm run check:layout             # 目录/命名/白名单检查
 npm run check                    # typecheck + test + layout
 
