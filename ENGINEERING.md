@@ -125,7 +125,7 @@ KET_V1_ROOT=/path/to/ket node tests/scripts/generate-fsrs-fixture.mjs
 | 2026-12-20 | 全量 MVP-1（内容包优先/Part、任务内增减、全量结果页 + phase1 全部功能）在真实浏览器可用（**目标，非承诺**；范围扩大，未达按 D-064 调日期，不砍功能） |
 | L7/S5 | 云同步（普通云存储，D-074）；MVP 用导出/导入换机 |
 
-**当前**：S3-2 第一条真实纵切已完成；S3-3 核心契约已完成；S3-4A 底座服务已完成；S3-4B 拼写服务已完成；S3-4C 会话续练已完成；S3-4D 结算/奖励服务已完成；S3-4E 识别变体已完成；S3-4F 关卡三层配置已完成；S3-5A 多 Part 内容包与首启套装已完成；生产测试 88/88，S2.1 参考测试 83/82/1；MVP-1 UI 设计文档已产出，待 Stitch 设计；生产 UI 未接入；应用/Worker 未部署。
+**当前**：S3-2 第一条真实纵切已完成；S3-3 核心契约已完成；S3-4A 底座服务已完成；S3-4B 拼写服务已完成；S3-4C 会话续练已完成；S3-4D 结算/奖励服务已完成；S3-4E 识别变体已完成；S3-4F 关卡三层配置已完成；S3-5A 多 Part 内容包与首启套装已完成；S3-5B 内容包下载已完成；生产测试 93/93，S2.1 参考测试 83/82/1；MVP-1 UI 设计文档已产出，待 Stitch 设计；生产 UI 未接入；应用/Worker 未部署。
 
 ---
 
@@ -196,3 +196,9 @@ KET_V1_ROOT=/path/to/ket node tests/scripts/generate-fsrs-fixture.mjs
 - **内容**：`content/scripts/build-multipart-pack.mjs` 从扁平 V3 包派生多 Part 包；生成 `ket-core-parts@2026.12.7.1`（2 Parts / 82 词 / sha `e88565…`），参数化可重跑、不读 V1 硬编码路径。
 - **首启**：`services/content/starter.ts`：空库时从内置路径安装并校验首包；已有已装包时跳过，不覆盖当前池。
 - **测试**：首启安装/跳过、多 Part 队列按 Part 取词 3 项；生产测试总计 88/88；未接 UI。
+
+## 18. 内容包下载（S3-5B，已完成）
+
+- **服务**：`services/content/download.ts`：Wi-Fi 自动下载；移动数据/未知网络需确认；`createDownloadQueue` 串行排队；进度回调（pack/pool）；下载前按池大小检查剩余空间。
+- **校验与半装**：先校验 manifest/rawBytes/SHA 再解析，最后才调用原子安装；失败不写 packs/指针，可整包重试。
+- **测试**：成功/网络门控/空间不足/失败重试/串行队列 5 项；生产测试总计 93/93；未接 UI。
