@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-07T10:44:47.790Z",
+  "generatedAt": "2026-12-07T10:59:11.332Z",
   "poolVer": "2026.12.5.1",
   "entries": [
     {
@@ -105,8 +105,7 @@
       "slug": "able",
       "w": "able",
       "wordAudio": "/content/audio/w/able.mp3",
-      "exampleAudio": "/content/audio/e2/able_0.mp3",
-      "image": "/content/images/w/able.png"
+      "exampleAudio": "/content/audio/e2/able_0.mp3"
     },
     {
       "eid": "e_yfamlifp",
@@ -350,8 +349,7 @@
       "slug": "ad",
       "w": "ad",
       "wordAudio": "/content/audio/w/ad.mp3",
-      "exampleAudio": "/content/audio/e2/ad_0.mp3",
-      "image": "/content/images/w/ad.png"
+      "exampleAudio": "/content/audio/e2/ad_0.mp3"
     },
     {
       "eid": "e_3har5w72",
@@ -424,8 +422,7 @@
       "slug": "advanced",
       "w": "advanced",
       "wordAudio": "/content/audio/w/advanced.mp3",
-      "exampleAudio": "/content/audio/e2/advanced_0.mp3",
-      "image": "/content/images/w/advanced.png"
+      "exampleAudio": "/content/audio/e2/advanced_0.mp3"
     },
     {
       "eid": "e_64jc7se3",
@@ -475,8 +472,7 @@
       "slug": "advice",
       "w": "advice",
       "wordAudio": "/content/audio/w/advice.mp3",
-      "exampleAudio": "/content/audio/e2/advice_0.mp3",
-      "image": "/content/images/w/advice.png"
+      "exampleAudio": "/content/audio/e2/advice_0.mp3"
     },
     {
       "eid": "e_4ls4reck",
@@ -484,12 +480,6 @@
       "w": "advise",
       "wordAudio": "/content/audio/w/advise.mp3",
       "exampleAudio": "/content/audio/e2/advise_0.mp3"
-    },
-    {
-      "eid": "e_rzewtgxh",
-      "slug": "aerial",
-      "w": "aerial",
-      "image": "/content/images/w/aerial.svg"
     },
     {
       "eid": "e_g7wc663z",
@@ -525,7 +515,7 @@
       "w": "afraid",
       "wordAudio": "/content/audio/w/afraid.mp3",
       "exampleAudio": "/content/audio/e2/afraid_0.mp3",
-      "image": "/content/images/w/afraid.png"
+      "image": "/content/images/w/afraid.svg"
     },
     {
       "eid": "e_24n7cwh7",
@@ -622,8 +612,7 @@
       "slug": "aged",
       "w": "aged",
       "wordAudio": "/content/audio/w/aged.mp3",
-      "exampleAudio": "/content/audio/e2/aged_0.mp3",
-      "image": "/content/images/w/aged.png"
+      "exampleAudio": "/content/audio/e2/aged_0.mp3"
     },
     {
       "eid": "e_h56a57wm",
@@ -650,8 +639,7 @@
       "slug": "ago",
       "w": "ago",
       "wordAudio": "/content/audio/w/ago.mp3",
-      "exampleAudio": "/content/audio/e2/ago_0.mp3",
-      "image": "/content/images/w/ago.png"
+      "exampleAudio": "/content/audio/e2/ago_0.mp3"
     },
     {
       "eid": "e_imb7tnmc",
@@ -812,8 +800,7 @@
       "slug": "all_the_time",
       "w": "all the time",
       "wordAudio": "/content/audio/w/all_the_time.mp3",
-      "exampleAudio": "/content/audio/e2/all_the_time_0.mp3",
-      "image": "/content/images/w/all_the_time.png"
+      "exampleAudio": "/content/audio/e2/all_the_time_0.mp3"
     },
     {
       "eid": "e_efqrgen2",
@@ -1258,8 +1245,7 @@
       "slug": "apartment_building",
       "w": "apartment building",
       "wordAudio": "/content/audio/w/apartment_building.mp3",
-      "exampleAudio": "/content/audio/e2/apartment_building_0.mp3",
-      "image": "/content/images/w/apartment_building.png"
+      "exampleAudio": "/content/audio/e2/apartment_building_0.mp3"
     },
     {
       "eid": "e_ccyt2y53",
@@ -1280,8 +1266,7 @@
       "slug": "app",
       "w": "app",
       "wordAudio": "/content/audio/w/app.mp3",
-      "exampleAudio": "/content/audio/e2/app_0.mp3",
-      "image": "/content/images/w/app.png"
+      "exampleAudio": "/content/audio/e2/app_0.mp3"
     },
     {
       "eid": "e_vlrpkkw5",
@@ -1426,8 +1411,7 @@
       "slug": "area",
       "w": "area",
       "wordAudio": "/content/audio/w/area.mp3",
-      "exampleAudio": "/content/audio/e2/area_0.mp3",
-      "image": "/content/images/w/area.png"
+      "exampleAudio": "/content/audio/e2/area_0.mp3"
     },
     {
       "eid": "e_zkjbsur7",
@@ -1620,16 +1604,14 @@
       "slug": "as_well",
       "w": "as well",
       "wordAudio": "/content/audio/w/as_well.mp3",
-      "exampleAudio": "/content/audio/e2/as_well_0.mp3",
-      "image": "/content/images/w/as_well.png"
+      "exampleAudio": "/content/audio/e2/as_well_0.mp3"
     },
     {
       "eid": "e_b5ykixp4",
       "slug": "as_well_as",
       "w": "as well as",
       "wordAudio": "/content/audio/w/as_well_as.mp3",
-      "exampleAudio": "/content/audio/e2/as_well_as_0.mp3",
-      "image": "/content/images/w/as_well_as.png"
+      "exampleAudio": "/content/audio/e2/as_well_as_0.mp3"
     },
     {
       "eid": "e_nhnpuzqc",
@@ -1740,8 +1722,7 @@
       "slug": "at_all",
       "w": "at all",
       "wordAudio": "/content/audio/w/at_all.mp3",
-      "exampleAudio": "/content/audio/e2/at_all_0.mp3",
-      "image": "/content/images/w/at_all.png"
+      "exampleAudio": "/content/audio/e2/at_all_0.mp3"
     },
     {
       "eid": "e_5vdqv2jv",
@@ -1977,8 +1958,7 @@
       "slug": "available",
       "w": "available",
       "wordAudio": "/content/audio/w/available.mp3",
-      "exampleAudio": "/content/audio/e2/available_0.mp3",
-      "image": "/content/images/w/available.png"
+      "exampleAudio": "/content/audio/e2/available_0.mp3"
     },
     {
       "eid": "e_goqnoj3u",
@@ -2446,8 +2426,7 @@
       "slug": "bathing_suit",
       "w": "bathing suit",
       "wordAudio": "/content/audio/w/bathing_suit.mp3",
-      "exampleAudio": "/content/audio/e2/bathing_suit_0.mp3",
-      "image": "/content/images/w/bathing_suit.png"
+      "exampleAudio": "/content/audio/e2/bathing_suit_0.mp3"
     },
     {
       "eid": "e_gawkfyyh",
@@ -2629,8 +2608,7 @@
       "slug": "become",
       "w": "become",
       "wordAudio": "/content/audio/w/become.mp3",
-      "exampleAudio": "/content/audio/e2/become_0.mp3",
-      "image": "/content/images/w/become.png"
+      "exampleAudio": "/content/audio/e2/become_0.mp3"
     },
     {
       "eid": "e_3fdy2p2y",
@@ -3257,8 +3235,7 @@
       "slug": "board_game",
       "w": "board game",
       "wordAudio": "/content/audio/w/board_game.mp3",
-      "exampleAudio": "/content/audio/e2/board_game_0.mp3",
-      "image": "/content/images/w/board_game.png"
+      "exampleAudio": "/content/audio/e2/board_game_0.mp3"
     },
     {
       "eid": "e_2dnm7sn7",
@@ -3437,8 +3414,7 @@
       "slug": "born",
       "w": "born",
       "wordAudio": "/content/audio/w/born.mp3",
-      "exampleAudio": "/content/audio/e2/born_0.mp3",
-      "image": "/content/images/w/born.png"
+      "exampleAudio": "/content/audio/e2/born_0.mp3"
     },
     {
       "eid": "e_saruqv5o",
@@ -3631,12 +3607,6 @@
       "image": "/content/images/w/brave.png"
     },
     {
-      "eid": "e_hbtdynmo",
-      "slug": "brazil",
-      "w": "Brazil",
-      "image": "/content/images/w/brazil.svg"
-    },
-    {
       "eid": "e_exaozwln",
       "slug": "bread",
       "w": "bread",
@@ -3657,8 +3627,7 @@
       "slug": "break_down",
       "w": "break down",
       "wordAudio": "/content/audio/w/break_down.mp3",
-      "exampleAudio": "/content/audio/e2/break_down_0.mp3",
-      "image": "/content/images/w/break_down.png"
+      "exampleAudio": "/content/audio/e2/break_down_0.mp3"
     },
     {
       "eid": "e_tv3pgfas",
@@ -3766,8 +3735,7 @@
       "slug": "bring_back",
       "w": "bring back",
       "wordAudio": "/content/audio/w/bring_back.mp3",
-      "exampleAudio": "/content/audio/e2/bring_back_0.mp3",
-      "image": "/content/images/w/bring_back.png"
+      "exampleAudio": "/content/audio/e2/bring_back_0.mp3"
     },
     {
       "eid": "e_osfefiud",
@@ -4026,16 +3994,14 @@
       "slug": "business",
       "w": "business",
       "wordAudio": "/content/audio/w/business.mp3",
-      "exampleAudio": "/content/audio/e2/business_0.mp3",
-      "image": "/content/images/w/business.png"
+      "exampleAudio": "/content/audio/e2/business_0.mp3"
     },
     {
       "eid": "e_ypn4j3t3",
       "slug": "business_person",
       "w": "business person",
       "wordAudio": "/content/audio/w/business_person.mp3",
-      "exampleAudio": "/content/audio/e2/business_person_0.mp3",
-      "image": "/content/images/w/business_person.png"
+      "exampleAudio": "/content/audio/e2/business_person_0.mp3"
     },
     {
       "eid": "e_36jbgclw",
@@ -4135,8 +4101,7 @@
       "slug": "by_accident",
       "w": "by accident",
       "wordAudio": "/content/audio/w/by_accident.mp3",
-      "exampleAudio": "/content/audio/e2/by_accident_0.mp3",
-      "image": "/content/images/w/by_accident.png"
+      "exampleAudio": "/content/audio/e2/by_accident_0.mp3"
     },
     {
       "eid": "e_5x2seusl",
@@ -4157,8 +4122,7 @@
       "slug": "by_post",
       "w": "by post",
       "wordAudio": "/content/audio/w/by_post.mp3",
-      "exampleAudio": "/content/audio/e2/by_post_0.mp3",
-      "image": "/content/images/w/by_post.png"
+      "exampleAudio": "/content/audio/e2/by_post_0.mp3"
     },
     {
       "eid": "e_owjzylju",
@@ -4172,8 +4136,7 @@
       "slug": "by_the_way",
       "w": "by the way",
       "wordAudio": "/content/audio/w/by_the_way.mp3",
-      "exampleAudio": "/content/audio/e2/by_the_way_0.mp3",
-      "image": "/content/images/w/by_the_way.png"
+      "exampleAudio": "/content/audio/e2/by_the_way_0.mp3"
     },
     {
       "eid": "e_go3o5rn6",
@@ -4459,8 +4422,7 @@
       "slug": "cannot",
       "w": "cannot",
       "wordAudio": "/content/audio/w/cannot.mp3",
-      "exampleAudio": "/content/audio/e2/cannot_0.mp3",
-      "image": "/content/images/w/cannot.png"
+      "exampleAudio": "/content/audio/e2/cannot_0.mp3"
     },
     {
       "eid": "e_s3sbyaa6",
@@ -4556,8 +4518,7 @@
       "slug": "careful",
       "w": "careful",
       "wordAudio": "/content/audio/w/careful.mp3",
-      "exampleAudio": "/content/audio/e2/careful_0.mp3",
-      "image": "/content/images/w/careful.png"
+      "exampleAudio": "/content/audio/e2/careful_0.mp3"
     },
     {
       "eid": "e_4yequ24s",
@@ -4653,8 +4614,7 @@
       "slug": "case",
       "w": "case",
       "wordAudio": "/content/audio/w/case.mp3",
-      "exampleAudio": "/content/audio/e2/case_0.mp3",
-      "image": "/content/images/w/case.png"
+      "exampleAudio": "/content/audio/e2/case_0.mp3"
     },
     {
       "eid": "e_7jzftsjn",
@@ -4662,7 +4622,7 @@
       "w": "cash",
       "wordAudio": "/content/audio/w/cash.mp3",
       "exampleAudio": "/content/audio/e2/cash_0.mp3",
-      "image": "/content/images/w/cash.png"
+      "image": "/content/images/w/cash.svg"
     },
     {
       "eid": "e_lgmqhfkm",
@@ -4726,12 +4686,6 @@
       "w": "cathedral",
       "wordAudio": "/content/audio/w/cathedral.mp3",
       "exampleAudio": "/content/audio/e2/cathedral_0.mp3"
-    },
-    {
-      "eid": "e_anhfx67g",
-      "slug": "catherine",
-      "w": "CatherineⅡ",
-      "image": "/content/images/w/catherine.svg"
     },
     {
       "eid": "e_elwftic5",
@@ -5058,7 +5012,7 @@
       "w": "channel",
       "wordAudio": "/content/audio/w/channel.mp3",
       "exampleAudio": "/content/audio/e2/channel_0.mp3",
-      "image": "/content/images/w/channel.png"
+      "image": "/content/images/w/channel.svg"
     },
     {
       "eid": "e_vjqzbsnz",
@@ -5402,8 +5356,7 @@
       "slug": "chip",
       "w": "chip",
       "wordAudio": "/content/audio/w/chip.mp3",
-      "exampleAudio": "/content/audio/e2/chip_0.mp3",
-      "image": "/content/images/w/chip.svg"
+      "exampleAudio": "/content/audio/e2/chip_0.mp3"
     },
     {
       "eid": "e_xcvwceog",
@@ -5594,15 +5547,14 @@
       "w": "class",
       "wordAudio": "/content/audio/w/class.mp3",
       "exampleAudio": "/content/audio/e2/class_0.mp3",
-      "image": "/content/images/w/class.png"
+      "image": "/content/images/w/class.svg"
     },
     {
       "eid": "e_dbsndgjw",
       "slug": "classical",
       "w": "classical",
       "wordAudio": "/content/audio/w/classical.mp3",
-      "exampleAudio": "/content/audio/e2/classical_0.mp3",
-      "image": "/content/images/w/classical.png"
+      "exampleAudio": "/content/audio/e2/classical_0.mp3"
     },
     {
       "eid": "e_l33hkkut",
@@ -5983,8 +5935,7 @@
       "slug": "college",
       "w": "college",
       "wordAudio": "/content/audio/w/college.mp3",
-      "exampleAudio": "/content/audio/e2/college_0.mp3",
-      "image": "/content/images/w/college.png"
+      "exampleAudio": "/content/audio/e2/college_0.mp3"
     },
     {
       "eid": "e_6kgij6yd",
@@ -6667,8 +6618,7 @@
       "slug": "cottage",
       "w": "cottage",
       "wordAudio": "/content/audio/w/cottage.mp3",
-      "exampleAudio": "/content/audio/e2/cottage_0.mp3",
-      "image": "/content/images/w/cottage.svg"
+      "exampleAudio": "/content/audio/e2/cottage_0.mp3"
     },
     {
       "eid": "e_ca2e5jqz",
@@ -6810,12 +6760,6 @@
       "slug": "cracker",
       "w": "cracker",
       "image": "/content/images/w/cracker.svg"
-    },
-    {
-      "eid": "e_74gfqqzu",
-      "slug": "craft",
-      "w": "craft",
-      "image": "/content/images/w/craft.svg"
     },
     {
       "eid": "e_baj4b3t4",
@@ -7232,8 +7176,7 @@
       "slug": "customer",
       "w": "customer",
       "wordAudio": "/content/audio/w/customer.mp3",
-      "exampleAudio": "/content/audio/e2/customer_0.mp3",
-      "image": "/content/images/w/customer.png"
+      "exampleAudio": "/content/audio/e2/customer_0.mp3"
     },
     {
       "eid": "e_3imgrdjn",
@@ -7492,8 +7435,7 @@
       "slug": "dear",
       "w": "dear",
       "wordAudio": "/content/audio/w/dear.mp3",
-      "exampleAudio": "/content/audio/e2/dear_0.mp3",
-      "image": "/content/images/w/dear.png"
+      "exampleAudio": "/content/audio/e2/dear_0.mp3"
     },
     {
       "eid": "e_jhyn623e",
@@ -7614,8 +7556,7 @@
       "slug": "degree",
       "w": "degree",
       "wordAudio": "/content/audio/w/degree.mp3",
-      "exampleAudio": "/content/audio/e2/degree_0.mp3",
-      "image": "/content/images/w/degree.png"
+      "exampleAudio": "/content/audio/e2/degree_0.mp3"
     },
     {
       "eid": "e_4hlewjnq",
@@ -7986,8 +7927,7 @@
       "slug": "difference",
       "w": "difference",
       "wordAudio": "/content/audio/w/difference.mp3",
-      "exampleAudio": "/content/audio/e2/difference_0.mp3",
-      "image": "/content/images/w/difference.png"
+      "exampleAudio": "/content/audio/e2/difference_0.mp3"
     },
     {
       "eid": "e_m4zw5hop",
@@ -8025,16 +7965,14 @@
       "slug": "digital",
       "w": "digital",
       "wordAudio": "/content/audio/w/digital.mp3",
-      "exampleAudio": "/content/audio/e2/digital_0.mp3",
-      "image": "/content/images/w/digital.png"
+      "exampleAudio": "/content/audio/e2/digital_0.mp3"
     },
     {
       "eid": "e_svaaojin",
       "slug": "digital_camera",
       "w": "digital camera",
       "wordAudio": "/content/audio/w/digital_camera.mp3",
-      "exampleAudio": "/content/audio/e2/digital_camera_0.mp3",
-      "image": "/content/images/w/digital_camera.png"
+      "exampleAudio": "/content/audio/e2/digital_camera_0.mp3"
     },
     {
       "eid": "e_gysuccw7",
@@ -8367,8 +8305,7 @@
       "slug": "diving",
       "w": "diving",
       "wordAudio": "/content/audio/w/diving.mp3",
-      "exampleAudio": "/content/audio/e2/diving_0.mp3",
-      "image": "/content/images/w/diving.png"
+      "exampleAudio": "/content/audio/e2/diving_0.mp3"
     },
     {
       "eid": "e_onfaxwfg",
@@ -8609,8 +8546,7 @@
       "slug": "dr",
       "w": "Dr",
       "wordAudio": "/content/audio/w/dr.mp3",
-      "exampleAudio": "/content/audio/e2/dr_0.mp3",
-      "image": "/content/images/w/dr.png"
+      "exampleAudio": "/content/audio/e2/dr_0.mp3"
     },
     {
       "eid": "e_u6r5ivvh",
@@ -8771,12 +8707,6 @@
       "image": "/content/images/w/droplet.png"
     },
     {
-      "eid": "e_ykbnzak3",
-      "slug": "drown",
-      "w": "drown",
-      "image": "/content/images/w/drown.svg"
-    },
-    {
       "eid": "e_pczdchzy",
       "slug": "drugstore",
       "w": "drugstore",
@@ -8931,8 +8861,7 @@
       "slug": "each",
       "w": "each",
       "wordAudio": "/content/audio/w/each.mp3",
-      "exampleAudio": "/content/audio/e2/each_0.mp3",
-      "image": "/content/images/w/each.png"
+      "exampleAudio": "/content/audio/e2/each_0.mp3"
     },
     {
       "eid": "e_4xroi7cg",
@@ -8953,8 +8882,7 @@
       "slug": "each_other",
       "w": "each other",
       "wordAudio": "/content/audio/w/each_other.mp3",
-      "exampleAudio": "/content/audio/e2/each_other_0.mp3",
-      "image": "/content/images/w/each_other.png"
+      "exampleAudio": "/content/audio/e2/each_other_0.mp3"
     },
     {
       "eid": "e_d37pvlse",
@@ -8999,16 +8927,14 @@
       "slug": "early",
       "w": "early",
       "wordAudio": "/content/audio/w/early.mp3",
-      "exampleAudio": "/content/audio/e2/early_0.mp3",
-      "image": "/content/images/w/early.png"
+      "exampleAudio": "/content/audio/e2/early_0.mp3"
     },
     {
       "eid": "e_hqrdvk22",
       "slug": "earn",
       "w": "earn",
       "wordAudio": "/content/audio/w/earn.mp3",
-      "exampleAudio": "/content/audio/e2/earn_0.mp3",
-      "image": "/content/images/w/earn.png"
+      "exampleAudio": "/content/audio/e2/earn_0.mp3"
     },
     {
       "eid": "e_ksdooaby",
@@ -9250,8 +9176,7 @@
       "slug": "electric",
       "w": "electric",
       "wordAudio": "/content/audio/w/electric.mp3",
-      "exampleAudio": "/content/audio/e2/electric_0.mp3",
-      "image": "/content/images/w/electric.png"
+      "exampleAudio": "/content/audio/e2/electric_0.mp3"
     },
     {
       "eid": "e_bauv5way",
@@ -9749,8 +9674,7 @@
       "slug": "evening",
       "w": "evening",
       "wordAudio": "/content/audio/w/evening.mp3",
-      "exampleAudio": "/content/audio/e2/evening_0.mp3",
-      "image": "/content/images/w/evening.png"
+      "exampleAudio": "/content/audio/e2/evening_0.mp3"
     },
     {
       "eid": "e_py3jn66j",
@@ -10193,8 +10117,7 @@
       "slug": "fact",
       "w": "fact",
       "wordAudio": "/content/audio/w/fact.mp3",
-      "exampleAudio": "/content/audio/e2/fact_0.mp3",
-      "image": "/content/images/w/fact.png"
+      "exampleAudio": "/content/audio/e2/fact_0.mp3"
     },
     {
       "eid": "e_xbjpxdf2",
@@ -10231,8 +10154,7 @@
       "slug": "fair",
       "w": "fair",
       "wordAudio": "/content/audio/w/fair.mp3",
-      "exampleAudio": "/content/audio/e2/fair_0.mp3",
-      "image": "/content/images/w/fair.png"
+      "exampleAudio": "/content/audio/e2/fair_0.mp3"
     },
     {
       "eid": "e_gynjv5of",
@@ -10411,8 +10333,7 @@
       "slug": "fast_food",
       "w": "fast food",
       "wordAudio": "/content/audio/w/fast_food.mp3",
-      "exampleAudio": "/content/audio/e2/fast_food_0.mp3",
-      "image": "/content/images/w/fast_food.png"
+      "exampleAudio": "/content/audio/e2/fast_food_0.mp3"
     },
     {
       "eid": "e_boqdhbi2",
@@ -10576,8 +10497,7 @@
       "slug": "felt",
       "w": "felt",
       "wordAudio": "/content/audio/w/felt.mp3",
-      "exampleAudio": "/content/audio/e2/felt_0.mp3",
-      "image": "/content/images/w/felt.svg"
+      "exampleAudio": "/content/audio/e2/felt_0.mp3"
     },
     {
       "eid": "e_uvlbplzl",
@@ -10764,8 +10684,7 @@
       "slug": "final",
       "w": "final",
       "wordAudio": "/content/audio/w/final.mp3",
-      "exampleAudio": "/content/audio/e2/final_0.mp3",
-      "image": "/content/images/w/final.png"
+      "exampleAudio": "/content/audio/e2/final_0.mp3"
     },
     {
       "eid": "e_vlrdaqaj",
@@ -10794,8 +10713,7 @@
       "slug": "find_out",
       "w": "find out",
       "wordAudio": "/content/audio/w/find_out.mp3",
-      "exampleAudio": "/content/audio/e2/find_out_0.mp3",
-      "image": "/content/images/w/find_out.png"
+      "exampleAudio": "/content/audio/e2/find_out_0.mp3"
     },
     {
       "eid": "e_irnyrhcp",
@@ -10951,8 +10869,7 @@
       "slug": "first_of_all",
       "w": "first of all",
       "wordAudio": "/content/audio/w/first_of_all.mp3",
-      "exampleAudio": "/content/audio/e2/first_of_all_0.mp3",
-      "image": "/content/images/w/first_of_all.png"
+      "exampleAudio": "/content/audio/e2/first_of_all_0.mp3"
     },
     {
       "eid": "e_aokvhga2",
@@ -11366,8 +11283,7 @@
       "slug": "for_sale",
       "w": "for sale",
       "wordAudio": "/content/audio/w/for_sale.mp3",
-      "exampleAudio": "/content/audio/e2/for_sale_0.mp3",
-      "image": "/content/images/w/for_sale.png"
+      "exampleAudio": "/content/audio/e2/for_sale_0.mp3"
     },
     {
       "eid": "e_z46ypnfc",
@@ -11407,8 +11323,7 @@
       "slug": "foreign",
       "w": "foreign",
       "wordAudio": "/content/audio/w/foreign.mp3",
-      "exampleAudio": "/content/audio/e2/foreign_0.mp3",
-      "image": "/content/images/w/foreign.png"
+      "exampleAudio": "/content/audio/e2/foreign_0.mp3"
     },
     {
       "eid": "e_7uy3okvi",
@@ -11626,8 +11541,7 @@
       "slug": "fresh",
       "w": "fresh",
       "wordAudio": "/content/audio/w/fresh.mp3",
-      "exampleAudio": "/content/audio/e2/fresh_0.mp3",
-      "image": "/content/images/w/fresh.png"
+      "exampleAudio": "/content/audio/e2/fresh_0.mp3"
     },
     {
       "eid": "e_qehsd2wl",
@@ -11672,8 +11586,7 @@
       "slug": "friendly",
       "w": "friendly",
       "wordAudio": "/content/audio/w/friendly.mp3",
-      "exampleAudio": "/content/audio/e2/friendly_0.mp3",
-      "image": "/content/images/w/friendly.png"
+      "exampleAudio": "/content/audio/e2/friendly_0.mp3"
     },
     {
       "eid": "e_ohh4prmi",
@@ -11895,8 +11808,7 @@
       "slug": "gallery",
       "w": "gallery",
       "wordAudio": "/content/audio/w/gallery.mp3",
-      "exampleAudio": "/content/audio/e2/gallery_0.mp3",
-      "image": "/content/images/w/gallery.png"
+      "exampleAudio": "/content/audio/e2/gallery_0.mp3"
     },
     {
       "eid": "e_bqnjr3nz",
@@ -12071,8 +11983,7 @@
       "slug": "get_fit",
       "w": "get fit",
       "wordAudio": "/content/audio/w/get_fit.mp3",
-      "exampleAudio": "/content/audio/e2/get_fit_0.mp3",
-      "image": "/content/images/w/get_fit.png"
+      "exampleAudio": "/content/audio/e2/get_fit_0.mp3"
     },
     {
       "eid": "e_irq3fpwi",
@@ -12219,8 +12130,7 @@
       "slug": "glad",
       "w": "glad",
       "wordAudio": "/content/audio/w/glad.mp3",
-      "exampleAudio": "/content/audio/e2/glad_0.mp3",
-      "image": "/content/images/w/glad.png"
+      "exampleAudio": "/content/audio/e2/glad_0.mp3"
     },
     {
       "eid": "e_ifa75dxg",
@@ -12488,8 +12398,7 @@
       "slug": "good_looking",
       "w": "good-looking",
       "wordAudio": "/content/audio/w/good_looking.mp3",
-      "exampleAudio": "/content/audio/e2/good_looking_0.mp3",
-      "image": "/content/images/w/good_looking.png"
+      "exampleAudio": "/content/audio/e2/good_looking_0.mp3"
     },
     {
       "eid": "e_yg4shwre",
@@ -12581,8 +12490,7 @@
       "slug": "grade",
       "w": "grade",
       "wordAudio": "/content/audio/w/grade.mp3",
-      "exampleAudio": "/content/audio/e2/grade_0.mp3",
-      "image": "/content/images/w/grade.png"
+      "exampleAudio": "/content/audio/e2/grade_0.mp3"
     },
     {
       "eid": "e_v6xsmym7",
@@ -12603,8 +12511,7 @@
       "slug": "gram",
       "w": "gram",
       "wordAudio": "/content/audio/w/gram.mp3",
-      "exampleAudio": "/content/audio/e2/gram_0.mp3",
-      "image": "/content/images/w/gram.png"
+      "exampleAudio": "/content/audio/e2/gram_0.mp3"
     },
     {
       "eid": "e_yjigoolr",
@@ -12640,8 +12547,7 @@
       "slug": "granddad",
       "w": "grand(d)ad",
       "wordAudio": "/content/audio/w/granddad.mp3",
-      "exampleAudio": "/content/audio/e2/granddad_0.mp3",
-      "image": "/content/images/w/granddad.png"
+      "exampleAudio": "/content/audio/e2/granddad_0.mp3"
     },
     {
       "eid": "e_c5h6urbf",
@@ -12857,8 +12763,7 @@
       "slug": "grilled",
       "w": "grilled",
       "wordAudio": "/content/audio/w/grilled.mp3",
-      "exampleAudio": "/content/audio/e2/grilled_0.mp3",
-      "image": "/content/images/w/grilled.png"
+      "exampleAudio": "/content/audio/e2/grilled_0.mp3"
     },
     {
       "eid": "e_5x2qygg7",
@@ -12877,8 +12782,7 @@
       "slug": "grocery_store",
       "w": "grocery store",
       "wordAudio": "/content/audio/w/grocery_store.mp3",
-      "exampleAudio": "/content/audio/e2/grocery_store_0.mp3",
-      "image": "/content/images/w/grocery_store.png"
+      "exampleAudio": "/content/audio/e2/grocery_store_0.mp3"
     },
     {
       "eid": "e_sslaebza",
@@ -12916,8 +12820,7 @@
       "slug": "grow_up",
       "w": "grow up",
       "wordAudio": "/content/audio/w/grow_up.mp3",
-      "exampleAudio": "/content/audio/e2/grow_up_0.mp3",
-      "image": "/content/images/w/grow_up.png"
+      "exampleAudio": "/content/audio/e2/grow_up_0.mp3"
     },
     {
       "eid": "e_35oa5lfe",
@@ -12947,24 +12850,21 @@
       "slug": "guess_what",
       "w": "Guess what?",
       "wordAudio": "/content/audio/w/guess_what.mp3",
-      "exampleAudio": "/content/audio/e2/guess_what_0.mp3",
-      "image": "/content/images/w/guess_what.png"
+      "exampleAudio": "/content/audio/e2/guess_what_0.mp3"
     },
     {
       "eid": "e_pjo52qxv",
       "slug": "guest",
       "w": "guest",
       "wordAudio": "/content/audio/w/guest.mp3",
-      "exampleAudio": "/content/audio/e2/guest_0.mp3",
-      "image": "/content/images/w/guest.png"
+      "exampleAudio": "/content/audio/e2/guest_0.mp3"
     },
     {
       "eid": "e_zibibyz3",
       "slug": "guest_house",
       "w": "guest-house",
       "wordAudio": "/content/audio/w/guest_house.mp3",
-      "exampleAudio": "/content/audio/e2/guest_house_0.mp3",
-      "image": "/content/images/w/guest_house.png"
+      "exampleAudio": "/content/audio/e2/guest_house_0.mp3"
     },
     {
       "eid": "e_vr6kl6sm",
@@ -12995,12 +12895,6 @@
       "w": "guilty",
       "wordAudio": "/content/audio/w/guilty.mp3",
       "exampleAudio": "/content/audio/e2/guilty_0.mp3"
-    },
-    {
-      "eid": "e_afjlu5ms",
-      "slug": "guinea",
-      "w": "guinea",
-      "image": "/content/images/w/guinea.svg"
     },
     {
       "eid": "e_yvujqwba",
@@ -13126,8 +13020,7 @@
       "slug": "half_price",
       "w": "half-price",
       "wordAudio": "/content/audio/w/half_price.mp3",
-      "exampleAudio": "/content/audio/e2/half_price_0.mp3",
-      "image": "/content/images/w/half_price.png"
+      "exampleAudio": "/content/audio/e2/half_price_0.mp3"
     },
     {
       "eid": "e_canpbuhz",
@@ -13405,8 +13298,7 @@
       "slug": "have_got_to",
       "w": "have got to",
       "wordAudio": "/content/audio/w/have_got_to.mp3",
-      "exampleAudio": "/content/audio/e2/have_got_to_0.mp3",
-      "image": "/content/images/w/have_got_to.png"
+      "exampleAudio": "/content/audio/e2/have_got_to_0.mp3"
     },
     {
       "eid": "e_xirgbx6m",
@@ -13722,8 +13614,7 @@
       "slug": "hey",
       "w": "hey",
       "wordAudio": "/content/audio/w/hey.mp3",
-      "exampleAudio": "/content/audio/e2/hey_0.mp3",
-      "image": "/content/images/w/hey.png"
+      "exampleAudio": "/content/audio/e2/hey_0.mp3"
     },
     {
       "eid": "e_gayl33yi",
@@ -13811,8 +13702,7 @@
       "slug": "hip_hop",
       "w": "hip hop",
       "wordAudio": "/content/audio/w/hip_hop.mp3",
-      "exampleAudio": "/content/audio/e2/hip_hop_0.mp3",
-      "image": "/content/images/w/hip_hop.png"
+      "exampleAudio": "/content/audio/e2/hip_hop_0.mp3"
     },
     {
       "eid": "e_pdivnaov",
@@ -13885,8 +13775,7 @@
       "slug": "hobby",
       "w": "hobby",
       "wordAudio": "/content/audio/w/hobby.mp3",
-      "exampleAudio": "/content/audio/e2/hobby_0.mp3",
-      "image": "/content/images/w/hobby.png"
+      "exampleAudio": "/content/audio/e2/hobby_0.mp3"
     },
     {
       "eid": "e_n5vgzwq2",
@@ -13937,8 +13826,7 @@
       "slug": "holiday",
       "w": "holiday",
       "wordAudio": "/content/audio/w/holiday.mp3",
-      "exampleAudio": "/content/audio/e2/holiday_0.mp3",
-      "image": "/content/images/w/holiday.png"
+      "exampleAudio": "/content/audio/e2/holiday_0.mp3"
     },
     {
       "eid": "e_rhiugxcl",
@@ -14477,16 +14365,14 @@
       "slug": "idea",
       "w": "idea",
       "wordAudio": "/content/audio/w/idea.mp3",
-      "exampleAudio": "/content/audio/e2/idea_0.mp3",
-      "image": "/content/images/w/idea.png"
+      "exampleAudio": "/content/audio/e2/idea_0.mp3"
     },
     {
       "eid": "e_vf7bfsyj",
       "slug": "identification",
       "w": "identification",
       "wordAudio": "/content/audio/w/identification.mp3",
-      "exampleAudio": "/content/audio/e2/identification_0.mp3",
-      "image": "/content/images/w/identification.png"
+      "exampleAudio": "/content/audio/e2/identification_0.mp3"
     },
     {
       "eid": "e_56vwhbv6",
@@ -14767,8 +14653,7 @@
       "slug": "indoor",
       "w": "indoor",
       "wordAudio": "/content/audio/w/indoor.mp3",
-      "exampleAudio": "/content/audio/e2/indoor_0.mp3",
-      "image": "/content/images/w/indoor.png"
+      "exampleAudio": "/content/audio/e2/indoor_0.mp3"
     },
     {
       "eid": "e_yoebajpd",
@@ -14880,8 +14765,7 @@
       "slug": "inside",
       "w": "inside",
       "wordAudio": "/content/audio/w/inside.mp3",
-      "exampleAudio": "/content/audio/e2/inside_0.mp3",
-      "image": "/content/images/w/inside.svg"
+      "exampleAudio": "/content/audio/e2/inside_0.mp3"
     },
     {
       "eid": "e_bulrtmi6",
@@ -14917,8 +14801,7 @@
       "slug": "instead",
       "w": "instead",
       "wordAudio": "/content/audio/w/instead.mp3",
-      "exampleAudio": "/content/audio/e2/instead_0.mp3",
-      "image": "/content/images/w/instead.png"
+      "exampleAudio": "/content/audio/e2/instead_0.mp3"
     },
     {
       "eid": "e_utm5d2gu",
@@ -15021,8 +14904,7 @@
       "slug": "international",
       "w": "international",
       "wordAudio": "/content/audio/w/international.mp3",
-      "exampleAudio": "/content/audio/e2/international_0.mp3",
-      "image": "/content/images/w/international.png"
+      "exampleAudio": "/content/audio/e2/international_0.mp3"
     },
     {
       "eid": "e_7mla4iv3",
@@ -15174,8 +15056,7 @@
       "slug": "is",
       "w": "is",
       "wordAudio": "/content/audio/w/is.mp3",
-      "exampleAudio": "/content/audio/e2/is_0.mp3",
-      "image": "/content/images/w/is.svg"
+      "exampleAudio": "/content/audio/e2/is_0.mp3"
     },
     {
       "eid": "e_ssi4va3q",
@@ -15302,8 +15183,7 @@
       "slug": "its",
       "w": "its",
       "wordAudio": "/content/audio/w/its.mp3",
-      "exampleAudio": "/content/audio/e2/its_0.mp3",
-      "image": "/content/images/w/its.png"
+      "exampleAudio": "/content/audio/e2/its_0.mp3"
     },
     {
       "eid": "e_oetvsv32",
@@ -15601,8 +15481,7 @@
       "slug": "jungle",
       "w": "jungle",
       "wordAudio": "/content/audio/w/jungle.mp3",
-      "exampleAudio": "/content/audio/e2/jungle_0.mp3",
-      "image": "/content/images/w/jungle.svg"
+      "exampleAudio": "/content/audio/e2/jungle_0.mp3"
     },
     {
       "eid": "e_5akqgzu6",
@@ -15615,8 +15494,7 @@
       "slug": "just",
       "w": "just",
       "wordAudio": "/content/audio/w/just.mp3",
-      "exampleAudio": "/content/audio/e2/just_0.mp3",
-      "image": "/content/images/w/just.png"
+      "exampleAudio": "/content/audio/e2/just_0.mp3"
     },
     {
       "eid": "e_5ld75o2f",
@@ -16427,8 +16305,7 @@
       "slug": "let",
       "w": "let",
       "wordAudio": "/content/audio/w/let.mp3",
-      "exampleAudio": "/content/audio/e2/let_0.mp3",
-      "image": "/content/images/w/let.png"
+      "exampleAudio": "/content/audio/e2/let_0.mp3"
     },
     {
       "eid": "e_uylinh4x",
@@ -16515,8 +16392,7 @@
       "slug": "licence",
       "w": "licence",
       "wordAudio": "/content/audio/w/licence.mp3",
-      "exampleAudio": "/content/audio/e2/licence_0.mp3",
-      "image": "/content/images/w/licence.png"
+      "exampleAudio": "/content/audio/e2/licence_0.mp3"
     },
     {
       "eid": "e_jauxkulj",
@@ -16529,8 +16405,7 @@
       "slug": "lie",
       "w": "lie",
       "wordAudio": "/content/audio/w/lie.mp3",
-      "exampleAudio": "/content/audio/e2/lie_0.mp3",
-      "image": "/content/images/w/lie.svg"
+      "exampleAudio": "/content/audio/e2/lie_0.mp3"
     },
     {
       "eid": "e_4prxti36",
@@ -16830,8 +16705,7 @@
       "slug": "local",
       "w": "local",
       "wordAudio": "/content/audio/w/local.mp3",
-      "exampleAudio": "/content/audio/e2/local_0.mp3",
-      "image": "/content/images/w/local.png"
+      "exampleAudio": "/content/audio/e2/local_0.mp3"
     },
     {
       "eid": "e_bl6metbx",
@@ -16953,8 +16827,7 @@
       "slug": "look_out",
       "w": "look out",
       "wordAudio": "/content/audio/w/look_out.mp3",
-      "exampleAudio": "/content/audio/e2/look_out_0.mp3",
-      "image": "/content/images/w/look_out.png"
+      "exampleAudio": "/content/audio/e2/look_out_0.mp3"
     },
     {
       "eid": "e_bfrncj4e",
@@ -17183,8 +17056,7 @@
       "slug": "mad",
       "w": "mad",
       "wordAudio": "/content/audio/w/mad.mp3",
-      "exampleAudio": "/content/audio/e2/mad_0.mp3",
-      "image": "/content/images/w/mad.png"
+      "exampleAudio": "/content/audio/e2/mad_0.mp3"
     },
     {
       "eid": "e_qrzsq3pa",
@@ -17290,8 +17162,7 @@
       "slug": "make",
       "w": "make",
       "wordAudio": "/content/audio/w/make.mp3",
-      "exampleAudio": "/content/audio/e2/make_0.mp3",
-      "image": "/content/images/w/make.svg"
+      "exampleAudio": "/content/audio/e2/make_0.mp3"
     },
     {
       "eid": "e_cvc7gcoo",
@@ -17337,8 +17208,7 @@
       "slug": "make_sure_that",
       "w": "make sure that",
       "wordAudio": "/content/audio/w/make_sure_that.mp3",
-      "exampleAudio": "/content/audio/e2/make_sure_that_0.mp3",
-      "image": "/content/images/w/make_sure_that.png"
+      "exampleAudio": "/content/audio/e2/make_sure_that_0.mp3"
     },
     {
       "eid": "e_w2hbsj4j",
@@ -17584,8 +17454,7 @@
       "slug": "matter",
       "w": "matter",
       "wordAudio": "/content/audio/w/matter.mp3",
-      "exampleAudio": "/content/audio/e2/matter_0.mp3",
-      "image": "/content/images/w/matter.png"
+      "exampleAudio": "/content/audio/e2/matter_0.mp3"
     },
     {
       "eid": "e_v7tvnitm",
@@ -17628,16 +17497,14 @@
       "slug": "meal",
       "w": "meal",
       "wordAudio": "/content/audio/w/meal.mp3",
-      "exampleAudio": "/content/audio/e2/meal_0.mp3",
-      "image": "/content/images/w/meal.png"
+      "exampleAudio": "/content/audio/e2/meal_0.mp3"
     },
     {
       "eid": "e_c5xxh5yp",
       "slug": "mean",
       "w": "mean",
       "wordAudio": "/content/audio/w/mean.mp3",
-      "exampleAudio": "/content/audio/e2/mean_0.mp3",
-      "image": "/content/images/w/mean.png"
+      "exampleAudio": "/content/audio/e2/mean_0.mp3"
     },
     {
       "eid": "e_6zsante5",
@@ -17773,8 +17640,7 @@
       "slug": "member",
       "w": "member",
       "wordAudio": "/content/audio/w/member.mp3",
-      "exampleAudio": "/content/audio/e2/member_0.mp3",
-      "image": "/content/images/w/member.png"
+      "exampleAudio": "/content/audio/e2/member_0.mp3"
     },
     {
       "eid": "e_oujxmthy",
@@ -17852,12 +17718,6 @@
       "slug": "mermaid",
       "w": "mermaid",
       "image": "/content/images/w/mermaid.png"
-    },
-    {
-      "eid": "e_dy6vtysl",
-      "slug": "merry",
-      "w": "merry",
-      "image": "/content/images/w/merry.svg"
     },
     {
       "eid": "e_x2rnzyh4",
@@ -17994,8 +17854,7 @@
       "slug": "mile",
       "w": "mile",
       "wordAudio": "/content/audio/w/mile.mp3",
-      "exampleAudio": "/content/audio/e2/mile_0.mp3",
-      "image": "/content/images/w/mile.png"
+      "exampleAudio": "/content/audio/e2/mile_0.mp3"
     },
     {
       "eid": "e_jqtzdrdg",
@@ -18059,8 +17918,7 @@
       "slug": "mind",
       "w": "mind",
       "wordAudio": "/content/audio/w/mind.mp3",
-      "exampleAudio": "/content/audio/e2/mind_0.mp3",
-      "image": "/content/images/w/mind.png"
+      "exampleAudio": "/content/audio/e2/mind_0.mp3"
     },
     {
       "eid": "e_mw4ifmgd",
@@ -18075,8 +17933,7 @@
       "slug": "mineral_water",
       "w": "mineral water",
       "wordAudio": "/content/audio/w/mineral_water.mp3",
-      "exampleAudio": "/content/audio/e2/mineral_water_0.mp3",
-      "image": "/content/images/w/mineral_water.png"
+      "exampleAudio": "/content/audio/e2/mineral_water_0.mp3"
     },
     {
       "eid": "e_cmy4o47l",
@@ -18134,16 +17991,14 @@
       "slug": "miss",
       "w": "Miss",
       "wordAudio": "/content/audio/w/miss.mp3",
-      "exampleAudio": "/content/audio/e2/miss_0.mp3",
-      "image": "/content/images/w/miss.svg"
+      "exampleAudio": "/content/audio/e2/miss_0.mp3"
     },
     {
       "eid": "e_wps2copx",
       "slug": "missing",
       "w": "missing",
       "wordAudio": "/content/audio/w/missing.mp3",
-      "exampleAudio": "/content/audio/e2/missing_0.mp3",
-      "image": "/content/images/w/missing.png"
+      "exampleAudio": "/content/audio/e2/missing_0.mp3"
     },
     {
       "eid": "e_zt3zy626",
@@ -18206,8 +18061,7 @@
       "slug": "modern",
       "w": "modern",
       "wordAudio": "/content/audio/w/modern.mp3",
-      "exampleAudio": "/content/audio/e2/modern_0.mp3",
-      "image": "/content/images/w/modern.png"
+      "exampleAudio": "/content/audio/e2/modern_0.mp3"
     },
     {
       "eid": "e_zh5fh5fx",
@@ -18507,8 +18361,7 @@
       "slug": "movie_star",
       "w": "movie star",
       "wordAudio": "/content/audio/w/movie_star.mp3",
-      "exampleAudio": "/content/audio/e2/movie_star_0.mp3",
-      "image": "/content/images/w/movie_star.png"
+      "exampleAudio": "/content/audio/e2/movie_star_0.mp3"
     },
     {
       "eid": "e_df77swu7",
@@ -18523,24 +18376,21 @@
       "slug": "mr",
       "w": "Mr",
       "wordAudio": "/content/audio/w/mr.mp3",
-      "exampleAudio": "/content/audio/e2/mr_0.mp3",
-      "image": "/content/images/w/mr.png"
+      "exampleAudio": "/content/audio/e2/mr_0.mp3"
     },
     {
       "eid": "e_zeazjky6",
       "slug": "mrs",
       "w": "Mrs",
       "wordAudio": "/content/audio/w/mrs.mp3",
-      "exampleAudio": "/content/audio/e2/mrs_0.mp3",
-      "image": "/content/images/w/mrs.png"
+      "exampleAudio": "/content/audio/e2/mrs_0.mp3"
     },
     {
       "eid": "e_3cv4mgzx",
       "slug": "ms",
       "w": "Ms",
       "wordAudio": "/content/audio/w/ms.mp3",
-      "exampleAudio": "/content/audio/e2/ms_0.mp3",
-      "image": "/content/images/w/ms.png"
+      "exampleAudio": "/content/audio/e2/ms_0.mp3"
     },
     {
       "eid": "e_iqi4fcgz",
@@ -18654,16 +18504,14 @@
       "slug": "my",
       "w": "my",
       "wordAudio": "/content/audio/w/my.mp3",
-      "exampleAudio": "/content/audio/e2/my_0.mp3",
-      "image": "/content/images/w/my.svg"
+      "exampleAudio": "/content/audio/e2/my_0.mp3"
     },
     {
       "eid": "e_vignzukd",
       "slug": "myself",
       "w": "myself",
       "wordAudio": "/content/audio/w/myself.mp3",
-      "exampleAudio": "/content/audio/e2/myself_0.mp3",
-      "image": "/content/images/w/myself.png"
+      "exampleAudio": "/content/audio/e2/myself_0.mp3"
     },
     {
       "eid": "e_oip33i2u",
@@ -18724,8 +18572,7 @@
       "slug": "national",
       "w": "national",
       "wordAudio": "/content/audio/w/national.mp3",
-      "exampleAudio": "/content/audio/e2/national_0.mp3",
-      "image": "/content/images/w/national.png"
+      "exampleAudio": "/content/audio/e2/national_0.mp3"
     },
     {
       "eid": "e_hi52ytaz",
@@ -18746,8 +18593,7 @@
       "slug": "natural",
       "w": "natural",
       "wordAudio": "/content/audio/w/natural.mp3",
-      "exampleAudio": "/content/audio/e2/natural_0.mp3",
-      "image": "/content/images/w/natural.png"
+      "exampleAudio": "/content/audio/e2/natural_0.mp3"
     },
     {
       "eid": "e_hhmjnfft",
@@ -19094,8 +18940,7 @@
       "slug": "no_one",
       "w": "no one",
       "wordAudio": "/content/audio/w/no_one.mp3",
-      "exampleAudio": "/content/audio/e2/no_one_0.mp3",
-      "image": "/content/images/w/no_one.png"
+      "exampleAudio": "/content/audio/e2/no_one_0.mp3"
     },
     {
       "eid": "e_igpfsk3l",
@@ -19130,8 +18975,7 @@
       "slug": "noise",
       "w": "noise",
       "wordAudio": "/content/audio/w/noise.mp3",
-      "exampleAudio": "/content/audio/e2/noise_0.mp3",
-      "image": "/content/images/w/noise.png"
+      "exampleAudio": "/content/audio/e2/noise_0.mp3"
     },
     {
       "eid": "e_de2yqzgg",
@@ -19225,8 +19069,7 @@
       "slug": "not",
       "w": "not",
       "wordAudio": "/content/audio/w/not.mp3",
-      "exampleAudio": "/content/audio/e2/not_0.mp3",
-      "image": "/content/images/w/not.png"
+      "exampleAudio": "/content/audio/e2/not_0.mp3"
     },
     {
       "eid": "e_4vtg5wij",
@@ -19391,8 +19234,7 @@
       "slug": "o_clock",
       "w": "o'clock",
       "wordAudio": "/content/audio/w/o_clock.mp3",
-      "exampleAudio": "/content/audio/e2/o_clock_0.mp3",
-      "image": "/content/images/w/o_clock.png"
+      "exampleAudio": "/content/audio/e2/o_clock_0.mp3"
     },
     {
       "eid": "e_vrfjlsv3",
@@ -19499,8 +19341,7 @@
       "slug": "of_course",
       "w": "of course",
       "wordAudio": "/content/audio/w/of_course.mp3",
-      "exampleAudio": "/content/audio/e2/of_course_0.mp3",
-      "image": "/content/images/w/of_course.png"
+      "exampleAudio": "/content/audio/e2/of_course_0.mp3"
     },
     {
       "eid": "e_zyqfjbwc",
@@ -19547,8 +19388,7 @@
       "slug": "oh",
       "w": "oh",
       "wordAudio": "/content/audio/w/oh.mp3",
-      "exampleAudio": "/content/audio/e2/oh_0.mp3",
-      "image": "/content/images/w/oh.png"
+      "exampleAudio": "/content/audio/e2/oh_0.mp3"
     },
     {
       "eid": "e_ynqhtuf6",
@@ -19734,8 +19574,7 @@
       "slug": "online",
       "w": "online",
       "wordAudio": "/content/audio/w/online.mp3",
-      "exampleAudio": "/content/audio/e2/online_0.mp3",
-      "image": "/content/images/w/online.png"
+      "exampleAudio": "/content/audio/e2/online_0.mp3"
     },
     {
       "eid": "e_6cfbyuie",
@@ -19981,8 +19820,7 @@
       "slug": "outdoor",
       "w": "outdoor",
       "wordAudio": "/content/audio/w/outdoor.mp3",
-      "exampleAudio": "/content/audio/e2/outdoor_0.mp3",
-      "image": "/content/images/w/outdoor.png"
+      "exampleAudio": "/content/audio/e2/outdoor_0.mp3"
     },
     {
       "eid": "e_4uwsathx",
@@ -20222,8 +20060,7 @@
       "slug": "pale",
       "w": "pale",
       "wordAudio": "/content/audio/w/pale.mp3",
-      "exampleAudio": "/content/audio/e2/pale_0.mp3",
-      "image": "/content/images/w/pale.png"
+      "exampleAudio": "/content/audio/e2/pale_0.mp3"
     },
     {
       "eid": "e_7wsc7wjo",
@@ -20320,8 +20157,7 @@
       "slug": "parent",
       "w": "parent",
       "wordAudio": "/content/audio/w/parent.mp3",
-      "exampleAudio": "/content/audio/e2/parent_0.mp3",
-      "image": "/content/images/w/parent.png"
+      "exampleAudio": "/content/audio/e2/parent_0.mp3"
     },
     {
       "eid": "e_uzm7djcm",
@@ -20443,12 +20279,6 @@
       "wordAudio": "/content/audio/w/passenger.mp3",
       "exampleAudio": "/content/audio/e2/passenger_0.mp3",
       "image": "/content/images/w/passenger.png"
-    },
-    {
-      "eid": "e_sue5pagl",
-      "slug": "passion",
-      "w": "passion",
-      "image": "/content/images/w/passion.svg"
     },
     {
       "eid": "e_tnly73kt",
@@ -20734,8 +20564,7 @@
       "slug": "penny",
       "w": "penny",
       "wordAudio": "/content/audio/w/penny.mp3",
-      "exampleAudio": "/content/audio/e2/penny_0.mp3",
-      "image": "/content/images/w/penny.png"
+      "exampleAudio": "/content/audio/e2/penny_0.mp3"
     },
     {
       "eid": "e_zvxxervx",
@@ -20915,8 +20744,7 @@
       "slug": "pet",
       "w": "pet",
       "wordAudio": "/content/audio/w/pet.mp3",
-      "exampleAudio": "/content/audio/e2/pet_0.mp3",
-      "image": "/content/images/w/pet.svg"
+      "exampleAudio": "/content/audio/e2/pet_0.mp3"
     },
     {
       "eid": "e_jvoju27t",
@@ -21172,12 +21000,6 @@
       "image": "/content/images/w/pin.png"
     },
     {
-      "eid": "e_7w3j5ucy",
-      "slug": "pine",
-      "w": "pine",
-      "image": "/content/images/w/pine.svg"
-    },
-    {
       "eid": "e_awadux4s",
       "slug": "pineapple",
       "w": "pineapple",
@@ -21237,8 +21059,7 @@
       "slug": "pity",
       "w": "pity",
       "wordAudio": "/content/audio/w/pity.mp3",
-      "exampleAudio": "/content/audio/e2/pity_0.mp3",
-      "image": "/content/images/w/pity.png"
+      "exampleAudio": "/content/audio/e2/pity_0.mp3"
     },
     {
       "eid": "e_l7n6usbb",
@@ -21635,8 +21456,7 @@
       "slug": "polite",
       "w": "polite",
       "wordAudio": "/content/audio/w/polite.mp3",
-      "exampleAudio": "/content/audio/e2/polite_0.mp3",
-      "image": "/content/images/w/polite.png"
+      "exampleAudio": "/content/audio/e2/polite_0.mp3"
     },
     {
       "eid": "e_prufuowm",
@@ -21707,8 +21527,7 @@
       "slug": "pop",
       "w": "pop",
       "wordAudio": "/content/audio/w/pop.mp3",
-      "exampleAudio": "/content/audio/e2/pop_0.mp3",
-      "image": "/content/images/w/pop.svg"
+      "exampleAudio": "/content/audio/e2/pop_0.mp3"
     },
     {
       "eid": "e_uk4nlszm",
@@ -21727,8 +21546,7 @@
       "slug": "popular",
       "w": "popular",
       "wordAudio": "/content/audio/w/popular.mp3",
-      "exampleAudio": "/content/audio/e2/popular_0.mp3",
-      "image": "/content/images/w/popular.png"
+      "exampleAudio": "/content/audio/e2/popular_0.mp3"
     },
     {
       "eid": "e_n2xri7kt",
@@ -21906,8 +21724,7 @@
       "slug": "pound",
       "w": "pound",
       "wordAudio": "/content/audio/w/pound.mp3",
-      "exampleAudio": "/content/audio/e2/pound_0.mp3",
-      "image": "/content/images/w/pound.png"
+      "exampleAudio": "/content/audio/e2/pound_0.mp3"
     },
     {
       "eid": "e_tkl7tq3h",
@@ -21952,8 +21769,7 @@
       "slug": "practice",
       "w": "practice",
       "wordAudio": "/content/audio/w/practice.mp3",
-      "exampleAudio": "/content/audio/e2/practice_0.mp3",
-      "image": "/content/images/w/practice.png"
+      "exampleAudio": "/content/audio/e2/practice_0.mp3"
     },
     {
       "eid": "e_y4wvurod",
@@ -22754,8 +22570,7 @@
       "slug": "quiz",
       "w": "quiz",
       "wordAudio": "/content/audio/w/quiz.mp3",
-      "exampleAudio": "/content/audio/e2/quiz_0.mp3",
-      "image": "/content/images/w/quiz.png"
+      "exampleAudio": "/content/audio/e2/quiz_0.mp3"
     },
     {
       "eid": "e_4bcshzbo",
@@ -23006,12 +22821,6 @@
       "w": "rather",
       "wordAudio": "/content/audio/w/rather.mp3",
       "exampleAudio": "/content/audio/e2/rather_0.mp3"
-    },
-    {
-      "eid": "e_cxcvelld",
-      "slug": "rattle",
-      "w": "rattle",
-      "image": "/content/images/w/rattle.svg"
     },
     {
       "eid": "e_msb3yt2b",
@@ -23333,8 +23142,7 @@
       "slug": "refuse",
       "w": "refuse",
       "wordAudio": "/content/audio/w/refuse.mp3",
-      "exampleAudio": "/content/audio/e2/refuse_0.mp3",
-      "image": "/content/images/w/refuse.svg"
+      "exampleAudio": "/content/audio/e2/refuse_0.mp3"
     },
     {
       "eid": "e_67wsciaf",
@@ -23978,12 +23786,6 @@
       "slug": "roller_coaster",
       "w": "roller coaster",
       "image": "/content/images/w/roller_coaster.png"
-    },
-    {
-      "eid": "e_ov5onbea",
-      "slug": "roman",
-      "w": "Roman",
-      "image": "/content/images/w/roman.svg"
     },
     {
       "eid": "e_t3hsin2i",
@@ -27043,12 +26845,6 @@
       "image": "/content/images/w/stand.svg"
     },
     {
-      "eid": "e_n3c62aa4",
-      "slug": "standard",
-      "w": "standard",
-      "image": "/content/images/w/standard.svg"
-    },
-    {
       "eid": "e_ynrexmen",
       "slug": "standing",
       "w": "standing",
@@ -27488,12 +27284,6 @@
       "w": "stripes",
       "wordAudio": "/content/audio/w/stripes.mp3",
       "exampleAudio": "/content/audio/e2/stripes_0.mp3"
-    },
-    {
-      "eid": "e_4purahqu",
-      "slug": "stroke",
-      "w": "stroke",
-      "image": "/content/images/w/stroke.svg"
     },
     {
       "eid": "e_ang3s6ys",
@@ -28099,12 +27889,6 @@
       "slug": "swirl",
       "w": "swirl",
       "image": "/content/images/w/swirl.png"
-    },
-    {
-      "eid": "e_4wzljnn5",
-      "slug": "swiss",
-      "w": "Swiss",
-      "image": "/content/images/w/swiss.svg"
     },
     {
       "eid": "e_xfmeeb6u",
@@ -28807,12 +28591,6 @@
       "exampleAudio": "/content/audio/e2/them_0.mp3"
     },
     {
-      "eid": "e_hxljoiqh",
-      "slug": "theme",
-      "w": "theme",
-      "image": "/content/images/w/theme.svg"
-    },
-    {
       "eid": "e_nsjfv6cd",
       "slug": "themselves",
       "w": "themselves",
@@ -28957,8 +28735,7 @@
       "slug": "this",
       "w": "this",
       "wordAudio": "/content/audio/w/this.mp3",
-      "exampleAudio": "/content/audio/e2/this_0.mp3",
-      "image": "/content/images/w/this.svg"
+      "exampleAudio": "/content/audio/e2/this_0.mp3"
     },
     {
       "eid": "e_3zijlrsc",
@@ -32419,12 +32196,6 @@
       "slug": "yogurt",
       "w": "yogurt",
       "image": "/content/images/w/yogurt.svg"
-    },
-    {
-      "eid": "e_o7cmwd3y",
-      "slug": "yorkshire",
-      "w": "Yorkshire",
-      "image": "/content/images/w/yorkshire.svg"
     },
     {
       "eid": "e_jrvdqoe6",

@@ -1,0 +1,782 @@
+{
+  "generatedAt": "2026-12-07T10:57:49.057Z",
+  "reviewed": {
+    "native": 240,
+    "mulberryPrefix": 364,
+    "arasaac": 574
+  },
+  "removed": 153,
+  "removedBySource": {
+    "arasaac": 122,
+    "mulberry-prefix": 30,
+    "native": 1
+  },
+  "removedItems": [
+    {
+      "slug": "able",
+      "source": "arasaac",
+      "reason": "无精确关键词，兜底搜索结果"
+    },
+    {
+      "slug": "ad",
+      "source": "arasaac",
+      "reason": "无精确关键词，兜底搜索结果"
+    },
+    {
+      "slug": "advanced",
+      "source": "arasaac",
+      "reason": "无精确关键词，兜底搜索结果"
+    },
+    {
+      "slug": "advice",
+      "source": "arasaac",
+      "reason": "无精确关键词，兜底搜索结果"
+    },
+    {
+      "slug": "aerial",
+      "source": "mulberry-prefix",
+      "reason": "人工复核：变体图语义不符"
+    },
+    {
+      "slug": "afraid",
+      "source": "arasaac",
+      "reason": "无精确关键词，兜底搜索结果"
+    },
+    {
+      "slug": "aged",
+      "source": "arasaac",
+      "reason": "无精确关键词，兜底搜索结果"
+    },
+    {
+      "slug": "ago",
+      "source": "arasaac",
+      "reason": "无精确关键词，兜底搜索结果"
+    },
+    {
+      "slug": "all_the_time",
+      "source": "arasaac",
+      "reason": "无精确关键词，兜底搜索结果"
+    },
+    {
+      "slug": "apartment_building",
+      "source": "arasaac",
+      "reason": "无精确关键词，兜底搜索结果"
+    },
+    {
+      "slug": "app",
+      "source": "arasaac",
+      "reason": "无精确关键词，兜底搜索结果"
+    },
+    {
+      "slug": "area",
+      "source": "arasaac",
+      "reason": "无精确关键词，兜底搜索结果"
+    },
+    {
+      "slug": "as_well",
+      "source": "arasaac",
+      "reason": "无精确关键词，兜底搜索结果"
+    },
+    {
+      "slug": "as_well_as",
+      "source": "arasaac",
+      "reason": "无精确关键词，兜底搜索结果"
+    },
+    {
+      "slug": "at_all",
+      "source": "arasaac",
+      "reason": "无精确关键词，兜底搜索结果"
+    },
+    {
+      "slug": "available",
+      "source": "native",
+      "reason": "人工复核：图文不符"
+    },
+    {
+      "slug": "bathing_suit",
+      "source": "arasaac",
+      "reason": "无精确关键词，兜底搜索结果"
+    },
+    {
+      "slug": "become",
+      "source": "arasaac",
+      "reason": "无精确关键词，兜底搜索结果"
+    },
+    {
+      "slug": "board_game",
+      "source": "arasaac",
+      "reason": "无精确关键词，兜底搜索结果"
+    },
+    {
+      "slug": "born",
+      "source": "arasaac",
+      "reason": "无精确关键词，兜底搜索结果"
+    },
+    {
+      "slug": "brazil",
+      "source": "mulberry-prefix",
+      "reason": "人工复核：变体图语义不符"
+    },
+    {
+      "slug": "break_down",
+      "source": "arasaac",
+      "reason": "无精确关键词，兜底搜索结果"
+    },
+    {
+      "slug": "bring_back",
+      "source": "arasaac",
+      "reason": "无精确关键词，兜底搜索结果"
+    },
+    {
+      "slug": "business",
+      "source": "arasaac",
+      "reason": "无精确关键词，兜底搜索结果"
+    },
+    {
+      "slug": "business_person",
+      "source": "arasaac",
+      "reason": "无精确关键词，兜底搜索结果"
+    },
+    {
+      "slug": "by_accident",
+      "source": "arasaac",
+      "reason": "无精确关键词，兜底搜索结果"
+    },
+    {
+      "slug": "by_post",
+      "source": "arasaac",
+      "reason": "无精确关键词，兜底搜索结果"
+    },
+    {
+      "slug": "by_the_way",
+      "source": "arasaac",
+      "reason": "无精确关键词，兜底搜索结果"
+    },
+    {
+      "slug": "cannot",
+      "source": "arasaac",
+      "reason": "无精确关键词，兜底搜索结果"
+    },
+    {
+      "slug": "careful",
+      "source": "arasaac",
+      "reason": "无精确关键词，兜底搜索结果"
+    },
+    {
+      "slug": "case",
+      "source": "arasaac",
+      "reason": "无精确关键词，兜底搜索结果"
+    },
+    {
+      "slug": "cash",
+      "source": "arasaac",
+      "reason": "无精确关键词，兜底搜索结果"
+    },
+    {
+      "slug": "catherine",
+      "source": "mulberry-prefix",
+      "reason": "人工复核：变体图语义不符"
+    },
+    {
+      "slug": "channel",
+      "source": "arasaac",
+      "reason": "无精确关键词，兜底搜索结果"
+    },
+    {
+      "slug": "chip",
+      "source": "mulberry-prefix",
+      "reason": "人工复核：变体图语义不符"
+    },
+    {
+      "slug": "class",
+      "source": "arasaac",
+      "reason": "无精确关键词，兜底搜索结果"
+    },
+    {
+      "slug": "classical",
+      "source": "arasaac",
+      "reason": "无精确关键词，兜底搜索结果"
+    },
+    {
+      "slug": "college",
+      "source": "arasaac",
+      "reason": "无精确关键词，兜底搜索结果"
+    },
+    {
+      "slug": "cottage",
+      "source": "mulberry-prefix",
+      "reason": "人工复核：变体图语义不符"
+    },
+    {
+      "slug": "craft",
+      "source": "mulberry-prefix",
+      "reason": "人工复核：变体图语义不符"
+    },
+    {
+      "slug": "customer",
+      "source": "arasaac",
+      "reason": "无精确关键词，兜底搜索结果"
+    },
+    {
+      "slug": "dear",
+      "source": "arasaac",
+      "reason": "无精确关键词，兜底搜索结果"
+    },
+    {
+      "slug": "degree",
+      "source": "arasaac",
+      "reason": "无精确关键词，兜底搜索结果"
+    },
+    {
+      "slug": "difference",
+      "source": "arasaac",
+      "reason": "无精确关键词，兜底搜索结果"
+    },
+    {
+      "slug": "digital",
+      "source": "arasaac",
+      "reason": "无精确关键词，兜底搜索结果"
+    },
+    {
+      "slug": "digital_camera",
+      "source": "arasaac",
+      "reason": "无精确关键词，兜底搜索结果"
+    },
+    {
+      "slug": "diving",
+      "source": "arasaac",
+      "reason": "无精确关键词，兜底搜索结果"
+    },
+    {
+      "slug": "dr",
+      "source": "arasaac",
+      "reason": "无精确关键词，兜底搜索结果"
+    },
+    {
+      "slug": "drown",
+      "source": "mulberry-prefix",
+      "reason": "人工复核：变体图语义不符"
+    },
+    {
+      "slug": "each",
+      "source": "arasaac",
+      "reason": "无精确关键词，兜底搜索结果"
+    },
+    {
+      "slug": "each_other",
+      "source": "arasaac",
+      "reason": "无精确关键词，兜底搜索结果"
+    },
+    {
+      "slug": "early",
+      "source": "arasaac",
+      "reason": "无精确关键词，兜底搜索结果"
+    },
+    {
+      "slug": "earn",
+      "source": "arasaac",
+      "reason": "无精确关键词，兜底搜索结果"
+    },
+    {
+      "slug": "electric",
+      "source": "arasaac",
+      "reason": "无精确关键词，兜底搜索结果"
+    },
+    {
+      "slug": "evening",
+      "source": "arasaac",
+      "reason": "无精确关键词，兜底搜索结果"
+    },
+    {
+      "slug": "fact",
+      "source": "arasaac",
+      "reason": "无精确关键词，兜底搜索结果"
+    },
+    {
+      "slug": "fair",
+      "source": "arasaac",
+      "reason": "无精确关键词，兜底搜索结果"
+    },
+    {
+      "slug": "fast_food",
+      "source": "arasaac",
+      "reason": "无精确关键词，兜底搜索结果"
+    },
+    {
+      "slug": "felt",
+      "source": "mulberry-prefix",
+      "reason": "人工复核：变体图语义不符"
+    },
+    {
+      "slug": "final",
+      "source": "arasaac",
+      "reason": "无精确关键词，兜底搜索结果"
+    },
+    {
+      "slug": "find_out",
+      "source": "arasaac",
+      "reason": "无精确关键词，兜底搜索结果"
+    },
+    {
+      "slug": "first_of_all",
+      "source": "arasaac",
+      "reason": "无精确关键词，兜底搜索结果"
+    },
+    {
+      "slug": "foreign",
+      "source": "arasaac",
+      "reason": "无精确关键词，兜底搜索结果"
+    },
+    {
+      "slug": "for_sale",
+      "source": "arasaac",
+      "reason": "无精确关键词，兜底搜索结果"
+    },
+    {
+      "slug": "fresh",
+      "source": "arasaac",
+      "reason": "无精确关键词，兜底搜索结果"
+    },
+    {
+      "slug": "friendly",
+      "source": "arasaac",
+      "reason": "无精确关键词，兜底搜索结果"
+    },
+    {
+      "slug": "gallery",
+      "source": "arasaac",
+      "reason": "无精确关键词，兜底搜索结果"
+    },
+    {
+      "slug": "get_fit",
+      "source": "arasaac",
+      "reason": "无精确关键词，兜底搜索结果"
+    },
+    {
+      "slug": "glad",
+      "source": "arasaac",
+      "reason": "无精确关键词，兜底搜索结果"
+    },
+    {
+      "slug": "good_looking",
+      "source": "arasaac",
+      "reason": "无精确关键词，兜底搜索结果"
+    },
+    {
+      "slug": "grade",
+      "source": "arasaac",
+      "reason": "无精确关键词，兜底搜索结果"
+    },
+    {
+      "slug": "gram",
+      "source": "arasaac",
+      "reason": "无精确关键词，兜底搜索结果"
+    },
+    {
+      "slug": "granddad",
+      "source": "arasaac",
+      "reason": "无精确关键词，兜底搜索结果"
+    },
+    {
+      "slug": "grilled",
+      "source": "arasaac",
+      "reason": "无精确关键词，兜底搜索结果"
+    },
+    {
+      "slug": "grocery_store",
+      "source": "arasaac",
+      "reason": "无精确关键词，兜底搜索结果"
+    },
+    {
+      "slug": "grow_up",
+      "source": "arasaac",
+      "reason": "无精确关键词，兜底搜索结果"
+    },
+    {
+      "slug": "guess_what",
+      "source": "arasaac",
+      "reason": "无精确关键词，兜底搜索结果"
+    },
+    {
+      "slug": "guest",
+      "source": "arasaac",
+      "reason": "无精确关键词，兜底搜索结果"
+    },
+    {
+      "slug": "guest_house",
+      "source": "arasaac",
+      "reason": "无精确关键词，兜底搜索结果"
+    },
+    {
+      "slug": "guinea",
+      "source": "mulberry-prefix",
+      "reason": "人工复核：变体图语义不符"
+    },
+    {
+      "slug": "half_price",
+      "source": "arasaac",
+      "reason": "无精确关键词，兜底搜索结果"
+    },
+    {
+      "slug": "have_got_to",
+      "source": "arasaac",
+      "reason": "无精确关键词，兜底搜索结果"
+    },
+    {
+      "slug": "hey",
+      "source": "arasaac",
+      "reason": "无精确关键词，兜底搜索结果"
+    },
+    {
+      "slug": "hip_hop",
+      "source": "arasaac",
+      "reason": "无精确关键词，兜底搜索结果"
+    },
+    {
+      "slug": "hobby",
+      "source": "arasaac",
+      "reason": "无精确关键词，兜底搜索结果"
+    },
+    {
+      "slug": "holiday",
+      "source": "arasaac",
+      "reason": "无精确关键词，兜底搜索结果"
+    },
+    {
+      "slug": "idea",
+      "source": "arasaac",
+      "reason": "无精确关键词，兜底搜索结果"
+    },
+    {
+      "slug": "identification",
+      "source": "arasaac",
+      "reason": "无精确关键词，兜底搜索结果"
+    },
+    {
+      "slug": "indoor",
+      "source": "arasaac",
+      "reason": "无精确关键词，兜底搜索结果"
+    },
+    {
+      "slug": "inside",
+      "source": "mulberry-prefix",
+      "reason": "人工复核：变体图语义不符"
+    },
+    {
+      "slug": "instead",
+      "source": "arasaac",
+      "reason": "无精确关键词，兜底搜索结果"
+    },
+    {
+      "slug": "international",
+      "source": "arasaac",
+      "reason": "无精确关键词，兜底搜索结果"
+    },
+    {
+      "slug": "is",
+      "source": "mulberry-prefix",
+      "reason": "人工复核：变体图语义不符"
+    },
+    {
+      "slug": "its",
+      "source": "arasaac",
+      "reason": "无精确关键词，兜底搜索结果"
+    },
+    {
+      "slug": "jungle",
+      "source": "mulberry-prefix",
+      "reason": "人工复核：变体图语义不符"
+    },
+    {
+      "slug": "just",
+      "source": "arasaac",
+      "reason": "无精确关键词，兜底搜索结果"
+    },
+    {
+      "slug": "let",
+      "source": "arasaac",
+      "reason": "无精确关键词，兜底搜索结果"
+    },
+    {
+      "slug": "licence",
+      "source": "arasaac",
+      "reason": "无精确关键词，兜底搜索结果"
+    },
+    {
+      "slug": "lie",
+      "source": "mulberry-prefix",
+      "reason": "人工复核：变体图语义不符"
+    },
+    {
+      "slug": "local",
+      "source": "arasaac",
+      "reason": "无精确关键词，兜底搜索结果"
+    },
+    {
+      "slug": "look_out",
+      "source": "arasaac",
+      "reason": "无精确关键词，兜底搜索结果"
+    },
+    {
+      "slug": "mad",
+      "source": "arasaac",
+      "reason": "无精确关键词，兜底搜索结果"
+    },
+    {
+      "slug": "make",
+      "source": "mulberry-prefix",
+      "reason": "人工复核：变体图语义不符"
+    },
+    {
+      "slug": "make_sure_that",
+      "source": "arasaac",
+      "reason": "无精确关键词，兜底搜索结果"
+    },
+    {
+      "slug": "matter",
+      "source": "arasaac",
+      "reason": "无精确关键词，兜底搜索结果"
+    },
+    {
+      "slug": "meal",
+      "source": "arasaac",
+      "reason": "无精确关键词，兜底搜索结果"
+    },
+    {
+      "slug": "mean",
+      "source": "arasaac",
+      "reason": "无精确关键词，兜底搜索结果"
+    },
+    {
+      "slug": "member",
+      "source": "arasaac",
+      "reason": "无精确关键词，兜底搜索结果"
+    },
+    {
+      "slug": "merry",
+      "source": "mulberry-prefix",
+      "reason": "人工复核：变体图语义不符"
+    },
+    {
+      "slug": "mile",
+      "source": "arasaac",
+      "reason": "无精确关键词，兜底搜索结果"
+    },
+    {
+      "slug": "mind",
+      "source": "arasaac",
+      "reason": "无精确关键词，兜底搜索结果"
+    },
+    {
+      "slug": "mineral_water",
+      "source": "arasaac",
+      "reason": "无精确关键词，兜底搜索结果"
+    },
+    {
+      "slug": "miss",
+      "source": "mulberry-prefix",
+      "reason": "人工复核：变体图语义不符"
+    },
+    {
+      "slug": "missing",
+      "source": "arasaac",
+      "reason": "无精确关键词，兜底搜索结果"
+    },
+    {
+      "slug": "modern",
+      "source": "arasaac",
+      "reason": "无精确关键词，兜底搜索结果"
+    },
+    {
+      "slug": "movie_star",
+      "source": "arasaac",
+      "reason": "无精确关键词，兜底搜索结果"
+    },
+    {
+      "slug": "mr",
+      "source": "arasaac",
+      "reason": "无精确关键词，兜底搜索结果"
+    },
+    {
+      "slug": "mrs",
+      "source": "arasaac",
+      "reason": "无精确关键词，兜底搜索结果"
+    },
+    {
+      "slug": "ms",
+      "source": "arasaac",
+      "reason": "无精确关键词，兜底搜索结果"
+    },
+    {
+      "slug": "my",
+      "source": "mulberry-prefix",
+      "reason": "人工复核：变体图语义不符"
+    },
+    {
+      "slug": "myself",
+      "source": "arasaac",
+      "reason": "无精确关键词，兜底搜索结果"
+    },
+    {
+      "slug": "national",
+      "source": "arasaac",
+      "reason": "无精确关键词，兜底搜索结果"
+    },
+    {
+      "slug": "natural",
+      "source": "arasaac",
+      "reason": "无精确关键词，兜底搜索结果"
+    },
+    {
+      "slug": "noise",
+      "source": "arasaac",
+      "reason": "无精确关键词，兜底搜索结果"
+    },
+    {
+      "slug": "not",
+      "source": "arasaac",
+      "reason": "无精确关键词，兜底搜索结果"
+    },
+    {
+      "slug": "no_one",
+      "source": "arasaac",
+      "reason": "无精确关键词，兜底搜索结果"
+    },
+    {
+      "slug": "of_course",
+      "source": "arasaac",
+      "reason": "无精确关键词，兜底搜索结果"
+    },
+    {
+      "slug": "oh",
+      "source": "arasaac",
+      "reason": "无精确关键词，兜底搜索结果"
+    },
+    {
+      "slug": "online",
+      "source": "arasaac",
+      "reason": "无精确关键词，兜底搜索结果"
+    },
+    {
+      "slug": "outdoor",
+      "source": "arasaac",
+      "reason": "无精确关键词，兜底搜索结果"
+    },
+    {
+      "slug": "o_clock",
+      "source": "arasaac",
+      "reason": "无精确关键词，兜底搜索结果"
+    },
+    {
+      "slug": "pale",
+      "source": "arasaac",
+      "reason": "无精确关键词，兜底搜索结果"
+    },
+    {
+      "slug": "parent",
+      "source": "arasaac",
+      "reason": "无精确关键词，兜底搜索结果"
+    },
+    {
+      "slug": "passion",
+      "source": "mulberry-prefix",
+      "reason": "人工复核：变体图语义不符"
+    },
+    {
+      "slug": "penny",
+      "source": "arasaac",
+      "reason": "无精确关键词，兜底搜索结果"
+    },
+    {
+      "slug": "pet",
+      "source": "mulberry-prefix",
+      "reason": "人工复核：变体图语义不符"
+    },
+    {
+      "slug": "pine",
+      "source": "mulberry-prefix",
+      "reason": "人工复核：变体图语义不符"
+    },
+    {
+      "slug": "pity",
+      "source": "arasaac",
+      "reason": "无精确关键词，兜底搜索结果"
+    },
+    {
+      "slug": "polite",
+      "source": "arasaac",
+      "reason": "无精确关键词，兜底搜索结果"
+    },
+    {
+      "slug": "pop",
+      "source": "mulberry-prefix",
+      "reason": "人工复核：变体图语义不符"
+    },
+    {
+      "slug": "popular",
+      "source": "arasaac",
+      "reason": "无精确关键词，兜底搜索结果"
+    },
+    {
+      "slug": "pound",
+      "source": "arasaac",
+      "reason": "无精确关键词，兜底搜索结果"
+    },
+    {
+      "slug": "practice",
+      "source": "arasaac",
+      "reason": "无精确关键词，兜底搜索结果"
+    },
+    {
+      "slug": "quiz",
+      "source": "arasaac",
+      "reason": "无精确关键词，兜底搜索结果"
+    },
+    {
+      "slug": "rattle",
+      "source": "mulberry-prefix",
+      "reason": "人工复核：变体图语义不符"
+    },
+    {
+      "slug": "refuse",
+      "source": "mulberry-prefix",
+      "reason": "人工复核：变体图语义不符"
+    },
+    {
+      "slug": "roman",
+      "source": "mulberry-prefix",
+      "reason": "人工复核：变体图语义不符"
+    },
+    {
+      "slug": "standard",
+      "source": "mulberry-prefix",
+      "reason": "人工复核：变体图语义不符"
+    },
+    {
+      "slug": "stroke",
+      "source": "mulberry-prefix",
+      "reason": "人工复核：变体图语义不符"
+    },
+    {
+      "slug": "swiss",
+      "source": "mulberry-prefix",
+      "reason": "人工复核：变体图语义不符"
+    },
+    {
+      "slug": "theme",
+      "source": "mulberry-prefix",
+      "reason": "人工复核：变体图语义不符"
+    },
+    {
+      "slug": "this",
+      "source": "mulberry-prefix",
+      "reason": "人工复核：变体图语义不符"
+    },
+    {
+      "slug": "yorkshire",
+      "source": "mulberry-prefix",
+      "reason": "人工复核：变体图语义不符"
+    }
+  ],
+  "remainingImages": 2473
+}

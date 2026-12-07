@@ -30,6 +30,12 @@ const reportPath = arg('report', 'content/reports/media-assets-audit-2026.12.7.j
 const IMAGE_EXT = ['png', 'jpg', 'jpeg', 'webp', 'svg']
 const byEid = new Map((pool.entries ?? []).map((entry) => [entry.eid, entry]))
 const mapReportPath = arg('map-report', 'content/reports/word-media-map-2026.12.7.json')
+const blacklistPath = resolve(root, 'content/source/image-blacklist.json')
+const blacklist = existsSync(blacklistPath) ? readJson(blacklistPath) : { native: [] }
+const legacyDir = resolve(root, 'assets/legacy/img')
+const blacklistPath = resolve(root, 'content/source/image-blacklist.json')
+const blacklist = existsSync(blacklistPath) ? readJson(blacklistPath) : { native: [] }
+const nativeImageDir = resolve(root, 'assets/legacy/img')
 const mediaMap = []
 
 function countFiles(dir, recursive = false) {
@@ -74,6 +80,7 @@ const inventory = {
 function findImage(slug) {
   if (!slug) return undefined
   for (const dir of imageDirs) {
+    if (dir === nativeImageDir && blacklist.native?.includes(slug)) continue
     for (const ext of IMAGE_EXT) {
       const path = join(dir, `${slug}.${ext}`)
       if (existsSync(path)) return { path, ext }
@@ -127,7 +134,8 @@ for (const entry of pool.entries ?? []) {
 
   if (image) {
     totals.image += 1
-    if (copyImages) {
+    const nativeSource = image.path.startsWith(nativeImageDir)
+    if (copyImages && !(nativeSource && blacklist.native?.includes(slug))) {
       mkdirSync(join(copyImages, 'w'), { recursive: true })
       const target = join(copyImages, 'w', `${slug}.${image.ext}`)
       if (!existsSync(target)) copyFileSync(image.path, target)

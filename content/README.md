@@ -54,5 +54,6 @@ KET_V1_POOL=content/source/pool/lex/2026.12.5.json node content/scripts/convert-
 3. `build-ket-core-pack.mjs` / `build-multipart-pack.mjs` / `build-teach-packs.mjs` / `build-v1-packs.mjs`：生成纯 `eid/order` 引用包；教学内容一律来自池。
 4. `audit-content-sources.mjs` / `audit-media-assets.mjs` / `audit-v3-pool.mjs`：内容与媒体报告。
 5. `check-word-audio.mjs` / `enrich-word-images.mjs` / `fetch-arasaac-images.mjs`：词音覆盖与词图补全（原生 + Mulberry/OpenMoji 精确/头词 + ARASAAC 教学层缺口；媒体本地生成，不进 Git）。
+6. `audit-image-quality.mjs`：词图错图人工/规则审查；黑名单 `content/source/image-blacklist.json`，媒体审计/补图脚本必须遵守。
 
 > 媒体来源与许可：ECDICT（MIT，仅中文）、OpenMoji/Mulberry（CC BY-SA 4.0）、ARASAAC（CC BY-NC-SA 4.0，仅家庭自用），见 `content/source/NOTICE-*.md`。

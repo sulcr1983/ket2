@@ -22,6 +22,8 @@ const normalize = (value) => String(value ?? '').trim().toLowerCase().replace(/\
 const pool = readJson(arg('pool', 'content/pool/2026.12.5.1.json'))
 const outDir = resolve(root, arg('out', 'public/content/images/w'))
 const reportPath = arg('report', 'content/reports/arasaac-images-2026.12.7.json')
+const blacklistPath = resolve(root, 'content/source/image-blacklist.json')
+const blacklist = existsSync(blacklistPath) ? readJson(blacklistPath) : { arasaacFallback: [] }
 const cacheDir = resolve(root, 'delivery/arasaac-cache')
 const packIds = arg(
   'packs',
@@ -44,6 +46,7 @@ for (const packId of packIds) {
   for (const word of pack.words ?? []) {
     const entry = byEid.get(word.eid)
     if (!entry?.slug || hasImage(entry.slug)) continue
+    if (blacklist.arasaacFallback?.includes(entry.slug)) continue
     missing.set(entry.slug, entry)
   }
 }
@@ -107,9 +110,12 @@ async function worker() {
     const exact = results.find((item) =>
       (item.keywords ?? []).some((keyword) => normalize(keyword.keyword) === term),
     )
-    const picked = exact ?? results[0]
-    if (exact) report.exactKeyword += 1
-    else report.fallbackFirst += 1
+    if (!exact) {
+      report.noExact = (report.noExact ?? 0) + 1
+      continue
+    }
+    const picked = exact
+    report.exactKeyword += 1
     const url = `https://static.arasaac.org/pictograms/${picked._id}/${picked._id}_300.png`
     try {
       const response = await fetch(url)

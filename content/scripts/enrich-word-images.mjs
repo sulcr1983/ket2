@@ -24,6 +24,8 @@ const openmojiDir = resolve(arg('openmoji', 'D:/test/_refs/openmoji'))
 const mulberryDir = resolve(arg('mulberry', 'D:/test/_refs/mulberry-symbols/EN'))
 const outDir = resolve(root, arg('out', 'public/content/images/w'))
 const reportPath = arg('report', 'content/reports/openmoji-images-2026.12.7.json')
+const blacklistPath = resolve(root, 'content/source/image-blacklist.json')
+const blacklist = existsSync(blacklistPath) ? readJson(blacklistPath) : { mulberryPrefix: [] }
 
 const EXT = ['png', 'jpg', 'jpeg', 'webp', 'svg']
 const normalize = (value) =>
@@ -100,7 +102,9 @@ for (const entry of pool.entries) {
     continue
   }
 
-  const prefixFile = mulberryByPrefix.get(String(slug).toLowerCase())
+  const prefixFile = blacklist.mulberryPrefix?.includes(slug)
+    ? undefined
+    : mulberryByPrefix.get(String(slug).toLowerCase())
   if (prefixFile) {
     const source = join(mulberryDir, `${prefixFile}.svg`)
     if (existsSync(source)) {

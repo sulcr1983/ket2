@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-07T10:42:27.205Z",
+  "generatedAt": "2026-12-07T10:58:15.435Z",
   "sources": {
     "mulberry": {
       "path": "D:\\test\\_refs\\mulberry-symbols\\EN",
@@ -14,213 +14,33 @@
     "ver": "2026.12.5.1",
     "entries": 24079
   },
-  "before": 2059,
+  "before": 2473,
   "mulberryAdded": 0,
-  "mulberryPrefixAdded": 364,
+  "mulberryPrefixAdded": 4,
   "openmojiExactAdded": 0,
   "openmojiHeadAdded": 0,
   "addedSample": [
     {
-      "slug": "acne",
+      "slug": "afraid",
       "source": "mulberry-prefix",
-      "file": "acne_spots"
+      "file": "afraid_man"
     },
     {
-      "slug": "aerial",
+      "slug": "cash",
       "source": "mulberry-prefix",
-      "file": "aerial_indoor"
+      "file": "cash_point"
     },
     {
-      "slug": "aerobics",
+      "slug": "channel",
       "source": "mulberry-prefix",
-      "file": "aerobics_dance"
+      "file": "channel_bbc_1"
     },
     {
-      "slug": "algebra",
+      "slug": "class",
       "source": "mulberry-prefix",
-      "file": "algebra_class"
-    },
-    {
-      "slug": "arch",
-      "source": "mulberry-prefix",
-      "file": "arch_lever_file"
-    },
-    {
-      "slug": "army",
-      "source": "mulberry-prefix",
-      "file": "army_tank"
-    },
-    {
-      "slug": "arrest",
-      "source": "mulberry-prefix",
-      "file": "arrest_,_to"
-    },
-    {
-      "slug": "attract",
-      "source": "mulberry-prefix",
-      "file": "attract_,_to"
-    },
-    {
-      "slug": "baked",
-      "source": "mulberry-prefix",
-      "file": "baked_beans"
-    },
-    {
-      "slug": "baker",
-      "source": "mulberry-prefix",
-      "file": "baker_1a"
-    },
-    {
-      "slug": "banquet",
-      "source": "mulberry-prefix",
-      "file": "banquet_buffet"
-    },
-    {
-      "slug": "base",
-      "source": "mulberry-prefix",
-      "file": "base_rock"
-    },
-    {
-      "slug": "bathe",
-      "source": "mulberry-prefix",
-      "file": "bathe_,_to"
-    },
-    {
-      "slug": "beaker",
-      "source": "mulberry-prefix",
-      "file": "beaker_1"
-    },
-    {
-      "slug": "bend",
-      "source": "mulberry-prefix",
-      "file": "bend_,_to"
-    },
-    {
-      "slug": "bite",
-      "source": "mulberry-prefix",
-      "file": "bite_,_to"
-    },
-    {
-      "slug": "blender",
-      "source": "mulberry-prefix",
-      "file": "blender_drinks"
-    },
-    {
-      "slug": "bless",
-      "source": "mulberry-prefix",
-      "file": "bless_,_to"
-    },
-    {
-      "slug": "blink",
-      "source": "mulberry-prefix",
-      "file": "blink_,_to"
-    },
-    {
-      "slug": "blow",
-      "source": "mulberry-prefix",
-      "file": "blow_,_to"
-    },
-    {
-      "slug": "bounce",
-      "source": "mulberry-prefix",
-      "file": "bounce_,_to"
-    },
-    {
-      "slug": "bowler",
-      "source": "mulberry-prefix",
-      "file": "bowler_1"
-    },
-    {
-      "slug": "boxer",
-      "source": "mulberry-prefix",
-      "file": "boxer_shorts"
-    },
-    {
-      "slug": "brazil",
-      "source": "mulberry-prefix",
-      "file": "brazil_nut"
-    },
-    {
-      "slug": "broad",
-      "source": "mulberry-prefix",
-      "file": "broad_beans"
-    },
-    {
-      "slug": "bun",
-      "source": "mulberry-prefix",
-      "file": "bun_currant"
-    },
-    {
-      "slug": "bunk",
-      "source": "mulberry-prefix",
-      "file": "bunk_beds"
-    },
-    {
-      "slug": "care",
-      "source": "mulberry-prefix",
-      "file": "care_assistant_1a"
-    },
-    {
-      "slug": "caretaker",
-      "source": "mulberry-prefix",
-      "file": "caretaker_1a"
-    },
-    {
-      "slug": "carol",
-      "source": "mulberry-prefix",
-      "file": "carol_singer"
-    },
-    {
-      "slug": "carpenter",
-      "source": "mulberry-prefix",
-      "file": "carpenter_1a"
-    },
-    {
-      "slug": "carton",
-      "source": "mulberry-prefix",
-      "file": "carton_1"
-    },
-    {
-      "slug": "carve",
-      "source": "mulberry-prefix",
-      "file": "carve_meat_,_to"
-    },
-    {
-      "slug": "cassette",
-      "source": "mulberry-prefix",
-      "file": "cassette_tape"
-    },
-    {
-      "slug": "catherine",
-      "source": "mulberry-prefix",
-      "file": "catherine_wheel"
-    },
-    {
-      "slug": "cement",
-      "source": "mulberry-prefix",
-      "file": "cement_mixer"
-    },
-    {
-      "slug": "chaise",
-      "source": "mulberry-prefix",
-      "file": "chaise_lounge"
-    },
-    {
-      "slug": "chase",
-      "source": "mulberry-prefix",
-      "file": "chase_,_to"
-    },
-    {
-      "slug": "cheat",
-      "source": "mulberry-prefix",
-      "file": "cheat_,_to"
-    },
-    {
-      "slug": "chew",
-      "source": "mulberry-prefix",
-      "file": "chew_,_to"
+      "file": "class_room"
     }
   ],
-  "after": 2449,
-  "totalImages": 2456
+  "after": 2477,
+  "totalImages": 2477
 }
