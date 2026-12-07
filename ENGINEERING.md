@@ -125,7 +125,7 @@ KET_V1_ROOT=/path/to/ket node tests/scripts/generate-fsrs-fixture.mjs
 | 2026-12-20 | 全量 MVP-1（内容包优先/Part、任务内增减、全量结果页 + phase1 全部功能）在真实浏览器可用（**目标，非承诺**；范围扩大，未达按 D-064 调日期，不砍功能） |
 | L7/S5 | 云同步（普通云存储，D-074）；MVP 用导出/导入换机 |
 
-**当前**：S3-2 第一条真实纵切已完成；S3-3 核心契约已完成；S3-4A 底座服务已完成；S3-4B 拼写服务已完成；S3-4C 会话续练已完成；S3-4D 结算/奖励服务已完成；S3-4E 识别变体已完成；S3-4F 关卡三层配置已完成；S3-4G 朗读评测已完成；S3-5A 多 Part 内容包与首启套装已完成；S3-5B 内容包下载已完成；S3-5C 更新/卸载/回滚已完成；生产测试 109/109，S2.1 参考测试 83/82/1；MVP-1 UI 设计文档已产出，待 Stitch 设计；生产 UI 未接入；应用/Worker 未部署。
+**当前**：S3-2 第一条真实纵切已完成；S3-3 核心契约已完成；S3-4A 底座服务已完成；S3-4B 拼写服务已完成；S3-4C 会话续练已完成；S3-4D 结算/奖励服务已完成；S3-4E 识别变体已完成；S3-4F 关卡三层配置已完成；S3-4G 朗读评测已完成；S3-5A 多 Part 内容包与首启套装已完成；S3-5B 内容包下载已完成；S3-5C 更新/卸载/回滚已完成；S3-6A 词音缓存与预取已完成；生产测试 113/113，S2.1 参考测试 83/82/1；MVP-1 UI 设计文档已产出，待 Stitch 设计；生产 UI 未接入；应用/Worker 未部署。
 
 ---
 
@@ -218,3 +218,10 @@ KET_V1_ROOT=/path/to/ket node tests/scripts/generate-fsrs-fixture.mjs
 - **评测**：`src/platform/ise.ts`：本地签名直连、WebSocket 推流、超时/断网/48195/无密钥/短音频均返回明确降级原因，不假造分数。
 - **落库**：`services/learning/reading.ts`：仅写 `events(words/read)`；不写 cards/reviews/FSRS，不落原始录音；opId 幂等。
 - **测试**：解析/协议 mock/服务 10 项；生产测试总计 109/109；真实讯飞 smoke 未跑（无本机密钥/录音），标未验证。
+
+## 21. 词音缓存与预取（S3-6A，已完成）
+
+- **路径**：沿用 V1 `w/<slug>.mp3` 口径（slug 白名单校验），默认基址 `/content/audio`；不做引用计数。
+- **缓存**：`platform/cache.ts` 封装 Cache Storage（`ket2-audio-v1`）；缓存只做可重建内容，不写 IDB/备份。
+- **服务**：`services/audio/word-audio.ts`：单字播放取缓存或网络；缺失/失败/离线三态；`prefetchWordAudio`/`prefetchPackWordAudio` 批量预取并汇总。
+- **测试**：URL/缓存命中、失败与离线、缺失、预取与重建 4 项；生产测试总计 113/113；真实音频文件未入库，真实播放未验证。
