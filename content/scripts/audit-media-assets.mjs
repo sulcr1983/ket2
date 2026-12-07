@@ -32,9 +32,6 @@ const byEid = new Map((pool.entries ?? []).map((entry) => [entry.eid, entry]))
 const mapReportPath = arg('map-report', 'content/reports/word-media-map-2026.12.7.json')
 const blacklistPath = resolve(root, 'content/source/image-blacklist.json')
 const blacklist = existsSync(blacklistPath) ? readJson(blacklistPath) : { native: [] }
-const legacyDir = resolve(root, 'assets/legacy/img')
-const blacklistPath = resolve(root, 'content/source/image-blacklist.json')
-const blacklist = existsSync(blacklistPath) ? readJson(blacklistPath) : { native: [] }
 const nativeImageDir = resolve(root, 'assets/legacy/img')
 const mediaMap = []
 

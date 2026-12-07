@@ -1,0 +1,212 @@
+{
+  "startedAt": "2026-12-07T11:51:28.497Z",
+  "packs": [
+    "ket-1500",
+    "ket-core",
+    "ket-topic-all",
+    "pet-b1",
+    "px-ket-listen",
+    "px-ket-read",
+    "sight-dolch",
+    "sight-fry",
+    "sight-preschool",
+    "vocab",
+    "yle-flyers",
+    "yle-movers",
+    "yle-starters"
+  ],
+  "workers": 10,
+  "missingAtStart": 1905,
+  "requested": 2228,
+  "exactKeyword": 734,
+  "fallbackFirst": 0,
+  "downloaded": 734,
+  "noResult": 0,
+  "downloadFailed": 0,
+  "sample": [
+    {
+      "slug": "inside",
+      "w": "inside",
+      "id": 5439,
+      "keyword": "inside"
+    },
+    {
+      "slug": "my",
+      "w": "my",
+      "id": 12264,
+      "keyword": "my"
+    },
+    {
+      "slug": "make",
+      "w": "make",
+      "id": 32751,
+      "keyword": "make"
+    },
+    {
+      "slug": "pet",
+      "w": "pet",
+      "id": 25654,
+      "keyword": "pets"
+    },
+    {
+      "slug": "miss",
+      "w": "Miss",
+      "id": 22033,
+      "keyword": "miss"
+    },
+    {
+      "slug": "reading",
+      "w": "reading",
+      "id": 2447,
+      "keyword": "reading"
+    },
+    {
+      "slug": "recently",
+      "w": "recently",
+      "id": 39715,
+      "keyword": "recently"
+    },
+    {
+      "slug": "refrigerator",
+      "w": "refrigerator",
+      "id": 3272,
+      "keyword": "fridge"
+    },
+    {
+      "slug": "rent",
+      "w": "rent",
+      "id": 8012,
+      "keyword": "rent"
+    },
+    {
+      "slug": "record",
+      "w": "record",
+      "id": 9187,
+      "keyword": "disc"
+    },
+    {
+      "slug": "repeat",
+      "w": "repeat",
+      "id": 11752,
+      "keyword": "repeat"
+    },
+    {
+      "slug": "review",
+      "w": "review",
+      "id": 19553,
+      "keyword": "checking"
+    },
+    {
+      "slug": "reason",
+      "w": "reason",
+      "id": 12295,
+      "keyword": "cause"
+    },
+    {
+      "slug": "rich",
+      "w": "rich",
+      "id": 4733,
+      "keyword": "rich"
+    },
+    {
+      "slug": "river",
+      "w": "river",
+      "id": 2811,
+      "keyword": "river"
+    },
+    {
+      "slug": "roof",
+      "w": "roof",
+      "id": 2584,
+      "keyword": "roof"
+    },
+    {
+      "slug": "roundabout",
+      "w": "roundabout",
+      "id": 7234,
+      "keyword": "roundabout"
+    },
+    {
+      "slug": "rubber",
+      "w": "rubber",
+      "id": 2409,
+      "keyword": "rubber"
+    },
+    {
+      "slug": "rubbish",
+      "w": "rubbish",
+      "id": 8499,
+      "keyword": "rubbish"
+    },
+    {
+      "slug": "runner",
+      "w": "runner",
+      "id": 8544,
+      "keyword": "run"
+    },
+    {
+      "slug": "sail",
+      "w": "sail",
+      "id": 7170,
+      "keyword": "sail"
+    },
+    {
+      "slug": "saturday",
+      "w": "Saturday",
+      "id": 37725,
+      "keyword": "Saturday"
+    },
+    {
+      "slug": "say",
+      "w": "say",
+      "id": 9693,
+      "keyword": "say"
+    },
+    {
+      "slug": "safe",
+      "w": "safe",
+      "id": 6068,
+      "keyword": "safe"
+    },
+    {
+      "slug": "scared",
+      "w": "scared",
+      "id": 35535,
+      "keyword": "scared"
+    },
+    {
+      "slug": "screen",
+      "w": "screen",
+      "id": 25498,
+      "keyword": "television"
+    },
+    {
+      "slug": "season",
+      "w": "season",
+      "id": 5464,
+      "keyword": "seasons"
+    },
+    {
+      "slug": "sea",
+      "w": "sea",
+      "id": 2925,
+      "keyword": "sea"
+    },
+    {
+      "slug": "sell",
+      "w": "sell",
+      "id": 6652,
+      "keyword": "sell"
+    },
+    {
+      "slug": "send",
+      "w": "send",
+      "id": 21828,
+      "keyword": "send"
+    }
+  ],
+  "noExact": 1171,
+  "finishedAt": "2026-12-07T11:53:33.621Z",
+  "imagesNow": 734,
+  "totalImages": 3211
+}

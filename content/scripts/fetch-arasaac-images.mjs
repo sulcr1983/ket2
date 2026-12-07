@@ -25,6 +25,7 @@ const reportPath = arg('report', 'content/reports/arasaac-images-2026.12.7.json'
 const blacklistPath = resolve(root, 'content/source/image-blacklist.json')
 const blacklist = existsSync(blacklistPath) ? readJson(blacklistPath) : { arasaacFallback: [] }
 const cacheDir = resolve(root, 'delivery/arasaac-cache')
+const workers = Math.max(1, Number(arg('workers', '8')))
 const packIds = arg(
   'packs',
   'ket-1500,ket-core,ket-topic-all,pet-b1,px-ket-listen,px-ket-read,sight-dolch,sight-fry,sight-preschool,vocab,yle-flyers,yle-movers,yle-starters',
@@ -84,6 +85,7 @@ async function cachedSearch(term) {
 const report = {
   startedAt: new Date().toISOString(),
   packs: packIds,
+  workers,
   missingAtStart: missing.size,
   requested: 0,
   exactKeyword: 0,
@@ -100,21 +102,31 @@ async function worker() {
     const entry = queue.shift()
     if (!entry) return
     if (hasImage(entry.slug)) continue
-    const term = normalize(entry.w)
-    const results = await cachedSearch(term)
-    report.requested += 1
-    if (!results || !results.length) {
-      report.noResult += 1
-      continue
+    if (blacklist.arasaacFallback?.includes(entry.slug)) continue
+    const terms = [
+      normalize(entry.w),
+      normalize(String(entry.slug ?? '').replace(/_/g, ' ')),
+      ...(entry.aliases ?? []).map(normalize),
+    ].filter((term, index, list) => term && list.indexOf(term) === index)
+    let picked = null
+    let usedTerm = ''
+    for (const term of terms) {
+      const results = await cachedSearch(term)
+      report.requested += 1
+      if (!results || !results.length) continue
+      const exact = results.find((item) =>
+        (item.keywords ?? []).some((keyword) => normalize(keyword.keyword) === term),
+      )
+      if (exact) {
+        picked = exact
+        usedTerm = term
+        break
+      }
     }
-    const exact = results.find((item) =>
-      (item.keywords ?? []).some((keyword) => normalize(keyword.keyword) === term),
-    )
-    if (!exact) {
+    if (!picked) {
       report.noExact = (report.noExact ?? 0) + 1
       continue
     }
-    const picked = exact
     report.exactKeyword += 1
     const url = `https://static.arasaac.org/pictograms/${picked._id}/${picked._id}_300.png`
     try {
@@ -137,11 +149,11 @@ async function worker() {
     } catch {
       report.downloadFailed += 1
     }
-    await sleep(40)
+    await sleep(25)
   }
 }
 
-await Promise.all([worker(), worker(), worker()])
+await Promise.all(Array.from({ length: workers }, () => worker()))
 report.finishedAt = new Date().toISOString()
 report.imagesNow = [...missing.keys()].filter(hasImage).length
 report.totalImages = (() => {
