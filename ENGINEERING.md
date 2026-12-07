@@ -125,7 +125,7 @@ KET_V1_ROOT=/path/to/ket node tests/scripts/generate-fsrs-fixture.mjs
 | 2026-12-20 | 全量 MVP-1（内容包优先/Part、任务内增减、全量结果页 + phase1 全部功能）在真实浏览器可用（**目标，非承诺**；范围扩大，未达按 D-064 调日期，不砍功能） |
 | L7/S5 | 云同步（普通云存储，D-074）；MVP 用导出/导入换机 |
 
-**当前**：S3-2 第一条真实纵切已完成；S3-3 核心契约已完成；S3-4A 底座服务已完成；S3-4B 拼写服务已完成；S3-4C 会话续练已完成；生产测试 64/64，S2.1 参考测试 83/82/1；MVP-1 UI 设计文档已产出，待 Stitch 设计；生产 UI 未接入；应用/Worker 未部署。
+**当前**：S3-2 第一条真实纵切已完成；S3-3 核心契约已完成；S3-4A 底座服务已完成；S3-4B 拼写服务已完成；S3-4C 会话续练已完成；S3-4D 结算/奖励服务已完成；生产测试 75/75，S2.1 参考测试 83/82/1；MVP-1 UI 设计文档已产出，待 Stitch 设计；生产 UI 未接入；应用/Worker 未部署。
 
 ---
 
@@ -169,3 +169,10 @@ KET_V1_ROOT=/path/to/ket node tests/scripts/generate-fsrs-fixture.mjs
 - **服务**：`src/services/learning/resume.ts`：保存/读取/清除 `meta.drillSession`；`evaluateResume` 校验过期、配置失配、包/Part、剩余 eid；new 会话按当前额度过滤；`buildResumeSessionPlan` 输出恢复计划。
 - **记录**：packId/partId?/kind/items/savedAt/activeMs/config(stepOrder/spellMode)；同一时间只保留一份。
 - **测试**：核心 + 服务用例；生产测试总计 64/64；未接 UI。
+
+## 14. 结算与奖励（S3-4D，已完成）
+
+- **规则**：`src/core/reward.ts`：正确率 ≥80% 3 星、≥60% 2 星、其余 1 星；能量 +12/+6/−8 且 0–100；连签按本地自然日，同日不重复、断一天归 1、时钟回拨不重复加。
+- **服务**：`src/services/pet/settle.ts`：仅 new/review 且有首答时结算；`pet + events(pet/settlement)` 同事务；opId 幂等；宠物关闭只展示奖励不写 pet；结算失败不影响已落库学习记录。
+- **记录**：pet 增 `lastSettlementOpId`；事件 payload 含 kind/stars/energyDelta/accuracy/dayStreak/clockRollback。
+- **测试**：核心 + 服务用例 11 项；生产测试总计 75/75；未接 UI。
