@@ -125,7 +125,7 @@ KET_V1_ROOT=/path/to/ket node tests/scripts/generate-fsrs-fixture.mjs
 | 2026-12-20 | 全量 MVP-1（内容包优先/Part、任务内增减、全量结果页 + phase1 全部功能）在真实浏览器可用（**目标，非承诺**；范围扩大，未达按 D-064 调日期，不砍功能） |
 | L7/S5 | 云同步（普通云存储，D-074）；MVP 用导出/导入换机 |
 
-**当前**：S3-2 第一条真实纵切已完成；S3-3 核心契约已完成；S3-4A 底座服务已完成；S3-4B 拼写服务已完成；S3-4C 会话续练已完成；S3-4D 结算/奖励服务已完成；生产测试 75/75，S2.1 参考测试 83/82/1；MVP-1 UI 设计文档已产出，待 Stitch 设计；生产 UI 未接入；应用/Worker 未部署。
+**当前**：S3-2 第一条真实纵切已完成；S3-3 核心契约已完成；S3-4A 底座服务已完成；S3-4B 拼写服务已完成；S3-4C 会话续练已完成；S3-4D 结算/奖励服务已完成；S3-4E 识别变体已完成；生产测试 80/80，S2.1 参考测试 83/82/1；MVP-1 UI 设计文档已产出，待 Stitch 设计；生产 UI 未接入；应用/Worker 未部署。
 
 ---
 
@@ -176,3 +176,10 @@ KET_V1_ROOT=/path/to/ket node tests/scripts/generate-fsrs-fixture.mjs
 - **服务**：`src/services/pet/settle.ts`：仅 new/review 且有首答时结算；`pet + events(pet/settlement)` 同事务；opId 幂等；宠物关闭只展示奖励不写 pet；结算失败不影响已落库学习记录。
 - **记录**：pet 增 `lastSettlementOpId`；事件 payload 含 kind/stars/energyDelta/accuracy/dayStreak/clockRollback。
 - **测试**：核心 + 服务用例 11 项；生产测试总计 75/75；未接 UI。
+
+## 15. 识别变体（S3-4E，已完成）
+
+- **策略**：`src/core/recognition.ts`：new 固定 en2zh；review 每第 2 项 listening，其余按 `card.reps` 奇偶在 en2zh/zh2en 切换；drill 默认 en2zh、可由会话配置指定；browse 默认 en2zh。
+- **手动切换**：按 item key 覆盖当前词，下一词回到系统安排；纯内存、不写设置/卡片。
+- **降级**：listening 音频不可用时降为 en2zh 并标记 degraded，等待 UI 明示。
+- **测试**：5 项；生产测试总计 80/80；未接 UI。
