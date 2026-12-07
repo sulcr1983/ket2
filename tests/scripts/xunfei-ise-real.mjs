@@ -1,4 +1,6 @@
 /**
+ * RECURRING: real Xunfei ISE smoke; rerunnable with local keys.
+ *
  * Real Xunfei ISE smoke (no simulation).
  * Reads keys from ket2/.env (never prints them), sends a local WAV's PCM
  * (16k/mono/16-bit) for the word "available", and records only the result.

@@ -1,4 +1,6 @@
 /**
+ * RECURRING: real converted pool install smoke; rerunnable with the real pool.
+ *
  * S2.2 / S3 pre-work: real converted pool install smoke.
  * Uses fake-indexeddb; no UI, no deployment.
  */

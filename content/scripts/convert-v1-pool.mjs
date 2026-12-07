@@ -1,4 +1,6 @@
 /**
+ * RECURRING: convert the real V1 pool to V3 identities; rerunnable with the registry.
+ *
  * S3 pre-work / S2.2 validation: convert the real V1 pool to V3 identities.
  *
  * Read-only input: <--input=...> or KET_V1_POOL (no hardcoded machine path)

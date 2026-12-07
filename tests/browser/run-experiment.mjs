@@ -1,4 +1,6 @@
 /**
+ * ONE-OFF: real-browser S2 experiment (system Chrome via playwright-core).
+ *
  * Real-browser S2 experiment (system Chrome via playwright-core).
  * Serves a local static page; no app business code, no deployment.
  */

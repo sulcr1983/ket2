@@ -1,4 +1,6 @@
 /**
+ * ONE-OFF: one-time oracle generator for S2; rerun only on decision/FSRS version change.
+ *
  * One-time oracle generator for S2.
  * Imports the ACTUAL V1 srs.js + vendored ts-fsrs (read-only) and records
  * expected card states. The generated fixture is committed; normal tests do

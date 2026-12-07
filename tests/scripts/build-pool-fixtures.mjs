@@ -1,4 +1,6 @@
 /**
+ * RECURRING: build deterministic small pool/pack fixtures for S2 lifecycle tests.
+ *
  * Build deterministic small pool/pack fixtures for S2 lifecycle tests.
  * SHA-256 is computed over the canonical pool body excluding the sha field.
  */
