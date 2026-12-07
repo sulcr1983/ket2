@@ -2,7 +2,7 @@
 
 > **地位**：MVP-1 的唯一执行任务板；不是产品/契约真源。任务范围、验收以 BLUEPRINT、PRODUCT、DECISIONS、docs/spec 为准。
 >
-> **当前**：2026-12-07；生产测试 **144/144**；下一项 **T-014（BLOCKED，等 Stitch 设计稿）**。
+> **当前**：2026-12-07；生产测试 **145/145**；下一项 **T-014（BLOCKED，等 Stitch 设计稿）**。
 
 ---
 
@@ -68,7 +68,7 @@
 
 | 状态 | 数量 | 任务 |
 |---|---:|---|
-| 已完成 | 27 | T-001～T-013、T-019～T-022、T-024～T-033 |
+| 已完成 | 29 | T-001～T-013、T-019～T-022、T-024～T-035 |
 | 待办 | 0 | — |
 | 阻塞 | 4 | T-014～T-017（等 Stitch 设计） |
 | 末位验收 | 1 | T-018（依赖 T-014～T-017） |
@@ -136,6 +136,10 @@
   - 证据：`serializeBackup/parseBackupJson`（同步校验、非法 JSON/过新版本拒绝）；+1 测试。
 - [x] **T-033 版本信息数据源** — DONE 2026-12-07
   - 证据：`services/system/app-info.ts` 读取 package 元数据，供设置页；+1 测试；总计 144/144。
+- [x] **T-034 V2 教学层转 V3 引用包** — DONE 2026-12-07
+  - 证据：`build-teach-packs.mjs` 生成 13 包（ket-1500 / ket-core / pet-b1 / sight / yle 等，合计 9,651 词 @2026.12.7.1）；pack 仅含 eid/order，教学字段全部来自池；`pack-files.test.ts` 校验 14+ 包的 SHA/清单/池覆盖/无内嵌字段；145/145。
+- [x] **T-035 内容源清洗审计** — DONE 2026-12-07
+  - 证据：`audit-content-sources.mjs` 审计 92 个 V1 包（81 词包 + 11 题目包）与 13 个 V2 教学包；0 缺文件/0 SHA 错；`px-ket-listen` 7 个不规则词形缺池；V1 内嵌正文不属 V3 引用格式；6 个教学包含 64 个回退义项待复核；报告 `content/reports/content-sources-audit-2026.12.7.json`。
 
 ---
 
