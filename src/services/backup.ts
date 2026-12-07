@@ -63,8 +63,23 @@ export function assertBackupDocument(value: unknown): asserts value is BackupDoc
   if (value.pet !== null && !isObject(value.pet)) throw new Error('invalid backup section: pet')
 }
 
-export async function exportBackup(db: IDBDatabase, now = Date.now()): Promise<BackupDocument> {
-  const [cards, reviews, events, settings, metaRecords, pet] = await Promise.all([
+export function serializeBackup(document: BackupDocument): string {
+  assertBackupDocument(document)
+  return JSON.stringify(document)
+}
+
+export function parseBackupJson(text: string): BackupDocument {
+  let value: unknown
+  try {
+    value = JSON.parse(text)
+  } catch {
+    throw new Error('invalid backup json')
+  }
+  assertBackupDocument(value)
+  return value
+}
+
+export async function exportBackup(db: IDBDatabase, now = Date.now()): Promise<BackupDocument> {  const [cards, reviews, events, settings, metaRecords, pet] = await Promise.all([
     getAll<RecordValue>(db, 'cards'),
     getAll<RecordValue>(db, 'reviews'),
     getAll<RecordValue>(db, 'events'),

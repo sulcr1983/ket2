@@ -7,6 +7,8 @@ import {
   backupFileName,
   exportBackup,
   importBackup,
+  parseBackupJson,
+  serializeBackup,
   type BackupDocument,
 } from './backup'
 
@@ -177,5 +179,14 @@ describe('backup export/import', () => {
       importBackup(db, { ...document, version: 2 }, { now: 6000 }),
     ).rejects.toBeInstanceOf(BackupVersionError)
     expect(await get(db, 'backups', 'preImport')).toBeUndefined()
+  })
+
+  it('round-trips serialized backups and rejects invalid json', async () => {
+    const document = await exportBackup(db, 5000)
+    expect(parseBackupJson(serializeBackup(document))).toEqual(document)
+    expect(() => parseBackupJson('not json')).toThrow(/invalid backup json/)
+    expect(() => parseBackupJson(JSON.stringify({ ...document, version: 2 }))).toThrow(
+      BackupVersionError,
+    )
   })
 })

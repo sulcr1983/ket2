@@ -125,7 +125,7 @@ KET_V1_ROOT=/path/to/ket node tests/scripts/generate-fsrs-fixture.mjs
 | 2026-12-20 | 全量 MVP-1（内容包优先/Part、任务内增减、全量结果页 + phase1 全部功能）在真实浏览器可用（**目标，非承诺**；范围扩大，未达按 D-064 调日期，不砍功能） |
 | L7/S5 | 云同步（普通云存储，D-074）；MVP 用导出/导入换机 |
 
-**当前**：S3-2 第一条真实纵切已完成；S3-3 核心契约已完成；S3-4A 底座服务已完成；S3-4B 拼写服务已完成；S3-4C 会话续练已完成；S3-4D 结算/奖励服务已完成；S3-4E 识别变体已完成；S3-4F 关卡三层配置已完成；S3-4G 朗读评测已完成；S3-4H 任务内增减额度已完成；S3-5A 多 Part 内容包与首启套装已完成；S3-5B 内容包下载已完成；S3-5C 更新/卸载/回滚已完成；S3-6A 词音缓存与预取已完成；S3-6B 词汇/错题/收藏聚合已完成；S3-6C 导出/导入已完成；S3-6D 最小统计已完成；S3-7A PWA 应用壳已完成；S3-8A 密钥/存储/宠物设置已完成；S3-9A 启动引导已完成；生产测试 142/142，S2.1 参考测试 83/82/1；MVP-1 UI 设计文档已产出，待 Stitch 设计；生产 UI 未接入；应用/Worker 未部署。
+**当前**：S3-2 第一条真实纵切已完成；S3-3 核心契约已完成；S3-4A 底座服务已完成；S3-4B 拼写服务已完成；S3-4C 会话续练已完成；S3-4D 结算/奖励服务已完成；S3-4E 识别变体已完成；S3-4F 关卡三层配置已完成；S3-4G 朗读评测已完成；S3-4H 任务内增减额度已完成；S3-5A 多 Part 内容包与首启套装已完成；S3-5B 内容包下载已完成；S3-5C 更新/卸载/回滚已完成；S3-6A 词音缓存与预取已完成；S3-6B 词汇/错题/收藏聚合已完成；S3-6C 导出/导入已完成；S3-6D 最小统计已完成；S3-7A PWA 应用壳已完成；S3-8A 密钥/存储/宠物设置已完成；S3-9A 启动引导已完成；S3-10A 非 UI 验证与工具已完成；生产测试 144/144，S2.1 参考测试 83/82/1；MVP-1 UI 设计文档已产出，待 Stitch 设计；生产 UI 未接入；应用/Worker 未部署。
 
 ---
 
@@ -268,3 +268,11 @@ KET_V1_ROOT=/path/to/ket node tests/scripts/generate-fsrs-fixture.mjs
 
 - **服务**：`services/system/bootstrap.ts` 的 `bootstrapApp(db)` 依次执行 deviceId（已有则复用）、首启套装（已装跳过、不覆盖当前池）、persist 请求、storage 汇总。
 - **测试**：首启安装/deviceId 稳定/二次跳过、已装包不重装 2 项；生产测试总计 142/142；`main.ts` 接线与失败提示留给 T-014。
+
+## 29. 非 UI 验证与工具（S3-10A，已完成）
+
+- **词音**：`content/scripts/check-word-audio.mjs` 覆盖 82/82 并复制到本地 `public/content/audio`（已 ignore，D-068）；真实 Chrome 解码 3/3 通过（`tests/results/word-audio-playback.json`）。
+- **内容审计**：`content/scripts/audit-v3-pool.mjs`：池 24,079、缺义项/缺中文 0、13 组重复词（26 条）；KET 候选 1711/1711、包覆盖 82/82；12,321 合成义项沿用转换报告；报告 `content/reports/pool-audit-2026.12.7.json`。
+- **备份**：`serializeBackup/parseBackupJson` 同步校验，非法 JSON/过新版本拒绝。
+- **版本**：`services/system/app-info.ts` 读取 package 元数据，供设置页。
+- **测试**：新增 2 项，生产测试总计 144/144；未接 UI。

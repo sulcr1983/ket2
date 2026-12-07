@@ -2,7 +2,7 @@
 
 > **地位**：MVP-1 的唯一执行任务板；不是产品/契约真源。任务范围、验收以 BLUEPRINT、PRODUCT、DECISIONS、docs/spec 为准。
 >
-> **当前**：2026-12-07；生产测试 **142/142**；下一项 **T-014（BLOCKED，等 Stitch 设计稿）**。
+> **当前**：2026-12-07；生产测试 **144/144**；下一项 **T-014（BLOCKED，等 Stitch 设计稿）**。
 
 ---
 
@@ -68,7 +68,7 @@
 
 | 状态 | 数量 | 任务 |
 |---|---:|---|
-| 已完成 | 23 | T-001～T-013、T-019～T-022、T-024～T-029 |
+| 已完成 | 27 | T-001～T-013、T-019～T-022、T-024～T-033 |
 | 待办 | 0 | — |
 | 阻塞 | 4 | T-014～T-017（等 Stitch 设计） |
 | 末位验收 | 1 | T-018（依赖 T-014～T-017） |
@@ -128,6 +128,14 @@
   - 证据：`services/pet/settings.ts`；`settings.pet` 的 petEnabled/petName 读写、trim/清除、分区隔离；`getPetView` 改用该服务；3 项测试。
 - [x] **T-029 应用启动引导服务** — DONE 2026-12-07
   - 证据：`services/system/bootstrap.ts`；稳定 deviceId + 首启套装（已装跳过）+ persist/estimate 汇总；2 项测试，总计 142/142；`main.ts` 接线留给 T-014。
+- [x] **T-030 真实词音覆盖与解码验证** — DONE 2026-12-07
+  - 证据：`content/scripts/check-word-audio.mjs` 覆盖 82/82 并复制到本地 `public/content/audio`（已 ignore，D-068）；真实 Chrome 解码 3/3 通过（1.37–1.87s，`tests/results/word-audio-playback.json`）。
+- [x] **T-031 内容质量与 KET 候选覆盖报告** — DONE 2026-12-07
+  - 证据：`content/scripts/audit-v3-pool.mjs`；池 24,079、缺义项/缺中文 0、13 组重复词（26 条）；KET 候选 1711/1711、包覆盖 82/82；12,321 合成义项沿用转换报告；报告 `content/reports/pool-audit-2026.12.7.json`。官方 A2 校表仍未做。
+- [x] **T-032 备份文本助手** — DONE 2026-12-07
+  - 证据：`serializeBackup/parseBackupJson`（同步校验、非法 JSON/过新版本拒绝）；+1 测试。
+- [x] **T-033 版本信息数据源** — DONE 2026-12-07
+  - 证据：`services/system/app-info.ts` 读取 package 元数据，供设置页；+1 测试；总计 144/144。
 
 ---
 
