@@ -133,10 +133,13 @@ export async function getAll<T>(
   db: IDBDatabase,
   storeName: StoreName,
   query?: IDBValidKey | IDBKeyRange | null,
+  indexName?: string,
 ): Promise<T[]> {
   const tx = db.transaction(storeName, 'readonly')
   const done = txDone(tx)
-  const result = await request(tx.objectStore(storeName).getAll(query) as IDBRequest<T[]>)
+  const store = tx.objectStore(storeName)
+  const source = indexName ? store.index(indexName) : store
+  const result = await request(source.getAll(query) as IDBRequest<T[]>)
   await done
   return result
 }
