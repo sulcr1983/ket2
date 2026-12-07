@@ -1,0 +1,20 @@
+{
+  "startedAt": "2026-12-07T09:58:45.528Z",
+  "checks": {
+    "title": "小S英语 V3 · S3 地基",
+    "manifest": "/manifest.webmanifest",
+    "serviceWorker": {
+      "scope": "http://localhost:4173/",
+      "active": true
+    },
+    "controller": "http://localhost:4173/sw.js",
+    "caches": [
+      "workbox-precache-v2-http://localhost:4173/"
+    ],
+    "manifestName": "小S英语 V3",
+    "offlineReload": true,
+    "consoleErrors": []
+  },
+  "ok": true,
+  "finishedAt": "2026-12-07T09:58:47.007Z"
+}
