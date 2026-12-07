@@ -2,7 +2,7 @@
 
 > **地位**：MVP-1 的唯一执行任务板；不是产品/契约真源。任务范围、验收以 BLUEPRINT、PRODUCT、DECISIONS、docs/spec 为准。
 >
-> **当前**：2026-12-07；生产测试 **140/140**；下一项 **T-014（BLOCKED，等 Stitch 设计稿）**。
+> **当前**：2026-12-07；生产测试 **142/142**；下一项 **T-014（BLOCKED，等 Stitch 设计稿）**。
 
 ---
 
@@ -68,7 +68,7 @@
 
 | 状态 | 数量 | 任务 |
 |---|---:|---|
-| 已完成 | 22 | T-001～T-013、T-019～T-022、T-024～T-028 |
+| 已完成 | 23 | T-001～T-013、T-019～T-022、T-024～T-029 |
 | 待办 | 0 | — |
 | 阻塞 | 4 | T-014～T-017（等 Stitch 设计） |
 | 末位验收 | 1 | T-018（依赖 T-014～T-017） |
@@ -119,13 +119,15 @@
 - [x] **T-024 任务内增减额度** — DONE 2026-12-07
   - 证据：`services/learning/quota.ts` + `core/session.ts` exclude；改大按序补词、改小只移除未练、已学不回收、跳词不回流；服务级全链路测试 2 项；总计 131/131，`npm run check` 通过。
 - [x] **T-025 PWA 应用壳与更新机制** — DONE 2026-12-07
-  - 证据：`vite-plugin-pwa@2.0.0` + Workbox 7.4.1（D-083）；generateSW/prompt、`src/shell/pwa.ts` 更新句柄、manifest 与 legacy 192/512/maskable 图标；`dist/sw.js` 预缓存 14 项/582.61 KiB（仅壳）；typecheck、`NODE_OPTIONS= npm run build`、`npm run check`（131/131）通过。安装提示/真机更新**未验证**，更新 UI 入口留给 T-017。
+  - 证据：`vite-plugin-pwa@2.0.0` + Workbox 7.4.1（D-083）；generateSW/prompt、`src/shell/pwa.ts` 更新句柄、manifest 与 legacy 192/512/maskable 图标；`dist/sw.js` 预缓存 14 项/582.61 KiB（仅壳）；真实 Chrome 冒烟通过（SW 激活、manifest、断网重载、0 console error，`tests/results/pwa-shell-smoke.json`）；typecheck、`NODE_OPTIONS= npm run build`、`npm run check`（140/140）通过。安装提示/真机更新**未验证**，更新 UI 入口留给 T-017。
 - [x] **T-026 讯飞密钥服务** — DONE 2026-12-07
   - 证据：`services/secrets.ts`；只读写 `secrets(k='ise')`、必填校验与 trim、可清除；不在导出/同步白名单；3 项测试。
 - [x] **T-027 存储持久化与配额服务** — DONE 2026-12-07
   - 证据：`services/system/storage.ts`；estimate/persisted/persist、剩余空间判断；下载服务默认空间检查已接线；3 项测试。
 - [x] **T-028 宠物设置服务** — DONE 2026-12-07
   - 证据：`services/pet/settings.ts`；`settings.pet` 的 petEnabled/petName 读写、trim/清除、分区隔离；`getPetView` 改用该服务；3 项测试。
+- [x] **T-029 应用启动引导服务** — DONE 2026-12-07
+  - 证据：`services/system/bootstrap.ts`；稳定 deviceId + 首启套装（已装跳过）+ persist/estimate 汇总；2 项测试，总计 142/142；`main.ts` 接线留给 T-014。
 
 ---
 
