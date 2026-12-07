@@ -42,6 +42,35 @@ const packReports = []
 const shaGroups = new Map()
 const wordSetGroups = new Map()
 const packSets = []
+
+const wordGroups = new Map()
+let missingZh = 0
+let missingSenses = 0
+let deprecated = 0
+for (const entry of pool.entries ?? []) {
+  if (entry.deprecated) deprecated += 1
+  const senses = Array.isArray(entry.senses) ? entry.senses : []
+  if (!senses.length) missingSenses += 1
+  const hasZh = Boolean(normalize(entry.zh)) || senses.some((sense) => normalize(sense?.zh))
+  if (!hasZh) missingZh += 1
+  const word = normalize(entry.w)
+  if (!word) continue
+  const group = wordGroups.get(word) ?? []
+  group.push(entry.eid ?? entry.slug)
+  wordGroups.set(word, group)
+}
+const duplicateGroups = [...wordGroups.entries()]
+  .filter(([, eids]) => eids.length > 1)
+  .map(([word, eids]) => ({
+    word,
+    count: eids.length,
+    entries: eids.map((eid) => {
+      const entry = pool.entries.find((item) => item.eid === eid) ?? {}
+      return { eid, slug: entry.slug, zh: entry.zh }
+    }),
+  }))
+  .sort((a, b) => b.count - a.count || a.word.localeCompare(b.word))
+
 for (const pack of catalog.packs ?? []) {
   const file = resolve(root, 'content/source/packs-v1', pack.path)
   const item = {
@@ -140,6 +169,7 @@ for (const file of teachFiles) {
   let withKidScene = 0
   let withSenseKid = 0
   const missing = []
+  const fallbackWords = []
   const eids = new Set()
   let duplicateEids = 0
   for (const slug of keys) {
@@ -151,7 +181,10 @@ for (const file of teachFiles) {
     matched += 1
     if (eids.has(entry.eid)) duplicateEids += 1
     eids.add(entry.eid)
-    if (fallbackSlugs.has(slug)) fallback += 1
+    if (fallbackSlugs.has(slug)) {
+      fallback += 1
+      fallbackWords.push(slug)
+    }
     const value = body.words[slug] ?? {}
     if (normalize(value.kidZh)) withKidZh += 1
     if (normalize(value.kidScene)) withKidScene += 1
@@ -167,6 +200,7 @@ for (const file of teachFiles) {
     missingSample: missing.slice(0, 20),
     duplicateEids,
     fallbackSenses: fallback,
+    fallbackWords,
     withKidZh,
     withKidScene,
     withSenseKid,
@@ -190,6 +224,14 @@ const nonWordPacks = packReports.filter((pack) => pack.nonWord)
 const report = {
   generatedAt: new Date().toISOString(),
   pool: { ver: pool.ver, count: pool.entries.length, kidCoverage, ketFallback },
+  quality: {
+    deprecated,
+    missingSenses,
+    missingZh,
+    duplicateWordGroups: duplicateGroups.length,
+    duplicateEntries: duplicateGroups.reduce((sum, item) => sum + item.count, 0),
+    duplicateGroups,
+  },
   v1Catalog: {
     packs: packReports.length,
     wordPacks: wordPacks.length,
@@ -226,6 +268,12 @@ const report = {
       'V2 teach 的 6 个包含少量回退义项（合计 64 词），发布前需人工复核',
       'topOverlaps 中 Jaccard > 0.95 的包视为重复候选，保留一个即可',
     ],
+  },
+  review: {
+    duplicateWordGroups: duplicateGroups,
+    teachFallbackWords: teachReports
+      .filter((pack) => pack.fallbackWords.length)
+      .map((pack) => ({ packId: pack.packId, words: pack.fallbackWords })),
   },
 }
 

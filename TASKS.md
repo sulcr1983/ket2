@@ -139,7 +139,7 @@
 - [x] **T-034 V2 教学层转 V3 引用包** — DONE 2026-12-07
   - 证据：`build-teach-packs.mjs` 生成 13 包（ket-1500 / ket-core / pet-b1 / sight / yle 等，合计 9,651 词 @2026.12.7.1）；pack 仅含 eid/order，教学字段全部来自池；`pack-files.test.ts` 校验 14+ 包的 SHA/清单/池覆盖/无内嵌字段；145/145。
 - [x] **T-035 内容源清洗审计** — DONE 2026-12-07
-  - 证据：`audit-content-sources.mjs` 审计 92 个 V1 包（81 词包 + 11 题目包）与 13 个 V2 教学包；0 缺文件/0 SHA 错；`px-ket-listen` 7 个不规则词形缺池；V1 内嵌正文不属 V3 引用格式；6 个教学包含 64 个回退义项待复核；报告 `content/reports/content-sources-audit-2026.12.7.json`。
+  - 证据：`audit-content-sources.mjs` 审计 92 个 V1 包（81 词包 + 11 题目包）与 13 个 V2 教学包；0 缺文件/0 SHA 错；`px-ket-listen` 7 个不规则词形缺池；V1 内嵌正文不属 V3 引用格式；报告 `content/reports/content-sources-audit-2026.12.7.json`，含 13 组重复词明细与 6 包 64 个回退词待复核清单。
 
 ---
 
