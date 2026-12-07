@@ -1,0 +1,20 @@
+{
+  "packId": "sight-dolch",
+  "version": "2026.12.7.1",
+  "schemaVersion": 1,
+  "name": "Sight Words 全套 · 道尔奇 315",
+  "count": 315,
+  "sha256": "33f59715ec819a626aa1c843b4d51ed0303d0343ba9e29eb2669106843cfc8aa",
+  "rawBytes": 10536,
+  "path": "pack.json",
+  "poolRef": {
+    "ver": "2026.12.5.1",
+    "sha256": "67050a68b204a55a4b1825ecf4adadc550855e52e2dfa022f2439bd416e0cb91"
+  },
+  "pool": {
+    "manifestPath": "/content/pool/2026.12.5.1.manifest.json",
+    "path": "/content/pool/2026.12.5.1.json"
+  },
+  "source": "content/source/teach/sight-dolch.json",
+  "generatedAt": "2026-12-07T10:09:00.870Z"
+}
