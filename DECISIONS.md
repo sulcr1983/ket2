@@ -4,7 +4,7 @@
 
 > **冲突**：按 `ENGINEERING.md` §2 冲突优先级（D-080 单一真源）；归档只读，仅用于追溯。
 
-> **日期**：2026-12-07　**总数**：D-001～D-082。
+> **日期**：2026-12-07　**总数**：D-001～D-083。
 
 
 ---
@@ -410,6 +410,18 @@
 - **理由**：没有任务清单会导致执行顺序、验收与证据分散；项目是文档驱动+多会话并行，必须有唯一执行入口。
 - **影响**：`TASKS.md`、AGENTS、docs/spec/00、layout.manifest、README、BLUEPRINT、ENGINEERING。
 - **关联**：D-064、D-076、D-078、D-080、D-081。
+
+#### D-083　PWA 采用 vite-plugin-pwa + Workbox，壳与业务缓存分层
+- **状态**：已冻结（2026-12-07 实施口径）
+- **来源**：T-017 前置调研；用户要求优先采用成熟开源方案、不手写轮子。
+- **决策内容**：
+  1. PWA 依赖固定 `vite-plugin-pwa@2.0.0`（peer 明确支持 Vite 8）+ Workbox 7.4.1；不自写 Service Worker。
+  2. `generateSW` + `registerType: 'prompt'`；不自动 `skipWaiting`；答题/录音中不触发更新，更新由壳模块在安全时机调用。
+  3. Workbox 只预缓存应用壳（HTML/JS/CSS/图标/字体）；内容池、内容包体、词音/例句音不进 Workbox，继续由内容安装/下载服务与 `ket2-audio-v1` 管理，避免重复存储。
+  4. 任务拆分：T-025 PWA 壳与更新机制（立即实施）；T-017 保留离线/存储页/三档/降动效整合（等 UI）。
+  5. 后续升级插件或 Workbox 主版本需新决策。
+- **影响**：package.json/lock、vite.config.ts、`src/shell/pwa.ts`、main.ts、TASKS、ENGINEERING、BLUEPRINT、spec 10。
+- **关联**：D-041、D-064、D-080。
 
 ---
 

@@ -2,7 +2,7 @@
 
 > **地位**：V3 总入口与长期路线真源；取代用户 2026-12 提交的《产品需求、开源方案与技术架构最终整合蓝图》作为活跃总蓝图。分部分施工规格在 `docs/spec/`；`docs/archive/` 只读。
 >
-> **决策**：D-070～D-082（2026-12-07 拍板/实现口径）；D-001～D-069 继续有效，冲突处按本文件 + DECISIONS 最新条目。
+> **决策**：D-070～D-083（2026-12-07 拍板/实现口径）；D-001～D-069 继续有效，冲突处按本文件 + DECISIONS 最新条目。
 >
 > **原则**：家庭自用、本地优先、成熟方案优先、学习与视觉分离、不过度设计。
 
@@ -311,7 +311,7 @@ shell → ui → modules → services → platform → kernel
 |---|---|
 | 前端 | Vue 3.5 + Vite 8 + Tailwind CSS 4 + Nuxt UI 4 |
 | 本地数据 | IndexedDB `xiaos3` + Cache Storage |
-| PWA | Service Worker 离线壳 |
+| PWA | vite-plugin-pwa 2.0.0 + Workbox 7.4.1（generateSW/prompt，D-083） |
 | 静态部署 | Cloudflare Pages `ket2` |
 | 服务端 | Cloudflare Worker `ket2-cloud`（L7/S5） |
 | 内容/备份 | R2 `ket2-cloud-packs` / `ket2-cloud-backup` |
@@ -381,6 +381,7 @@ docs/spec/   00-目录约定 / 01-背词 … 10-UI与验收 / 11-工程运行 / 
 - S3-6C 导出/导入已完成：白名单、导入前快照、合并（D-053）/完整替换、宠物事件重放、schema 拒绝；生产测试 124/124。
 - S3-6D 最小统计已完成：今日新词/复习/正确率以 review 为准、连签取 pet、drill/browse 不计；生产测试 127/127。
 - S3-4H 任务内增减与端到端服务测试已完成：改大补词/改小移除未练、跳词不回流；装包→首答→结算→统计→导出全链路通过；真实讯飞 smoke 通过（score 93）；生产测试 131/131。
+- S3-7A PWA 应用壳已完成：vite-plugin-pwa 2.0.0 + Workbox 7.4.1、generateSW/prompt、壳预缓存与更新句柄；安装/真机更新待验证。
 - MVP-1 UI 设计文档已产出（`docs/spec/12-前端UI设计.md`），待 Stitch 设计；参考模型 83/82/1；真实浏览器证据在 `tests/results/s3-2-*`。
 - 未完成：生产 UI、read 服务、结果页/奖励页数据、导出/导入、真机、部署。
 

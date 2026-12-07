@@ -1,6 +1,6 @@
 # 小S英语 V3 · 工程与运行（活跃）
 
-> **地位**：工程入口与当前状态真源；实现 BLUEPRINT 与 D-070～D-082。Git/测试/门禁/发布细则以 `docs/spec/11-工程运行规范.md` 为准。
+> **地位**：工程入口与当前状态真源；实现 BLUEPRINT 与 D-070～D-083。Git/测试/门禁/发布细则以 `docs/spec/11-工程运行规范.md` 为准。
 >
 > **决策**：D-041/D-043/D-056/D-063/D-064/D-066/D-070/D-072/D-074/D-075/D-076/D-077/D-078/D-079/D-080/D-081/D-082。
 
@@ -9,7 +9,7 @@
 ## 1. 技术栈
 
 - Vue 3 + Vite + Tailwind CSS 4 + Nuxt UI 4（纯 Vite 插件 `@nuxt/ui/vite`）；hash 路由。
-- IndexedDB `xiaos3`；Cache Storage；PWA（离线壳/更新提示）。
+- IndexedDB `xiaos3`；Cache Storage；PWA 壳：vite-plugin-pwa 2.0.0 + Workbox 7.4.1（generateSW/prompt，D-083）。
 - Cloudflare Pages + 1 Worker（L7/S5）+ R2 内容/备份桶；服务端只存/转发，不计算 FSRS/不判分。
 - 同步为普通云存储、不做端到端加密（D-074）；产品文案不得宣称 E2E。
 - 不用 Pinia、图表库、CRDT；页面不直写 IDB/FSRS/Cache。
@@ -28,7 +28,7 @@ AGENTS.md            AI 编程基准（原则/硬约束/治理）
 TASKS.md             唯一执行任务清单（T-xxx）
 BLUEPRINT.md         总蓝图
 PRODUCT.md           产品/验收
-DECISIONS.md         决策入口（D-001～D-082）
+DECISIONS.md         决策入口（D-001～D-083）
 DESIGN.md            架构/数据契约
 ENGINEERING.md       本文件：工程入口
 docs/spec/           00-目录约定 / 01-背词 … 10-UI与验收 / 11-工程运行 / 12-前端UI设计 / 13-AI上下文与规则审计
@@ -125,7 +125,7 @@ KET_V1_ROOT=/path/to/ket node tests/scripts/generate-fsrs-fixture.mjs
 | 2026-12-20 | 全量 MVP-1（内容包优先/Part、任务内增减、全量结果页 + phase1 全部功能）在真实浏览器可用（**目标，非承诺**；范围扩大，未达按 D-064 调日期，不砍功能） |
 | L7/S5 | 云同步（普通云存储，D-074）；MVP 用导出/导入换机 |
 
-**当前**：S3-2 第一条真实纵切已完成；S3-3 核心契约已完成；S3-4A 底座服务已完成；S3-4B 拼写服务已完成；S3-4C 会话续练已完成；S3-4D 结算/奖励服务已完成；S3-4E 识别变体已完成；S3-4F 关卡三层配置已完成；S3-4G 朗读评测已完成；S3-4H 任务内增减额度已完成；S3-5A 多 Part 内容包与首启套装已完成；S3-5B 内容包下载已完成；S3-5C 更新/卸载/回滚已完成；S3-6A 词音缓存与预取已完成；S3-6B 词汇/错题/收藏聚合已完成；S3-6C 导出/导入已完成；S3-6D 最小统计已完成；生产测试 131/131，S2.1 参考测试 83/82/1；MVP-1 UI 设计文档已产出，待 Stitch 设计；生产 UI 未接入；应用/Worker 未部署。
+**当前**：S3-2 第一条真实纵切已完成；S3-3 核心契约已完成；S3-4A 底座服务已完成；S3-4B 拼写服务已完成；S3-4C 会话续练已完成；S3-4D 结算/奖励服务已完成；S3-4E 识别变体已完成；S3-4F 关卡三层配置已完成；S3-4G 朗读评测已完成；S3-4H 任务内增减额度已完成；S3-5A 多 Part 内容包与首启套装已完成；S3-5B 内容包下载已完成；S3-5C 更新/卸载/回滚已完成；S3-6A 词音缓存与预取已完成；S3-6B 词汇/错题/收藏聚合已完成；S3-6C 导出/导入已完成；S3-6D 最小统计已完成；S3-7A PWA 应用壳已完成；生产测试 131/131，S2.1 参考测试 83/82/1；MVP-1 UI 设计文档已产出，待 Stitch 设计；生产 UI 未接入；应用/Worker 未部署。
 
 ---
 
@@ -249,3 +249,10 @@ KET_V1_ROOT=/path/to/ket node tests/scripts/generate-fsrs-fixture.mjs
 - **原语**：`core/session.buildNewQueue` 支持 `exclude`（本任务已跳过/已处理词不回流）；`services/learning/quota.ts` 的 `adjustNewSessionQuota` 持久化 `wordPerDay` 后按剩余额度重建队列。
 - **规则**：改大按原顺序补未学词；改小只移除未练词，已学不回收；跳词不计额度且不回流；非法额度拒绝。
 - **测试**：增减/顺序/已学保留/非法额度 2 项 + 服务级全链路（装包→首答→结算→统计→导出）2 项；生产测试总计 131/131；未接 UI。
+
+## 26. PWA 应用壳（S3-7A，已完成）
+
+- **依赖**：vite-plugin-pwa 2.0.0 + Workbox 7.4.1（D-083），`generateSW` + `prompt`，不自动 skipWaiting。
+- **接入**：`src/shell/pwa.ts` 提供注册与更新句柄；`main.ts` 启动注册；manifest 使用 legacy 192/512 与 maskable 占位图标；图标最终以 Stitch 方案为准。
+- **边界**：Workbox 只预缓存应用壳（构建结果 14 项/582.61 KiB）；内容池/包体/词音仍由内容安装/下载与 `ket2-audio-v1` 管理。
+- **验证**：typecheck、`NODE_OPTIONS= npm run build`、`npm run check`（131/131）通过；安装提示/真机更新未验证，更新 UI 入口留给 T-017。

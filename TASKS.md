@@ -68,7 +68,7 @@
 
 | 状态 | 数量 | 任务 |
 |---|---:|---|
-| 已完成 | 18 | T-001～T-013、T-019～T-022、T-024 |
+| 已完成 | 19 | T-001～T-013、T-019～T-022、T-024、T-025 |
 | 待办 | 0 | — |
 | 阻塞 | 4 | T-014～T-017（等 Stitch 设计） |
 | 末位验收 | 1 | T-018（依赖 T-014～T-017） |
@@ -118,6 +118,8 @@
   - 证据：`services/stats.ts`；今日新词/复习/正确率以 review 事实为准（ts 索引）、连签取 pet.dayStreak、drill/browse 不计入、不用时估算；3 项测试，总计 127/127，`npm run check` 通过。
 - [x] **T-024 任务内增减额度** — DONE 2026-12-07
   - 证据：`services/learning/quota.ts` + `core/session.ts` exclude；改大按序补词、改小只移除未练、已学不回收、跳词不回流；服务级全链路测试 2 项；总计 131/131，`npm run check` 通过。
+- [x] **T-025 PWA 应用壳与更新机制** — DONE 2026-12-07
+  - 证据：`vite-plugin-pwa@2.0.0` + Workbox 7.4.1（D-083）；generateSW/prompt、`src/shell/pwa.ts` 更新句柄、manifest 与 legacy 192/512/maskable 图标；`dist/sw.js` 预缓存 14 项/582.61 KiB（仅壳）；typecheck、`NODE_OPTIONS= npm run build`、`npm run check`（131/131）通过。安装提示/真机更新**未验证**，更新 UI 入口留给 T-017。
 
 ---
 
@@ -160,11 +162,11 @@
   - 验收：结果数/薄弱词/跳过正确；奖励页无动画/不自动跳转；危险操作确认；状态齐全。
   - 证据：待补（阻塞中）。
 
-- [ ] **T-017 PWA/离线/响应式整合** — BLOCKED · P0 · M · L4/L9
-  - 阻塞原因：等待 UI 页面。
-  - 依赖：T-014～T-016、T-021。
+- [ ] **T-017 离线/存储/三档整合** — BLOCKED · P0 · M · L4/L9
+  - 阻塞原因：等待 UI 页面（PWA 壳 T-025 已完成）。
+  - 依赖：T-014～T-016、T-021、T-025。
   - 依据：PRODUCT §3.6；`10-UI与验收.md` §4；PWA 调研：vite-plugin-pwa 2.0.0 / Workbox 7.4.1（peer 支持 Vite 8）
-  - 交付：离线壳、更新提示、存储页、三档布局、低性能降动效、字体大模式。
+  - 交付：更新提示 UI、存储页、三档布局、低性能降动效、字体大模式、离线内容验证。
   - 验收：离线可用；三档无溢出；0 console error；PWA 更新不打断学习。
   - 证据：待补（阻塞中）。
 
