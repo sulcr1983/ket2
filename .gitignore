@@ -48,6 +48,7 @@ public/content/pool/
 
 # ---- legacy audio: local-only (295MB; back up to R2/release, not Git) ----
 content/source/audio/
+public/content/audio/
 
 # ---- delivery snapshots / one-off audit bundles (not source) ----
 delivery/

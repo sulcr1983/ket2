@@ -1,0 +1,36 @@
+{
+  "startedAt": "2026-12-07T10:02:18.244Z",
+  "slugs": [
+    "available",
+    "project",
+    "information"
+  ],
+  "items": [
+    {
+      "slug": "available",
+      "ok": true,
+      "bytes": 8928,
+      "duration": 1.4879818594104308,
+      "sampleRate": 44100,
+      "channels": 1
+    },
+    {
+      "slug": "project",
+      "ok": true,
+      "bytes": 8208,
+      "duration": 1.367981859410431,
+      "sampleRate": 44100,
+      "channels": 1
+    },
+    {
+      "slug": "information",
+      "ok": true,
+      "bytes": 11232,
+      "duration": 1.8719954648526078,
+      "sampleRate": 44100,
+      "channels": 1
+    }
+  ],
+  "ok": true,
+  "finishedAt": "2026-12-07T10:02:19.489Z"
+}
