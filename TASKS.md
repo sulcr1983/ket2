@@ -68,7 +68,7 @@
 
 | 状态 | 数量 | 任务 |
 |---|---:|---|
-| 已完成 | 51 | T-001～T-014、T-019～T-022、T-024～T-055 |
+| 已完成 | 52 | T-001～T-014、T-019～T-022、T-024～T-056 |
 | 待办 | 1 | T-015（DOING 下一项） |
 | 阻塞 | 2 | T-016、T-017（依赖 T-015） |
 | 末位验收 | 1 | T-018（依赖 T-015～T-017） |
@@ -305,6 +305,23 @@
     - [x] 讯飞真实评测 smoke（`tests/scripts/xunfei-ise-real.mjs`，密钥从 .env 读取不打印）→ `ok: true`，原始分 4.64（×20 ≈ 93，与 T-010 一致），XML 3078B
   - 证据：见上；部署 URL `https://db479034.ket2.pages.dev`（生产）、preview `https://feat-s3-foundation.ket2.pages.dev`。
   - 未验证：真机麦克风 / Safari / PWA 安装提示（需用户实测）。
+
+- [x] **T-056 首次下载引导 + 讯飞密钥页 + 部署后冒烟规范** — DONE 2026-12-08
+  - 依据：用户需求「首次访问要有按钮说明这是 App、要下载离线资源、有进度条」「朗读关需要讯飞密钥录入 UI」「部署后必须冒烟回归」；spec 11 §4.7（新）、契约 §9.1.2、D-040。
+  - 交付：
+    - [x] **首启引导**：`bootstrapApp` 支持 `installStarter: false`；`useApp` 暴露 `starterNeeded`；首页空包态改为「欢迎使用小S英语 · 先下载一次离线学习资源（82 词 · 约 3.5MB）」+「下载离线资源」按钮 + **真实字节进度条**（`fetchBytes` 可选 `onProgress` → `installPackFromUrl` 透传）；下载完成自动进首页。
+    - [x] **讯飞密钥页** `XunfeiPage`：粘贴整段配置自动识别 AppID/APIKey/APISecret、脱敏显示、保存到 `secrets`（本机、不导出）、静音 PCM 探连通性；`MePage` 加「讯飞服务」入口；路由 `/me/xunfei`。
+    - [x] **修复线上 404**：页面用字符串路径 `/assets/generated/*`，Vite 只处理 `import`，build 不复制 → 新增 `scripts/sync-public-assets.mjs`，`npm run build` 前自动同步到 `public/assets/generated`（`.gitignore` 忽略该副本）。
+    - [x] **spec 11 §4.7「部署后冒烟与回归（强制）」**：指纹一致性 + 9 项浏览器冒烟清单 + 失败回滚 + 记录要求。
+  - 证据（线上 `https://ket2.pages.dev`，2026-12-08 实测）：
+    - 指纹 `index-TVS3zFs7.js` 与本地 dist 一致
+    - 欢迎引导显示 → 点击下载 → 进度 → 自动进首页
+    - 锁定图 `exam-44`/`reading-44`/`speaking-44` 3/3 返回 200 且 `naturalWidth>0`
+    - 讯飞页 `/me/xunfei` 可达（textarea + 三段识别 + 保存按钮）
+    - 三档：768 无溢出、1024 无溢出 + 左侧导航显示
+    - **console 0 error / 0 404**
+    - `npm run check` 46 文件 / 170 项全过
+  - 未验证：真实麦克风录音链路（需用户在真机/浏览器授权后实测）；讯飞真实密钥在浏览器端的保存与评分（已用 Node smoke 验证密钥有效）。
 
 ---
 
