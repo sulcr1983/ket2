@@ -41,6 +41,7 @@ const revealText = ref('')
 const feedback = ref<'ok' | 'bad' | ''>('')
 const peeked = ref(false)
 const submitting = ref(false)
+const submitError = ref('')
 const audioHint = ref('')
 
 const item = computed(() => session.current.value)
@@ -59,8 +60,16 @@ const tiles = computed(() => {
   const w = String(entry.value?.w ?? '')
   if (!w) return []
   const letters = w.split('')
+  // 字母块 = 单词全部字母（重复字母就重复出现），再补几个干扰块。
+  // 关键：**同一字母的出现次数必须 ≥ 单词里该字母的次数**，否则孩子永远拼不出正确答案，
+  // 提交按钮会一直因长度不足而禁用（实测 information 的 3 个 i 曾因去重而无法完成）。
   const seed = w.split('').reduce((a, c) => a + c.charCodeAt(0), 0) + session.index.value
   const arr = [...letters]
+  // 补 2 个干扰字母（不从单词里删，只追加），让难度不至于完全等于原顺序
+  const pool = 'abcdefghijklmnopqrstuvwxyz'
+  for (let k = 0; k < 2; k += 1) {
+    arr.push(pool[(seed + k * 7) % pool.length])
+  }
   for (let i = arr.length - 1; i > 0; i--) {
     const j = (seed + i * 13) % (i + 1)
     ;[arr[i], arr[j]] = [arr[j], arr[i]]
@@ -186,6 +195,10 @@ async function submit() {
     } else {
       feedback.value = 'bad'
     }
+  } catch (e) {
+    // 异常必须可见（PRODUCT §5 异常旅程：不静默丢数据）
+    submitError.value = e instanceof Error ? e.message : String(e)
+    console.error('[spell] submit failed', e)
   } finally {
     submitting.value = false
   }
@@ -307,6 +320,7 @@ onMounted(load)
           <span v-for="n in Math.max(0, answerLength - typedWord.length)" :key="'e' + n" class="slot" />
         </div>
         <p class="errors">连错 {{ sessionErrors }} 次{{ sessionErrors >= 3 ? ' · 再看一次就要揭晓答案了' : '' }}</p>
+        <p v-if="submitError" class="submit-error">提交失败：{{ submitError }}</p>
       </section>
 
       <!-- 字母块 -->
@@ -501,6 +515,15 @@ onMounted(load)
   margin: 0;
   font-size: var(--fs-meta);
   color: var(--color-text-subtle);
+}
+
+.submit-error {
+  margin: 0;
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-row);
+  background: var(--color-surface-muted);
+  color: var(--color-text);
+  font-size: var(--fs-meta);
 }
 
 /* 字母块 */

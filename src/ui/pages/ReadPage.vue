@@ -48,6 +48,8 @@ const packId = computed(() => String(route.params.packId ?? ''))
 const item = computed(() => session.current.value)
 
 onMounted(async () => {
+  // 必须等启动引导完成（db/deviceId 就绪），否则刷新后 db 为空会直接返回
+  await app.boot()
   const db = app.db.value
   if (!db) return
   keys = await getIseKeys(db).catch(() => null)

@@ -74,9 +74,19 @@ function startNew() {
 }
 
 function continueLast() {
-  const packId = current.value?.packId
+  const rec = resume.value?.session
+  const packId = rec?.packId ?? current.value?.packId
   if (!packId) return
-  router.push({ name: 'quiz', params: { packId } })
+  // 必须带回 kind/part，否则会话会被按 new + 无 Part 重建，续练点与队列对不上
+  const kind = rec?.kind === 'review' || rec?.kind === 'drill' ? rec.kind : 'new'
+  router.push({
+    name: 'quiz',
+    params: { packId },
+    query: {
+      kind,
+      ...(rec?.partId ? { part: rec.partId } : {}),
+    },
+  })
 }
 
 onMounted(load)
