@@ -85,9 +85,14 @@ onMounted(load)
   <div class="page">
     <AppBar title="背单词" :subtitle="current?.meta.name ?? ''">
       <template #actions>
-        <button class="iconbtn" type="button" aria-label="背词设置" @click="router.push({ name: 'me' })">
-          <UIcon name="i-ph-sliders-horizontal" />
-        </button>
+        <UButton
+          color="neutral"
+          variant="ghost"
+          square
+          aria-label="背词设置"
+          icon="i-ph-sliders-horizontal"
+          @click="router.push({ name: 'me' })"
+        />
       </template>
     </AppBar>
 
@@ -117,10 +122,8 @@ onMounted(load)
         <span class="bar"><span class="bar__fill" :style="{ width: overallPct + '%' }" /></span>
         <span class="card__foot">
           <span class="card__quota">{{ quotaText }}</span>
-          <span class="card__cta">
-            去学习
-            <UIcon name="i-ph-arrow-right" />
-          </span>
+          <span class="card__cta">去学习</span>
+          <UIcon class="card__cta-icon" name="i-ph-arrow-right" />
         </span>
       </button>
 
@@ -191,7 +194,7 @@ onMounted(load)
   border-radius: var(--radius-ctl);
   background: transparent;
   color: var(--color-text-muted);
-  font-size: 22px;
+  font-size: var(--icon-md);
   cursor: pointer;
 }
 
@@ -318,7 +321,7 @@ onMounted(load)
 
 .card__arrow {
   color: var(--color-text-subtle);
-  font-size: 18px;
+  font-size: var(--icon-sm);
   flex: 0 0 auto;
 }
 
@@ -364,8 +367,8 @@ onMounted(load)
 }
 
 .entry__art {
-  width: 64px;
-  height: 64px;
+  width: var(--ill-card);
+  height: var(--ill-card);
   object-fit: contain;
   flex: 0 0 auto;
 }
@@ -394,7 +397,7 @@ onMounted(load)
 
 .entry__arrow {
   color: var(--color-text-subtle);
-  font-size: 18px;
+  font-size: var(--icon-sm);
   flex: 0 0 auto;
 }
 </style>

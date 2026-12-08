@@ -7,7 +7,7 @@
    令牌单源是 tokens.css；这里只把语义令牌暴露成工具类，
    不新增任何色值。
    ============================================================ */
-@theme inline {
+@theme {
   --color-brand-50: var(--c-brand-50);
   --color-brand-100: var(--c-brand-100);
   --color-brand-200: var(--c-brand-200);
@@ -41,6 +41,68 @@
   --radius-pill: var(--radius-pill);
 
   --font-sans: var(--font-sans);
+}
+
+/* ============================================================
+   Nuxt UI 令牌桥接（spec 14 §7「令牌单源，Nuxt UI 从这一份派生」）
+   
+   背景：Nuxt UI v4 只定义 --ui-bg / --ui-text / --ui-border 等结构变量，
+   但 **从不定义 --ui-primary 与 --ui-color-primary-***，需要使用方提供。
+   不桥接时组件 primary 色为空（实测按钮无背景色）。
+
+   这里把 Nuxt UI 的变量显式指向项目令牌（--c-* / --color-*），
+   保持单一真源：改 tokens.css 即可同时影响自有样式与 Nuxt UI 组件。
+   ============================================================ */
+:root {
+  /* 主色 → 品牌墨玉 */
+  --ui-primary: var(--color-primary);
+
+  --ui-color-primary-50: var(--c-brand-50);
+  --ui-color-primary-100: var(--c-brand-100);
+  --ui-color-primary-200: var(--c-brand-200);
+  --ui-color-primary-300: var(--c-brand-300);
+  --ui-color-primary-400: var(--c-brand-400);
+  --ui-color-primary-500: var(--c-brand-500);
+  --ui-color-primary-600: var(--c-brand-600);
+  --ui-color-primary-700: var(--c-brand-700);
+  --ui-color-primary-800: var(--c-brand-800);
+  --ui-color-primary-900: var(--c-brand-900);
+  --ui-color-primary-950: var(--c-brand-950);
+
+  /* 中性色 → 雾灰绿阶（覆盖 Nuxt UI 默认 slate，保证与原型一致） */
+  --ui-color-neutral-50: var(--c-neutral-50);
+  --ui-color-neutral-100: var(--c-neutral-100);
+  --ui-color-neutral-200: var(--c-neutral-200);
+  --ui-color-neutral-300: var(--c-neutral-300);
+  --ui-color-neutral-400: var(--c-neutral-400);
+  --ui-color-neutral-500: var(--c-neutral-500);
+  --ui-color-neutral-600: var(--c-neutral-600);
+  --ui-color-neutral-700: var(--c-neutral-700);
+  --ui-color-neutral-800: var(--c-neutral-800);
+  --ui-color-neutral-900: var(--c-neutral-900);
+  --ui-color-neutral-950: var(--c-neutral-950);
+
+  /* 高亮色：深色卡上的 CTA / 进度条（<UButton color="highlight">） */
+  --ui-color-highlight-50: var(--c-mint-50);
+  --ui-color-highlight-100: var(--c-mint-100);
+  --ui-color-highlight-200: var(--c-mint-200);
+  --ui-color-highlight-300: var(--c-mint-300);
+  --ui-color-highlight-400: var(--c-mint-400);
+  --ui-color-highlight-500: var(--c-mint-500);
+  --ui-color-highlight-600: var(--c-mint-600);
+  --ui-color-highlight-700: var(--c-mint-700);
+  --ui-color-highlight-800: var(--c-mint-800);
+  --ui-color-highlight-900: var(--c-mint-900);
+  --ui-color-highlight-950: var(--c-mint-950);
+
+  /* 语义色 */
+  --ui-color-success-500: var(--c-mint-300);
+  --ui-color-warning-500: var(--c-amber-700);
+  --ui-color-error-500: var(--c-coral-700);
+  --ui-color-info-500: var(--c-sky-600);
+
+  /* 圆角跟随项目令牌 */
+  --ui-radius: var(--radius-ctl);
 }
 
 /* ============================================================

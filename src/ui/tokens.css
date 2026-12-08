@@ -21,9 +21,19 @@
   --c-brand-800: #0b3026;
   --c-brand-900: #09271e;
   --c-brand-950: #061e17;
-  --c-mint-300: #a7e3c6;
-  --c-mint-200: #cfe7db;
+  /* 薄荷色阶：用于深色底上的高亮元素（CTA/进度条），
+     以及 success 语义色。锚点沿用既有 #a7e3c6(300)。 */
+  --c-mint-50: #f3fbf7;
   --c-mint-100: #eaf4ee;
+  --c-mint-200: #cfe7db;
+  --c-mint-300: #a7e3c6;
+  --c-mint-400: #7bbea0;
+  --c-mint-500: #5ea586;
+  --c-mint-600: #3f8a6b;
+  --c-mint-700: #316c53;
+  --c-mint-800: #275642;
+  --c-mint-900: #1e4233;
+  --c-mint-950: #152f24;
   --c-sky-800: #1e4e79;
   --c-sky-600: #2f6fb5;
   --c-sky-200: #cfe0f5;
@@ -190,6 +200,17 @@
   --ill-stem-w: 132px;
   --ill-stem-h: 90px;
   --ill-lock: 44px;
+  --ill-empty: 96px;
+  --ill-logo: 44px;
+  --ill-logo-lg: 48px;
+
+  /* 图标字号（Phosphor 图标通过 font-size 控制尺寸） */
+  --icon-sm: 18px;
+  --icon-md: 22px;
+
+  /* 进度条高度 */
+  --bar-h: 8px;
+  --bar-h-thin: 6px;
 }
 
 /* ---------- 大字体档 ---------- */

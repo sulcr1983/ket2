@@ -173,23 +173,53 @@ onMounted(load)
       </section>
 
       <section class="actions">
-        <button v-if="isCurrent" class="btn btn--primary" type="button" @click="startLearn">
-          继续学习
-        </button>
-        <button v-else class="btn btn--primary" type="button" :disabled="busy" @click="useThis">
-          {{ busy ? '切换中…' : '使用这个词库' }}
-        </button>
+        <UButton
+          v-if="isCurrent"
+          color="primary"
+          variant="solid"
+          size="lg"
+          block
+          label="继续学习"
+          @click="startLearn"
+        />
+        <UButton
+          v-else
+          color="primary"
+          variant="solid"
+          size="lg"
+          block
+          :disabled="busy"
+          :loading="busy"
+          :label="busy ? '切换中…' : '使用这个词库'"
+          @click="useThis"
+        />
 
-        <button v-if="!confirmUninstall" class="btn btn--ghost" type="button" @click="confirmUninstall = true">
-          卸载内容包
-        </button>
+        <UButton
+          v-if="!confirmUninstall"
+          color="neutral"
+          variant="outline"
+          size="lg"
+          block
+          label="卸载内容包"
+          @click="confirmUninstall = true"
+        />
         <div v-else class="danger">
           <p class="danger__text">卸载只删除词库文件，**学习记录会保留**。确定卸载？</p>
           <div class="danger__row">
-            <button class="btn btn--danger" type="button" :disabled="busy" @click="doUninstall">
-              {{ busy ? '卸载中…' : '确定卸载' }}
-            </button>
-            <button class="btn btn--ghost" type="button" @click="confirmUninstall = false">取消</button>
+            <UButton
+              color="error"
+              variant="solid"
+              :disabled="busy"
+              :loading="busy"
+              :label="busy ? '卸载中…' : '确定卸载'"
+              @click="doUninstall"
+            />
+            <UButton
+              color="neutral"
+              variant="outline"
+              label="取消"
+              @click="confirmUninstall = false"
+            />
           </div>
         </div>
       </section>
@@ -224,8 +254,8 @@ onMounted(load)
 }
 
 .hero__cover {
-  width: 96px;
-  height: 96px;
+  width: var(--ill-empty);
+  height: var(--ill-empty);
   object-fit: contain;
   flex: 0 0 auto;
 }
@@ -390,37 +420,6 @@ onMounted(load)
   flex-direction: column;
   gap: var(--space-2);
   margin-top: var(--space-2);
-}
-
-.btn {
-  min-height: var(--tap-min);
-  padding: 0 var(--space-5);
-  border: 1px solid transparent;
-  border-radius: var(--radius-pill);
-  font-size: var(--fs-body);
-  font-weight: var(--fw-bold);
-  cursor: pointer;
-}
-
-.btn--primary {
-  background: var(--color-primary);
-  color: var(--color-on-primary);
-}
-
-.btn--ghost {
-  background: transparent;
-  border-color: var(--color-line);
-  color: var(--color-text-muted);
-}
-
-.btn--danger {
-  background: var(--color-coral-700);
-  color: #fff;
-}
-
-.btn:disabled {
-  opacity: 0.6;
-  cursor: default;
 }
 
 .danger {

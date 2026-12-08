@@ -1,15 +1,123 @@
 import { fileURLToPath, URL } from 'node:url'
 import { defineConfig } from 'vite'
 import vue from '@vitejs/plugin-vue'
-import tailwindcss from '@tailwindcss/vite'
 import ui from '@nuxt/ui/vite'
 import { VitePWA } from 'vite-plugin-pwa'
+
+/**
+ * Nuxt UI 主题配置（spec 14 §7 落地映射）
+ *
+ * 关键：纯 Vite 模式下主题写在 `ui()` 的 `ui` 选项里，
+ * **不是** src/ui/app.config.ts（那是 Nuxt 的机制，纯 Vite 不读）。
+ *
+ * 所有尺寸/圆角/字重都用 Tailwind 任意值引用 tokens.css 的令牌，
+ * 不写死 px，也不在页面里重复定义 —— 组件视觉与原型保持一致。
+ */
+const uiTheme = {
+  colors: {
+    // 主色 → 品牌墨玉色阶 --c-brand-50..950
+    primary: 'brand',
+    // 中性色 → 雾灰绿阶 --c-neutral-50..950
+    neutral: 'neutral',
+    // 语义色 → 项目既有强调色
+    success: 'mint',
+    warning: 'amber',
+    error: 'coral',
+    info: 'sky',
+  },
+
+  // ---------- 按钮：对齐原型 .btn / .btn--primary 等 ----------
+  button: {
+    slots: {
+      base: 'inline-flex items-center justify-center font-bold whitespace-nowrap transition-colors disabled:cursor-not-allowed disabled:opacity-60 aria-disabled:cursor-not-allowed aria-disabled:opacity-60',
+      label: 'truncate',
+      leadingIcon: 'shrink-0',
+      trailingIcon: 'shrink-0',
+    },
+    variants: {
+      size: {
+        // 小号：列表行内、次级操作
+        sm: {
+          base: 'min-h-9 px-3 text-[length:var(--fs-meta)] gap-1.5',
+          leadingIcon: 'size-4',
+          trailingIcon: 'size-4',
+        },
+        // 中号：常规操作，触控 ≥ --tap-min(44px)
+        md: {
+          base: 'min-h-[var(--tap-min)] px-[var(--space-5)] text-[length:var(--fs-strong)] gap-2',
+          leadingIcon: 'size-5',
+          trailingIcon: 'size-5',
+        },
+        // 大号：主行动，等于原型 .btn 的 --tap-btn(52px)
+        lg: {
+          base: 'min-h-[var(--tap-btn)] px-[var(--space-5)] text-[length:var(--fs-strong)] gap-2',
+          leadingIcon: 'size-5',
+          trailingIcon: 'size-5',
+        },
+      },
+      variant: {
+        solid: 'rounded-[var(--radius-ctl)] shadow-none',
+        outline: 'rounded-[var(--radius-ctl)]',
+        soft: 'rounded-[var(--radius-ctl)]',
+        subtle: 'rounded-[var(--radius-ctl)]',
+        ghost: 'rounded-[var(--radius-ctl)]',
+        link: 'rounded-none',
+      },
+    },
+  },
+
+  // ---------- 卡片：对齐原型 .card ----------
+  card: {
+    slots: {
+      root: 'rounded-[var(--radius-card)] border border-[var(--color-line)] bg-[var(--color-surface)]',
+      header: 'p-[var(--space-4)]',
+      body: 'p-[var(--space-4)]',
+      footer: 'p-[var(--space-4)]',
+    },
+  },
+
+  // ---------- 徽标：对齐原型 .chip ----------
+  badge: {
+    slots: {
+      base: 'inline-flex items-center rounded-[var(--radius-pill)] font-semibold whitespace-nowrap',
+    },
+    variants: {
+      size: {
+        sm: 'px-2 py-0.5 text-[length:var(--fs-meta)]',
+        md: 'px-2.5 py-1 text-[length:var(--fs-meta)]',
+        lg: 'px-3 py-1 text-[length:var(--fs-body)]',
+      },
+    },
+  },
+
+  // ---------- 输入：对齐原型 .input ----------
+  input: {
+    slots: {
+      base: 'rounded-[var(--radius-ctl)] text-[length:var(--fs-body)]',
+    },
+    variants: {
+      size: {
+        md: 'min-h-[var(--tap-min)] px-3',
+      },
+    },
+  },
+}
+
+console.log('[VITE-CONFIG] uiTheme.button 传入了吗 =', !!uiTheme.button, '| colors =', JSON.stringify(uiTheme.colors))
 
 export default defineConfig({
   plugins: [
     vue(),
-    ui(),
-    tailwindcss(),
+    ui({
+      // 本项目只有浅色主题（spec 14 §2.1 color-scheme: light）
+      colorMode: false,
+      theme: {
+        // 显式声明可用的色阶别名，Nuxt UI 才会为它们生成 --ui-color-* 变量。
+        // 不声明时 primary 指向 brand 但色阶为空，组件会没有颜色。
+        colors: ['primary', 'secondary', 'success', 'info', 'warning', 'error', 'highlight'],
+      },
+      ui: uiTheme,
+    }),
     VitePWA({
       registerType: 'prompt',
       injectRegister: false,
@@ -39,7 +147,8 @@ export default defineConfig({
         ],
       },
       workbox: {
-        globPatterns: ['**/*.{js,css,html,svg,woff2,png}'],
+        // webp 必须在内：界面插画全部是 WebP，漏了会导致离线时插画全空
+        globPatterns: ['**/*.{js,css,html,svg,woff2,png,webp}'],
         navigateFallback: 'index.html',
         cleanupOutdatedCaches: true,
         clientsClaim: false,

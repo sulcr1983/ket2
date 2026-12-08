@@ -27,15 +27,16 @@ function goBack(target: boolean | string) {
 
 <template>
   <header class="appbar">
-    <button
+    <UButton
       v-if="back"
-      type="button"
       class="appbar__back"
+      color="neutral"
+      variant="ghost"
+      square
       aria-label="返回"
+      icon="i-ph-caret-left"
       @click="goBack(back)"
-    >
-      <UIcon name="i-ph-caret-left" />
-    </button>
+    />
     <span v-else class="appbar__spacer" />
 
     <div class="appbar__mid">
@@ -70,7 +71,7 @@ function goBack(target: boolean | string) {
   border-radius: var(--radius-ctl);
   background: transparent;
   color: var(--color-text);
-  font-size: 22px;
+  font-size: var(--icon-md);
   cursor: pointer;
 }
 

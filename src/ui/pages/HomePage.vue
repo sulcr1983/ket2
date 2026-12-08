@@ -77,9 +77,15 @@ function goLearning() {
         <span class="brand__name">小S英语</span>
         <span class="brand__slogan">我家的私人英语教练</span>
       </span>
-      <button class="brand__me" type="button" aria-label="我的" @click="router.push({ name: 'me' })">
-        <UIcon name="i-ph-gear-six" />
-      </button>
+      <UButton
+        class="brand__me"
+        color="primary"
+        variant="ghost"
+        square
+        aria-label="我的"
+        icon="i-ph-gear-six"
+        @click="router.push({ name: 'me' })"
+      />
     </header>
 
     <div class="home">
@@ -101,7 +107,7 @@ function goLearning() {
       />
 
       <template v-else>
-        <button class="main-card" type="button" @click="goLearning">
+        <div class="main-card">
           <span class="main-card__head">
             <img class="main-card__art" src="/assets/generated/flashcards@2x.webp" alt="" />
             <span class="main-card__titles">
@@ -119,14 +125,19 @@ function goLearning() {
             <span class="main-card__pct">{{ overallPct }}%</span>
           </span>
 
-          <span class="main-card__cta">
-            <span>{{ resume?.status === 'ok' ? '继续上次' : '开始学习' }}</span>
-            <UIcon name="i-ph-arrow-right" />
-          </span>
+          <UButton
+            class="main-card__cta"
+            color="primary"
+            variant="solid"
+            size="md"
+            :label="resume?.status === 'ok' ? '继续上次' : '开始学习'"
+            trailing-icon="i-ph-arrow-right"
+            @click="goLearning"
+          />
           <span v-if="typeof remaining === 'number'" class="main-card__quota">
             今日还剩 {{ remaining }} 个新词
           </span>
-        </button>
+        </div>
 
         <section class="locked" aria-label="即将开放的模块">
           <div v-for="item in LOCKED" :key="item.key" class="locked__item">
@@ -198,8 +209,8 @@ function goLearning() {
 }
 
 .brand__logo {
-  width: 44px;
-  height: 44px;
+  width: var(--icon-btn);
+  height: var(--icon-btn);
   border-radius: var(--radius-ctl);
   object-fit: contain;
   flex: 0 0 auto;
@@ -236,7 +247,7 @@ function goLearning() {
   border-radius: var(--radius-ctl);
   background: var(--color-on-dark-faint);
   color: var(--color-on-primary);
-  font-size: 22px;
+  font-size: var(--icon-md);
   cursor: pointer;
   flex: 0 0 auto;
 }
@@ -263,8 +274,8 @@ function goLearning() {
 }
 
 .boot__art {
-  width: 96px;
-  height: 96px;
+  width: var(--ill-empty);
+  height: var(--ill-empty);
   object-fit: contain;
 }
 
@@ -321,7 +332,6 @@ function goLearning() {
   box-shadow: var(--shadow-float);
   color: var(--color-on-primary);
   text-align: left;
-  cursor: pointer;
 }
 
 .main-card__head {
@@ -331,8 +341,8 @@ function goLearning() {
 }
 
 .main-card__art {
-  width: 52px;
-  height: 52px;
+  width: var(--ill-mini);
+  height: var(--ill-mini);
   object-fit: contain;
   flex: 0 0 auto;
 }
@@ -392,18 +402,19 @@ function goLearning() {
   color: var(--color-on-dark-strong);
 }
 
+/* 深色卡上的高亮 CTA：UButton 自身的 color 变体只有 7 种，
+   没有"深底高亮"这个语义，因此用令牌覆盖背景/文字，
+   仍不写死任何色值（全部引用 tokens.css）。 */
 .main-card__cta {
-  display: flex;
-  align-items: center;
-  gap: var(--space-2);
   align-self: flex-start;
   margin-top: var(--space-1);
-  padding: var(--space-2) var(--space-4);
   border-radius: var(--radius-pill);
   background: var(--color-on-dark-highlight);
   color: var(--color-on-dark-highlight-text);
-  font-size: var(--fs-body);
-  font-weight: var(--fw-bold);
+}
+
+.main-card__cta:hover {
+  background: var(--c-mint-200);
 }
 
 .main-card__quota {
@@ -430,8 +441,8 @@ function goLearning() {
 }
 
 .locked__art {
-  width: 44px;
-  height: 44px;
+  width: var(--icon-btn);
+  height: var(--icon-btn);
   object-fit: contain;
   opacity: 0.5;
 }
@@ -471,8 +482,8 @@ function goLearning() {
 }
 
 .entry__art {
-  width: 64px;
-  height: 64px;
+  width: var(--ill-card);
+  height: var(--ill-card);
   object-fit: contain;
   flex: 0 0 auto;
 }
@@ -501,7 +512,7 @@ function goLearning() {
 
 .entry__arrow {
   color: var(--color-text-subtle);
-  font-size: 18px;
+  font-size: var(--icon-sm);
   flex: 0 0 auto;
 }
 
@@ -516,8 +527,8 @@ function goLearning() {
 }
 
 .pet__art {
-  width: 64px;
-  height: 64px;
+  width: var(--ill-card);
+  height: var(--ill-card);
   object-fit: contain;
   flex: 0 0 auto;
 }

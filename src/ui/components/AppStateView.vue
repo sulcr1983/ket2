@@ -61,9 +61,7 @@ const emit = defineEmits<{
       <img class="state-art" src="@/../assets/generated/emptyshelf@2x.webp" alt="" />
       <p class="state-title">{{ emptyTitle }}</p>
       <p class="state-meta">{{ emptyText }}</p>
-      <button class="state-btn" type="button" @click="emit('empty-action')">
-        {{ emptyAction }}
-      </button>
+      <UButton color="primary" variant="solid" :label="emptyAction" @click="emit('empty-action')" />
     </div>
   </div>
 
@@ -73,7 +71,7 @@ const emit = defineEmits<{
       <img class="state-art" src="@/../assets/generated/emptyshelf@2x.webp" alt="" />
       <p class="state-title">{{ errorTitle }}</p>
       <p class="state-meta">{{ errorText }}</p>
-      <button class="state-btn" type="button" @click="emit('retry')">{{ retryText }}</button>
+      <UButton color="primary" variant="solid" :label="retryText" @click="emit('retry')" />
       <div v-if="errorDetail" class="state-detail">
         <UIcon name="i-ph-warning-circle-fill" />
         <span>错误信息：{{ errorDetail }}</span>
@@ -112,8 +110,8 @@ const emit = defineEmits<{
 }
 
 .state-art {
-  width: 96px;
-  height: 96px;
+  width: var(--ill-empty);
+  height: var(--ill-empty);
   object-fit: contain;
 }
 

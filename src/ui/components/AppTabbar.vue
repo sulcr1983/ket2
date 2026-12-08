@@ -91,7 +91,7 @@ const current = computed(() => {
 }
 
 .tabbar__icon {
-  font-size: 22px;
+  font-size: var(--icon-md);
 }
 
 .tabbar__label {

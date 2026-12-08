@@ -163,8 +163,8 @@ onMounted(load)
         <span class="card__title">存储</span>
         <p class="meta">{{ storageLine }}</p>
         <div class="row">
-          <button class="btn btn--ghost btn--sm" type="button" @click="checkStorage">自检</button>
-          <button class="btn btn--ghost btn--sm" type="button" @click="persist">申请持久化</button>
+          <UButton color="neutral" variant="outline" size="sm" label="自检" @click="checkStorage" />
+          <UButton color="neutral" variant="outline" size="sm" label="申请持久化" @click="persist" />
         </div>
         <p v-if="checkOk !== null" class="meta" :class="{ 'is-bad': !checkOk }">
           {{ checkOk ? '✅ ' : '⚠️ ' }}{{ checkDetail }}
@@ -174,7 +174,7 @@ onMounted(load)
       <section class="card">
         <span class="card__title">备份</span>
         <p class="meta">导出一份本机学习数据，换设备时可以导回来。</p>
-        <button class="btn btn--primary btn--sm" type="button" @click="doExport">导出备份文件</button>
+        <UButton color="primary" variant="solid" size="sm" label="导出备份文件" @click="doExport" />
       </section>
 
       <section class="card">
@@ -236,8 +236,8 @@ onMounted(load)
 }
 
 .brand-logo {
-  width: 48px;
-  height: 48px;
+  width: var(--ill-logo-lg);
+  height: var(--ill-logo-lg);
   object-fit: contain;
   border-radius: var(--radius-ctl);
 }
@@ -316,32 +316,6 @@ onMounted(load)
 .row {
   display: flex;
   gap: var(--space-2);
-}
-
-.btn {
-  min-height: var(--tap-min);
-  padding: 0 var(--space-4);
-  border: 1px solid transparent;
-  border-radius: var(--radius-pill);
-  font-size: var(--fs-body);
-  font-weight: var(--fw-bold);
-  cursor: pointer;
-}
-
-.btn--sm {
-  min-height: 38px;
-  font-size: var(--fs-meta);
-}
-
-.btn--primary {
-  background: var(--color-primary);
-  color: var(--color-on-primary);
-}
-
-.btn--ghost {
-  background: transparent;
-  border-color: var(--color-line);
-  color: var(--color-text-muted);
 }
 
 .list-row {

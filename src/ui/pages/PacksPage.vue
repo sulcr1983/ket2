@@ -259,8 +259,8 @@ onMounted(load)
 }
 
 .pack__cover {
-  width: 64px;
-  height: 64px;
+  width: var(--ill-card);
+  height: var(--ill-card);
   object-fit: contain;
   flex: 0 0 auto;
 }
