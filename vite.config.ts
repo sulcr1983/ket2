@@ -147,17 +147,17 @@ export default defineConfig({
         ],
       },
       workbox: {
-        // D-083 §3：Workbox 只预缓存应用壳（HTML/JS/CSS/图标/字体 + UI 插画）；
-        // 词池、内容包、词音、词图等 content/** 由内容安装/下载与媒体缓存管理，不进 Workbox。
+        // D-083 §3：Workbox 只缓存应用壳；词池、内容包、词音、词图等 content/** 不进 Workbox。
+        // Cloudflare Pages 对 /index.html、/404.html 发 308 重定向，Workbox 拒绝缓存重定向响应；
+        // 因此改为预缓存根路径 `/`（Pages 对 `/` 返回 200）并作为导航回退。
         globPatterns: [
-          'index.html',
-          '404.html',
           'favicon.svg',
           'manifest.webmanifest',
           'icons/**/*.{png,svg}',
           'assets/**/*.{js,css,webp,png,svg,woff2}',
         ],
-        navigateFallback: 'index.html',
+        additionalManifestEntries: [{ url: '/', revision: String(Date.now()) }],
+        navigateFallback: '/',
         cleanupOutdatedCaches: true,
         clientsClaim: false,
         skipWaiting: false,

@@ -386,6 +386,8 @@
     - 制造新版本后，首页出现「发现新版本，15 秒后自动更新」，倒计时结束自动 reload 并生效（`controller=true`）。
     - 倒计时内点「稍后」：横幅消失，16 秒后仍未自动切换。
     - 设置页渲染 v0.1.0 与更新记录条目。
+    - 生产 https://ket2.pages.dev（部署 `021f9d9f`）：SW `activated`、预缓存 136 条且含 `/`；CDP 离线 reload 后页面完整渲染（`controller=true`）。
+  - 生产修复：Cloudflare Pages 对 `/index.html`、`/404.html` 返回 308，Workbox 拒绝缓存重定向响应导致 SW 安装失败；改为预缓存根路径 `/`（Pages 对 `/` 返回 200）并 `navigateFallback: '/'`。
   - 未验证：真机 PWA 安装提示与更新、iOS Safari 后台检查频率。
 
 ---
