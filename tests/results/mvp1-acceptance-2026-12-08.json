@@ -1,0 +1,98 @@
+{
+  "kind": "mvp1-acceptance",
+  "date": "2026-12-08",
+  "env": {
+    "browser": "Chrome/156.0.8078.80 headless (fresh profile, no extensions)",
+    "servedBy": "python -m http.server 4175 --directory dist",
+    "buildFingerprint": "assets/index-CDrmXnv0.js",
+    "distFiles": 12462,
+    "tests": { "files": 46, "cases": 171, "command": "npm run check" }
+  },
+  "results": {
+    "pwa": {
+      "serviceWorker": "activated",
+      "precacheEntries": 137,
+      "precacheScope": "app shell only (D-083)",
+      "offlineReload": {
+        "serverStopped": true,
+        "controller": true,
+        "pagesReachable": ["packs", "words", "parts", "guide", "quiz"]
+      },
+      "updatePrompt": {
+        "banner": true,
+        "applyClearedWaiting": true,
+        "hiddenDuringLearning": true
+      }
+    },
+    "breakpoints": {
+      "routes": 18,
+      "sizes": ["412x915", "768x1024", "1024x768"],
+      "combos": 54,
+      "overflow": 0,
+      "consoleErrors": 0,
+      "emptyPages": 0
+    },
+    "flow": {
+      "firstRun": { "starterPrompt": true, "poolWords": 24079 },
+      "pack": { "packId": "ket-core-parts", "words": 82, "parts": 2 },
+      "gates": ["recognition", "card", "reading", "spelling"],
+      "result": { "completed": 1, "accuracy": "100%", "skipped": 11, "duration": "1:52" },
+      "reward": { "stars": 3, "energy": 12, "petEnergy": 12, "animated": false, "autoNavigate": false }
+    },
+    "rules": {
+      "skipToWrongbook": { "wrongbookWords": 16, "wrongCountZero": true },
+      "drill": {
+        "queue": 16,
+        "reviewsBefore": 5,
+        "reviewsAfter": 5,
+        "cardsBefore": 18,
+        "cardsAfter": 18
+      },
+      "vocabulary": { "words": 82, "mastered": 4, "favoriteWrite": true },
+      "backup": {
+        "export": {
+          "bytes": 14402,
+          "cards": 18,
+          "reviews": 5,
+          "events": 27,
+          "settings": 1,
+          "hasSecrets": false,
+          "hasDeviceId": false
+        },
+        "import": {
+          "mergeWritten": { "cards": 0, "reviews": 0, "events": 0, "settings": 1 },
+          "snapshot": "preImport"
+        }
+      }
+    }
+  },
+  "defectsFixed": [
+    {
+      "file": "src/ui/pages/SpellPage.vue",
+      "issue": "@primary=\"revealed ? goNext : submit\" 被 Vue 编译为只求值不调用，默认字母块模式点提交无任何反应",
+      "fix": "改为具名 onPrimary()"
+    },
+    {
+      "file": "src/ui/composables/useLearningSession.ts",
+      "issue": "drill 会话也调用 submitFirstAnswer，写入 review 并改 FSRS",
+      "fix": "仅 new/review 写首答（D-072 / PRODUCT §4.1）"
+    },
+    {
+      "file": "src/ui/pages/MePage.vue",
+      "issue": "pendingImport 为深层 ref，备份文档被包成 Proxy，IDB put 报 could not be cloned",
+      "fix": "改用 shallowRef"
+    },
+    {
+      "file": "vite.config.ts",
+      "issue": "Workbox 预缓存 3352 条 / 28MB，包含 content/** 内容媒体，违反 D-083 壳分层",
+      "fix": "globPatterns 收窄为应用壳（142 条 / 3.8MB）"
+    }
+  ],
+  "unverified": [
+    "真机 iPad/iPhone 麦克风与讯飞真实录音评分",
+    "PWA 安装提示（真机）",
+    "真机三档布局与 Safari 兼容",
+    "真实断网（飞行模式）与 iOS 7 天清理"
+  ],
+  "method": "CDP Runtime.evaluate / IndexedDB 计数 / 页面文本；服务层 pytest 不在本项目，测试以 npm run check 为准"
+}

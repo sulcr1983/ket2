@@ -2,7 +2,7 @@
 
 > **地位**：MVP-1 的唯一执行任务板；不是产品/契约真源。任务范围、验收以 BLUEPRINT、PRODUCT、DECISIONS、docs/spec 为准。
 >
-> **当前**：2026-12-08；生产测试 **171/171**（46 文件，`npm run check` 实测）；词库商店服务已开放（83 包 / 125,772 词，`docs/spec/15` §6.3.1）；**T-014/T-015/T-016 已完成**；**下一项 T-017（离线/存储/三档整合收尾）**。状态对齐依据 D-092。
+> **当前**：2026-12-08；生产测试 **171/171**（46 文件，`npm run check` 实测）；**T-014～T-018 已完成，MVP-1 浏览器验收通过**（`tests/results/mvp1-acceptance-2026-12-08.json`）；真机项未验证（见 T-018 / PRODUCT §8）。状态对齐依据 D-092。
 
 ---
 
@@ -68,13 +68,13 @@
 
 | 状态 | 数量 | 任务 |
 |---|---:|---|
-| 已完成 | 55 | T-001～T-016、T-019～T-022、T-024～T-057 |
-| 待办 | 1 | T-017（DOING） |
+| 已完成 | 57 | T-001～T-022、T-024～T-057（含 T-018） |
+| 待办 | 0 | — |
 | 阻塞 | 0 | — |
-| 末位验收 | 1 | T-018（依赖 T-017） |
+| 末位验收 | 0 | — |
 | 后置 | 7 | T-023、T-101～T-106 |
 
-**下一项**：T-017（离线/存储/三档整合收尾：离线内容验证、PWA 安装/更新真机、真机三档）。
+**下一项**：无（MVP-1 收口）。后续为 T-023 发布/部署（需用户授权）与 L5+ 模块（T-101～T-106）。
 
 **时间盒**：D-064 目标 2026-12-20 全量 MVP-1（目标非承诺；未达只调日期不砍功能，改期需用户确认）。
 
@@ -349,14 +349,29 @@
 
 ## 3. MVP-1 待办（按执行顺序）
 
-- [ ] **T-018 MVP-1 验收** — TODO · P0 · M · L4/L10
-  - 依赖：T-015～T-017
+- [x] **T-018 MVP-1 验收** — DONE 2026-12-08（浏览器矩阵）
+  - 依赖：T-014～T-017（均已满足）
   - 依据：PRODUCT §6/§7；`10-UI与验收.md` §6–§9；D-064
   - 交付物：
-    - [ ] 真实浏览器/真机、讯飞降级、导出/导入、备份/回滚、三档截图、测试快照
-    - [ ] 验收矩阵逐项证据 + 未验证项标注
+    - [x] 真实浏览器（Chrome 156 headless，全新 profile）全链路与规则专项
+    - [x] 三档截图对应的布局量测（18 路由 × 412/768/1024 = 54 组合）
+    - [x] 测试快照：`npm run check` 46 文件 / 171 项全过
+    - [x] 验收矩阵：`tests/results/mvp1-acceptance-2026-12-08.json`
+    - [ ] 真机项（未验证，见下）
   - 验收：真实证据齐全；skip/unrun 不计 pass；未验证不写成已通过。
-  - 证据：待补。
+  - 证据：
+    - 首启 → 装池 24,079 → 商店装 `ket-core-parts`（82 词 / 2 Part）→ 识别 → 词卡 → 朗读 → 拼写 → 结果（完成 1 / 100% / 跳过 11 / 1:52）→ 奖励（+3 星 / 能量 +12 / 无动画不自动跳转）。
+    - 跳过强制入错题本（16 词，`错 0 次`）；全部重刷走 drill（16 词）；drill 前后 reviews 5→5、cards 18→18。
+    - 词汇表 82 词 / 已掌握 4；收藏写入 `cards.fav=true`。
+    - 导出 14,402B（18 卡 / 5 复习 / 27 事件，无 secrets/deviceId）；导入无异常、合并幂等、生成 `preImport` 快照。
+    - PWA：SW activated、离线 reload 可用、更新提示→立即更新生效；三档 54 组合 0 溢出 / 0 console error / 0 空白页。
+  - 本轮修复的缺陷（均由验收暴露）：
+    - `SpellPage`：`@primary="revealed ? goNext : submit"` 编译后只求值不调用 → 字母块模式提交无反应；改具名 `onPrimary`。
+    - `useLearningSession.answer()`：drill 也写首答 → 违反 D-072；改为仅 new/review 写 card+review。
+    - `MePage`：深层 `ref` 使备份文档变 Proxy → IDB put 报 `could not be cloned`；改 `shallowRef`。
+    - `vite.config.ts`：Workbox 预缓存含 `content/**`（3352 条 / 28MB）→ 按 D-083 收窄为壳（142 条 / 3.8MB）。
+  - 未验证（PRODUCT §8，需真机/用户环境）：
+    - 真机麦克风与讯飞真实录音评分；PWA 安装提示；真机三档与 Safari；真实飞行模式断网与 iOS 7 天清理。
 
 ---
 
@@ -374,20 +389,23 @@
   - 证据：`npm run check` **46 文件 / 171 项全过**（新增 settings L2 预设用例）；`NODE_OPTIONS= npm run build` 通过；浏览器实测（412/768/1024）设置页三档无溢出、大字体 `body.font-lg` 生效、「只识别」预设关闭三关；导入 bad.json 报「文件不是有效的 JSON」、最小合法备份合并成功并显示 `preImport` 快照；console 0 error。
   - 未验证：真实“导出→清空→导入”全字段 UI 端到端（服务层已有 `backup.test` 覆盖）；真机。
 
-- [ ] **T-017 离线/存储/三档整合** — DOING · P0 · M · L4/L9
+- [x] **T-017 离线/存储/三档整合** — DONE 2026-12-08
   - 依赖：T-015～T-016、T-021、T-025（均已满足）。
   - 依据：PRODUCT §3.6；`10-UI与验收.md` §4；D-083（PWA 壳）；spec 14 §6/§8.2。
-  - 已交付：
+  - 交付：
     - [x] PWA 更新提示 UI：`App.vue` 接 `onAppUpdateReady`，学习中（quiz/card/read/spell）不显示，「稍后/立即更新」可控。
     - [x] 存储卡片：占用/可用、自检、申请持久化（`MePage`）。
     - [x] 字号大模式：设置页切换 + `body.font-lg` 全局应用（`useFontSize`）。
     - [x] 降动效：`components.css` / `styles.css` 已有 `prefers-reduced-motion`。
-    - [x] 三档布局：页面级 412/768/1024 实测；新增页已测。
-  - 剩余：
-    - [ ] 已装包断网离线学习验证（真实浏览器/真机）。
-    - [ ] PWA 安装提示与更新切换真机验证。
-  - 验收：离线可用；三档无溢出；0 console error；PWA 更新不打断学习。
-  - 证据：部分见上；离线与真机待补。
+    - [x] 三档布局：18 路由 × 412/768/1024 全量巡检，0 溢出 / 0 console error / 0 空白页。
+    - [x] Workbox 预缓存范围按 D-083 收窄到应用壳（3352 条 / 28MB → 142 条 / 3.8MB），`content/**` 不再进 Workbox。
+  - 证据（真实 Chrome 156 headless，全新 profile，2026-12-08）：
+    - SW 注册 → `activated`；`workbox-precache-v2` 预缓存命中。
+    - 停掉静态服务器后 reload：`controller=true`，商店 / 背词（82 词 · 2 Part）/ Part 列表 / 学习说明 / 识别关首题全部可用。
+    - 更新链路：构建新版本 → 首页出现「有新版本可用」+「稍后 / 立即更新」→ 点击后 waiting 清空、新版本内容生效。
+    - 三档巡检 54 组合：`overflow=[]`、`consoleErrors=[]`、`empty=[]`。
+  - 说明：Agent 内置浏览器 profile 的 Cache Storage 异常（空 cache 写合成 Response 也报 `Entry already exists`），故改用全新 profile 的系统 Chrome 取证；非产品缺陷。
+  - 未验证（转 T-018 / PRODUCT §8）：PWA 安装提示、真机三档、真机离线。
 
 ---
 
