@@ -68,7 +68,7 @@
 
 | 状态 | 数量 | 任务 |
 |---|---:|---|
-| 已完成 | 58 | T-001～T-058（含 T-018、T-058） |
+| 已完成 | 59 | T-001～T-059（含 T-018、T-058、T-059） |
 | 待办 | 0 | — |
 | 阻塞 | 0 | — |
 | 末位验收 | 0 | — |
@@ -389,6 +389,19 @@
     - 生产 https://ket2.pages.dev（部署 `021f9d9f`）：SW `activated`、预缓存 136 条且含 `/`；CDP 离线 reload 后页面完整渲染（`controller=true`）。
   - 生产修复：Cloudflare Pages 对 `/index.html`、`/404.html` 返回 308，Workbox 拒绝缓存重定向响应导致 SW 安装失败；改为预缓存根路径 `/`（Pages 对 `/` 返回 200）并 `navigateFallback: '/'`。
   - 未验证：真机 PWA 安装提示与更新、iOS Safari 后台检查频率。
+
+- [x] **T-059 讲义包 Part 还原（D-095）** — DONE 2026-12-08
+  - 依据：用户反馈两个培训机构讲义包「之前分好了 Part，现在没了」；D-095。
+  - 交付：
+    - [x] `PackPart.eids`：Part 可自带成员列表，允许一词多 Part；`words` 仍 eid 唯一，评分共用一张卡。
+    - [x] `partWords` / `partProgress` / `packMetaOf` 适配 eids 模式，旧包规则不变。
+    - [x] `build-teach-packs.mjs` 从 V1 源包 `kinds` 还原 Part：听力按 TestN PartM、阅读按 TestN · Pxx，未匹配词进「补充词汇」。
+    - [x] 新内容版本 `2026.12.8.1`；`pack-catalog.json` 重建（3 个带 Part 的包）。
+  - 证据：
+    - 听力 904 词 / 27 Part（Test1 Part2…Test6 Part5 + 补充词汇 330）；阅读 646 词 / 25 Part（Test1 P12-13… + 补充词汇 175）。
+    - 生产 https://ket2.pages.dev：商店显示「904 词 · 27 个 Part」；详情页 Part 列表完整；进入 Test1 Part2 队列 6 词。
+    - `npm run check` 46 文件 / **174 项**全过；`NODE_OPTIONS= npm run build` 通过。
+  - 未验证：真机。
 
 ---
 

@@ -65,7 +65,8 @@
 - `parts` 可选；无 parts 视为单隐式 Part。
 - `partId` 形状 `^[a-z][a-z0-9-]{0,39}$`；包内唯一、顺序 `1..n`；版本更新不改变未变内容的 partId。
 - **有 parts 时每个词必须带有效 `partId`；无 parts 时词不得带 `partId`**；引用未知 partId 拒绝安装。
-- `partId` 不参与 cardKey；卡身份仍是 `w:<packId>:<eid>[:<task>]`。
+- **可选 `parts[].eids`（D-095）**：Part 自带成员列表时以 `eids` 为准，允许同一个词出现在多个 Part；此时 `words` 仍保持 eid 唯一，`words[].partId` 可省略。`eids` 中的 eid 必须都在 `words` 内，且同一 Part 内不得重复。
+- `partId` 不参与 cardKey；卡身份仍是 `w:<packId>:<eid>[:<task>]`，一词多 Part 共用一张卡，不重复评分。
 - `schemaVersion` 可选正整数，缺省 1；`pack` 与 `manifest` 若都声明必须一致；与 `version` 分开；包结构升级不直接改数据库 schema。
 
 ### 2.3 池清单

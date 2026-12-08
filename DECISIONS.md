@@ -567,6 +567,19 @@
 - **影响**：`services/content/install.ts`（新增 `installPoolFromUrl`）、`services/content/read.ts`（新增 `getPoolMeta`）、`ui/composables/useApp.ts`（`pool` / `poolReady` / `starterNeeded` 语义改为「池」）、`ui/pages/HomePage.vue`（两段引导）。
 - **关联**：D-073、T-008、T-056。
 
+#### D-095　Part 词表支持 eids 列表（一词可属多个 Part）
+- **状态**：已生效（2026-12-08 用户确认「按讲义原分组 / 允许重复出现在多个 Part」）
+- **来源**：用户反馈两个培训机构讲义包（`px-ket-listen` / `px-ket-read`）在 V1 讲义里按 Test/Part 分了组，V3 商店里却显示「不分 Part」。核对：V1 源包 `words[].kinds` 携带 `Test1 Part2 · P33` / `Test1 · P12-13` 等分组（听力 26 种、阅读 24 种），而 `build-teach-packs.mjs` 只输出 `eid/order`，Part 在转换时被丢弃。源数据中 176/130 个词属于多个分组。
+- **决策内容**：
+  1. **Part 词表**：`PackPart` 新增可选 `eids: string[]`；Part 的成员以 `eids` 为准。`words` 仍保持 eid 唯一（不在 `words` 中重复）。
+  2. **评分不变**：`cardKey` 不含 `partId`，同一词在多个 Part 中共用一张卡；一词多 Part 只影响 Part 词表与进度分母，不重复评分、不重复结算。
+  3. **兼容**：有 `eids` 的包不再要求 `words[].partId`；无 `eids` 的旧包维持「有 parts 时每词必须有 partId」的规则。
+  4. **生成规则**：听力按 `TestN PartM` 生成 26 个 Part（名称 `Test1 Part2`）；阅读按 `TestN · Pxx` 生成 24 个 Part（名称原样）；教学层中无分组信息的词进入 `extra`（补充词汇）；一词命中多个分组时写入多个 Part 的 `eids`。
+  5. **内容版本**：重新生成 `2026.12.8.1`；旧版本目录保留（内容版本不可变），商店目录取最高版本。
+- **理由**：满足「按讲义分组学习」的产品预期，同时不破坏「一卡一 FSRS」的核心不变量。
+- **影响**：`core/pack.ts`（校验）、`core/part.ts`（partWords/partProgress）、`services/content/read.ts`（Part 词数）、`content/scripts/build-teach-packs.mjs`、`public/content/pack-catalog.json`、`pack-files`/`part`/`pack` 测试。
+- **关联**：D-073（Part）、D-050（内容版本不可变）、T-058。
+
 ---
 
 ## 3. 变更协议
