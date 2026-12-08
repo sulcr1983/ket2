@@ -1025,6 +1025,12 @@
   padding: 16px 12px;
 }
 
+/* tile 内的插画统一 64px（原型词汇表/错题本入口） */
+.card--tile .ill {
+  width: var(--ill-card);
+  height: var(--ill-card);
+}
+
 .card--center {
   align-items: center;
   text-align: center;
@@ -1213,44 +1219,40 @@
 .hero--home {
   background-image:
     linear-gradient(90deg, var(--color-overlay-strong) 0%, var(--color-overlay-medium) 45%, var(--color-overlay-subtle) 100%),
-    url("assets/gen/home.png");
+    url("/assets/generated/home@2x.webp");
 }
 
+/* words / store / reward / stats / settings 暂无专属 hero 素材：
+   只保留深墨玉渐变，不引用不存在的图（避免 404 与空白）。 */
 .hero--words {
   background-image:
-    linear-gradient(90deg, var(--color-overlay-strong) 0%, var(--color-overlay-medium) 45%, var(--color-overlay-subtle) 100%),
-    url("assets/gen/words.png");
+    linear-gradient(90deg, var(--color-overlay-strong) 0%, var(--color-overlay-medium) 45%, var(--color-overlay-subtle) 100%);
 }
 
 .hero--store {
   background-image:
-    linear-gradient(90deg, var(--color-overlay-strong) 0%, var(--color-overlay-medium) 45%, var(--color-overlay-subtle) 100%),
-    url("assets/gen/store.png");
+    linear-gradient(90deg, var(--color-overlay-strong) 0%, var(--color-overlay-medium) 45%, var(--color-overlay-subtle) 100%);
 }
 
 .hero--reward {
   background-image:
-    linear-gradient(90deg, var(--color-overlay-strong) 0%, var(--color-overlay-medium) 45%, var(--color-overlay-subtle) 100%),
-    url("assets/gen/reward.png");
+    linear-gradient(90deg, var(--color-overlay-strong) 0%, var(--color-overlay-medium) 45%, var(--color-overlay-subtle) 100%);
 }
 
 .hero--stats {
   background-image:
-    linear-gradient(90deg, var(--color-overlay-strong) 0%, var(--color-overlay-medium) 45%, var(--color-overlay-subtle) 100%),
-    url("assets/gen/stats.png");
+    linear-gradient(90deg, var(--color-overlay-strong) 0%, var(--color-overlay-medium) 45%, var(--color-overlay-subtle) 100%);
 }
 
 .hero--settings {
   background-image:
-    linear-gradient(90deg, var(--color-overlay-strong) 0%, var(--color-overlay-medium) 45%, var(--color-overlay-subtle) 100%),
-    url("assets/gen/settings.png");
+    linear-gradient(90deg, var(--color-overlay-strong) 0%, var(--color-overlay-medium) 45%, var(--color-overlay-subtle) 100%);
 }
 
-/* 题干卡淡背景 */
+/* 题干卡淡背景（暂无专属素材，用语义令牌渐变） */
 .card--stem-photo {
   background-image:
-    linear-gradient(180deg, var(--color-on-dark-strong) 0%, var(--color-on-dark-base) 60%, var(--color-on-dark-soft) 100%),
-    url("assets/gen/study.png");
+    linear-gradient(180deg, var(--color-on-dark-strong) 0%, var(--color-on-dark-base) 60%, var(--color-on-dark-soft) 100%);
   background-size: cover;
   background-position: center;
 }
@@ -2098,7 +2100,7 @@
   padding-bottom: var(--space-6);
   background-image:
     linear-gradient(180deg, var(--color-overlay-medium) 0%, var(--color-overlay-subtle) 46%, var(--color-overlay-subtle) 100%),
-    url("assets/gen/hero-home-m.png");
+    url("/assets/generated/hero-home-m@2x.webp");
   background-size: cover;
   background-position: center;
 }
@@ -2108,7 +2110,7 @@
     min-height: 260px;
     background-image:
       linear-gradient(180deg, var(--color-overlay-medium) 0%, var(--color-overlay-subtle) 46%, var(--color-overlay-subtle) 100%),
-      url("assets/gen/hero-home-t.png");
+      url("/assets/generated/hero-home-t@2x.webp");
   }
 }
 
@@ -3100,13 +3102,13 @@
 .hero--home {
   background-image:
     linear-gradient(180deg, var(--color-overlay-strong) 0%, var(--color-overlay-subtle) 52%, var(--color-overlay-medium) 100%),
-    url("assets/gen/hero-home-m.png");
+    url("/assets/generated/hero-home-m@2x.webp");
 }
 @container app (min-width: 700px) {
   .hero--home {
     background-image:
       linear-gradient(180deg, var(--color-overlay-strong) 0%, var(--color-overlay-subtle) 52%, var(--color-overlay-medium) 100%),
-      url("assets/gen/hero-home-t.png");
+      url("/assets/generated/hero-home-t@2x.webp");
   }
   .content--home {
     align-items: stretch;
@@ -3463,5 +3465,17 @@
     display: flex;
     position: sticky;
     top: 0;
+  }
+}
+
+/* 39) 横屏分栏页（首页 / 内容包详情等）：主区两栏（spec 14 §6）
+   原型 content--split 只写了 col-b 的 padding，未定义两栏；这里按规范补齐。
+   统计页有自己的单列规则（.content--split.content--stats），排除。 */
+@container app (min-width: 900px) and (orientation: landscape) {
+  .content--split:not(.content--stats) {
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+    gap: var(--space-4);
+    align-items: start;
   }
 }
