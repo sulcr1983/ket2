@@ -1,6 +1,10 @@
 <script setup lang="ts">
 /**
- * 拼写关（spec 12 §4.10 / 契约 §3.2 / 原型 screen="spell"）
+ * 拼写关（原型 jade-v3.html `data-screen="spell"` / spec 12 §4.10 / 契约 §3.2）
+ *
+ * 结构**直接采用原型**（card card--stem card--stem-photo stack / stack--sm center /
+ * chip / stem__zh / audio / link / slot-row / slot.is-filled / tile.is-used /
+ * input--lg / banner），样式全部来自 `src/ui/components.css`，本页不写 scoped（spec 14 §8.2 第 9 条）。
  *
  * 两种模式：字母块（tiles）/ 系统键盘（keyboard），默认取设置。
  *
@@ -134,6 +138,7 @@ function resetPerWord() {
   feedback.value = ''
   peeked.value = false
   audioHint.value = ''
+  submitError.value = ''
   // 拼写方式可临时切换，下一词恢复默认（spec 12 §4.10）
   mode.value = defaultMode.value
 }
@@ -249,14 +254,21 @@ onMounted(load)
 </script>
 
 <template>
-  <div class="page">
-    <p v-if="session.loading.value" class="hint">正在准备本轮单词…</p>
-    <p v-else-if="session.error.value" class="hint hint--bad">{{ session.error.value }}</p>
+  <section class="screen">
+    <div v-if="session.loading.value" class="empty">
+      <p class="empty__title">正在准备本轮单词…</p>
+    </div>
+
+    <div v-else-if="session.error.value" class="empty">
+      <p class="empty__title">这一轮没能加载</p>
+      <p class="meta">{{ session.error.value }}</p>
+      <button class="btn btn--primary" type="button" @click="exit">返回</button>
+    </div>
 
     <div v-else-if="!session.total.value" class="empty">
       <img class="empty__art" src="/assets/generated/emptyshelf-96@2x.webp" alt="" />
       <p class="empty__title">今日新词已完成</p>
-      <UButton color="primary" variant="solid" label="返回" @click="exit" />
+      <button class="btn btn--primary" type="button" @click="exit">返回</button>
     </div>
 
     <LearnShell
@@ -275,321 +287,97 @@ onMounted(load)
       @primary="revealed ? goNext : submit"
       @right="toggleMode"
     >
-      <!-- 目标提示：不默认显示完整拼写 -->
-      <section class="prompt-card">
-        <div class="prompt-card__top">
-          <span class="chip chip--plain">拼写 · {{ mode === 'tiles' ? '字母块' : '键盘' }}</span>
-          <UButton
-            color="neutral"
-            variant="ghost"
-            square
-            size="sm"
-            icon="i-ph-speaker-high"
-            aria-label="播放发音"
-            @click="playAudio"
+      <section class="card card--stem card--stem-photo stack">
+        <div class="stack stack--sm center">
+          <span class="chip">拼写 · {{ mode === 'tiles' ? '字母块' : '键盘' }}</span>
+          <p v-if="entry?.zh" class="stem__zh">{{ entry.zh }}</p>
+          <p v-if="entry?.ph" class="stem__ph">{{ entry.ph }}</p>
+          <div class="row">
+            <button class="audio" type="button" aria-label="播放发音" @click="playAudio">
+              <UIcon name="i-ph-speaker-high" />
+            </button>
+            <button v-if="!peeked && !revealed" class="link" type="button" @click="peek">
+              <UIcon name="i-ph-eye" />
+              看一眼（不计错）
+            </button>
+          </div>
+        </div>
+
+        <!-- 提示：只显示首字母与长度；看一眼后显示完整拼写 -->
+        <p class="meta center">{{ peeked ? entry?.w : answerPreview }}</p>
+
+        <!-- 输入槽（原型 slot-row / slot.is-filled） -->
+        <div class="slot-row">
+          <span v-for="(ch, i) in typedWord.split('')" :key="i" class="slot is-filled">{{ ch }}</span>
+          <span
+            v-for="n in Math.max(0, answerLength - typedWord.length)"
+            :key="'e' + n"
+            class="slot"
           />
         </div>
 
-        <p v-if="entry?.zh" class="prompt-zh">{{ entry.zh }}</p>
-        <p v-if="entry?.ph" class="prompt-ph">{{ entry.ph }}</p>
-
-        <p class="prompt-hint">
-          <!-- 看一眼后显示完整拼写；否则只显示首字母 + 长度 -->
-          {{ peeked ? entry?.w : answerPreview }}
-        </p>
-
-        <UButton
-          v-if="!peeked && !revealed"
-          color="neutral"
-          variant="subtle"
-          size="sm"
-          icon="i-ph-eye"
-          label="看一眼（不计错）"
-          @click="peek"
-        />
-      </section>
-
-      <!-- 输入区 -->
-      <section class="answer-box">
-        <div class="answer-slots">
-          <span
-            v-for="(ch, i) in typedWord.split('')"
-            :key="i"
-            class="slot slot--filled"
-          >{{ ch }}</span>
-          <span v-for="n in Math.max(0, answerLength - typedWord.length)" :key="'e' + n" class="slot" />
+        <!-- 字母块（原型 slot-row / tile.is-used） -->
+        <div v-if="mode === 'tiles'" class="slot-row">
+          <button
+            v-for="(t, i) in tiles"
+            :key="t.id"
+            type="button"
+            class="tile"
+            :class="{ 'is-used': usedTiles.includes(i) }"
+            :disabled="usedTiles.includes(i) || revealed"
+            @click="tapTile(t, i)"
+          >
+            {{ t.ch }}
+          </button>
         </div>
-        <p class="errors">连错 {{ sessionErrors }} 次{{ sessionErrors >= 3 ? ' · 再看一次就要揭晓答案了' : '' }}</p>
-        <p v-if="submitError" class="submit-error">提交失败：{{ submitError }}</p>
-      </section>
 
-      <!-- 字母块 -->
-      <div v-if="mode === 'tiles'" class="tiles">
-        <button
-          v-for="(t, i) in tiles"
-          :key="t.id"
-          type="button"
-          class="tile"
-          :class="{ 'is-used': usedTiles.includes(i) }"
-          :disabled="usedTiles.includes(i) || revealed"
-          @click="tapTile(t, i)"
-        >
-          {{ t.ch }}
-        </button>
-      </div>
-
-      <!-- 键盘模式 -->
-      <UInput
-        v-else
-        v-model="keyboardValue"
-        class="kb-input"
-        size="lg"
-        placeholder="输入拼写"
-        :disabled="revealed"
-        autocomplete="off"
-        autocapitalize="off"
-        autocorrect="off"
-        spellcheck="false"
-        @keyup.enter="submit"
-      />
-
-      <div class="aux">
-        <UButton
-          color="neutral"
-          variant="ghost"
-          size="sm"
-          icon="i-ph-backspace"
-          label="退格"
+        <!-- 键盘模式（原型 input--lg） -->
+        <input
+          v-else
+          v-model="keyboardValue"
+          class="input input--lg"
+          type="text"
           :disabled="revealed"
-          @click="backspace"
+          autocomplete="off"
+          autocapitalize="off"
+          autocorrect="off"
+          spellcheck="false"
+          placeholder="在这里输入单词"
+          @keyup.enter="submit"
         />
-      </div>
 
-      <!-- 连错 4 次的完整出口（契约 §3.4） -->
-      <p v-if="revealed" class="banner banner--reveal">
-        <UIcon name="i-ph-lightbulb-fill" />
-        <span>正确拼写是 <b>{{ revealText }}</b>，看一遍再继续。</span>
-      </p>
+        <div class="row row--between">
+          <p class="meta">连续答错 {{ sessionErrors }} 次</p>
+          <button class="btn btn--secondary btn--sm" type="button" @click="backspace">
+            <UIcon name="i-ph-backspace" />
+            退格
+          </button>
+        </div>
 
-      <p v-else-if="feedback === 'ok'" class="banner banner--ok">
-        <UIcon name="i-ph-check-circle-fill" />
-        拼对了。
-      </p>
-      <p v-else-if="feedback === 'bad'" class="banner banner--bad">
-        <UIcon name="i-ph-x-circle-fill" />
-        还不太对，再试一次。
-      </p>
+        <!-- 连错 4 次的完整出口（契约 §3.4） -->
+        <div v-if="revealed" class="banner banner--warn">
+          <UIcon name="i-ph-lightbulb-fill" />
+          <span>正确拼写是 <b>{{ revealText }}</b>，看一遍再继续。</span>
+        </div>
+        <div v-else-if="feedback === 'ok'" class="banner banner--ok">
+          <UIcon name="i-ph-check-circle-fill" />
+          <span>拼对了。</span>
+        </div>
+        <div v-else-if="feedback === 'bad'" class="banner banner--error">
+          <UIcon name="i-ph-x-circle-fill" />
+          <span>还不太对，再试一次。</span>
+        </div>
 
-      <p v-if="audioHint" class="banner banner--warn">
-        <UIcon name="i-ph-info" />
-        {{ audioHint }}
-      </p>
+        <div v-if="submitError" class="banner banner--error">
+          <UIcon name="i-ph-warning-circle-fill" />
+          <span>提交失败：{{ submitError }}</span>
+        </div>
+
+        <div v-if="audioHint" class="banner banner--warn">
+          <UIcon name="i-ph-info" />
+          <span>{{ audioHint }}</span>
+        </div>
+      </section>
     </LearnShell>
-  </div>
+  </section>
 </template>
-
-<style scoped>
-.page {
-  display: flex;
-  flex-direction: column;
-  flex: 1 1 auto;
-  min-height: 0;
-}
-
-.hint {
-  margin: 0;
-  padding: var(--space-6) var(--page-pad);
-  text-align: center;
-  font-size: var(--fs-meta);
-  color: var(--color-text-subtle);
-}
-
-.hint--bad {
-  color: var(--color-accent-amber);
-}
-
-.empty {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: var(--space-2);
-  flex: 1 1 auto;
-  padding: var(--space-6) var(--page-pad);
-  text-align: center;
-}
-
-.empty__art {
-  width: var(--ill-empty);
-  height: var(--ill-empty);
-  object-fit: contain;
-}
-
-.empty__title {
-  margin: 0;
-  font-size: var(--fs-strong);
-  font-weight: var(--fw-bold);
-  color: var(--color-text);
-}
-
-/* 提示卡 */
-.prompt-card {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-2);
-  align-items: flex-start;
-  padding: var(--space-4);
-  border: 1px solid var(--color-accent-mint-border);
-  border-radius: var(--radius-card);
-  background: linear-gradient(180deg, var(--color-surface) 0%, var(--color-accent-mint-container) 100%);
-}
-
-.prompt-card__top {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  width: 100%;
-}
-
-.chip--plain {
-  padding: 3px var(--space-2);
-  border-radius: var(--radius-pill);
-  background: var(--color-surface-muted);
-  color: var(--color-text-muted);
-  font-size: var(--fs-meta);
-  font-weight: var(--fw-semibold);
-}
-
-.prompt-zh {
-  margin: 0;
-  font-size: var(--fs-h1);
-  font-weight: var(--fw-bold);
-  color: var(--color-text);
-}
-
-.prompt-ph {
-  margin: 0;
-  font-size: var(--fs-lead);
-  color: var(--color-text-subtle);
-}
-
-.prompt-hint {
-  margin: 0;
-  font-size: var(--fs-strong);
-  font-weight: var(--fw-semibold);
-  letter-spacing: 0.14em;
-  color: var(--color-primary);
-}
-
-/* 输入槽 */
-.answer-box {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-2);
-}
-
-.answer-slots {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-2);
-}
-
-.slot {
-  display: grid;
-  place-items: center;
-  min-width: 34px;
-  height: 46px;
-  padding: 0 6px;
-  border-bottom: 2px solid var(--color-line-strong);
-  font-size: var(--fs-h3);
-  font-weight: var(--fw-bold);
-  color: var(--color-text);
-}
-
-.slot--filled {
-  border-bottom-color: var(--color-primary);
-  color: var(--color-primary-deep);
-}
-
-.errors {
-  margin: 0;
-  font-size: var(--fs-meta);
-  color: var(--color-text-subtle);
-}
-
-.submit-error {
-  margin: 0;
-  padding: var(--space-2) var(--space-3);
-  border-radius: var(--radius-row);
-  background: var(--color-surface-muted);
-  color: var(--color-text);
-  font-size: var(--fs-meta);
-}
-
-/* 字母块 */
-.tiles {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-2);
-}
-
-.tile {
-  min-width: 44px;
-  height: 48px;
-  padding: 0 var(--space-2);
-  border: 1px solid var(--color-line-strong);
-  border-radius: var(--radius-ctl);
-  background: var(--color-surface);
-  font-size: var(--fs-strong);
-  font-weight: var(--fw-bold);
-  color: var(--color-text);
-  cursor: pointer;
-}
-
-.tile.is-used {
-  opacity: 0.35;
-  cursor: default;
-}
-
-.kb-input {
-  width: 100%;
-}
-
-.aux {
-  display: flex;
-  justify-content: flex-end;
-}
-
-/* 提示条 */
-.banner {
-  display: flex;
-  align-items: center;
-  gap: var(--space-2);
-  margin: 0;
-  padding: 13px 14px;
-  border-radius: var(--radius-row);
-  font-size: var(--fs-body);
-  font-weight: var(--fw-semibold);
-  background: var(--color-surface-muted);
-  color: var(--color-primary-deep);
-}
-
-.banner--ok {
-  background: var(--color-accent-mint-container);
-}
-
-.banner--bad {
-  background: var(--color-state-danger-container);
-  color: var(--color-on-danger);
-}
-
-.banner--warn {
-  background: var(--color-accent-amber-container);
-  color: var(--color-accent-amber);
-}
-
-.banner--reveal {
-  background: var(--color-accent-amber-container);
-  color: var(--color-accent-amber);
-}
-</style>
