@@ -97,6 +97,44 @@ describe('word audio service', () => {
     expect(result.url).toBeUndefined()
   })
 
+  it('never treats an HTML fallback (200 text/html) as audio', async () => {
+    // Cloudflare Pages 无 404.html 时会把未匹配路径兜底成 index.html + 200
+    const fetchImpl = (async () =>
+      new Response('<!doctype html><html></html>', {
+        status: 200,
+        headers: { 'content-type': 'text/html; charset=utf-8' },
+      })) as unknown as typeof fetch
+    const cache = new MemoryCache()
+    const result = await getWordAudio(db, 'e_aaaaaaaa', { cache, fetchImpl })
+    expect(result.status).toBe('missing')
+    expect(result.blob).toBeUndefined()
+    // 绝不能把 HTML 写进音频缓存
+    expect(cache.store.size).toBe(0)
+  })
+
+  it('reports 404 as missing and 5xx as failed', async () => {
+    const notFound = (async () => new Response('nope', { status: 404 })) as unknown as typeof fetch
+    expect((await getWordAudio(db, 'e_aaaaaaaa', { cache: new MemoryCache(), fetchImpl: notFound })).status).toBe(
+      'missing',
+    )
+    const serverError = (async () => new Response('boom', { status: 503 })) as unknown as typeof fetch
+    expect(
+      (await getWordAudio(db, 'e_aaaaaaaa', { cache: new MemoryCache(), fetchImpl: serverError })).status,
+    ).toBe('failed')
+  })
+
+  it('drops a poisoned cache entry that holds HTML instead of audio', async () => {
+    const cache = new MemoryCache()
+    const url = '/content/audio/w/apple.mp3'
+    await cache.put(url, new Response('<!doctype html>', { headers: { 'content-type': 'text/html' } }))
+    const { calls, fetchImpl } = stubFetch()
+    const result = await getWordAudio(db, 'e_aaaaaaaa', { cache, fetchImpl })
+    expect(result.status).toBe('fetched')
+    expect(calls).toEqual([url])
+    // 旧坏缓存被清掉并替换成真音频
+    expect(await cache.store.get(url)?.text()).toBe('mp3-bytes')
+  })
+
   it('prefetches pack word audio and can rebuild the cache', async () => {
     const cache = new MemoryCache()
     const { calls, fetchImpl } = stubFetch()

@@ -40,6 +40,24 @@ function isOffline(): boolean {
   return typeof navigator !== 'undefined' && navigator.onLine === false
 }
 
+/**
+ * 判断响应是否可能是音频。
+ *
+ * 必须有这层校验：静态站（如 Cloudflare Pages 未配 404.html 时）会把未匹配的
+ * 请求兜底成 index.html 并返回 200，若不检查就会把 HTML 当音频缓存、还报"成功"。
+ * 缺省（无 content-type）按二进制接受，避免误伤省略响应头的静态服务器。
+ */
+function isAudioLike(response: Response): boolean {
+  const type = (response.headers.get('content-type') ?? '').trim().toLowerCase()
+  if (!type) return true
+  if (type.startsWith('audio/')) return true
+  if (type.includes('octet-stream')) return true
+  // 只拒绝明确的"不是音频"：HTML 兜底页、JSON/XML 错误体
+  if (type.startsWith('text/html')) return false
+  if (type.includes('json') || type.includes('xml')) return false
+  return true
+}
+
 export async function getWordAudio(
   db: IDBDatabase,
   eid: string,
@@ -52,7 +70,11 @@ export async function getWordAudio(
   const cache = options.cache ?? createCacheStorageAudioCache()
   try {
     const hit = await cache.match(url)
-    if (hit) return { eid, status: 'cached', url, blob: await hit.blob() }
+    if (hit) {
+      if (isAudioLike(hit)) return { eid, status: 'cached', url, blob: await hit.blob() }
+      // 缓存里是坏东西（旧版本可能把 HTML 兜底缓存成音频），清掉重取
+      await cache.delete(url).catch(() => false)
+    }
   } catch {
     // Cache Storage unavailable: fall through to network.
   }
@@ -61,7 +83,11 @@ export async function getWordAudio(
 
   try {
     const response = await (options.fetchImpl ?? fetch)(url)
+    // 404 = 资源确实不存在；5xx = 服务端问题，可重试
+    if (response.status === 404) return { eid, status: 'missing', url }
     if (!response.ok) return { eid, status: 'failed', url }
+    // 资源不存在时静态站可能返回 HTML + 200，不能当音频
+    if (!isAudioLike(response)) return { eid, status: 'missing', url }
     const cacheable = response.clone()
     const blob = await response.blob()
     try {

@@ -199,6 +199,22 @@
   - 验收：`npm run check` 通过；真实目录端到端验证。
   - 证据：真实产物 **83 包 / 125,772 词 / 0 跳过 / 1 个带 Part**；`catalog-source.test.ts` 8 项；总测试 **46 文件 / 167 项全过**；baseUrl 抽查 3 个 manifest 均真实存在。
 
+- [x] **T-049 首次部署 Cloudflare Pages（ket2）** — DONE 2026-12-08
+  - 依据：AGENTS §五（首次真实部署需授权，用户 2026-12-08 明确授权）；`.env` 凭据（`PAGES_PROJECT=ket2`、Account ID 匹配）。
+  - 交付：
+    - [x] 部署 `ket2` Pages 项目（用户明确"是 ket2 不是 ket"，`ket` 项目零改动）。
+    - [x] 静态资源全量上线：83 包 / 词池 24,079 词 / 3,211 图 / 8,939 音频（w 3706 + e2 5230 + e 3）/ 商店目录 / 媒体索引。
+    - [x] 新增 `public/404.html`：修掉"未匹配路径兜底 index.html + 200"（否则缺音频会被当成功缓存）。
+    - [x] `getWordAudio` 增加 content-type 校验：HTML 兜底 → `missing`；404 → `missing`；5xx → `failed`；坏缓存自动清除重取。
+  - 验收：`npm run check` 46 文件 / 170 项全过；`NODE_OPTIONS= npm run build` 通过（12,387 文件 / 194MB，< Pages 20,000 文件限制）。
+  - 证据：
+    - 生产域名 https://ket2.pages.dev 首页 200、JS `application/javascript`、`pack-catalog.json` 83 包。
+    - 缺资源返回 **404**（不再 200+HTML）；`/content/audio/w/book.mp3` 200 + `audio/mpeg` + MP3 魔数 `fff3`。
+    - 抽样 12 个词音 + 5 个例句音全部 200 + `audio/mpeg`。
+    - **决定性验证**：media-index 引用 10,545 个资源，`dist` 缺失 **0**。
+    - 覆盖率：ket-core-parts（MVP-1 默认包）词音 **82/82 100%**、词图 70/82；全局词音 3,704/24,079（15.4%）、词图 3,211（13.3%）。
+  - 未做：R2 音频/CDN 分流（当前全量走 Pages）；自定义域名；Worker/同步服务。回滚：Pages 保留历史部署，可在 Dashboard 一键回退。
+
 ---
 
 ## 3. MVP-1 待办（按执行顺序）
