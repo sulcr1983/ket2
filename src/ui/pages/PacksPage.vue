@@ -1,14 +1,10 @@
 <script setup lang="ts">
 /**
- * 词库商店（spec 12 §4.3 / 契约 §6.3.1 / 原型 screen="packs"）
+ * 词库商店（原型 jade-v3.html `data-screen="packs"` / spec 12 §4.3 / 契约 §6.3.1）
  *
- * 对齐原型的结构：
- * - 头部：返回 + 「词库商店」+ 「官方与拓展学习包 · 离线可用」
- * - 搜索
- * - 三段 tab：全部 / 已安装 / 可安装（原型 segmented）
- * - 排序：默认 / 名称 / 最近更新
- * - 分组列表：已安装（N）在前，可安装（N）在后，可安装支持「加载更多」
- * - 底部包计数
+ * 结构**直接采用原型**（hero--store / search / segmented--full / chip--outline 排序 /
+ * packs packs--master / card card--row / card--current / col-b--detail），
+ * 样式全部来自 `src/ui/components.css`，本页不写 scoped（spec 14 §8.2 第 9 条）。
  *
  * 数据只走 listAvailablePacks（契约要求），不自己扫目录、不自己比版本。
  *
@@ -18,10 +14,8 @@
  */
 import { computed, onMounted, ref } from 'vue'
 import { useRouter } from 'vue-router'
-import AppHero from '@/ui/components/AppHero.vue'
 import { listAvailablePacks, type AvailablePack } from '@/services/content/catalog-source'
 import { downloadPack } from '@/services/content/download'
-import { setCurrentPack } from '@/services/content/catalog'
 import { useApp } from '@/ui/composables/useApp'
 
 const router = useRouter()
@@ -38,6 +32,18 @@ const busyId = ref('')
 const notice = ref('')
 
 const currentId = computed(() => app.currentPackId.value)
+
+const TABS = [
+  ['all', '全部'],
+  ['installed', '已安装'],
+  ['available', '可安装'],
+] as const
+
+const SORTS = [
+  ['default', '默认排序'],
+  ['name', '名称'],
+  ['recent', '最近更新'],
+] as const
 
 const filtered = computed(() => {
   const kw = keyword.value.trim().toLowerCase()
@@ -57,6 +63,9 @@ const installedRows = computed(() => filtered.value.filter((p) => p.state !== 'a
 const availableRows = computed(() => filtered.value.filter((p) => p.state === 'available'))
 const shownAvailable = computed(() => availableRows.value.slice(0, visibleCount.value))
 const hasMore = computed(() => availableRows.value.length > visibleCount.value)
+
+/** 横屏右侧详情用：当前内容包那一行 */
+const currentRow = computed(() => packs.value.find((p) => p.packId === currentId.value))
 
 const totalLine = computed(() => {
   const n = filtered.value.length
@@ -121,138 +130,127 @@ async function install(pack: AvailablePack) {
   }
 }
 
-async function useThis(pack: AvailablePack) {
-  const db = app.db.value
-  if (!db || busyId.value) return
-  busyId.value = pack.packId
-  try {
-    const view = await setCurrentPack(db, pack.packId)
-    app.applyCurrent(view)
-    await router.push({ name: 'pack', params: { packId: pack.packId } })
-  } catch (e) {
-    notice.value = e instanceof Error ? e.message : String(e)
-  } finally {
-    busyId.value = ''
-  }
+function back(): void {
+  router.push({ name: 'words' })
+}
+
+function openPack(p: AvailablePack): void {
+  router.push({ name: 'pack', params: { packId: p.packId } })
+}
+
+function openParts(p: AvailablePack): void {
+  router.push({ name: 'parts', params: { packId: p.packId } })
 }
 
 onMounted(load)
 </script>
 
 <template>
-  <div class="page">
-    <AppHero image="store" back="words" title="词库商店" subtitle="官方与拓展学习包 · 离线可用" compact />
-
-    <div class="store-body">
-      <UInput
-        v-model="keyword"
-        class="store-search"
-        icon="i-ph-magnifying-glass"
-        placeholder="搜索词库名称"
-        size="md"
-        :ui="{ base: 'w-full' }"
-      />
-
-      <!-- 三段 tab（原型 segmented） -->
-      <div class="segmented" role="tablist" aria-label="筛选">
-        <button
-          v-for="t in ([['all', '全部'], ['installed', '已安装'], ['available', '可安装']] as const)"
-          :key="t[0]"
-          type="button"
-          role="tab"
-          class="segmented__item"
-          :class="{ 'is-on': tab === t[0] }"
-          :aria-selected="tab === t[0]"
-          @click="tab = t[0]"
-        >
-          {{ t[1] }}
+  <section class="screen screen--page">
+    <div class="hero hero--img hero--store">
+      <div class="topbar">
+        <button class="iconbtn" type="button" aria-label="返回" @click="back">
+          <UIcon name="i-ph-caret-right" class="rotate-180" />
         </button>
+        <div class="topbar__title">词库商店</div>
       </div>
-
-      <!-- 排序（原型 chip--outline） -->
-      <div class="chips-row" role="group" aria-label="排序">
-        <button
-          v-for="s in ([['default', '默认排序'], ['name', '名称'], ['recent', '最近更新']] as const)"
-          :key="s[0]"
-          type="button"
-          class="chip chip--outline"
-          :class="{ 'is-on': sort === s[0] }"
-          @click="sort = s[0]"
-        >
-          {{ s[1] }}
-        </button>
+      <div class="hero__body">
+        <div class="hero__text">
+          <p class="hero__meta">官方与拓展学习包 · 离线可用</p>
+        </div>
       </div>
+    </div>
 
-      <p v-if="notice" class="notice">
-        <UIcon name="i-ph-info" />
-        <span>{{ notice }}</span>
-      </p>
+    <div class="content content--float content--split">
+      <div class="col-a">
+        <label class="search">
+          <UIcon name="i-ph-magnifying-glass" />
+          <input
+            v-model="keyword"
+            class="input"
+            type="search"
+            placeholder="搜索词库名称"
+            aria-label="搜索词库名称"
+          />
+        </label>
 
-      <div v-if="loading" class="skeletons" aria-busy="true">
-        <div v-for="i in 5" :key="i" class="skeleton" />
-      </div>
-
-      <div v-else-if="error" class="error-box">
-        <p class="error-box__text">{{ error }}</p>
-        <UButton color="primary" variant="solid" label="重试" @click="load" />
-      </div>
-
-      <div v-else-if="!filtered.length" class="empty-box">
-        <img class="empty-box__art" src="/assets/generated/emptyshelf-96@2x.webp" alt="" />
-        <p class="empty-box__title">{{ keyword ? '没有匹配的词库' : '这里还没有词库' }}</p>
-        <p class="empty-box__text">
-          {{ keyword ? '换个关键词试试。' : '词库目录暂时读不到，稍后重试。' }}
-        </p>
-        <UButton
-          color="primary"
-          variant="solid"
-          :label="keyword ? '清空搜索' : '重试'"
-          @click="keyword ? (keyword = '') : load()"
-        />
-      </div>
-
-      <template v-else>
-        <template v-if="installedRows.length">
-          <p class="section-title">已安装（{{ installedRows.length }}）</p>
+        <!-- 三段 tab（原型 segmented） -->
+        <div class="segmented segmented--full" role="tablist" aria-label="筛选">
           <button
-            v-for="p in installedRows"
-            :key="p.packId"
+            v-for="t in TABS"
+            :key="t[0]"
             type="button"
-            class="pack"
-            :class="{ 'is-current': p.packId === currentId }"
-            @click="router.push({ name: 'pack', params: { packId: p.packId } })"
+            role="tab"
+            :class="{ 'is-on': tab === t[0] }"
+            :aria-selected="tab === t[0]"
+            @click="tab = t[0]"
           >
-            <img class="pack__cover" src="/assets/generated/pack-64@2x.webp" alt="" />
-            <span class="pack__body">
-              <span class="pack__name">{{ p.name }}</span>
-              <span class="pack__desc">{{ descLine(p) }}</span>
-              <span class="pack__chips">
-                <span
-                  v-for="c in stateChips(p)"
-                  :key="c.text"
-                  class="chip"
-                  :class="`chip--${c.tone}`"
-                >
-                  {{ c.text }}
-                </span>
-              </span>
-            </span>
+            {{ t[1] }}
           </button>
-        </template>
+        </div>
 
-        <template v-if="availableRows.length">
-          <p class="section-title">可安装（{{ availableRows.length }}）</p>
-          <div v-for="p in shownAvailable" :key="p.packId" class="pack pack--row">
+        <!-- 排序（原型 chip--outline） -->
+        <div class="row" role="group" aria-label="排序">
+          <button
+            v-for="s in SORTS"
+            :key="s[0]"
+            type="button"
+            class="chip chip--outline"
+            :class="{ 'is-on': sort === s[0] }"
+            @click="sort = s[0]"
+          >
+            {{ s[1] }}
+          </button>
+        </div>
+
+        <div v-if="notice" class="banner">
+          <UIcon name="i-ph-info" />
+          <span>{{ notice }}</span>
+        </div>
+
+        <div v-if="loading" class="packs" aria-busy="true">
+          <div v-for="i in 5" :key="i" class="skeleton" />
+        </div>
+
+        <div v-else-if="error" class="empty">
+          <p class="empty__title">商店没能加载</p>
+          <p class="meta">{{ error }}</p>
+          <button class="btn btn--primary" type="button" @click="load">重试</button>
+        </div>
+
+        <div v-else-if="!filtered.length" class="empty">
+          <img class="empty__art" src="/assets/generated/emptyshelf-96@2x.webp" alt="" />
+          <p class="empty__title">{{ keyword ? '没有匹配的词库' : '这里还没有词库' }}</p>
+          <p class="meta">
+            {{ keyword ? '换个关键词试试。' : '词库目录暂时读不到，稍后重试。' }}
+          </p>
+          <button
+            class="btn btn--primary"
+            type="button"
+            @click="keyword ? (keyword = '') : load()"
+          >
+            {{ keyword ? '清空搜索' : '重试' }}
+          </button>
+        </div>
+
+        <template v-else>
+          <div class="packs packs--master">
+            <p v-if="installedRows.length" class="section-title">
+              已安装（{{ installedRows.length }}）
+            </p>
             <button
+              v-for="p in installedRows"
+              :key="p.packId"
               type="button"
-              class="pack__tap"
-              @click="router.push({ name: 'pack', params: { packId: p.packId } })"
+              class="card card--row"
+              :class="{ 'card--current': p.packId === currentId }"
+              @click="openPack(p)"
             >
               <img class="pack__cover" src="/assets/generated/pack-64@2x.webp" alt="" />
-              <span class="pack__body">
+              <span class="grow">
                 <span class="pack__name">{{ p.name }}</span>
                 <span class="pack__desc">{{ descLine(p) }}</span>
-                <span class="pack__chips">
+                <span class="row">
                   <span
                     v-for="c in stateChips(p)"
                     :key="c.text"
@@ -264,282 +262,79 @@ onMounted(load)
                 </span>
               </span>
             </button>
-            <UButton
-              color="primary"
-              variant="outline"
-              size="sm"
-              :loading="busyId === p.packId"
-              :disabled="Boolean(busyId)"
-              label="安装"
-              @click="install(p)"
-            />
+
+            <p v-if="availableRows.length" class="section-title">
+              可安装（{{ availableRows.length }}）
+            </p>
+            <div v-for="p in shownAvailable" :key="p.packId" class="card">
+              <button class="row" type="button" @click="openPack(p)">
+                <img class="pack__cover" src="/assets/generated/pack-64@2x.webp" alt="" />
+                <span class="grow">
+                  <span class="pack__name">{{ p.name }}</span>
+                  <span class="pack__desc">{{ descLine(p) }}</span>
+                </span>
+              </button>
+              <div class="row row--between">
+                <span class="row">
+                  <span
+                    v-for="c in stateChips(p)"
+                    :key="c.text"
+                    class="chip"
+                    :class="`chip--${c.tone}`"
+                  >
+                    {{ c.text }}
+                  </span>
+                </span>
+                <button
+                  class="btn btn--secondary btn--sm"
+                  type="button"
+                  :disabled="Boolean(busyId)"
+                  @click="install(p)"
+                >
+                  {{ busyId === p.packId ? '安装中…' : '安装' }}
+                </button>
+              </div>
+            </div>
           </div>
 
-          <UButton
+          <button
             v-if="hasMore"
-            color="neutral"
-            variant="outline"
-            block
-            label="加载更多"
+            class="btn btn--secondary btn--block"
+            type="button"
             @click="visibleCount += 12"
-          />
+          >
+            加载更多
+          </button>
+          <p class="meta center">{{ totalLine }}</p>
         </template>
+      </div>
 
-        <p class="total">{{ totalLine }}</p>
-      </template>
+      <div class="col-b col-b--detail">
+        <section v-if="currentRow" class="card card--current">
+          <div class="row">
+            <img class="pack__cover" src="/assets/generated/pack@2x.webp" alt="" />
+            <span class="grow">
+              <span class="pack__name">{{ currentRow.name }}</span>
+              <span class="pack__desc">
+                {{ descLine(currentRow) }} · v{{ currentRow.version }}
+              </span>
+            </span>
+          </div>
+          <div class="row">
+            <button
+              class="btn btn--primary btn--sm grow"
+              type="button"
+              @click="openParts(currentRow)"
+            >
+              查看 Part
+            </button>
+            <button class="btn btn--secondary btn--sm" type="button" @click="openPack(currentRow)">
+              详情
+            </button>
+          </div>
+          <p class="meta">横屏下这里显示选中内容包摘要；竖屏走独立详情页。</p>
+        </section>
+      </div>
     </div>
-  </div>
+  </section>
 </template>
-
-<style scoped>
-.page {
-  display: flex;
-  flex-direction: column;
-  flex: 1 1 auto;
-  min-height: 0;
-}
-
-/* ---------- 内容 ---------- */
-.store-body {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-3);
-  flex: 1 1 auto;
-  padding: var(--space-4) var(--page-pad) var(--space-6);
-  overflow-y: auto;
-}
-
-.store-search {
-  width: 100%;
-}
-
-/* 三段 tab（原型 .segmented） */
-.segmented {
-  display: flex;
-  padding: 3px;
-  border-radius: var(--radius-pill);
-  background: var(--color-surface-muted);
-}
-
-.segmented__item {
-  flex: 1;
-  min-height: 36px;
-  border: 0;
-  border-radius: var(--radius-pill);
-  background: transparent;
-  color: var(--color-text-muted);
-  font-size: var(--fs-meta);
-  font-weight: var(--fw-semibold);
-  cursor: pointer;
-}
-
-.segmented__item.is-on {
-  background: var(--color-surface);
-  color: var(--color-primary);
-  box-shadow: var(--shadow-card);
-}
-
-/* 排序 chips（原型 .chip--outline） */
-.chips-row {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-2);
-}
-
-.chip {
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-  padding: 3px var(--space-2);
-  border: 1px solid transparent;
-  border-radius: var(--radius-pill);
-  background: var(--color-surface-muted);
-  color: var(--color-text-muted);
-  font-size: var(--fs-meta);
-  font-weight: var(--fw-semibold);
-  white-space: nowrap;
-}
-
-button.chip {
-  min-height: 34px;
-  cursor: pointer;
-}
-
-.chip--outline {
-  background: transparent;
-  border-color: var(--color-line-strong);
-}
-
-button.chip.is-on {
-  background: var(--color-primary);
-  border-color: var(--color-primary);
-  color: var(--color-on-primary);
-}
-
-.chip--mint {
-  background: var(--color-accent-mint-container);
-  color: var(--color-primary);
-}
-
-.chip--amber {
-  background: var(--color-accent-amber-container);
-  color: var(--color-accent-amber);
-}
-
-.notice {
-  display: flex;
-  align-items: center;
-  gap: var(--space-2);
-  margin: 0;
-  padding: var(--space-2) var(--space-3);
-  border-radius: var(--radius-row);
-  background: var(--color-accent-sky-container);
-  color: var(--color-text-muted);
-  font-size: var(--fs-meta);
-}
-
-/* 分组标题（原型 .section-title） */
-.section-title {
-  margin: var(--space-1) 2px 0;
-  font-size: var(--fs-body);
-  font-weight: var(--fw-semibold);
-  color: var(--color-text-muted);
-}
-
-/* 卡片行（原型 .card--row） */
-.pack {
-  display: flex;
-  align-items: center;
-  gap: var(--space-3);
-  width: 100%;
-  padding: var(--space-3) var(--space-4);
-  border: 1px solid var(--color-line);
-  border-radius: var(--radius-card);
-  background: var(--color-surface);
-  box-shadow: var(--shadow-card);
-  text-align: left;
-  cursor: pointer;
-}
-
-.pack.is-current {
-  border-color: var(--color-primary);
-  box-shadow: inset 0 0 0 1px var(--color-primary);
-}
-
-.pack--row {
-  gap: var(--space-2);
-  cursor: default;
-}
-
-.pack__tap {
-  display: flex;
-  align-items: center;
-  gap: var(--space-3);
-  flex: 1;
-  min-width: 0;
-  padding: 0;
-  border: 0;
-  background: transparent;
-  text-align: left;
-  cursor: pointer;
-}
-
-.pack__cover {
-  width: var(--ill-cover);
-  height: var(--ill-cover);
-  border-radius: var(--radius-ctl);
-  object-fit: contain;
-  background: var(--color-surface-muted);
-  flex: 0 0 auto;
-}
-
-.pack__body {
-  display: flex;
-  flex-direction: column;
-  gap: 3px;
-  min-width: 0;
-  flex: 1;
-}
-
-.pack__name {
-  font-size: var(--fs-strong);
-  font-weight: var(--fw-bold);
-  color: var(--color-text);
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
-.pack__desc {
-  font-size: var(--fs-meta);
-  color: var(--color-text-muted);
-}
-
-.pack__chips {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-1);
-  margin-top: 2px;
-}
-
-.total {
-  margin: var(--space-2) 0 0;
-  text-align: center;
-  font-size: var(--fs-meta);
-  color: var(--color-text-subtle);
-}
-
-/* 骨架 / 空 / 错误 */
-.skeletons {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-2);
-}
-
-.skeleton {
-  height: 80px;
-  border-radius: var(--radius-card);
-  background: var(--color-surface-muted);
-  animation: pulse 1.6s var(--ease-out) infinite;
-}
-
-@keyframes pulse {
-  0%,
-  100% {
-    opacity: 1;
-  }
-  50% {
-    opacity: 0.5;
-  }
-}
-
-.empty-box,
-.error-box {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: var(--space-2);
-  padding: var(--space-6) 0;
-  text-align: center;
-}
-
-.empty-box__art {
-  width: var(--ill-empty);
-  height: var(--ill-empty);
-  object-fit: contain;
-}
-
-.empty-box__title {
-  margin: 0;
-  font-size: var(--fs-strong);
-  font-weight: var(--fw-bold);
-  color: var(--color-text);
-}
-
-.empty-box__text,
-.error-box__text {
-  margin: 0;
-  font-size: var(--fs-meta);
-  color: var(--color-text-subtle);
-}
-</style>

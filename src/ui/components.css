@@ -3364,6 +3364,26 @@
   grid-column: 1 / -1;
 }
 
+/* 词库商店列表：手机单列，平板 2 列（spec 12 §4.3） */
+.packs {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+@container app (min-width: 700px) {
+  .packs--master {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-2) var(--space-3);
+    align-items: stretch;
+  }
+
+  .packs--master > .card {
+    width: auto;
+  }
+}
+
 /* 31) 词汇表 chip 恢复 13px 元数据字号（仅收紧内边距），避免 <12px 文本 */
 .vlist-grid .vlist__row .chip {
   font-size: var(--fs-meta);
@@ -3477,5 +3497,14 @@
     grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
     gap: var(--space-4);
     align-items: start;
+  }
+
+  /* 横屏右侧详情面板（原型 .col-b--detail）：竖屏隐藏，横屏显示 */
+  .col-b--detail {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+    position: sticky;
+    top: 0;
   }
 }
