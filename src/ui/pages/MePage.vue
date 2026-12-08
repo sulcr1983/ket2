@@ -15,6 +15,8 @@ import { computed, onMounted, ref, shallowRef } from 'vue'
 import { useRouter } from 'vue-router'
 import { useApp } from '@/ui/composables/useApp'
 import { applyFontSize } from '@/ui/composables/useFontSize'
+import { checkForUpdate, applyAppUpdate } from '@/shell/pwa'
+import { APP_CHANGELOG } from '@/shell/changelog'
 import { getLearningSettings, updateLearningSettings, type LearningSettings } from '@/services/settings'
 import { getStorageInfo, requestPersistentStorage, type StorageInfo } from '@/services/system/storage'
 import { readStorageStatus } from '@/services/system/status'
@@ -58,6 +60,46 @@ const revOptions: Array<{ label: string; value: number | null }> = [
 ]
 
 const version = computed(() => getAppInfo().version ?? '0.0.0')
+
+const checking = ref(false)
+const updateMsg = ref('')
+const updateFound = ref(false)
+const applying = ref(false)
+
+/** 设置页「检查更新」（spec 10 §4.3）：与定期/回到前台检查共用同一入口 */
+async function checkUpdate(): Promise<void> {
+  if (checking.value) return
+  checking.value = true
+  updateMsg.value = ''
+  updateFound.value = false
+  try {
+    const result = await checkForUpdate(true)
+    updateFound.value = result === 'updated'
+    updateMsg.value =
+      result === 'updated'
+        ? '发现新版本，可以立即更新'
+        : result === 'latest'
+          ? '已是最新版本'
+          : result === 'offline'
+            ? '当前离线，联网后再试'
+            : '检查失败，请稍后重试'
+  } finally {
+    checking.value = false
+  }
+}
+
+/** 手动立即更新：skipWaiting 后由壳重新加载页面 */
+async function applyUpdate(): Promise<void> {
+  if (applying.value) return
+  applying.value = true
+  updateMsg.value = '正在更新…'
+  try {
+    await applyAppUpdate()
+  } catch {
+    applying.value = false
+    updateMsg.value = '更新失败，请稍后重试'
+  }
+}
 
 const storageLine = computed(() => {
   const s = storage.value
@@ -372,6 +414,36 @@ onMounted(load)
               <span class="card__title">小S英语</span>
               <span class="meta">我家的私人英语教练 · v{{ version }}</span>
             </span>
+          </div>
+
+          <div class="row">
+            <button
+              class="btn btn--secondary btn--sm"
+              type="button"
+              :disabled="checking || applying"
+              @click="checkUpdate"
+            >
+              {{ checking ? '正在检查…' : '检查更新' }}
+            </button>
+            <button
+              v-if="updateFound"
+              class="btn btn--primary btn--sm"
+              type="button"
+              :disabled="applying"
+              @click="applyUpdate"
+            >
+              {{ applying ? '正在更新…' : '立即更新' }}
+            </button>
+          </div>
+          <p v-if="updateMsg" class="meta">{{ updateMsg }}</p>
+
+          <p class="card__title">更新记录</p>
+          <div v-for="entry in APP_CHANGELOG" :key="entry.version">
+            <div class="row row--between">
+              <span class="meta"><b>v{{ entry.version }}</b> · {{ entry.title }}</span>
+              <span class="meta">{{ entry.date }}</span>
+            </div>
+            <p v-for="item in entry.items" :key="item" class="meta">· {{ item }}</p>
           </div>
         </section>
       </div>

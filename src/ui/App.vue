@@ -7,7 +7,7 @@
  *
  * 顶层页面（home/words/stats）：显示底部导航；学习会话/详情等沉浸页：隐藏底栏，走页面自己的顶栏
  */
-import { computed, onMounted, onUnmounted, ref } from 'vue'
+import { computed, onMounted, onUnmounted, ref, watch } from 'vue'
 import { RouterView, useRoute, useRouter } from 'vue-router'
 import AppTabbar from '@/ui/components/AppTabbar.vue'
 import { useApp } from '@/ui/composables/useApp'
@@ -36,22 +36,61 @@ const activeName = computed(() => String(route.name ?? ''))
 const LEARNING_ROUTES = new Set(['quiz', 'card', 'read', 'spell'])
 const isLearningRoute = computed(() => LEARNING_ROUTES.has(activeName.value))
 
+/** 自动应用更新只在顶层 tab 与页面可见时进行（D-083：安全时机切换） */
+const AUTO_APPLY_ROUTES = new Set(['home', 'words', 'stats'])
+const AUTO_APPLY_SECONDS = 15
+
 const app = useApp()
 
 const updateReady = ref(false)
 const updating = ref(false)
+const autoApplySuppressed = ref(false)
+const autoCountdown = ref(0)
 let runUpdate: (() => Promise<void>) | null = null
+let autoApplyTimer: number | undefined
 
 const disposeUpdate = onAppUpdateReady((apply) => {
   runUpdate = apply
   updateReady.value = true
+  autoApplySuppressed.value = false
+  scheduleAutoApply()
 })
 
-onUnmounted(disposeUpdate)
+onUnmounted(() => {
+  disposeUpdate()
+  window.clearInterval(autoApplyTimer)
+  document.removeEventListener('visibilitychange', scheduleAutoApply)
+})
+
+/**
+ * 顶层 tab + 页面可见 + 用户未点「稍后」时，倒计时后自动切换。
+ * 学习四关、内容包/设置等页面只显示提示，避免打断操作。
+ */
+function scheduleAutoApply(): void {
+  window.clearInterval(autoApplyTimer)
+  autoApplyTimer = undefined
+  autoCountdown.value = 0
+  if (!updateReady.value || autoApplySuppressed.value) return
+  if (!AUTO_APPLY_ROUTES.has(activeName.value)) return
+  if (document.visibilityState !== 'visible') return
+
+  autoCountdown.value = AUTO_APPLY_SECONDS
+  autoApplyTimer = window.setInterval(() => {
+    autoCountdown.value -= 1
+    if (autoCountdown.value <= 0) {
+      window.clearInterval(autoApplyTimer)
+      autoApplyTimer = undefined
+      void applyUpdateNow()
+    }
+  }, 1000)
+}
+
+watch(() => [updateReady.value, activeName.value], scheduleAutoApply)
 
 async function applyUpdateNow(): Promise<void> {
   if (!runUpdate || updating.value) return
   updating.value = true
+  window.clearInterval(autoApplyTimer)
   try {
     await runUpdate()
   } finally {
@@ -61,9 +100,13 @@ async function applyUpdateNow(): Promise<void> {
 
 function later(): void {
   updateReady.value = false
+  autoApplySuppressed.value = true
+  window.clearInterval(autoApplyTimer)
+  autoCountdown.value = 0
 }
 
 onMounted(async () => {
+  document.addEventListener('visibilitychange', scheduleAutoApply)
   await app.boot()
   const db = app.db.value
   if (!db) return
@@ -91,7 +134,13 @@ onMounted(async () => {
     <div class="app__body">
       <div v-if="updateReady && !isLearningRoute" class="lightbar">
         <div class="banner banner--warn">
-          <span class="grow">有新版本可用，学完这一轮再切换也可以。</span>
+          <span class="grow">
+            {{
+              autoCountdown > 0
+                ? `发现新版本，${autoCountdown} 秒后自动更新`
+                : '有新版本可用，学完这一轮再切换也可以。'
+            }}
+          </span>
           <button class="btn btn--secondary btn--sm" type="button" @click="later">稍后</button>
           <button
             class="btn btn--primary btn--sm"
