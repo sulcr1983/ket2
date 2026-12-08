@@ -174,6 +174,8 @@ export async function installPackData(db: IDBDatabase, input: InstallData): Prom
 export interface InstallFromUrlOptions {
   baseUrl?: string
   now?: number
+  /** 下载进度（可选）：pack 小、pool 大，首页首次安装用它显示真实进度 */
+  onProgress?: (p: { phase: 'pack' | 'pool'; loaded: number; total: number }) => void
 }
 
 export async function installPackFromUrl(
@@ -184,7 +186,9 @@ export async function installPackFromUrl(
   const manifest = await fetchJson<PackManifest>(`${baseUrl}/manifest.json`)
   assertPackManifest(manifest)
 
-  const packBytes = await fetchBytes(`${baseUrl}/${manifest.path}`)
+  const packBytes = await fetchBytes(`${baseUrl}/${manifest.path}`, (p) =>
+    options.onProgress?.({ phase: 'pack', ...p }),
+  )
   if (packBytes.byteLength !== manifest.rawBytes) throw new Error('pack rawBytes mismatch')
   if ((await sha256Hex(packBytes)) !== manifest.sha256) throw new Error('pack sha256 mismatch')
   const pack = JSON.parse(new TextDecoder().decode(packBytes)) as WordPack
@@ -193,7 +197,9 @@ export async function installPackFromUrl(
 
   const poolManifest = await fetchJson<PoolManifest>(manifest.pool.manifestPath)
   assertPoolManifest(poolManifest)
-  const poolBytes = await fetchBytes(manifest.pool.path)
+  const poolBytes = await fetchBytes(manifest.pool.path, (p) =>
+    options.onProgress?.({ phase: 'pool', ...p }),
+  )
   if (poolBytes.byteLength !== poolManifest.rawBytes) throw new Error('pool rawBytes mismatch')
   if ((await sha256Hex(poolBytes)) !== poolManifest.sha256) throw new Error('pool sha256 mismatch')
   const pool = JSON.parse(new TextDecoder().decode(poolBytes)) as PoolData

@@ -33,6 +33,7 @@ const routes: RouteRecordRaw[] = [
 
   // ---- 设置 ----
   { path: '/me', name: 'me', component: () => import('@/ui/pages/MePage.vue') },
+  { path: '/me/xunfei', name: 'xunfei', component: () => import('@/ui/pages/XunfeiPage.vue') },
 
   { path: '/:pathMatch(.*)*', redirect: { name: 'home' } },
 ]

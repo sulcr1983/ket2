@@ -11,7 +11,7 @@ export interface StarterOptions {
 export interface StarterResult {
   installed: boolean
   skipped: boolean
-  reason?: 'present'
+  reason?: 'present' | 'deferred'
   packId: string
   version?: string
   entries?: number

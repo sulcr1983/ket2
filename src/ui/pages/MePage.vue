@@ -220,6 +220,11 @@ onMounted(load)
             <span class="grow">错题本</span>
             <UIcon name="i-ph-caret-right" />
           </button>
+          <button class="list__item" type="button" @click="router.push({ name: 'xunfei' })">
+            <span class="tileicon tileicon--violet"><UIcon name="i-ph-speaker-high" /></span>
+            <span class="grow">讯飞服务</span>
+            <UIcon name="i-ph-caret-right" />
+          </button>
         </section>
 
         <section class="card">

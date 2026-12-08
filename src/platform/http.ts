@@ -1,7 +1,43 @@
-export async function fetchBytes(url: string): Promise<Uint8Array> {
+export interface FetchProgress {
+  loaded: number
+  total: number
+}
+
+/**
+ * 下载字节。可选 `onProgress` 用于真实进度反馈（首页首次下载离线资源）。
+ * 不传时行为与之前完全一致（一次性 arrayBuffer）。
+ */
+export async function fetchBytes(
+  url: string,
+  onProgress?: (p: FetchProgress) => void,
+): Promise<Uint8Array> {
   const response = await fetch(url)
   if (!response.ok) throw new Error(`fetch failed ${response.status}: ${url}`)
-  return new Uint8Array(await response.arrayBuffer())
+
+  if (!onProgress || !response.body) {
+    return new Uint8Array(await response.arrayBuffer())
+  }
+
+  const total = Number(response.headers.get('content-length') ?? 0)
+  const reader = response.body.getReader()
+  const chunks: Uint8Array[] = []
+  let loaded = 0
+  for (;;) {
+    const { done, value } = await reader.read()
+    if (done) break
+    if (value) {
+      chunks.push(value)
+      loaded += value.byteLength
+      onProgress({ loaded, total })
+    }
+  }
+  const out = new Uint8Array(loaded)
+  let offset = 0
+  for (const chunk of chunks) {
+    out.set(chunk, offset)
+    offset += chunk.byteLength
+  }
+  return out
 }
 
 export async function fetchJson<T>(url: string): Promise<T> {

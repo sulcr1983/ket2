@@ -30,7 +30,7 @@ async function boot(): Promise<void> {
       const database = await appDb()
       db.value = database
 
-      const result = await bootstrapApp(database)
+      const result = await bootstrapApp(database, { installStarter: false })
       deviceId.value = result.deviceId
 
       // 服务层保证：未设置过时回退到第一个已安装包，无包时 undefined
@@ -67,6 +67,8 @@ export function useApp() {
     ready: readonly(ready),
     error: readonly(error),
     hasPack: computed(() => Boolean(current.value)),
+    /** 启动完成但本机没有可用内容包：首页据此显示「下载离线资源」引导 */
+    starterNeeded: computed(() => ready.value && !current.value),
     boot,
     applyCurrent,
     reloadCurrent,

@@ -19,6 +19,8 @@ import { getPetView, type PetView } from '@/services/pet/read'
 import { evaluateResume, type ResumeEvaluation } from '@/services/learning/resume'
 import { remainingNewQuota } from '@/services/learning/queue'
 import { getLearningSettings } from '@/services/settings'
+import { installPackFromUrl } from '@/services/content/install'
+import { DEFAULT_STARTER_BASE_URL } from '@/services/content/starter'
 
 const router = useRouter()
 const app = useApp()
@@ -27,6 +29,35 @@ const { current, packMeta, packDetail, ready, hasPack } = app
 const pet = ref<PetView>()
 const resume = ref<ResumeEvaluation>()
 const remaining = ref<number>()
+
+/** 首次下载离线资源（用户点按钮才开始，避免一进来就静默拉 13MB） */
+const installing = ref(false)
+const progressPct = ref(0)
+const downloadError = ref('')
+
+async function startDownload() {
+  const db = app.db.value
+  if (!db || installing.value) return
+  installing.value = true
+  progressPct.value = 0
+  downloadError.value = ''
+  try {
+    await installPackFromUrl(db, {
+      baseUrl: DEFAULT_STARTER_BASE_URL,
+      onProgress: (p) => {
+        if (p.phase === 'pool' && p.total > 0) {
+          progressPct.value = Math.min(99, Math.round((p.loaded / p.total) * 100))
+        }
+      },
+    })
+    progressPct.value = 100
+    await app.reloadCurrent()
+  } catch (e) {
+    downloadError.value = e instanceof Error ? e.message : String(e)
+  } finally {
+    installing.value = false
+  }
+}
 
 /** 锁定的三个模块（spec 12 §3.1：只做锁定态，不设可点空页） */
 const LOCKED = [
@@ -102,11 +133,38 @@ function goLearning() {
           <div class="progress"><div class="progress__fill" :style="{ '--p': '40%' }" /></div>
         </div>
 
-        <div v-else-if="!hasPack" class="empty">
-          <p class="empty__title">还没有内容包</p>
-          <p class="meta">装一个词库就可以开始。</p>
-          <button class="btn btn--primary" type="button" @click="router.push({ name: 'packs' })">
-            去词库商店
+        <!-- 首次访问：说明这是 App、要下载离线资源，用户点按钮才开始 -->
+        <div v-else-if="!hasPack" class="card card--primary mod-main">
+          <div class="mod-main__head">
+            <img class="mod-main__art" src="/assets/generated/flashcards@2x.webp" alt="" />
+            <span class="grow">
+              <span class="mod-main__name">欢迎使用小S英语</span>
+              <span class="mod-main__sub">先下载一次离线学习资源</span>
+            </span>
+          </div>
+
+          <div class="mod-main__stats">
+            <span class="mod-main__meta">词库 82 词 · 约 3.5MB</span>
+            <span class="mod-main__meta">下载一次，之后离线也能学</span>
+          </div>
+
+          <div class="progress progress--on-dark">
+            <div class="progress__fill" :style="{ '--p': progressPct + '%' }" />
+          </div>
+
+          <p v-if="downloadError" class="meta">{{ downloadError }}</p>
+
+          <button
+            class="mod-main__cta"
+            type="button"
+            :disabled="installing"
+            @click="startDownload"
+          >
+            {{ installing ? `正在下载 ${progressPct}%` : '下载离线资源' }}
+          </button>
+
+          <button class="link" type="button" @click="router.push({ name: 'packs' })">
+            或先去看看词库商店
           </button>
         </div>
 
@@ -140,7 +198,7 @@ function goLearning() {
           <p class="section-title">即将开放</p>
           <div class="mods-locked" aria-label="即将开放的模块">
             <div v-for="item in LOCKED" :key="item.key" class="mod--locked" aria-disabled="true">
-              <img :src="`/assets/generated/${item.icon}@2x.webp`" alt="" />
+              <img :src="`/assets/generated/${item.icon}-44@2x.webp`" alt="" />
               <b>{{ item.label }}</b>
               <span class="mod-lock">
                 <UIcon name="i-ph-lock-simple" />

@@ -6,7 +6,7 @@
   "description": "小S英语 V3 · 家庭自用英语学习 PWA",
   "scripts": {
     "dev": "vite",
-    "build": "vite build",
+    "build": "node scripts/sync-public-assets.mjs && vite build",
     "preview": "vite preview",
     "test": "vitest run",
     "test:watch": "vitest",

@@ -56,6 +56,9 @@ delivery/
 # ---- generated V3 word images (local playback/build; source stays in assets/legacy) ----
 public/content/images/
 
+# ---- UI 插画同步副本（build 前由 scripts/sync-public-assets.mjs 从 assets/generated 复制） ----
+public/assets/generated/
+
 # ---- design tool local output (D-084) ----
 vibe_images/
 
