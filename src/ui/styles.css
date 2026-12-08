@@ -1,14 +1,52 @@
-@import "tailwindcss";
-@import "@nuxt/ui";
+@import 'tailwindcss';
+@import '@nuxt/ui';
+@import './tokens.css';
 
-:root {
-  color-scheme: light;
-  --app-bg: #f6f3ea;
-  --app-ink: #17382d;
-  --app-muted: #64776c;
-  --app-line: #d8ded5;
-  --app-mint: #cfe6d6;
+/* ============================================================
+   Tailwind v4 主题桥接（spec 14 §7）
+   令牌单源是 tokens.css；这里只把语义令牌暴露成工具类，
+   不新增任何色值。
+   ============================================================ */
+@theme inline {
+  --color-brand-50: var(--c-brand-50);
+  --color-brand-100: var(--c-brand-100);
+  --color-brand-200: var(--c-brand-200);
+  --color-brand-300: var(--c-brand-300);
+  --color-brand-400: var(--c-brand-400);
+  --color-brand-500: var(--c-brand-500);
+  --color-brand-600: var(--c-brand-600);
+  --color-brand-700: var(--c-brand-700);
+  --color-brand-800: var(--c-brand-800);
+  --color-brand-900: var(--c-brand-900);
+  --color-brand-950: var(--c-brand-950);
+
+  --color-mint: var(--c-mint-300);
+  --color-sky: var(--c-sky-600);
+  --color-amber: var(--c-amber-700);
+  --color-violet: var(--c-violet-600);
+  --color-coral: var(--c-coral-700);
+  --color-gold: var(--c-gold-500);
+
+  --color-canvas: var(--color-bg);
+  --color-surface: var(--color-surface);
+  --color-surface-muted: var(--color-surface-muted);
+  --color-line: var(--color-line);
+  --color-ink: var(--color-text);
+  --color-ink-muted: var(--color-text-muted);
+  --color-ink-subtle: var(--color-text-subtle);
+
+  --radius-ctl: var(--radius-ctl);
+  --radius-row: var(--radius-row);
+  --radius-card: var(--radius-card);
+  --radius-pill: var(--radius-pill);
+
+  --font-sans: var(--font-sans);
 }
+
+/* ============================================================
+   全局基础样式
+   禁止在此写死色值；一律引用 tokens.css 的语义令牌
+   ============================================================ */
 
 html,
 body,
@@ -18,11 +56,34 @@ body,
 
 body {
   margin: 0;
-  background: var(--app-bg);
-  font-family:
-    "PingFang SC",
-    "Hiragino Sans GB",
-    "Microsoft YaHei",
-    system-ui,
-    sans-serif;
+  background: var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  /* 手机端禁止整页横向滚动（spec 12 §3.1 硬约束） */
+  overflow-x: hidden;
+}
+
+/* 键盘焦点：全站统一焦点环（spec 14 §2.5 / §6） */
+:where(button, a, input, select, textarea, summary, [tabindex]):focus-visible {
+  outline: var(--focus-ring);
+  outline-offset: var(--focus-ring-offset);
+}
+
+/* 触控目标下限（spec 14 §6：≥44px） */
+:where(button, [role='button'], a[href]) {
+  touch-action: manipulation;
+}
+
+/* 尊重系统减少动效偏好（spec 14 §6） */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }

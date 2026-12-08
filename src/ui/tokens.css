@@ -7,8 +7,20 @@
 :root {
   /* ---------- 基础色阶（仅供语义层引用） ---------- */
   --c-brand-900: #08291f;
-  --c-brand-700: #0d3b2e;
+  /* 品牌色阶：Nuxt UI 要求 50–950 完整档（spec 14 §7 落地映射）。
+     锚点沿用既有 #0d3b2e(700) / #2c5e4e(500) / #a7e3c6(300)，其余按这三点插值，
+     不引入新色相，保证与原型视觉一致。 */
+  --c-brand-50: #f3fbf7;
+  --c-brand-100: #e6f7ef;
+  --c-brand-200: #d3f1e2;
+  --c-brand-300: #a7e3c6;
+  --c-brand-400: #639a84;
   --c-brand-500: #2c5e4e;
+  --c-brand-600: #1b4b3c;
+  --c-brand-700: #0d3b2e;
+  --c-brand-800: #0b3026;
+  --c-brand-900: #09271e;
+  --c-brand-950: #061e17;
   --c-mint-300: #a7e3c6;
   --c-mint-200: #cfe7db;
   --c-mint-100: #eaf4ee;
@@ -34,9 +46,13 @@
   --c-neutral-100: #e3efe9;
   --c-neutral-200: #e2e8e4;
   --c-neutral-300: #d4ddd7;
+  --c-neutral-400: #b3c0b9;
+  --c-neutral-500: #87948d;
   --c-neutral-600: #58645f;
   --c-neutral-700: #4d5c55;
+  --c-neutral-800: #2b3631;
   --c-neutral-900: #131d19;
+  --c-neutral-950: #0a100d;
 
   /* ---------- 语义：表面与文字 ---------- */
   --color-bg: var(--c-neutral-50);
@@ -70,6 +86,12 @@
   --color-accent-violet-container: var(--c-violet-100);
   --color-accent-violet-border: var(--c-violet-200);
   --color-accent-gold: var(--c-gold-500);
+
+  /* 深色表面（主色卡/深底）上的高亮元素：亮薄荷 + 深墨玉字。
+     与 --color-accent-mint 区分开——后者是品牌强调色（深墨玉），
+     直接用在深色卡上会"深压深"看不见（实测 CTA 按钮只剩 1:1 对比）。 */
+  --color-on-dark-highlight: var(--c-mint-300);
+  --color-on-dark-highlight-text: var(--c-brand-900);
 
   /* ---------- 语义：反色文字（压深色表面用） ---------- */
   --color-on-danger: var(--c-coral-900);
