@@ -68,7 +68,7 @@
 
 | 状态 | 数量 | 任务 |
 |---|---:|---|
-| 已完成 | 48 | T-001～T-014、T-019～T-022、T-024～T-052 |
+| 已完成 | 49 | T-001～T-014、T-019～T-022、T-024～T-053 |
 | 待办 | 1 | T-015（DOING 下一项） |
 | 阻塞 | 2 | T-016、T-017（依赖 T-015） |
 | 末位验收 | 1 | T-018（依赖 T-015～T-017） |
@@ -259,6 +259,27 @@
     - 四关串联（识别→词卡→朗读→拼写）通过
     - `npm run check` 46 文件 / 170 项全过；`NODE_OPTIONS= npm run build` 通过
   - **未完成（下一批）**：仍用 scoped 自造样式的页面 —— `HomePage`、`WordsPage`、`PacksPage`、`PackPage`、`PartsPage`、`StatsPage`、`MePage`、`CardPage`、`SpellPage`、`ReadPage`、`VocabPage`、`WrongbookPage`、`GuidePage`、`StartPage`。需按 §8.2 第 9–12 条逐个迁移。
+
+- [x] **T-053 页面批量迁移到原型组件层（第一批 9 页）** — DONE 2026-12-08
+  - 依据：spec 14 §8.2 第 9–12 条（禁 scoped 重写 / 必须对照原型 / 必须三档实测 / 禁自造类名）；D-085/D-086。
+  - 交付（每页去 `<style scoped>`、改原型类名、三档实测）：
+    - [x] `HomePage`：`hero--home` / `topbar--brand` / `mod-main` / `mods-locked` / `card list list--compact` / `pet-card`
+    - [x] `WordsPage`：`hero--words` / `card--float` / `card--row card--amber` / `card--row card--current` / `stats card--tile`
+    - [x] `StatsPage`：`hero--stats` / `stats` + `card--sky\|amber\|violet\|tint` / `card--tint stats-future` / `card--row`
+    - [x] `PacksPage`：`hero--store` / `search` / `segmented--full` / `chip--outline` / `packs packs--master` / `col-b--detail`
+    - [x] `PartsPage`：`lightbar` / `content--center` / `parts-grid` / `card--row card--current` / `part__theme` / `part__pct`
+    - [x] `MePage`：`hero--settings` / `card--tint` / `card list list__item` / `chip--outline is-on` / `brand__logo--lg`
+    - [x] `CardPage`：`card--stem card--stem-photo stack` / `stem__word` / `stem__ph` / `stem__zh` / `scene` / `ex__en`
+    - [x] `SpellPage`：`slot-row` / `slot.is-filled` / `tile.is-used` / `input--lg` / `banner--error`
+    - [x] `ReadPage`：`mic` / `mic.is-recording` / `mic__state` / `mic__timer` / `wave` / `card--tint` 评分与未评分
+  - 组件层修复（随迁移发现）：
+    - [x] 11 处 hero 背景图指向不存在的 `assets/gen/*.png` → 存在的改正确路径，无图的只保留渐变
+    - [x] `.card--tile .ill` 固定 64px；`.packs` 基础布局 + 平板 2 列；`.col-b--detail` 横屏显示
+    - [x] 横屏 `content--split` 两栏、学习页 `learn-rail` 显示（原型未完成项，按 spec 14 §6 补齐）
+    - [x] 去掉 emoji（🔊🎤✅⚠️）→ Phosphor
+  - 文档冲突处理：原型 Part 卡显示「41 词」，与 PRODUCT §2.3 / spec 12 §4.5 / spec 14 §3.12 三处「不显示总词数」冲突 → 按 D-080 以文档为准，不显示词数。
+  - 证据：9 页各三档实测（412 单列 / 768 无溢出 + 列表 2 列 / 1024 左侧 88px 导航 + 内容两栏或单列居中），三档均无横向溢出；`npm run check` 46 文件 / 170 项全过；`build` 通过。
+  - **下一批（待迁移 5 页）**：`PackPage`、`VocabPage`、`WrongbookPage`、`GuidePage`、`StartPage`（最后一个是早期冒烟页，可评估删除）。
 
 ---
 
