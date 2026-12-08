@@ -1,15 +1,16 @@
 <script setup lang="ts">
 /**
- * 学习壳（spec 12 §4.6：所有关卡共用一个学习壳）
+ * 学习壳（原型 jade-v3.html `.learnbar / .learn-main / .learn-wrap / .learn-col / .learn-foot`）
  *
- * 结构对齐原型 .learnbar / .learn-main / .learn-foot：
- * - 顶栏：退出（不弹确认，自动保存）+ 第 N / M 词 + 进度条 + 关卡 chip + 右侧操作
- * - 中部：关卡内容
- * - 底栏：跳过 + 主操作
+ * 结构**直接采用原型**，样式全部来自 `src/ui/components.css`（原型组件层），
+ * 本组件不写 scoped 样式（spec 14 §8.2 第 9 条：禁止重写组件层已有的类）。
  *
- * 四关（识别/词卡/朗读/拼写）都用它，避免各写一套头部与底栏。
+ * 四关（识别/词卡/朗读/拼写）共用，避免各写一套头部与底栏。
+ * 按钮用 Nuxt UI 的 UButton（spec 14 §7「优先 Nuxt UI v4 组件」），
+ * 尺寸/圆角由 vite.config.ts 的 ui 变体按原型对齐。
  */
 import { computed } from 'vue'
+import { useLearningSession } from '@/ui/composables/useLearningSession'
 
 const props = withDefaults(
   defineProps<{
@@ -46,6 +47,7 @@ const emit = defineEmits<{
   (e: 'right'): void
 }>()
 
+/** 进度百分比（原型用 --p 数据变量，不写死宽度） */
 const pct = computed(() => {
   if (props.total <= 0) return 0
   return Math.min(100, Math.round((props.index / props.total) * 100))
@@ -54,10 +56,13 @@ const pct = computed(() => {
 const countText = computed(() =>
   props.total > 0 ? `第 ${props.index} / ${props.total} 词` : '准备中',
 )
+
+/** 横屏 learn-rail 的本轮统计（原型 aside.learn-rail） */
+const session = useLearningSession()
 </script>
 
 <template>
-  <div class="learn">
+  <section class="screen">
     <header class="learnbar">
       <UButton
         color="neutral"
@@ -71,7 +76,7 @@ const countText = computed(() =>
       <div class="learnbar__mid">
         <span class="learnbar__count">{{ countText }}</span>
         <div class="progress">
-          <span class="progress__fill" :style="{ width: pct + '%' }" />
+          <span class="progress__fill" :style="{ '--p': pct + '%' }" />
         </div>
       </div>
 
@@ -89,8 +94,25 @@ const countText = computed(() =>
     </header>
 
     <div class="learn-main">
-      <div class="learn-col">
-        <slot />
+      <div class="learn-wrap">
+        <aside class="learn-rail card">
+          <span class="card__title">本轮</span>
+          <div class="stat stat--mint">
+            <div class="stat__value">{{ total }}</div>
+            <div class="stat__label">个词</div>
+          </div>
+          <div class="stat stat--sky">
+            <div class="stat__value">{{ session.completedCount.value }}</div>
+            <div class="stat__label">已完成</div>
+          </div>
+          <div class="stat stat--amber">
+            <div class="stat__value">{{ session.skippedCount.value }}</div>
+            <div class="stat__label">已跳过</div>
+          </div>
+        </aside>
+        <div class="learn-col">
+          <slot />
+        </div>
       </div>
     </div>
 
@@ -115,98 +137,5 @@ const countText = computed(() =>
         @click="emit('primary')"
       />
     </footer>
-  </div>
+  </section>
 </template>
-
-<style scoped>
-.learn {
-  display: flex;
-  flex-direction: column;
-  flex: 1 1 auto;
-  min-height: 0;
-  background: var(--color-bg);
-}
-
-/* 顶栏（原型 .learnbar） */
-.learnbar {
-  flex: 0 0 auto;
-  display: flex;
-  align-items: center;
-  gap: var(--space-2);
-  min-height: 60px;
-  padding: var(--space-2) var(--page-pad);
-  background: var(--color-surface);
-  border-bottom: 1px solid var(--color-line);
-}
-
-.learnbar__mid {
-  flex: 1;
-  min-width: 0;
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-}
-
-.learnbar__count {
-  font-size: var(--fs-meta);
-  font-weight: var(--fw-semibold);
-  color: var(--color-text-muted);
-}
-
-.progress {
-  height: var(--bar-h-thin);
-  border-radius: var(--radius-pill);
-  background: var(--color-surface-muted);
-  overflow: hidden;
-}
-
-.progress__fill {
-  display: block;
-  height: 100%;
-  border-radius: var(--radius-pill);
-  background: var(--color-primary);
-  transition: width var(--dur-mid) var(--ease-out);
-}
-
-.chip {
-  display: inline-flex;
-  align-items: center;
-  padding: 3px var(--space-2);
-  border-radius: var(--radius-pill);
-  font-size: var(--fs-meta);
-  font-weight: var(--fw-semibold);
-  white-space: nowrap;
-}
-
-.chip--mint {
-  background: var(--color-accent-mint-container);
-  color: var(--color-primary);
-}
-
-/* 内容区 */
-.learn-main {
-  display: flex;
-  flex: 1 1 auto;
-  min-height: 0;
-  padding: var(--space-4) var(--page-pad);
-  overflow-y: auto;
-}
-
-.learn-col {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-3);
-  flex: 1;
-  min-width: 0;
-}
-
-/* 底栏（原型 .learn-foot） */
-.learn-foot {
-  flex: 0 0 auto;
-  display: flex;
-  gap: var(--space-2);
-  padding: var(--space-3) var(--page-pad) calc(var(--space-4) + env(safe-area-inset-bottom, 0px));
-  background: var(--color-surface);
-  border-top: 1px solid var(--color-line);
-}
-</style>

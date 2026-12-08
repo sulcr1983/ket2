@@ -44,6 +44,8 @@ export interface SessionOutcome {
   summary: SessionSummary
   /** Part 内全部词都 seen 才为 true（不是"这次学完了"） */
   partCompleted?: boolean
+  /** 本次会话的词表（结果页「重新练习本次全部单词」必须只练这些） */
+  eids: string[]
 }
 
 /**
@@ -78,6 +80,9 @@ export interface RewardPayload {
   dayStreak: number
   accuracy: number
   completed: number
+  /** 原型奖励页显示「用时 X，跳过 N 个」 */
+  skipped?: number
+  durationMs?: number
   partCompleted: boolean
   packId: string
   partId?: string
@@ -172,6 +177,12 @@ function createLearningSession() {
   const summary = ref<SessionSummary>()
 
   const total = computed(() => items.value.length)
+  /** 已完成（已作答、未跳过）：横屏 learn-rail 的「已完成」 */
+  const completedCount = computed(
+    () => attempts.value.filter((a) => !a.skipped && a.correct !== undefined).length,
+  )
+  /** 已跳过：横屏 learn-rail 的「已跳过」 */
+  const skippedCount = computed(() => attempts.value.filter((a) => a.skipped === true).length)
   const current = computed<SessionQueueItem | undefined>(() => items.value[index.value])
   const isLast = computed(() => index.value >= total.value - 1)
   const stageLabel = computed(() => {
@@ -313,6 +324,7 @@ function createLearningSession() {
       packId: plan.value.pack.packId,
       ...(plan.value.partId ? { partId: plan.value.partId } : {}),
       summary: s,
+      eids: items.value.map((i) => i.word.eid),
     }
     try {
       const done = await completeSession(db, {
@@ -340,6 +352,8 @@ function createLearningSession() {
     items,
     index,
     total,
+    completedCount,
+    skippedCount,
     current,
     isLast,
     stageLabel,

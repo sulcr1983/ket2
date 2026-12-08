@@ -1,11 +1,13 @@
 <script setup lang="ts">
 /**
- * 底部导航（spec 12 §3.1：3 tab —— 首页 / 背单词 / 统计）
- * 图标：Phosphor（@iconify-json/ph，spec 14 §7）
- * 尺寸令牌：--tabbar-h（64px），触控 ≥56px（spec 14 §3）
+ * 底部导航（原型 jade-v3.html `.tabbar > .tab`）
+ *
+ * - 3 tab：首页 / 背单词 / 统计（spec 12 §3.1）
+ * - 图标 Phosphor（spec 14 §7）；结构/类名来自原型，样式来自 `src/ui/components.css`
+ * - 本组件不写 scoped（spec 14 §8.2 第 9 条）
  */
 import { computed } from 'vue'
-import { useRoute } from 'vue-router'
+import { useRoute, useRouter } from 'vue-router'
 
 interface Tab {
   name: string
@@ -37,6 +39,7 @@ const WORDS_SUBPAGES = new Set([
 ])
 
 const route = useRoute()
+const router = useRouter()
 const current = computed(() => {
   const name = String(route.name ?? '')
   return WORDS_SUBPAGES.has(name) ? 'words' : name
@@ -45,56 +48,18 @@ const current = computed(() => {
 
 <template>
   <nav class="tabbar" aria-label="主导航">
-    <RouterLink
+    <button
       v-for="tab in TABS"
       :key="tab.name"
-      :to="{ name: tab.name }"
-      class="tabbar__item"
-      :class="{ 'is-on': current === tab.name }"
+      class="tab"
+      :class="{ 'is-active': current === tab.name }"
+      type="button"
       :aria-current="current === tab.name ? 'page' : undefined"
+      @click="router.push({ name: tab.name })"
     >
-      <UIcon :name="current === tab.name ? tab.iconOn : tab.icon" class="tabbar__icon" />
-      <span class="tabbar__label">{{ tab.label }}</span>
-    </RouterLink>
+      <UIcon :name="current === tab.name ? tab.iconOn : tab.icon" />
+      {{ tab.label }}
+      <span class="tab__dot" />
+    </button>
   </nav>
 </template>
-
-<style scoped>
-.tabbar {
-  position: sticky;
-  bottom: 0;
-  z-index: 20;
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  height: var(--tabbar-h);
-  padding-bottom: env(safe-area-inset-bottom, 0px);
-  background: var(--color-surface);
-  border-top: 1px solid var(--color-line);
-}
-
-.tabbar__item {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 2px;
-  min-height: 56px;
-  font-size: var(--fs-meta);
-  font-weight: var(--fw-semibold);
-  color: var(--color-text-subtle);
-  text-decoration: none;
-  transition: color 160ms var(--ease-out);
-}
-
-.tabbar__item.is-on {
-  color: var(--color-primary);
-}
-
-.tabbar__icon {
-  font-size: var(--icon-md);
-}
-
-.tabbar__label {
-  white-space: nowrap;
-}
-</style>

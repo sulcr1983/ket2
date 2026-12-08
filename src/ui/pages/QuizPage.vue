@@ -5,6 +5,8 @@
  * 变体：英文→中文 / 中文→英文 / 听音选义（变体规则来自 core/recognition）
  * 结构：学习壳 + 题干卡（变体标签 + 发音 + 题干 + 插画）+ 4 选项 + 反馈
  *
+ * 结构与类名直接采用原型；样式全部来自 `src/ui/components.css`，本页不写 scoped（spec 14 §8.2 第 9 条）。
+ *
  * 规则（契约）：
  * - 答对：柔和绿反馈，约 1.4s 自动下一词，也可点「继续」
  * - 答错：柔和红，不显示正确答案，允许继续选；同词只提交一次首答
@@ -113,10 +115,17 @@ async function load() {
   await app.boot()
   const db = app.db.value
   if (!db) return
+  const kind = (route.query.kind as 'new' | 'review' | 'drill') || 'new'
+  // drill 可带指定词表（结果页「重新练习本次全部单词」「专项复习薄弱词」）
+  const eids =
+    kind === 'drill' && route.query.eids
+      ? String(route.query.eids).split(',').filter(Boolean)
+      : undefined
   await session.open(db, {
     packId: packId.value,
-    kind: (route.query.kind as 'new' | 'review' | 'drill') || 'new',
+    kind,
     ...(route.query.part ? { partId: String(route.query.part) } : {}),
+    ...(eids && eids.length > 0 ? { eids } : {}),
   })
   gates.value = await getGateConfig(db, packId.value)
 }
@@ -236,14 +245,21 @@ onMounted(load)
 </script>
 
 <template>
-  <div class="page">
-    <p v-if="session.loading.value" class="hint">正在准备本轮单词…</p>
-    <p v-else-if="session.error.value" class="hint hint--bad">{{ session.error.value }}</p>
+  <section class="screen">
+    <div v-if="session.loading.value" class="empty">
+      <p class="empty__title">正在准备本轮单词…</p>
+    </div>
+
+    <div v-else-if="session.error.value" class="empty">
+      <p class="empty__title">这一轮没能加载</p>
+      <p class="meta">{{ session.error.value }}</p>
+      <UButton color="primary" variant="solid" label="返回" @click="exit" />
+    </div>
 
     <div v-else-if="!session.total.value" class="empty">
       <img class="empty__art" src="/assets/generated/emptyshelf-96@2x.webp" alt="" />
       <p class="empty__title">今日新词已完成</p>
-      <p class="empty__text">还有到期的词可以复习。</p>
+      <p class="meta">还有到期的词可以复习。</p>
       <UButton color="primary" variant="solid" label="返回" @click="exit" />
     </div>
 
@@ -263,23 +279,23 @@ onMounted(load)
       @right="cycleVariant"
     >
       <!-- 题干卡（原型 .card--stem） -->
-      <section class="stem-card">
-        <div class="stem-card__top">
-          <span class="chip chip--plain">{{ VARIANT_LABEL[variant] }}</span>
+      <section class="card card--stem card--stem-photo">
+        <div class="row row--between">
+          <span class="chip">{{ VARIANT_LABEL[variant] }}</span>
           <UButton
             v-if="variant !== 'listening'"
             color="neutral"
             variant="ghost"
             square
             size="sm"
-            :icon="audioState === 'playing' ? 'i-ph-speaker-high' : 'i-ph-speaker-high'"
+            icon="i-ph-speaker-high"
             aria-label="播放发音"
             @click="playAudio"
           />
         </div>
 
         <!-- 听音变体不显示词形 -->
-        <div v-if="variant === 'listening'" class="stem-card__body">
+        <div v-if="variant === 'listening'" class="stack stack--sm center">
           <UButton
             color="primary"
             variant="soft"
@@ -291,24 +307,24 @@ onMounted(load)
           <p class="stem__ph">听发音，选出正确的意思</p>
         </div>
 
-        <div v-else-if="variant === 'zh2en'" class="stem-card__body">
+        <div v-else-if="variant === 'zh2en'" class="stem">
           <p class="stem__zh">{{ entry?.zh }}</p>
         </div>
 
-        <div v-else class="stem-card__body">
+        <div v-else class="stem">
           <p class="stem__word">{{ entry?.w }}</p>
           <p v-if="entry?.ph" class="stem__ph">{{ entry.ph }}</p>
         </div>
 
-        <img class="ill-stem" src="/assets/generated/flashcards-52@2x.webp" alt="" />
+        <img class="ill ill--stem" src="/assets/generated/flashcards-52@2x.webp" alt="" />
       </section>
 
-      <p v-if="degraded" class="banner banner--warn">
+      <div v-if="degraded" class="banner banner--warn">
         <UIcon name="i-ph-info" />
-        发音暂时放不出来，先按拼写选。
-      </p>
+        <span>发音暂时放不出来，先按拼写选。</span>
+      </div>
 
-      <!-- 选项（原型 .opt） -->
+      <!-- 选项（原型 .opts / .opt / .opt__key） -->
       <div class="opts">
         <button
           v-for="(opt, i) in options"
@@ -323,231 +339,19 @@ onMounted(load)
           @click="pick(opt)"
         >
           <span class="opt__key">{{ 'ABCD'[i] }}</span>
-          <span class="opt__text">{{ opt }}</span>
+          <span class="grow">{{ opt }}</span>
         </button>
       </div>
 
-      <!-- 反馈（原型 .banner--ok / 错误提示） -->
-      <p v-if="feedback === 'ok'" class="banner banner--ok">
+      <!-- 反馈（原型 .banner--ok / .banner--error） -->
+      <div v-if="feedback === 'ok'" class="banner banner--ok">
         <UIcon name="i-ph-check-circle-fill" />
-        答对了，继续下一个。
-      </p>
-      <p v-else-if="feedback === 'bad'" class="banner banner--bad">
+        <span>答对了，继续下一个。</span>
+      </div>
+      <div v-else-if="feedback === 'bad'" class="banner banner--error">
         <UIcon name="i-ph-x-circle-fill" />
-        答错了，再试一次。
-      </p>
+        <span>答错了，再试一次。</span>
+      </div>
     </LearnShell>
-  </div>
+  </section>
 </template>
-
-<style scoped>
-.page {
-  display: flex;
-  flex-direction: column;
-  flex: 1 1 auto;
-  min-height: 0;
-}
-
-.hint {
-  margin: 0;
-  padding: var(--space-6) var(--page-pad);
-  text-align: center;
-  font-size: var(--fs-meta);
-  color: var(--color-text-subtle);
-}
-
-.hint--bad {
-  color: var(--color-accent-amber);
-}
-
-.empty {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: var(--space-2);
-  flex: 1 1 auto;
-  padding: var(--space-6) var(--page-pad);
-  text-align: center;
-}
-
-.empty__art {
-  width: var(--ill-empty);
-  height: var(--ill-empty);
-  object-fit: contain;
-}
-
-.empty__title {
-  margin: 0;
-  font-size: var(--fs-strong);
-  font-weight: var(--fw-bold);
-  color: var(--color-text);
-}
-
-.empty__text {
-  margin: 0;
-  font-size: var(--fs-meta);
-  color: var(--color-text-subtle);
-}
-
-/* 题干卡（原型 .card--stem） */
-.stem-card {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-2);
-  padding: var(--space-4);
-  border: 1px solid var(--color-accent-mint-border);
-  border-radius: var(--radius-card);
-  background: linear-gradient(180deg, var(--color-surface) 0%, var(--color-accent-mint-container) 100%);
-}
-
-.stem-card__top {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--space-2);
-}
-
-.chip--plain {
-  padding: 3px var(--space-2);
-  border-radius: var(--radius-pill);
-  background: var(--color-surface-muted);
-  color: var(--color-text-muted);
-  font-size: var(--fs-meta);
-  font-weight: var(--fw-semibold);
-}
-
-.stem-card__body {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-2);
-  align-items: flex-start;
-}
-
-.stem__word {
-  margin: 0;
-  font-size: var(--fs-word);
-  font-weight: var(--fw-bold);
-  line-height: 1.08;
-  letter-spacing: -0.03em;
-  color: var(--color-text);
-  word-break: break-word;
-}
-
-.stem__zh {
-  margin: 0;
-  font-size: var(--fs-h1);
-  font-weight: var(--fw-bold);
-  color: var(--color-text);
-}
-
-.stem__ph {
-  margin: 0;
-  font-size: var(--fs-lead);
-  color: var(--color-text-subtle);
-  letter-spacing: 0.01em;
-}
-
-.ill-stem {
-  width: var(--ill-stem-w);
-  height: var(--ill-stem-h);
-  margin: 2px auto 0;
-  border-radius: var(--radius-ctl);
-  object-fit: cover;
-  background: var(--color-accent-mint-container);
-}
-
-/* 选项（原型 .opt） */
-.opts {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-2);
-}
-
-.opt {
-  display: flex;
-  align-items: center;
-  gap: var(--space-3);
-  min-height: var(--tap-opt);
-  padding: 10px 14px;
-  border: 1px solid var(--color-line-strong);
-  border-radius: var(--radius-row);
-  background: var(--color-surface);
-  font-size: var(--fs-strong);
-  font-weight: var(--fw-semibold);
-  color: var(--color-text);
-  text-align: left;
-  cursor: pointer;
-  transition: background var(--dur-fast) var(--ease-out), border-color var(--dur-fast) var(--ease-out);
-}
-
-.opt:disabled {
-  cursor: default;
-}
-
-.opt__key {
-  display: grid;
-  place-items: center;
-  width: 26px;
-  height: 26px;
-  border-radius: 8px;
-  background: var(--color-surface-muted);
-  color: var(--color-primary);
-  font-size: var(--fs-meta);
-  font-weight: var(--fw-bold);
-  flex: 0 0 auto;
-}
-
-.opt__text {
-  flex: 1;
-  min-width: 0;
-  word-break: break-word;
-}
-
-.opt.is-correct {
-  background: var(--color-accent-mint-container);
-  border-color: var(--color-primary-container);
-  color: var(--color-primary-deep);
-}
-
-.opt.is-wrong {
-  background: var(--color-state-danger-container);
-  border-color: var(--color-state-danger-border);
-  color: var(--color-on-danger);
-}
-
-.opt.is-wrong .opt__key {
-  background: var(--color-state-danger-border);
-  color: var(--color-on-danger);
-}
-
-/* 反馈条（原型 .banner） */
-.banner {
-  display: flex;
-  align-items: center;
-  gap: var(--space-2);
-  margin: 0;
-  padding: 13px 14px;
-  border-radius: var(--radius-row);
-  font-size: var(--fs-body);
-  font-weight: var(--fw-semibold);
-  background: var(--color-surface-muted);
-  color: var(--color-primary-deep);
-}
-
-.banner--ok {
-  background: var(--color-accent-mint-container);
-  color: var(--color-primary-deep);
-}
-
-.banner--bad {
-  background: var(--color-state-danger-container);
-  color: var(--color-on-danger);
-}
-
-.banner--warn {
-  background: var(--color-accent-amber-container);
-  color: var(--color-accent-amber);
-}
-</style>

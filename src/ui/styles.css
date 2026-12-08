@@ -1,6 +1,7 @@
 @import 'tailwindcss';
 @import '@nuxt/ui';
 @import './tokens.css';
+@import './components.css';
 
 /* ============================================================
    Tailwind v4 主题桥接（spec 14 §7）

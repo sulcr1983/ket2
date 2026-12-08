@@ -1,21 +1,16 @@
 <script setup lang="ts">
 /**
- * 结果页（spec 12 §4.11 / spec 14 §4.2 / 契约 §5.3 §9.2 §11.3）
+ * 结果页（原型 jade-v3.html `data-screen="result"` / spec 12 §4.11 / spec 14 §4.2 / 契约 §5.3 §9.2 §11.3）
  *
- * 数据来源：四关收尾时 `useLearningSession.finish()` 产出的 `SessionOutcome`，
- * 通过路由 `state` 传入（hash 路由下 query 只适合标量）。
+ * 结构与类名**直接采用原型**（screen / lightbar / content--split / col-a / col-b /
+ * card--center / ill--result / stars / result-stats / weak-row / checkbox / chip），
+ * 页面不写任何 scoped 样式、不写死色值/字号/间距（spec 14 §8.2）。
  *
- * 职责边界（契约 §11.3）：
- * - 展示：完成数 / 正确率 / 跳过数 / 真实用时 / 薄弱词（跳过词不进薄弱词）
- * - 结算：仅 new|review 调 settleSession；drill/browse 不结算、不弹奖励
- * - 不自己算正确率（summary 已由 core/result 算好）
- *
- * 硬规则：跳过词不在薄弱词列表；用时用真实测量值；无数据时不假装有数据。
+ * 数据来源：四关收尾时 `useLearningSession.finish()` 产出的 `SessionOutcome`。
+ * 结算：仅 new|review 调 settleSession；drill/browse 不结算、不弹奖励。
  */
 import { computed, onMounted, ref } from 'vue'
 import { useRouter } from 'vue-router'
-import AppBar from '@/ui/components/AppBar.vue'
-import AppStateView from '@/ui/components/AppStateView.vue'
 import { useApp } from '@/ui/composables/useApp'
 import { useLastOutcome, setLastReward, type SessionOutcome } from '@/ui/composables/useLearningSession'
 import { settleSession } from '@/services/pet/settle'
@@ -29,12 +24,13 @@ const outcome = ref<SessionOutcome>()
 const loading = ref(true)
 const error = ref('')
 
-/** 结算结果（drill/browse 为 undefined，不展示奖励入口） */
+/** 结算结果（drill/browse 为 undefined） */
 const settle = ref<Awaited<ReturnType<typeof settleSession>>>()
-/** 薄弱词词形（eid → 单词），失败就只显示词数 */
+/** 薄弱词（eid → 词形；取不到就只显示薄弱度） */
 const weakWords = ref<Array<{ eid: string; score: number; word?: string }>>([])
+/** 可取消部分：默认全选（spec 12 §4.11「专项复习薄弱词（可取消部分）」） */
+const selected = ref<Set<string>>(new Set())
 
-/** 会话结束由四关写入单例；刷新页面则单例丢失，显示显式空态而不是崩溃 */
 onMounted(async () => {
   try {
     const raw: SessionOutcome | undefined = last.outcome.value
@@ -46,7 +42,6 @@ onMounted(async () => {
 
     const db = app.db.value
     if (db && (raw.kind === 'new' || raw.kind === 'review')) {
-      const deviceId = app.deviceId.value
       settle.value = await settleSession(db, {
         kind: raw.kind,
         summary: {
@@ -54,8 +49,8 @@ onMounted(async () => {
           accuracy: raw.summary.accuracy,
           durationMs: raw.summary.durationMs,
         },
-        opId: `op_${deviceId}_${Date.now()}_${Math.random().toString(36).slice(2, 8)}`,
-        deviceId,
+        opId: `op_${app.deviceId.value}_${Date.now()}_${Math.random().toString(36).slice(2, 8)}`,
+        deviceId: app.deviceId.value,
       })
     }
 
@@ -66,6 +61,7 @@ onMounted(async () => {
         return entry?.w ? { ...w, word: entry.w } : { ...w }
       }),
     )
+    selected.value = new Set(weakWords.value.map((w) => w.eid))
   } catch (e) {
     error.value = e instanceof Error ? e.message : String(e)
   } finally {
@@ -73,6 +69,7 @@ onMounted(async () => {
   }
 })
 
+const stars = computed(() => Math.max(0, Math.min(3, settle.value?.stars ?? 0)))
 const isNewKind = computed(() => outcome.value?.kind === 'new')
 
 const accuracyText = computed(() => {
@@ -81,23 +78,39 @@ const accuracyText = computed(() => {
   return `${Math.round(s.accuracy * 100)}%`
 })
 
-/** 真实用时：不足 60 秒显示秒，否则「分秒」 */
+/** 真实用时：不足 60 秒显示秒，否则「分:秒」 */
 const durationText = computed(() => {
   const ms = outcome.value?.summary.durationMs ?? 0
   const totalSec = Math.max(0, Math.round(ms / 1000))
   if (totalSec < 60) return `${totalSec} 秒`
   const m = Math.floor(totalSec / 60)
   const s = totalSec % 60
-  return s > 0 ? `${m} 分 ${s} 秒` : `${m} 分钟`
+  return `${m}:${String(s).padStart(2, '0')}`
 })
 
-const canShowReward = computed(() => Boolean(settle.value?.settled))
+const titleText = computed(() => {
+  const n = outcome.value?.summary.completed ?? 0
+  return isNewKind.value ? `今天这 ${n} 个词走完啦` : `这次复习了 ${n} 个词`
+})
+
+const subText = computed(() => {
+  if (weakWords.value.length > 0) return '做得很稳，下面几个词可以再练一次。'
+  return '全部答对，继续保持。'
+})
+
+const selectedCount = computed(() => selected.value.size)
+
+function toggle(eid: string): void {
+  const next = new Set(selected.value)
+  if (next.has(eid)) next.delete(eid)
+  else next.add(eid)
+  selected.value = next
+}
 
 function goReward(): void {
   const s = settle.value
   const o = outcome.value
   if (!s?.settled || !o) return
-  // 奖励页只读展示，不再二次结算（契约 §9.2 幂等，但语义上应只结算一次）
   setLastReward({
     kind: o.kind,
     stars: s.stars,
@@ -105,6 +118,8 @@ function goReward(): void {
     dayStreak: s.dayStreak ?? 0,
     accuracy: o.summary.accuracy,
     completed: o.summary.completed,
+    skipped: o.summary.skipped,
+    durationMs: o.summary.durationMs,
     partCompleted: Boolean(o.partCompleted),
     packId: o.packId,
     ...(o.partId ? { partId: o.partId } : {}),
@@ -112,264 +127,155 @@ function goReward(): void {
   router.replace({ name: 'reward' })
 }
 
-function backToWords(): void {
-  router.replace({ name: 'words' })
-}
-
-/** 薄弱词专项重练（drill 不评 FSRS，契约 §11.3） */
-function drillWeak(): void {
+function drillAll(): void {
   const o = outcome.value
-  if (!o || weakWords.value.length === 0) return
+  if (!o) return
   router.replace({
     name: 'quiz',
     params: { packId: o.packId },
-    query: { kind: 'drill', eids: weakWords.value.map((w) => w.eid).join(',') },
+    query: { kind: 'drill', eids: o.eids.join(',') },
   })
+}
+
+function drillWeak(): void {
+  const o = outcome.value
+  if (!o || selectedCount.value === 0) return
+  router.replace({
+    name: 'quiz',
+    params: { packId: o.packId },
+    query: { kind: 'drill', eids: [...selected.value].join(',') },
+  })
+}
+
+function backToPack(): void {
+  const o = outcome.value
+  if (!o) {
+    router.replace({ name: 'words' })
+    return
+  }
+  router.replace({ name: 'pack', params: { packId: o.packId } })
+}
+
+function backToWords(): void {
+  router.replace({ name: 'words' })
 }
 </script>
 
 <template>
-  <div class="page">
-    <AppBar :back="true" title="学习结果" />
+  <section class="screen">
+    <div class="lightbar">
+      <div class="topbar">
+        <button class="iconbtn iconbtn--plain" type="button" aria-label="返回" @click="backToWords">
+          <UIcon name="i-ph-caret-right" class="rotate-180" />
+        </button>
+        <div class="topbar__title">本轮完成</div>
+      </div>
+    </div>
 
-    <div class="page__body">
-      <AppStateView
-        v-if="loading"
-        tone="loading"
-        title="正在汇总"
-        text="马上就好"
-      />
+    <div class="content content--split">
+      <div v-if="loading" class="col-a">
+        <section class="card card--center">
+          <p class="muted">正在汇总…</p>
+        </section>
+      </div>
 
-      <AppStateView
-        v-else-if="error"
-        tone="error"
-        title="结果暂时打不开"
-        :text="error"
-        action-label="回到背单词"
-        @action="backToWords"
-      />
+      <div v-else-if="error" class="col-a">
+        <section class="card card--center">
+          <h2 class="card__title">结果暂时打不开</h2>
+          <p class="muted">{{ error }}</p>
+          <button class="btn btn--primary btn--block" type="button" @click="backToWords">
+            回到背单词
+          </button>
+        </section>
+      </div>
 
-      <AppStateView
-        v-else-if="!outcome"
-        tone="empty"
-        title="没有找到本次结果"
-        text="结果只在学习结束时显示，关闭后不提供重看入口。"
-        action-label="回到背单词"
-        @action="backToWords"
-      />
+      <div v-else-if="!outcome" class="col-a">
+        <section class="card card--center">
+          <h2 class="card__title">没有找到本次结果</h2>
+          <p class="muted">结果只在学习结束时显示，关闭后不提供重看入口。</p>
+          <button class="btn btn--primary btn--block" type="button" @click="backToWords">
+            回到背单词
+          </button>
+        </section>
+      </div>
 
       <template v-else>
-        <section class="card" aria-labelledby="result-title">
-          <h1 id="result-title" class="card__title">本次学习完成</h1>
-          <p class="card__sub">
-            {{ isNewKind ? '新词学习' : outcome.kind === 'review' ? '复习' : '专项重练' }}
-          </p>
-
-          <div class="tiles">
-            <div class="tile tile--mint">
-              <span class="tile__value">{{ outcome.summary.completed }}</span>
-              <span class="tile__label">完成</span>
+        <div class="col-a">
+          <section class="card card--center">
+            <img class="ill ill--result" src="/assets/generated/medal@2x.webp" alt="" />
+            <div v-if="stars > 0" class="stars" aria-hidden="true">
+              <UIcon v-for="n in stars" :key="n" name="i-ph-star-fill" />
             </div>
-            <div class="tile tile--sky">
-              <span class="tile__value">{{ accuracyText }}</span>
-              <span class="tile__label">正确率</span>
-            </div>
-            <div class="tile tile--amber">
-              <span class="tile__value">{{ outcome.summary.skipped }}</span>
-              <span class="tile__label">跳过</span>
-            </div>
-            <div class="tile tile--violet">
-              <span class="tile__value">{{ durationText }}</span>
-              <span class="tile__label">用时</span>
-            </div>
-          </div>
-        </section>
+            <h2 class="card__title">{{ titleText }}</h2>
+            <p class="muted">{{ subText }}</p>
 
-        <section v-if="isNewKind && weakWords.length > 0" class="card">
-          <h2 class="card__heading">本次薄弱词</h2>
-          <p class="card__note">跳过的单词不在这里，它们已加入错词本。</p>
-          <ul class="weak">
-            <li v-for="w in weakWords" :key="w.eid" class="weak__item">
-              {{ w.word ?? w.eid }}
-            </li>
-          </ul>
-        </section>
+            <div class="result-stats">
+              <div class="stat stat--mint">
+                <div class="stat__value">{{ outcome.summary.completed }}</div>
+                <div class="stat__label">完成</div>
+              </div>
+              <div class="stat stat--sky">
+                <div class="stat__value">{{ accuracyText }}</div>
+                <div class="stat__label">正确率</div>
+              </div>
+              <div class="stat stat--amber">
+                <div class="stat__value">{{ outcome.summary.skipped }}</div>
+                <div class="stat__label">跳过</div>
+              </div>
+              <div class="stat stat--violet">
+                <div class="stat__value">{{ durationText }}</div>
+                <div class="stat__label">用时</div>
+              </div>
+            </div>
+          </section>
+        </div>
 
-        <section v-if="isNewKind && weakWords.length > 0" class="card">
-          <h2 class="card__heading">想再练一练？</h2>
-          <button class="btn btn--ghost" type="button" @click="drillWeak">
-            专项复习本次薄弱词（{{ weakWords.length }} 个）
-          </button>
-          <p class="card__note">专项复习不会改变复习计划。</p>
-        </section>
+        <div class="col-b">
+          <template v-if="isNewKind && weakWords.length > 0">
+            <p class="section-title">本次薄弱词</p>
+            <p class="meta">跳过的词不进这里，它们在错题本。</p>
+            <section class="card list">
+              <div v-for="w in weakWords" :key="w.eid" class="weak-row">
+                <button
+                  class="checkbox"
+                  :class="{ 'is-on': selected.has(w.eid) }"
+                  type="button"
+                  :aria-label="`选择 ${w.word ?? w.eid}`"
+                  @click="toggle(w.eid)"
+                />
+                <span class="grow">
+                  <b>{{ w.word ?? w.eid }}</b>
+                  <span class="list__sub">薄弱度 {{ w.score }}</span>
+                </span>
+                <span class="chip chip--amber">再练一次</span>
+              </div>
+            </section>
+          </template>
 
-        <div class="actions">
           <button
-            v-if="canShowReward"
-            class="btn btn--primary"
+            v-if="settle?.settled"
+            class="btn btn--primary btn--block"
             type="button"
             @click="goReward"
           >
-            领取奖励
+            查看收获
           </button>
-          <button class="btn" :class="canShowReward ? 'btn--ghost' : 'btn--primary'" type="button" @click="backToWords">
-            回到背单词
+          <button class="btn btn--secondary btn--block" type="button" @click="drillAll">
+            重新练习本次全部单词
+          </button>
+          <button
+            v-if="isNewKind && selectedCount > 0"
+            class="btn btn--secondary btn--block"
+            type="button"
+            @click="drillWeak"
+          >
+            专项复习薄弱词（{{ selectedCount }}）
+          </button>
+          <button class="btn btn--ghost btn--block" type="button" @click="backToPack">
+            返回内容包
           </button>
         </div>
       </template>
     </div>
-  </div>
+  </section>
 </template>
-
-<style scoped>
-.page {
-  display: flex;
-  flex-direction: column;
-  flex: 1 1 auto;
-  min-height: 0;
-}
-
-.page__body {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-3);
-  flex: 1 1 auto;
-  padding: var(--space-4) var(--page-pad);
-}
-
-.card {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-2);
-  padding: var(--space-4);
-  border: 1px solid var(--color-line);
-  border-radius: var(--radius-card);
-  background: var(--color-surface);
-}
-
-.card__title {
-  margin: 0;
-  font-size: var(--fs-title);
-  font-weight: var(--fw-bold);
-  color: var(--color-text);
-}
-
-.card__sub {
-  margin: 0;
-  font-size: var(--fs-meta);
-  color: var(--color-text-subtle);
-}
-
-.card__heading {
-  margin: 0;
-  font-size: var(--fs-strong);
-  font-weight: var(--fw-bold);
-  color: var(--color-text);
-}
-
-.card__note {
-  margin: 0;
-  font-size: var(--fs-meta);
-  color: var(--color-text-subtle);
-  line-height: 1.6;
-}
-
-.tiles {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: var(--space-2);
-  margin-top: var(--space-2);
-}
-
-.tile {
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-  padding: var(--space-3);
-  border: 1px solid transparent;
-  border-radius: var(--radius-row);
-}
-
-.tile__value {
-  font-size: var(--fs-title);
-  font-weight: var(--fw-bold);
-  color: var(--color-text);
-}
-
-.tile__label {
-  font-size: var(--fs-meta);
-  color: var(--color-text-subtle);
-}
-
-.tile--mint {
-  background: var(--color-accent-mint-container);
-  border-color: var(--color-accent-mint-border);
-}
-
-.tile--sky {
-  background: var(--color-accent-sky-container);
-  border-color: var(--color-accent-sky-border);
-}
-
-.tile--amber {
-  background: var(--color-accent-amber-container);
-  border-color: var(--color-accent-amber-border);
-}
-
-.tile--violet {
-  background: var(--color-accent-violet-container);
-  border-color: var(--color-accent-violet-border);
-}
-
-.weak {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-2);
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.weak__item {
-  padding: var(--space-1) var(--space-3);
-  border-radius: var(--radius-pill);
-  background: var(--color-accent-amber-container);
-  color: var(--color-text);
-  font-size: var(--fs-meta);
-  font-weight: var(--fw-bold);
-}
-
-.actions {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-2);
-  margin-top: auto;
-  padding-top: var(--space-3);
-}
-
-.btn {
-  min-height: var(--tap-min);
-  padding: 0 var(--space-4);
-  border: 1px solid var(--color-line);
-  border-radius: var(--radius-pill);
-  background: var(--color-surface);
-  color: var(--color-text);
-  font-size: var(--fs-body);
-  font-weight: var(--fw-bold);
-  cursor: pointer;
-}
-
-.btn--primary {
-  border-color: transparent;
-  background: var(--color-primary);
-  color: var(--color-on-primary);
-}
-
-.btn--ghost {
-  background: transparent;
-}
-
-.btn:active {
-  transform: scale(0.98);
-}
-</style>

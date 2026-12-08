@@ -1,0 +1,3467 @@
+/* ============================================================
+   小S英语 V3 · 墨玉方向（业务 UI 样式）
+   规格依据：docs/spec/12-前端UI设计.md + docs/spec/14-UI设计规范.md
+   约束：只允许引用语义令牌，禁止硬编码 hex / 裸 px 尺寸
+   外壳样式见 proto-shell.css（G1 拆分）
+   ============================================================ */
+
+/* ---------- 应用令牌（标准 / 大字体两档） ---------- */
+.app {
+  position: relative;
+  width: 100%;
+  /* 确定高度：容器查询（container-type: size）与 orientation 判定都依赖它 */
+  height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: var(--color-bg);
+  color: var(--color-text);
+  font-size: var(--fs-body);
+  line-height: 1.55;
+  /* 三档响应式的查询锚点（spec 14 §6：断点一律用容器查询） */
+  container-type: size;
+  container-name: app;
+}
+
+
+
+.app h1,
+.app h2,
+.app h3,
+.app p {
+  margin: 0;
+}
+
+/* ---------- 页面骨架 ---------- */
+/* 页面根容器（原型 .screen 的布局部分；演示用的 display:none / .is-on 不搬） */
+.screen {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+  min-height: 0;
+  height: 100%;
+}
+
+.hero {
+  position: relative;
+  flex: 0 0 auto;
+  padding: 14px var(--page-pad) 56px;
+  color: var(--color-on-primary);
+  background:
+    radial-gradient(120% 90% at 88% 0%, rgba(167, 227, 198, 0.16) 0%, rgba(167, 227, 198, 0) 60%),
+    linear-gradient(158deg, var(--color-primary) 0%, var(--c-brand-500) 100%);
+  border-radius: 0 0 30px 30px;
+  overflow: hidden;
+}
+
+.hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(circle at 1px 1px, rgba(167, 227, 198, 0.22) 1px, transparent 0);
+  background-size: 22px 22px;
+  opacity: 0.35;
+  pointer-events: none;
+}
+
+.hero > * {
+  position: relative;
+  z-index: var(--z-content);
+}
+
+.hero--plain {
+  padding-bottom: 40px;
+}
+
+.topbar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: var(--topbar-h);
+}
+
+.topbar__title {
+  flex: 1;
+  min-width: 0;
+  font-size: var(--fs-h2);
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.topbar__sub {
+  display: block;
+  font-size: var(--fs-meta);
+  font-weight: 500;
+  opacity: 0.72;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.iconbtn {
+  width: var(--icon-btn);
+  height: var(--icon-btn);
+  border-radius: var(--radius-pill);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  background: var(--color-on-dark-faint);
+  color: inherit;
+}
+
+.iconbtn--plain {
+  background: var(--color-surface);
+  color: var(--color-text);
+  border: 1px solid var(--color-line);
+}
+
+.hero__eyebrow {
+  margin-top: 18px;
+  font-size: var(--fs-meta);
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: var(--color-primary-container);
+}
+
+.hero__headline {
+  margin-top: 6px;
+  font-size: var(--fs-h1);
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+}
+
+.hero__meta {
+  margin-top: 8px;
+  font-size: var(--fs-body);
+  color: var(--color-on-dark-base);
+}
+
+.content {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  /* 顶栏与首个内容块之间必须留白；上浮内容自带负外边距，不重复加 */
+  padding: var(--space-4) var(--page-pad) 24px;
+}
+
+.content--float {
+  padding-top: 0;
+}
+
+.content--page {
+  padding: 0;
+  gap: 0;
+}
+
+.content__body {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 0 var(--page-pad) 24px;
+  margin-top: -34px;
+  position: relative;
+  z-index: var(--z-content);
+}
+
+.tabbar {
+  flex: 0 0 auto;
+  display: flex;
+  height: var(--tabbar-h);
+  background: var(--color-on-dark-strong);
+  backdrop-filter: blur(10px);
+  border-top: 1px solid var(--color-line);
+}
+
+.tab {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--color-text-subtle);
+}
+
+.tab.is-active {
+  color: var(--color-primary);
+}
+
+.tab.is-active .tab__dot {
+  opacity: 1;
+}
+
+.tab__dot {
+  width: 18px;
+  height: 3px;
+  border-radius: 2px;
+  background: var(--color-primary);
+  opacity: 0;
+}
+
+/* ---------- 卡片 ---------- */
+.card {
+  background: var(--color-surface);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-card);
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.card--float {
+  box-shadow: var(--shadow-float);
+}
+
+/* ---------- 色调卡片：一套参数化，替代 4 个重复变体（S6） ----------
+   原 card--tint / --sky / --violet / --amber 四段规则结构完全相同，
+   只是换颜色变量。收敛为 --card-tone-bg / --card-tone-border 两个自定义属性，
+   变体只负责赋值。新增色调只需加一行，不用复制整段规则。 */
+.card--tint,
+.card--sky,
+.card--violet,
+.card--amber {
+  background: var(--card-tone-bg, var(--color-accent-mint-container));
+  border-color: var(--card-tone-border, var(--color-accent-mint-border));
+  box-shadow: var(--shadow-none);
+}
+
+.card--tint {
+  --card-tone-bg: var(--color-accent-mint-container);
+  --card-tone-border: var(--color-accent-mint-border);
+}
+
+.card--sky {
+  --card-tone-bg: var(--color-accent-sky-container);
+  --card-tone-border: var(--color-accent-sky-border);
+}
+
+.card--violet {
+  --card-tone-bg: var(--color-accent-violet-container);
+  --card-tone-border: var(--color-accent-violet-border);
+}
+
+.card--amber {
+  --card-tone-bg: var(--color-accent-amber-container);
+  --card-tone-border: var(--color-accent-amber-border);
+}
+
+.card--row {
+  flex-direction: row;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 16px;
+  text-align: left;
+  width: 100%;
+}
+
+.card__title {
+  font-size: var(--fs-h2);
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.section-title {
+  font-size: var(--fs-h3);
+  font-weight: 600;
+  color: var(--color-text-muted);
+  margin: 4px 2px 0;
+}
+
+.muted {
+  font-size: var(--fs-body);
+  color: var(--color-text-muted);
+}
+
+.meta {
+  font-size: var(--fs-meta);
+  color: var(--color-text-subtle);
+}
+
+/* ---------- 按钮 ---------- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: var(--tap-btn);
+  padding: 0 20px;
+  border-radius: var(--radius-ctl);
+  font-size: var(--fs-strong);
+  font-weight: 700;
+  transition: transform 0.14s cubic-bezier(0.22, 0.61, 0.36, 1), background 0.14s ease;
+}
+
+.btn--block {
+  width: 100%;
+}
+
+.btn--primary {
+  background: var(--color-primary);
+  color: var(--color-on-primary);
+  box-shadow: inset 0 1px 0 var(--color-on-dark-faint), 0 12px 26px -16px rgba(13, 59, 46, 0.7);
+}
+
+.btn--primary:active {
+  transform: translateY(1px);
+  background: var(--color-primary-deep);
+}
+
+.btn--secondary {
+  background: var(--color-surface);
+  color: var(--color-primary);
+  border: 1px solid var(--color-line-strong);
+}
+
+.btn--ghost {
+  background: transparent;
+  color: var(--color-text-muted);
+  font-weight: 600;
+}
+
+.btn--danger {
+  background: var(--color-state-danger-container);
+  color: var(--color-on-danger);
+  border: 1px solid var(--color-state-danger-border);
+}
+
+.btn--sm {
+  min-height: var(--tap-min);
+  padding: 0 14px;
+  font-size: var(--fs-body);
+  border-radius: 12px;
+}
+
+.link {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-height: var(--tap-min);
+  font-size: var(--fs-body);
+  font-weight: 600;
+  color: var(--color-primary);
+}
+
+/* ---------- chip ---------- */
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 10px;
+  border-radius: var(--radius-pill);
+  font-size: var(--fs-meta);
+  font-weight: 600;
+  background: var(--color-surface-muted);
+  color: var(--color-accent-mint);
+  white-space: nowrap;
+}
+
+.chip--amber {
+  background: var(--color-accent-amber-container);
+  color: var(--color-accent-amber);
+}
+
+.chip--coral {
+  background: var(--color-state-danger-container);
+  color: var(--color-on-danger);
+}
+
+.chip--mint {
+  background: var(--color-accent-mint-border);
+  color: var(--color-primary-deep);
+}
+
+.chip--outline {
+  background: transparent;
+  border: 1px solid var(--color-line-strong);
+  color: var(--color-text-muted);
+}
+
+.chip--outline.is-on {
+  background: var(--color-primary);
+  border-color: var(--color-primary);
+  color: var(--color-on-primary);
+}
+
+/* ---------- 进度 ---------- */
+.progress {
+  display: block;
+  height: 8px;
+  border-radius: var(--radius-pill);
+  background: var(--color-surface-muted);
+  overflow: hidden;
+}
+
+.progress__fill {
+  display: block;
+  height: 100%;
+  width: var(--p, 40%);
+  border-radius: var(--radius-pill);
+  background: linear-gradient(90deg, var(--color-accent-mint), var(--color-primary));
+  transition: width 0.3s ease;
+}
+
+.ring {
+  position: relative;
+  width: 76px;
+  height: 76px;
+  flex: 0 0 auto;
+}
+
+.ring svg {
+  width: 100%;
+  height: 100%;
+  transform: rotate(-90deg);
+}
+
+.ring__track {
+  fill: none;
+  stroke: var(--color-surface-muted);
+  stroke-width: 7;
+}
+
+.ring__value {
+  fill: none;
+  stroke: var(--color-primary);
+  stroke-width: 7;
+  stroke-linecap: round;
+}
+
+.ring__label {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  font-size: var(--fs-meta);
+  font-weight: 700;
+  color: var(--color-primary);
+}
+
+/* ---------- 指标 ---------- */
+.stats {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.stat {
+  padding: 12px 14px;
+  border-radius: var(--radius-row);
+  background: var(--color-bg);
+}
+
+.stat__value {
+  font-size: var(--fs-num);
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+
+.stat__label {
+  margin-top: 2px;
+  font-size: var(--fs-meta);
+  color: var(--color-text-muted);
+}
+
+/* ---------- 列表 ---------- */
+.list {
+  display: flex;
+  flex-direction: column;
+}
+
+.list__item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  min-height: 58px;
+  padding: 12px 4px;
+  text-align: left;
+  font-size: var(--fs-body);
+}
+
+.list__item + .list__item {
+  border-top: 1px solid var(--color-line);
+}
+
+.list__sub {
+  display: block;
+  font-size: var(--fs-meta);
+  color: var(--color-text-subtle);
+}
+
+.grow {
+  flex: 1;
+  min-width: 0;
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.row--between {
+  justify-content: space-between;
+}
+
+/* ---------- 模块入口 ---------- */
+.entry__icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 14px;
+  display: grid;
+  place-items: center;
+  background: var(--color-surface-muted);
+  color: var(--color-primary);
+  flex: 0 0 auto;
+}
+
+.entry__name {
+  display: block;
+  font-size: var(--fs-strong);
+  font-weight: 700;
+}
+
+.entry__sub {
+  display: block;
+  font-size: var(--fs-meta);
+  color: var(--color-text-muted);
+}
+
+/* ---------- 宠物 ---------- */
+.pet__img {
+  width: 64px;
+  height: 64px;
+  object-fit: contain;
+  flex: 0 0 auto;
+}
+
+/* ---------- 学习壳 ---------- */
+.learnbar {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 14px;
+  min-height: 60px;
+  background: var(--color-surface);
+  border-bottom: 1px solid var(--color-line);
+}
+
+.learnbar__mid {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.learnbar__count {
+  font-size: var(--fs-meta);
+  font-weight: 600;
+  color: var(--color-text-muted);
+}
+
+.learn-main {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 18px var(--page-pad) 20px;
+}
+
+.learn__deco {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  width: 100%;
+  height: 180px;
+  pointer-events: none;
+  z-index: var(--z-deco);
+}
+
+.learn-wrap {
+  position: relative;
+  z-index: 1;
+}
+
+.learn-foot {
+  flex: 0 0 auto;
+  display: flex;
+  gap: 10px;
+  padding: 12px var(--page-pad) 18px;
+  background: var(--color-surface);
+  border-top: 1px solid var(--color-line);
+}
+
+.stem {
+  text-align: center;
+  padding: 8px 0 4px;
+}
+
+.stem__word {
+  font-size: var(--fs-word);
+  font-weight: 700;
+  line-height: 1.08;
+  letter-spacing: -0.03em;
+}
+
+.stem__ph {
+  margin-top: var(--space-2);
+  /* 音标用 --fs-lead(22px)：原 16px 与选项 17px 几乎同大，层级不清，
+     且单词 50px 之后直接跳到 16px 造成字阶断层（S5） */
+  font-size: var(--fs-lead);
+  font-weight: var(--fw-regular);
+  color: var(--color-text-subtle);
+  letter-spacing: 0.01em;
+}
+
+.stem__zh {
+  font-size: var(--fs-h1);
+  font-weight: 700;
+}
+
+.audio {
+  width: var(--tap-min);
+  height: var(--tap-min);
+  border-radius: var(--radius-pill);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--color-surface-muted);
+  color: var(--color-primary);
+}
+
+.audio--lg {
+  width: 88px;
+  height: 88px;
+  margin: 0 auto;
+}
+
+.audio.is-playing {
+  background: var(--color-primary);
+  color: var(--color-on-primary);
+}
+
+.opts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.opt {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: var(--tap-opt);
+  padding: 10px 14px;
+  border-radius: var(--radius-row);
+  background: var(--color-surface);
+  border: 1px solid var(--color-line-strong);
+  font-size: var(--fs-strong);
+  font-weight: 600;
+  text-align: left;
+  transition: transform 0.12s ease, border-color 0.12s ease, background 0.12s ease;
+}
+
+.opt:active {
+  transform: scale(0.985);
+}
+
+.opt__key {
+  width: 26px;
+  height: 26px;
+  border-radius: 8px;
+  display: grid;
+  place-items: center;
+  background: var(--color-surface-muted);
+  color: var(--color-accent-mint);
+  font-size: 13px;
+  font-weight: 700;
+  flex: 0 0 auto;
+}
+
+.opt.is-wrong {
+  background: var(--color-state-danger-container);
+  border-color: var(--color-state-danger-border);
+  color: var(--color-on-danger);
+}
+
+.opt.is-wrong .opt__key {
+  background: var(--color-danger-container-strong);
+  color: var(--color-on-danger);
+}
+
+.opt.is-correct {
+  background: var(--color-accent-mint-container);
+  border-color: var(--color-primary-container);
+  color: var(--color-primary-deep);
+}
+
+.opt.is-correct .opt__key {
+  background: var(--color-primary-container);
+  color: var(--color-primary-deep);
+}
+
+/* ---------- 反馈 / 提示 ---------- */
+.banner {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 13px 14px;
+  border-radius: var(--radius-row);
+  font-size: var(--fs-body);
+  font-weight: 600;
+  background: var(--color-surface-muted);
+  color: var(--color-primary-deep);
+}
+
+.banner--warn {
+  background: var(--color-accent-amber-container);
+  color: var(--color-accent-amber);
+}
+
+.banner--error {
+  background: var(--color-state-danger-container);
+  color: var(--color-on-danger);
+}
+
+.banner--ok {
+  background: var(--color-accent-mint-container);
+  color: var(--color-primary-deep);
+}
+
+.toast {
+  position: absolute;
+  left: 50%;
+  bottom: 96px;
+  transform: translate(-50%, 8px);
+  max-width: 86%;
+  padding: 11px 18px;
+  border-radius: var(--radius-pill);
+  background: var(--color-overlay-strong);
+  color: var(--color-on-primary);
+  font-size: var(--fs-body);
+  font-weight: 600;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+  z-index: var(--z-toast);
+}
+
+.toast.is-on {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+/* ---------- 表单 ---------- */
+.search {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: var(--tap-btn);
+  padding: 0 16px;
+  border-radius: var(--radius-ctl);
+  background: var(--color-surface);
+  border: 1px solid var(--color-line-strong);
+  color: var(--color-text-subtle);
+}
+
+.input {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  font: inherit;
+  color: var(--color-text);
+}
+
+.stepper {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px;
+  border-radius: var(--radius-pill);
+  background: var(--color-bg);
+}
+
+.stepper button {
+  width: 36px;
+  height: 36px;
+  border-radius: var(--radius-pill);
+  background: var(--color-surface);
+  border: 1px solid var(--color-line);
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--color-primary);
+}
+
+.stepper b {
+  min-width: 34px;
+  text-align: center;
+  font-size: var(--fs-strong);
+}
+
+.switch {
+  width: 52px;
+  height: 44px;
+  background: transparent;
+  position: relative;
+  flex: 0 0 auto;
+}
+
+.switch::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 7px;
+  height: 30px;
+  border-radius: var(--radius-pill);
+  background: var(--color-line-strong);
+  transition: background-color 0.18s ease;
+}
+
+.switch::after {
+  content: "";
+  position: absolute;
+  top: 10px;
+  left: 3px;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: var(--color-surface);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
+  transition: transform 0.18s ease;
+}
+
+.switch.is-on::before {
+  background: var(--color-primary);
+}
+
+.switch.is-on::after {
+  transform: translateX(22px);
+}
+
+.segmented {
+  display: inline-flex;
+  padding: 3px;
+  border-radius: var(--radius-pill);
+  background: var(--color-bg);
+}
+
+.segmented button {
+  padding: 8px 14px;
+  border-radius: var(--radius-pill);
+  font-size: var(--fs-body);
+  font-weight: 600;
+  color: var(--color-text-muted);
+}
+
+.segmented button.is-on {
+  background: var(--color-primary);
+  color: var(--color-on-primary);
+}
+
+/* ---------- 内容包 ---------- */
+.pack__cover {
+  width: 56px;
+  height: 56px;
+  border-radius: 16px;
+  display: grid;
+  place-items: center;
+  background: var(--color-surface-muted);
+  color: var(--color-primary);
+  flex: 0 0 auto;
+}
+
+.pack__name {
+  display: block;
+  font-size: var(--fs-strong);
+  font-weight: 700;
+}
+
+.pack__desc {
+  display: block;
+  font-size: var(--fs-meta);
+  color: var(--color-text-muted);
+}
+
+.card--current {
+  border-color: var(--color-primary);
+  box-shadow: var(--shadow-card), inset 0 0 0 1px var(--color-primary);
+}
+
+/* ---------- 结果页 ---------- */
+.result-stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.result-stats .stat {
+  text-align: center;
+  padding: 12px 6px;
+}
+
+.result-stats .stat__value {
+  font-size: var(--fs-h2);
+}
+
+/* ---------- 图标 ---------- */
+.ico {
+  display: block;
+}
+
+.hide {
+  display: none !important;
+}
+
+/* ---------- 插画 ---------- */
+.hero__body {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 4px;
+}
+
+.hero__text {
+  flex: 1;
+  min-width: 0;
+}
+
+.hero__art {
+  width: var(--ill-hero-w);
+  flex: 0 0 auto;
+  display: block;
+}
+
+.ill {
+  display: block;
+  object-fit: contain;
+  flex: 0 0 auto;
+}
+
+.ill--plan {
+  width: 64px;
+  height: 64px;
+}
+
+.ill--entry {
+  width: 108px;
+  height: 74px;
+  border-radius: 14px;
+  object-fit: cover;
+  background: var(--color-accent-mint-container);
+}
+
+.ill--cover {
+  width: 56px;
+  height: 56px;
+}
+
+.ill--mini {
+  width: 52px;
+  height: 52px;
+}
+
+.ill--banner {
+  width: 100%;
+  height: 92px;
+  object-fit: cover;
+  border-radius: 16px;
+  background: var(--color-accent-mint-container);
+}
+
+.ill--result {
+  width: 128px;
+  height: 128px;
+  margin: 0 auto;
+}
+
+.ill--stats {
+  width: var(--ill-stats-w);
+  height: var(--ill-stats-h);
+}
+
+.ill--scene {
+  width: 100%;
+  height: 104px;
+  object-fit: cover;
+  border-radius: 20px;
+}
+
+.card--stem {
+  position: relative;
+}
+
+.ill--stem {
+  width: 132px;
+  height: 90px;
+  margin: 2px auto 0;
+  border-radius: 14px;
+  object-fit: cover;
+  background: var(--color-accent-mint-container);
+}
+
+.card--tile {
+  align-items: center;
+  text-align: center;
+  gap: 8px;
+  padding: 16px 12px;
+}
+
+.card--center {
+  align-items: center;
+  text-align: center;
+}
+
+/* ---------- 色彩扩展：让每块内容有颜色，而不是满屏白 ---------- */
+
+
+.stat--mint {
+  background: var(--color-accent-mint-container);
+}
+
+.stat--mint .stat__value {
+  color: var(--color-primary);
+}
+
+.stat--amber {
+  background: var(--color-accent-amber-container);
+}
+
+.stat--amber .stat__value {
+  color: var(--color-accent-amber);
+}
+
+.stat--sky {
+  background: var(--color-accent-sky-container);
+}
+
+.stat--sky .stat__value {
+  color: var(--color-accent-sky);
+}
+
+.stat--violet {
+  background: var(--color-accent-violet-container);
+}
+
+.stat--violet .stat__value {
+  color: var(--color-accent-violet);
+}
+
+
+
+
+.card--stem {
+  background: linear-gradient(180deg, var(--color-surface) 0%, var(--color-accent-mint-container) 100%);
+  border-color: var(--color-accent-mint-border);
+}
+
+.tileicon {
+  width: 44px;
+  height: 44px;
+  border-radius: 14px;
+  display: grid;
+  place-items: center;
+  flex: 0 0 auto;
+}
+
+.tileicon--mint {
+  background: var(--color-accent-mint-border);
+  color: var(--color-primary);
+}
+
+.tileicon--sky {
+  background: var(--color-accent-sky-border);
+  color: var(--color-accent-sky);
+}
+
+.tileicon--amber {
+  background: var(--color-accent-amber-border);
+  color: var(--color-accent-amber);
+}
+
+.tileicon--violet {
+  background: var(--color-accent-violet-border);
+  color: var(--color-accent-violet);
+}
+
+.section-title::before {
+  content: "";
+  display: inline-block;
+  width: 4px;
+  height: 14px;
+  border-radius: 2px;
+  background: var(--color-primary);
+  margin-right: 8px;
+  vertical-align: -2px;
+}
+
+.stars {
+  display: flex;
+  gap: 4px;
+  justify-content: center;
+  color: var(--color-accent-gold);
+}
+
+.pack__cover {
+  width: 64px;
+  height: 64px;
+  border-radius: 16px;
+  object-fit: cover;
+  background: var(--color-accent-sky-container);
+  flex: 0 0 auto;
+}
+
+.hero__deco {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: var(--z-deco);
+}
+
+.pet-card {
+  background: linear-gradient(135deg, var(--color-accent-mint-border) 0%, var(--color-accent-mint-container) 55%, var(--color-surface) 100%);
+  border-color: var(--color-accent-mint-border);
+  box-shadow: var(--shadow-none);
+}
+
+/* ---------- 模块入口：锁定态（D-087） ---------- */
+.mods-locked {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.mod--locked {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 14px 8px 12px;
+  border-radius: var(--radius-row);
+  border: 1px dashed var(--color-line-strong);
+  background: var(--color-surface);
+  text-align: center;
+  user-select: none;
+}
+
+.mod--locked img {
+  width: var(--ill-lock);
+  height: var(--ill-lock);
+  object-fit: contain;
+  /* 锁定态不加 grayscale：新素材是透明底极简矢量风，灰度后只剩灰糊团，
+     失去可辨识度。改用降低不透明度表达"未开放"。 */
+  opacity: 0.5;
+}
+
+.mod--locked b {
+  font-size: var(--fs-meta);
+  font-weight: 600;
+  color: var(--color-text-muted);
+}
+
+.mod-lock {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  font-size: var(--fs-meta);
+  color: var(--color-text-subtle);
+}
+
+/* ---------- 内页浅色顶栏 ---------- */
+.lightbar {
+  flex: 0 0 auto;
+  background: var(--color-surface);
+  border-bottom: 1px solid var(--color-line);
+  padding: 8px var(--page-pad);
+}
+
+.lightbar .topbar {
+  min-height: 48px;
+}
+
+.hero__deco {
+  display: none;
+}
+
+/* ---------- hero 主视觉（生成图，右侧主体 + 左侧文字区） ---------- */
+.hero--img {
+  background-size: cover;
+  background-position: right center;
+  background-repeat: no-repeat;
+}
+
+.hero--home {
+  background-image:
+    linear-gradient(90deg, var(--color-overlay-strong) 0%, var(--color-overlay-medium) 45%, var(--color-overlay-subtle) 100%),
+    url("assets/gen/home.png");
+}
+
+.hero--words {
+  background-image:
+    linear-gradient(90deg, var(--color-overlay-strong) 0%, var(--color-overlay-medium) 45%, var(--color-overlay-subtle) 100%),
+    url("assets/gen/words.png");
+}
+
+.hero--store {
+  background-image:
+    linear-gradient(90deg, var(--color-overlay-strong) 0%, var(--color-overlay-medium) 45%, var(--color-overlay-subtle) 100%),
+    url("assets/gen/store.png");
+}
+
+.hero--reward {
+  background-image:
+    linear-gradient(90deg, var(--color-overlay-strong) 0%, var(--color-overlay-medium) 45%, var(--color-overlay-subtle) 100%),
+    url("assets/gen/reward.png");
+}
+
+.hero--stats {
+  background-image:
+    linear-gradient(90deg, var(--color-overlay-strong) 0%, var(--color-overlay-medium) 45%, var(--color-overlay-subtle) 100%),
+    url("assets/gen/stats.png");
+}
+
+.hero--settings {
+  background-image:
+    linear-gradient(90deg, var(--color-overlay-strong) 0%, var(--color-overlay-medium) 45%, var(--color-overlay-subtle) 100%),
+    url("assets/gen/settings.png");
+}
+
+/* 题干卡淡背景 */
+.card--stem-photo {
+  background-image:
+    linear-gradient(180deg, var(--color-on-dark-strong) 0%, var(--color-on-dark-base) 60%, var(--color-on-dark-soft) 100%),
+    url("assets/gen/study.png");
+  background-size: cover;
+  background-position: center;
+}
+
+/* 内容包封面 */
+.ill--packcover {
+  width: 96px;
+  height: 96px;
+  border-radius: var(--radius-row);
+  object-fit: cover;
+  flex: 0 0 auto;
+}
+
+/* ---------- 补充组件（全部引用令牌，无硬编码） ---------- */
+.col-a,
+.col-b {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-width: 0;
+}
+
+.states-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.stack {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.stack--sm {
+  gap: 8px;
+}
+
+.center {
+  text-align: center;
+}
+
+.scene {
+  width: 100%;
+  max-width: 200px;
+  aspect-ratio: 1;
+  object-fit: contain;
+  margin: 0 auto;
+  display: block;
+  border-radius: var(--radius-row);
+  background: var(--color-surface-muted);
+  padding: var(--space-2);
+}
+
+.ex__en {
+  margin: 0;
+  font-size: var(--fs-body);
+  font-weight: var(--fw-semibold);
+}
+
+.pet__img--lg {
+  width: 120px;
+  height: 120px;
+}
+
+.empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  padding: 20px 12px;
+  text-align: center;
+}
+
+.empty__art {
+  width: 96px;
+  height: 96px;
+  object-fit: contain;
+}
+
+.empty__title {
+  margin: 0;
+  font-size: var(--fs-strong);
+  font-weight: var(--fw-bold);
+}
+
+.skeleton {
+  height: 14px;
+  border-radius: var(--radius-ctl);
+  background: var(--color-surface-muted);
+  width: 100%;
+}
+
+.sheet {
+  position: absolute;
+  inset: 0;
+  display: none;
+  align-items: flex-end;
+  justify-content: center;
+  z-index: var(--z-sheet);
+  background: var(--color-overlay-subtle);
+}
+
+.sheet.is-on {
+  display: flex;
+}
+
+.sheet__panel {
+  width: 100%;
+  max-width: 440px;
+  padding: 20px 18px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  background: var(--color-surface);
+  border-radius: var(--radius-card) var(--radius-card) 0 0;
+  box-shadow: var(--shadow-float);
+}
+
+.mic {
+  width: 92px;
+  height: 92px;
+  border-radius: var(--radius-pill);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto;
+  background: var(--color-primary);
+  color: var(--color-on-primary);
+  box-shadow: var(--shadow-float);
+}
+
+.mic.is-recording {
+  background: var(--color-accent-amber);
+  color: var(--color-on-primary);
+}
+
+.mic__state {
+  margin: 0;
+  font-size: var(--fs-body);
+  color: var(--color-text-muted);
+  font-weight: var(--fw-semibold);
+}
+
+.wave {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  height: 36px;
+  color: var(--color-accent-amber);
+}
+
+.wave i {
+  display: block;
+  width: 5px;
+  border-radius: 3px;
+  background: currentColor;
+  height: var(--h, 30%);
+}
+
+.slot-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+}
+
+.slot {
+  width: 44px;
+  height: 52px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: var(--fs-h2);
+  font-weight: var(--fw-bold);
+  border-radius: var(--radius-ctl);
+  background: var(--color-surface-muted);
+  color: var(--color-text);
+}
+
+.slot.is-filled {
+  background: var(--color-primary-container);
+  color: var(--color-on-primary-container);
+}
+
+.slot.is-answer {
+  background: var(--color-state-warn-container);
+  color: var(--color-state-warn-on-container);
+}
+
+.tile {
+  width: 52px;
+  height: 56px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: var(--fs-h2);
+  font-weight: var(--fw-bold);
+  border-radius: var(--radius-ctl);
+  background: var(--color-surface);
+  border: var(--border-w) solid var(--color-line-strong);
+  color: var(--color-text);
+  box-shadow: var(--shadow-card);
+}
+
+.tile.is-used {
+  opacity: 0.3;
+  pointer-events: none;
+}
+
+.input--lg {
+  width: 100%;
+  min-height: var(--tap-opt);
+  padding: 0 16px;
+  border-radius: var(--radius-ctl);
+  background: var(--color-surface);
+  border: var(--border-w) solid var(--color-line-strong);
+  text-align: center;
+  font-size: var(--fs-h2);
+  font-weight: var(--fw-bold);
+  letter-spacing: 0.06em;
+  color: var(--color-text);
+}
+
+.part__theme {
+  display: block;
+  font-size: var(--fs-meta);
+  color: var(--color-text-muted);
+}
+
+.part__right {
+  align-items: flex-end;
+}
+
+.part__pct {
+  font-weight: var(--fw-bold);
+  color: var(--color-text-muted);
+}
+
+.details summary {
+  cursor: pointer;
+  font-weight: var(--fw-semibold);
+  min-height: var(--tap-min);
+  display: flex;
+  align-items: center;
+}
+
+.week {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 8px;
+}
+
+.week__day {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  font-size: var(--fs-meta);
+  color: var(--color-text-subtle);
+}
+
+.week__day i {
+  width: 100%;
+  aspect-ratio: 1;
+  border-radius: var(--radius-ctl);
+  background: var(--color-surface-muted);
+}
+
+.week__day.is-done i {
+  background: var(--color-primary);
+}
+
+/* ---------- 补齐：上浮内容、卡片插画、学习列 ---------- */
+.content--float {
+  margin-top: -34px;
+  position: relative;
+  z-index: var(--z-content);
+}
+
+.ill--card {
+  width: var(--ill-card);
+  height: var(--ill-card);
+}
+
+.learn-col {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-width: 0;
+}
+
+/* ---------- 重做素材：统一裁切与圆角 ---------- */
+.ill--card,
+.ill--mini,
+.ill--entry,
+.ill--stem,
+.ill--result,
+.pack__cover,
+.scene,
+.empty__art,
+.pet__img {
+  object-fit: cover;
+  border-radius: var(--radius-row);
+  background: var(--color-accent-mint-container);
+}
+
+.ill--card {
+  width: var(--ill-card);
+  height: var(--ill-card);
+}
+
+.ill--mini {
+  width: var(--ill-mini);
+  height: var(--ill-mini);
+  border-radius: var(--radius-ctl);
+}
+
+.ill--entry {
+  width: var(--ill-entry-w);
+  height: var(--ill-entry-h);
+}
+
+.ill--stem {
+  width: var(--ill-stem-w);
+  height: var(--ill-stem-h);
+}
+
+.ill--result {
+  width: var(--ill-result);
+  height: var(--ill-result);
+  border-radius: var(--radius-card);
+}
+
+.ill--banner {
+  object-fit: cover;
+  border-radius: var(--radius-row);
+}
+
+.pack__cover {
+  width: var(--ill-cover);
+  height: var(--ill-cover);
+}
+
+.scene {
+  width: 100%;
+  max-width: 200px;
+  height: var(--ill-scene-h);
+  padding: 0;
+}
+
+.empty__art {
+  width: 96px;
+  height: 96px;
+}
+
+.pet__img {
+  width: 64px;
+  height: 64px;
+}
+
+.pet__img--lg {
+  width: 120px;
+  height: 120px;
+  border-radius: var(--radius-card);
+}
+
+.mod--locked img {
+  width: var(--ill-lock);
+  height: var(--ill-lock);
+  /* contain 而非 cover：图标不能被裁掉边缘（cover 会把 44px 方图裁掉主体） */
+  object-fit: contain;
+  border-radius: var(--radius-ctl);
+  opacity: 0.5;
+}
+
+/* ---------- 修复：横屏才出现的侧栏与详情面板，默认必须隐藏 ---------- */
+.learn-rail {
+  display: none;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.col-b--detail {
+  display: none;
+}
+
+/* ---------- 修复：底部导航文字不得小于 --fs-meta ---------- */
+.tab {
+  font-size: var(--fs-meta);
+}
+
+/* ---------- 修复：触控目标 ≥ --tap-min ---------- */
+.stepper button {
+  width: var(--tap-min);
+  height: var(--tap-min);
+}
+
+.segmented button {
+  min-height: var(--tap-min);
+}
+
+/* 开关的 44px 命中区已由 .switch 自身高度提供，无需伪元素扩展 */
+
+/* ---------- 组合式横幅：按槽位尺寸设计，不裁切整图 ---------- */
+.card-banner {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  height: var(--ill-banner-h);
+  padding: 0 var(--space-5);
+  border-radius: var(--radius-row);
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 86% 46%, var(--color-on-dark-soft) 0, var(--color-on-dark-none) 58%),
+    linear-gradient(100deg, var(--color-accent-mint-container) 0%, var(--color-primary-container) 100%);
+}
+
+.card-banner__label {
+  font-size: var(--fs-strong);
+  font-weight: var(--fw-bold);
+  color: var(--color-on-primary-container);
+}
+
+.card-banner__art {
+  width: 68px;
+  height: 68px;
+  object-fit: contain;
+  flex: 0 0 auto;
+}
+
+/* ---------- 词汇表 / 错题本 ---------- */
+.fav {
+  color: var(--color-accent-gold);
+  display: inline-flex;
+  align-items: center;
+}
+
+#detailSheet .sheet__panel {
+  max-height: 82%;
+  overflow-y: auto;
+}
+
+/* ---------- Logo（spec 14 §3.13） ---------- */
+.logo {
+  width: 96px;
+  height: 96px;
+  border-radius: var(--radius-card);
+  object-fit: cover;
+  display: block;
+  margin: 0 auto;
+}
+
+/* ---------- 欢迎页 ---------- */
+.content--center {
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  gap: var(--space-4);
+}
+
+.welcome__title {
+  margin: 0;
+  font-size: var(--fs-h1);
+  font-weight: var(--fw-bold);
+  color: var(--color-text);
+}
+
+.welcome__points {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  font-size: var(--fs-body);
+  color: var(--color-text-muted);
+}
+
+/* ---------- 宠物呼吸动效：只在首页宠物区；奖励页不播放动画 ---------- */
+.pet-card .pet__img {
+  animation: pet-breathe 3.2s var(--ease-out) infinite;
+}
+
+@keyframes pet-breathe {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.04); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pet-card .pet__img {
+    animation: none;
+  }
+}
+
+/* ---------- 品牌栏（spec 14 §3.13） ---------- */
+.topbar--brand {
+  gap: var(--space-3);
+}
+
+.brand__logo {
+  width: 36px;
+  height: 36px;
+  border-radius: var(--radius-ctl);
+  object-fit: cover;
+  flex: 0 0 auto;
+}
+
+.brand__logo--lg {
+  width: 48px;
+  height: 48px;
+  border-radius: var(--radius-row);
+}
+
+/* ---------- hero 内的图标按钮：压在亮区主视觉上也要有足够对比度 ---------- */
+.hero .iconbtn {
+  background: var(--color-overlay-subtle);
+  backdrop-filter: blur(6px);
+}
+
+/* ---------- 品牌 logo：上传版已含字标，按比例显示 ---------- */
+.brand__logo {
+  width: 44px;
+  height: 44px;
+  border-radius: var(--radius-ctl);
+  object-fit: cover;
+}
+
+/* ---------- 平板：词汇表 / 错题本列表两列，避免整行拉满 ---------- */
+@container app (min-width: 700px) {
+  .list--grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0 var(--space-5);
+  }
+
+  .list--grid .list__item + .list__item {
+    border-top: 0;
+  }
+
+  .list--grid .list__item {
+    border-bottom: var(--border-w) solid var(--color-line);
+  }
+}
+
+/* ---------- 横屏：右列内容避开 hero 底部重叠区 ---------- */
+@container app (min-width: 900px) {
+  .content--split > .col-b {
+    padding-top: 34px;
+  }
+
+  .content--split > .col-a {
+    padding-top: 0;
+  }
+}
+
+/* ---------- 品牌 slogan：logo 已含字标，只补一行 slogan ---------- */
+.brand__text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.brand__name {
+  font-size: var(--fs-h3);
+  font-weight: var(--fw-bold);
+  color: var(--color-on-primary);
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+.brand__slogan {
+  font-size: var(--fs-meta);
+  font-weight: var(--fw-semibold);
+  color: var(--color-on-dark-base);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* ---------- 首页 hero：只做品牌栏，不承载模块专属信息 ---------- */
+.hero--home {
+  padding-bottom: 40px;
+}
+
+/* ---------- 表单字段 ---------- */
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.field__label {
+  font-size: var(--fs-meta);
+  color: var(--color-text-muted);
+  font-weight: var(--fw-semibold);
+}
+
+.input--line {
+  min-height: var(--tap-btn);
+  padding: 0 var(--space-4);
+  border-radius: var(--radius-ctl);
+  background: var(--color-surface);
+  border: var(--border-w) solid var(--color-line-strong);
+  font-size: var(--fs-body);
+  color: var(--color-text);
+  width: 100%;
+}
+
+/* ---------- 规模化列表：虚拟滚动容器 ---------- */
+.vlist {
+  position: relative;
+  height: 420px;
+  overflow-y: auto;
+  border-radius: var(--radius-card);
+  background: var(--color-surface);
+  border: var(--border-w) solid var(--color-line);
+}
+
+/* 列表行：与 .list__item 对齐为同一套基线（S6）
+   原实现先写死 height:64px + padding:0，再在别处覆盖成 auto/56px，
+   属于"写一版再打补丁"，这里直接写最终值。 */
+.vlist__row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  width: 100%;
+  min-height: 56px;
+  padding: var(--space-2) var(--space-4);
+  text-align: left;
+  border-bottom: var(--border-w) solid var(--color-line);
+}
+
+.vlist__row:last-child {
+  border-bottom: 0;
+}
+
+.vlist__spacer {
+  width: 100%;
+}
+
+/* ---------- 字母索引：横向可滚动，触控 44px ---------- */
+.alpha-bar {
+  display: flex;
+  gap: 2px;
+  padding: var(--space-1) 0;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.alpha-bar::-webkit-scrollbar {
+  display: none;
+}
+
+.alpha-bar button {
+  flex: 0 0 auto;
+  min-width: var(--tap-min);
+  height: var(--tap-min);
+  border-radius: var(--radius-ctl);
+  font-size: var(--fs-meta);
+  font-weight: var(--fw-semibold);
+  color: var(--color-text-muted);
+}
+
+.alpha-bar button.is-on {
+  background: var(--color-primary-container);
+  color: var(--color-on-primary-container);
+}
+
+.alpha-bar button:disabled {
+  opacity: 0.3;
+}
+
+/* ---------- 今日任务行（模块中立） ---------- */
+.task-row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  width: 100%;
+  min-height: var(--tap-btn);
+  padding: var(--space-2) 0;
+  text-align: left;
+  border-top: var(--border-w) solid var(--color-line);
+}
+
+.task-row:first-of-type {
+  border-top: 0;
+}
+
+/* ---------- 模块入口网格（四模块态） ---------- */
+.mods-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-3);
+}
+
+.mod-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-4) var(--space-3);
+  border-radius: var(--radius-card);
+  background: var(--color-surface);
+  border: var(--border-w) solid var(--color-line);
+  box-shadow: var(--shadow-card);
+}
+
+.mod-card img {
+  width: 72px;
+  height: 72px;
+  border-radius: var(--radius-row);
+  object-fit: cover;
+}
+
+.mod-card b {
+  font-size: var(--fs-strong);
+  font-weight: var(--fw-bold);
+}
+
+/* ---------- 五项底部导航 ---------- */
+.tabbar--five .tab {
+  font-size: var(--fs-meta);
+}
+
+/* ---------- 关卡排序行 ---------- */
+.gate-row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-height: var(--tap-btn);
+  border-top: var(--border-w) solid var(--color-line);
+}
+
+.gate-row:first-child {
+  border-top: 0;
+}
+
+.gate-row__name {
+  flex: 1;
+  font-size: var(--fs-body);
+  font-weight: var(--fw-semibold);
+}
+
+.gate-row__lock {
+  font-size: var(--fs-meta);
+  color: var(--color-text-subtle);
+}
+
+.gate-row__order {
+  display: inline-flex;
+  gap: var(--space-1);
+}
+
+.gate-row__order button {
+  width: var(--tap-min);
+  height: var(--tap-min);
+  border-radius: var(--radius-ctl);
+  background: var(--color-surface-muted);
+  color: var(--color-text-muted);
+  font-size: var(--fs-body);
+}
+
+/* ---------- 模块主入口卡 ---------- */
+.mod-entry {
+  align-items: flex-start;
+}
+
+.mod-entry__art {
+  width: 72px;
+  height: 72px;
+  border-radius: var(--radius-row);
+  object-fit: cover;
+  flex: 0 0 auto;
+}
+
+/* ---------- 每页四态（spec 10 §2.4） ---------- */
+.state-view {
+  display: none;
+  /* display:none 已脱离布局；补 gap:0 防止某些 UA 仍计算间隔导致居中偏移 */
+}
+
+.app[data-state="loading"] .content > *:not(.state-view),
+.app[data-state="empty"] .content > *:not(.state-view),
+.app[data-state="error"] .content > *:not(.state-view),
+.app[data-state="loading"] .learn-main > .learn-wrap > .learn-col > *:not(.state-view),
+.app[data-state="empty"] .learn-main > .learn-wrap > .learn-col > *:not(.state-view),
+.app[data-state="error"] .learn-main > .learn-wrap > .learn-col > *:not(.state-view) {
+  display: none !important;
+}
+
+.app[data-state="loading"] .state-view[data-state="loading"],
+.app[data-state="empty"] .state-view[data-state="empty"],
+.app[data-state="error"] .state-view[data-state="error"] {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  /* 状态块占满内容区剩余高度并垂直居中（S2）：content 是 flex 列容器，
+     用 flex:1 撑开比 min-height:100% 可靠（后者在滚动容器里失效） */
+  flex: 1 1 auto;
+  justify-content: center;
+  align-items: center;
+  padding: var(--space-6) 0;
+  text-align: center;
+}
+
+/* 加载态骨架屏需要占满宽度，不能被 center 收窄 */
+.app[data-state="loading"] .state-view[data-state="loading"] {
+  align-items: stretch;
+  text-align: left;
+}
+
+.app[data-state="loading"] .state-view[data-state="loading"] .skeleton {
+  width: 100%;
+}
+
+/* 空态 / 错误态的主体保持居中列布局 */
+.state-view .empty {
+  width: 100%;
+  max-width: 360px;
+}
+
+.offline-bar {
+  display: none;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-2) var(--space-4);
+  font-size: var(--fs-meta);
+  font-weight: var(--fw-semibold);
+  background: var(--color-state-warn-container);
+  color: var(--color-state-warn-on-container);
+}
+
+.app[data-state="offline"] .offline-bar {
+  display: flex;
+}
+
+/* ---------- 首页 hero：按设备分别使用独立素材，不裁切同一张 ---------- */
+.hero--home {
+  min-height: 196px;
+  padding-bottom: var(--space-6);
+  background-image:
+    linear-gradient(180deg, var(--color-overlay-medium) 0%, var(--color-overlay-subtle) 46%, var(--color-overlay-subtle) 100%),
+    url("assets/gen/hero-home-m.png");
+  background-size: cover;
+  background-position: center;
+}
+
+@container app (min-width: 700px) {
+  .hero--home {
+    min-height: 260px;
+    background-image:
+      linear-gradient(180deg, var(--color-overlay-medium) 0%, var(--color-overlay-subtle) 46%, var(--color-overlay-subtle) 100%),
+      url("assets/gen/hero-home-t.png");
+  }
+}
+
+/* ---------- 首页主行动卡：深色实底，作为唯一视觉焦点 ---------- */
+.card--primary {
+  background: linear-gradient(150deg, var(--color-primary) 0%, var(--color-primary-deep) 100%);
+  border-color: transparent;
+  box-shadow: var(--shadow-float);
+  color: var(--color-on-primary);
+}
+
+.mod-main {
+  flex-direction: row;
+  align-items: center;
+  gap: var(--space-4);
+  text-align: left;
+  width: 100%;
+}
+
+.mod-main__art {
+  width: var(--ill-card);
+  height: var(--ill-card);
+  border-radius: var(--radius-row);
+  object-fit: contain;
+  flex: 0 0 auto;
+}
+
+.mod-main__name {
+  display: block;
+  font-size: var(--fs-h2);
+  font-weight: var(--fw-bold);
+}
+
+.mod-main__sub {
+  display: block;
+  font-size: var(--fs-meta);
+  opacity: 0.8;
+  margin-top: 2px;
+}
+
+.mod-main__meta {
+  display: block;
+  font-size: var(--fs-meta);
+  opacity: 0.75;
+  margin-top: 6px;
+}
+
+.mod-main__cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 6px 12px;
+  border-radius: var(--radius-pill);
+  background: var(--color-on-dark-faint);
+  font-size: var(--fs-meta);
+  font-weight: var(--fw-semibold);
+  flex: 0 0 auto;
+}
+
+.progress--on-dark {
+  background: var(--color-on-dark-faint);
+}
+
+.progress--on-dark .progress__fill {
+  background: var(--color-primary-container);
+}
+
+/* ---------- 紧凑列表：词库三入口 ---------- */
+.list--compact {
+  padding: var(--space-1) var(--space-4);
+}
+
+.list--compact .list__item {
+  min-height: 56px;
+  padding: var(--space-2) 0;
+}
+
+/* ---------- 主行动卡：上图下文 + 底部整宽 CTA ---------- */
+.mod-main {
+  flex-direction: column;
+  align-items: stretch;
+  gap: var(--space-3);
+}
+
+.mod-main__head {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+}
+
+.mod-main__stats {
+  display: flex;
+  gap: var(--space-4);
+  flex-wrap: wrap;
+}
+
+.mod-main__cta {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  min-height: var(--tap-btn);
+  width: 100%;
+  border-radius: var(--radius-ctl);
+  background: var(--color-surface);
+  color: var(--color-primary);
+  font-size: var(--fs-strong);
+  font-weight: var(--fw-bold);
+}
+
+/* ---------- 组件状态 ---------- */
+.btn:disabled {
+  opacity: 0.45;
+  pointer-events: none;
+}
+
+.btn.is-loading {
+  pointer-events: none;
+  opacity: 0.75;
+}
+
+.opt:disabled {
+  opacity: 0.5;
+  pointer-events: none;
+}
+
+.audio.is-failed {
+  background: var(--color-state-danger-container);
+  color: var(--color-state-danger-on-container);
+}
+
+.mic.is-submitting {
+  background: var(--color-accent-mint);
+  color: var(--color-on-primary);
+}
+
+.mic.is-failed {
+  background: var(--color-state-danger-container);
+  color: var(--color-state-danger-on-container);
+}
+
+.tile.is-wrong {
+  background: var(--color-state-danger-container);
+  border-color: var(--color-state-danger-border);
+  color: var(--color-state-danger-on-container);
+}
+
+.stem__word--long {
+  font-size: var(--fs-h1);
+}
+
+.fault {
+  margin-bottom: var(--space-2);
+}
+
+/* ---------- hero 文字规则：标题 + 一句副标题，不设 eyebrow ---------- */
+.hero__eyebrow {
+  display: none;
+}
+
+.hero__headline {
+  font-size: var(--fs-h1);
+  font-weight: var(--fw-bold);
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+}
+
+.hero__meta {
+  margin-top: var(--space-2);
+  font-size: var(--fs-body);
+  color: var(--color-on-dark-base);
+}
+
+/* ---------- 分段标签整宽 ---------- */
+.segmented--full {
+  display: flex;
+  width: 100%;
+}
+
+.segmented--full button {
+  flex: 1;
+}
+
+/* ---------- 四模块态：模块卡 ---------- */
+.mod-card {
+  align-items: stretch;
+  text-align: left;
+  gap: var(--space-2);
+}
+
+.mod-card img {
+  width: 100%;
+  height: 96px;
+  object-fit: cover;
+  border-radius: var(--radius-row);
+}
+
+.mod-card__name {
+  font-size: var(--fs-strong);
+  font-weight: var(--fw-bold);
+}
+
+.mod-card__meta {
+  font-size: var(--fs-meta);
+  color: var(--color-text-muted);
+}
+
+.mod-card--main {
+  background: linear-gradient(150deg, var(--color-primary) 0%, var(--color-primary-deep) 100%);
+  border-color: transparent;
+  color: var(--color-on-primary);
+}
+
+.mod-card--main .mod-card__meta {
+  color: var(--color-on-dark-base);
+}
+
+/* ---------- 模块卡插画：平板下按比例收敛，避免裁切变形 ---------- */
+@container app (min-width: 700px) {
+  .mod-card img {
+    height: 132px;
+    object-position: center 42%;
+  }
+}
+
+/* ---------- 讯飞：粘贴框与识别结果 ---------- */
+.input--area {
+  width: 100%;
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius-ctl);
+  background: var(--color-surface);
+  border: var(--border-w) solid var(--color-line-strong);
+  font-size: var(--fs-body);
+  color: var(--color-text);
+  resize: vertical;
+  min-height: 96px;
+}
+
+.xf-result {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.xf-row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-height: var(--tap-min);
+  padding: 0 var(--space-3);
+  border-radius: var(--radius-ctl);
+  background: var(--color-surface-muted);
+}
+
+.xf-row__k {
+  font-size: var(--fs-meta);
+  font-weight: var(--fw-semibold);
+  color: var(--color-text-muted);
+  min-width: 76px;
+}
+
+.xf-row__v {
+  font-size: var(--fs-meta);
+  color: var(--color-text);
+  word-break: break-all;
+}
+
+.xf-row__v.is-empty {
+  color: var(--color-text-subtle);
+}
+
+.xf-test {
+  opacity: 0;
+  transition: opacity var(--dur-base) var(--ease-out);
+}
+
+.xf-test.is-on {
+  opacity: 1;
+}
+
+/* ---------- 录音计时 ---------- */
+.mic__timer {
+  margin: 0;
+  font-size: var(--fs-h2);
+  font-weight: var(--fw-bold);
+  color: var(--color-accent-amber);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------- 薄弱词可勾选行 ---------- */
+.weak-row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-height: 58px;
+  padding: var(--space-3) 0;
+  border-top: var(--border-w) solid var(--color-line);
+}
+
+.weak-row:first-child {
+  border-top: 0;
+}
+
+.checkbox {
+  width: var(--tap-min);
+  height: var(--tap-min);
+  border-radius: var(--radius-ctl);
+  border: var(--border-w) solid var(--color-line-strong);
+  background: var(--color-surface);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+}
+
+.checkbox.is-on {
+  background: var(--color-primary);
+  border-color: var(--color-primary);
+  color: var(--color-on-primary);
+}
+
+.checkbox.is-on::after {
+  content: "✓";
+  font-size: var(--fs-body);
+  font-weight: var(--fw-bold);
+}
+
+/* ---------- 全局侧栏导航：仅横屏显示 ---------- */
+.rail {
+  display: none;
+}
+
+.app__body {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+/* ---------- 首页：一屏放完，不滚动 ---------- */
+.hero--home {
+  min-height: 148px;
+  padding-bottom: var(--space-4);
+}
+
+.content--home {
+  gap: var(--space-3);
+}
+
+.content--home .mod-main {
+  gap: var(--space-2);
+}
+
+.content--home .mod-main__art {
+  width: var(--ill-card);
+  height: var(--ill-card);
+}
+
+.content--home .mod-main__cta {
+  min-height: var(--tap-min);
+}
+
+.content--home .mod--locked img {
+  width: var(--ill-lock);
+  height: var(--ill-lock);
+}
+
+.content--home .mod--locked {
+  padding: var(--space-2) var(--space-2) var(--space-2);
+  gap: 4px;
+}
+
+.content--home .list--compact .list__item {
+  min-height: 50px;
+}
+
+.content--home .pet-card .pet__img {
+  width: var(--ill-card);
+  height: var(--ill-card);
+}
+
+.content--home .pet-card {
+  padding: var(--space-3);
+}
+
+/* ---------- 词汇表：多列摆放，不留空 ---------- */
+.vlist {
+  height: auto;
+  max-height: none;
+  overflow: visible;
+}
+
+.vlist__spacer {
+  display: none;
+}
+
+.vlist-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 var(--space-4);
+}
+
+@container app (min-width: 700px) {
+  .vlist-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@container app (min-width: 900px) {
+  .vlist-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+/* ---------- 统计页：填满可视区，不留大片空白 ---------- */
+.content--stats {
+  justify-content: flex-start;
+  gap: var(--space-4);
+}
+
+.content--stats .stats .card {
+  padding: var(--space-5);
+}
+
+.content--stats .stat__value {
+  font-size: var(--fs-num);
+}
+
+.content--stats .card--tint {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  min-height: 120px;
+}
+
+/* 横屏：外壳自身切 row。
+   注意：`.app` 是容器查询锚点（container-type: size），CSS 规范下元素**不能查询自身**，
+   所以外壳这一层必须用 @media；`.app` 内部的组件继续用 @container app（见下方各段）。 */
+@media (min-width: 900px) and (orientation: landscape) {
+  .app {
+    flex-direction: row;
+  }
+}
+
+@container app (min-width: 900px) {
+  .rail {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-2);
+    width: 76px;
+    flex: 0 0 76px;
+    padding: var(--space-4) 0;
+    background: var(--color-surface);
+    border-right: var(--border-w) solid var(--color-line);
+  }
+
+  .rail__item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    width: 64px;
+    min-height: var(--tap-btn);
+    border-radius: var(--radius-ctl);
+    font-size: var(--fs-meta);
+    color: var(--color-text-subtle);
+  }
+
+  .rail__item.is-on {
+    background: var(--color-primary-container);
+    color: var(--color-on-primary-container);
+    font-weight: var(--fw-semibold);
+  }
+
+  .rail__gap {
+    flex: 1;
+  }
+
+  .tabbar {
+    display: none;
+  }
+
+  .learn-main,
+  .content {
+    max-width: none;
+  }
+}
+
+/* ---------- 容器查询挂在外层，.app 才能被容器查询样式化 ---------- */
+/* 词汇表网格：长词不截断 */
+.vlist-grid .vlist__row {
+  align-items: flex-start;
+  gap: var(--space-2);
+}
+
+.vlist-grid .vlist__row b {
+  font-size: var(--fs-body);
+  overflow-wrap: anywhere;
+}
+
+.vlist-grid .vlist__row .list__sub {
+  font-size: var(--fs-meta);
+  overflow-wrap: anywhere;
+}
+
+.vlist-grid .vlist__row .chip {
+  flex: 0 0 auto;
+}
+
+/* ============ 布局质检修复：填满可视区 + 一屏放完 ============ */
+
+/* 1) 学习四关：题干卡撑满，内容垂直居中，不留空 */
+.learn-col {
+  flex: 1;
+}
+
+/* 题干卡：按内容高度；整列内容整体居中，避免底部出现一大片死空白 */
+.learn-col > .card--stem {
+  flex: 0 0 auto;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  gap: var(--space-3);
+}
+
+/* 学习列（四关）：内容不足一屏时整体垂直居中，空白均分到上下，视觉最稳 */
+.learn-col {
+  justify-content: center;
+}
+
+.learn-main > .learn-wrap {
+  flex: 1 1 auto;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.learn-main > .learn-wrap > .learn-col {
+  flex: 1 1 auto;
+  min-height: 0;
+}
+
+/* 2) 短内容页：整体垂直居中 */
+.content--center {
+  justify-content: center;
+}
+
+/* 3) 首页 / 四模块态 / 背单词：压缩到一屏 */
+.content--home {
+  gap: var(--space-2);
+}
+
+.content--home .hero__headline {
+  font-size: var(--fs-h2);
+}
+
+.hero--home,
+.hero--words {
+  min-height: 120px;
+  padding-bottom: var(--space-3);
+}
+
+.content--home .mod-main {
+  padding: var(--space-3);
+  gap: var(--space-2);
+}
+
+.content--home .mod-main__art {
+  width: var(--ill-card);
+  height: var(--ill-card);
+}
+
+.content--home .mod-main__name {
+  font-size: var(--fs-strong);
+}
+
+.content--home .mod-main__cta {
+  min-height: var(--tap-min);
+  font-size: var(--fs-body);
+}
+
+.content--home .mod--locked {
+  padding: var(--space-2);
+  gap: 2px;
+}
+
+.content--home .mod--locked img {
+  width: var(--ill-lock);
+  height: var(--ill-lock);
+}
+
+.content--home .mod--locked b {
+  font-size: var(--fs-meta);
+}
+
+.content--home .list--compact .list__item {
+  min-height: 46px;
+  padding: var(--space-1) 0;
+}
+
+.content--home .tileicon {
+  width: 36px;
+  height: 36px;
+}
+
+.content--home .pet-card {
+  padding: var(--space-2) var(--space-3);
+}
+
+.content--home .pet-card .pet__img {
+  width: var(--ill-card);
+  height: var(--ill-card);
+}
+
+.content--home .section-title {
+  margin: 0 2px;
+}
+
+/* 4) 统计：数字卡放大，留位卡撑满 */
+.content--stats .stats .card {
+  padding: var(--space-6) var(--space-5);
+}
+
+.content--stats .card--tint {
+  flex: 1;
+  min-height: 140px;
+}
+
+/* 5) 滚动页：底部留白，避免被底栏压住 */
+.content {
+  padding-bottom: var(--space-6);
+}
+
+/* ============ 二次压缩：首页 / 四模块态 / 背单词 必须一屏 ============ */
+.hero--home,
+.hero--words {
+  min-height: 96px;
+  padding-bottom: var(--space-2);
+}
+
+.content--home {
+  gap: var(--space-2);
+  padding-bottom: var(--space-3);
+}
+
+.content--home .mod-main {
+  padding: var(--space-3);
+}
+
+.content--home .mod-main__art {
+  width: var(--ill-card);
+  height: var(--ill-card);
+}
+
+.content--home .mod-main__head {
+  gap: var(--space-3);
+}
+
+.content--home .mod-main__stats {
+  gap: var(--space-3);
+}
+
+.content--home .mod--locked img {
+  width: var(--ill-lock);
+  height: var(--ill-lock);
+}
+
+.content--home .mod--locked {
+  padding: 6px 4px;
+}
+
+.content--home .list--compact .list__item {
+  min-height: 44px;
+}
+
+.content--home .pet-card {
+  padding: var(--space-2);
+}
+
+.content--home .pet-card .pet__img {
+  width: var(--ill-card);
+  height: var(--ill-card);
+}
+
+.content--home .pet-card .progress {
+  display: none;
+}
+
+/* 四模块态：模块卡更紧凑 */
+.content--home .mod-card {
+  padding: var(--space-2);
+  gap: 4px;
+}
+
+.content--home .mod-card img {
+  height: 56px;
+}
+
+.content--home .mod-card__name {
+  font-size: var(--fs-body);
+}
+
+.content--home .mod-card__meta {
+  font-size: var(--fs-meta);
+}
+
+/* 统计：撑满 */
+.content--stats {
+  justify-content: stretch;
+}
+
+.content--stats > .col-a,
+.content--stats > .col-b {
+  flex: 1;
+}
+
+.content--stats .stats {
+  flex: 1;
+}
+
+.content--stats .stats .card {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: var(--space-6);
+}
+
+.content--stats .card--tint {
+  flex: 1;
+  min-height: 120px;
+}
+
+/* ============ 三次压缩：按实测量削减 111px ============ */
+.content--home .mod-main__head {
+  gap: var(--space-2);
+}
+
+.content--home .mod-main__art {
+  width: var(--ill-card);
+  height: var(--ill-card);
+}
+
+.content--home .mod-main .progress {
+  display: none;
+}
+
+.content--home .mod-main__meta {
+  font-size: var(--fs-meta);
+  margin-top: 2px;
+}
+
+.content--home .mod-main__cta {
+  min-height: 44px;
+  font-size: var(--fs-body);
+}
+
+.content--home .mod--locked {
+  padding: 4px;
+  gap: 0;
+}
+
+.content--home .mod--locked img {
+  width: var(--ill-lock);
+  height: var(--ill-lock);
+}
+
+.content--home .mod--locked b {
+  font-size: var(--fs-meta);
+  line-height: 1.2;
+}
+
+.content--home .mod-lock {
+  font-size: var(--fs-meta);
+  line-height: 1.2;
+}
+
+.content--home .list--compact {
+  padding: 0 var(--space-3);
+}
+
+.content--home .list--compact .list__item {
+  min-height: 40px;
+  padding: 0;
+}
+
+.content--home .entry__sub {
+  font-size: var(--fs-meta);
+  line-height: 1.2;
+}
+
+.content--home .pet-card {
+  padding: var(--space-2) var(--space-3);
+}
+
+.content--home .pet-card .entry__sub {
+  line-height: 1.2;
+}
+
+.content--home .section-title {
+  font-size: var(--fs-meta);
+  margin: 0;
+}
+
+.content--home {
+  gap: var(--space-2);
+  padding-top: var(--space-2);
+  padding-bottom: var(--space-2);
+}
+
+.content--home > .col-a,
+.content--home > .col-b {
+  gap: var(--space-2);
+}
+
+/* 统计：去掉居中，卡片撑满可视区 */
+.content--stats {
+  justify-content: stretch;
+  align-content: stretch;
+}
+
+.content--stats > .col-a,
+.content--stats > .col-b {
+  flex: 1 1 auto;
+  min-height: 0;
+}
+
+.content--stats .stats {
+  flex: 1 1 auto;
+}
+
+.content--stats .stats .card {
+  flex: 1 1 auto;
+  justify-content: center;
+  min-height: 140px;
+}
+
+.content--stats .card--tint {
+  flex: 1 1 auto;
+  min-height: 140px;
+}
+
+/* ============ ui-ux-pro-max 审计修复（2026-12-07） ============ */
+
+/* 1) 底栏贴底：短内容页不再在 tabbar 下留白 */
+.content--home {
+  flex: 1 1 auto;
+}
+.content--home > .col-a,
+.content--home > .col-b {
+  flex: 1 1 auto;
+}
+.content--home .mod-main {
+  flex: 1 1 auto;
+  justify-content: space-between;
+}
+.content--home .mods-grid {
+  flex: 1 1 auto;
+}
+.content--home .pet-card {
+  flex: 1 1 auto;
+}
+.content--home .pet-card .grow {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+/* 3) 统计：内容区撑满，卡片随之拉伸 */
+.content--stats {
+  flex: 1 1 auto;
+}
+
+/* 4) 词汇表：词条与状态分两行，长词不再被拆断 */
+.vlist-grid .vlist__row {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 2px;
+  padding: var(--space-2) var(--space-4);
+}
+.vlist-grid .vlist__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  min-width: 0;
+}
+.vlist-grid .vlist__row b {
+  font-size: var(--fs-body);
+  overflow-wrap: normal;
+  word-break: normal;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  min-width: 0;
+}
+.vlist-grid .vlist__row .list__sub {
+  font-size: var(--fs-meta);
+  overflow-wrap: normal;
+  word-break: normal;
+}
+.vlist-grid .vlist__row .chip {
+  flex: 0 0 auto;
+}
+
+/* 5) 首页入口行：触控高度 ≥44 */
+.content--home .list--compact .list__item {
+  min-height: 46px;
+}
+
+/* 6) 按压反馈：所有可点元素统一 80–140ms 反馈，不移动布局 */
+.btn,
+.iconbtn,
+.card,
+.row,
+.entry,
+.list__item,
+.vlist__row,
+.tab,
+.tile,
+.opt,
+.audio,
+.mic,
+.link,
+.part,
+.mod-main,
+.mod-card,
+.pack,
+.segmented button,
+.chip {
+  transition: opacity var(--dur-fast) var(--ease-out),
+    background-color var(--dur-fast) var(--ease-out),
+    color var(--dur-fast) var(--ease-out),
+    box-shadow var(--dur-fast) var(--ease-out),
+    transform var(--dur-fast) var(--ease-out);
+}
+:is(.btn, .iconbtn, .card, .row, .entry, .list__item, .vlist__row, .tab, .tile, .opt, .audio, .mic, .link, .part, .mod-main, .mod-card, .pack, .segmented button, .chip):active {
+  opacity: 0.82;
+}
+
+/* 7) 键盘焦点：2px 品牌色焦点环；深色表面用薄荷色 */
+:where(button, a, input, select, textarea, summary, [tabindex]):focus-visible {
+  outline: var(--focus-ring);
+  outline-offset: var(--focus-ring-offset);
+}
+.hero :is(button, a):focus-visible,
+.card--primary :is(button, a):focus-visible {
+  outline: var(--focus-ring-on-dark);
+  outline-offset: var(--focus-ring-offset);
+}
+
+/* 8) 减少动态：非必要动画与过渡全部停用 */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* 9) 禁用 / 加载态：保留可读性，不整体压暗 */
+.btn:disabled {
+  opacity: 1;
+  background: var(--color-surface-muted);
+  color: var(--color-text-subtle);
+  box-shadow: var(--shadow-none);
+  border-color: transparent;
+}
+.btn.is-loading {
+  opacity: 1;
+}
+.opt:disabled {
+  opacity: 1;
+  background: var(--color-surface-sunken);
+  color: var(--color-text-subtle);
+}
+.alpha-bar button:disabled {
+  opacity: 0.45;
+}
+
+/* 10) 首页 hero：顶部压暗，保证 logo/slogan 与标题可读 */
+.hero--home {
+  background-image:
+    linear-gradient(180deg, var(--color-overlay-strong) 0%, var(--color-overlay-subtle) 52%, var(--color-overlay-medium) 100%),
+    url("assets/gen/hero-home-m.png");
+}
+@container app (min-width: 700px) {
+  .hero--home {
+    background-image:
+      linear-gradient(180deg, var(--color-overlay-strong) 0%, var(--color-overlay-subtle) 52%, var(--color-overlay-medium) 100%),
+      url("assets/gen/hero-home-t.png");
+  }
+  .content--home {
+    align-items: stretch;
+  }
+  .content--home .mods-grid {
+    grid-auto-rows: 1fr;
+  }
+}
+
+/* 11) 平板：首页主卡内部留白可随高度增长 */
+.content--home .mod-main__head {
+  flex: 0 0 auto;
+}
+
+/* 11b) 横屏两栏：卡片按内容高度，不被等高拉伸（S5）
+   原来 align-items: stretch 让矮内容卡片被拉到与对面栏同高，
+   实测主卡 449px 内容仅 170px、宠物卡 332px 内容仅 66px，底部大片空。 */
+@container app (min-width: 900px) and (orientation: landscape) {
+  .content--home {
+    justify-content: center;
+  }
+
+  .content--home > .col-a,
+  .content--home > .col-b {
+    justify-content: flex-start;
+  }
+
+  .content--home > .col-a > .card,
+  .content--home > .col-b > .card {
+    flex: 0 0 auto;
+  }
+}
+
+/* 12) 页面态内容区：短页也要撑满 */
+.content.content--home,
+.content.content--stats {
+  flex: 1 1 auto;
+}
+
+/* 13) 审计修复二：词汇表词条独占一行，状态挪到释义行 */
+.vlist-grid .vlist__head {
+  display: none;
+}
+.vlist-grid .vlist__row b {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.vlist-grid .vlist__meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  min-width: 0;
+}
+.vlist-grid .vlist__row .list__sub {
+  min-width: 0;
+}
+
+/* 14) 横屏首页：两列拉通整行，主卡吸收剩余高度 */
+.content--split.content--home {
+  align-items: stretch;
+}
+
+/* 15) 首页主卡恢复进度条，填补拉伸后的空隙 */
+.content--home .mod-main .progress {
+  display: block;
+}
+
+/* 16) 统计：数字卡保持适中，留位卡吸收剩余高度 */
+.content--stats .stats .card {
+  flex: 0 0 auto;
+  min-height: 132px;
+}
+.content--stats .card--tint {
+  flex: 1 1 auto;
+}
+
+/* 17) 首页主卡：拉伸后在卡内垂直居中，避免元素被拉开成散点 */
+.content--home .mod-main {
+  justify-content: center;
+  gap: var(--space-3);
+}
+
+/* 18) 四模块态：按设备独立配比，避免卡片被拉成空壳 */
+.content--home .mods-grid {
+  grid-auto-rows: auto;
+}
+@container app (max-width: 699px) {
+  .content--home .mod-card {
+    padding: var(--space-3);
+    gap: 6px;
+  }
+  .content--home .mod-card img {
+    height: 84px;
+  }
+}
+@container app (min-width: 700px) {
+  .content--home .mod-card {
+    min-height: 140px;
+  }
+}
+@container app (min-width: 900px) and (orientation: landscape) {
+  .content--home .mods-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .content--home .mod-card {
+    min-height: 150px;
+  }
+  .content--home .mod-card img {
+    height: 110px;
+  }
+}
+
+/* 19) 背单词首屏：给 hero 底部留出浮层高度，避免 meta 被上浮卡片盖住 */
+.hero--words {
+  padding-bottom: 48px;
+}
+
+/* 20) Part 列表：手机单列占满宽度（此前按钮缩成内容宽） */
+.parts-grid {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+.parts-grid > .card {
+  width: 100%;
+}
+@container app (min-width: 700px) {
+  .parts-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-3);
+  }
+  .parts-grid > .card {
+    width: auto;
+  }
+}
+
+/* 21) 学习页：题干卡撑满剩余高度并居中，朗读/拼写/词卡不再底部大留白 */
+.learn-main > .learn-wrap {
+  flex: 1 1 auto;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+.learn-main > .learn-wrap > .learn-col {
+  flex: 1 1 auto;
+  min-height: 0;
+}
+@container app (min-width: 900px) and (orientation: landscape) {
+  .learn-main > .learn-wrap {
+    display: grid;
+  }
+}
+
+/* 22) 四模块态：卡片内容垂直居中，等高的空壳卡片不再头重脚轻 */
+@container app (max-width: 699px) {
+  .content--home .mod-card {
+    justify-content: center;
+  }
+}
+
+/* 23) Part 列表在居中容器里必须拉满宽度 */
+.content--center > .parts-grid {
+  width: 100%;
+  align-self: stretch;
+}
+
+/* 24) 统计：数字卡内容居中；手机端不让右侧单卡列撑出空带 */
+.content--stats .stats .card {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+@container app (max-width: 699px) {
+  .content--stats > .col-b {
+    flex: 0 0 auto;
+  }
+}
+@container app (min-width: 900px) and (orientation: landscape) {
+  .content--stats > .col-b {
+    flex: 1 1 auto;
+  }
+  .content--stats > .col-b > .card {
+    flex: 1 1 auto;
+  }
+}
+
+/* 25) 词汇表：词与状态同行（紧凑 chip），释义独占整行 */
+.vlist-grid .vlist__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-1);
+  min-width: 0;
+}
+.vlist-grid .vlist__row b {
+  font-size: var(--fs-h3);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  min-width: 0;
+}
+.vlist-grid .vlist__row .chip {
+  font-size: 11px;
+  padding: 2px var(--space-1);
+  flex: 0 0 auto;
+}
+.vlist-grid .vlist__row .list__sub {
+  font-size: var(--fs-meta);
+  line-height: 1.35;
+}
+
+/* 26) 短信息页：内容垂直居中，避免大片底部留白 */
+.content--vcenter {
+  justify-content: center;
+}
+
+/* 27) 统计：数字卡保持适中高度，扩展位卡片承担剩余空间 */
+.content--stats .stats {
+  flex: 0 0 auto;
+}
+.stats-future {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-3);
+  text-align: center;
+}
+.stats-future .ill--stats {
+  width: 140px;
+  height: 120px;
+  object-fit: contain;
+  border-radius: var(--radius-row);
+}
+
+/* 28) 手机首页：hero 回补高度，保留主视觉氛围（内容区仍一屏放完） */
+@container app (max-width: 699px) {
+  .hero--home {
+    min-height: 128px;
+  }
+}
+
+/* 29) 居中页里的直接卡片拉满宽度，避免“内容说明”缩成窄条 */
+.content--center > .card {
+  width: 100%;
+}
+
+/* 30) 词库列表：分组标题横跨整行，2 列网格不再让首卡错位 */
+.packs > .section-title {
+  grid-column: 1 / -1;
+}
+
+/* 31) 词汇表 chip 恢复 13px 元数据字号（仅收紧内边距），避免 <12px 文本 */
+.vlist-grid .vlist__row .chip {
+  font-size: var(--fs-meta);
+  padding: 1px var(--space-1);
+}
+
+/* 32) 词汇表：状态徽章右上角浮动，词与释义各占整行宽度 */
+.vlist-grid .vlist__row {
+  position: relative;
+}
+.vlist-grid .vlist__row b {
+  padding-right: 56px;
+}
+.vlist-grid .vlist__row .chip {
+  position: absolute;
+  top: 8px;
+  right: var(--space-4);
+}
+
+/* 33) 横屏统计：不做列表/详情分栏，改为居中单列，右侧不再悬空 */
+@container app (min-width: 900px) and (orientation: landscape) {
+  .content--split.content--stats {
+    display: flex;
+    flex-direction: column;
+    max-width: 760px;
+    margin-inline: auto;
+  }
+  .content--split.content--stats > .col-a,
+  .content--split.content--stats > .col-b {
+    flex: 0 0 auto;
+  }
+  .content--split.content--stats .stats-future {
+    flex: 1 1 auto;
+  }
+}
+
+/* 34) 词汇表最终版：词独占一行；释义行右侧放状态，长词不截断 */
+.vlist-grid .vlist__row {
+  position: static;
+}
+.vlist-grid .vlist__row b {
+  padding-right: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.vlist-grid .vlist__row .chip {
+  position: static;
+  top: auto;
+  right: auto;
+}
+.vlist-grid .vlist__meta {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-2);
+  min-width: 0;
+}
+.vlist-grid .vlist__meta .list__sub {
+  min-width: 0;
+}
+
+/* 35) 横屏统计单列：撑满 760 上限再居中（auto margin 会阻止拉伸） */
+@container app (min-width: 900px) and (orientation: landscape) {
+  .content--split.content--stats {
+    width: 100%;
+  }
+}
+
+/* 36) 横屏统计单列：子块横向拉满 */
+@container app (min-width: 900px) and (orientation: landscape) {
+  .content--split.content--stats {
+    align-items: stretch;
+  }
+}
+
+/* 37) 横屏侧栏宽度对齐 spec 14 §5 的 88px */
+@container app (min-width: 900px) and (orientation: landscape) {
+  .rail {
+    width: 88px;
+    flex: 0 0 88px;
+  }
+  .rail__item {
+    width: 72px;
+  }
+}
+
+/* 38) 横屏学习页：左侧本轮信息栏 + 右侧题干与选项（spec 14 §6）
+   原型 learn-rail 只写了默认隐藏，未写横屏显示；这里按规范补齐。 */
+@container app (min-width: 900px) and (orientation: landscape) {
+  .learn-main > .learn-wrap {
+    display: grid;
+    grid-template-columns: 168px minmax(0, 1fr);
+    gap: var(--space-4);
+    align-items: start;
+  }
+
+  .learn-rail {
+    display: flex;
+    position: sticky;
+    top: 0;
+  }
+}
