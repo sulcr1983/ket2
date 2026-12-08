@@ -68,7 +68,7 @@
 
 | 状态 | 数量 | 任务 |
 |---|---:|---|
-| 已完成 | 47 | T-001～T-014、T-019～T-022、T-024～T-051 |
+| 已完成 | 48 | T-001～T-014、T-019～T-022、T-024～T-052 |
 | 待办 | 1 | T-015（DOING 下一项） |
 | 阻塞 | 2 | T-016、T-017（依赖 T-015） |
 | 末位验收 | 1 | T-018（依赖 T-015～T-017） |
@@ -239,6 +239,26 @@
     - [x] `SpellPage` 补 `catch` 与可见错误提示——此前异常被 `finally` 吞掉，用户只看到「点了没反应」
     - [x] `WordsPage.continueLast()` 带回 `kind/part`——此前续练丢失参数导致队列重建
   - 证据：浏览器实测全链路通过（见 T-015 证据项）；`npm run check` 46 文件 / 170 项全过。
+
+- [x] **T-052 原型组件层落地与三档响应式修复** — DONE 2026-12-08
+  - 依据：spec 14 §6（三档 + 容器查询）、§8.2 第 9–12 条（新闸门）、§9（三档实测）；D-085/D-086；原型 `jade-v3.html` / `jade-v3.css`。
+  - 问题：生产样式仅 382 行、原型组件层 3474 行；页面各自 `<style scoped>` 重写，导致 ① 三档响应式全部失效（`container-type` 锚点被误删）② 类名自造（`stem-card`/`hint`/`chip--plain`/`tabbar__item`/`hero__bar` 等）。
+  - 交付：
+    - [x] `src/ui/components.css`：原型组件层落地（剔除 `.screen`/`.device` 演示外壳；tokens 变量 100% 覆盖已验证）
+    - [x] `.app` 补 `container-type: size` + `container-name: app` + `height: 100dvh`（容器查询与 orientation 生效前提）
+    - [x] 外壳自身切 row 改用 `@media`（CSS 规范：元素不能查询自身容器）
+    - [x] `App.vue`/`AppTabbar` 改原型结构：`.app > .rail + .app__body > .tab`；横屏 88px 左侧图标栏
+    - [x] `LearnShell` 去 scoped + 补 `learn-rail`（横屏本轮信息栏）
+    - [x] `QuizPage`/`ResultPage`/`RewardPage` 去 scoped，改用 `card--stem`/`opts`/`result-stats`/`weak-row`/`checkbox` 等原型类
+    - [x] spec 14 §6 补断点对照表与 mobile-first；§8.2 增四条闸门；§9 补三条验收
+    - [x] 修结果页 drill 只练本次词表（`SessionOutcome.eids`）；QuizPage 读 `eids`
+  - 证据（浏览器实测，2026-12-08）：
+    - 412×915：单列、rail 隐藏、tabbar 显示、无横向溢出
+    - 768×1024：选项 2 列（359px×2）、无溢出
+    - 1024×768：左侧 88px 导航 + 内容 936px；学习页左侧本轮信息栏（15 词/0 已完成/0 已跳过）+ 右侧 2×2 选项
+    - 四关串联（识别→词卡→朗读→拼写）通过
+    - `npm run check` 46 文件 / 170 项全过；`NODE_OPTIONS= npm run build` 通过
+  - **未完成（下一批）**：仍用 scoped 自造样式的页面 —— `HomePage`、`WordsPage`、`PacksPage`、`PackPage`、`PartsPage`、`StatsPage`、`MePage`、`CardPage`、`SpellPage`、`ReadPage`、`VocabPage`、`WrongbookPage`、`GuidePage`、`StartPage`。需按 §8.2 第 9–12 条逐个迁移。
 
 ---
 
