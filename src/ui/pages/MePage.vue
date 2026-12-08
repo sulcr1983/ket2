@@ -1,15 +1,18 @@
 <script setup lang="ts">
 /**
- * 我的 / 设置（spec 12 §4.16 / 契约 §9.1）
- * - 学习设置：每日新词额度、复习上限
- * - 存储：占用 / 持久化申请 / 自检
- * - 备份：导出 / 导入
- * - 关于：版本
+ * 我的 / 设置（原型 jade-v3.html `data-screen="me"` / spec 12 §4.16 / 契约 §9.1）
+ *
+ * 结构**直接采用原型**（hero--settings / content--float content--split /
+ * card--tint 学习目标 / card list list__item / 版本卡），
+ * 样式全部来自 `src/ui/components.css`，本页不写 scoped（spec 14 §8.2 第 9 条）。
+ *
+ * - 学习设置：每日新词额度、复习上限（离散值用 chips，不上 stepper 避免越界）
+ * - 存储：占用 / 自检 / 持久化申请
+ * - 备份：导出
+ * - 入口：词库商店 / 词汇表 / 错题本；版本信息
  */
 import { computed, onMounted, ref } from 'vue'
 import { useRouter } from 'vue-router'
-import AppHero from '@/ui/components/AppHero.vue'
-import AppBar from '@/ui/components/AppBar.vue'
 import { useApp } from '@/ui/composables/useApp'
 import { getLearningSettings, updateLearningSettings, type LearningSettings } from '@/services/settings'
 import { getStorageInfo, requestPersistentStorage, type StorageInfo } from '@/services/system/storage'
@@ -104,237 +107,131 @@ async function doExport() {
   setTimeout(() => (message.value = ''), 2000)
 }
 
+function back(): void {
+  router.push({ name: 'home' })
+}
+
 onMounted(load)
 </script>
 
 <template>
-  <div class="page">
-    <AppHero image="settings" back="home" title="我的" compact />
-
-    <div class="body">
-      <section class="card">
-        <div class="brand-row">
-          <img class="brand-logo" src="/assets/generated/logo-48@2x.webp" alt="" />
-          <span class="brand-text">
-            <span class="brand-name">小S英语</span>
-            <span class="brand-sub">我家的私人英语教练 · v{{ version }}</span>
-          </span>
+  <section class="screen screen--page">
+    <div class="hero hero--img hero--settings">
+      <div class="topbar">
+        <button class="iconbtn" type="button" aria-label="返回" @click="back">
+          <UIcon name="i-ph-caret-right" class="rotate-180" />
+        </button>
+        <div class="topbar__title">我的</div>
+      </div>
+      <div class="hero__body">
+        <div class="hero__text">
+          <p class="hero__meta">学习节奏与数据</p>
         </div>
-      </section>
+      </div>
+    </div>
 
-      <section class="card">
-        <span class="card__title">学习设置</span>
+    <div v-if="loading" class="content">
+      <div class="empty">
+        <p class="empty__title">正在读取设置…</p>
+      </div>
+    </div>
 
-        <div class="field">
-          <span class="field__label">每天新词</span>
-          <div class="chips">
+    <div v-else class="content content--float content--split">
+      <div class="col-a">
+        <section class="card card--tint">
+          <span class="card__title">学习目标</span>
+
+          <div class="row row--between">
+            <span>每天新词</span>
+          </div>
+          <div class="row">
             <button
               v-for="n in quotaOptions"
               :key="n"
               type="button"
-              class="chip-btn"
+              class="chip chip--outline"
               :class="{ 'is-on': settings?.wordPerDay === n }"
               @click="patch({ wordPerDay: n })"
             >
               {{ n }}
             </button>
           </div>
-        </div>
 
-        <div class="field">
-          <span class="field__label">每次复习上限</span>
-          <div class="chips">
+          <div class="row row--between">
+            <span>每次复习上限</span>
+          </div>
+          <div class="row">
             <button
               v-for="o in revOptions"
               :key="o.label"
               type="button"
-              class="chip-btn"
+              class="chip chip--outline"
               :class="{ 'is-on': settings?.revLimit === o.value }"
               @click="patch({ revLimit: o.value })"
             >
               {{ o.label }}
             </button>
           </div>
-        </div>
 
-        <p v-if="message" class="saved">{{ message }}</p>
-      </section>
+          <p class="meta">改完立即生效，按自己的节奏来。</p>
+          <p v-if="message" class="meta">{{ message }}</p>
+        </section>
 
-      <section class="card">
-        <span class="card__title">存储</span>
-        <p class="meta">{{ storageLine }}</p>
-        <div class="row">
-          <UButton color="neutral" variant="outline" size="sm" label="自检" @click="checkStorage" />
-          <UButton color="neutral" variant="outline" size="sm" label="申请持久化" @click="persist" />
-        </div>
-        <p v-if="checkOk !== null" class="meta" :class="{ 'is-bad': !checkOk }">
-          {{ checkOk ? '✅ ' : '⚠️ ' }}{{ checkDetail }}
-        </p>
-      </section>
+        <section class="card">
+          <span class="card__title">存储</span>
+          <p class="meta">{{ storageLine }}</p>
+          <div class="row">
+            <button class="btn btn--secondary btn--sm" type="button" @click="checkStorage">
+              自检
+            </button>
+            <button class="btn btn--secondary btn--sm" type="button" @click="persist">
+              申请持久化
+            </button>
+          </div>
+          <p v-if="checkOk !== null" class="meta">
+            <UIcon :name="checkOk ? 'i-ph-check-circle-fill' : 'i-ph-warning-circle-fill'" />
+            {{ checkDetail }}
+          </p>
+        </section>
 
-      <section class="card">
-        <span class="card__title">备份</span>
-        <p class="meta">导出一份本机学习数据，换设备时可以导回来。</p>
-        <UButton color="primary" variant="solid" size="sm" label="导出备份文件" @click="doExport" />
-      </section>
+        <section class="card">
+          <span class="card__title">备份</span>
+          <p class="meta">导出一份本机学习数据，换设备时可以导回来。</p>
+          <button class="btn btn--primary btn--sm" type="button" @click="doExport">
+            导出备份文件
+          </button>
+        </section>
+      </div>
 
-      <section class="card">
-        <span class="card__title">其他</span>
-        <button class="list-row" type="button" @click="router.push({ name: 'packs' })">
-          <span>词库商店</span>
-          <UIcon name="i-ph-caret-right" />
-        </button>
-        <button class="list-row" type="button" @click="router.push({ name: 'vocab' })">
-          <span>词汇表</span>
-          <UIcon name="i-ph-caret-right" />
-        </button>
-        <button class="list-row" type="button" @click="router.push({ name: 'wrongbook' })">
-          <span>错题本</span>
-          <UIcon name="i-ph-caret-right" />
-        </button>
-      </section>
+      <div class="col-b">
+        <section class="card list">
+          <button class="list__item" type="button" @click="router.push({ name: 'packs' })">
+            <span class="tileicon tileicon--sky"><UIcon name="i-ph-package" /></span>
+            <span class="grow">词库商店</span>
+            <UIcon name="i-ph-caret-right" />
+          </button>
+          <button class="list__item" type="button" @click="router.push({ name: 'vocab' })">
+            <span class="tileicon tileicon--violet"><UIcon name="i-ph-book-open" /></span>
+            <span class="grow">词汇表</span>
+            <UIcon name="i-ph-caret-right" />
+          </button>
+          <button class="list__item" type="button" @click="router.push({ name: 'wrongbook' })">
+            <span class="tileicon tileicon--amber"><UIcon name="i-ph-warning-circle" /></span>
+            <span class="grow">错题本</span>
+            <UIcon name="i-ph-caret-right" />
+          </button>
+        </section>
+
+        <section class="card">
+          <div class="row">
+            <img class="brand__logo brand__logo--lg" src="/assets/generated/logo@2x.webp" alt="小S英语" />
+            <span class="grow">
+              <span class="card__title">小S英语</span>
+              <span class="meta">我家的私人英语教练 · v{{ version }}</span>
+            </span>
+          </div>
+        </section>
+      </div>
     </div>
-  </div>
+  </section>
 </template>
-
-<style scoped>
-.page {
-  display: flex;
-  flex-direction: column;
-  flex: 1 1 auto;
-  min-height: 0;
-}
-
-.body {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-3);
-  flex: 1 1 auto;
-  padding: var(--space-4) var(--page-pad) var(--space-6);
-  overflow-y: auto;
-}
-
-.card {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-3);
-  padding: var(--space-4);
-  border: 1px solid var(--color-line);
-  border-radius: var(--radius-card);
-  background: var(--color-surface);
-}
-
-.card__title {
-  font-size: var(--fs-strong);
-  font-weight: var(--fw-bold);
-  color: var(--color-text);
-}
-
-.brand-row {
-  display: flex;
-  align-items: center;
-  gap: var(--space-3);
-}
-
-.brand-logo {
-  width: var(--ill-logo-lg);
-  height: var(--ill-logo-lg);
-  object-fit: contain;
-  border-radius: var(--radius-ctl);
-}
-
-.brand-text {
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-}
-
-.brand-name {
-  font-size: var(--fs-h3);
-  font-weight: var(--fw-bold);
-  color: var(--color-text);
-}
-
-.brand-sub {
-  font-size: var(--fs-meta);
-  color: var(--color-text-subtle);
-}
-
-.field {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-2);
-}
-
-.field__label {
-  font-size: var(--fs-meta);
-  font-weight: var(--fw-semibold);
-  color: var(--color-text-muted);
-}
-
-.chips {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-2);
-}
-
-.chip-btn {
-  min-height: 36px;
-  min-width: 48px;
-  padding: 0 var(--space-3);
-  border: 1px solid var(--color-line);
-  border-radius: var(--radius-pill);
-  background: var(--color-surface);
-  color: var(--color-text-muted);
-  font-size: var(--fs-meta);
-  font-weight: var(--fw-semibold);
-  cursor: pointer;
-}
-
-.chip-btn.is-on {
-  background: var(--color-primary);
-  border-color: var(--color-primary);
-  color: var(--color-on-primary);
-}
-
-.saved {
-  margin: 0;
-  font-size: var(--fs-meta);
-  color: var(--color-primary);
-}
-
-.meta {
-  margin: 0;
-  font-size: var(--fs-meta);
-  color: var(--color-text-subtle);
-  line-height: 1.5;
-}
-
-.meta.is-bad {
-  color: var(--color-accent-amber);
-}
-
-.row {
-  display: flex;
-  gap: var(--space-2);
-}
-
-.list-row {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  width: 100%;
-  min-height: var(--tap-min);
-  padding: 0;
-  border: 0;
-  border-top: 1px solid var(--color-line);
-  background: transparent;
-  color: var(--color-text);
-  font-size: var(--fs-body);
-  cursor: pointer;
-}
-
-.list-row:first-of-type {
-  border-top: 0;
-}
-</style>
