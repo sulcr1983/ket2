@@ -1,0 +1,50 @@
+{
+  "date": "2026-12-08",
+  "target": "https://ket2.pages.dev",
+  "tool": "CDP（系统 Chrome，9225 profile）",
+  "routes": 17,
+  "buttonsClicked": 170,
+  "consoleErrors": 0,
+  "routeList": [
+    "#/",
+    "#/words",
+    "#/stats",
+    "#/packs",
+    "#/pack/px-ket-listen",
+    "#/pack/px-ket-listen/parts",
+    "#/words/list",
+    "#/words/wrong",
+    "#/words/settings",
+    "#/me",
+    "#/me/xunfei",
+    "#/result",
+    "#/reward",
+    "#/learn/px-ket-listen/quiz?kind=new&part=test1-part2",
+    "#/learn/px-ket-listen/card?kind=new&part=test1-part2",
+    "#/learn/px-ket-listen/read?kind=new&part=test1-part2",
+    "#/learn/px-ket-listen/spell?kind=new&part=test1-part2"
+  ],
+  "deadButtonReview": {
+    "note": "脚本用 hash + 文本长度判定 dead，对导航/筛选/状态类按钮会误报；以下为抽样人工复核结果",
+    "samples": [
+      { "route": "#/words/list", "label": "已掌握", "result": "筛选生效：显示「这个词库还没有单词」空态" },
+      { "route": "#/words/list", "label": "未掌握", "result": "当前词全部未掌握，筛选结果与全部一致（正常）" },
+      { "route": "#/packs", "label": "名称", "result": "按钮 class 由 chip--outline 变为 chip--outline is-on，排序状态生效" },
+      { "route": "#/words", "label": "词卡/朗读/拼写", "result": "关卡 chips 切换 is-on；关闭朗读后 skip=reading 透传到 Part 与四关" },
+      { "route": "#/learn/.../card", "label": "播放发音", "result": "音频资源 200（audio/mpeg）；headless 自动播放被浏览器拒绝，属环境限制" },
+      { "route": "#/learn/.../quiz", "label": "选项 C/D", "result": "首个选项已触发进入词卡；脚本回到路由后会话状态变化，第二个选项未命中（时序问题，非产品缺陷）" }
+    ]
+  },
+  "limitations": [
+    "每页最多点击前 12 个按钮（列表页有几十个词条/包卡）",
+    "卸载/删除/清空/导入/导出/立即更新未执行（破坏性，标注跳过）",
+    "视觉一致性需人工对照 delivery/ai-20261207/proposals/jade-v3.html 与 spec 14",
+    "E2E 点击会改变测试 profile 的学习数据与当前包，仅在生产测试 profile 执行"
+  ],
+  "changelogVerified": [
+    "17 个路由均可加载并渲染，无 JS 异常",
+    "170 个按钮点击后无 console error",
+    "归档的 GuidePage 已不存在；Part 点击直接进入识别关",
+    "背词首页关卡选择、词卡真实词图与完整释义已生效"
+  ]
+}
