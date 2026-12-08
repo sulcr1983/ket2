@@ -46,7 +46,7 @@
 ## 五、安全与操作边界
 
 - `.env` 不提交/打印/导出；`tests/fixtures/v1-idb/` 与真实学习数据只作本地夹具，不得公开或进入发布包。
-- 不碰 `ket` 与 V1 Cloudflare；应用/Worker 未部署，不创建空部署；首次真实部署前需用户明确授权。
+- 不碰 `ket` 与 V1 Cloudflare；应用 Pages `ket2` 已部署（2026-12-08 用户明确授权）；Worker/R2 未启用，不创建空部署；后续真实部署需用户明确授权。
 - 同步为普通云存储，产品文案不得宣称 E2E。
 - 禁用 `git add -A` 与已发布历史的 force push；分支用 feat/、fix/、docs/、test/、chore/ 前缀；提交 `type(scope): 一句话`。
 - 不覆盖用户已有修改，不破坏已发布历史。

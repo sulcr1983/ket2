@@ -5,7 +5,7 @@
 家庭自用英语学习 PWA，V3 全新重构。`ket`（V1 线上 / V2 冻结）只读，不修改、不复制运行时代码。
 
 - **仓库**：私有 `sulcr1983/ket2`；`main` 跟踪 `origin/main`；当前分支 `feat/s3-foundation`
-- **当前阶段**（2026-12-08，D-092 对齐）：服务层（S3-2～S3-11）与内容管线已完成；**T-014 内容包/Part UI 已完成**；四关会话壳与状态机已落地（`3bebdb7`），**T-015 进行中**；已部署 https://ket2.pages.dev；生产测试 **170/170**
+- **当前阶段**（2026-12-08，D-092/D-094 对齐）：服务层（S3-2～S3-11）与内容管线已完成；**T-014/T-015/T-016 已完成**（内容包/Part、四关闭环、导入备份与背词设置）；**下一项 T-017**（离线/真机收尾）；已部署 https://ket2.pages.dev；生产测试 **46 文件 / 171 项**
 - **总蓝图**：[BLUEPRINT.md](BLUEPRINT.md)（2026-12-07 整合 18 项拍板；长期阶段 L0–L10）
 - **MVP-1**：完整 phase1 背词 + 内容包优先/Part + 任务内增减 + 全量结果页；朗读、双拼写、zh2en 全部保留（D-059/D-070/D-071）
 - **时间盒 B**：2026-12-20 全量 MVP-1（目标，非承诺；范围较 D-059 扩大，按 D-064 功能不砍、日期可调）
@@ -16,7 +16,7 @@
 
 1. [BLUEPRINT.md](BLUEPRINT.md) — 总蓝图、长期路线、跨模块原则
 2. [PRODUCT.md](PRODUCT.md) — 产品范围、用户旅程、MVP-1 验收口径
-3. [DECISIONS.md](DECISIONS.md) — 唯一决策入口；D-001～D-084
+3. [DECISIONS.md](DECISIONS.md) — 唯一决策入口；D-001～D-094
 4. [DESIGN.md](DESIGN.md) — 架构、ID/存储、事务、同步、词池
 5. [ENGINEERING.md](ENGINEERING.md) — 技术栈、测试、门禁、部署、Git
 6. 本 README
@@ -32,6 +32,7 @@
 - [11-工程运行规范](docs/spec/11-工程运行规范.md) — Git/测试/夹具/门禁/发布回滚细则
 - [12-前端UI设计](docs/spec/12-前端UI设计.md) — 给 Stitch 的 MVP-1 前端设计输入
 - [13-AI上下文与规则审计](docs/spec/13-AI上下文与规则审计.md) — AI 上下文/规则审计流程（按需加载）
+- [14-UI设计规范](docs/spec/14-UI设计规范.md) — 视觉令牌、组件变体、插画规则与前端闸门（D-085/D-086）
 - [15-服务层UI契约](docs/spec/15-服务层UI契约.md) — 前端调服务层的公开签名、出参与错误码（无需读实现）
 
 历史审计、S2.1 报告、规格全文、契约、数据模型、验证报告、继承资料都在 [docs/archive/](docs/archive/)；**归档只读，不作为当前真源**。
@@ -48,7 +49,7 @@ npm install
 npm run dev
 NODE_OPTIONS= npm run build
 npm run typecheck
-npm test                         # 生产测试 170/170
+npm test                         # 生产测试 171/171
 npm run check:layout             # 目录/命名/白名单检查
 npm run check                    # typecheck + test + layout
 
@@ -69,4 +70,4 @@ KET_V1_POOL=content/source/pool/lex/2026.12.5.json node content/scripts/convert-
 - 仓库私有；真实学习样本 `tests/fixtures/v1-idb/` 仅作夹具，不得公开或进入发布包（D-062）。
 - 云同步为普通云存储、不做端到端加密；产品文案不得宣称 E2E（D-074）。
 - `content/pool/` 生成物、`delivery/` 一次性审计包不进 Git。
-- 不修改 `ket`、V1 Cloudflare 资源；应用/Worker 未部署。
+- 不修改 `ket`、V1 Cloudflare 资源；Pages `ket2` 已部署（用户已授权），Worker 未部署。
