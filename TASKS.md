@@ -68,7 +68,7 @@
 
 | 状态 | 数量 | 任务 |
 |---|---:|---|
-| 已完成 | 49 | T-001～T-014、T-019～T-022、T-024～T-053 |
+| 已完成 | 50 | T-001～T-014、T-019～T-022、T-024～T-054 |
 | 待办 | 1 | T-015（DOING 下一项） |
 | 阻塞 | 2 | T-016、T-017（依赖 T-015） |
 | 末位验收 | 1 | T-018（依赖 T-015～T-017） |
@@ -280,6 +280,20 @@
   - 文档冲突处理：原型 Part 卡显示「41 词」，与 PRODUCT §2.3 / spec 12 §4.5 / spec 14 §3.12 三处「不显示总词数」冲突 → 按 D-080 以文档为准，不显示词数。
   - 证据：9 页各三档实测（412 单列 / 768 无溢出 + 列表 2 列 / 1024 左侧 88px 导航 + 内容两栏或单列居中），三档均无横向溢出；`npm run check` 46 文件 / 170 项全过；`build` 通过。
   - **下一批（待迁移 5 页）**：`PackPage`、`VocabPage`、`WrongbookPage`、`GuidePage`、`StartPage`（最后一个是早期冒烟页，可评估删除）。
+
+- [x] **T-054 词汇表/错题本落地 + Guide/Pack 迁移（第二批 4 页）** — DONE 2026-12-08
+  - 依据：spec 05 §1/§2（词汇与错题）、spec 14 §8.2 第 9–12 条；契约 §7（listVocabulary / listWrongBook / setFavorite）。
+  - 交付：
+    - [x] **`VocabPage`（空壳 → 可用）**：原型 `lightbar` / `search` / `chip--outline` 筛选 / `vlist vlist-grid`；数据 `listVocabulary`；筛选未掌握/学习中/已掌握 + 搜索 + 详情展开（音标/释义/英文解释/错误次数）+ 收藏 `setFavorite`。
+    - [x] **`WrongbookPage`（空壳 → 可用）**：原型 `lightbar` / `content--vcenter` / `banner` / 排序 chips / `全部重刷` / `section-title` / `card list list--grid`；数据 `listWrongBook`；按最近错误/错误次数排序；全部重刷与单条重刷走 `drill`（`kind=drill&eids`）。
+    - [x] `GuidePage`：4 关说明卡（识别/词卡/朗读/拼写）+ 开始按钮，按原型 `card card--row` + `ill--mini`。
+    - [x] `PackPage`：封面卡 / 整体进度 / Part 列表（`card--current`）/ 版本 details / 继续学习 / 卸载二次确认；修复 Part 点击未带 `part` 参数。
+  - 证据（浏览器实测）：
+    - 词汇表 82 词 2 列；筛选「已掌握」→ 8 词；详情展开显示英文解释；收藏 → 取消收藏切换成功
+    - 错题本 18 词（跳过强制入本，`错 0 次`符合「跳过不加 wrongCount」口径）；全部重刷 → drill 18 词
+    - Guide/Pack 三档：412 单列、768 无溢出、1024 两栏（Pack 471+409）
+    - `npm run check` 46 文件 / 170 项全过
+  - **剩余（仅样式迁移）**：`StartPage.vue` 是早期冒烟页，已不在路由表；是否删除需 D-xxx + 用户确认。
 
 ---
 
