@@ -10,6 +10,7 @@
  */
 import { computed, onMounted, ref } from 'vue'
 import { useRouter } from 'vue-router'
+import AppHero from '@/ui/components/AppHero.vue'
 import AppStateView from '@/ui/components/AppStateView.vue'
 import { useApp } from '@/ui/composables/useApp'
 import { getPetView, type PetView } from '@/services/pet/read'
@@ -71,27 +72,29 @@ function goLearning() {
 
 <template>
   <div class="page">
-    <header class="brand">
-      <img class="brand__logo" src="/assets/generated/logo@2x.webp" alt="" />
-      <span class="brand__text">
-        <span class="brand__name">小S英语</span>
-        <span class="brand__slogan">我家的私人英语教练</span>
-      </span>
-      <UButton
-        class="brand__me"
-        color="primary"
-        variant="ghost"
-        square
-        aria-label="我的"
-        icon="i-ph-gear-six"
-        @click="router.push({ name: 'me' })"
-      />
-    </header>
+    <AppHero image="home">
+      <div class="brand">
+        <img class="brand__logo" src="/assets/generated/logo-48@2x.webp" alt="" />
+        <span class="brand__text">
+          <span class="brand__name">小S英语</span>
+          <span class="brand__slogan">我家的私人英语教练</span>
+        </span>
+        <UButton
+          class="brand__me"
+          color="neutral"
+          variant="ghost"
+          square
+          aria-label="我的"
+          icon="i-ph-gear-six"
+          @click="router.push({ name: 'me' })"
+        />
+      </div>
+    </AppHero>
 
     <div class="home">
       <!-- 首次启动要装内容包（实测约 11s），必须给出进度反馈，不能干等 -->
       <div v-if="!ready" class="boot" role="status" aria-live="polite">
-        <img class="boot__art" src="/assets/generated/emptyshelf@2x.webp" alt="" />
+        <img class="boot__art" src="/assets/generated/emptyshelf-96@2x.webp" alt="" />
         <p class="boot__title">正在准备学习内容</p>
         <p class="boot__text">首次打开要装一次词库，之后就不用再等了。</p>
         <div class="boot__bar"><span class="boot__fill" /></div>
@@ -109,7 +112,7 @@ function goLearning() {
       <template v-else>
         <div class="main-card">
           <span class="main-card__head">
-            <img class="main-card__art" src="/assets/generated/flashcards@2x.webp" alt="" />
+            <img class="main-card__art" src="/assets/generated/flashcards-52@2x.webp" alt="" />
             <span class="main-card__titles">
               <span class="main-card__name">背单词</span>
               <span class="main-card__sub">{{ current?.meta.name }}</span>
@@ -141,7 +144,7 @@ function goLearning() {
 
         <section class="locked" aria-label="即将开放的模块">
           <div v-for="item in LOCKED" :key="item.key" class="locked__item">
-            <img class="locked__art" :src="`/assets/generated/${item.icon}@2x.webp`" alt="" />
+            <img class="locked__art" :src="`/assets/generated/${item.icon}-44@2x.webp`" alt="" />
             <span class="locked__label">{{ item.label }}</span>
             <span class="locked__hint">
               <UIcon name="i-ph-lock-simple" />
@@ -152,7 +155,7 @@ function goLearning() {
 
         <section class="entries" aria-label="词库">
           <button class="entry" type="button" @click="router.push({ name: 'packs' })">
-            <img class="entry__art" src="/assets/generated/pack@2x.webp" alt="" />
+            <img class="entry__art" src="/assets/generated/pack-64@2x.webp" alt="" />
             <span class="entry__text">
               <span class="entry__name">词库商店</span>
               <span class="entry__sub">换一个词库学</span>
@@ -160,7 +163,7 @@ function goLearning() {
             <UIcon class="entry__arrow" name="i-ph-caret-right" />
           </button>
           <button class="entry" type="button" @click="router.push({ name: 'vocab' })">
-            <img class="entry__art" src="/assets/generated/vocab@2x.webp" alt="" />
+            <img class="entry__art" src="/assets/generated/vocab-64@2x.webp" alt="" />
             <span class="entry__text">
               <span class="entry__name">词汇表</span>
               <span class="entry__sub">{{ metaLine }}</span>
@@ -168,7 +171,7 @@ function goLearning() {
             <UIcon class="entry__arrow" name="i-ph-caret-right" />
           </button>
           <button class="entry" type="button" @click="router.push({ name: 'wrongbook' })">
-            <img class="entry__art" src="/assets/generated/wrongbook@2x.webp" alt="" />
+            <img class="entry__art" src="/assets/generated/wrongbook-64@2x.webp" alt="" />
             <span class="entry__text">
               <span class="entry__name">错题本</span>
               <span class="entry__sub">把错的捡回来</span>
@@ -178,7 +181,7 @@ function goLearning() {
         </section>
 
         <section v-if="pet?.enabled" class="pet" aria-label="宠物">
-          <img class="pet__art" src="/assets/generated/lumi-idle@2x.webp" alt="" />
+          <img class="pet__art" src="/assets/generated/lumi-idle-64@2x.webp" alt="" />
           <span class="pet__text">
             <span class="pet__name">{{ pet.state.name || 'Lumi' }} 陪着你</span>
             <span class="pet__stats">
@@ -204,8 +207,7 @@ function goLearning() {
   display: flex;
   align-items: center;
   gap: var(--space-3);
-  padding: calc(var(--space-3) + env(safe-area-inset-top, 0px)) var(--page-pad) var(--space-3);
-  background: var(--color-primary);
+  /* 背景与内边距由父级 AppHero 提供，这里只管横向排列 */
 }
 
 .brand__logo {
@@ -238,17 +240,7 @@ function goLearning() {
 }
 
 .brand__me {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: var(--icon-btn);
-  height: var(--icon-btn);
-  border: 0;
-  border-radius: var(--radius-ctl);
-  background: var(--color-on-dark-faint);
   color: var(--color-on-primary);
-  font-size: var(--icon-md);
-  cursor: pointer;
   flex: 0 0 auto;
 }
 

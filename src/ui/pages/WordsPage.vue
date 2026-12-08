@@ -9,6 +9,7 @@
  */
 import { computed, onMounted, ref } from 'vue'
 import { useRouter } from 'vue-router'
+import AppHero from '@/ui/components/AppHero.vue'
 import AppBar from '@/ui/components/AppBar.vue'
 import AppStateView from '@/ui/components/AppStateView.vue'
 import { useApp } from '@/ui/composables/useApp'
@@ -83,7 +84,7 @@ onMounted(load)
 
 <template>
   <div class="page">
-    <AppBar title="背单词" :subtitle="current?.meta.name ?? ''">
+    <AppHero image="words" title="背单词" :subtitle="current?.meta.name ?? ''" compact>
       <template #actions>
         <UButton
           color="neutral"
@@ -91,10 +92,11 @@ onMounted(load)
           square
           aria-label="背词设置"
           icon="i-ph-sliders-horizontal"
+          class="hero-action"
           @click="router.push({ name: 'me' })"
         />
       </template>
-    </AppBar>
+    </AppHero>
 
     <AppStateView v-if="loading" state="loading" />
     <AppStateView v-else-if="error" state="error" :error-detail="error" @retry="load" />
@@ -148,7 +150,7 @@ onMounted(load)
       <!-- 入口组 -->
       <section class="entries">
         <button class="entry" type="button" @click="router.push({ name: 'packs' })">
-          <img class="entry__art" src="/assets/generated/pack@2x.webp" alt="" />
+          <img class="entry__art" src="/assets/generated/pack-64@2x.webp" alt="" />
           <span class="entry__text">
             <span class="entry__name">全部词库</span>
             <span class="entry__sub">换一个词库学</span>
@@ -156,7 +158,7 @@ onMounted(load)
           <UIcon class="entry__arrow" name="i-ph-caret-right" />
         </button>
         <button class="entry" type="button" @click="router.push({ name: 'vocab' })">
-          <img class="entry__art" src="/assets/generated/vocab@2x.webp" alt="" />
+          <img class="entry__art" src="/assets/generated/vocab-64@2x.webp" alt="" />
           <span class="entry__text">
             <span class="entry__name">词汇表</span>
             <span class="entry__sub">{{ metaLine }}</span>
@@ -164,7 +166,7 @@ onMounted(load)
           <UIcon class="entry__arrow" name="i-ph-caret-right" />
         </button>
         <button class="entry" type="button" @click="router.push({ name: 'wrongbook' })">
-          <img class="entry__art" src="/assets/generated/wrongbook@2x.webp" alt="" />
+          <img class="entry__art" src="/assets/generated/wrongbook-64@2x.webp" alt="" />
           <span class="entry__text">
             <span class="entry__name">错题本</span>
             <span class="entry__sub">把错的捡回来</span>
@@ -177,6 +179,11 @@ onMounted(load)
 </template>
 
 <style scoped>
+.hero-action {
+  color: var(--color-on-primary);
+  flex: 0 0 auto;
+}
+
 .page {
   display: flex;
   flex-direction: column;

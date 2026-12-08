@@ -7,6 +7,7 @@
  *   accuracy === null 显示「—」，不显示 0%
  */
 import { computed, onMounted, ref } from 'vue'
+import AppHero from '@/ui/components/AppHero.vue'
 import AppBar from '@/ui/components/AppBar.vue'
 import AppStateView from '@/ui/components/AppStateView.vue'
 import { useApp } from '@/ui/composables/useApp'
@@ -63,7 +64,7 @@ onMounted(load)
 
 <template>
   <div class="page">
-    <AppBar title="统计" :subtitle="stats?.today.dayKey ?? ''" />
+    <AppHero image="stats" title="统计" :subtitle="stats?.today.dayKey ?? ''" compact />
 
     <AppStateView v-if="loading" state="loading" />
     <AppStateView v-else-if="error" state="error" :error-detail="error" @retry="load" />

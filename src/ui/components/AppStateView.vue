@@ -58,7 +58,7 @@ const emit = defineEmits<{
   <!-- 空 -->
   <div v-else-if="state === 'empty'" class="state-view state-view--center">
     <div class="state-empty">
-      <img class="state-art" src="@/../assets/generated/emptyshelf@2x.webp" alt="" />
+      <img class="state-art" src="@/../assets/generated/emptyshelf-96@2x.webp" alt="" />
       <p class="state-title">{{ emptyTitle }}</p>
       <p class="state-meta">{{ emptyText }}</p>
       <UButton color="primary" variant="solid" :label="emptyAction" @click="emit('empty-action')" />
@@ -68,7 +68,7 @@ const emit = defineEmits<{
   <!-- 错误 -->
   <div v-else class="state-view state-view--center">
     <div class="state-empty">
-      <img class="state-art" src="@/../assets/generated/emptyshelf@2x.webp" alt="" />
+      <img class="state-art" src="@/../assets/generated/emptyshelf-96@2x.webp" alt="" />
       <p class="state-title">{{ errorTitle }}</p>
       <p class="state-meta">{{ errorText }}</p>
       <UButton color="primary" variant="solid" :label="retryText" @click="emit('retry')" />

@@ -118,7 +118,7 @@ onMounted(load)
 
     <div v-else-if="detail" class="body">
       <section class="hero">
-        <img class="hero__cover" src="/assets/generated/pack@2x.webp" alt="" />
+        <img class="hero__cover" src="/assets/generated/pack-96@2x.webp" alt="" />
         <span class="hero__text">
           <span class="hero__name">{{ detail.pack.name ?? packId }}</span>
           <span class="hero__meta">{{ sizeLine }} · v{{ detail.pack.version }}</span>

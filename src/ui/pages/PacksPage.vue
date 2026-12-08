@@ -18,6 +18,7 @@
  */
 import { computed, onMounted, ref } from 'vue'
 import { useRouter } from 'vue-router'
+import AppHero from '@/ui/components/AppHero.vue'
 import { listAvailablePacks, type AvailablePack } from '@/services/content/catalog-source'
 import { downloadPack } from '@/services/content/download'
 import { setCurrentPack } from '@/services/content/catalog'
@@ -140,21 +141,7 @@ onMounted(load)
 
 <template>
   <div class="page">
-    <!-- 头部：对齐原型 hero + topbar -->
-    <header class="store-hero">
-      <div class="store-hero__bar">
-        <UButton
-          color="neutral"
-          variant="ghost"
-          square
-          aria-label="返回"
-          icon="i-ph-caret-left"
-          @click="router.push({ name: 'words' })"
-        />
-        <span class="store-hero__title">词库商店</span>
-      </div>
-      <p class="store-hero__meta">官方与拓展学习包 · 离线可用</p>
-    </header>
+    <AppHero image="store" back="words" title="词库商店" subtitle="官方与拓展学习包 · 离线可用" compact />
 
     <div class="store-body">
       <UInput
@@ -211,7 +198,7 @@ onMounted(load)
       </div>
 
       <div v-else-if="!filtered.length" class="empty-box">
-        <img class="empty-box__art" src="/assets/generated/emptyshelf@2x.webp" alt="" />
+        <img class="empty-box__art" src="/assets/generated/emptyshelf-96@2x.webp" alt="" />
         <p class="empty-box__title">{{ keyword ? '没有匹配的词库' : '这里还没有词库' }}</p>
         <p class="empty-box__text">
           {{ keyword ? '换个关键词试试。' : '词库目录暂时读不到，稍后重试。' }}
@@ -235,7 +222,7 @@ onMounted(load)
             :class="{ 'is-current': p.packId === currentId }"
             @click="router.push({ name: 'pack', params: { packId: p.packId } })"
           >
-            <img class="pack__cover" src="/assets/generated/pack@2x.webp" alt="" />
+            <img class="pack__cover" src="/assets/generated/pack-64@2x.webp" alt="" />
             <span class="pack__body">
               <span class="pack__name">{{ p.name }}</span>
               <span class="pack__desc">{{ descLine(p) }}</span>
@@ -261,7 +248,7 @@ onMounted(load)
               class="pack__tap"
               @click="router.push({ name: 'pack', params: { packId: p.packId } })"
             >
-              <img class="pack__cover" src="/assets/generated/pack@2x.webp" alt="" />
+              <img class="pack__cover" src="/assets/generated/pack-64@2x.webp" alt="" />
               <span class="pack__body">
                 <span class="pack__name">{{ p.name }}</span>
                 <span class="pack__desc">{{ descLine(p) }}</span>
@@ -310,33 +297,6 @@ onMounted(load)
   flex-direction: column;
   flex: 1 1 auto;
   min-height: 0;
-}
-
-/* ---------- 头部（对齐原型 hero） ---------- */
-.store-hero {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-2);
-  padding: calc(var(--space-3) + env(safe-area-inset-top, 0px)) var(--page-pad) var(--space-4);
-  background: var(--color-primary);
-}
-
-.store-hero__bar {
-  display: flex;
-  align-items: center;
-  gap: var(--space-2);
-}
-
-.store-hero__title {
-  font-size: var(--fs-h3);
-  font-weight: var(--fw-bold);
-  color: var(--color-on-primary);
-}
-
-.store-hero__meta {
-  margin: 0;
-  font-size: var(--fs-meta);
-  color: var(--color-on-dark-base);
 }
 
 /* ---------- 内容 ---------- */

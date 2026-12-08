@@ -8,6 +8,7 @@
  */
 import { computed, onMounted, ref } from 'vue'
 import { useRouter } from 'vue-router'
+import AppHero from '@/ui/components/AppHero.vue'
 import AppBar from '@/ui/components/AppBar.vue'
 import { useApp } from '@/ui/composables/useApp'
 import { getLearningSettings, updateLearningSettings, type LearningSettings } from '@/services/settings'
@@ -108,12 +109,12 @@ onMounted(load)
 
 <template>
   <div class="page">
-    <AppBar back title="我的" />
+    <AppHero image="settings" back="home" title="我的" compact />
 
     <div class="body">
       <section class="card">
         <div class="brand-row">
-          <img class="brand-logo" src="/assets/generated/logo@2x.webp" alt="" />
+          <img class="brand-logo" src="/assets/generated/logo-48@2x.webp" alt="" />
           <span class="brand-text">
             <span class="brand-name">小S英语</span>
             <span class="brand-sub">我家的私人英语教练 · v{{ version }}</span>
