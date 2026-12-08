@@ -8,17 +8,26 @@
  *
  * - 学习设置：每日新词额度、复习上限（离散值用 chips，不上 stepper 避免越界）
  * - 存储：占用 / 自检 / 持久化申请
- * - 备份：导出
+ * - 备份：导出 / 导入（校验后二次确认，导入前由服务层自动快照）
  * - 入口：词库商店 / 词汇表 / 错题本；版本信息
  */
 import { computed, onMounted, ref } from 'vue'
 import { useRouter } from 'vue-router'
 import { useApp } from '@/ui/composables/useApp'
+import { applyFontSize } from '@/ui/composables/useFontSize'
 import { getLearningSettings, updateLearningSettings, type LearningSettings } from '@/services/settings'
 import { getStorageInfo, requestPersistentStorage, type StorageInfo } from '@/services/system/storage'
 import { readStorageStatus } from '@/services/system/status'
 import { getAppInfo } from '@/services/system/app-info'
-import { backupFileName, exportBackup, serializeBackup } from '@/services/backup'
+import {
+  backupFileName,
+  exportBackup,
+  importBackup,
+  parseBackupJson,
+  serializeBackup,
+  BackupVersionError,
+  type BackupDocument,
+} from '@/services/backup'
 
 const router = useRouter()
 const app = useApp()
@@ -30,6 +39,13 @@ const checkOk = ref<boolean | null>(null)
 const checkDetail = ref('')
 const message = ref('')
 const busy = ref(false)
+
+const importInput = ref<HTMLInputElement | null>(null)
+const pendingImport = ref<{ document: BackupDocument; fileName: string } | null>(null)
+const importMode = ref<'merge' | 'replace'>('merge')
+const importing = ref(false)
+const importError = ref('')
+const importSummary = ref('')
 
 const quotaOptions = [10, 15, 20, 30, 50]
 const revOptions: Array<{ label: string; value: number | null }> = [
@@ -59,6 +75,7 @@ async function load() {
     const [s, info] = await Promise.all([getLearningSettings(db), getStorageInfo()])
     settings.value = s
     storage.value = info
+    applyFontSize(s.fontSize)
   } finally {
     loading.value = false
   }
@@ -109,6 +126,63 @@ async function doExport() {
 
 function back(): void {
   router.push({ name: 'home' })
+}
+
+function openImportPicker(): void {
+  importError.value = ''
+  importSummary.value = ''
+  importInput.value?.click()
+}
+
+async function onImportFile(event: Event): Promise<void> {
+  const input = event.target as HTMLInputElement
+  const file = input.files?.[0]
+  input.value = ''
+  if (!file) return
+  importError.value = ''
+  importSummary.value = ''
+  pendingImport.value = null
+  try {
+    const document = parseBackupJson(await file.text())
+    pendingImport.value = { document, fileName: file.name }
+    importMode.value = 'merge'
+  } catch (e) {
+    importError.value = importErrorText(e)
+  }
+}
+
+function cancelImport(): void {
+  pendingImport.value = null
+  importMode.value = 'merge'
+}
+
+async function confirmImport(): Promise<void> {
+  const db = app.db.value
+  const pending = pendingImport.value
+  if (!db || !pending || importing.value) return
+  importing.value = true
+  importError.value = ''
+  importSummary.value = ''
+  try {
+    const result = await importBackup(db, pending.document, { mode: importMode.value })
+    importSummary.value = `${result.mode === 'replace' ? '已完整替换' : '已合并'}：卡 ${result.cards} · 复习 ${result.reviews} · 事件 ${result.events} · 设置 ${result.settings}；导入前快照 ${result.snapshotKey}`
+    pendingImport.value = null
+    await load()
+    await app.reloadCurrent()
+  } catch (e) {
+    importError.value = importErrorText(e)
+  } finally {
+    importing.value = false
+  }
+}
+
+function importErrorText(error: unknown): string {
+  if (error instanceof BackupVersionError) return '备份来自更新版本的应用，请先升级再导入'
+  const text = error instanceof Error ? error.message : String(error)
+  if (text === 'invalid backup json') return '文件不是有效的 JSON'
+  if (text === 'unsupported backup format') return '不是小S英语的备份文件'
+  if (text.startsWith('invalid backup section')) return '备份文件缺少必要数据，已拒绝导入'
+  return text
 }
 
 onMounted(load)
@@ -196,10 +270,72 @@ onMounted(load)
 
         <section class="card">
           <span class="card__title">备份</span>
-          <p class="meta">导出一份本机学习数据，换设备时可以导回来。</p>
-          <button class="btn btn--primary btn--sm" type="button" @click="doExport">
-            导出备份文件
-          </button>
+          <p class="meta">导出一份本机学习数据，换设备时再导回来。导入前会自动在本机留一份快照。</p>
+          <div class="row">
+            <button class="btn btn--primary btn--sm" type="button" @click="doExport">
+              导出备份文件
+            </button>
+            <button class="btn btn--secondary btn--sm" type="button" @click="openImportPicker">
+              导入备份文件
+            </button>
+          </div>
+          <input
+            ref="importInput"
+            type="file"
+            accept=".json,application/json"
+            hidden
+            @change="onImportFile"
+          />
+
+          <div v-if="pendingImport" class="banner banner--warn">
+            <p>
+              已读取「{{ pendingImport.fileName }}」：卡 {{ pendingImport.document.cards.length }} ·
+              复习 {{ pendingImport.document.reviews.length }} · 事件
+              {{ pendingImport.document.events.length }}
+            </p>
+            <div class="row">
+              <button
+                type="button"
+                class="chip chip--outline"
+                :class="{ 'is-on': importMode === 'merge' }"
+                @click="importMode = 'merge'"
+              >
+                合并（推荐）
+              </button>
+              <button
+                type="button"
+                class="chip chip--outline"
+                :class="{ 'is-on': importMode === 'replace' }"
+                @click="importMode = 'replace'"
+              >
+                完整替换
+              </button>
+            </div>
+            <p v-if="importMode === 'replace'" class="meta">
+              完整替换会覆盖本机当前学习记录（导入前仍会留快照）。
+            </p>
+            <div class="row">
+              <button
+                class="btn btn--primary btn--sm"
+                type="button"
+                :disabled="importing"
+                @click="confirmImport"
+              >
+                {{ importing ? '正在导入…' : importMode === 'replace' ? '确认完整替换' : '确认合并导入' }}
+              </button>
+              <button
+                class="btn btn--secondary btn--sm"
+                type="button"
+                :disabled="importing"
+                @click="cancelImport"
+              >
+                取消
+              </button>
+            </div>
+          </div>
+
+          <div v-if="importError" class="banner banner--error">{{ importError }}</div>
+          <div v-if="importSummary" class="banner banner--ok">{{ importSummary }}</div>
         </section>
       </div>
 

@@ -7,9 +7,13 @@
  *
  * 顶层页面（home/words/stats）：显示底部导航；学习会话/详情等沉浸页：隐藏底栏，走页面自己的顶栏
  */
-import { computed } from 'vue'
+import { computed, onMounted, onUnmounted, ref } from 'vue'
 import { RouterView, useRoute, useRouter } from 'vue-router'
 import AppTabbar from '@/ui/components/AppTabbar.vue'
+import { useApp } from '@/ui/composables/useApp'
+import { applyFontSize } from '@/ui/composables/useFontSize'
+import { getLearningSettings } from '@/services/settings'
+import { onAppUpdateReady } from '@/shell/pwa'
 
 /** 显示底部导航的顶层页面 */
 const TAB_ROUTES = new Set(['home', 'words', 'stats'])
@@ -27,6 +31,45 @@ const RAIL_ITEMS = [
 ]
 
 const activeName = computed(() => String(route.name ?? ''))
+
+/** 学习四关内不弹更新提示，避免答题/录音被打断（D-083）。 */
+const LEARNING_ROUTES = new Set(['quiz', 'card', 'read', 'spell'])
+const isLearningRoute = computed(() => LEARNING_ROUTES.has(activeName.value))
+
+const app = useApp()
+
+const updateReady = ref(false)
+const updating = ref(false)
+let runUpdate: (() => Promise<void>) | null = null
+
+const disposeUpdate = onAppUpdateReady((apply) => {
+  runUpdate = apply
+  updateReady.value = true
+})
+
+onUnmounted(disposeUpdate)
+
+async function applyUpdateNow(): Promise<void> {
+  if (!runUpdate || updating.value) return
+  updating.value = true
+  try {
+    await runUpdate()
+  } finally {
+    updating.value = false
+  }
+}
+
+function later(): void {
+  updateReady.value = false
+}
+
+onMounted(async () => {
+  await app.boot()
+  const db = app.db.value
+  if (!db) return
+  const settings = await getLearningSettings(db)
+  applyFontSize(settings.fontSize)
+})
 </script>
 
 <template>
@@ -46,6 +89,20 @@ const activeName = computed(() => String(route.name ?? ''))
     </nav>
 
     <div class="app__body">
+      <div v-if="updateReady && !isLearningRoute" class="lightbar">
+        <div class="banner banner--warn">
+          <span class="grow">有新版本可用，学完这一轮再切换也可以。</span>
+          <button class="btn btn--secondary btn--sm" type="button" @click="later">稍后</button>
+          <button
+            class="btn btn--primary btn--sm"
+            type="button"
+            :disabled="updating"
+            @click="applyUpdateNow"
+          >
+            {{ updating ? '更新中…' : '立即更新' }}
+          </button>
+        </div>
+      </div>
       <RouterView v-slot="{ Component }">
         <component :is="Component" />
       </RouterView>

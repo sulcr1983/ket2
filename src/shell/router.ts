@@ -20,6 +20,7 @@ const routes: RouteRecordRaw[] = [
   // ---- 词汇 / 错题 ----
   { path: '/words/list', name: 'vocab', component: () => import('@/ui/pages/VocabPage.vue') },
   { path: '/words/wrong', name: 'wrongbook', component: () => import('@/ui/pages/WrongbookPage.vue') },
+  { path: '/words/settings', name: 'wordSettings', component: () => import('@/ui/pages/WordSettingsPage.vue') },
 
   // ---- 学习四关（共用 learning 壳）----
   { path: '/learn/:packId/quiz', name: 'quiz', component: () => import('@/ui/pages/QuizPage.vue') },

@@ -122,7 +122,7 @@ onMounted(load)
           class="iconbtn"
           type="button"
           aria-label="背词设置"
-          @click="router.push({ name: 'me' })"
+          @click="router.push({ name: 'wordSettings' })"
         >
           <UIcon name="i-ph-sliders-horizontal" />
         </button>

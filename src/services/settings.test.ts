@@ -4,12 +4,13 @@ import { closeDatabase, deleteDatabase, openDatabase } from '@/platform/idb'
 import {
   DEFAULT_LEARNING_SETTINGS,
   applyGatePreset,
+  applyPackGatePreset,
   getGateConfig,
   getLearningSettings,
   updateLearningSettings,
   updatePackGateModules,
 } from '@/services/settings'
-import type { LearningGate } from '@/core/gates'
+import type { GatePreset, LearningGate } from '@/core/gates'
 
 let name: string
 let db: IDBDatabase
@@ -91,6 +92,21 @@ describe('learning settings service', () => {
 
     await updatePackGateModules(db, 'pack-a', null)
     expect((await getLearningSettings(db)).byPack['pack-a']).toBeUndefined()
+  })
+
+  it('applies a preset to the current pack layer only', async () => {
+    const result = await applyPackGatePreset(db, 'pack-x', 'recognition-only')
+    expect(result.byPack['pack-x']).toEqual({
+      recognition: 'on',
+      card: 'off',
+      reading: 'off',
+      spelling: 'off',
+    })
+    expect(result.modulesL1).toEqual({})
+
+    await expect(
+      applyPackGatePreset(db, 'pack-x', 'bogus' as GatePreset),
+    ).rejects.toThrow(/preset/)
   })
 
   it('rejects invalid gate layers and orders', async () => {

@@ -171,3 +171,15 @@ export async function applyGatePreset(
   }
   return updateLearningSettings(db, { modulesL1: { ...GATE_PRESETS[preset] } })
 }
+
+/** 把预设写入当前词库层（L2），不动全局层；传 null 可恢复跟随全局。 */
+export async function applyPackGatePreset(
+  db: IDBDatabase,
+  packId: string,
+  preset: GatePreset,
+): Promise<LearningSettings> {
+  if (!Object.prototype.hasOwnProperty.call(GATE_PRESETS, preset)) {
+    throw new Error(`unknown gate preset: ${preset}`)
+  }
+  return updatePackGateModules(db, packId, { ...GATE_PRESETS[preset] })
+}
