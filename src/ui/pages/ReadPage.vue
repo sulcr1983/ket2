@@ -1,6 +1,12 @@
 <script setup lang="ts">
 /**
- * 朗读关（spec 01 §3.4 / spec 14 §4.2 / 契约 §8.1）
+ * 朗读关（原型 jade-v3.html `data-screen="speak"` / spec 01 §3.4 / spec 14 §4.2 / 契约 §8.1）
+ *
+ * 结构**直接采用原型**（card card--stem card--stem-photo stack / stem / audio /
+ * stack--sm center / mic / mic__state / mic__timer / wave / card--tint 评分与未评分 /
+ * banner--warn），样式全部来自 `src/ui/components.css`，本页不写 scoped（spec 14 §8.2 第 9 条）。
+ *
+ * 图标一律 Phosphor（spec 14 §2.8 禁止 emoji）。
  *
  * 硬规则：
  * - 讯飞 word 级真实评分；评分不评 FSRS；不落原始录音（只写 events words/read）
@@ -210,6 +216,9 @@ const starText = computed(() => {
   return '★☆☆'
 })
 
+/** 波形 8 根柱子：静态高度（动效克制，不做持续动画） */
+const WAVE_HEIGHTS = ['30%', '70%', '45%', '85%', '55%', '35%', '75%', '40%']
+
 async function goNext(): Promise<void> {
   const db = app.db.value
   const config = gates.value
@@ -252,201 +261,72 @@ onBeforeUnmount(() => {
     @exit="exit"
     @primary="goNext"
   >
-    <div v-if="session.loading.value" class="hint">正在准备…</div>
+    <div v-if="session.loading.value" class="empty">
+      <p class="empty__title">正在准备…</p>
+    </div>
 
-    <div v-else-if="session.error.value" class="hint hint--error">{{ session.error.value }}</div>
+    <div v-else-if="session.error.value" class="empty">
+      <p class="empty__title">朗读关没能加载</p>
+      <p class="meta">{{ session.error.value }}</p>
+    </div>
 
-    <div v-else-if="!item" class="hint">暂时没有可以朗读的单词</div>
+    <div v-else-if="!item" class="empty">
+      <p class="empty__title">暂时没有可以朗读的单词</p>
+    </div>
 
-    <div v-else class="read">
-      <div class="word">
-        <p class="word__text">{{ entry?.w ?? '单词' }}</p>
-        <p v-if="entry?.ph" class="word__ph">{{ entry.ph }}</p>
-        <p v-if="entry?.zh" class="word__zh">{{ entry.zh }}</p>
+    <section v-else class="card card--stem card--stem-photo stack">
+      <div class="stem">
+        <p class="stem__word">{{ entry?.w ?? '单词' }}</p>
+        <p v-if="entry?.ph" class="stem__ph">{{ entry.ph }}</p>
+        <p v-if="entry?.zh" class="stem__zh">{{ entry.zh }}</p>
       </div>
 
-      <button class="sample" type="button" @click="playSample">
-        <span aria-hidden="true">🔊</span>
-        听示范
-      </button>
-      <p v-if="audioHint" class="hint-line">{{ audioHint }}</p>
+      <div class="row">
+        <button class="audio" type="button" aria-label="听示范" @click="playSample">
+          <UIcon name="i-ph-speaker-high" />
+        </button>
+      </div>
 
-      <div class="mic-zone">
+      <div class="stack stack--sm center">
         <button
           class="mic"
-          :class="{ 'mic--on': phase === 'recording' }"
+          :class="{ 'is-recording': phase === 'recording' }"
           type="button"
           :disabled="phase === 'submitting'"
           :aria-label="micLabel"
           @click="toggleRecord"
         >
-          <span class="mic__icon" aria-hidden="true">🎤</span>
+          <UIcon name="i-ph-microphone" />
         </button>
-        <p class="mic__label">{{ micLabel }}</p>
-        <p v-if="statusText" class="mic__status">{{ statusText }}</p>
+        <p class="mic__state">{{ micLabel }}</p>
+        <p v-if="statusText" class="mic__timer">{{ statusText }}</p>
+        <div v-if="phase === 'recording'" class="wave" aria-hidden="true">
+          <i v-for="(h, i) in WAVE_HEIGHTS" :key="i" :style="{ '--h': h }" />
+        </div>
       </div>
 
-      <div v-if="scored" class="score">
-        <p class="score__value">{{ score }}<span class="score__unit">分</span></p>
-        <p class="score__stars" aria-hidden="true">{{ starText }}</p>
+      <!-- 已评分（原型 speakResult） -->
+      <div v-if="scored" class="card card--tint stack stack--sm">
+        <div class="row row--between">
+          <b>本次评分</b>
+          <span class="chip chip--mint">{{ score }} 分</span>
+        </div>
+        <p class="muted">{{ starText }}</p>
       </div>
 
-      <p v-if="degradeText" class="degrade">{{ degradeText }}</p>
-    </div>
+      <!-- 未评分（原型 speakUnscored，中性色不用错误色） -->
+      <div v-else-if="degradeText" class="card card--tint stack stack--sm">
+        <div class="row row--between">
+          <b>本次评分</b>
+          <span class="chip chip--outline">未评分</span>
+        </div>
+        <p class="muted">{{ degradeText }}</p>
+      </div>
+
+      <div v-if="audioHint" class="banner banner--warn">
+        <UIcon name="i-ph-info" />
+        <span>{{ audioHint }}</span>
+      </div>
+    </section>
   </LearnShell>
 </template>
-
-<style scoped>
-.read {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: var(--space-3);
-  padding: var(--space-3) 0;
-}
-
-.word {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 2px;
-  text-align: center;
-}
-
-.word__text {
-  margin: 0;
-  font-size: var(--fs-word);
-  font-weight: var(--fw-bold);
-  color: var(--color-text);
-}
-
-.word__ph {
-  margin: 0;
-  font-size: var(--fs-meta);
-  color: var(--color-text-subtle);
-}
-
-.word__zh {
-  margin: 0;
-  font-size: var(--fs-body);
-  color: var(--color-text-muted);
-}
-
-.sample {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--space-2);
-  min-height: var(--tap-min);
-  padding: 0 var(--space-4);
-  border: 1px solid var(--color-line);
-  border-radius: var(--radius-pill);
-  background: var(--color-surface);
-  color: var(--color-text);
-  font-size: var(--fs-body);
-  font-weight: var(--fw-bold);
-  cursor: pointer;
-}
-
-.hint-line {
-  margin: 0;
-  font-size: var(--fs-meta);
-  color: var(--color-text-subtle);
-}
-
-.mic-zone {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: var(--space-2);
-  margin-top: var(--space-2);
-}
-
-.mic {
-  display: grid;
-  place-items: center;
-  width: 96px;
-  height: 96px;
-  border: 2px solid var(--color-accent-mint-border);
-  border-radius: 50%;
-  background: var(--color-accent-mint-container);
-  cursor: pointer;
-}
-
-/* 录音中只做静态高亮，不做脉冲动画（spec 14 §6 动效克制） */
-.mic--on {
-  border-color: var(--color-primary);
-  background: var(--color-primary);
-}
-
-.mic--on .mic__icon {
-  filter: grayscale(1) brightness(3);
-}
-
-.mic__icon {
-  font-size: 36px;
-  line-height: 1;
-}
-
-.mic__label {
-  margin: 0;
-  font-size: var(--fs-body);
-  font-weight: var(--fw-bold);
-  color: var(--color-text);
-}
-
-.mic__status {
-  margin: 0;
-  font-size: var(--fs-meta);
-  color: var(--color-text-subtle);
-}
-
-.score {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 2px;
-  padding: var(--space-3) var(--space-5);
-  border-radius: var(--radius-card);
-  background: var(--color-accent-amber-container);
-}
-
-.score__value {
-  margin: 0;
-  font-size: var(--fs-title);
-  font-weight: var(--fw-bold);
-  color: var(--color-text);
-}
-
-.score__unit {
-  margin-left: 2px;
-  font-size: var(--fs-meta);
-}
-
-.score__stars {
-  margin: 0;
-  font-size: var(--fs-body);
-  letter-spacing: 0.2em;
-}
-
-/* 未评分：中性色，不用错误色（spec 14 §4.2） */
-.degrade {
-  margin: 0;
-  padding: var(--space-2) var(--space-3);
-  border-radius: var(--radius-row);
-  background: var(--color-surface-muted);
-  color: var(--color-text-muted);
-  font-size: var(--fs-meta);
-  text-align: center;
-}
-
-.hint {
-  margin: 0;
-  padding: var(--space-4);
-  color: var(--color-text-subtle);
-  font-size: var(--fs-meta);
-}
-
-.hint--error {
-  color: var(--color-danger, var(--color-text));
-}
-</style>
