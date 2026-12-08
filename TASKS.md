@@ -2,7 +2,7 @@
 
 > **地位**：MVP-1 的唯一执行任务板；不是产品/契约真源。任务范围、验收以 BLUEPRINT、PRODUCT、DECISIONS、docs/spec 为准。
 >
-> **当前**：2026-12-08；生产测试 **159/159**；服务层 UI 契约已收口 `docs/spec/15-服务层UI契约.md`（81/81 导出 100% 覆盖）；**T-014 已解除阻塞**（服务侧缺口补齐），下一步 UI 侧开工。
+> **当前**：2026-12-08；生产测试 **167/167**；词库商店服务已开放（83 包 / 125,772 词，`docs/spec/15` §6.3.1）；**T-014 服务侧全部就绪**，前端可直接开工。
 
 ---
 
@@ -187,6 +187,17 @@
   - 验收：`npm run check` 通过；`NODE_OPTIONS= npm run build` 通过；契约 81 个公开导出 100% 覆盖（逐个核对源码存在性 + 反向查漏）。
   - 证据：`npx vitest run` → 45 文件 / **159 测试全过**（新增 `read.test.ts` 3 项、spelling +3 项、catalog +3 项）；`git diff --stat` 仅服务层 + 文档，零 `src/ui/**`、零 `router.ts`。
   - 未做：UI 页面实现（属 T-014～T-017，前端会话负责）。
+
+- [x] **T-048 词库商店服务：在线目录 + 本地合并** — DONE 2026-12-08
+  - 依据：前端会话反馈「`listPacks` 只返回已安装包，商店只能看到 1 个，实际有 83 个」；`docs/spec/15` §6.3.1。
+  - 交付：
+    - [x] `content/scripts/build-pack-catalog.mjs` → `public/content/pack-catalog.json`（扫 `public/content/packs/<id>/<version>/manifest.json`，每包取最高版本，坏包进 `skippedDetail` 不静默丢弃）。
+    - [x] `src/services/content/catalog-source.ts`：`listAvailablePacks(db, { loadCatalog? })`、`loadPackCatalogFromPublic()`、`resetPackCatalogCache()`。
+    - [x] 合并规则：目录有本地无=`available`；版本相同=`installed`；目录更新=`needsUpdate`；本地独有仍列出=`installed`（可卸载）。
+    - [x] 目录拉取失败降级为只返回本地包，页面不空白。
+    - [x] `npm run content:catalog` 命令登记（package.json）。
+  - 验收：`npm run check` 通过；真实目录端到端验证。
+  - 证据：真实产物 **83 包 / 125,772 词 / 0 跳过 / 1 个带 Part**；`catalog-source.test.ts` 8 项；总测试 **46 文件 / 167 项全过**；baseUrl 抽查 3 个 manifest 均真实存在。
 
 ---
 

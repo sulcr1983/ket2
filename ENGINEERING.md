@@ -62,6 +62,7 @@ cd tests && npm test                 # S2.1 参考基线 83: 82 pass / 1 skip / 
 cd tests && node scripts/real-pool-smoke.mjs
 KET_V1_POOL=content/source/pool/lex/2026.12.5.json node content/scripts/convert-v1-pool.mjs
 KET_V1_ROOT=/path/to/ket node tests/scripts/generate-fsrs-fixture.mjs
+npm run content:catalog             # 重建词库商店目录 public/content/pack-catalog.json
 ```
 
 - 本机坑：Vite build 时 `NODE_OPTIONS=` 清空（safe-delete 垫片会 ETIMEDOUT）。

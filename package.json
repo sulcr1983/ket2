@@ -12,6 +12,7 @@
     "test:watch": "vitest",
     "typecheck": "vue-tsc --noEmit",
     "check:layout": "node scripts/check-layout.mjs",
+    "content:catalog": "node content/scripts/build-pack-catalog.mjs",
     "check": "npm run check:layout && npm run typecheck && npm test",
     "check:visual": "node scripts/check-visual.mjs"
   },
