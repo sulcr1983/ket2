@@ -1,17 +1,17 @@
 <script setup lang="ts">
 /**
- * 学习说明页（spec 12 §4.4「有 Part：Part 列表；无 Part：学习说明 + 开始学习」/ spec 02.2）
+ * 学习说明页（原型 jade-v3.html `data-screen="guide"` / spec 12 §4.4）
+ *
+ * 结构**直接采用原型**（lightbar / content--center / card card--row × 4 / ill--mini /
+ * entry__sub / meta center / btn--primary btn--block），
+ * 样式全部来自 `src/ui/components.css`，本页不写 scoped（spec 14 §8.2 第 9 条）。
  *
  * 两个入口共用一页：
- * - 有 Part：从 Part 列表带 `?part=<partId>` 进入，说明后「开始学习」直接进会话
- * - 无 Part：从内容包详情进入，说明后「开始学习」进入第一关
- *
- * 为什么不把「开始」放在 Part 列表：spec 12 §5.1 首次打开流程是
- * 「第一个 Part → 学习说明 → 开始」，说明页是学习前的最后一步。
+ * - 有 Part：从 Part 列表带 `?part=<partId>` 进入，说明后「开始」直接进会话
+ * - 无 Part：从内容包详情进入，说明后「开始」进入第一关
  */
 import { computed, onMounted, ref } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
-import AppBar from '@/ui/components/AppBar.vue'
 import { useApp } from '@/ui/composables/useApp'
 import { firstGateRoute } from '@/ui/composables/useLearningSession'
 import { getGateConfig } from '@/services/settings'
@@ -28,12 +28,7 @@ const meta = computed<PackMeta | undefined>(() => app.packMeta.value as PackMeta
 
 const partName = computed(() => {
   const p = meta.value?.parts.find((part) => part.partId === partId.value)
-  return p?.name ?? '本部分'
-})
-
-const partWordCount = computed(() => {
-  const p = meta.value?.parts.find((part) => part.partId === partId.value)
-  return p?.wordCount ?? meta.value?.wordCount ?? 0
+  return p?.name ?? ''
 })
 
 const starting = ref(false)
@@ -76,167 +71,63 @@ function back(): void {
 </script>
 
 <template>
-  <div class="page">
-    <AppBar :back="true" title="学习说明" />
-
-    <div class="page__body">
-      <section class="card">
-        <h1 class="card__title">
-          {{ partId ? `即将学习 · ${partName}` : '即将开始学习' }}
-        </h1>
-        <p class="card__sub">{{ meta?.name ?? '当前词库' }} · {{ partWordCount }} 词</p>
-
-        <ol class="steps">
-          <li class="steps__item">
-            <span class="steps__no">1</span>
-            <span>先认出单词的意思（答错可以再选，直到答对或跳过）</span>
-          </li>
-          <li class="steps__item">
-            <span class="steps__no">2</span>
-            <span>看看词卡：音标、释义、例句和发音</span>
-          </li>
-          <li class="steps__item">
-            <span class="steps__no">3</span>
-            <span>跟着读一遍，可以录下来评分；不方便打分也能继续</span>
-          </li>
-          <li class="steps__item">
-            <span class="steps__no">4</span>
-            <span>自己拼一遍，拼错了可以重来</span>
-          </li>
-        </ol>
-
-        <p class="card__note">中途离开会自动保存，下次可以接着学。</p>
-      </section>
-
-      <p v-if="error" class="error">{{ error }}</p>
-
-      <div class="actions">
-        <button class="btn btn--primary" type="button" :disabled="starting" @click="start">
-          {{ starting ? '正在准备…' : '开始学习' }}
+  <section class="screen">
+    <div class="lightbar">
+      <div class="topbar">
+        <button class="iconbtn iconbtn--plain" type="button" aria-label="返回" @click="back">
+          <UIcon name="i-ph-caret-right" class="rotate-180" />
         </button>
-        <button class="btn btn--ghost" type="button" @click="back">返回</button>
+        <div class="topbar__title">
+          学习说明
+          <span v-if="partName" class="topbar__sub">{{ partName }}</span>
+        </div>
       </div>
     </div>
-  </div>
+
+    <div class="content content--center">
+      <section class="card card--row">
+        <img class="ill ill--mini" src="/assets/generated/flashcards@2x.webp" alt="" />
+        <span class="grow">
+          <b>识别</b>
+          <span class="entry__sub">看单词选意思，先认个脸熟。</span>
+        </span>
+      </section>
+
+      <section class="card card--row">
+        <img class="ill ill--mini" src="/assets/generated/library-52@2x.webp" alt="" />
+        <span class="grow">
+          <b>词卡</b>
+          <span class="entry__sub">看释义和例句，自己点继续。</span>
+        </span>
+      </section>
+
+      <section class="card card--row">
+        <img class="ill ill--mini" src="/assets/generated/speaking-44@2x.webp" alt="" />
+        <span class="grow">
+          <b>朗读</b>
+          <span class="entry__sub">说出来会有评分，不满意可以再读。</span>
+        </span>
+      </section>
+
+      <section class="card card--row">
+        <img class="ill ill--mini" src="/assets/generated/plan@2x.webp" alt="" />
+        <span class="grow">
+          <b>拼写</b>
+          <span class="entry__sub">连错 4 次会直接给答案。</span>
+        </span>
+      </section>
+
+      <p class="meta center">任何一关都可以跳过，跳过的词会进错题本。</p>
+
+      <div v-if="error" class="banner banner--error">
+        <UIcon name="i-ph-warning-circle-fill" />
+        <span>{{ error }}</span>
+      </div>
+
+      <button class="btn btn--primary btn--block" type="button" :disabled="starting" @click="start">
+        {{ starting ? '正在准备…' : partName ? '开始这个 Part' : '开始学习' }}
+      </button>
+      <button class="btn btn--ghost btn--block" type="button" @click="back">返回</button>
+    </div>
+  </section>
 </template>
-
-<style scoped>
-.page {
-  display: flex;
-  flex-direction: column;
-  flex: 1 1 auto;
-  min-height: 0;
-}
-
-.page__body {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-3);
-  flex: 1 1 auto;
-  padding: var(--space-4) var(--page-pad);
-}
-
-.card {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-3);
-  padding: var(--space-4);
-  border: 1px solid var(--color-line);
-  border-radius: var(--radius-card);
-  background: var(--color-surface);
-}
-
-.card__title {
-  margin: 0;
-  font-size: var(--fs-title);
-  font-weight: var(--fw-bold);
-  color: var(--color-text);
-}
-
-.card__sub {
-  margin: 0;
-  font-size: var(--fs-meta);
-  color: var(--color-text-subtle);
-}
-
-.steps {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-3);
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.steps__item {
-  display: flex;
-  align-items: flex-start;
-  gap: var(--space-3);
-  font-size: var(--fs-body);
-  line-height: 1.6;
-  color: var(--color-text);
-}
-
-.steps__no {
-  flex: 0 0 auto;
-  display: grid;
-  place-items: center;
-  width: 28px;
-  height: 28px;
-  border-radius: 50%;
-  background: var(--color-accent-mint-container);
-  color: var(--color-text);
-  font-size: var(--fs-meta);
-  font-weight: var(--fw-bold);
-}
-
-.card__note {
-  margin: 0;
-  font-size: var(--fs-meta);
-  color: var(--color-text-subtle);
-}
-
-.error {
-  margin: 0;
-  padding: var(--space-3);
-  border-radius: var(--radius-row);
-  background: var(--color-surface-muted);
-  color: var(--color-text);
-  font-size: var(--fs-meta);
-}
-
-.actions {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-2);
-  margin-top: auto;
-  padding-top: var(--space-3);
-}
-
-.btn {
-  min-height: var(--tap-min);
-  padding: 0 var(--space-4);
-  border: 1px solid var(--color-line);
-  border-radius: var(--radius-pill);
-  background: var(--color-surface);
-  color: var(--color-text);
-  font-size: var(--fs-body);
-  font-weight: var(--fw-bold);
-  cursor: pointer;
-}
-
-.btn--primary {
-  border-color: transparent;
-  background: var(--color-primary);
-  color: var(--color-on-primary);
-}
-
-.btn--ghost {
-  background: transparent;
-}
-
-.btn:disabled {
-  opacity: 0.6;
-  cursor: default;
-}
-</style>
