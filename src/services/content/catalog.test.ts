@@ -1,7 +1,9 @@
 import 'fake-indexeddb/auto'
 import { afterEach, beforeEach, describe, expect, it } from 'vitest'
 import { closeDatabase, deleteDatabase, openDatabase } from '@/platform/idb'
-import { getPackDetail, listPacks } from '@/services/content/catalog'
+import { getCurrentPack, getPackDetail, listPacks, setCurrentPack } from '@/services/content/catalog'
+import { getPackMeta } from '@/services/content/read'
+import { getLearningSettings } from '@/services/settings'
 import { installPackData } from '@/services/content/install'
 import { submitFirstAnswer } from '@/services/learning/answer'
 import { completeSession } from '@/services/learning/session'
@@ -69,6 +71,19 @@ describe('content catalog service', () => {
     ])
   })
 
+  it('reports the same word counts as getPackMeta so pages never hardcode numbers', async () => {
+    const [summary] = await listPacks(db)
+    const meta = await getPackMeta(db, 'catalog-test')
+    expect(meta).toBeDefined()
+    expect(summary?.wordCount).toBe(meta?.wordCount)
+    expect(summary?.partCount).toBe(meta?.partCount)
+    expect(summary?.parts.map((part) => [part.partId, part.wordCount])).toEqual(
+      meta?.parts.map((part) => [part.partId, part.wordCount]),
+    )
+    // 各 Part 词数相加必须等于总词数（本夹具无未归属词）
+    expect(summary?.parts.reduce((sum, part) => sum + part.wordCount, 0)).toBe(summary?.wordCount)
+  })
+
   it('reads pack detail and part progress from seen cards', async () => {
     for (const [index, eid] of ['e_aaaaaaaa', 'e_aaaaaaab'].entries()) {
       await submitFirstAnswer(db, {
@@ -114,5 +129,29 @@ describe('content catalog service', () => {
     })
     const detail = await getPackDetail(db, 'catalog-test')
     expect(detail?.progressMeta?.parts.p1).toMatchObject({ doneAt: 3000, lastAt: 3000 })
+  })
+
+  it('falls back to the first installed pack when none is selected', async () => {
+    const current = await getCurrentPack(db)
+    expect(current?.packId).toBe('catalog-test')
+    expect(current?.meta.wordCount).toBe(4)
+    expect(current?.detail.overall).toMatchObject({ total: 4, seen: 0 })
+  })
+
+  it('switches the current pack and persists it in learning settings', async () => {
+    const view = await setCurrentPack(db, 'catalog-test')
+    expect(view.packId).toBe('catalog-test')
+    expect(view.meta.partCount).toBe(2)
+    const settings = await getLearningSettings(db)
+    expect(settings.currentPackId).toBe('catalog-test')
+    // 切换后默认包解析为同一个
+    await expect(getCurrentPack(db)).resolves.toMatchObject({ packId: 'catalog-test' })
+  })
+
+  it('refuses to switch to a pack that is not installed', async () => {
+    const before = (await getLearningSettings(db)).currentPackId
+    await expect(setCurrentPack(db, 'not-installed')).rejects.toThrow('pack not installed: not-installed')
+    // 失败不得改动既有选择
+    expect((await getLearningSettings(db)).currentPackId).toBe(before)
   })
 })

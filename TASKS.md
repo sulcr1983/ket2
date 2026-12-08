@@ -2,7 +2,7 @@
 
 > **地位**：MVP-1 的唯一执行任务板；不是产品/契约真源。任务范围、验收以 BLUEPRINT、PRODUCT、DECISIONS、docs/spec 为准。
 >
-> **当前**：2026-12-07；生产测试 **145/145**；UI 设计规范已落地 `docs/spec/14-UI设计规范.md`（D-085/D-086）；下一项 **T-014（设计阻塞已解除，待用户确认开工）**。
+> **当前**：2026-12-08；生产测试 **159/159**；服务层 UI 契约已收口 `docs/spec/15-服务层UI契约.md`（81/81 导出 100% 覆盖）；**T-014 已解除阻塞**（服务侧缺口补齐），下一步 UI 侧开工。
 
 ---
 
@@ -177,6 +177,17 @@
   - 证据：`uupm-audit.mjs` 93 组合 0 问题；`shot.mjs` 93 组合 0 console error/0 横向溢出/0 破图；`layout-qa.mjs` 仅长列表“需滚动”、短页已居中/撑满；`audit-buttons.mjs` 275 按钮 0 死链；`flow.mjs` 识别→词卡→朗读→拼写→结果→奖励→Part 全链路通过；`fontlg.mjs` 24 组合 0 问题；`diag.mjs` 93 行 0 问题。
   - 对照：22:16 快照（编辑器历史还原）仍存在词汇表拆词、Part 卡窄条、首页被底栏截断、开关 30px 命中区等问题，未回滚。
 
+- [x] **T-047 服务层 UI 就绪收口（契约 + 缺口补齐）** — DONE 2026-12-08
+  - 依据：`docs/spec/14-UI设计规范.md`、`AGENTS.md`；为 T-014～T-017 提供可调用服务面。
+  - 交付：
+    - [x] 新增 `docs/spec/15-服务层UI契约.md`：queue/answer/skip/resume/spelling/session/quota + content（read/catalog/download/install/update/storage）+ library/reading/audio/media/settings/pet/stats/backup/secrets/bootstrap；含错误码表、页面→函数速查表、内部函数禁调清单。
+    - [x] `read.ts` 新增 `getPackMeta`/`packMetaOf`（词数 / Part 数 / 各 Part 词数 / 未归属词数）。
+    - [x] `catalog.ts` 新增 `getCurrentPack`/`setCurrentPack`；`summarizePack` 改走 `packMetaOf`，内容规模与 meta 单一真源。
+    - [x] `spelling.ts` 新增 `answerText`：连错 4 次返回标准答案原文，幂等回放也带回。
+  - 验收：`npm run check` 通过；`NODE_OPTIONS= npm run build` 通过；契约 81 个公开导出 100% 覆盖（逐个核对源码存在性 + 反向查漏）。
+  - 证据：`npx vitest run` → 45 文件 / **159 测试全过**（新增 `read.test.ts` 3 项、spelling +3 项、catalog +3 项）；`git diff --stat` 仅服务层 + 文档，零 `src/ui/**`、零 `router.ts`。
+  - 未做：UI 页面实现（属 T-014～T-017，前端会话负责）。
+
 ---
 
 ## 3. MVP-1 待办（按执行顺序）
@@ -192,15 +203,15 @@
 
 ---
 
-## 4. 阻塞任务（设计规范已就绪，待确认开工）
+## 4. 阻塞任务（服务侧已就绪，UI 可直接开工）
 
-- [ ] **T-014 UI 对接 A：内容包/Part** — BLOCKED · P0 · M · L4/L9
-  - 阻塞原因：视觉方向与组件规范已就绪（`docs/spec/14-UI设计规范.md`）；待用户确认后按规范开工，不再依赖外部设计稿。
-  - 依赖：T-007/T-013/T-008/T-009/T-021 + T-042。
+- [ ] **T-014 UI 对接 A：内容包/Part** — TODO · P0 · M · L4/L9
+  - 已解除阻塞（2026-12-08）：服务侧缺口已补齐（T-047），契约见 `docs/spec/15-服务层UI契约.md` §6。
+  - 依赖：T-007/T-013/T-008/T-009/T-021 + T-042 + T-047。
   - 依据：PRODUCT §2.2/§3.1；D-073；`10-UI与验收.md`；`docs/spec/14`
   - 交付：底栏首页/背单词/统计；背词模块首页；内容包列表/详情/Part 列表；无 Part 路径。
   - 验收：三档尺寸、状态齐全、未上线模块为锁定态（不可点、明示「即将开放」，D-087）、无横向滚动；只调用既有服务；页面零硬编码（spec 14 §8.2）。
-  - 证据：待补（阻塞中）。
+  - 证据：待补（服务侧就绪，UI 未开工）。
 
 - [ ] **T-015 UI 对接 B：四关会话** — BLOCKED · P0 · M · L4/L9
   - 阻塞原因：同上。

@@ -1,9 +1,29 @@
-import type { PoolEntry, WordPack } from '@/core/pack'
+import type { PackPart, PoolEntry, WordPack } from '@/core/pack'
 import { get } from '@/platform/idb'
 
 export interface PackRecord extends WordPack {
   status: 'installed' | 'needsUpdate'
   installedAt: number
+}
+
+export interface PartMeta {
+  partId: string
+  name: string
+  theme?: string
+  order: number
+  wordCount: number
+}
+
+export interface PackMeta {
+  packId: string
+  version: string
+  name: string
+  status: PackRecord['status']
+  wordCount: number
+  partCount: number
+  parts: PartMeta[]
+  /** 未归属任何 Part 的词数（pack 没有 parts 或词缺 partId 时用于整除校验） */
+  unassignedWordCount: number
 }
 
 export async function getInstalledPack(
@@ -25,4 +45,46 @@ export async function getPackEntries(db: IDBDatabase, pack: PackRecord): Promise
 
 export async function getCard(db: IDBDatabase, cardKey: string) {
   return get<Record<string, unknown>>(db, 'cards', cardKey)
+}
+
+export function packMetaOf(pack: PackRecord): PackMeta {
+  const parts: PackPart[] = pack.parts ?? []
+  const counts = new Map<string, number>()
+  let unassigned = 0
+  for (const word of pack.words) {
+    if (word.partId && parts.some((part) => part.partId === word.partId)) {
+      counts.set(word.partId, (counts.get(word.partId) ?? 0) + 1)
+    } else {
+      unassigned += 1
+    }
+  }
+  return {
+    packId: pack.packId,
+    version: pack.version,
+    name: pack.name,
+    status: pack.status,
+    wordCount: pack.words.length,
+    partCount: parts.length,
+    parts: parts.map((part) => ({
+      partId: part.partId,
+      name: part.name,
+      ...(part.theme ? { theme: part.theme } : {}),
+      order: part.order,
+      wordCount: counts.get(part.partId) ?? 0,
+    })),
+    unassignedWordCount: unassigned,
+  }
+}
+
+/**
+ * 内容元数据：词数 / Part 数 / 各 Part 词数。
+ * 前端标题、进度分母、"共 N 词" 一律取这里，不得写死数字。
+ * 包未安装返回 undefined（与 getInstalledPack 一致），调用方走空/错误态。
+ */
+export async function getPackMeta(
+  db: IDBDatabase,
+  packId: string,
+): Promise<PackMeta | undefined> {
+  const pack = await getInstalledPack(db, packId)
+  return pack ? packMetaOf(pack) : undefined
 }

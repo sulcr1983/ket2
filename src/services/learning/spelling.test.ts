@@ -3,6 +3,7 @@ import { afterEach, beforeEach, describe, expect, it } from 'vitest'
 import { closeDatabase, count, deleteDatabase, get, openDatabase } from '@/platform/idb'
 import { installPackData } from '@/services/content/install'
 import { submitFirstAnswer } from '@/services/learning/answer'
+import { listWrongBook } from '@/services/learning/library'
 import { submitSpelling } from '@/services/learning/spelling'
 
 const poolRef = { ver: '2026.12.5.1', sha256: 'b'.repeat(64) }
@@ -124,6 +125,83 @@ describe('spelling service', () => {
     )
     expect(second.card).toMatchObject({ wrong: false, wrongStreak: 0, wrongCount: 5 })
     expect(second.wrongBookChanged).toBe(true)
+  })
+
+  it('exposes the full answer on the 4th consecutive error so the UI can show it and move on', async () => {
+    const results = []
+    for (let index = 0; index < 4; index += 1) {
+      results.push(
+        await submitSpelling(
+          db,
+          input({ answer: 'wrong', opId: `op_dev_014${index}_iiiiii`, sessionErrors: index }),
+        ),
+      )
+    }
+    // 前 3 次不揭晓答案：既不给 flag 也不给文本
+    for (const early of results.slice(0, 3)) {
+      expect(early.revealAnswer).toBe(false)
+      expect(early.answerText).toBeUndefined()
+    }
+    // 第 4 次揭晓：前端拿到可直接展示的答案原文
+    const fourth = results[3]
+    expect(fourth.revealAnswer).toBe(true)
+    expect(fourth.answerText).toBe('apple')
+    expect(fourth.sessionErrors).toBe(4)
+    expect(fourth.correct).toBe(false)
+    // 该词算错（已计入 wrongCount），但 5 入之前不进错题本，也没写 review
+    expect(fourth.card).toMatchObject({ wrong: false, wrongCount: 4 })
+    expect(fourth.wrongBookChanged).toBe(false)
+    expect(await count(db, 'reviews')).toBe(0)
+
+    // 用户在揭晓后点「继续」不算新提交；重复提交同一个 opId 仍返回答案、不重复计数
+    const replay = await submitSpelling(
+      db,
+      input({ answer: 'wrong', opId: 'op_dev_0143_iiiiii', now: 9000, sessionErrors: 0 }),
+    )
+    expect(replay.duplicate).toBe(true)
+    expect(replay.revealAnswer).toBe(true)
+    expect(replay.answerText).toBe('apple')
+    const card = await get<Record<string, unknown>>(db, 'cards', 'w:spelling-test:e_aaaaaaaa')
+    expect(card).toMatchObject({ wrongCount: 4 })
+    expect(await count(db, 'events')).toBe(4)
+  })
+
+  it('does not leak the answer when the 4th attempt is correct', async () => {
+    for (let index = 0; index < 3; index += 1) {
+      await submitSpelling(
+        db,
+        input({ answer: 'wrong', opId: `op_dev_015${index}_jjjjjj`, sessionErrors: index }),
+      )
+    }
+    const fixed = await submitSpelling(
+      db,
+      input({ answer: 'apple', opId: 'op_dev_0153_jjjjjj', sessionErrors: 3 }),
+    )
+    expect(fixed.correct).toBe(true)
+    expect(fixed.revealAnswer).toBe(false)
+    expect(fixed.answerText).toBeUndefined()
+    expect(fixed.sessionErrors).toBe(0)
+  })
+
+  it('never enters the wrong book solely by hitting the reveal threshold', async () => {
+    // 只在会话里连错 4 次（揭晓阈值），卡片的 wrongCount 也只到 4；错题本应为 5 入，此时不能进本。
+    let card: Record<string, unknown> | undefined
+    for (let index = 0; index < 4; index += 1) {
+      const result = await submitSpelling(
+        db,
+        input({ answer: 'wrong', opId: `op_dev_016${index}_kkkkkk`, sessionErrors: index }),
+      )
+      card = result.card
+      expect(result.revealAnswer).toBe(index === 3)
+      expect(result.wrongBookChanged).toBe(false)
+      expect(card.wrong).toBe(false)
+    }
+    expect(card).toMatchObject({ wrong: false, wrongCount: 4, wrongStreak: 0 })
+    // 错题本视图不含该词
+    const wrongBook = await listWrongBook(db, { packId: 'spelling-test' })
+    expect(wrongBook).toHaveLength(0)
+    // 也没产生 review
+    expect(await count(db, 'reviews')).toBe(0)
   })
 
   it('is idempotent and never changes FSRS fields', async () => {

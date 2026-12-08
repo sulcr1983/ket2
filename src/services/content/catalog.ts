@@ -1,4 +1,3 @@
-import type { PackPart } from '@/core/pack'
 import {
   overallProgress,
   partProgress,
@@ -7,8 +6,13 @@ import {
 } from '@/core/part'
 import { cardKeyFor, type SessionCard } from '@/core/session'
 import { getAll, get } from '@/platform/idb'
-import type { PackRecord } from './read'
+import { getLearningSettings, updateLearningSettings } from '@/services/settings'
+import { getPackMeta, packMetaOf, type PackMeta, type PackRecord, type PartMeta } from './read'
 
+/**
+ * 词库列表项。词数/Part 数/各 Part 词数一律来自 packMetaOf（与 getPackMeta 单一真源），
+ * 页面不得自己从 pack.words 推算。
+ */
 export interface PackSummary {
   packId: string
   version: string
@@ -17,7 +21,7 @@ export interface PackSummary {
   installedAt: number
   wordCount: number
   partCount: number
-  parts: PackPart[]
+  parts: PartMeta[]
 }
 
 export interface PackDetailView {
@@ -28,15 +32,16 @@ export interface PackDetailView {
 }
 
 export function summarizePack(pack: PackRecord): PackSummary {
+  const meta = packMetaOf(pack)
   return {
-    packId: pack.packId,
-    version: pack.version,
-    name: pack.name,
-    status: pack.status,
+    packId: meta.packId,
+    version: meta.version,
+    name: meta.name,
+    status: meta.status,
     installedAt: pack.installedAt,
-    wordCount: pack.words.length,
-    partCount: pack.parts?.length ?? 0,
-    parts: pack.parts ?? [],
+    wordCount: meta.wordCount,
+    partCount: meta.partCount,
+    parts: meta.parts,
   }
 }
 
@@ -86,4 +91,47 @@ export async function getPackDetail(
     parts: partProgress(pack, seen),
     progressMeta: await getPartProgressMeta(db, packId),
   }
+}
+
+export interface CurrentPackView {
+  packId: string
+  meta: PackMeta
+  detail: PackDetailView
+}
+
+/**
+ * 当前学习内容包（词库列表进入某个包、首页/背单词首页取默认包都走这里）。
+ * 未设置过时返回已安装包中最早安装的一个，保证首启可用。
+ * 没有任何已安装包时返回 undefined。
+ */
+export async function getCurrentPack(db: IDBDatabase): Promise<CurrentPackView | undefined> {
+  const settings = await getLearningSettings(db)
+  const packId =
+    (settings.currentPackId ? (await getPackMeta(db, settings.currentPackId))?.packId : undefined) ??
+    (await listPacks(db)).find((pack) => pack.status === 'installed')?.packId
+  return packId ? viewOf(db, packId) : undefined
+}
+
+async function viewOf(db: IDBDatabase, packId: string): Promise<CurrentPackView | undefined> {
+  const meta = await getPackMeta(db, packId)
+  if (!meta) return undefined
+  const detail = await getPackDetail(db, packId)
+  if (!detail) return undefined
+  return { packId, meta, detail }
+}
+
+/**
+ * 切换当前学习内容包。只允许切到已安装的包，避免学到一半指向不存在的包。
+ * 返回切换后的当前包视图，前端可直接刷新页面数据，不必再读一次。
+ */
+export async function setCurrentPack(
+  db: IDBDatabase,
+  packId: string,
+): Promise<CurrentPackView> {
+  if (!packId) throw new Error('packId is required')
+  if (!(await getPackMeta(db, packId))) throw new Error(`pack not installed: ${packId}`)
+  await updateLearningSettings(db, { currentPackId: packId })
+  const view = await viewOf(db, packId)
+  if (!view) throw new Error(`pack not installed: ${packId}`)
+  return view
 }

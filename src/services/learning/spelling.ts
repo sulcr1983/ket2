@@ -17,16 +17,27 @@ export interface SubmitSpellingInput {
 export interface SubmitSpellingResult {
   duplicate: boolean
   correct: boolean
+  /**
+   * 连错达到阈值（4 次）时为 true，前端应展示 answerText 并只暴露「继续」。
+   * 该词已按错处理（wrongCount 已计），但**不写 review、不改 FSRS**。
+   */
   revealAnswer: boolean
+  /**
+   * 该词的标准拼写（词条 w）。仅在 revealAnswer 为 true 时返回，其余情况为 undefined。
+   * 前端直接展示即可；不要自己从字母块或输入值反推。
+   */
+  answerText?: string
+  /** 当前会话本题累计错误次数；答对后归零。前端用它显示"连错 n 次"。 */
   sessionErrors: number
   cardKey: string
   card: Record<string, unknown>
+  /** 本次提交是否改变了错题本归属（进本/出本）。前端据此刷新错题本角标。 */
   wrongBookChanged: boolean
 }
 
 interface SpellingEvent {
   correct?: boolean
-  payload?: { sessionErrors?: number; revealAnswer?: boolean }
+  payload?: { sessionErrors?: number; revealAnswer?: boolean; answerText?: string }
 }
 
 export async function submitSpelling(
@@ -53,6 +64,9 @@ export async function submitSpelling(
         duplicate: true,
         correct: Boolean(existingEvent.correct),
         revealAnswer: Boolean(existingEvent.payload?.revealAnswer),
+        ...(typeof existingEvent.payload?.answerText === 'string'
+          ? { answerText: existingEvent.payload.answerText }
+          : {}),
         sessionErrors: Number(existingEvent.payload?.sessionErrors ?? 0),
         cardKey,
         card: existingCard ?? {},
@@ -72,7 +86,8 @@ export async function submitSpelling(
       | undefined
     if (!entry) throw new Error(`entry not found: ${input.eid}`)
 
-    const correct = isSpellingAccepted(input.answer, { w: entry.w ?? '', forms: entry.forms, aliases: entry.aliases })
+    const answerText = entry.w ?? ''
+    const correct = isSpellingAccepted(input.answer, { w: answerText, forms: entry.forms, aliases: entry.aliases })
     const prev = (await idbRequest(cards.get(cardKey))) as Record<string, unknown> | undefined
     const attempt = applySpellingAttempt(prev ?? {}, input.sessionErrors, correct, now)
     const card = {
@@ -110,6 +125,7 @@ export async function submitSpelling(
         payload: {
           sessionErrors: attempt.sessionErrors,
           revealAnswer: attempt.revealAnswer,
+          ...(attempt.revealAnswer ? { answerText } : {}),
         },
       }),
     )
@@ -119,6 +135,7 @@ export async function submitSpelling(
       duplicate: false,
       correct,
       revealAnswer: attempt.revealAnswer,
+      ...(attempt.revealAnswer && answerText ? { answerText } : {}),
       sessionErrors: attempt.sessionErrors,
       cardKey,
       card,

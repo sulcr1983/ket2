@@ -61,6 +61,15 @@
 - 结束前更新 `TASKS.md`：当前任务状态、证据、下一任务；不得把未运行/未验证任务标 DONE。
 - 完成后简要说明：完成了什么、主要改了什么、实际跑了哪些测试及结果、仍存在什么风险。
 
+### 6.1 工具铁律（本机）
+
+- **找本地文件用 `es.exe`（Everything CLI）全路径**：`C:\Users\Administrator\AppData\Local\Microsoft\WindowsApps\es.exe`。禁止用 `ls -R` / `find` / `Get-ChildItem -Recurse` 全盘遍历（Windows 上极易超时）。
+  - 找文件：`es.exe read.ts`；限目录：`es.exe read.ts -path "D:\test\ket2\src"`
+  - 搜内容：`es.exe -path "D:\test\ket2" content:关键词`（**不是 `-n`**；`-n` 是限制条数，`-r` 只匹配文件名）
+  - 找目录：`es.exe services folder:`（**`-d` 不存在**）
+  - 项目内精确检索仍优先 Grep 工具。完整坑表见 `ENGINEERING.md` §3.1。
+- **PowerShell 一律用 pwsh 7**：`C:\Users\Administrator\AppData\Local\Microsoft\WindowsApps\pwsh.exe`（7.7.0）。系统默认 `powershell.exe` 是 5.1，缺 `??`/三元/`&&`/`-Parallel`。
+
 ## 七、最终目标
 
 持续维护一个功能完整、运行稳定、体验良好、架构清晰的小S英语；以实际效果为准，不以文档数量、代码数量或架构复杂度衡量工作成果。

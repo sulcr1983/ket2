@@ -69,6 +69,65 @@ KET_V1_ROOT=/path/to/ket node tests/scripts/generate-fsrs-fixture.mjs
 - R2 音频键只认下划线 slug。
 - 真实池/生成池不进 Git；`content/pool/` 被忽略。
 
+### 3.1 工具铁律（本机强制执行）
+
+**搜索本地文件/内容，用 es.exe 全路径，不要用 `ls -R` / `find` / `Get-ChildItem -Recurse` 遍历：**
+
+```bash
+ES="C:/Users/Administrator/AppData/Local/Microsoft/WindowsApps/es.exe"
+
+# 1) 按文件名/通配符找位置（最常用，不带路径=全盘）
+"$ES" read.ts
+"$ES" *.test.ts
+
+# 2) 限定目录：-path 后接目录（绝对或相对均可，相对依赖当前工作目录）
+"$ES" read.ts -path "D:\test\ket2\src"
+"$ES" read.ts -path "src"          # 已 cd 到项目根时可用
+
+# 3) 按内容搜索：用 ES 语法 content:（-n 不是内容搜索）
+"$ES" -path "D:\test\ket2" content:SPELLING_REVEAL_AFTER
+
+# 4) 只搜目录（folder: 过滤器，不是 -d）
+"$ES" services folder: -path "D:\test\ket2\src"
+"$ES" services -parent "D:\test\ket2\src"
+
+# 5) 限制返回条数（-n = max-results）
+"$ES" read.ts -n 5
+```
+
+| 坑 | 正确做法 |
+|---|---|
+| 以为 `-n` 是"按内容搜索" | `-n` 是 `-max-results` 限制条数；内容搜索用 `content:关键词` |
+| 以为 `-r` 能搜文件内容 | **`-r` 正则匹配文件名，不是内容**；搜内容只能用 `content:`。实测 `-r "answerText"` 对源码内容返回空 |
+| 用 `-d` 找目录 | `-d` 不存在（报 Unknown switch）；只搜目录用 `folder:` 或 `-parent` |
+| 搜内容没给 `-path` | 全盘扫，结果混 node_modules/vitest 缓存；**限定 `-path` 并排除** |
+| 相对路径报空 | 相对路径按**当前工作目录**解析；Bash 里先 `cd` 到项目，或在工具调用中传绝对路径 |
+| 需要正则/上下文/多条件过滤内容 | 换用 Grep 工具（`-C` 上下文、glob、type 都支持，结果更好读） |
+
+实测通过的组合（2026-12-08，es 1.1.0.27）：
+
+| 目的 | 命令 | 结果 |
+|---|---|---|
+| 找文件 | `es.exe read.ts` | 列出全盘同名文件 |
+| 限目录 | `es.exe read.ts -path "D:\test\ket2\src"` | 2 条 |
+| 搜内容 | `es.exe -path "D:\test\ket2\src" content:answerText` | 2 条 |
+| 找目录 | `es.exe services folder:` | 命中 `src\services` |
+
+- 已安装：Everything CLI `es.exe` v1.1.0.27，索引覆盖本机盘符、毫秒级。
+- 优点：不遍历磁盘、不卡死；`find` 在 Windows 大目录上常常跑到超时。
+- 例外：项目内精确内容检索仍**优先 Grep 工具**（支持 glob/type 过滤、输出可读、可看上下文）；es.exe 用于**跨目录定位文件**与"这东西在哪"。
+
+**PowerShell 一律用 pwsh 7，不用 Windows PowerShell 5.1：**
+
+```bash
+"C:/Users/Administrator/AppData/Local/Microsoft/WindowsApps/pwsh.exe" -NoLogo -NoProfile -Command '<cmd>'
+```
+
+- 系统默认 `powershell.exe` 是 **5.1**（`$PSVersionTable.PSVersion` = 5.1.19041），缺 `??`、三元 `?:`、`&&`/`||`、`-Parallel` 等语法。
+- pwsh 7 实际版本 **7.7.0**，路径 `C:\Users\Administrator\AppData\Local\Microsoft\WindowsApps\pwsh.exe`。
+- 写脚本/一行流前先确认目标 shell 版本；给本项目写的 PS 片段默认按 7 写。
+- 禁用：从 Bash 里调 `powershell`/`pwsh` 做绕过（会被安全策略拦截）；Windows 专有能力用 PowerShell 工具。
+
 ---
 
 ## 4. 测试入口
