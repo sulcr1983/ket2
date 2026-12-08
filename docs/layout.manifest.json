@@ -54,6 +54,7 @@
     "(^|/)node_modules/",
     "^dist/",
     "^delivery/",
+    "^\\.workbuddy/",
     "^content/pool/",
     "^public/content/pool/",
     "^tests/node_modules/",
@@ -83,7 +84,8 @@
     "docs/spec/10-UI与验收.md",
     "docs/spec/11-工程运行规范.md",
     "docs/spec/12-前端UI设计.md",
-    "docs/spec/13-AI上下文与规则审计.md"
+    "docs/spec/13-AI上下文与规则审计.md",
+    "docs/spec/14-UI设计规范.md"
   ],
   "activeDocs": [
     "README.md",

@@ -12,7 +12,8 @@
     "test:watch": "vitest",
     "typecheck": "vue-tsc --noEmit",
     "check:layout": "node scripts/check-layout.mjs",
-    "check": "npm run check:layout && npm run typecheck && npm test"
+    "check": "npm run check:layout && npm run typecheck && npm test",
+    "check:visual": "node scripts/check-visual.mjs"
   },
   "engines": {
     "node": ">=24"

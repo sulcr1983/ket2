@@ -58,3 +58,6 @@ public/content/images/
 
 # ---- design tool local output (D-084) ----
 vibe_images/
+
+# ---- AI 工作区（本地记忆，非项目文件；D-091）----
+.workbuddy/
