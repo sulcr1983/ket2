@@ -213,6 +213,17 @@ async function goNext() {
   await advanceGate()
 }
 
+/**
+ * 主按钮：未揭示答案时提交拼写，揭示后进入下一关。
+ *
+ * 必须是具名函数：`@primary="revealed ? goNext : submit"` 会被 Vue 编译成
+ * `$event => (revealed ? goNext : submit)`，只求值不调用，按钮点了没有任何反应。
+ */
+function onPrimary(): void {
+  if (revealed.value) void goNext()
+  else void submit()
+}
+
 async function skip() {
   const db = app.db.value
   if (!db) return
@@ -284,7 +295,7 @@ onMounted(load)
       right-label="切换拼写方式"
       @exit="exit"
       @skip="skip"
-      @primary="revealed ? goNext : submit"
+      @primary="onPrimary"
       @right="toggleMode"
     >
       <section class="card card--stem card--stem-photo stack">

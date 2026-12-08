@@ -147,8 +147,16 @@ export default defineConfig({
         ],
       },
       workbox: {
-        // webp 必须在内：界面插画全部是 WebP，漏了会导致离线时插画全空
-        globPatterns: ['**/*.{js,css,html,svg,woff2,png,webp}'],
+        // D-083 §3：Workbox 只预缓存应用壳（HTML/JS/CSS/图标/字体 + UI 插画）；
+        // 词池、内容包、词音、词图等 content/** 由内容安装/下载与媒体缓存管理，不进 Workbox。
+        globPatterns: [
+          'index.html',
+          '404.html',
+          'favicon.svg',
+          'manifest.webmanifest',
+          'icons/**/*.{png,svg}',
+          'assets/**/*.{js,css,webp,png,svg,woff2}',
+        ],
         navigateFallback: 'index.html',
         cleanupOutdatedCaches: true,
         clientsClaim: false,

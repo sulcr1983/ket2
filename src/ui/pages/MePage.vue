@@ -11,7 +11,7 @@
  * - 备份：导出 / 导入（校验后二次确认，导入前由服务层自动快照）
  * - 入口：词库商店 / 词汇表 / 错题本；版本信息
  */
-import { computed, onMounted, ref } from 'vue'
+import { computed, onMounted, ref, shallowRef } from 'vue'
 import { useRouter } from 'vue-router'
 import { useApp } from '@/ui/composables/useApp'
 import { applyFontSize } from '@/ui/composables/useFontSize'
@@ -41,7 +41,9 @@ const message = ref('')
 const busy = ref(false)
 
 const importInput = ref<HTMLInputElement | null>(null)
-const pendingImport = ref<{ document: BackupDocument; fileName: string } | null>(null)
+// shallowRef：备份文档是纯数据，深层 ref 会把它包成 Proxy，
+// IDBObjectStore.put 无法结构化克隆 Proxy（实测导入报 "could not be cloned"）。
+const pendingImport = shallowRef<{ document: BackupDocument; fileName: string } | null>(null)
 const importMode = ref<'merge' | 'replace'>('merge')
 const importing = ref(false)
 const importError = ref('')
