@@ -1,35 +1,167 @@
 <script setup lang="ts">
-import AppBar from '@/ui/components/AppBar.vue'
+/**
+ * 错题本（原型 jade-v3.html `data-screen="wrong"` / spec 05 §2 / 契约 §7）
+ *
+ * 结构**直接采用原型**（lightbar / content--vcenter / banner / chip--outline 排序 /
+ * btn 全部重刷 / section-title / card list list--grid / list__item / chip--amber），
+ * 样式全部来自 `src/ui/components.css`，本页不写 scoped（spec 14 §8.2 第 9 条）。
+ *
+ * 口径（spec 05 §2.3）：拼写错 5 次入本、连对 2 次出本、跳过强制入；不提供手动移出。
+ * 数据只走 listWrongBook（契约 §7）。
+ */
+import { computed, onMounted, ref } from 'vue'
+import { useRouter } from 'vue-router'
+import { useApp } from '@/ui/composables/useApp'
+import { listWrongBook, type VocabularyItem } from '@/services/learning/library'
+
+const router = useRouter()
+const app = useApp()
+
+const loading = ref(true)
+const error = ref('')
+const items = ref<VocabularyItem[]>([])
+const sort = ref<'recent' | 'count'>('recent')
+
+const SORTS = [
+  ['recent', '按最近错误'],
+  ['count', '按错误次数'],
+] as const
+
+const sorted = computed(() => {
+  const rows = [...items.value]
+  if (sort.value === 'count') rows.sort((a, b) => b.wrongCount - a.wrongCount)
+  else rows.sort((a, b) => (b.wrongUpdatedAt ?? 0) - (a.wrongUpdatedAt ?? 0))
+  return rows
+})
+
+function fmtTime(ts?: number): string {
+  if (!ts) return '—'
+  const d = new Date(ts)
+  const m = String(d.getMonth() + 1).padStart(2, '0')
+  const day = String(d.getDate()).padStart(2, '0')
+  return `${m}-${day}`
+}
+
+async function load(): Promise<void> {
+  loading.value = true
+  error.value = ''
+  try {
+    await app.boot()
+    const db = app.db.value
+    if (!db) return
+    items.value = await listWrongBook(db)
+  } catch (e) {
+    error.value = e instanceof Error ? e.message : String(e)
+  } finally {
+    loading.value = false
+  }
+}
+
+function drill(eids: string[]): void {
+  const packId = app.currentPackId.value
+  if (!packId || eids.length === 0) return
+  router.push({
+    name: 'quiz',
+    params: { packId },
+    query: { kind: 'drill', eids: eids.join(',') },
+  })
+}
+
+function drillAll(): void {
+  drill(items.value.map((i) => i.eid))
+}
+
+function drillOne(v: VocabularyItem): void {
+  drill([v.eid])
+}
+
+function back(): void {
+  router.push({ name: 'words' })
+}
+
+onMounted(load)
 </script>
 
 <template>
-  <div class="page">
-    <AppBar :back="true" title="错题本" />
-    <div class="page__body">
-      <p class="placeholder">错题本 · 待实现</p>
+  <section class="screen screen--page">
+    <div class="lightbar">
+      <div class="topbar">
+        <button class="iconbtn iconbtn--plain" type="button" aria-label="返回" @click="back">
+          <UIcon name="i-ph-caret-right" class="rotate-180" />
+        </button>
+        <div class="topbar__title">
+          错题本
+          <span class="topbar__sub">{{ items.length }} 词 · 背单词</span>
+        </div>
+      </div>
     </div>
-  </div>
+
+    <div class="content content--vcenter">
+      <div class="banner">
+        <UIcon name="i-ph-info" />
+        <span>拼写连续答对 2 次会自动移出，不需要手动删除。</span>
+      </div>
+
+      <div class="row" role="group" aria-label="排序">
+        <button
+          v-for="s in SORTS"
+          :key="s[0]"
+          type="button"
+          class="chip chip--outline"
+          :class="{ 'is-on': sort === s[0] }"
+          @click="sort = s[0]"
+        >
+          {{ s[1] }}
+        </button>
+      </div>
+
+      <button
+        class="btn btn--primary btn--block"
+        type="button"
+        :disabled="!items.length"
+        @click="drillAll"
+      >
+        全部重刷
+      </button>
+
+      <div v-if="loading" class="empty">
+        <p class="empty__title">正在读取错题…</p>
+      </div>
+
+      <div v-else-if="error" class="empty">
+        <p class="empty__title">错题本没能加载</p>
+        <p class="meta">{{ error }}</p>
+        <button class="btn btn--primary" type="button" @click="load">重试</button>
+      </div>
+
+      <div v-else-if="!items.length" class="empty">
+        <img class="empty__art" src="/assets/generated/emptyshelf-96@2x.webp" alt="" />
+        <p class="empty__title">错题本是空的</p>
+        <p class="meta">拼写错 5 次或跳过单词会自动进来。</p>
+      </div>
+
+      <template v-else>
+        <p class="section-title">背单词</p>
+        <div class="card list list--grid">
+          <button
+            v-for="v in sorted"
+            :key="v.eid"
+            type="button"
+            class="list__item"
+            @click="drillOne(v)"
+          >
+            <span class="grow">
+              <b>{{ v.w }}</b>
+              <span class="list__sub">
+                错 {{ v.wrongCount }} 次 · 最近 {{ fmtTime(v.wrongUpdatedAt) }}
+              </span>
+            </span>
+            <span class="chip chip--amber">重刷</span>
+          </button>
+        </div>
+
+        <p class="meta center">MVP-1 只有背单词模块，不显示其他模块的空分组。</p>
+      </template>
+    </div>
+  </section>
 </template>
-
-<style scoped>
-.page {
-  display: flex;
-  flex-direction: column;
-  flex: 1 1 auto;
-  min-height: 0;
-}
-
-.page__body {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-3);
-  flex: 1 1 auto;
-  padding: var(--space-4) var(--page-pad);
-}
-
-.placeholder {
-  margin: 0;
-  color: var(--color-text-subtle);
-  font-size: var(--fs-meta);
-}
-</style>

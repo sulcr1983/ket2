@@ -1,35 +1,205 @@
 <script setup lang="ts">
-import AppBar from '@/ui/components/AppBar.vue'
+/**
+ * 词汇表（原型 jade-v3.html `data-screen="vocab"` / spec 05 §1 / 契约 §7）
+ *
+ * 结构**直接采用原型**（lightbar / search / chip--outline 筛选 / vlist vlist-grid /
+ * vlist__row / vlist__meta / chip），样式全部来自 `src/ui/components.css`，
+ * 本页不写 scoped（spec 14 §8.2 第 9 条）。
+ *
+ * 数据只走 listVocabulary（契约 §7），不直接读 cards 表。
+ * 口径：未掌握 = 无卡或 state=New 且未首答；学习中 = 有卡未达掌握；已掌握 = state=Review 且达阈值。
+ */
+import { computed, onMounted, ref } from 'vue'
+import { useRouter } from 'vue-router'
+import { useApp } from '@/ui/composables/useApp'
+import { listVocabulary, setFavorite, type VocabularyItem } from '@/services/learning/library'
+
+const router = useRouter()
+const app = useApp()
+
+const loading = ref(true)
+const error = ref('')
+const items = ref<VocabularyItem[]>([])
+const keyword = ref('')
+const bucket = ref<'all' | 'new' | 'learning' | 'mastered'>('all')
+const expanded = ref<string | null>(null)
+const busy = ref('')
+
+const BUCKETS = [
+  ['all', '全部'],
+  ['new', '未掌握'],
+  ['learning', '学习中'],
+  ['mastered', '已掌握'],
+] as const
+
+const BUCKET_LABEL: Record<string, string> = {
+  new: '未掌握',
+  learning: '学习中',
+  mastered: '已掌握',
+}
+
+const BUCKET_CHIP: Record<string, string> = {
+  new: 'chip--outline',
+  learning: 'chip--mint',
+  mastered: '',
+}
+
+const filtered = computed(() => {
+  let rows = items.value
+  if (bucket.value !== 'all') rows = rows.filter((i) => i.bucket === bucket.value)
+  const kw = keyword.value.trim().toLowerCase()
+  if (kw) rows = rows.filter((i) => i.w.toLowerCase().includes(kw) || i.zh.includes(kw))
+  return rows
+})
+
+const masteredCount = computed(() => items.value.filter((i) => i.bucket === 'mastered').length)
+const expandedItem = computed(() => items.value.find((i) => i.eid === expanded.value))
+
+async function load(): Promise<void> {
+  loading.value = true
+  error.value = ''
+  try {
+    await app.boot()
+    const db = app.db.value
+    if (!db) return
+    items.value = await listVocabulary(db)
+  } catch (e) {
+    error.value = e instanceof Error ? e.message : String(e)
+  } finally {
+    loading.value = false
+  }
+}
+
+function toggle(eid: string): void {
+  expanded.value = expanded.value === eid ? null : eid
+}
+
+async function toggleFav(v: VocabularyItem): Promise<void> {
+  const db = app.db.value
+  const packId = String((v.card as { packId?: string } | undefined)?.packId ?? app.currentPackId.value ?? '')
+  if (!db || !packId || busy.value) return
+  busy.value = v.eid
+  try {
+    await setFavorite(db, { packId, eid: v.eid, fav: !v.fav })
+    await load()
+  } catch (e) {
+    error.value = e instanceof Error ? e.message : String(e)
+  } finally {
+    busy.value = ''
+  }
+}
+
+function back(): void {
+  router.push({ name: 'words' })
+}
+
+onMounted(load)
 </script>
 
 <template>
-  <div class="page">
-    <AppBar :back="true" title="词汇表" />
-    <div class="page__body">
-      <p class="placeholder">词汇表 · 待实现</p>
+  <section class="screen screen--page">
+    <div class="lightbar">
+      <div class="topbar">
+        <button class="iconbtn iconbtn--plain" type="button" aria-label="返回" @click="back">
+          <UIcon name="i-ph-caret-right" class="rotate-180" />
+        </button>
+        <div class="topbar__title">
+          词汇表
+          <span class="topbar__sub">{{ items.length }} 词 · 已掌握 {{ masteredCount }}</span>
+        </div>
+      </div>
     </div>
-  </div>
+
+    <div class="content">
+      <label class="search">
+        <UIcon name="i-ph-magnifying-glass" />
+        <input
+          v-model="keyword"
+          class="input"
+          type="search"
+          placeholder="搜索单词或释义"
+          aria-label="搜索单词或释义"
+        />
+      </label>
+
+      <div class="row" role="group" aria-label="筛选">
+        <button
+          v-for="b in BUCKETS"
+          :key="b[0]"
+          type="button"
+          class="chip chip--outline"
+          :class="{ 'is-on': bucket === b[0] }"
+          @click="bucket = b[0]"
+        >
+          {{ b[1] }}
+        </button>
+      </div>
+
+      <div v-if="loading" class="empty">
+        <p class="empty__title">正在读取词汇…</p>
+      </div>
+
+      <div v-else-if="error" class="empty">
+        <p class="empty__title">词汇表没能加载</p>
+        <p class="meta">{{ error }}</p>
+        <button class="btn btn--primary" type="button" @click="load">重试</button>
+      </div>
+
+      <div v-else-if="!filtered.length" class="empty">
+        <img class="empty__art" src="/assets/generated/emptyshelf-96@2x.webp" alt="" />
+        <p class="empty__title">{{ keyword ? '没有匹配的单词' : '这个词库还没有单词' }}</p>
+        <p class="meta">{{ keyword ? '换个关键词试试。' : '先学一轮，词汇表就会有内容。' }}</p>
+        <button v-if="keyword" class="btn btn--secondary" type="button" @click="keyword = ''">
+          清空搜索
+        </button>
+      </div>
+
+      <template v-else>
+        <!-- 详情（原型 §1.2：音标 / 释义 / 英文解释 / 错误次数 / 收藏） -->
+        <section v-if="expandedItem" class="card card--tint stack stack--sm">
+          <div class="row row--between">
+            <b>{{ expandedItem.w }}</b>
+            <button
+              class="chip chip--outline"
+              type="button"
+              :disabled="busy === expandedItem.eid"
+              @click="toggleFav(expandedItem)"
+            >
+              {{ expandedItem.fav ? '取消收藏' : '收藏' }}
+            </button>
+          </div>
+          <p v-if="expandedItem.ph" class="stem__ph">{{ expandedItem.ph }}</p>
+          <p class="stem__zh">{{ expandedItem.zh }}</p>
+          <p v-if="expandedItem.defEn?.length" class="muted">
+            {{ expandedItem.defEn.join('; ') }}
+          </p>
+          <p class="meta">
+            {{ BUCKET_LABEL[expandedItem.bucket] }}
+            <template v-if="expandedItem.wrongCount > 0">
+              · 错 {{ expandedItem.wrongCount }} 次
+            </template>
+          </p>
+        </section>
+
+        <div class="vlist vlist-grid">
+          <button
+            v-for="v in filtered"
+            :key="v.eid"
+            type="button"
+            class="vlist__row"
+            :class="{ 'is-on': expanded === v.eid }"
+            @click="toggle(v.eid)"
+          >
+            <b>{{ v.w }}</b>
+            <span class="vlist__meta">
+              <span class="list__sub">{{ v.zh }}</span>
+              <span class="chip" :class="BUCKET_CHIP[v.bucket]">{{ BUCKET_LABEL[v.bucket] }}</span>
+            </span>
+          </button>
+        </div>
+
+        <p class="meta center">共 {{ filtered.length }} 词</p>
+      </template>
+    </div>
+  </section>
 </template>
-
-<style scoped>
-.page {
-  display: flex;
-  flex-direction: column;
-  flex: 1 1 auto;
-  min-height: 0;
-}
-
-.page__body {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-3);
-  flex: 1 1 auto;
-  padding: var(--space-4) var(--page-pad);
-}
-
-.placeholder {
-  margin: 0;
-  color: var(--color-text-subtle);
-  font-size: var(--fs-meta);
-}
-</style>
