@@ -43,7 +43,15 @@ async function load() {
 }
 
 function openPart(partId: string) {
-  router.push({ name: 'guide', params: { packId: packId.value }, query: { part: partId } })
+  router.push({
+    name: 'quiz',
+    params: { packId: packId.value },
+    query: {
+      kind: 'new',
+      part: partId,
+      ...(route.query.skip ? { skip: String(route.query.skip) } : {}),
+    },
+  })
 }
 
 function back(): void {

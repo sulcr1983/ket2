@@ -17,7 +17,8 @@ import { useRouter } from 'vue-router'
 import { useApp } from '@/ui/composables/useApp'
 import { remainingNewQuota } from '@/services/learning/queue'
 import { evaluateResume, type ResumeEvaluation } from '@/services/learning/resume'
-import { getLearningSettings } from '@/services/settings'
+import { getGateConfig, getLearningSettings } from '@/services/settings'
+import type { LearningGate } from '@/core/gates'
 
 const router = useRouter()
 const app = useApp()
@@ -29,6 +30,31 @@ const remaining = ref<number | null>(null)
 const resume = ref<ResumeEvaluation>()
 /** 复习到期数：没有专门接口时留空（原型文案为「还有 N 个到期」） */
 const reviewDue = ref<number | null>(null)
+
+/** 本次关卡（D-096）：识别固定开启，其余可关；只影响本次会话，不改全局设置。 */
+const GATES: Array<{ id: LearningGate; label: string; fixed?: boolean }> = [
+  { id: 'recognition', label: '识别', fixed: true },
+  { id: 'card', label: '词卡' },
+  { id: 'reading', label: '朗读' },
+  { id: 'spelling', label: '拼写' },
+]
+const gatesOn = ref<Record<LearningGate, boolean>>({
+  recognition: true,
+  card: true,
+  reading: true,
+  spelling: true,
+})
+
+function toggleGate(gate: LearningGate): void {
+  if (gate === 'recognition') return
+  gatesOn.value = { ...gatesOn.value, [gate]: !gatesOn.value[gate] }
+}
+
+/** 关闭的关卡 → 路由 query `skip=card,spelling` */
+function skipQuery(): Record<string, string> {
+  const off = GATES.filter((gate) => !gatesOn.value[gate.id]).map((gate) => gate.id)
+  return off.length ? { skip: off.join(',') } : {}
+}
 
 const metaLine = computed(() => {
   const m = packMeta.value
@@ -72,6 +98,13 @@ async function load() {
     const settings = await getLearningSettings(db)
     remaining.value = await remainingNewQuota(db, current.value.packId, settings.wordPerDay)
     resume.value = await evaluateResume(db)
+    const config = await getGateConfig(db, current.value.packId)
+    gatesOn.value = {
+      recognition: true,
+      card: config.modules.card === 'on',
+      reading: config.modules.reading === 'on',
+      spelling: config.modules.spelling === 'on',
+    }
   } catch (e) {
     error.value = e instanceof Error ? e.message : String(e)
   } finally {
@@ -82,7 +115,15 @@ async function load() {
 function startNew() {
   const packId = current.value?.packId
   if (!packId) return
-  router.push({ name: packMeta.value?.partCount ? 'parts' : 'guide', params: { packId } })
+  if (packMeta.value?.partCount) {
+    router.push({ name: 'parts', params: { packId }, query: skipQuery() })
+    return
+  }
+  router.push({
+    name: 'quiz',
+    params: { packId },
+    query: { kind: 'new', ...skipQuery() },
+  })
 }
 
 function startReview() {
@@ -176,6 +217,21 @@ onMounted(load)
             <div class="progress__fill" :style="{ '--p': overallPct + '%' }" />
           </div>
           <p class="meta">{{ quotaText }}</p>
+          <p class="meta">本次关卡</p>
+          <div class="row">
+            <button
+              v-for="gate in GATES"
+              :key="gate.id"
+              type="button"
+              class="chip chip--outline"
+              :class="{ 'is-on': gatesOn[gate.id] }"
+              :disabled="gate.fixed"
+              @click="toggleGate(gate.id)"
+            >
+              {{ gate.label }}
+            </button>
+          </div>
+          <p class="meta">识别关必开；关闭的关卡本次不出现。</p>
           <button class="btn btn--primary btn--block" type="button" @click="startNew">
             开始学习新词
           </button>

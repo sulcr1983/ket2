@@ -15,7 +15,6 @@ const routes: RouteRecordRaw[] = [
   { path: '/packs', name: 'packs', component: () => import('@/ui/pages/PacksPage.vue') },
   { path: '/pack/:packId', name: 'pack', component: () => import('@/ui/pages/PackPage.vue') },
   { path: '/pack/:packId/parts', name: 'parts', component: () => import('@/ui/pages/PartsPage.vue') },
-  { path: '/pack/:packId/guide', name: 'guide', component: () => import('@/ui/pages/GuidePage.vue') },
 
   // ---- 词汇 / 错题 ----
   { path: '/words/list', name: 'vocab', component: () => import('@/ui/pages/VocabPage.vue') },

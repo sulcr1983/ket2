@@ -13,10 +13,12 @@
  */
 import { computed, onMounted, ref, watch } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
+import { modulesFromSkip } from '@/ui/composables/useGateQuery'
 import LearnShell from '@/ui/components/LearnShell.vue'
 import { useApp } from '@/ui/composables/useApp'
 import { useLearningSession, setLastOutcome } from '@/ui/composables/useLearningSession'
 import { getWordAudio } from '@/services/audio/word-audio'
+import { getWordMedia, type WordMedia } from '@/services/content/media'
 import { getLearningSettings, getGateConfig } from '@/services/settings'
 import type { ResolvedGateConfig } from '@/core/gates'
 
@@ -28,9 +30,27 @@ const session = useLearningSession()
 const packId = computed(() => String(route.params.packId ?? ''))
 const audioHint = ref('')
 const autoSpeak = ref(false)
+const media = ref<WordMedia | null>(null)
 
 const item = computed(() => session.current.value)
 const entry = computed(() => item.value?.entry)
+
+const str = (value: unknown): string => (typeof value === 'string' && value.trim() ? value.trim() : '')
+
+/** 词条里的教学字段（kidZh / 搭配 / 场景 / 例句 / 英文释义） */
+const detail = computed(() => {
+  const raw = (entry.value ?? {}) as Record<string, unknown>
+  const kidEx = (raw.kidEx ?? {}) as Record<string, unknown>
+  return {
+    kidZh: str(raw.kidZh),
+    kidColl: str(raw.kidColl),
+    kidScene: str(raw.kidScene),
+    defEn: Array.isArray(raw.defEn)
+      ? raw.defEn.filter((item): item is string => typeof item === 'string').slice(0, 3)
+      : [],
+    kidEx: { en: str(kidEx.en), zh: str(kidEx.zh) },
+  }
+})
 
 /** 义项与例句（词条里可能有 senses） */
 const senses = computed(() => {
@@ -39,14 +59,16 @@ const senses = computed(() => {
   return raw
     .map((s) => {
       const o = s as Record<string, unknown>
+      const ex = (o.ex ?? {}) as Record<string, unknown>
       return {
-        pos: typeof o.pos === 'string' ? o.pos : '',
-        zh: typeof o.zh === 'string' ? o.zh : '',
-        example: typeof o.example === 'string' ? o.example : '',
-        exampleZh: typeof o.exampleZh === 'string' ? o.exampleZh : '',
+        pos: str(o.pos),
+        zh: str(o.zh),
+        kid: str(o.kid),
+        example: str(ex.en),
+        exampleZh: str(ex.zh),
       }
     })
-    .filter((s) => s.zh || s.example)
+    .filter((s) => s.zh || s.kid || s.example)
 })
 
 async function load() {
@@ -60,7 +82,10 @@ async function load() {
     kind: (route.query.kind as 'new' | 'review' | 'drill') || 'new',
     ...(route.query.part ? { partId: String(route.query.part) } : {}),
   })
-  gates.value = await getGateConfig(db, packId.value)
+  gates.value = await getGateConfig(db, packId.value, modulesFromSkip(route.query.skip))
+  media.value = entry.value
+    ? await getWordMedia(db, entry.value.eid).catch(() => null)
+    : null
   if (autoSpeak.value) await playAudio()
 }
 
@@ -83,6 +108,7 @@ async function advanceGate() {
     query: {
       ...(route.query.kind ? { kind: String(route.query.kind) } : {}),
       ...(route.query.part ? { part: String(route.query.part) } : {}),
+      ...(route.query.skip ? { skip: String(route.query.skip) } : {}),
     },
   })
 }
@@ -102,6 +128,18 @@ async function playAudio() {
     }
   } catch {
     audioHint.value = '发音暂时放不出来'
+  }
+}
+
+/** 例句音（媒体索引里有才显示按钮） */
+async function playExample(): Promise<void> {
+  const url = media.value?.exampleAudio
+  if (!url) return
+  audioHint.value = ''
+  try {
+    await new Audio(url).play()
+  } catch {
+    audioHint.value = '例句音频暂时放不出来'
   }
 }
 
@@ -168,15 +206,52 @@ onMounted(load)
           <p v-if="entry?.ph" class="stem__ph">{{ entry.ph }}</p>
         </div>
 
-        <img class="scene" src="/assets/generated/flashcards@2x.webp" alt="" />
+        <!-- 词图：逐词映射优先；缺失时用衬底占位，不遮挡释义（spec 14 §4.2） -->
+        <img v-if="media?.image" class="scene" :src="media.image" :alt="entry?.w" />
+        <div v-else class="card card--tint stack stack--sm">
+          <p class="meta">这个词暂时没有配图</p>
+        </div>
 
         <p v-if="entry?.zh" class="stem__zh">{{ entry.zh }}</p>
+        <p v-if="detail.kidZh" class="meta">{{ detail.kidZh }}</p>
 
         <div v-for="(s, i) in senses" :key="i" class="card card--tint stack stack--sm">
           <p v-if="s.pos" class="meta">{{ s.pos }}</p>
           <p class="stem__zh">{{ s.zh }}</p>
+          <p v-if="s.kid" class="meta">{{ s.kid }}</p>
           <p v-if="s.example" class="ex__en">{{ s.example }}</p>
           <p v-if="s.exampleZh" class="muted">{{ s.exampleZh }}</p>
+        </div>
+
+        <div v-if="detail.kidColl" class="card card--tint stack stack--sm">
+          <p class="meta">常用搭配</p>
+          <p class="meta">{{ detail.kidColl }}</p>
+        </div>
+
+        <div v-if="detail.kidScene" class="card card--tint stack stack--sm">
+          <p class="meta">什么时候用</p>
+          <p class="meta">{{ detail.kidScene }}</p>
+        </div>
+
+        <div v-if="detail.kidEx.en" class="card card--tint stack stack--sm">
+          <div class="row row--between">
+            <p class="meta">例句</p>
+            <button
+              v-if="media?.exampleAudio"
+              class="btn btn--secondary btn--sm"
+              type="button"
+              @click="playExample"
+            >
+              听例句
+            </button>
+          </div>
+          <p class="ex__en">{{ detail.kidEx.en }}</p>
+          <p v-if="detail.kidEx.zh" class="muted">{{ detail.kidEx.zh }}</p>
+        </div>
+
+        <div v-if="detail.defEn.length" class="card card--tint stack stack--sm">
+          <p class="meta">英文释义</p>
+          <p v-for="(line, i) in detail.defEn" :key="i" class="meta">{{ line }}</p>
         </div>
 
         <div v-if="audioHint" class="banner banner--warn">

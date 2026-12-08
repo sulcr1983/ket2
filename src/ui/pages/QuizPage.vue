@@ -14,6 +14,7 @@
  */
 import { computed, onMounted, ref, watch } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
+import { modulesFromSkip } from '@/ui/composables/useGateQuery'
 import LearnShell from '@/ui/components/LearnShell.vue'
 import { useApp } from '@/ui/composables/useApp'
 import { useLearningSession, setLastOutcome } from '@/ui/composables/useLearningSession'
@@ -127,7 +128,7 @@ async function load() {
     ...(route.query.part ? { partId: String(route.query.part) } : {}),
     ...(eids && eids.length > 0 ? { eids } : {}),
   })
-  gates.value = await getGateConfig(db, packId.value)
+  gates.value = await getGateConfig(db, packId.value, modulesFromSkip(route.query.skip))
 }
 
 const gates = ref<ResolvedGateConfig>()
@@ -149,6 +150,7 @@ async function advanceGate() {
     query: {
       ...(route.query.kind ? { kind: String(route.query.kind) } : {}),
       ...(route.query.part ? { part: String(route.query.part) } : {}),
+      ...(route.query.skip ? { skip: String(route.query.skip) } : {}),
     },
   })
 }

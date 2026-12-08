@@ -16,6 +16,7 @@
  */
 import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
+import { modulesFromSkip } from '@/ui/composables/useGateQuery'
 import LearnShell from '@/ui/components/LearnShell.vue'
 import { useApp } from '@/ui/composables/useApp'
 import { useLearningSession, setLastOutcome } from '@/ui/composables/useLearningSession'
@@ -64,7 +65,7 @@ onMounted(async () => {
     kind: (route.query.kind as 'new' | 'review' | 'drill') || 'new',
     ...(route.query.part ? { partId: String(route.query.part) } : {}),
   })
-  gates.value = await getGateConfig(db, packId.value)
+  gates.value = await getGateConfig(db, packId.value, modulesFromSkip(route.query.skip))
   await loadCurrent()
 })
 
@@ -235,6 +236,7 @@ async function goNext(): Promise<void> {
     query: {
       ...(route.query.kind ? { kind: String(route.query.kind) } : {}),
       ...(route.query.part ? { part: String(route.query.part) } : {}),
+      ...(route.query.skip ? { skip: String(route.query.skip) } : {}),
     },
   })
 }

@@ -99,10 +99,11 @@ onMounted(async () => {
 function goLearning() {
   const packId = current.value?.packId
   if (!packId) return
-  router.push({
-    name: packMeta.value?.partCount ? 'parts' : 'guide',
-    params: { packId },
-  })
+  if (packMeta.value?.partCount) {
+    router.push({ name: 'parts', params: { packId } })
+    return
+  }
+  router.push({ name: 'quiz', params: { packId }, query: { kind: 'new' } })
 }
 </script>
 

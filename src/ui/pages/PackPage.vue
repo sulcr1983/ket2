@@ -94,15 +94,15 @@ function startLearn() {
   if (detail.value.parts.length > 0) {
     router.push({ name: 'parts', params: { packId: packId.value } })
   } else {
-    router.push({ name: 'guide', params: { packId: packId.value } })
+    router.push({ name: 'quiz', params: { packId: packId.value }, query: { kind: 'new' } })
   }
 }
 
 function openPart(partId: string) {
   router.push({
-    name: 'guide',
+    name: 'quiz',
     params: { packId: packId.value },
-    query: { part: partId },
+    query: { kind: 'new', part: partId },
   })
 }
 

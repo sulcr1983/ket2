@@ -27,7 +27,6 @@ const WORDS_SUBPAGES = new Set([
   'pack',
   'packs',
   'parts',
-  'guide',
   'quiz',
   'card',
   'read',
