@@ -68,7 +68,7 @@
 
 | 状态 | 数量 | 任务 |
 |---|---:|---|
-| 已完成 | 50 | T-001～T-014、T-019～T-022、T-024～T-054 |
+| 已完成 | 51 | T-001～T-014、T-019～T-022、T-024～T-055 |
 | 待办 | 1 | T-015（DOING 下一项） |
 | 阻塞 | 2 | T-016、T-017（依赖 T-015） |
 | 末位验收 | 1 | T-018（依赖 T-015～T-017） |
@@ -294,6 +294,17 @@
     - Guide/Pack 三档：412 单列、768 无溢出、1024 两栏（Pack 471+409）
     - `npm run check` 46 文件 / 170 项全过
   - **剩余（仅样式迁移）**：`StartPage.vue` 是早期冒烟页，已不在路由表；是否删除需 D-xxx + 用户确认。
+
+- [x] **T-055 生产部署与讯飞链路验证** — DONE 2026-12-08
+  - 依据：用户 2026-12-08 授权「你部署到pwa，我去实测」「讯飞的api在.env文件里面你自己可以测试」。
+  - 交付：
+    - [x] 删除 `StartPage.vue`（D-093，用户确认）
+    - [x] `NODE_OPTIONS= npm run build` → `✓ built in 36.20s`
+    - [x] 部署 Cloudflare Pages 生产分支（`--branch=main`）→ `https://ket2.pages.dev` 已指向新版本（`index-Bkwspo7u.js`，与本地 dist 一致）
+    - [x] 线上资源复验：`pack-catalog.json` 200、`ket-core-parts/manifest.json` 200
+    - [x] 讯飞真实评测 smoke（`tests/scripts/xunfei-ise-real.mjs`，密钥从 .env 读取不打印）→ `ok: true`，原始分 4.64（×20 ≈ 93，与 T-010 一致），XML 3078B
+  - 证据：见上；部署 URL `https://db479034.ket2.pages.dev`（生产）、preview `https://feat-s3-foundation.ket2.pages.dev`。
+  - 未验证：真机麦克风 / Safari / PWA 安装提示（需用户实测）。
 
 ---
 
