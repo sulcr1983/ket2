@@ -23,6 +23,14 @@ export function packParts(pack: WordPack): PackPart[] {
 }
 
 export function partWords(pack: WordPack, partId: string): PackWord[] {
+  const part = pack.parts?.find((item) => item.partId === partId)
+  // D-095：Part 自带 eids 时以它为准，允许同一个词出现在多个 Part。
+  if (part?.eids) {
+    const byEid = new Map(pack.words.map((word) => [word.eid, word]))
+    return part.eids
+      .map((eid) => byEid.get(eid))
+      .filter((word): word is PackWord => Boolean(word))
+  }
   return pack.words.filter((word) => word.partId === partId)
 }
 

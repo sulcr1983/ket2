@@ -1,0 +1,20 @@
+{
+  "packId": "ket-topic-all",
+  "version": "2026.12.8.1",
+  "schemaVersion": 1,
+  "name": "KET 考试配搭词库",
+  "count": 372,
+  "sha256": "e2d5361b13edcdb3d01aee88c136e84a8ab98e5ded91b45c7eac08e62b99140a",
+  "rawBytes": 12406,
+  "path": "pack.json",
+  "poolRef": {
+    "ver": "2026.12.5.1",
+    "sha256": "0b5f8cde7fbb59c4fa1c5a124dac81e1dc67e1680c3c14d6e94e87c37cd6fbda"
+  },
+  "pool": {
+    "manifestPath": "/content/pool/2026.12.5.1.manifest.json",
+    "path": "/content/pool/2026.12.5.1.json"
+  },
+  "source": "content/source/teach/ket-topic-all.json",
+  "generatedAt": "2026-12-08T15:49:14.898Z"
+}

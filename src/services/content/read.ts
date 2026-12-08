@@ -50,14 +50,24 @@ export async function getCard(db: IDBDatabase, cardKey: string) {
 export function packMetaOf(pack: PackRecord): PackMeta {
   const parts: PackPart[] = pack.parts ?? []
   const counts = new Map<string, number>()
-  let unassigned = 0
-  for (const word of pack.words) {
-    if (word.partId && parts.some((part) => part.partId === word.partId)) {
-      counts.set(word.partId, (counts.get(word.partId) ?? 0) + 1)
-    } else {
-      unassigned += 1
-    }
+  const byEid = new Map(pack.words.map((word) => [word.eid, word]))
+  const covered = new Set<string>()
+
+  // D-095：Part 自带 eids 时按 eids 计数；旧包继续按 word.partId 计数。
+  for (const part of parts) {
+    if (!part.eids) continue
+    const valid = part.eids.filter((eid) => byEid.has(eid))
+    counts.set(part.partId, valid.length)
+    for (const eid of valid) covered.add(eid)
   }
+  for (const word of pack.words) {
+    if (!word.partId) continue
+    const part = parts.find((item) => item.partId === word.partId)
+    if (!part || part.eids) continue
+    counts.set(part.partId, (counts.get(part.partId) ?? 0) + 1)
+    covered.add(word.eid)
+  }
+  const unassigned = pack.words.filter((word) => !covered.has(word.eid)).length
   return {
     packId: pack.packId,
     version: pack.version,

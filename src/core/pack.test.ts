@@ -59,6 +59,31 @@ describe('pack parts contract', () => {
     expect(() => assertPack(plain)).not.toThrow()
   })
 
+  it('accepts parts with eids and lets one word belong to several parts', () => {
+    const eidsPack = pack({
+      parts: [
+        { partId: 'p1', name: 'Part 1', order: 1, eids: ['e_aaaaaaaa', 'e_aaaaaaab'] },
+        { partId: 'p2', name: 'Part 2', order: 2, eids: ['e_aaaaaaab', 'e_aaaaaaac'] },
+      ],
+      words: words.map(({ partId: _partId, ...word }) => word),
+    })
+    expect(() => assertPack(eidsPack)).not.toThrow()
+  })
+
+  it('rejects parts.eids with unknown or duplicate eids', () => {
+    const withoutPartId = words.map(({ partId: _partId, ...word }) => word)
+    const unknown = pack({
+      parts: [{ partId: 'p1', name: 'Part 1', order: 1, eids: ['e_zzzzzzzz'] }],
+      words: withoutPartId,
+    })
+    expect(() => assertPack(unknown)).toThrow(/unknown eid/)
+    const duplicated = pack({
+      parts: [{ partId: 'p1', name: 'Part 1', order: 1, eids: ['e_aaaaaaaa', 'e_aaaaaaaa'] }],
+      words: withoutPartId,
+    })
+    expect(() => assertPack(duplicated)).toThrow(/duplicate eid in pack.parts/)
+  })
+
   it('rejects a word without partId when parts exist', () => {
     const broken = pack({ words: words.map((word, index) => (index === 0 ? { ...word, partId: undefined } : word)) })
     expect(() => assertPack(broken)).toThrow(/missing partId/)

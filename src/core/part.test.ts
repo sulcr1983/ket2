@@ -41,4 +41,22 @@ describe('part progress', () => {
   it('returns no parts for a pack without parts', () => {
     expect(partProgress({ ...pack, parts: undefined, words: [] }, [])).toEqual([])
   })
+
+  it('uses part.eids and allows one word in several parts', () => {
+    const eidsPack: WordPack = {
+      ...pack,
+      parts: [
+        { partId: 'p1', name: 'Part 1', order: 1, eids: ['e_aaaaaaaa', 'e_aaaaaaab'] },
+        { partId: 'p2', name: 'Part 2', order: 2, eids: ['e_aaaaaaab', 'e_aaaaaaac'] },
+      ],
+      words: pack.words.map(({ partId: _partId, ...word }) => word),
+    }
+    expect(partWords(eidsPack, 'p1').map((word) => word.eid)).toEqual(['e_aaaaaaaa', 'e_aaaaaaab'])
+    expect(partWords(eidsPack, 'p2').map((word) => word.eid)).toEqual(['e_aaaaaaab', 'e_aaaaaaac'])
+    const progress = partProgress(eidsPack, ['e_aaaaaaab'])
+    expect(progress.map((item) => ({ partId: item.partId, seen: item.seen, total: item.total }))).toEqual([
+      { partId: 'p1', seen: 1, total: 2 },
+      { partId: 'p2', seen: 1, total: 2 },
+    ])
+  })
 })

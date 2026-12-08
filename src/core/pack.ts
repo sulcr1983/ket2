@@ -3,6 +3,8 @@ export interface PackPart {
   name: string
   theme?: string
   order: number
+  /** Part 成员（eid 列表）。存在时以它为准，允许一个词属于多个 Part（D-095）。 */
+  eids?: string[]
 }
 
 export interface PackWord {
@@ -135,8 +137,12 @@ export function assertPack(value: unknown): asserts value is WordPack {
   if (!SHA256.test(string(poolRef.sha256, 'pack.poolRef.sha256'))) fail('pack.poolRef.sha256 must be sha256 hex')
 
   const partIds = new Set<string>()
+  let usesPartEids = false
   if (pack.parts !== undefined) {
     if (!Array.isArray(pack.parts) || pack.parts.length === 0) fail('pack.parts must be a non-empty array')
+    if (pack.parts.some((raw) => raw && typeof raw === 'object' && Array.isArray((raw as PackPart).eids))) {
+      usesPartEids = true
+    }
     pack.parts.forEach((raw, index) => {
       const part = object(raw, `pack.parts[${index}]`)
       const partId = string(part.partId, `pack.parts[${index}].partId`)
@@ -146,6 +152,17 @@ export function assertPack(value: unknown): asserts value is WordPack {
       string(part.name, `pack.parts[${index}].name`)
       if (part.theme !== undefined) string(part.theme, `pack.parts[${index}].theme`)
       if (part.order !== index + 1) fail('pack.parts order must be 1..n')
+      if (part.eids !== undefined) {
+        if (!Array.isArray(part.eids) || part.eids.length === 0) fail(`pack.parts[${index}].eids must be non-empty`)
+        const seenPartEids = new Set<string>()
+        part.eids.forEach((eid, eidIndex) => {
+          if (!EID.test(string(eid, `pack.parts[${index}].eids[${eidIndex}]`))) {
+            fail(`invalid eid in pack.parts[${index}].eids`)
+          }
+          if (seenPartEids.has(eid as string)) fail(`duplicate eid in pack.parts[${index}]`)
+          seenPartEids.add(eid as string)
+        })
+      }
     })
   }
 
@@ -162,13 +179,23 @@ export function assertPack(value: unknown): asserts value is WordPack {
       const partId = string(word.partId, `pack.words[${index}].partId`)
       if (!PART_ID.test(partId)) fail(`invalid word partId at ${index}`)
       if (!partIds.has(partId)) fail(`unknown partId at ${index}: ${partId}`)
-    } else if (partIds.size > 0) {
+    } else if (partIds.size > 0 && !usesPartEids) {
       fail(`word missing partId at ${index}`)
     }
     if (word.order !== index + 1) fail('pack.words order must be 1..n')
     if (seen.has(word.eid as string)) fail('duplicate eid in pack')
     seen.add(word.eid as string)
   })
+
+  // Part 的 eids 必须都能在 words 中找到（D-095）
+  if (usesPartEids) {
+    for (const raw of pack.parts ?? []) {
+      const part = raw as PackPart
+      for (const eid of part.eids ?? []) {
+        if (!seen.has(eid)) fail(`part ${part.partId} references unknown eid: ${eid}`)
+      }
+    }
+  }
 }
 
 export function assertPoolManifest(value: unknown): asserts value is PoolManifest {
