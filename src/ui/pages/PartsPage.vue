@@ -1,14 +1,17 @@
 <script setup lang="ts">
 /**
- * Part 列表（spec 12 §4.5）
- * - Part 卡：名称、主题、完成状态、百分比
- * - 不显示总词数与预计时间（spec 14 §3.12）
- * - 不锁后续 Part，可进任意一个；已完成可重学
+ * Part 列表（原型 jade-v3.html `data-screen="parts"` / spec 12 §4.5 / spec 14 §3.12）
+ *
+ * 结构**直接采用原型**（lightbar / content--center / card--tint card--row / parts-grid /
+ * card--row card--current / part__theme / part__right / part__pct），
+ * 样式全部来自 `src/ui/components.css`，本页不写 scoped（spec 14 §8.2 第 9 条）。
+ *
+ * 文档冲突处理：原型 Part 卡写着「41 词」，但 PRODUCT §2.3、spec 12 §4.5、spec 14 §3.12
+ * 三处都明确「不显示总词数 / 预计时间」。按 D-080 冲突优先级（PRODUCT/docs 高于原型），
+ * 这里**不显示词数**，只显示主题。
  */
 import { computed, onMounted, ref } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
-import AppBar from '@/ui/components/AppBar.vue'
-import AppStateView from '@/ui/components/AppStateView.vue'
 import { useApp } from '@/ui/composables/useApp'
 import { getPackDetail, type PackDetailView } from '@/services/content/catalog'
 
@@ -43,6 +46,10 @@ function openPart(partId: string) {
   router.push({ name: 'guide', params: { packId: packId.value }, query: { part: partId } })
 }
 
+function back(): void {
+  router.push({ name: 'pack', params: { packId: packId.value } })
+}
+
 /** Part 主题：服务给的是内部标识（如 ket-core），转成用户能看的中文 */
 function partTheme(p: { theme?: string }): string {
   const t = p.theme
@@ -58,150 +65,63 @@ onMounted(load)
 </script>
 
 <template>
-  <div class="page">
-    <AppBar back title="Part 列表" :subtitle="packName" />
-
-    <AppStateView v-if="loading" state="loading" />
-    <AppStateView v-else-if="error" state="error" :error-detail="error" @retry="load" />
-
-    <div v-else-if="detail" class="body">
-      <section class="notice">
-        <UIcon name="i-ph-info" />
-        <span>不锁后续 Part，可以先学任意一个；已完成的 Part 也能重学。</span>
-      </section>
-
-      <div class="parts">
-        <button
-          v-for="p in detail.parts"
-          :key="p.partId"
-          class="part"
-          :class="{ 'is-current': !p.done && p.seen > 0 }"
-          type="button"
-          @click="openPart(p.partId)"
-        >
-          <span class="part__text">
-            <span class="part__name">{{ p.name }}</span>
-            <span class="part__sub">{{ partTheme(p) }}</span>
-          </span>
-          <span class="part__right">
-            <span class="part__pct">{{ Math.round(p.ratio * 100) }}%</span>
-            <span v-if="p.done" class="chip chip--mint">已完成 · 可重学</span>
-            <span v-else-if="p.seen > 0" class="chip chip--mint">进行中</span>
-            <span v-else class="chip">未开始</span>
-          </span>
+  <section class="screen">
+    <div class="lightbar">
+      <div class="topbar">
+        <button class="iconbtn iconbtn--plain" type="button" aria-label="返回" @click="back">
+          <UIcon name="i-ph-caret-right" class="rotate-180" />
         </button>
+        <div class="topbar__title">
+          Part 列表
+          <span class="topbar__sub">{{ packName }}</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="content content--center">
+      <div v-if="loading" class="empty">
+        <p class="empty__title">正在准备…</p>
       </div>
 
-      <p class="total">共 {{ detail.parts.length }} 个 Part</p>
+      <div v-else-if="error" class="empty">
+        <p class="empty__title">Part 列表没能加载</p>
+        <p class="meta">{{ error }}</p>
+        <button class="btn btn--primary" type="button" @click="load">重试</button>
+      </div>
+
+      <template v-else-if="detail">
+        <section class="card card--tint card--row">
+          <img class="ill ill--mini" src="/assets/generated/calendar@2x.webp" alt="" />
+          <span class="grow">
+            <span class="entry__name">不锁后续 Part</span>
+            <span class="entry__sub">可以先学任意一个；已完成的 Part 也能重学。</span>
+          </span>
+        </section>
+
+        <div class="parts-grid">
+          <button
+            v-for="p in detail.parts"
+            :key="p.partId"
+            class="card card--row"
+            :class="{ 'card--current': !p.done && p.seen > 0 }"
+            type="button"
+            @click="openPart(p.partId)"
+          >
+            <span class="grow">
+              <b>{{ p.name }}</b>
+              <span class="part__theme">{{ partTheme(p) }}</span>
+            </span>
+            <span class="stack stack--sm part__right">
+              <span v-if="p.done" class="chip chip--mint">已完成 · 可重学</span>
+              <span v-else-if="p.seen > 0" class="chip chip--mint">进行中</span>
+              <span v-else class="chip">未开始</span>
+              <span class="part__pct">{{ Math.round(p.ratio * 100) }}%</span>
+            </span>
+          </button>
+        </div>
+
+        <p class="meta center">共 {{ detail.parts.length }} 个 Part</p>
+      </template>
     </div>
-  </div>
+  </section>
 </template>
-
-<style scoped>
-.page {
-  display: flex;
-  flex-direction: column;
-  flex: 1 1 auto;
-  min-height: 0;
-}
-
-.body {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-3);
-  flex: 1 1 auto;
-  padding: var(--space-4) var(--page-pad) var(--space-6);
-  justify-content: center;
-}
-
-.notice {
-  display: flex;
-  align-items: flex-start;
-  gap: var(--space-2);
-  padding: var(--space-3);
-  border-radius: var(--radius-row);
-  background: var(--color-accent-mint-container);
-  color: var(--color-text-muted);
-  font-size: var(--fs-meta);
-  line-height: 1.5;
-}
-
-.parts {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-2);
-}
-
-.part {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--space-3);
-  width: 100%;
-  padding: var(--space-4) var(--space-3);
-  border: 1px solid var(--color-line);
-  border-radius: var(--radius-card);
-  background: var(--color-surface);
-  text-align: left;
-  cursor: pointer;
-}
-
-.part.is-current {
-  border-color: var(--color-primary);
-  box-shadow: inset 0 0 0 1px var(--color-primary);
-}
-
-.part__text {
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-  min-width: 0;
-}
-
-.part__name {
-  font-size: var(--fs-h3);
-  font-weight: var(--fw-bold);
-  color: var(--color-text);
-}
-
-.part__sub {
-  font-size: var(--fs-meta);
-  color: var(--color-text-subtle);
-}
-
-.part__right {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-end;
-  gap: 4px;
-  flex: 0 0 auto;
-}
-
-.part__pct {
-  font-size: var(--fs-strong);
-  font-weight: var(--fw-bold);
-  color: var(--color-primary);
-}
-
-.chip {
-  padding: 2px var(--space-2);
-  border-radius: var(--radius-pill);
-  background: var(--color-surface-muted);
-  font-size: var(--fs-meta);
-  font-weight: var(--fw-semibold);
-  color: var(--color-text-muted);
-  white-space: nowrap;
-}
-
-.chip--mint {
-  background: var(--color-accent-mint-container);
-  color: var(--color-primary);
-}
-
-.total {
-  margin: 0;
-  text-align: center;
-  font-size: var(--fs-meta);
-  color: var(--color-text-subtle);
-}
-</style>
