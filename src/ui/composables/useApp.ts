@@ -12,10 +12,12 @@ import { computed, readonly, ref } from 'vue'
 import { appDb } from '@/services/system/db'
 import { bootstrapApp } from '@/services/system/bootstrap'
 import { getCurrentPack, type CurrentPackView } from '@/services/content/catalog'
+import { getPoolMeta, type PoolMeta } from '@/services/content/read'
 
 const db = ref<IDBDatabase>()
 const deviceId = ref('')
 const current = ref<CurrentPackView>()
+const pool = ref<PoolMeta>()
 const ready = ref(false)
 const error = ref<string>()
 
@@ -35,6 +37,7 @@ async function boot(): Promise<void> {
 
       // 服务层保证：未设置过时回退到第一个已安装包，无包时 undefined
       current.value = await getCurrentPack(database)
+      pool.value = await getPoolMeta(database)
       ready.value = true
     } catch (e) {
       error.value = e instanceof Error ? e.message : String(e)
@@ -54,6 +57,7 @@ async function reloadCurrent(): Promise<void> {
   const database = db.value
   if (!database) return
   current.value = await getCurrentPack(database)
+  pool.value = await getPoolMeta(database)
 }
 
 export function useApp() {
@@ -67,8 +71,11 @@ export function useApp() {
     ready: readonly(ready),
     error: readonly(error),
     hasPack: computed(() => Boolean(current.value)),
-    /** 启动完成但本机没有可用内容包：首页据此显示「下载离线资源」引导 */
-    starterNeeded: computed(() => ready.value && !current.value),
+    /** 基础词池（D-094：首启只装池，不装默认包） */
+    pool: readonly(pool),
+    poolReady: computed(() => Boolean(pool.value)),
+    /** 池未装 → 首页显示「下载基础词池」引导 */
+    starterNeeded: computed(() => ready.value && !pool.value),
     boot,
     applyCurrent,
     reloadCurrent,

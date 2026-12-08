@@ -88,3 +88,24 @@ export async function getPackMeta(
   const pack = await getInstalledPack(db, packId)
   return pack ? packMetaOf(pack) : undefined
 }
+
+/** 基础词池状态（D-094：首启只装池，页面据此判断「池是否已就绪」） */
+export interface PoolMeta {
+  ver: string
+  count: number
+  sha256: string
+  importedAt: number
+  deprecatedCount: number
+}
+
+export async function getPoolMeta(db: IDBDatabase): Promise<PoolMeta | undefined> {
+  const raw = await get<Record<string, unknown>>(db, 'meta', 'pool')
+  if (!raw || typeof raw.ver !== 'string') return undefined
+  return {
+    ver: raw.ver,
+    count: Number(raw.count ?? 0),
+    sha256: String(raw.sha256 ?? ''),
+    importedAt: Number(raw.importedAt ?? 0),
+    deprecatedCount: Number(raw.deprecatedCount ?? 0),
+  }
+}

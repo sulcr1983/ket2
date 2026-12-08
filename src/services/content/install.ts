@@ -11,7 +11,7 @@ import {
   type WordPack,
 } from '@/core/pack'
 import { idbRequest, txDone } from '@/platform/idb'
-import { fetchBytes, fetchJson, sha256Hex } from '@/platform/http'
+import { fetchBytes, fetchJson, sha256Hex, type FetchProgress } from '@/platform/http'
 
 export interface InstallData {
   pack: WordPack
@@ -212,4 +212,71 @@ export async function installPackFromUrl(
     poolManifest,
     now: options.now,
   })
+}
+
+/* ============================================================
+   只装基础词池（D-094：首启只装池，不自动装任何默认包）
+   ============================================================ */
+
+export interface PoolInstallResult {
+  ver: string
+  count: number
+  sha256: string
+}
+
+export interface InstallPoolOptions {
+  /** 池 manifest 路径；默认按当前验证版 */
+  manifestPath?: string
+  onProgress?: (p: FetchProgress) => void
+  now?: number
+}
+
+export const DEFAULT_POOL_MANIFEST = '/content/pool/2026.12.5.1.manifest.json'
+
+/**
+ * 下载并安装基础词池：只写 `entries` + `meta.pool`，**不写 packs/settings**。
+ *
+ * 首启用它把 24,079 词的字典准备好，之后用户在词库商店选包；
+ * 装包时 `installPackData` 会用同一个池覆盖 entries，不会重复下载。
+ */
+export async function installPoolFromUrl(
+  db: IDBDatabase,
+  options: InstallPoolOptions = {},
+): Promise<PoolInstallResult> {
+  const manifestPath = options.manifestPath ?? DEFAULT_POOL_MANIFEST
+  const poolManifest = await fetchJson<PoolManifest>(manifestPath)
+  assertPoolManifest(poolManifest)
+
+  const explicitPath = (poolManifest as { path?: unknown }).path
+  const poolPath =
+    typeof explicitPath === 'string' && explicitPath.length > 0
+      ? explicitPath
+      : manifestPath.replace(/\.manifest\.json$/, '.json')
+
+  const poolBytes = await fetchBytes(poolPath, options.onProgress)
+  if (poolBytes.byteLength !== poolManifest.rawBytes) throw new Error('pool rawBytes mismatch')
+  if ((await sha256Hex(poolBytes)) !== poolManifest.sha256) throw new Error('pool sha256 mismatch')
+
+  const pool = JSON.parse(new TextDecoder().decode(poolBytes)) as PoolData
+  assertPool(pool)
+
+  const now = options.now ?? Date.now()
+  const tx = db.transaction(['entries', 'meta'], 'readwrite')
+  const done = txDone(tx)
+  const entries = tx.objectStore('entries')
+  const meta = tx.objectStore('meta')
+
+  entries.clear()
+  for (const entry of pool.entries) entries.put(entry)
+  meta.put({
+    k: 'pool',
+    ver: pool.ver,
+    sha256: poolManifest.sha256,
+    count: pool.count,
+    importedAt: now,
+    deprecatedCount: pool.entries.filter((entry) => entry.deprecated).length,
+  })
+
+  await done
+  return { ver: pool.ver, count: pool.count, sha256: poolManifest.sha256 }
 }

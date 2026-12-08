@@ -121,6 +121,8 @@ async function install(pack: AvailablePack) {
       notice.value = `空间不足：需要 ${need}，可用 ${free}`
     } else {
       await load()
+      // 装包后刷新当前包，首页才能从「词池已就绪」切到背单词主卡
+      await app.reloadCurrent()
       notice.value = `已安装「${pack.name}」`
     }
   } catch (e) {

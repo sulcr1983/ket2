@@ -19,12 +19,11 @@ import { getPetView, type PetView } from '@/services/pet/read'
 import { evaluateResume, type ResumeEvaluation } from '@/services/learning/resume'
 import { remainingNewQuota } from '@/services/learning/queue'
 import { getLearningSettings } from '@/services/settings'
-import { installPackFromUrl } from '@/services/content/install'
-import { DEFAULT_STARTER_BASE_URL } from '@/services/content/starter'
+import { installPoolFromUrl, DEFAULT_POOL_MANIFEST } from '@/services/content/install'
 
 const router = useRouter()
 const app = useApp()
-const { current, packMeta, packDetail, ready, hasPack } = app
+const { current, packMeta, packDetail, ready, hasPack, poolReady, pool } = app
 
 const pet = ref<PetView>()
 const resume = ref<ResumeEvaluation>()
@@ -42,10 +41,10 @@ async function startDownload() {
   progressPct.value = 0
   downloadError.value = ''
   try {
-    await installPackFromUrl(db, {
-      baseUrl: DEFAULT_STARTER_BASE_URL,
+    await installPoolFromUrl(db, {
+      manifestPath: DEFAULT_POOL_MANIFEST,
       onProgress: (p) => {
-        if (p.phase === 'pool' && p.total > 0) {
+        if (p.total > 0) {
           progressPct.value = Math.min(99, Math.round((p.loaded / p.total) * 100))
         }
       },
@@ -134,17 +133,18 @@ function goLearning() {
         </div>
 
         <!-- 首次访问：说明这是 App、要下载离线资源，用户点按钮才开始 -->
-        <div v-else-if="!hasPack" class="card card--primary mod-main">
+        <!-- 无池：下载基础词池（D-094：首启只装池，不装任何默认包） -->
+        <div v-else-if="!poolReady" class="card card--primary mod-main">
           <div class="mod-main__head">
             <img class="mod-main__art" src="/assets/generated/flashcards@2x.webp" alt="" />
             <span class="grow">
               <span class="mod-main__name">欢迎使用小S英语</span>
-              <span class="mod-main__sub">先下载一次离线学习资源</span>
+              <span class="mod-main__sub">先下载一次基础词池</span>
             </span>
           </div>
 
           <div class="mod-main__stats">
-            <span class="mod-main__meta">词库 82 词 · 约 3.5MB</span>
+            <span class="mod-main__meta">基础词池 24,079 词 · 约 3.5MB（压缩后）</span>
             <span class="mod-main__meta">下载一次，之后离线也能学</span>
           </div>
 
@@ -160,11 +160,29 @@ function goLearning() {
             :disabled="installing"
             @click="startDownload"
           >
-            {{ installing ? `正在下载 ${progressPct}%` : '下载离线资源' }}
+            {{ installing ? `正在下载 ${progressPct}%` : '下载基础词池' }}
           </button>
+        </div>
 
-          <button class="link" type="button" @click="router.push({ name: 'packs' })">
-            或先去看看词库商店
+        <!-- 池已就绪但还没选词库：去商店 -->
+        <div v-else-if="!hasPack" class="card card--primary mod-main">
+          <div class="mod-main__head">
+            <img class="mod-main__art" src="/assets/generated/flashcards@2x.webp" alt="" />
+            <span class="grow">
+              <span class="mod-main__name">词池已就绪</span>
+              <span class="mod-main__sub">去词库商店选一个词库开始</span>
+            </span>
+          </div>
+
+          <div class="mod-main__stats">
+            <span class="mod-main__meta">
+              基础词池 {{ pool?.count?.toLocaleString() ?? '24,079' }} 词
+            </span>
+            <span class="mod-main__meta">商店里有 83 个词库可选</span>
+          </div>
+
+          <button class="mod-main__cta" type="button" @click="router.push({ name: 'packs' })">
+            去词库商店
           </button>
         </div>
 
