@@ -5,7 +5,7 @@
 家庭自用英语学习 PWA，V3 全新重构。`ket`（V1 线上 / V2 冻结）只读，不修改、不复制运行时代码。
 
 - **仓库**：私有 `sulcr1983/ket2`；`main` 跟踪 `origin/main`；当前分支 `feat/s3-foundation`
-- **当前阶段**：S3-3 核心契约 + S3-4A 底座服务 + S3-4B 拼写服务 + S3-4C 会话续练已完成（内容目录/Part 进度、学习设置、会话队列、宠物只读、拼写、drillSession 续练）；S3-2 纵切保留；MVP-1 UI 设计文档已产出（docs/spec/12），待 Stitch 设计；生产测试 64/64
+- **当前阶段**（2026-12-08，D-092 对齐）：服务层（S3-2～S3-11）与内容管线已完成；**T-014 内容包/Part UI 已完成**；四关会话壳与状态机已落地（`3bebdb7`），**T-015 进行中**；已部署 https://ket2.pages.dev；生产测试 **170/170**
 - **总蓝图**：[BLUEPRINT.md](BLUEPRINT.md)（2026-12-07 整合 18 项拍板；长期阶段 L0–L10）
 - **MVP-1**：完整 phase1 背词 + 内容包优先/Part + 任务内增减 + 全量结果页；朗读、双拼写、zh2en 全部保留（D-059/D-070/D-071）
 - **时间盒 B**：2026-12-20 全量 MVP-1（目标，非承诺；范围较 D-059 扩大，按 D-064 功能不砍、日期可调）
@@ -48,7 +48,7 @@ npm install
 npm run dev
 NODE_OPTIONS= npm run build
 npm run typecheck
-npm test                         # 生产测试 64/64
+npm test                         # 生产测试 170/170
 npm run check:layout             # 目录/命名/白名单检查
 npm run check                    # typecheck + test + layout
 

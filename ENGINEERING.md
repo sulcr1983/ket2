@@ -2,7 +2,7 @@
 
 > **地位**：工程入口与当前状态真源；实现 BLUEPRINT 与 D-070～D-083。Git/测试/门禁/发布细则以 `docs/spec/11-工程运行规范.md` 为准。
 >
-> **决策**：D-041/D-043/D-056/D-063/D-064/D-066/D-070/D-072/D-074/D-075/D-076/D-077/D-078/D-079/D-080/D-081/D-082。
+> **决策**：D-041/D-043/D-056/D-063/D-064/D-066/D-070/D-072/D-074/D-075/D-076/D-077/D-078/D-079/D-080/D-081/D-082/D-083/D-085/D-086/D-087/D-092。
 
 ---
 
@@ -28,7 +28,7 @@ AGENTS.md            AI 编程基准（原则/硬约束/治理）
 TASKS.md             唯一执行任务清单（T-xxx）
 BLUEPRINT.md         总蓝图
 PRODUCT.md           产品/验收
-DECISIONS.md         决策入口（D-001～D-084）
+DECISIONS.md         决策入口（D-001～D-092）
 DESIGN.md            架构/数据契约
 ENGINEERING.md       本文件：工程入口
 docs/spec/           00-目录约定 / 01-背词 … 10-UI与验收 / 11-工程运行 / 12-前端UI设计 / 13-AI上下文与规则审计
@@ -54,7 +54,7 @@ npm install
 npm run dev
 NODE_OPTIONS= npm run build          # 本机必须清空 NODE_OPTIONS
 npm run typecheck
-npm test                             # 生产测试（当前 64/64）
+npm test                             # 生产测试（当前 170/170，46 文件）
 npm run check:layout                 # 目录/命名/白名单/脚本标记检查
 npm run check                        # layout + typecheck + test
 
@@ -133,7 +133,7 @@ ES="C:/Users/Administrator/AppData/Local/Microsoft/WindowsApps/es.exe"
 
 ## 4. 测试入口
 
-- 生产测试：`src/**/*.test.ts` 直接 import 生产代码；当前 64/64。
+- 生产测试：`src/**/*.test.ts` 直接 import 生产代码；当前 **46 文件 / 170 项全过**。
 - 参考模型：`cd tests && npm test`，83/82/1；`tests/helpers` 冻结为 oracle（D-066）。
 - FSRS 期望值：`tests/fixtures/fsrs/expected-cards.json` 只读；生成脚本只在决策/版本变更时运行（D-067）。
 - 测试层、夹具清单、未运行项、证据规则：见 `docs/spec/11-工程运行规范.md` §2。
@@ -154,16 +154,16 @@ ES="C:/Users/Administrator/AppData/Local/Microsoft/WindowsApps/es.exe"
 
 | 资源 | 当前 |
 |---|---|
-| Pages | `ket2`（未部署） |
-| R2 内容 | `ket2-cloud-packs` |
-| R2 备份 | `ket2-cloud-backup` |
+| Pages | `ket2`（**已部署** 2026-12-08：https://ket2.pages.dev） |
+| R2 内容 | `ket2-cloud-packs`（已建，未使用） |
+| R2 备份 | `ket2-cloud-backup`（已建，未使用） |
 | Worker | `ket2-cloud`（计划，L7/S5；未创建/部署） |
 | 域名 | Worker 计划 `ket2-cloud.tizifree.ccwu.cc` |
 
 - 池发布：不可变版本 + manifest + SHA；客户端先验整文件 SHA 再解析；单当前池 + 快照回滚。
 - 内容版本不可原地改；改内容升版本。
 - 不触碰 V1 `ket`/`ket-cloud` 资源；V1 `.env` 不打印/不导出。
-- 应用/Worker 未部署，不创建空部署。
+- 应用 Pages 已部署（`ket2`，2026-12-08）；Worker 未部署，不创建空部署。
 - 发布/回滚细则见 `docs/spec/11-工程运行规范.md` §4。
 
 ---
@@ -185,7 +185,7 @@ ES="C:/Users/Administrator/AppData/Local/Microsoft/WindowsApps/es.exe"
 | 2026-12-20 | 全量 MVP-1（内容包优先/Part、任务内增减、全量结果页 + phase1 全部功能）在真实浏览器可用（**目标，非承诺**；范围扩大，未达按 D-064 调日期，不砍功能） |
 | L7/S5 | 云同步（普通云存储，D-074）；MVP 用导出/导入换机 |
 
-**当前**：S3-2 第一条真实纵切已完成；S3-3 核心契约已完成；S3-4A 底座服务已完成；S3-4B 拼写服务已完成；S3-4C 会话续练已完成；S3-4D 结算/奖励服务已完成；S3-4E 识别变体已完成；S3-4F 关卡三层配置已完成；S3-4G 朗读评测已完成；S3-4H 任务内增减额度已完成；S3-5A 多 Part 内容包与首启套装已完成；S3-5B 内容包下载已完成；S3-5C 更新/卸载/回滚已完成；S3-6A 词音缓存与预取已完成；S3-6B 词汇/错题/收藏聚合已完成；S3-6C 导出/导入已完成；S3-6D 最小统计已完成；S3-7A PWA 应用壳已完成；S3-8A 密钥/存储/宠物设置已完成；S3-9A 启动引导已完成；S3-10A 非 UI 验证与工具已完成；S3-10B 内容清洗与引用式教学包已完成；S3-10C 全量词包与媒体资产清洗已完成；S3-10D 中文语义补全与开源词图已完成；S3-10E 词图扩展与逐词映射已完成；S3-10F 词图质量审查已完成；S3-11A 媒体索引与取用服务已完成；S3-10G ARASAAC 精确续跑已完成；生产测试 149/149，S2.1 参考测试 83/82/1；MVP-1 UI 设计文档已产出，待 Stitch 设计；生产 UI 未接入；应用/Worker 未部署。
+**当前**（2026-12-08，D-092 对齐）：服务层 S3-2～S3-11 全部完成（纵切、核心契约、底座服务、拼写、续练、结算、识别变体、关卡配置、多 Part 包、下载、更新/卸载/回滚、朗读评测、词音缓存、词汇/错题/收藏、导出/导入、最小统计、任务内增减、PWA 壳、密钥/存储/宠物设置、启动引导、非 UI 验证、内容清洗与词图、媒体索引）；契约收口 T-047、词库商店 T-048、首次部署 T-049 已完成；**T-014 内容包/Part UI 已完成**；四关会话壳与状态机已落地（`3bebdb7`），**T-015 进行中**。生产测试 **46 文件 / 170 项全过**，S2.1 参考测试 83/82/1；Pages `ket2` 已部署，Worker 未部署。
 
 ---
 
