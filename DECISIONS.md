@@ -580,6 +580,17 @@
 - **影响**：`core/pack.ts`（校验）、`core/part.ts`（partWords/partProgress）、`services/content/read.ts`（Part 词数）、`content/scripts/build-teach-packs.mjs`、`public/content/pack-catalog.json`、`pack-files`/`part`/`pack` 测试。
 - **关联**：D-073（Part）、D-050（内容版本不可变）、T-058。
 
+#### D-096　删除学习说明页；背词首页可选关卡；词卡补全词图与释义
+- **状态**：已生效（2026-12-08 用户明确要求）
+- **来源**：用户反馈「学习说明页没有任何意义，删除，直接进入背单词页面」；「背单词首页要有可选关卡和跳过的选项」；「词卡释义部分应该有音频、插图释义等，参考原 V2 设计」。
+- **决策内容**：
+  1. **删除学习说明页**：移除 `GuidePage` 与 `/pack/:packId/guide` 路由。有 Part 的包从 Part 列表直接进入识别关；无 Part 的包从内容包详情直接进入识别关。
+  2. **首页可选关卡**：背单词首页提供本次关卡选择（识别固定开启，词卡/朗读/拼写可关闭），选择作为会话级 `skip` 传给四关，不修改全局设置；「跳过」即关闭对应关卡。
+  3. **词卡补全**：按 spec 14 §4.2 与 V2 信息结构展示——真实词图（逐词映射，缺失用衬底占位）、词音按钮、主释义 + 儿童白话、义项（词性/释义/儿童解释/例句）、搭配、场景说明、例句音频。
+  4. **口径同步**：`docs/spec/12` §4.4、`docs/spec/14` §4.2、`PRODUCT` §2.3 中「学习说明」相关表述改为「直接进入识别关」。
+- **影响**：`router.ts`、`GuidePage.vue`（删除）、`HomePage`/`PackPage`/`PartsPage`/`WordsPage`、`AppTabbar`、`CardPage`、四关 `getGateConfig` 调用、spec 12/14、PRODUCT。
+- **关联**：D-073、D-085、D-089、T-059。
+
 ---
 
 ## 3. 变更协议
