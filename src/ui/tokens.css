@@ -1,0 +1,186 @@
+/* ============================================================
+   小S英语 V3 · 设计令牌（唯一真源）
+   依据：docs/spec/14-UI设计规范.md §2；决策 D-085 / D-086
+   页面与组件只能引用语义令牌；禁止写死色值/字号/圆角/阴影/间距/时长
+   ============================================================ */
+
+:root {
+  /* ---------- 基础色阶（仅供语义层引用） ---------- */
+  --c-brand-900: #08291f;
+  --c-brand-700: #0d3b2e;
+  --c-brand-500: #2c5e4e;
+  --c-mint-300: #a7e3c6;
+  --c-mint-200: #cfe7db;
+  --c-mint-100: #eaf4ee;
+  --c-sky-800: #1e4e79;
+  --c-sky-600: #2f6fb5;
+  --c-sky-200: #cfe0f5;
+  --c-sky-100: #eaf2fb;
+  --c-amber-800: #8a5210;
+  --c-amber-700: #a66314;
+  --c-amber-200: #f7e2bc;
+  --c-amber-100: #fdf3e3;
+  --c-violet-800: #4a3f86;
+  --c-violet-600: #6b5ba8;
+  --c-violet-200: #dcd7f2;
+  --c-violet-100: #f0eefa;
+  --c-coral-900: #7a1f14;
+  --c-coral-700: #c43e2c;
+  --c-coral-200: #f5cfc8;
+  --c-coral-100: #fdece9;
+  --c-gold-500: #e0a526;
+  --c-neutral-0: #ffffff;
+  --c-neutral-50: #f2f5f3;
+  --c-neutral-100: #e3efe9;
+  --c-neutral-200: #e2e8e4;
+  --c-neutral-300: #d4ddd7;
+  --c-neutral-600: #58645f;
+  --c-neutral-700: #4d5c55;
+  --c-neutral-900: #131d19;
+
+  /* ---------- 语义：表面与文字 ---------- */
+  --color-bg: var(--c-neutral-50);
+  --color-surface: var(--c-neutral-0);
+  --color-surface-sunken: var(--c-neutral-50);
+  --color-surface-muted: var(--c-neutral-100);
+  --color-line: var(--c-neutral-200);
+  --color-line-strong: var(--c-neutral-300);
+  --color-text: var(--c-neutral-900);
+  --color-text-muted: var(--c-neutral-700);
+  --color-text-subtle: var(--c-neutral-600);
+
+  /* ---------- 语义：主色 ---------- */
+  --color-primary: var(--c-brand-700);
+  --color-primary-deep: var(--c-brand-900);
+  --color-on-primary: #ffffff;
+  --color-primary-container: var(--c-mint-200);
+  --color-on-primary-container: var(--c-brand-900);
+
+  /* ---------- 语义：功能强调色 ---------- */
+  --color-accent-mint: var(--c-brand-700);
+  --color-accent-mint-container: var(--c-mint-100);
+  --color-accent-mint-border: var(--c-mint-200);
+  --color-accent-sky: var(--c-sky-800);
+  --color-accent-sky-container: var(--c-sky-100);
+  --color-accent-sky-border: var(--c-sky-200);
+  --color-accent-amber: var(--c-amber-800);
+  --color-accent-amber-container: var(--c-amber-100);
+  --color-accent-amber-border: var(--c-amber-200);
+  --color-accent-violet: var(--c-violet-800);
+  --color-accent-violet-container: var(--c-violet-100);
+  --color-accent-violet-border: var(--c-violet-200);
+  --color-accent-gold: var(--c-gold-500);
+
+  /* ---------- 语义：反色文字（压深色表面用） ---------- */
+  --color-on-danger: var(--c-coral-900);
+  --color-danger-container-strong: var(--c-coral-200);
+
+  /* ---------- 语义：深色叠层（收敛自 9 种散乱透明度） ----------
+     subtle 用于轻遮罩/装饰、medium 用于浮层、strong 用于 Toast/sheet */
+  --color-overlay-subtle: rgba(8, 41, 31, 0.32);
+  --color-overlay-medium: rgba(8, 41, 31, 0.68);
+  --color-overlay-strong: rgba(8, 41, 31, 0.95);
+
+  /* ---------- 语义：白色叠层阶梯（深色底上的白字/装饰，收敛散落 rgba） ---------- */
+  --color-on-dark-strong: rgba(255, 255, 255, 0.94);
+  --color-on-dark-base: rgba(255, 255, 255, 0.86);
+  --color-on-dark-soft: rgba(255, 255, 255, 0.7);
+  --color-on-dark-faint: rgba(255, 255, 255, 0.16);
+  --color-on-dark-none: rgba(255, 255, 255, 0);
+
+  /* ---------- 语义：焦点环（spec 14 §2.5 要求，此前从未落地） ---------- */
+  --focus-ring: 2px solid var(--c-brand-700);
+  --focus-ring-offset: 2px;
+  --focus-ring-on-dark: 2px solid var(--c-mint-300);
+
+  /* ---------- 语义：状态色 ---------- */
+  --color-state-warn-container: var(--c-amber-100);
+  --color-state-warn-on-container: var(--c-amber-800);
+  --color-state-danger-container: var(--c-coral-100);
+  --color-state-danger-on-container: var(--c-coral-900);
+  --color-state-danger-border: var(--c-coral-200);
+
+  /* ---------- 字体 ---------- */
+  --font-sans: "Inter", "PingFang SC", "HarmonyOS Sans SC", "Microsoft YaHei", system-ui, sans-serif;
+  --fw-semibold: 600;
+  --fw-bold: 700;
+
+  /* ---------- 字号（标准档；大字体档在下方覆盖） ---------- */
+  --fs-meta: 13px;
+  --fs-body: 16px;
+  --fs-strong: 17px;
+  --fs-h3: 15px;
+  --fs-h2: 20px;
+  --fs-lead: 22px;
+  --fs-h1: 26px;
+  --fs-num: 34px;
+  --fs-word: 50px;
+
+  /* ---------- 间距 / 圆角 / 阴影 / 描边 ---------- */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --page-pad: 20px;
+
+  --radius-ctl: 14px;
+  --radius-row: 16px;
+  --radius-card: 24px;
+  --radius-pill: 999px;
+
+  --shadow-card: 0 1px 2px rgba(15, 23, 20, 0.04), 0 12px 28px -18px rgba(15, 23, 20, 0.18);
+  --shadow-float: 0 2px 4px rgba(15, 23, 20, 0.04), 0 22px 44px -24px rgba(9, 22, 18, 0.34);
+  --shadow-none: none;
+  --border-w: 1px;
+
+  /* ---------- 尺寸与触控 ---------- */
+  --tap-min: 44px;
+  --tap-btn: 52px;
+  --tap-opt: 62px;
+  --topbar-h: 52px;
+  --tabbar-h: 64px;
+  --icon-btn: 44px;
+
+  /* ---------- 动效与层级 ---------- */
+  --dur-fast: 140ms;
+  --dur-base: 240ms;
+  --ease-out: cubic-bezier(0.22, 0.61, 0.36, 1);
+  --z-deco: 0;
+  --z-content: 1;
+  --z-sticky: 10;
+  --z-toast: 20;
+  --z-sheet: 25;
+
+  /* ---------- 插画尺寸档 ---------- */
+  --ill-hero-w: 148px;
+  --ill-card: 64px;
+  --ill-entry-w: 108px;
+  --ill-entry-h: 74px;
+  --ill-cover: 64px;
+  --ill-mini: 52px;
+  --ill-banner-h: 92px;
+  --ill-result: 128px;
+  --ill-stats-w: 140px;
+  --ill-stats-h: 120px;
+  --ill-scene-h: 104px;
+  --ill-stem-w: 132px;
+  --ill-stem-h: 90px;
+  --ill-lock: 44px;
+}
+
+/* ---------- 大字体档 ---------- */
+body.font-lg {
+  --fs-meta: 15px;
+  --fs-body: 19px;
+  --fs-strong: 20px;
+  --fs-h3: 17px;
+  --fs-h2: 24px;
+  --fs-lead: 26px;
+  --fs-h1: 30px;
+  --fs-num: 40px;
+  --fs-word: 58px;
+  --tap-btn: 58px;
+  --tap-opt: 70px;
+}
