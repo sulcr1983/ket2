@@ -14,7 +14,7 @@ import { computed, onMounted, ref, watch } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import LearnShell from '@/ui/components/LearnShell.vue'
 import { useApp } from '@/ui/composables/useApp'
-import { useLearningSession } from '@/ui/composables/useLearningSession'
+import { useLearningSession, setLastOutcome } from '@/ui/composables/useLearningSession'
 import {
   systemRecognitionVariant,
   variantForItem,
@@ -24,6 +24,8 @@ import {
   type RecognitionVariant,
 } from '@/core/recognition'
 import { getWordAudio } from '@/services/audio/word-audio'
+import { getGateConfig } from '@/services/settings'
+import type { ResolvedGateConfig } from '@/core/gates'
 
 const route = useRoute()
 const router = useRouter()
@@ -116,6 +118,30 @@ async function load() {
     kind: (route.query.kind as 'new' | 'review' | 'drill') || 'new',
     ...(route.query.part ? { partId: String(route.query.part) } : {}),
   })
+  gates.value = await getGateConfig(db, packId.value)
+}
+
+const gates = ref<ResolvedGateConfig>()
+
+/** 本关结束（答对 / 跳过 / 续练）后的统一推进：下一关 or 换词 or 收尾 */
+async function advanceGate() {
+  const db = app.db.value
+  const config = gates.value
+  if (!db || !config) return
+  const step = await session.advance(db, app.deviceId.value, config, 'recognition')
+  if (step.action === 'done') {
+    setLastOutcome(step.outcome)
+    await router.replace({ name: 'result' })
+    return
+  }
+  await router.replace({
+    name: step.step.route,
+    params: { packId: packId.value },
+    query: {
+      ...(route.query.kind ? { kind: String(route.query.kind) } : {}),
+      ...(route.query.part ? { part: String(route.query.part) } : {}),
+    },
+  })
 }
 
 function resetPerWord() {
@@ -159,25 +185,16 @@ async function pick(opt: string) {
 }
 
 async function goNext() {
-  const db = app.db.value
-  if (!db || !item.value) return
-  // 最后一词 → 收尾
-  if (session.isLast.value) {
-    await session.finish(db, app.deviceId.value)
-    await router.replace({ name: 'result' })
-    return
-  }
-  session.next()
+  if (!item.value) return
+  await advanceGate()
 }
 
 async function skip() {
   const db = app.db.value
   if (!db) return
+  // 跳过：入错词本、不评 FSRS、不计额度（契约 §3.1），随后推进关卡
   await session.skip(db, app.deviceId.value)
-  if (session.isLast.value) {
-    await session.finish(db, app.deviceId.value)
-    await router.replace({ name: 'result' })
-  }
+  await advanceGate()
 }
 
 async function exit() {

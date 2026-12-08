@@ -15,9 +15,10 @@ import { computed, onMounted, ref, watch } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import LearnShell from '@/ui/components/LearnShell.vue'
 import { useApp } from '@/ui/composables/useApp'
-import { useLearningSession } from '@/ui/composables/useLearningSession'
+import { useLearningSession, setLastOutcome } from '@/ui/composables/useLearningSession'
 import { submitSpelling } from '@/services/learning/spelling'
-import { getLearningSettings } from '@/services/settings'
+import { getLearningSettings, getGateConfig } from '@/services/settings'
+import type { ResolvedGateConfig } from '@/core/gates'
 import { getWordAudio } from '@/services/audio/word-audio'
 
 const route = useRoute()
@@ -87,6 +88,30 @@ async function load() {
     packId: packId.value,
     kind: (route.query.kind as 'new' | 'review' | 'drill') || 'new',
     ...(route.query.part ? { partId: String(route.query.part) } : {}),
+  })
+  gates.value = await getGateConfig(db, packId.value)
+}
+
+const gates = ref<ResolvedGateConfig>()
+
+/** 拼写不评 FSRS（D-038/D-055）：本关结束只推进关卡 */
+async function advanceGate() {
+  const db = app.db.value
+  const config = gates.value
+  if (!db || !config) return
+  const step = await session.advance(db, app.deviceId.value, config, 'spelling')
+  if (step.action === 'done') {
+    setLastOutcome(step.outcome)
+    await router.replace({ name: 'result' })
+    return
+  }
+  await router.replace({
+    name: step.step.route,
+    params: { packId: packId.value },
+    query: {
+      ...(route.query.kind ? { kind: String(route.query.kind) } : {}),
+      ...(route.query.part ? { part: String(route.query.part) } : {}),
+    },
   })
 }
 
@@ -167,24 +192,14 @@ async function submit() {
 }
 
 async function goNext() {
-  const db = app.db.value
-  if (!db) return
-  if (session.isLast.value) {
-    await session.finish(db, app.deviceId.value)
-    await router.replace({ name: 'result' })
-    return
-  }
-  session.next()
+  await advanceGate()
 }
 
 async function skip() {
   const db = app.db.value
   if (!db) return
   await session.skip(db, app.deviceId.value)
-  if (session.isLast.value) {
-    await session.finish(db, app.deviceId.value)
-    await router.replace({ name: 'result' })
-  }
+  await advanceGate()
 }
 
 async function exit() {

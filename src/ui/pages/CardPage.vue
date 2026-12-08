@@ -11,9 +11,10 @@ import { computed, onMounted, ref, watch } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import LearnShell from '@/ui/components/LearnShell.vue'
 import { useApp } from '@/ui/composables/useApp'
-import { useLearningSession } from '@/ui/composables/useLearningSession'
+import { useLearningSession, setLastOutcome } from '@/ui/composables/useLearningSession'
 import { getWordAudio } from '@/services/audio/word-audio'
-import { getLearningSettings } from '@/services/settings'
+import { getLearningSettings, getGateConfig } from '@/services/settings'
+import type { ResolvedGateConfig } from '@/core/gates'
 
 const route = useRoute()
 const router = useRouter()
@@ -55,7 +56,31 @@ async function load() {
     kind: (route.query.kind as 'new' | 'review' | 'drill') || 'new',
     ...(route.query.part ? { partId: String(route.query.part) } : {}),
   })
+  gates.value = await getGateConfig(db, packId.value)
   if (autoSpeak.value) await playAudio()
+}
+
+const gates = ref<ResolvedGateConfig>()
+
+/** 词卡零写入（D-071）：继续只推进关卡 */
+async function advanceGate() {
+  const db = app.db.value
+  const config = gates.value
+  if (!db || !config) return
+  const step = await session.advance(db, app.deviceId.value, config, 'card')
+  if (step.action === 'done') {
+    setLastOutcome(step.outcome)
+    await router.replace({ name: 'result' })
+    return
+  }
+  await router.replace({
+    name: step.step.route,
+    params: { packId: packId.value },
+    query: {
+      ...(route.query.kind ? { kind: String(route.query.kind) } : {}),
+      ...(route.query.part ? { part: String(route.query.part) } : {}),
+    },
+  })
 }
 
 async function playAudio() {
@@ -76,17 +101,12 @@ async function playAudio() {
   }
 }
 
-/** 继续 → 下一词；本轮最后一词走 finish */
+/** 继续 → 下一关（词卡零写入） */
 async function next() {
-  const db = app.db.value
-  if (!db) return
-  if (session.isLast.value) {
-    await session.finish(db, app.deviceId.value)
-    await router.replace({ name: 'result' })
-    return
-  }
-  session.next()
-  if (autoSpeak.value) await playAudio()
+  const before = session.index.value
+  await advanceGate()
+  // 换词时回到第一关，页内自动发音只在换词后触发
+  if (session.index.value !== before && autoSpeak.value) await playAudio()
 }
 
 async function exit() {
