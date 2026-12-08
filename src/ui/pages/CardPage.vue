@@ -1,6 +1,10 @@
 <script setup lang="ts">
 /**
- * 词卡关（spec 12 §4.8 / 原型 screen="card"）
+ * 词卡关（原型 jade-v3.html `data-screen="card"` / spec 12 §4.8）
+ *
+ * 结构**直接采用原型**（card card--stem card--stem-photo stack / stem / stem__word /
+ * stem__ph / row--between / audio / scene / stem__zh / card--tint / ex__en / meta），
+ * 样式全部来自 `src/ui/components.css`，本页不写 scoped（spec 14 §8.2 第 9 条）。
  *
  * 规则：
  * - 零写入：本关不碰 FSRS、不写事件
@@ -124,14 +128,21 @@ onMounted(load)
 </script>
 
 <template>
-  <div class="page">
-    <p v-if="session.loading.value" class="hint">正在准备本轮单词…</p>
-    <p v-else-if="session.error.value" class="hint hint--bad">{{ session.error.value }}</p>
+  <section class="screen">
+    <div v-if="session.loading.value" class="empty">
+      <p class="empty__title">正在准备本轮单词…</p>
+    </div>
+
+    <div v-else-if="session.error.value" class="empty">
+      <p class="empty__title">这一轮没能加载</p>
+      <p class="meta">{{ session.error.value }}</p>
+      <button class="btn btn--primary" type="button" @click="exit">返回</button>
+    </div>
 
     <div v-else-if="!session.total.value" class="empty">
       <img class="empty__art" src="/assets/generated/emptyshelf-96@2x.webp" alt="" />
       <p class="empty__title">今日新词已完成</p>
-      <UButton color="primary" variant="solid" label="返回" @click="exit" />
+      <button class="btn btn--primary" type="button" @click="exit">返回</button>
     </div>
 
     <LearnShell
@@ -144,196 +155,35 @@ onMounted(load)
       @exit="exit"
       @primary="next"
     >
-      <section class="word-card">
-        <div class="word-card__top">
-          <span class="chip chip--plain">词卡</span>
-          <UButton
-            color="neutral"
-            variant="ghost"
-            square
-            size="sm"
-            icon="i-ph-speaker-high"
-            aria-label="播放发音"
-            @click="playAudio"
-          />
+      <section class="card card--stem card--stem-photo stack">
+        <div class="row row--between">
+          <span class="chip">词卡</span>
+          <button class="audio" type="button" aria-label="播放发音" @click="playAudio">
+            <UIcon name="i-ph-speaker-high" />
+          </button>
         </div>
 
-        <p class="word">{{ entry?.w }}</p>
-        <p v-if="entry?.ph" class="ph">{{ entry.ph }}</p>
+        <div class="stem">
+          <p class="stem__word">{{ entry?.w }}</p>
+          <p v-if="entry?.ph" class="stem__ph">{{ entry.ph }}</p>
+        </div>
 
-        <p v-if="entry?.zh" class="zh">{{ entry.zh }}</p>
+        <img class="scene" src="/assets/generated/flashcards@2x.webp" alt="" />
 
-        <ul v-if="senses.length" class="senses">
-          <li v-for="(s, i) in senses" :key="i" class="sense">
-            <span v-if="s.pos" class="sense__pos">{{ s.pos }}</span>
-            <span class="sense__zh">{{ s.zh }}</span>
-            <p v-if="s.example" class="sense__ex">{{ s.example }}</p>
-            <p v-if="s.exampleZh" class="sense__ex-zh">{{ s.exampleZh }}</p>
-          </li>
-        </ul>
+        <p v-if="entry?.zh" class="stem__zh">{{ entry.zh }}</p>
 
-        <img class="ill" src="/assets/generated/flashcards-52@2x.webp" alt="" />
+        <div v-for="(s, i) in senses" :key="i" class="card card--tint stack stack--sm">
+          <p v-if="s.pos" class="meta">{{ s.pos }}</p>
+          <p class="stem__zh">{{ s.zh }}</p>
+          <p v-if="s.example" class="ex__en">{{ s.example }}</p>
+          <p v-if="s.exampleZh" class="muted">{{ s.exampleZh }}</p>
+        </div>
 
-        <p v-if="audioHint" class="audio-hint">
+        <div v-if="audioHint" class="banner banner--warn">
           <UIcon name="i-ph-info" />
-          {{ audioHint }}
-        </p>
+          <span>{{ audioHint }}</span>
+        </div>
       </section>
     </LearnShell>
-  </div>
+  </section>
 </template>
-
-<style scoped>
-.page {
-  display: flex;
-  flex-direction: column;
-  flex: 1 1 auto;
-  min-height: 0;
-}
-
-.hint {
-  margin: 0;
-  padding: var(--space-6) var(--page-pad);
-  text-align: center;
-  font-size: var(--fs-meta);
-  color: var(--color-text-subtle);
-}
-
-.hint--bad {
-  color: var(--color-accent-amber);
-}
-
-.empty {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: var(--space-2);
-  flex: 1 1 auto;
-  padding: var(--space-6) var(--page-pad);
-  text-align: center;
-}
-
-.empty__art {
-  width: var(--ill-empty);
-  height: var(--ill-empty);
-  object-fit: contain;
-}
-
-.empty__title {
-  margin: 0;
-  font-size: var(--fs-strong);
-  font-weight: var(--fw-bold);
-  color: var(--color-text);
-}
-
-.word-card {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-2);
-  padding: var(--space-4);
-  border: 1px solid var(--color-accent-mint-border);
-  border-radius: var(--radius-card);
-  background: linear-gradient(180deg, var(--color-surface) 0%, var(--color-accent-mint-container) 100%);
-}
-
-.word-card__top {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-}
-
-.chip--plain {
-  padding: 3px var(--space-2);
-  border-radius: var(--radius-pill);
-  background: var(--color-surface-muted);
-  color: var(--color-text-muted);
-  font-size: var(--fs-meta);
-  font-weight: var(--fw-semibold);
-}
-
-.word {
-  margin: 0;
-  font-size: var(--fs-word);
-  font-weight: var(--fw-bold);
-  line-height: 1.08;
-  letter-spacing: -0.03em;
-  color: var(--color-text);
-  word-break: break-word;
-}
-
-.ph {
-  margin: 0;
-  font-size: var(--fs-lead);
-  color: var(--color-text-subtle);
-}
-
-.zh {
-  margin: 0;
-  font-size: var(--fs-strong);
-  font-weight: var(--fw-semibold);
-  color: var(--color-text);
-  line-height: 1.5;
-}
-
-.senses {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-2);
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.sense {
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-  padding: var(--space-2) var(--space-3);
-  border-radius: var(--radius-row);
-  background: var(--color-surface);
-}
-
-.sense__pos {
-  font-size: var(--fs-meta);
-  font-weight: var(--fw-bold);
-  color: var(--color-primary);
-}
-
-.sense__zh {
-  font-size: var(--fs-body);
-  color: var(--color-text);
-}
-
-.sense__ex {
-  margin: 0;
-  font-size: var(--fs-meta);
-  color: var(--color-text-muted);
-  line-height: 1.5;
-}
-
-.sense__ex-zh {
-  margin: 0;
-  font-size: var(--fs-meta);
-  color: var(--color-text-subtle);
-  line-height: 1.5;
-}
-
-.ill {
-  width: var(--ill-stem-w);
-  height: var(--ill-stem-h);
-  margin: 2px auto 0;
-  border-radius: var(--radius-ctl);
-  object-fit: cover;
-  background: var(--color-accent-mint-container);
-}
-
-.audio-hint {
-  display: flex;
-  align-items: center;
-  gap: var(--space-2);
-  margin: 0;
-  font-size: var(--fs-meta);
-  color: var(--color-accent-amber);
-}
-</style>
