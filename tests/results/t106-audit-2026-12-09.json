@@ -1,0 +1,742 @@
+{
+  "kind": "t106-audit",
+  "date": "2026-12-09",
+  "env": {
+    "browser": "Chrome/156.0.8078.80 headless (fresh profile)",
+    "servedBy": "python -m http.server 4176 --directory dist",
+    "buildFingerprint": "assets/index-D9uLjeda.js",
+    "pwaPrecacheEntries": 48,
+    "pwaPrecacheBytes": "950.42 KiB",
+    "tests": {
+      "files": 58,
+      "cases": 233,
+      "command": "npm run check"
+    }
+  },
+  "scope": {
+    "routes": 17,
+    "sizes": [
+      "412x915",
+      "768x1024",
+      "1024x768"
+    ],
+    "combos": 51,
+    "note": "GuidePage 已按 D-096 删除，页面数为 17；旧验收口径的 18 页含已删除的学习说明页。"
+  },
+  "responsive": {
+    "overflow": 0,
+    "consoleErrors": 0,
+    "emptyPages": 0,
+    "primaryTargetsUnder44": 0,
+    "secondaryTargetsUnder44Routes": 30,
+    "secondaryTargetSamples": [
+      {
+        "size": "412x915",
+        "route": "#/words",
+        "label": "识别",
+        "w": 48,
+        "h": 30,
+        "primary": false
+      },
+      {
+        "size": "412x915",
+        "route": "#/words",
+        "label": "词卡",
+        "w": 48,
+        "h": 30,
+        "primary": false
+      },
+      {
+        "size": "412x915",
+        "route": "#/words",
+        "label": "朗读",
+        "w": 48,
+        "h": 30,
+        "primary": false
+      },
+      {
+        "size": "412x915",
+        "route": "#/words",
+        "label": "拼写",
+        "w": 48,
+        "h": 30,
+        "primary": false
+      },
+      {
+        "size": "412x915",
+        "route": "#/packs",
+        "label": "默认排序",
+        "w": 74,
+        "h": 30,
+        "primary": false
+      },
+      {
+        "size": "412x915",
+        "route": "#/packs",
+        "label": "名称",
+        "w": 48,
+        "h": 30,
+        "primary": false
+      },
+      {
+        "size": "412x915",
+        "route": "#/packs",
+        "label": "最近更新",
+        "w": 74,
+        "h": 30,
+        "primary": false
+      },
+      {
+        "size": "412x915",
+        "route": "#/words/list",
+        "label": "全部",
+        "w": 48,
+        "h": 30,
+        "primary": false
+      },
+      {
+        "size": "412x915",
+        "route": "#/words/list",
+        "label": "未掌握",
+        "w": 61,
+        "h": 30,
+        "primary": false
+      },
+      {
+        "size": "412x915",
+        "route": "#/words/list",
+        "label": "学习中",
+        "w": 61,
+        "h": 30,
+        "primary": false
+      },
+      {
+        "size": "412x915",
+        "route": "#/words/list",
+        "label": "已掌握",
+        "w": 61,
+        "h": 30,
+        "primary": false
+      },
+      {
+        "size": "412x915",
+        "route": "#/words/wrong",
+        "label": "按最近错误",
+        "w": 87,
+        "h": 30,
+        "primary": false
+      }
+    ],
+    "pages": [
+      {
+        "size": "412x915",
+        "route": "#/",
+        "overflow": 0,
+        "consoleErrors": [],
+        "textLen": 199,
+        "primarySmall": 0,
+        "secondarySmall": 0,
+        "offenders": []
+      },
+      {
+        "size": "412x915",
+        "route": "#/words",
+        "overflow": 0,
+        "consoleErrors": [],
+        "textLen": 284,
+        "primarySmall": 0,
+        "secondarySmall": 4,
+        "offenders": []
+      },
+      {
+        "size": "412x915",
+        "route": "#/stats",
+        "overflow": 0,
+        "consoleErrors": [],
+        "textLen": 188,
+        "primarySmall": 0,
+        "secondarySmall": 0,
+        "offenders": []
+      },
+      {
+        "size": "412x915",
+        "route": "#/packs",
+        "overflow": 0,
+        "consoleErrors": [],
+        "textLen": 353,
+        "primarySmall": 0,
+        "secondarySmall": 3,
+        "offenders": []
+      },
+      {
+        "size": "412x915",
+        "route": "#/pack/ket-core-parts",
+        "overflow": 0,
+        "consoleErrors": [],
+        "textLen": 159,
+        "primarySmall": 0,
+        "secondarySmall": 0,
+        "offenders": []
+      },
+      {
+        "size": "412x915",
+        "route": "#/pack/ket-core-parts/parts",
+        "overflow": 0,
+        "consoleErrors": [],
+        "textLen": 121,
+        "primarySmall": 0,
+        "secondarySmall": 0,
+        "offenders": []
+      },
+      {
+        "size": "412x915",
+        "route": "#/words/list",
+        "overflow": 0,
+        "consoleErrors": [],
+        "textLen": 1725,
+        "primarySmall": 0,
+        "secondarySmall": 4,
+        "offenders": []
+      },
+      {
+        "size": "412x915",
+        "route": "#/words/wrong",
+        "overflow": 0,
+        "consoleErrors": [],
+        "textLen": 83,
+        "primarySmall": 0,
+        "secondarySmall": 2,
+        "offenders": []
+      },
+      {
+        "size": "412x915",
+        "route": "#/words/settings",
+        "overflow": 0,
+        "consoleErrors": [],
+        "textLen": 429,
+        "primarySmall": 0,
+        "secondarySmall": 12,
+        "offenders": []
+      },
+      {
+        "size": "412x915",
+        "route": "#/learn/ket-core-parts/quiz?kind=new",
+        "overflow": 0,
+        "consoleErrors": [],
+        "textLen": 119,
+        "primarySmall": 0,
+        "secondarySmall": 3,
+        "offenders": []
+      },
+      {
+        "size": "412x915",
+        "route": "#/learn/ket-core-parts/card?kind=new",
+        "overflow": 0,
+        "consoleErrors": [],
+        "textLen": 411,
+        "primarySmall": 0,
+        "secondarySmall": 1,
+        "offenders": []
+      },
+      {
+        "size": "412x915",
+        "route": "#/learn/ket-core-parts/read?kind=new",
+        "overflow": 0,
+        "consoleErrors": [],
+        "textLen": 90,
+        "primarySmall": 0,
+        "secondarySmall": 1,
+        "offenders": []
+      },
+      {
+        "size": "412x915",
+        "route": "#/learn/ket-core-parts/spell?kind=new",
+        "overflow": 0,
+        "consoleErrors": [],
+        "textLen": 140,
+        "primarySmall": 0,
+        "secondarySmall": 2,
+        "offenders": []
+      },
+      {
+        "size": "412x915",
+        "route": "#/result",
+        "overflow": 0,
+        "consoleErrors": [],
+        "textLen": 45,
+        "primarySmall": 0,
+        "secondarySmall": 0,
+        "offenders": []
+      },
+      {
+        "size": "412x915",
+        "route": "#/reward",
+        "overflow": 0,
+        "consoleErrors": [],
+        "textLen": 46,
+        "primarySmall": 0,
+        "secondarySmall": 0,
+        "offenders": []
+      },
+      {
+        "size": "412x915",
+        "route": "#/me",
+        "overflow": 0,
+        "consoleErrors": [],
+        "textLen": 434,
+        "primarySmall": 0,
+        "secondarySmall": 9,
+        "offenders": []
+      },
+      {
+        "size": "412x915",
+        "route": "#/me/xunfei",
+        "overflow": 0,
+        "consoleErrors": [],
+        "textLen": 151,
+        "primarySmall": 0,
+        "secondarySmall": 0,
+        "offenders": []
+      },
+      {
+        "size": "768x1024",
+        "route": "#/",
+        "overflow": 0,
+        "consoleErrors": [],
+        "textLen": 199,
+        "primarySmall": 0,
+        "secondarySmall": 0,
+        "offenders": []
+      },
+      {
+        "size": "768x1024",
+        "route": "#/words",
+        "overflow": 0,
+        "consoleErrors": [],
+        "textLen": 296,
+        "primarySmall": 0,
+        "secondarySmall": 4,
+        "offenders": []
+      },
+      {
+        "size": "768x1024",
+        "route": "#/stats",
+        "overflow": 0,
+        "consoleErrors": [],
+        "textLen": 188,
+        "primarySmall": 0,
+        "secondarySmall": 0,
+        "offenders": []
+      },
+      {
+        "size": "768x1024",
+        "route": "#/packs",
+        "overflow": 0,
+        "consoleErrors": [],
+        "textLen": 353,
+        "primarySmall": 0,
+        "secondarySmall": 3,
+        "offenders": []
+      },
+      {
+        "size": "768x1024",
+        "route": "#/pack/ket-core-parts",
+        "overflow": 0,
+        "consoleErrors": [],
+        "textLen": 159,
+        "primarySmall": 0,
+        "secondarySmall": 0,
+        "offenders": []
+      },
+      {
+        "size": "768x1024",
+        "route": "#/pack/ket-core-parts/parts",
+        "overflow": 0,
+        "consoleErrors": [],
+        "textLen": 121,
+        "primarySmall": 0,
+        "secondarySmall": 0,
+        "offenders": []
+      },
+      {
+        "size": "768x1024",
+        "route": "#/words/list",
+        "overflow": 0,
+        "consoleErrors": [],
+        "textLen": 1725,
+        "primarySmall": 0,
+        "secondarySmall": 4,
+        "offenders": []
+      },
+      {
+        "size": "768x1024",
+        "route": "#/words/wrong",
+        "overflow": 0,
+        "consoleErrors": [],
+        "textLen": 83,
+        "primarySmall": 0,
+        "secondarySmall": 2,
+        "offenders": []
+      },
+      {
+        "size": "768x1024",
+        "route": "#/words/settings",
+        "overflow": 0,
+        "consoleErrors": [],
+        "textLen": 429,
+        "primarySmall": 0,
+        "secondarySmall": 12,
+        "offenders": []
+      },
+      {
+        "size": "768x1024",
+        "route": "#/learn/ket-core-parts/quiz?kind=new",
+        "overflow": 0,
+        "consoleErrors": [],
+        "textLen": 119,
+        "primarySmall": 0,
+        "secondarySmall": 3,
+        "offenders": []
+      },
+      {
+        "size": "768x1024",
+        "route": "#/learn/ket-core-parts/card?kind=new",
+        "overflow": 0,
+        "consoleErrors": [],
+        "textLen": 411,
+        "primarySmall": 0,
+        "secondarySmall": 1,
+        "offenders": []
+      },
+      {
+        "size": "768x1024",
+        "route": "#/learn/ket-core-parts/read?kind=new",
+        "overflow": 0,
+        "consoleErrors": [],
+        "textLen": 90,
+        "primarySmall": 0,
+        "secondarySmall": 1,
+        "offenders": []
+      },
+      {
+        "size": "768x1024",
+        "route": "#/learn/ket-core-parts/spell?kind=new",
+        "overflow": 0,
+        "consoleErrors": [],
+        "textLen": 140,
+        "primarySmall": 0,
+        "secondarySmall": 2,
+        "offenders": []
+      },
+      {
+        "size": "768x1024",
+        "route": "#/result",
+        "overflow": 0,
+        "consoleErrors": [],
+        "textLen": 45,
+        "primarySmall": 0,
+        "secondarySmall": 0,
+        "offenders": []
+      },
+      {
+        "size": "768x1024",
+        "route": "#/reward",
+        "overflow": 0,
+        "consoleErrors": [],
+        "textLen": 46,
+        "primarySmall": 0,
+        "secondarySmall": 0,
+        "offenders": []
+      },
+      {
+        "size": "768x1024",
+        "route": "#/me",
+        "overflow": 0,
+        "consoleErrors": [],
+        "textLen": 434,
+        "primarySmall": 0,
+        "secondarySmall": 9,
+        "offenders": []
+      },
+      {
+        "size": "768x1024",
+        "route": "#/me/xunfei",
+        "overflow": 0,
+        "consoleErrors": [],
+        "textLen": 151,
+        "primarySmall": 0,
+        "secondarySmall": 0,
+        "offenders": []
+      },
+      {
+        "size": "1024x768",
+        "route": "#/",
+        "overflow": 0,
+        "consoleErrors": [],
+        "textLen": 202,
+        "primarySmall": 0,
+        "secondarySmall": 0,
+        "offenders": []
+      },
+      {
+        "size": "1024x768",
+        "route": "#/words",
+        "overflow": 0,
+        "consoleErrors": [],
+        "textLen": 299,
+        "primarySmall": 0,
+        "secondarySmall": 4,
+        "offenders": []
+      },
+      {
+        "size": "1024x768",
+        "route": "#/stats",
+        "overflow": 0,
+        "consoleErrors": [],
+        "textLen": 190,
+        "primarySmall": 0,
+        "secondarySmall": 0,
+        "offenders": []
+      },
+      {
+        "size": "1024x768",
+        "route": "#/packs",
+        "overflow": 0,
+        "consoleErrors": [],
+        "textLen": 466,
+        "primarySmall": 0,
+        "secondarySmall": 3,
+        "offenders": []
+      },
+      {
+        "size": "1024x768",
+        "route": "#/pack/ket-core-parts",
+        "overflow": 0,
+        "consoleErrors": [],
+        "textLen": 172,
+        "primarySmall": 0,
+        "secondarySmall": 0,
+        "offenders": []
+      },
+      {
+        "size": "1024x768",
+        "route": "#/pack/ket-core-parts/parts",
+        "overflow": 0,
+        "consoleErrors": [],
+        "textLen": 134,
+        "primarySmall": 0,
+        "secondarySmall": 0,
+        "offenders": []
+      },
+      {
+        "size": "1024x768",
+        "route": "#/words/list",
+        "overflow": 0,
+        "consoleErrors": [],
+        "textLen": 1738,
+        "primarySmall": 0,
+        "secondarySmall": 4,
+        "offenders": []
+      },
+      {
+        "size": "1024x768",
+        "route": "#/words/wrong",
+        "overflow": 0,
+        "consoleErrors": [],
+        "textLen": 96,
+        "primarySmall": 0,
+        "secondarySmall": 2,
+        "offenders": []
+      },
+      {
+        "size": "1024x768",
+        "route": "#/words/settings",
+        "overflow": 0,
+        "consoleErrors": [],
+        "textLen": 442,
+        "primarySmall": 0,
+        "secondarySmall": 12,
+        "offenders": []
+      },
+      {
+        "size": "1024x768",
+        "route": "#/learn/ket-core-parts/quiz?kind=new",
+        "overflow": 0,
+        "consoleErrors": [],
+        "textLen": 153,
+        "primarySmall": 0,
+        "secondarySmall": 3,
+        "offenders": []
+      },
+      {
+        "size": "1024x768",
+        "route": "#/learn/ket-core-parts/card?kind=new",
+        "overflow": 0,
+        "consoleErrors": [],
+        "textLen": 445,
+        "primarySmall": 0,
+        "secondarySmall": 1,
+        "offenders": []
+      },
+      {
+        "size": "1024x768",
+        "route": "#/learn/ket-core-parts/read?kind=new",
+        "overflow": 0,
+        "consoleErrors": [],
+        "textLen": 124,
+        "primarySmall": 0,
+        "secondarySmall": 1,
+        "offenders": []
+      },
+      {
+        "size": "1024x768",
+        "route": "#/learn/ket-core-parts/spell?kind=new",
+        "overflow": 0,
+        "consoleErrors": [],
+        "textLen": 174,
+        "primarySmall": 0,
+        "secondarySmall": 2,
+        "offenders": []
+      },
+      {
+        "size": "1024x768",
+        "route": "#/result",
+        "overflow": 0,
+        "consoleErrors": [],
+        "textLen": 58,
+        "primarySmall": 0,
+        "secondarySmall": 0,
+        "offenders": []
+      },
+      {
+        "size": "1024x768",
+        "route": "#/reward",
+        "overflow": 0,
+        "consoleErrors": [],
+        "textLen": 59,
+        "primarySmall": 0,
+        "secondarySmall": 0,
+        "offenders": []
+      },
+      {
+        "size": "1024x768",
+        "route": "#/me",
+        "overflow": 0,
+        "consoleErrors": [],
+        "textLen": 447,
+        "primarySmall": 0,
+        "secondarySmall": 9,
+        "offenders": []
+      },
+      {
+        "size": "1024x768",
+        "route": "#/me/xunfei",
+        "overflow": 0,
+        "consoleErrors": [],
+        "textLen": 164,
+        "primarySmall": 0,
+        "secondarySmall": 0,
+        "offenders": []
+      }
+    ]
+  },
+  "offline": {
+    "onlineState": {
+      "serviceWorker": "active",
+      "controller": true,
+      "scriptURL": "http://localhost:4176/sw.js",
+      "workboxPrecacheEntries": 43,
+      "audioCacheEntries": 1,
+      "pool": {
+        "ver": "2026.12.5.1",
+        "count": 24079
+      },
+      "installedPacks": [
+        "ket-core",
+        "ket-core-parts"
+      ]
+    },
+    "afterServerStopped": {
+      "reload": "ok",
+      "appHtmlLength": 6898,
+      "textLength": 151,
+      "controller": true
+    },
+    "offlineRoutes": [
+      {
+        "route": "#/",
+        "appLen": 15900,
+        "textLen": 199,
+        "ok": true
+      },
+      {
+        "route": "#/words",
+        "appLen": 10472,
+        "textLen": 296,
+        "ok": true
+      },
+      {
+        "route": "#/pack/ket-core-parts",
+        "appLen": 8468,
+        "textLen": 159,
+        "ok": true
+      },
+      {
+        "route": "#/pack/ket-core-parts/parts",
+        "appLen": 6469,
+        "textLen": 121,
+        "ok": true
+      },
+      {
+        "route": "#/learn/ket-core-parts/quiz?kind=new",
+        "appLen": 14904,
+        "textLen": 119,
+        "ok": true,
+        "sample": "第 1 / 15 词 available"
+      }
+    ],
+    "observations": [
+      "断网阶段浏览器记录 3 条 net::ERR_CONNECTION_REFUSED（停服务后仍有资源请求），属预期；在线 51 组合审计 consoleErrors=0。"
+    ]
+  },
+  "multiTab": {
+    "created": true,
+    "route": "#/words",
+    "appLen": 10472,
+    "textLen": 296,
+    "controller": true,
+    "pool": 24079,
+    "installed": [
+      "ket-core",
+      "ket-core-parts"
+    ],
+    "consoleErrors": []
+  },
+  "backNavigation": {
+    "scrollMemory": {
+      "before": 400,
+      "after": 400,
+      "scrollHeight": 1172,
+      "clientHeight": 363
+    },
+    "context": {
+      "from": "#/packs",
+      "detail": "#/pack/ket-core-parts",
+      "restored": "#/packs"
+    },
+    "consoleErrorsDuringOfflinePhase": 3
+  },
+  "verdict": {
+    "responsive": "pass",
+    "offline": "pass",
+    "multiTab": "pass",
+    "backNavigation": "pass",
+    "realDevice": "not-run",
+    "realDeviceNote": "iPhone/iPad/Android 安装、Safari 离线、persist 授权、iOS 7 天清理、讯飞真实录音未验证。"
+  },
+  "observations": [
+    "次要控件（筛选 chip）高度 30px，低于 44px 触控建议；主操作按钮均 ≥44px，符合 spec 10 §6「主要按钮 ≥44px」。",
+    "学习壳「退出学习」图标按钮 32×44：宽度小于 44，高度达标，属图标按钮。",
+    "四关页刻意不参与滚动记忆（D-097），本次未将其纳入返回位置断言。"
+  ]
+}
