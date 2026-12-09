@@ -181,7 +181,6 @@ export async function importBackup(
     const localReviews = (await idbRequest(reviews.getAll())) as RecordValue[]
     const localEvents = (await idbRequest(events.getAll())) as RecordValue[]
     const localPet = (await idbRequest(petStore.get('state'))) as RecordValue | undefined
-    const localSettings = (await idbRequest(settings.getAll())) as RecordValue[]
     const localMeta = (await idbRequest(meta.getAll())) as RecordValue[]
 
     const applyCards = async (): Promise<number> => {
