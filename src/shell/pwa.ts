@@ -1,17 +1,14 @@
-import { registerSW } from 'virtual:pwa-register'
-
 type UpdateApplier = (apply: () => Promise<void>) => void
 
 export type UpdateCheckResult = 'updated' | 'latest' | 'offline' | 'error' | 'pending'
 
 let updateHandler: UpdateApplier | null = null
-let updateSW: ((reloadPage?: boolean) => Promise<void>) | null = null
 let registration: ServiceWorkerRegistration | undefined
 let pendingUpdate = false
 let watching = false
 let lastCheckAt = 0
 
-/** 页面打开期间的定期检查（vite-plugin-pwa「Periodic SW updates」官方做法） */
+/** 页面打开期间的定期检查 */
 const PERIODIC_CHECK_MS = 30 * 60 * 1000
 /** 回到前台时的检查节流，避免每次切换都请求 sw.js */
 const VISIBLE_CHECK_GAP_MS = 5 * 60 * 1000
@@ -24,26 +21,65 @@ function notifyReady(): void {
 }
 
 /**
- * 注册应用壳。更新策略为 prompt（D-083）：不自动 skipWaiting，
- * 由 UI 在安全时机调用 `applyAppUpdate()`。
+ * 是否存在“已就绪但页面还没用上”的新 SW。
+ *
+ * - waiting / installing：新 SW 正在装或等待接管；
+ * - active 与当前 controller 不是同一个：新 SW 已接管，但页面还是旧壳。
+ * 首次安装时 controller 为空，不算更新，避免一进来就弹“发现新版本”。
+ */
+function hasPendingWorker(reg: ServiceWorkerRegistration): boolean {
+  const controlled = navigator.serviceWorker.controller
+  return Boolean(
+    reg.waiting ||
+      reg.installing ||
+      (controlled && reg.active && reg.active !== controlled),
+  )
+}
+
+function watchRegistration(reg: ServiceWorkerRegistration): void {
+  if (watching) return
+  watching = true
+  reg.addEventListener('updatefound', () => {
+    const sw = reg.installing
+    sw?.addEventListener('statechange', () => {
+      if (sw.state === 'installed' && navigator.serviceWorker.controller) notifyReady()
+    })
+  })
+  if (reg.waiting) notifyReady()
+  window.setInterval(() => void checkForUpdate(), PERIODIC_CHECK_MS)
+  document.addEventListener('visibilitychange', () => {
+    if (document.visibilityState === 'visible') void checkForUpdate()
+  })
+}
+
+/**
+ * D-116：直接用浏览器原生 Service Worker 注册。
+ *
+ * 之前依赖 `virtual:pwa-register` 的 `registerSW({ immediate: true })`，
+ * 生产上实测 `getRegistration()` 为空、页面从未请求 `sw.js`，
+ * “检查更新”因此永远无效。SW 本身由 `vite-plugin-pwa` 生成（skipWaiting +
+ * clientsClaim），注册不需要再包一层，直接用原生 API 更可控、失败也可见。
+ */
+/**
+ * D-116：注册交给 `vite-plugin-pwa` 注入的 `/registerSW.js`（injectRegister: 'script'）。
+ *
+ * 这里只等 SW ready，然后接管“检查更新 / 应用更新”。
+ * 不再在应用代码里调用 registerSW，避免生产上注册链路被 tree-shake 或静默失败。
  */
 export function registerAppShell(): void {
-  updateSW = registerSW({
-    immediate: true,
-    onNeedRefresh() {
-      notifyReady()
-    },
-    onRegisteredSW(_swUrl, reg) {
+  if (!('serviceWorker' in navigator)) {
+    console.warn('[pwa] serviceWorker unsupported')
+    return
+  }
+  navigator.serviceWorker.ready
+    .then((reg) => {
       registration = reg
-      if (!reg || watching) return
-      watching = true
-      // PWA 常驻时页面不会重新加载，只在 navigate 时检查会永远拿不到新版本。
-      window.setInterval(() => void checkForUpdate(), PERIODIC_CHECK_MS)
-      document.addEventListener('visibilitychange', () => {
-        if (document.visibilityState === 'visible') void checkForUpdate()
-      })
-    },
-  })
+      console.info('[pwa] ready', reg.scope)
+      watchRegistration(reg)
+    })
+    .catch((error) => {
+      console.error('[pwa] ready failed', error)
+    })
 }
 
 export function onAppUpdateReady(handler: UpdateApplier): () => void {
@@ -73,52 +109,45 @@ async function waitForInstalled(reg?: ServiceWorkerRegistration): Promise<void> 
 /**
  * 应用更新并刷新到新版本。
  *
- * 注意：`vite-plugin-pwa` 的 `updateServiceWorker()` **只发送 SKIP_WAITING 消息，
- * 不会刷新页面**（见 node_modules/vite-plugin-pwa/dist/client/build/register.js 的
- * `updateServiceWorker` 实现，`_reloadPage` 参数并未使用）。
- *
- * 只调它会让用户看到「发现新版本」却永远停留在旧版——实测 0.1.4 → 0.1.5 时
- * 版本号不变、提示不消失。所以这里必须：等新 SW 装好 → 让它接管 → 自己 reload。
+ * `sw.js` 已是 skipWaiting + clientsClaim：新 SW 安装后会立即接管。
+ * 这里只需等 installing 完成，然后 reload；不依赖 `updateServiceWorker`。
  */
 export async function applyAppUpdate(): Promise<void> {
   const reg =
     registration ?? (await navigator.serviceWorker.getRegistration().catch(() => undefined))
-
-  await waitForInstalled(reg)
-
-  // 让 waiting 中的新 SW 立即接管（skipWaiting）
-  await updateSW?.(false)
-
-  if (reg?.waiting) {
-    // 等 controllerchange：新 SW 真正接管后再刷新，否则刷新拿到的还是旧壳
-    await new Promise<void>((resolve) => {
-      const timer = window.setTimeout(resolve, 3000)
-      navigator.serviceWorker.addEventListener(
-        'controllerchange',
-        () => {
-          window.clearTimeout(timer)
-          resolve()
-        },
-        { once: true },
-      )
-    })
-  }
-
+  if (reg) await waitForInstalled(reg)
   window.location.reload()
 }
 
 /**
- * 主动检查更新：设置页「检查更新」、定期检查、回到前台检查共用。
+ * 兜底：SW 不可用或安装失败时，直接对比线上 HTML 的入口 JS hash。
  *
- * 已有 waiting 的 SW 时直接重新提示——用户点过「稍后」后，
- * 不能让横幅永久消失（否则测试机一直停留在旧版本）。
+ * 用户环境里出现过 SW 注册成功但安装变 redundant、getRegistration() 为空的情况，
+ * 这时只靠 registration.update() 永远不会发现新版本。fetch 的 HTML 不走
+ * NavigationRoute（非 navigate 请求），能拿到真实的新壳。
+ */
+async function hasNewHtmlBuild(): Promise<boolean> {
+  try {
+    const res = await fetch(`/?t=${Date.now()}`, { cache: 'no-store' })
+    if (!res.ok) return false
+    const html = await res.text()
+    const latest = html.match(/assets\/index-[A-Za-z0-9_-]+\.js/)?.[0]
+    if (!latest) return false
+    const current = document.querySelector('script[type="module"]')?.getAttribute('src') ?? ''
+    return !current.includes(latest)
+  } catch {
+    return false
+  }
+}
+
+/**
+ * 主动检查更新：设置页「检查更新」、定期检查、回到前台检查共用。
  */
 export async function checkForUpdate(force = false): Promise<UpdateCheckResult> {
   if (typeof navigator !== 'undefined' && !navigator.onLine) return 'offline'
   registration ??= await navigator.serviceWorker.getRegistration().catch(() => undefined)
-  if (!registration) return 'error'
 
-  if (registration.waiting) {
+  if (registration && hasPendingWorker(registration)) {
     notifyReady()
     return 'updated'
   }
@@ -128,22 +157,30 @@ export async function checkForUpdate(force = false): Promise<UpdateCheckResult> 
   lastCheckAt = Date.now()
 
   try {
-    // update() 本身可能被浏览器拖住（实测 dev 下 60s）；不能阻塞设置页。
-    // 超时后转为后台检查：若新 SW 就绪，workbox 的 onNeedRefresh 会自动应用。
-    const update = registration.update().then(
-      () => 'done' as const,
-      () => 'error' as const,
-    )
-    const outcome = await Promise.race([
-      update,
-      new Promise<'timeout'>((resolve) => window.setTimeout(() => resolve('timeout'), CHECK_TIMEOUT_MS)),
-    ])
-    if (outcome === 'error') return 'error'
-    if (registration.waiting || registration.installing || pendingUpdate) {
+    // 无 registration 时不能直接返回 error：还有 HTML 兜底
+    if (registration) {
+      const update = registration.update().then(
+        () => 'done' as const,
+        () => 'error' as const,
+      )
+      const outcome = await Promise.race([
+        update,
+        new Promise<'timeout'>((resolve) => window.setTimeout(() => resolve('timeout'), CHECK_TIMEOUT_MS)),
+      ])
+      if (outcome === 'error') return 'error'
+      if (hasPendingWorker(registration) || pendingUpdate) {
+        notifyReady()
+        return 'updated'
+      }
+    }
+
+    // SW 不可用/安装失败时的兜底：入口 JS hash 变了就是有新版本
+    if (await hasNewHtmlBuild()) {
       notifyReady()
       return 'updated'
     }
-    return outcome === 'timeout' ? 'pending' : 'latest'
+
+    return 'latest'
   } catch {
     return 'error'
   }

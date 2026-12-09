@@ -119,8 +119,9 @@ export default defineConfig({
       ui: uiTheme,
     }),
     VitePWA({
+      // 官方注入注册脚本：不依赖应用代码调用 registerSW，避免被 tree-shake 或静默失败
       registerType: 'prompt',
-      injectRegister: false,
+      injectRegister: 'script',
       manifest: {
         name: '小S英语 V3',
         short_name: '小S英语',

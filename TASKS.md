@@ -759,6 +759,16 @@
   - 验收：本地实测点 d/i/f 后，点第 2 个字母 i，输入槽只剩 d，tiles 的 i/f 恢复可用；`npm run typecheck` 通过。
   - 证据：本地浏览器实测；`SpellPage.vue`、`components.css`。
 
+- [x] **T-125 Service Worker 注册与检查更新修复（D-116）** — DONE 2026-12-10
+  - 依据：D-116；用户反馈“检查更新只提示正在更新，实际没更新”。
+  - 根因：生产实测 `getRegistration()` 为空、SW 安装后变 `redundant`；`virtual:pwa-register` 的自动注册没有可靠执行。
+  - 交付物：
+    - [x] 注册改为 `vite-plugin-pwa` 官方注入 `/registerSW.js`（`injectRegister: 'script'`），应用只等 `navigator.serviceWorker.ready`
+    - [x] `checkForUpdate` 识别 `waiting` / `installing` / `active !== controller`；SW 不可用时兜底对比线上 HTML 入口 JS hash
+    - [x] `applyAppUpdate` 等 installing 完成后 reload；无 SW 时直接 reload
+  - 验收：生产 0.1.10 点“检查更新”显示“已是最新版本 当前 v0.1.10”；把入口临时改成旧 hash 后点检查更新触发刷新。
+  - 证据：生产 `https://ket2.pages.dev`，`/registerSW.js` 200；本地自动化环境 SW 仍 `redundant`，但兜底路径可用。
+
 ---
 
 ## 5. 后置任务

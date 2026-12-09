@@ -4,7 +4,7 @@
 
 > **冲突**：按 `ENGINEERING.md` §2 冲突优先级（D-080 单一真源）；归档只读，仅用于追溯。
 
-> **日期**：2026-12-09　**总数**：D-001～D-115。
+> **日期**：2026-12-09　**总数**：D-001～D-116。
 
 
 ---
@@ -832,6 +832,17 @@
 - **理由**：点字母即可退回，少一个按钮，符合孩子直觉，也减少底部操作区拥挤。
 - **影响**：`SpellPage.vue`、`components.css`。
 - **关联**：D-114、T-124。
+
+#### D-116　Service Worker 注册与检查更新修复
+- **状态**：已生效（2026-12-09，用户反馈“检查更新只提示正在更新，实际没更新”）
+- **根因**：生产实测 `navigator.serviceWorker.getRegistration()` 为空、SW 安装后变 `redundant`；依赖 `virtual:pwa-register` 的 `registerSW({ immediate: true })` 没有完成可靠注册，检查更新因此永远无效。
+- **决策**：
+  1. 注册交给 `vite-plugin-pwa` 官方注入的 `/registerSW.js`（`injectRegister: 'script'`），应用只等 `navigator.serviceWorker.ready` 并接管更新检测，不再自己调 `registerSW`。
+  2. `checkForUpdate` 用 `registration.update()` 识别 `waiting` / `installing` / `active !== controller`；**SW 不可用或安装失败时兜底对比线上 HTML 的入口 JS hash**，有新版即通知更新。
+  3. `applyAppUpdate` 等 installing 完成后 reload；无 SW 时直接 reload。
+- **理由**：注册链路由插件注入，避免应用代码被 tree-shake 或静默失败；SW 异常时仍有 HTML 兜底，保证“检查更新”一定有结果。
+- **影响**：`vite.config.ts`、`src/main.ts`、`src/shell/pwa.ts`。
+- **关联**：D-108、T-125。
 
 ---
 

@@ -13,6 +13,24 @@ export interface ChangelogEntry {
  */
 export const APP_CHANGELOG: ChangelogEntry[] = [
   {
+    version: '0.1.10',
+    date: '2026-12-10',
+    title: '检查更新真正可用',
+    items: [
+      '修复 Service Worker 未注册或安装失败时“检查更新”永远无效的问题',
+      '注册改用 vite-plugin-pwa 官方注入脚本；SW 异常时兜底对比线上入口，发现新版直接刷新',
+    ],
+  },
+  {
+    version: '0.1.9',
+    date: '2026-12-10',
+    title: '更新真正生效',
+    items: [
+      '修复 Service Worker 没有注册、导致“检查更新”永远无效的问题',
+      '检查更新会真正请求新版并刷新；没有新版本时明确显示“已是最新”',
+    ],
+  },
+  {
     version: '0.1.8',
     date: '2026-12-09',
     title: '拼写更可靠',
