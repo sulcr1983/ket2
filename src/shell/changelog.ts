@@ -13,6 +13,14 @@ export interface ChangelogEntry {
  */
 export const APP_CHANGELOG: ChangelogEntry[] = [
   {
+    version: '0.1.11',
+    date: '2026-12-10',
+    title: '词组拼写不再用字母块',
+    items: [
+      '首次进入含空格/符号或超长的词组时，也会自动切到键盘输入，不再出现 alotof 这类连写字母块',
+    ],
+  },
+  {
     version: '0.1.10',
     date: '2026-12-10',
     title: '检查更新真正可用',

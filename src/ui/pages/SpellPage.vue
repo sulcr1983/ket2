@@ -112,7 +112,7 @@ async function load() {
     ...(eids ? { eids } : {}),
   })
   gates.value = await getGateConfig(db, packId.value, modulesFromSkip(route.query.skip))
-  // D-117：首次进入也要应用“词组/超长词默认键盘”，不能只在换词时生效
+  // D-118：首次进入也要应用“词组/超长词默认键盘”，不能只在换词时生效
   resetPerWord()
 }
 

@@ -4,7 +4,7 @@
 
 > **冲突**：按 `ENGINEERING.md` §2 冲突优先级（D-080 单一真源）；归档只读，仅用于追溯。
 
-> **日期**：2026-12-10　**总数**：D-001～D-117。
+> **日期**：2026-12-10　**总数**：D-001～D-118。
 
 
 ---
@@ -857,6 +857,14 @@
 - **影响**：`src/ui/tokens.css`、`src/ui/base.css`、`src/ui/components.css`、`src/ui/patterns.css`、`src/ui/styles.css`、`LearnShell.vue`、`QuizPage.vue`、`HomePage.vue`、`App.vue`、`docs/spec/14`、`docs/spec/12`、`docs/spec/10`、`TASKS.md`。
 - **取代/补充**：补充 D-085/D-086；D-106 的首页 `QuickLinkCard` 部分由本决策取代；关联 D-080、D-110、D-111、D-113。
 - **编号说明**：D-115 拼写退格、D-116 Service Worker 已占用，本决策使用 D-117。
+
+#### D-118　词组拼写首次进入即切键盘
+- **状态**：已生效（2026-12-10，用户反馈“a lot of 拼成 alotof”）
+- **根因**：`isTrickyWord` 只在 `resetPerWord()`（换词）时应用；首次进入 `load()` 之后 `mode` 仍是 `tiles`，含空格/符号的词组仍用字母块，出现 `alotof` 这类连写。
+- **决策**：`load()` 末尾调用 `resetPerWord()`，首次进入也按 `isTrickyWord` 切键盘（仍可手动切回字母块）。
+- **理由**：词组/超长词用字母块既难拼也不符合原词形态；首次与换词必须同一口径。
+- **影响**：`SpellPage.vue`。
+- **关联**：D-114、T-128。
 
 ---
 
