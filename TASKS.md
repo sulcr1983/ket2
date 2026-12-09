@@ -2,7 +2,7 @@
 
 > **地位**：MVP-1 的唯一执行任务板；不是产品/契约真源。任务范围、验收以 BLUEPRINT、PRODUCT、DECISIONS、docs/spec 为准。
 >
-> **当前**：2026-12-09；生产测试 **240/240**（59 文件，`npm run check` 实测）；**T-014～T-018、T-062～T-065 已完成，MVP-1 浏览器验收通过**（`tests/results/mvp1-acceptance-2026-12-08.json`）；**0.1.1 已发布**（deployment `8fac7c93`，`index-CzNz_KzM.js`，生产冒烟 9/9）；T-107 开源方案优先机制完成（D-098）；T-108～T-110 完成（备份校验/测试稳定性/调研前置）；**T-111～T-113 前端差距修复三批已完成**（P0×3、hero/触控/续练/未安装详情、D-100 商店元数据、词汇/错题详情、下载取消/共享模块，`delivery/frontend-audit-20261209/`）；T-106 自动化审计完成，真机项 BLOCKED（见 T-106 / `docs/spec/10` §10）。状态对齐依据 D-092。
+> **当前**：2026-12-09；生产测试 **240/240**（59 文件，`npm run check` 实测）；**T-014～T-018、T-062～T-065 已完成，MVP-1 浏览器验收通过**（`tests/results/mvp1-acceptance-2026-12-08.json`）；**0.1.2 已发布**（deployment `7d84ffb9`，`index-72HznvDS.js`，生产冒烟 24/24）；T-107 开源方案优先机制完成（D-098）；T-108～T-110 完成（备份校验/测试稳定性/调研前置）；**T-111～T-113 前端差距修复三批已完成**（P0×3、hero/触控/续练/未安装详情、D-100 商店元数据、词汇/错题详情、下载取消/共享模块，`delivery/frontend-audit-20261209/`）；T-106 自动化审计完成，真机项 BLOCKED（见 T-106 / `docs/spec/10` §10）。状态对齐依据 D-092。
 
 ---
 
@@ -628,13 +628,15 @@
     - [x] 发布/回滚检查清单（`docs/spec/11` §4.8，2026-12-09）
     - [x] 用户明确授权（2026-12-09「你完成部署和冒烟修复」）
     - [x] Cloudflare Pages 正式部署 0.1.1（deployment `8fac7c93`）
+    - [x] Cloudflare Pages 正式部署 0.1.2（deployment `7d84ffb9-2caa-462c-bf8a-d6fdc32254f5`，2026-12-09）
     - [ ] Worker/R2 部署（L7/S5，未开工；不创建空部署）
   - 验收：不创建空部署；未授权不部署；发布检查通过。
   - 证据（2026-12-09）：
     - 生产 `https://ket2.pages.dev` 指纹 `assets/index-CzNz_KzM.js`，与本地 dist 一致；生产 `pack-catalog.json` sha256 与本地一致。
     - 冒烟 9/9：首页 / 首启装池 24,079 / 装包 / 10 条路由 / 四关到结果页 / 三档 0 溢出 / 音频+图+manifest 200 / SW `controller=true` / 0 console error。
     - 证据目录 `tests/results/release-0.1.1-20261209-1221/`（all-tests、summary、release、smoke、三档截图）。
-    - 回滚目标 `a65f4d04`（`index-DBaslrYs.js`）；回滚命令见 spec 11 §4.8 D。
+    - **0.1.2 发布证据**：`tests/results/release-0.1.2-20261209-1731/`（all-tests、summary、release、smoke、三档截图）；生产指纹 `assets/index-72HznvDS.js` 与本地一致；生产冒烟 24/24（首启/装包/四关/结果奖励/17 路由三档/静态资源/PWA/0 console/0 HTTP≥400）。
+    - 0.1.2 回滚目标 `8fac7c93-32c3-4215-bc95-7628abec5d06`（`index-CzNz_KzM.js`）；回滚命令见 spec 11 §4.8 D。
 
 - [ ] **T-101 真题模块** — DEFERRED · L5
   - 依据：BLUEPRINT §4.1；`02-真题.md`

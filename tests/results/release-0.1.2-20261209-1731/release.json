@@ -1,0 +1,70 @@
+{
+  "version": "0.1.2",
+  "date": "2026-12-09",
+  "candidateCommit": "a4a1e8c",
+  "branch": "feat/s3-foundation",
+  "build": {
+    "indexJs": "assets/index-72HznvDS.js",
+    "indexCss": "assets/index-e9XigFWZ.css",
+    "command": "NODE_OPTIONS= npm run build"
+  },
+  "tests": {
+    "version": "0.1.2",
+    "testFiles": 59,
+    "total": 240,
+    "passed": 240,
+    "failed": 0,
+    "skipped": 0,
+    "durationSec": 17.0,
+    "command": "npm run check",
+    "raw": "all-tests.txt"
+  },
+  "pwa": {
+    "command": "npm run check:pwa",
+    "ok": true,
+    "entries": 50
+  },
+  "content": {
+    "catalogSchemaVersion": 2,
+    "packs": 83,
+    "withStage": 83,
+    "withCategory": 83,
+    "withIntro": 83,
+    "missingMeta": []
+  },
+  "deployment": {
+    "project": "ket2",
+    "environment": "Production",
+    "branch": "main",
+    "id": "7d84ffb9-2caa-462c-bf8a-d6fdc32254f5",
+    "url": "https://7d84ffb9.ket2.pages.dev",
+    "production": "https://ket2.pages.dev",
+    "fingerprintMatch": true
+  },
+  "rollbackTarget": {
+    "id": "8fac7c93-32c3-4215-bc95-7628abec5d06",
+    "url": "https://8fac7c93.ket2.pages.dev",
+    "note": "上一个已验证 deployment；回滚不自动回滚本地 IDB"
+  },
+  "smoke": {
+    "local": {
+      "base": "http://localhost:4174",
+      "passed": 24,
+      "total": 24,
+      "note": "2026-12-09 实跑"
+    },
+    "production": {
+      "base": "https://ket2.pages.dev",
+      "passed": 24,
+      "total": 24,
+      "file": "smoke.json",
+      "screenshots": "screenshots/"
+    }
+  },
+  "unverified": [
+    "真机 iPhone/iPad/Android 安装与安全区",
+    "真实讯飞密钥录音评分",
+    "Safari 离线/持久化授权",
+    "iOS 7 天淘汰"
+  ]
+}
