@@ -1,0 +1,209 @@
+{
+  "base": "https://ket2.pages.dev",
+  "startedAt": "2026-12-09T10:47:53.028Z",
+  "checks": [
+    {
+      "name": "首页首启渲染",
+      "pass": true
+    },
+    {
+      "name": "底部导航 3 tab",
+      "pass": true,
+      "detail": 3
+    },
+    {
+      "name": "页面标题",
+      "pass": true,
+      "detail": "小S英语 V3"
+    },
+    {
+      "name": "首启下载词池",
+      "pass": true,
+      "detail": {
+        "ms": 6915
+      }
+    },
+    {
+      "name": "词库商店目录",
+      "pass": true
+    },
+    {
+      "name": "商店 V2 五大类分组",
+      "pass": true,
+      "detail": {
+        "groupCount": 5,
+        "cardCount": 20
+      }
+    },
+    {
+      "name": "商店分组顺序",
+      "pass": true,
+      "detail": [
+        "剑桥考级\nYLE · KET · PET\n已下载 0/10",
+        "教材同步\n人教 · 外研社 · 北师大\n已下载 0/40",
+        "国内考试\n四六级 · 考研 · 专四八\n已下载 0/17",
+        "出国考试\n雅思 · 托福 · GRE · BEC\n已下载 0/12",
+        "启蒙与高频\nSight Words · 基础词\n已下载 0/4"
+      ]
+    },
+    {
+      "name": "安装核心包",
+      "pass": true
+    },
+    {
+      "name": "详情阶段/分类/简介",
+      "pass": true
+    },
+    {
+      "name": "内容包返回按钮",
+      "pass": true
+    },
+    {
+      "name": "Part 列表",
+      "pass": true,
+      "detail": 2
+    },
+    {
+      "name": "识别关 4 选项",
+      "pass": true,
+      "detail": 4
+    },
+    {
+      "name": "识别关听发音",
+      "pass": true
+    },
+    {
+      "name": "识别→词卡",
+      "pass": true,
+      "detail": "https://ket2.pages.dev//#/learn/ket-core-parts/card?kind=new&part=p1"
+    },
+    {
+      "name": "词卡主词可见",
+      "pass": true,
+      "detail": {
+        "word": "available",
+        "top": 225,
+        "visible": true,
+        "sw": 412,
+        "cw": 412
+      }
+    },
+    {
+      "name": "词图完整展示",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "朗读关",
+      "pass": true
+    },
+    {
+      "name": "拼写关",
+      "pass": true
+    },
+    {
+      "name": "拼写字母数=单词长度",
+      "pass": true,
+      "detail": {
+        "word": "available",
+        "tiles": 9
+      }
+    },
+    {
+      "name": "拼写提交",
+      "pass": true,
+      "detail": "https://ket2.pages.dev//#/learn/ket-core-parts/quiz?kind=new&part=p1"
+    },
+    {
+      "name": "结果页",
+      "pass": true,
+      "detail": "https://ket2.pages.dev/#/result"
+    },
+    {
+      "name": "奖励页",
+      "pass": true,
+      "detail": "https://ket2.pages.dev/#/reward"
+    },
+    {
+      "name": "17 路由三档无横向溢出",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "name": "静态图片 MIME",
+      "pass": true,
+      "detail": {
+        "status": 200,
+        "type": "image/webp"
+      }
+    },
+    {
+      "name": "静态音频 MIME",
+      "pass": true,
+      "detail": {
+        "status": 200,
+        "type": "audio/mpeg"
+      }
+    },
+    {
+      "name": "PWA manifest + SW",
+      "pass": true,
+      "detail": {
+        "manifest": true,
+        "sw": true
+      }
+    },
+    {
+      "name": "控制台 0 error",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "name": "HTTP 0 个 >=400",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "name": "请求失败 0 个",
+      "pass": true,
+      "detail": []
+    }
+  ],
+  "consoleErrors": [],
+  "httpErrors": [],
+  "failedRequests": [],
+  "screenshots": [
+    "D:\\test\\ket2\\tests\\results\\release-0.1.4-20261209-1847\\screenshots\\phone-first-run.png",
+    "D:\\test\\ket2\\tests\\results\\release-0.1.4-20261209-1847\\screenshots\\tablet-first-run.png",
+    "D:\\test\\ket2\\tests\\results\\release-0.1.4-20261209-1847\\screenshots\\landscape-first-run.png",
+    "D:\\test\\ket2\\tests\\results\\release-0.1.4-20261209-1847\\screenshots\\phone-packs.png",
+    "D:\\test\\ket2\\tests\\results\\release-0.1.4-20261209-1847\\screenshots\\tablet-packs.png",
+    "D:\\test\\ket2\\tests\\results\\release-0.1.4-20261209-1847\\screenshots\\landscape-packs.png",
+    "D:\\test\\ket2\\tests\\results\\release-0.1.4-20261209-1847\\screenshots\\phone-pack.png",
+    "D:\\test\\ket2\\tests\\results\\release-0.1.4-20261209-1847\\screenshots\\tablet-pack.png",
+    "D:\\test\\ket2\\tests\\results\\release-0.1.4-20261209-1847\\screenshots\\landscape-pack.png",
+    "D:\\test\\ket2\\tests\\results\\release-0.1.4-20261209-1847\\screenshots\\phone-parts.png",
+    "D:\\test\\ket2\\tests\\results\\release-0.1.4-20261209-1847\\screenshots\\tablet-parts.png",
+    "D:\\test\\ket2\\tests\\results\\release-0.1.4-20261209-1847\\screenshots\\landscape-parts.png",
+    "D:\\test\\ket2\\tests\\results\\release-0.1.4-20261209-1847\\screenshots\\phone-quiz.png",
+    "D:\\test\\ket2\\tests\\results\\release-0.1.4-20261209-1847\\screenshots\\tablet-quiz.png",
+    "D:\\test\\ket2\\tests\\results\\release-0.1.4-20261209-1847\\screenshots\\landscape-quiz.png",
+    "D:\\test\\ket2\\tests\\results\\release-0.1.4-20261209-1847\\screenshots\\phone-card.png",
+    "D:\\test\\ket2\\tests\\results\\release-0.1.4-20261209-1847\\screenshots\\tablet-card.png",
+    "D:\\test\\ket2\\tests\\results\\release-0.1.4-20261209-1847\\screenshots\\landscape-card.png",
+    "D:\\test\\ket2\\tests\\results\\release-0.1.4-20261209-1847\\screenshots\\phone-read.png",
+    "D:\\test\\ket2\\tests\\results\\release-0.1.4-20261209-1847\\screenshots\\tablet-read.png",
+    "D:\\test\\ket2\\tests\\results\\release-0.1.4-20261209-1847\\screenshots\\landscape-read.png",
+    "D:\\test\\ket2\\tests\\results\\release-0.1.4-20261209-1847\\screenshots\\phone-spell.png",
+    "D:\\test\\ket2\\tests\\results\\release-0.1.4-20261209-1847\\screenshots\\tablet-spell.png",
+    "D:\\test\\ket2\\tests\\results\\release-0.1.4-20261209-1847\\screenshots\\landscape-spell.png",
+    "D:\\test\\ket2\\tests\\results\\release-0.1.4-20261209-1847\\screenshots\\phone-result.png",
+    "D:\\test\\ket2\\tests\\results\\release-0.1.4-20261209-1847\\screenshots\\tablet-result.png",
+    "D:\\test\\ket2\\tests\\results\\release-0.1.4-20261209-1847\\screenshots\\landscape-result.png",
+    "D:\\test\\ket2\\tests\\results\\release-0.1.4-20261209-1847\\screenshots\\phone-reward.png",
+    "D:\\test\\ket2\\tests\\results\\release-0.1.4-20261209-1847\\screenshots\\tablet-reward.png",
+    "D:\\test\\ket2\\tests\\results\\release-0.1.4-20261209-1847\\screenshots\\landscape-reward.png"
+  ],
+  "unverified": [],
+  "finishedAt": "2026-12-09T10:48:55.110Z"
+}

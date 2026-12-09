@@ -1,0 +1,11 @@
+{
+  "version": "0.1.4",
+  "testFiles": 62,
+  "total": 261,
+  "passed": 261,
+  "failed": 0,
+  "skipped": 0,
+  "durationSec": 19.69,
+  "command": "npm run check",
+  "raw": "all-tests.txt"
+}
