@@ -195,12 +195,12 @@ function toggleShowAll(id: string): void {
 }
 
 function stateChips(p: AvailablePack): Array<{ text: string; tone: string }> {
-  const chips: Array<{ text: string; tone: string }> = []
-  if (p.packId === currentId.value) chips.push({ text: '正在使用', tone: 'mint' })
-  if (p.state === 'installed') chips.push({ text: '已下载', tone: 'plain' })
-  if (p.state === 'available') chips.push({ text: '未下载', tone: 'outline' })
-  if (p.state === 'needsUpdate') chips.push({ text: '有新版本', tone: 'amber' })
-  return chips
+  if (p.state === 'needsUpdate') {
+    return [{ text: p.packId === currentId.value ? '正在使用 · 有新版本' : '有新版本', tone: 'amber' }]
+  }
+  if (p.packId === currentId.value) return [{ text: '正在使用', tone: 'mint' }]
+  if (p.state === 'installed') return [{ text: '已下载', tone: 'outline' }]
+  return [{ text: '未下载', tone: 'outline' }]
 }
 
 async function load() {
@@ -367,7 +367,7 @@ onMounted(load)
 </script>
 
 <template>
-  <section class="screen screen--page">
+  <section class="screen">
     <div class="hero hero--img hero--store">
       <div class="topbar">
         <button class="iconbtn" type="button" aria-label="返回" @click="back">
@@ -480,7 +480,6 @@ onMounted(load)
                     <span class="pack__desc">
                       {{ descLine(p) }}<template v-if="subName(p)"> · {{ subName(p) }}</template>
                     </span>
-                    <span v-if="p.intro" class="pack__intro">{{ p.intro }}</span>
                   </span>
                   <span class="stack stack--sm pack-card__chips">
                     <span

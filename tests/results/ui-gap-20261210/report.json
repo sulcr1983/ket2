@@ -1,0 +1,1057 @@
+{
+  "base": "http://localhost:5173",
+  "date": "2026-12-09T17:00:07.005Z",
+  "fixture": {
+    "packId": "ket-core-parts",
+    "version": "2026.12.7.1",
+    "baseUrl": "/content/packs/ket-core-parts/2026.12.7.1"
+  },
+  "devices": [
+    {
+      "device": "412",
+      "screenshots": [
+        "D:/test/ket2/tests/results/ui-gap-20261210/screenshots/412/home.png",
+        "D:/test/ket2/tests/results/ui-gap-20261210/screenshots/412/words.png",
+        "D:/test/ket2/tests/results/ui-gap-20261210/screenshots/412/packs.png",
+        "D:/test/ket2/tests/results/ui-gap-20261210/screenshots/412/pack.png",
+        "D:/test/ket2/tests/results/ui-gap-20261210/screenshots/412/parts.png",
+        "D:/test/ket2/tests/results/ui-gap-20261210/screenshots/412/quiz.png",
+        "D:/test/ket2/tests/results/ui-gap-20261210/screenshots/412/card.png",
+        "D:/test/ket2/tests/results/ui-gap-20261210/screenshots/412/read.png",
+        "D:/test/ket2/tests/results/ui-gap-20261210/screenshots/412/spell.png",
+        "D:/test/ket2/tests/results/ui-gap-20261210/screenshots/412/result.png",
+        "D:/test/ket2/tests/results/ui-gap-20261210/screenshots/412/stats.png",
+        "D:/test/ket2/tests/results/ui-gap-20261210/screenshots/412/me.png",
+        "D:/test/ket2/tests/results/ui-gap-20261210/screenshots/412/vocab.png",
+        "D:/test/ket2/tests/results/ui-gap-20261210/screenshots/412/wrongbook.png",
+        "D:/test/ket2/tests/results/ui-gap-20261210/screenshots/412/word-settings.png",
+        "D:/test/ket2/tests/results/ui-gap-20261210/screenshots/412/xunfei.png",
+        "D:/test/ket2/tests/results/ui-gap-20261210/screenshots/412/vocab-detail.png",
+        "D:/test/ket2/tests/results/ui-gap-20261210/screenshots/412/vocab-one.png",
+        "D:/test/ket2/tests/results/ui-gap-20261210/screenshots/412/vocab-empty.png",
+        "D:/test/ket2/tests/results/ui-gap-20261210/screenshots/412/vocab-mid.png",
+        "D:/test/ket2/tests/results/ui-gap-20261210/screenshots/412/vocab-bottom.png",
+        "D:/test/ket2/tests/results/ui-gap-20261210/screenshots/412/wrongbook-detail.png",
+        "D:/test/ket2/tests/results/ui-gap-20261210/screenshots/412/packs-installing.png",
+        "D:/test/ket2/tests/results/ui-gap-20261210/screenshots/412/packs-installed.png"
+      ],
+      "pages": {
+        "home": {
+          "route": "#/",
+          "viewport": {
+            "w": 412,
+            "h": 915
+          },
+          "tabbar": {
+            "h": 64,
+            "cssVar": "64px"
+          },
+          "alphaBar": null,
+          "revealHidden": 0,
+          "clippedRows": 0,
+          "clippedEls": [],
+          "contentScroll": {
+            "scrollTop": 0,
+            "scrollH": 723,
+            "clientH": 723
+          },
+          "currentPackId": null
+        },
+        "words": {
+          "route": "#/words",
+          "viewport": {
+            "w": 412,
+            "h": 915
+          },
+          "tabbar": {
+            "h": 64,
+            "cssVar": "64px"
+          },
+          "alphaBar": null,
+          "revealHidden": 0,
+          "clippedRows": 1,
+          "clippedEls": [
+            "DIV.col-b"
+          ],
+          "contentScroll": {
+            "scrollTop": 0,
+            "scrollH": 856,
+            "clientH": 710
+          },
+          "currentPackId": null
+        },
+        "packs": {
+          "route": "#/packs",
+          "viewport": {
+            "w": 412,
+            "h": 915
+          },
+          "tabbar": {
+            "h": 64,
+            "cssVar": "64px"
+          },
+          "alphaBar": null,
+          "revealHidden": 1,
+          "clippedRows": 2,
+          "clippedEls": [
+            "DIV.col-a.is-in",
+            "DIV.col-b.col-b--detail"
+          ],
+          "contentScroll": {
+            "scrollTop": 0,
+            "scrollH": 5328,
+            "clientH": 734
+          },
+          "currentPackId": null
+        },
+        "pack": {
+          "route": "#/pack/ket-core-parts",
+          "viewport": {
+            "w": 412,
+            "h": 915
+          },
+          "tabbar": {
+            "h": 64,
+            "cssVar": "64px"
+          },
+          "alphaBar": null,
+          "revealHidden": 0,
+          "clippedRows": 1,
+          "clippedEls": [
+            "DIV.col-b"
+          ],
+          "contentScroll": {
+            "scrollTop": 0,
+            "scrollH": 953,
+            "clientH": 786
+          },
+          "currentPackId": null
+        },
+        "parts": {
+          "route": "#/pack/ket-core-parts/parts",
+          "viewport": {
+            "w": 412,
+            "h": 915
+          },
+          "tabbar": {
+            "h": 64,
+            "cssVar": "64px"
+          },
+          "alphaBar": null,
+          "revealHidden": 0,
+          "clippedRows": 0,
+          "clippedEls": [],
+          "contentScroll": {
+            "scrollTop": 0,
+            "scrollH": 783,
+            "clientH": 783
+          },
+          "currentPackId": null
+        },
+        "quiz": {
+          "route": "#/learn/ket-core-parts/quiz?kind=new",
+          "viewport": {
+            "w": 412,
+            "h": 915
+          },
+          "tabbar": null,
+          "alphaBar": null,
+          "revealHidden": 0,
+          "clippedRows": 0,
+          "clippedEls": [],
+          "contentScroll": {
+            "scrollTop": 0,
+            "scrollH": 767,
+            "clientH": 767
+          },
+          "currentPackId": null
+        },
+        "card": {
+          "route": "#/learn/ket-core-parts/card?kind=new",
+          "viewport": {
+            "w": 412,
+            "h": 915
+          },
+          "tabbar": null,
+          "alphaBar": null,
+          "revealHidden": 0,
+          "clippedRows": 0,
+          "clippedEls": [],
+          "contentScroll": {
+            "scrollTop": 0,
+            "scrollH": 767,
+            "clientH": 767
+          },
+          "currentPackId": null
+        },
+        "read": {
+          "route": "#/learn/ket-core-parts/read?kind=new",
+          "viewport": {
+            "w": 412,
+            "h": 915
+          },
+          "tabbar": null,
+          "alphaBar": null,
+          "revealHidden": 0,
+          "clippedRows": 0,
+          "clippedEls": [],
+          "contentScroll": {
+            "scrollTop": 0,
+            "scrollH": 767,
+            "clientH": 767
+          },
+          "currentPackId": null
+        },
+        "spell": {
+          "route": "#/learn/ket-core-parts/spell?kind=new",
+          "viewport": {
+            "w": 412,
+            "h": 915
+          },
+          "tabbar": null,
+          "alphaBar": null,
+          "revealHidden": 0,
+          "clippedRows": 0,
+          "clippedEls": [],
+          "contentScroll": {
+            "scrollTop": 0,
+            "scrollH": 766,
+            "clientH": 766
+          },
+          "currentPackId": null
+        },
+        "result": {
+          "route": "#/result",
+          "viewport": {
+            "w": 412,
+            "h": 915
+          },
+          "tabbar": null,
+          "alphaBar": null,
+          "revealHidden": 0,
+          "clippedRows": 0,
+          "clippedEls": [],
+          "contentScroll": {
+            "scrollTop": 0,
+            "scrollH": 850,
+            "clientH": 850
+          },
+          "currentPackId": null
+        },
+        "stats": {
+          "route": "#/stats",
+          "viewport": {
+            "w": 412,
+            "h": 915
+          },
+          "tabbar": {
+            "h": 64,
+            "cssVar": "64px"
+          },
+          "alphaBar": null,
+          "revealHidden": 0,
+          "clippedRows": 7,
+          "clippedEls": [
+            "DIV.stats-insights",
+            "SECTION.card.card--tint",
+            "P.section-title",
+            "DIV.stats",
+            "BUTTON.card.card--row",
+            "SECTION.card.card--row",
+            "P.meta.stats-footnote"
+          ],
+          "contentScroll": {
+            "scrollTop": 0,
+            "scrollH": 2058,
+            "clientH": 709
+          },
+          "currentPackId": null
+        },
+        "me": {
+          "route": "#/me",
+          "viewport": {
+            "w": 412,
+            "h": 915
+          },
+          "tabbar": null,
+          "alphaBar": null,
+          "revealHidden": 0,
+          "clippedRows": 1,
+          "clippedEls": [
+            "DIV.col-b.is-in"
+          ],
+          "contentScroll": {
+            "scrollTop": 0,
+            "scrollH": 1078,
+            "clientH": 798
+          },
+          "currentPackId": null
+        },
+        "vocab": {
+          "route": "#/words/list",
+          "viewport": {
+            "w": 412,
+            "h": 915
+          },
+          "tabbar": {
+            "h": 64,
+            "cssVar": "64px"
+          },
+          "alphaBar": {
+            "h": 44,
+            "scrollW": 1008,
+            "clientW": 372,
+            "scrollable": true,
+            "buttons": [
+              {
+                "text": "全部",
+                "w": 48,
+                "h": 44,
+                "visible": true
+              },
+              {
+                "text": "A",
+                "w": 44,
+                "h": 44,
+                "visible": true
+              },
+              {
+                "text": "B",
+                "w": 44,
+                "h": 44,
+                "visible": true
+              },
+              {
+                "text": "C",
+                "w": 44,
+                "h": 44,
+                "visible": true
+              },
+              {
+                "text": "D",
+                "w": 44,
+                "h": 44,
+                "visible": true
+              },
+              {
+                "text": "E",
+                "w": 44,
+                "h": 44,
+                "visible": true
+              },
+              {
+                "text": "F",
+                "w": 44,
+                "h": 44,
+                "visible": true
+              },
+              {
+                "text": "G",
+                "w": 44,
+                "h": 44,
+                "visible": true
+              },
+              {
+                "text": "H",
+                "w": 44,
+                "h": 44,
+                "visible": true
+              },
+              {
+                "text": "I",
+                "w": 44,
+                "h": 44,
+                "visible": true
+              },
+              {
+                "text": "L",
+                "w": 44,
+                "h": 44,
+                "visible": true
+              },
+              {
+                "text": "M",
+                "w": 44,
+                "h": 44,
+                "visible": true
+              },
+              {
+                "text": "N",
+                "w": 44,
+                "h": 44,
+                "visible": true
+              },
+              {
+                "text": "O",
+                "w": 44,
+                "h": 44,
+                "visible": true
+              },
+              {
+                "text": "P",
+                "w": 44,
+                "h": 44,
+                "visible": true
+              },
+              {
+                "text": "R",
+                "w": 44,
+                "h": 44,
+                "visible": true
+              },
+              {
+                "text": "S",
+                "w": 44,
+                "h": 44,
+                "visible": true
+              },
+              {
+                "text": "T",
+                "w": 44,
+                "h": 44,
+                "visible": true
+              },
+              {
+                "text": "U",
+                "w": 44,
+                "h": 44,
+                "visible": true
+              },
+              {
+                "text": "V",
+                "w": 44,
+                "h": 44,
+                "visible": true
+              },
+              {
+                "text": "W",
+                "w": 44,
+                "h": 44,
+                "visible": true
+              }
+            ]
+          },
+          "revealHidden": 0,
+          "clippedRows": 2,
+          "clippedEls": [
+            "DIV.vlist.vlist--rows",
+            "P.meta.center"
+          ],
+          "contentScroll": {
+            "scrollTop": 0,
+            "scrollH": 6549,
+            "clientH": 783
+          },
+          "currentPackId": null
+        },
+        "wrongbook": {
+          "route": "#/words/wrong",
+          "viewport": {
+            "w": 412,
+            "h": 915
+          },
+          "tabbar": {
+            "h": 64,
+            "cssVar": "64px"
+          },
+          "alphaBar": null,
+          "revealHidden": 0,
+          "clippedRows": 0,
+          "clippedEls": [],
+          "contentScroll": {
+            "scrollTop": 0,
+            "scrollH": 783,
+            "clientH": 783
+          },
+          "currentPackId": null
+        },
+        "word-settings": {
+          "route": "#/words/settings",
+          "viewport": {
+            "w": 412,
+            "h": 915
+          },
+          "tabbar": {
+            "h": 64,
+            "cssVar": "64px"
+          },
+          "alphaBar": null,
+          "revealHidden": 0,
+          "clippedRows": 2,
+          "clippedEls": [
+            "DIV.col-a",
+            "DIV.col-b"
+          ],
+          "contentScroll": {
+            "scrollTop": 0,
+            "scrollH": 2064,
+            "clientH": 734
+          },
+          "currentPackId": null
+        },
+        "xunfei": {
+          "route": "#/me/xunfei",
+          "viewport": {
+            "w": 412,
+            "h": 915
+          },
+          "tabbar": null,
+          "alphaBar": null,
+          "revealHidden": 0,
+          "clippedRows": 0,
+          "clippedEls": [],
+          "contentScroll": {
+            "scrollTop": 0,
+            "scrollH": 850,
+            "clientH": 850
+          },
+          "currentPackId": null
+        },
+        "quizAudio": {
+          "route": "#/learn/ket-core-parts/quiz?kind=new",
+          "viewport": {
+            "w": 412,
+            "h": 915
+          },
+          "tabbar": null,
+          "alphaBar": null,
+          "revealHidden": 0,
+          "clippedRows": 0,
+          "clippedEls": [],
+          "contentScroll": {
+            "scrollTop": 0,
+            "scrollH": 767,
+            "clientH": 767
+          },
+          "currentPackId": null
+        }
+      },
+      "states": {
+        "vocabDetail": {
+          "route": "#/words/list",
+          "viewport": {
+            "w": 412,
+            "h": 915
+          },
+          "tabbar": {
+            "h": 64,
+            "cssVar": "64px"
+          },
+          "alphaBar": {
+            "h": 44,
+            "scrollW": 1008,
+            "clientW": 372,
+            "scrollable": true,
+            "buttons": [
+              {
+                "text": "全部",
+                "w": 48,
+                "h": 44,
+                "visible": true
+              },
+              {
+                "text": "A",
+                "w": 44,
+                "h": 44,
+                "visible": true
+              },
+              {
+                "text": "B",
+                "w": 44,
+                "h": 44,
+                "visible": true
+              },
+              {
+                "text": "C",
+                "w": 44,
+                "h": 44,
+                "visible": true
+              },
+              {
+                "text": "D",
+                "w": 44,
+                "h": 44,
+                "visible": true
+              },
+              {
+                "text": "E",
+                "w": 44,
+                "h": 44,
+                "visible": true
+              },
+              {
+                "text": "F",
+                "w": 44,
+                "h": 44,
+                "visible": true
+              },
+              {
+                "text": "G",
+                "w": 44,
+                "h": 44,
+                "visible": true
+              },
+              {
+                "text": "H",
+                "w": 44,
+                "h": 44,
+                "visible": true
+              },
+              {
+                "text": "I",
+                "w": 44,
+                "h": 44,
+                "visible": true
+              },
+              {
+                "text": "L",
+                "w": 44,
+                "h": 44,
+                "visible": true
+              },
+              {
+                "text": "M",
+                "w": 44,
+                "h": 44,
+                "visible": true
+              },
+              {
+                "text": "N",
+                "w": 44,
+                "h": 44,
+                "visible": true
+              },
+              {
+                "text": "O",
+                "w": 44,
+                "h": 44,
+                "visible": true
+              },
+              {
+                "text": "P",
+                "w": 44,
+                "h": 44,
+                "visible": true
+              },
+              {
+                "text": "R",
+                "w": 44,
+                "h": 44,
+                "visible": true
+              },
+              {
+                "text": "S",
+                "w": 44,
+                "h": 44,
+                "visible": true
+              },
+              {
+                "text": "T",
+                "w": 44,
+                "h": 44,
+                "visible": true
+              },
+              {
+                "text": "U",
+                "w": 44,
+                "h": 44,
+                "visible": true
+              },
+              {
+                "text": "V",
+                "w": 44,
+                "h": 44,
+                "visible": true
+              },
+              {
+                "text": "W",
+                "w": 44,
+                "h": 44,
+                "visible": true
+              }
+            ]
+          },
+          "revealHidden": 0,
+          "clippedRows": 2,
+          "clippedEls": [
+            "DIV.vlist.vlist--rows",
+            "P.meta.center"
+          ],
+          "contentScroll": {
+            "scrollTop": 0,
+            "scrollH": 6549,
+            "clientH": 783
+          },
+          "currentPackId": null
+        },
+        "vocabDetailOpenHeight": 0,
+        "vocabOne": 1,
+        "vocabEmpty": 0,
+        "vocabMid": {
+          "route": "#/words/list",
+          "viewport": {
+            "w": 412,
+            "h": 915
+          },
+          "tabbar": {
+            "h": 64,
+            "cssVar": "64px"
+          },
+          "alphaBar": {
+            "h": 44,
+            "scrollW": 1008,
+            "clientW": 372,
+            "scrollable": true,
+            "buttons": [
+              {
+                "text": "全部",
+                "w": 48,
+                "h": 44,
+                "visible": true
+              },
+              {
+                "text": "A",
+                "w": 44,
+                "h": 44,
+                "visible": true
+              },
+              {
+                "text": "B",
+                "w": 44,
+                "h": 44,
+                "visible": true
+              },
+              {
+                "text": "C",
+                "w": 44,
+                "h": 44,
+                "visible": true
+              },
+              {
+                "text": "D",
+                "w": 44,
+                "h": 44,
+                "visible": true
+              },
+              {
+                "text": "E",
+                "w": 44,
+                "h": 44,
+                "visible": true
+              },
+              {
+                "text": "F",
+                "w": 44,
+                "h": 44,
+                "visible": true
+              },
+              {
+                "text": "G",
+                "w": 44,
+                "h": 44,
+                "visible": true
+              },
+              {
+                "text": "H",
+                "w": 44,
+                "h": 44,
+                "visible": true
+              },
+              {
+                "text": "I",
+                "w": 44,
+                "h": 44,
+                "visible": true
+              },
+              {
+                "text": "L",
+                "w": 44,
+                "h": 44,
+                "visible": true
+              },
+              {
+                "text": "M",
+                "w": 44,
+                "h": 44,
+                "visible": true
+              },
+              {
+                "text": "N",
+                "w": 44,
+                "h": 44,
+                "visible": true
+              },
+              {
+                "text": "O",
+                "w": 44,
+                "h": 44,
+                "visible": true
+              },
+              {
+                "text": "P",
+                "w": 44,
+                "h": 44,
+                "visible": true
+              },
+              {
+                "text": "R",
+                "w": 44,
+                "h": 44,
+                "visible": true
+              },
+              {
+                "text": "S",
+                "w": 44,
+                "h": 44,
+                "visible": true
+              },
+              {
+                "text": "T",
+                "w": 44,
+                "h": 44,
+                "visible": true
+              },
+              {
+                "text": "U",
+                "w": 44,
+                "h": 44,
+                "visible": true
+              },
+              {
+                "text": "V",
+                "w": 44,
+                "h": 44,
+                "visible": true
+              },
+              {
+                "text": "W",
+                "w": 44,
+                "h": 44,
+                "visible": true
+              }
+            ]
+          },
+          "revealHidden": 0,
+          "clippedRows": 5,
+          "clippedEls": [
+            "LABEL.search",
+            "DIV.row",
+            "DIV.alpha-bar",
+            "DIV.vlist.vlist--rows",
+            "P.meta.center"
+          ],
+          "contentScroll": {
+            "scrollTop": 3275,
+            "scrollH": 5975,
+            "clientH": 783
+          },
+          "currentPackId": null
+        },
+        "vocabBottom": {
+          "route": "#/words/list",
+          "viewport": {
+            "w": 412,
+            "h": 915
+          },
+          "tabbar": {
+            "h": 64,
+            "cssVar": "64px"
+          },
+          "alphaBar": {
+            "h": 44,
+            "scrollW": 1008,
+            "clientW": 372,
+            "scrollable": true,
+            "buttons": [
+              {
+                "text": "全部",
+                "w": 48,
+                "h": 44,
+                "visible": true
+              },
+              {
+                "text": "A",
+                "w": 44,
+                "h": 44,
+                "visible": true
+              },
+              {
+                "text": "B",
+                "w": 44,
+                "h": 44,
+                "visible": true
+              },
+              {
+                "text": "C",
+                "w": 44,
+                "h": 44,
+                "visible": true
+              },
+              {
+                "text": "D",
+                "w": 44,
+                "h": 44,
+                "visible": true
+              },
+              {
+                "text": "E",
+                "w": 44,
+                "h": 44,
+                "visible": true
+              },
+              {
+                "text": "F",
+                "w": 44,
+                "h": 44,
+                "visible": true
+              },
+              {
+                "text": "G",
+                "w": 44,
+                "h": 44,
+                "visible": true
+              },
+              {
+                "text": "H",
+                "w": 44,
+                "h": 44,
+                "visible": true
+              },
+              {
+                "text": "I",
+                "w": 44,
+                "h": 44,
+                "visible": true
+              },
+              {
+                "text": "L",
+                "w": 44,
+                "h": 44,
+                "visible": true
+              },
+              {
+                "text": "M",
+                "w": 44,
+                "h": 44,
+                "visible": true
+              },
+              {
+                "text": "N",
+                "w": 44,
+                "h": 44,
+                "visible": true
+              },
+              {
+                "text": "O",
+                "w": 44,
+                "h": 44,
+                "visible": true
+              },
+              {
+                "text": "P",
+                "w": 44,
+                "h": 44,
+                "visible": true
+              },
+              {
+                "text": "R",
+                "w": 44,
+                "h": 44,
+                "visible": true
+              },
+              {
+                "text": "S",
+                "w": 44,
+                "h": 44,
+                "visible": true
+              },
+              {
+                "text": "T",
+                "w": 44,
+                "h": 44,
+                "visible": true
+              },
+              {
+                "text": "U",
+                "w": 44,
+                "h": 44,
+                "visible": true
+              },
+              {
+                "text": "V",
+                "w": 44,
+                "h": 44,
+                "visible": true
+              },
+              {
+                "text": "W",
+                "w": 44,
+                "h": 44,
+                "visible": true
+              }
+            ]
+          },
+          "revealHidden": 0,
+          "clippedRows": 4,
+          "clippedEls": [
+            "LABEL.search",
+            "DIV.row",
+            "DIV.alpha-bar",
+            "DIV.vlist.vlist--rows"
+          ],
+          "contentScroll": {
+            "scrollTop": 5115,
+            "scrollH": 5898,
+            "clientH": 783
+          },
+          "currentPackId": null
+        },
+        "wrongbookDetail": {
+          "route": "#/words/wrong",
+          "viewport": {
+            "w": 412,
+            "h": 915
+          },
+          "tabbar": {
+            "h": 64,
+            "cssVar": "64px"
+          },
+          "alphaBar": null,
+          "revealHidden": 0,
+          "clippedRows": 0,
+          "clippedEls": [],
+          "contentScroll": {
+            "scrollTop": 0,
+            "scrollH": 783,
+            "clientH": 783
+          },
+          "currentPackId": null
+        },
+        "installPct": 24
+      },
+      "probe": {
+        "homeCta": "#/words",
+        "quizPlays": [
+          "http://localhost:5173/content/audio/w/serve.mp3"
+        ],
+        "cardPlays": [
+          "http://localhost:5173/content/audio/w/serve.mp3",
+          "http://localhost:5173/content/audio/w/serve.mp3"
+        ],
+        "currentPackBeforeInstall": "ket-core-parts",
+        "currentPackAfterInstall": "ket-core-parts",
+        "packCount": 2
+      },
+      "fixture": {
+        "answers": 20,
+        "skipped": 3,
+        "favorites": 2,
+        "seeded": 24,
+        "totalWords": 82,
+        "deviceId": "dev-377ba659",
+        "wordPerDay": 80,
+        "currentPackId": "ket-core-parts"
+      }
+    }
+  ]
+}

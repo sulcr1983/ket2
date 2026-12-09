@@ -4,7 +4,7 @@
 
 > **冲突**：按 `ENGINEERING.md` §2 冲突优先级（D-080 单一真源）；归档只读，仅用于追溯。
 
-> **日期**：2026-12-09　**总数**：D-001～D-116。
+> **日期**：2026-12-10　**总数**：D-001～D-117。
 
 
 ---
@@ -843,6 +843,20 @@
 - **理由**：注册链路由插件注入，避免应用代码被 tree-shake 或静默失败；SW 异常时仍有 HTML 兜底，保证“检查更新”一定有结果。
 - **影响**：`vite.config.ts`、`src/main.ts`、`src/shell/pwa.ts`。
 - **关联**：D-108、T-125。
+
+#### D-117　UI 对齐 v3：原型渲染基线 + 样式层收编
+- **状态**：已生效（2026-12-10，用户拍板）
+- **来源**：`delivery/ui-ux-audit-20261209/前端重构方案-v2.md`；用户要求“前端 UI 与原型图 v3 对齐，功能点不重构”。
+- **决策**：
+  1. 视觉/结构冲突以 v3 原型**实际渲染**为基线；原型只作只读基线，不进入生产构建；冲突先改 `docs/spec/14`/`10`，再改代码。
+  2. 业务按钮统一 `.btn`；`UButton` 不再承载业务按钮；spec 14 §3.1 改单轨。
+  3. 底栏 `--tabbar-h` 改为 64px；首页词库区改回原型三行 `.list--compact`，`QuickLinkCard`/`quick-grid` 不再用于首页。
+  4. 学习四关横屏保留全局 `.rail`；会话中点击非当前项先确认退出，点击当前项不跳转；rail 在学习页视觉降权。spec 12 §3.1「学习页不显示多余入口」解释为“全局导航常驻、会话内不加入口”。
+  5. 样式层固定为 `tokens → base → components → patterns`；删除 `src/ui/styles/` 后置补丁目录，页面不再新增样式文件。
+- **理由**：生产与原型 2715 行 CSS 同源，真正的问题是补丁层覆盖与按钮/导航双轨；生成式重写风险高，收编更稳。
+- **影响**：`src/ui/tokens.css`、`src/ui/base.css`、`src/ui/components.css`、`src/ui/patterns.css`、`src/ui/styles.css`、`LearnShell.vue`、`QuizPage.vue`、`HomePage.vue`、`App.vue`、`docs/spec/14`、`docs/spec/12`、`docs/spec/10`、`TASKS.md`。
+- **取代/补充**：补充 D-085/D-086；D-106 的首页 `QuickLinkCard` 部分由本决策取代；关联 D-080、D-110、D-111、D-113。
+- **编号说明**：D-115 拼写退格、D-116 Service Worker 已占用，本决策使用 D-117。
 
 ---
 

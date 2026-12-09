@@ -215,7 +215,7 @@ onMounted(load)
 </script>
 
 <template>
-  <section class="screen screen--page">
+  <section class="screen">
     <div class="hero hero--img hero--settings">
       <div class="topbar">
         <button class="iconbtn" type="button" aria-label="返回" @click="back">

@@ -327,19 +327,44 @@ onMounted(load)
 </script>
 
 <template>
-  <section class="screen">
-    <div v-if="session.loading.value" class="stack" role="status" aria-live="polite" aria-busy="true">
+  <LearnShell
+    v-if="session.loading.value"
+    :index="0"
+    :total="0"
+    stage="识别"
+    :can-skip="false"
+    @exit="exit"
+  >
+    <div class="stack" role="status" aria-live="polite" aria-busy="true">
       <div v-for="i in 3" :key="i" class="skeleton" />
       <p class="meta">正在准备本轮单词…</p>
     </div>
+  </LearnShell>
 
-    <div v-else-if="session.error.value" class="empty">
+  <LearnShell
+    v-else-if="session.error.value"
+    :index="0"
+    :total="0"
+    stage="识别"
+    :can-skip="false"
+    @exit="exit"
+  >
+    <div class="empty">
       <p class="empty__title">这一轮没能加载</p>
       <p class="meta">{{ session.error.value }}</p>
-      <UButton color="primary" variant="solid" label="返回" @click="exit" />
+      <button class="btn btn--primary" type="button" @click="exit">返回</button>
     </div>
+  </LearnShell>
 
-    <div v-else-if="!session.total.value" class="empty">
+  <LearnShell
+    v-else-if="!session.total.value"
+    :index="0"
+    :total="0"
+    stage="识别"
+    :can-skip="false"
+    @exit="exit"
+  >
+    <div class="empty">
       <img class="empty__art" src="/assets/generated/emptyshelf-96@2x.webp" alt="" />
       <p class="empty__title">{{ emptyCopy.title }}</p>
       <p class="meta">{{ emptyCopy.hint }}</p>
@@ -350,9 +375,10 @@ onMounted(load)
         返回
       </button>
     </div>
+  </LearnShell>
 
-    <LearnShell
-      v-else
+  <LearnShell
+    v-else
       :index="session.index.value + 1"
       :total="session.total.value"
       stage="识别"
@@ -372,26 +398,20 @@ onMounted(load)
           <span class="chip">{{ VARIANT_LABEL[variant] }}</span>
           <button
             v-if="variant !== 'listening'"
-            class="btn btn--secondary btn--sm"
+            class="audio"
             type="button"
             aria-label="听单词发音"
             @click="playAudio"
           >
             <UIcon name="i-ph-speaker-high" />
-            听发音
           </button>
         </div>
 
         <!-- 听音变体不显示词形 -->
         <div v-if="variant === 'listening'" class="stack stack--sm center">
-          <UButton
-            color="primary"
-            variant="soft"
-            size="lg"
-            icon="i-ph-speaker-high"
-            label="点这里听发音"
-            @click="playAudio"
-          />
+          <button class="audio audio--lg" type="button" aria-label="点这里听发音" @click="playAudio">
+            <UIcon name="i-ph-speaker-high" />
+          </button>
           <p class="stem__ph">听发音，选出正确的意思</p>
         </div>
 
@@ -459,5 +479,4 @@ onMounted(load)
         </button>
       </div>
     </LearnShell>
-  </section>
 </template>

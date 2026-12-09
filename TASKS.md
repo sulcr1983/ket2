@@ -2,7 +2,7 @@
 
 > **地位**：MVP-1 的唯一执行任务板；不是产品/契约真源。任务范围、验收以 BLUEPRINT、PRODUCT、DECISIONS、docs/spec 为准。
 >
-> **当前**：2026-12-09；生产测试 **270/270**（63 文件，`npm run check` 实测）；**T-014～T-018、T-062～T-065 已完成，MVP-1 浏览器验收通过**（`tests/results/mvp1-acceptance-2026-12-08.json`）；**0.1.8 已发布**（deployment `5d49b694`，`index-BmWubtF4.js`；0.1.7 为 `309c6bb5` / `index-yK4WRFQd.js`）；T-107 开源方案优先机制完成（D-098）；T-108～T-110 完成（备份校验/测试稳定性/调研前置）；**T-111～T-116 前端差距修复、真机反馈修复、统计仪表盘与更新/列表体验已完成**；**T-121 UI 还原与交互修复完成（D-109～D-112）**；**T-122 学习体验回归 V2 完成（D-113）**；**T-123 拼写字母块完整性（D-114）、T-124 点字母退格（D-115）已完成**；T-106 自动化审计完成，真机项 BLOCKED（见 T-106 / `docs/spec/10` §10）。状态对齐依据 D-092。
+> **当前**：2026-12-10；生产测试 **270/270**（63 文件，`npm run check` 实测）；**T-014～T-018、T-062～T-065 已完成，MVP-1 浏览器验收通过**（`tests/results/mvp1-acceptance-2026-12-08.json`）；**0.1.8 已发布**（deployment `5d49b694`，`index-BmWubtF4.js`；0.1.7 为 `309c6bb5` / `index-yK4WRFQd.js`）；T-107 开源方案优先机制完成（D-098）；T-108～T-110 完成（备份校验/测试稳定性/调研前置）；**T-111～T-116 前端差距修复、真机反馈修复、统计仪表盘与更新/列表体验已完成**；**T-121 UI 还原与交互修复完成（D-109～D-112）**；**T-122 学习体验回归 V2 完成（D-113）**；**T-123 拼写字母块完整性（D-114）、T-124 点字母退格（D-115）已完成**；T-106 自动化审计完成，真机项 BLOCKED（见 T-106 / `docs/spec/10` §10）。**T-126/T-127 UI 对齐 v3 完成（D-117）**。状态对齐依据 D-092。
 
 ---
 
@@ -768,6 +768,43 @@
     - [x] `applyAppUpdate` 等 installing 完成后 reload；无 SW 时直接 reload
   - 验收：生产 0.1.10 点“检查更新”显示“已是最新版本 当前 v0.1.10”；把入口临时改成旧 hash 后点检查更新触发刷新。
   - 证据：生产 `https://ket2.pages.dev`，`/registerSW.js` 200；本地自动化环境 SW 仍 `redundant`，但兜底路径可用。
+
+- [x] **T-126 UI 对齐 v3：样式收口与核心页面（D-117）** — DONE 2026-12-10
+  - 依据：D-117；`delivery/ui-ux-audit-20261209/前端重构方案-v2.md`；spec 14 §8.2。
+  - 范围：只改界面/UI；不改 `src/services/**`、`src/core/**`、`src/platform/**`、路由、FSRS、内容协议；功能点不删。
+  - 交付物：
+    - [x] 令牌：`--tabbar-h: 64px`、`--content-max: 760px`、`--content-max-wide: 980px`、`--sticky-gap: 16px`、`--fs-tab: 12px`；删除 `--fs-caption`
+    - [x] 样式层：新增 `base.css` / `patterns.css`，删除 `src/ui/styles/` 后置补丁；`styles.css` 固定 import 顺序
+    - [x] 按钮唯一化：`LearnShell.vue` 4 处、`QuizPage.vue` 2 处 `UButton` → `.btn`
+    - [x] 首页词库区改回原型三行 `.list--compact`；移除 `QuickLinkCard` / `quick-grid`
+    - [x] 学习页横屏 rail：保留导航、离开确认、当前项不跳转、视觉降权
+    - [x] 内容包详情 `hero--pack` → `lightbar`；删除死样式
+    - [x] 商店卡移除 `intro`，简介只保留详情页
+    - [x] spec 14：按钮单轨、tabbar 64、rail 例外解释、styles 分层；spec 10/12 同步
+  - 验收：`npm run check` 全绿；`npm run check:pages` 五档 17 页失败 0；`rg 'src/ui/styles/' src` 为 0；页面无 `UButton` 业务按钮；五档截图人工复核核心页。
+  - 证据（2026-12-10）：
+    - `npm run check`：**63 文件 / 270 项全过**；`NODE_OPTIONS= npm run build` 通过（CSS 297.85 kB / gzip 40.84 kB）。
+    - `npm run check:pages`：**5 档 × 17 页 = 85 组合，失败 0**；`tests/results/pages-2026-12-10.json`，截图 `tests/results/screenshots/pages-2026-12-10/`。
+    - 静态收口：`src/ui/styles/` 已删除；`rg '<UButton' src/ui` 为 0；`rg 'fs-caption|fs-display' src/ui` 为 0；`QuickLinkCard/quick-grid` 仅保留历史 changelog 文案。
+    - 浏览器实测：412 首页三行词库；768/1024 内容列 760/980 居中；1024 学习页保留 rail 且 `rail--learning` 降权；点“统计”弹离开确认、点“背单词”不跳、确认后跳转；0 console error。
+    - 视觉证据：`tests/results/screenshots/pages-2026-12-10/`（85 张）；`tests/results/ui-gap-20261210/screenshots/412/pack.png`（内容包详情浅色顶栏）、`412/vocab.png`（字母条与行卡）。
+  - 说明：本任务完成样式收口与核心页面结构对齐；Packs/Stats/Me 等页面的信息层级精修仍按方案 W3，未纳入本任务。
+
+- [x] **T-127 UI 逐页精修与门禁（D-117）** — DONE 2026-12-10
+  - 依据：D-117；方案 W3–W5。
+  - 范围：只改界面/UI 与检查脚本；不改服务层/路由/FSRS/内容协议。
+  - 交付物：
+    - [x] 学习四关加载/错误/空态统一进 `LearnShell`；Quiz/Card 音频按钮改 `.audio`
+    - [x] Words 关卡开关移出主卡；Packs 卡片状态 chip 收敛为单状态
+    - [x] 新增 `check:classes`（未定义类=0）；`check:pages` 加计算样式断言；大字体档检查
+    - [x] 全量 `check` / `build` / 五档 17 页 + 大字体实测
+  - 验收：上述门禁全绿；页面无自造类；大字体主操作不截断；0 console error。
+  - 证据（2026-12-10）：
+    - `npm run check`：**63 文件 / 270 项全过**；`NODE_OPTIONS= npm run build` 通过（CSS 297.85 kB / gzip 40.84 kB）。
+    - `npm run check:pages`：**5 档 × 17 页 = 85 组合，失败 0**；`tests/results/pages-2026-12-10.json`。
+    - `npm run check:font-lg`：**5 档 × 17 页 = 85 组合，失败 0**；`tests/results/font-lg-2026-12-10.json`。
+    - `npm run check:classes`：**22 个 Vue 文件 / 278 个类名 / 未定义 0**。
+    - 视觉证据：`tests/results/screenshots/pages-2026-12-10/`（85 张）与 `screenshots/font-lg-2026-12-10/`（85 张）；学习三关状态壳、`.audio` 听音按钮、Words 独立关卡卡、Packs 单状态 chip 已落地。
 
 ---
 

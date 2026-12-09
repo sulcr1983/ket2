@@ -340,7 +340,7 @@ onMounted(load)
 </script>
 
 <template>
-  <section class="screen screen--page">
+  <section class="screen">
     <div class="hero hero--img hero--stats">
       <div class="topbar">
         <div class="topbar__title">统计</div>
@@ -440,7 +440,7 @@ onMounted(load)
           </div>
 
           <div class="stats-insights">
-            <section class="card stats-chart">
+            <section class="card">
               <div class="stats-card__head">
                 <div>
                   <div class="card__title">学习趋势</div>

@@ -6,9 +6,12 @@
  *   - `check-visual.mjs` 检查**原型**（硬编码色值、死令牌、插画缩比、空壳）。
  *   - 本脚本检查**生产应用**在五个必测视口下逐页的真实渲染。
  *
+ * 设备矩阵、页面清单、量测函数与 Chromium 定位在 `scripts/lib/page-audit.mjs`，
+ * 与 `ui-gap-audit.mjs` 共用同一套驱动，避免复制浏览器逻辑。
+ *
  * 每一档逐页记录（任一不达标即退出码 1）：
  *   1. 页面根横向溢出：documentElement.scrollWidth 必须等于视口宽
- *   2. 页面级越界元素数：必须为 0（横向滚动容器内部元素不计，见 IGNORE_IN_SCROLLER）
+ *   2. 页面级越界元素数：必须为 0（横向滚动容器内部元素不计，见 SCROLLERS）
  *   3. console error / pageerror 数：必须为 0
  *   4. 首块是否被吸顶栏裁切：firstElementChild.top >= content.top
  *   5. 横向滚动容器可操作性：滚到底后最后一个元素必须落在容器可视区
@@ -23,117 +26,28 @@
  * 前置：`tests/` 下装有 playwright-core 且本地有 Chromium；缺失时跳过并给出提示（不算失败）。
  * 输出：tests/results/pages-<date>.json 与 screenshots/pages-<date>/<device>/<page>.png
  */
-import { createRequire } from 'node:module'
-import { existsSync, mkdirSync, writeFileSync } from 'node:fs'
-import { dirname, resolve } from 'node:path'
-import { fileURLToPath } from 'node:url'
+import { mkdirSync, writeFileSync } from 'node:fs'
+import { resolve } from 'node:path'
+import {
+  DEVICES,
+  PAGES,
+  SETTLE_MS,
+  findChrome,
+  loadChromium,
+  measure,
+  root,
+} from './lib/page-audit.mjs'
 
-const root = resolve(dirname(fileURLToPath(import.meta.url)), '..')
 const args = process.argv.slice(2)
 const JSON_OUT = args.includes('--json')
 const HEADED = args.includes('--headed')
 const baseArg = args.indexOf('--base')
 const BASE = baseArg >= 0 ? args[baseArg + 1] : process.env.PAGE_BASE || 'http://localhost:5173'
 
-/** 五档必测视口（docs/spec/10 §3 / spec 14 §8.2 第 11 条） */
-const DEVICES = [
-  { id: '375', w: 375, h: 667, label: '小屏手机' },
-  { id: '412', w: 412, h: 915, label: '手机' },
-  { id: '768', w: 768, h: 1024, label: '平板竖屏' },
-  { id: '1024', w: 1024, h: 768, label: '平板横屏' },
-  { id: '1280', w: 1280, h: 800, label: '大平板/桌面' },
-]
-
-/** 横向滚动容器：内部元素越界属正常，改为验证「滑到底可见可点」 */
-const SCROLLERS = '.alpha-bar, .row--scroll'
-
-/** 逐页路由（与 src/shell/router.ts 对齐；学习页与结果页只可直达，故按 hash 访问） */
-const PAGES = [
-  { id: 'home', path: '/' },
-  { id: 'words', path: '/words' },
-  { id: 'packs', path: '/packs' },
-  { id: 'pack', path: '/pack/ket-core-parts' },
-  { id: 'parts', path: '/pack/ket-core-parts/parts' },
-  { id: 'quiz', path: '/learn/ket-core-parts/quiz?kind=new' },
-  { id: 'card', path: '/learn/ket-core-parts/card?kind=new' },
-  { id: 'read', path: '/learn/ket-core-parts/read?kind=new' },
-  { id: 'spell', path: '/learn/ket-core-parts/spell?kind=new' },
-  { id: 'stats', path: '/stats' },
-  { id: 'me', path: '/me' },
-  { id: 'vocab', path: '/words/list' },
-  { id: 'wrongbook', path: '/words/wrong' },
-  { id: 'word-settings', path: '/words/settings' },
-  { id: 'xunfei', path: '/me/xunfei' },
-]
-
-/** 每页等多久再量测：学习页要等队列装配完，商店要等目录拉完 */
-const SETTLE_MS = 1800
-
-const today = new Date().toISOString().slice(0, 10)
+// 本地日期命名（sv-SE 输出 YYYY-MM-DD）；用 UTC 会在凌晨把结果写到前一天
+const today = new Date().toLocaleDateString('sv-SE')
 const resultsDir = resolve(root, 'tests', 'results')
 const shotsDir = resolve(root, 'tests', 'results', 'screenshots', `pages-${today}`)
-
-function loadChromium() {
-  try {
-    const require = createRequire(resolve(root, 'tests', 'package.json'))
-    return require('playwright-core').chromium
-  } catch {
-    return null
-  }
-}
-
-function findChrome() {
-  return [
-    process.env.CHROME_PATH,
-    process.env.LOCALAPPDATA && `${process.env.LOCALAPPDATA}/ms-playwright/chromium-1228/chrome-win64/chrome.exe`,
-    process.env.LOCALAPPDATA && `${process.env.LOCALAPPDATA}/ms-playwright/chromium-1227/chrome-win64/chrome.exe`,
-  ].find((p) => p && existsSync(p))
-}
-
-/** 在页面内量测：返回该页的五个观测项 */
-function measure() {
-  const doc = document.documentElement
-  const scrollers = [...document.querySelectorAll('.alpha-bar, .row--scroll')]
-  const inScroller = (el) => scrollers.some((s) => s.contains(el))
-
-  const overflowEls = []
-  for (const el of document.querySelectorAll('body *')) {
-    const r = el.getBoundingClientRect()
-    if (r.width <= 0) continue
-    if (r.right <= window.innerWidth + 1 && r.left >= -1) continue
-    if (inScroller(el)) continue
-    overflowEls.push(`${el.tagName}.${String(el.className).slice(0, 50)}@${Math.round(r.right)}`)
-  }
-
-  // 首块是否被吸顶栏裁切（.content 自带 padding-top，首块 top 必须不高于容器顶）
-  let clipped = false
-  const content = document.querySelector('.content, .learn-main')
-  if (content) {
-    const cb = content.getBoundingClientRect()
-    const first = content.firstElementChild?.getBoundingClientRect()
-    if (first && first.height > 0) clipped = first.top < cb.top - 0.5
-  }
-
-  // 横向滚动容器：滚到底后最后一个元素必须完整可见
-  const scrollerChecks = scrollers.map((s) => {
-    const before = s.scrollLeft
-    s.scrollLeft = s.scrollWidth
-    const last = s.lastElementChild?.getBoundingClientRect()
-    const sb = s.getBoundingClientRect()
-    const ok = !last || (last.right <= sb.right + 1 && last.left >= sb.left - 1)
-    s.scrollLeft = before
-    return { cls: String(s.className).slice(0, 40), scrollable: s.scrollWidth > s.clientWidth, lastVisibleAtEnd: ok }
-  })
-
-  return {
-    scrollWidth: doc.scrollWidth,
-    viewportWidth: window.innerWidth,
-    overflowCount: overflowEls.length,
-    overflowEls: overflowEls.slice(0, 6),
-    clipped,
-    scrollerChecks,
-  }
-}
 
 async function run() {
   const chromium = loadChromium()
@@ -195,6 +109,21 @@ async function run() {
         if (runtimeErrors.length > 0) bad.push(`运行时错误 ${runtimeErrors.length}：${runtimeErrors[0]}`)
         for (const s of m.scrollerChecks || []) {
           if (!s.lastVisibleAtEnd) bad.push(`滚动容器末端不可见：${s.cls}`)
+        }
+
+        const st = m.styles || {}
+        if (st.bodyFont && st.bodyFont < 16) bad.push(`正文字号 ${st.bodyFont}px < 16px`)
+        if (st.primaryBg && st.primaryToken && st.primaryBg !== st.primaryToken) {
+          bad.push(`主按钮背景 ${st.primaryBg} ≠ ${st.primaryToken}`)
+        }
+        if (st.primaryLargeH != null && st.primaryLargeH < 52) bad.push(`主按钮高度 ${st.primaryLargeH}px < 52px`)
+        if (st.primaryH != null && st.primaryH < 44) bad.push(`主按钮高度 ${st.primaryH}px < 44px`)
+        if (st.optH != null && st.optH < 62) bad.push(`选项高度 ${st.optH}px < 62px`)
+        if (st.minTap != null && st.minTap < 44) bad.push(`最小触控 ${st.minTap}px < 44px`)
+        if (st.tabbarH != null && Math.round(st.tabbarH) !== 64) bad.push(`底栏高度 ${st.tabbarH}px ≠ 64px`)
+        const expectedMax = device.w >= 900 ? '980px' : device.w >= 700 ? '760px' : null
+        if (expectedMax && st.contentMax && st.contentMax !== 'none' && st.contentMax !== expectedMax) {
+          bad.push(`内容列宽 ${st.contentMax} ≠ ${expectedMax}`)
         }
         if (bad.length) report.failures.push({ device: device.id, page: target.id, issues: bad })
       }

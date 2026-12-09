@@ -6,8 +6,8 @@
  * 本组件不写 scoped 样式（spec 14 §8.2 第 9 条：禁止重写组件层已有的类）。
  *
  * 四关（识别/词卡/朗读/拼写）共用，避免各写一套头部与底栏。
- * 按钮用 Nuxt UI 的 UButton（spec 14 §7「优先 Nuxt UI v4 组件」），
- * 尺寸/圆角由 vite.config.ts 的 ui 变体按原型对齐。
+ * 业务按钮统一用 `.btn`（D-117：UButton 不再承载业务按钮）；
+ * 尺寸/圆角来自 `components.css`，不再依赖 Nuxt 主题变体。
  */
 import { computed } from 'vue'
 import { useLearningSession } from '@/ui/composables/useLearningSession'
@@ -64,14 +64,14 @@ const session = useLearningSession()
 <template>
   <section class="screen">
     <header class="learnbar">
-      <UButton
-        color="neutral"
-        variant="ghost"
-        square
+      <button
+        class="iconbtn iconbtn--plain"
+        type="button"
         aria-label="退出学习"
-        icon="i-ph-x"
         @click="emit('exit')"
-      />
+      >
+        <UIcon name="i-ph-x" />
+      </button>
 
       <div class="learnbar__mid">
         <span class="learnbar__count">{{ countText }}</span>
@@ -82,15 +82,15 @@ const session = useLearningSession()
 
       <span class="chip chip--mint" title="当前关卡">{{ stage }}关</span>
 
-      <UButton
+      <button
         v-if="rightIcon"
-        color="neutral"
-        variant="ghost"
-        square
+        class="iconbtn iconbtn--plain"
+        type="button"
         :aria-label="rightLabel || '切换'"
-        :icon="rightIcon"
         @click="emit('right')"
-      />
+      >
+        <UIcon :name="rightIcon" />
+      </button>
     </header>
 
     <div class="learn-main">
@@ -117,30 +117,29 @@ const session = useLearningSession()
     </div>
 
     <footer class="learn-foot">
-      <UButton
+      <button
         v-if="canSkip"
-        color="neutral"
-        variant="ghost"
-        size="lg"
-        label="跳过"
+        class="btn btn--ghost"
+        type="button"
         aria-describedby="learn-skip-hint"
         @click="emit('skip')"
-      />
+      >
+        跳过
+      </button>
       <!-- 跳过会写错题本，这条后果必须在按钮上可被读屏关联（T-065 自解释） -->
       <span id="learn-skip-hint" class="sr-only">
         跳过会把这个词放进错题本，稍后可以重刷；不影响本次进度。
       </span>
-      <UButton
+      <button
         v-if="primaryLabel"
-        color="primary"
-        variant="solid"
-        size="lg"
-        block
-        :loading="primaryBusy"
-        :disabled="primaryDisabled"
-        :label="primaryLabel"
+        class="btn btn--primary btn--block"
+        :class="{ 'is-loading': primaryBusy }"
+        type="button"
+        :disabled="primaryDisabled || primaryBusy"
         @click="emit('primary')"
-      />
+      >
+        {{ primaryBusy ? '处理中…' : primaryLabel }}
+      </button>
     </footer>
   </section>
 </template>

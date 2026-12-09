@@ -16,6 +16,8 @@
     "check": "npm run check:layout && npm run typecheck && npm test",
     "check:visual": "node scripts/check-visual.mjs",
     "check:pages": "node scripts/check-pages.mjs",
+    "check:classes": "node scripts/check-classes.mjs",
+    "check:font-lg": "node scripts/check-font-lg.mjs",
     "check:pwa": "node scripts/check-pwa-shell.mjs"
   },
   "engines": {

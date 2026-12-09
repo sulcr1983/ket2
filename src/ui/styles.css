@@ -1,12 +1,9 @@
 @import 'tailwindcss';
 @import '@nuxt/ui';
 @import './tokens.css';
+@import './base.css';
 @import './components.css';
-@import './styles/layout-fixes.css';
-@import './styles/store.css';
-@import './styles/update.css';
-@import './styles/quick-links.css';
-@import './styles/library.css';
+@import './patterns.css';
 
 /* ============================================================
    Tailwind v4 主题桥接（spec 14 §7）
@@ -88,7 +85,7 @@
   --ui-color-neutral-900: var(--c-neutral-900);
   --ui-color-neutral-950: var(--c-neutral-950);
 
-  /* 高亮色：深色卡上的 CTA / 进度条（<UButton color="highlight">） */
+  /* 高亮色：深色卡上的 CTA / 进度条（.btn 高亮变体） */
   --ui-color-highlight-50: var(--c-mint-50);
   --ui-color-highlight-100: var(--c-mint-100);
   --ui-color-highlight-200: var(--c-mint-200);
@@ -109,49 +106,4 @@
 
   /* 圆角跟随项目令牌 */
   --ui-radius: var(--radius-ctl);
-}
-
-/* ============================================================
-   全局基础样式
-   禁止在此写死色值；一律引用 tokens.css 的语义令牌
-   ============================================================ */
-
-html,
-body,
-#app {
-  min-height: 100%;
-}
-
-body {
-  margin: 0;
-  background: var(--color-bg);
-  color: var(--color-text);
-  font-family: var(--font-sans);
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-  /* 手机端禁止整页横向滚动（spec 12 §3.1 硬约束） */
-  overflow-x: hidden;
-}
-
-/* 键盘焦点：全站统一焦点环（spec 14 §2.5 / §6） */
-:where(button, a, input, select, textarea, summary, [tabindex]):focus-visible {
-  outline: var(--focus-ring);
-  outline-offset: var(--focus-ring-offset);
-}
-
-/* 触控目标下限（spec 14 §6：≥44px） */
-:where(button, [role='button'], a[href]) {
-  touch-action: manipulation;
-}
-
-/* 尊重系统减少动效偏好（spec 14 §6） */
-@media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
-    scroll-behavior: auto !important;
-  }
 }

@@ -1,0 +1,97 @@
+/**
+ * 全局基础层（D-117）
+ *
+ * 只放 reset、字体继承、焦点、触控、滚动条、reduced-motion。
+ * 不写业务组件规则；组件在 components.css，页面布局模式在 patterns.css。
+ */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#app {
+  min-height: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--font-sans);
+  font-weight: var(--fw-regular);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  /* 手机端禁止整页横向滚动（spec 12 §3.1 硬约束） */
+  overflow-x: hidden;
+}
+
+/* 表单控件继承页面字体，避免原生外观泄漏（P1-9） */
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+/* details/summary 去掉原生三角，统一用组件层样式（P1-9） */
+summary {
+  list-style: none;
+  cursor: pointer;
+}
+
+summary::-webkit-details-marker {
+  display: none;
+}
+
+/* 键盘焦点：全站统一焦点环（spec 14 §2.5 / §6） */
+:where(button, a, input, select, textarea, summary, [tabindex]):focus-visible {
+  outline: var(--focus-ring);
+  outline-offset: var(--focus-ring-offset);
+}
+
+.hero :is(button, a):focus-visible,
+.card--primary :is(button, a):focus-visible {
+  outline: var(--focus-ring-on-dark);
+  outline-offset: var(--focus-ring-offset);
+}
+
+/* 触控目标下限（spec 14 §6：≥44px） */
+:where(button, [role='button'], a[href]) {
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* 滚动条统一：细、低对比；横向滚动容器可自行隐藏 */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-line-strong) transparent;
+}
+
+*::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+*::-webkit-scrollbar-thumb {
+  background: var(--color-line-strong);
+  border-radius: var(--radius-pill);
+}
+
+*::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+/* 尊重系统减少动效偏好（spec 14 §6） */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

@@ -278,27 +278,21 @@ onMounted(load)
 
 <template>
   <section class="screen">
-    <div class="hero hero--img hero--pack">
+    <div class="lightbar">
       <div class="topbar">
-        <button class="btn btn--secondary btn--sm" type="button" aria-label="返回词库商店" @click="back">
+        <button class="iconbtn iconbtn--plain" type="button" aria-label="返回词库商店" @click="back">
           <UIcon name="i-ph-caret-right" class="rotate-180" />
-          返回
         </button>
         <div class="topbar__title">内容包</div>
         <button
           v-if="detail"
-          class="iconbtn"
+          class="iconbtn iconbtn--plain"
           type="button"
           aria-label="卸载"
           @click="confirmUninstall = true"
         >
           <UIcon name="i-ph-trash" />
         </button>
-      </div>
-      <div class="hero__body">
-        <div class="hero__text">
-          <p class="hero__meta">下载后可离线学习 · 学习记录保存在本机</p>
-        </div>
       </div>
     </div>
 

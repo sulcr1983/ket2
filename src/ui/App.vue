@@ -10,6 +10,7 @@
 import { computed, onMounted, onUnmounted, ref, watch } from 'vue'
 import { RouterView, useRoute, useRouter } from 'vue-router'
 import AppTabbar from '@/ui/components/AppTabbar.vue'
+import SheetShell from '@/ui/components/SheetShell.vue'
 import UpdateNotice from '@/ui/components/UpdateNotice.vue'
 import { useApp } from '@/ui/composables/useApp'
 import { applyFontSize } from '@/ui/composables/useFontSize'
@@ -50,6 +51,49 @@ const activeName = computed(() => String(route.name ?? ''))
 /** 学习四关内不弹更新提示，避免答题/录音被打断（D-083）。 */
 const LEARNING_ROUTES = new Set(['quiz', 'card', 'read', 'spell'])
 const isLearningRoute = computed(() => LEARNING_ROUTES.has(activeName.value))
+
+/** rail 归属：学习四关与词库子页都归「背单词」 */
+const RAIL_WORDS_ROUTES = new Set([
+  'quiz',
+  'card',
+  'read',
+  'spell',
+  'packs',
+  'pack',
+  'parts',
+  'vocab',
+  'wrongbook',
+  'wordSettings',
+])
+const railActive = computed(() =>
+  RAIL_WORDS_ROUTES.has(activeName.value) ? 'words' : activeName.value,
+)
+
+/** 学习会话中离开需要确认；当前项不跳转（D-117 决策 4-B） */
+const railConfirmOpen = ref(false)
+const pendingRail = ref('')
+
+function railGo(name: string): void {
+  if (name === railActive.value) return
+  if (isLearningRoute.value) {
+    pendingRail.value = name
+    railConfirmOpen.value = true
+    return
+  }
+  router.push({ name })
+}
+
+function confirmRailGo(): void {
+  const name = pendingRail.value
+  pendingRail.value = ''
+  railConfirmOpen.value = false
+  if (name) router.push({ name })
+}
+
+function cancelRailGo(): void {
+  pendingRail.value = ''
+  railConfirmOpen.value = false
+}
 
 /**
  * 离线细条（spec 14 §3.10）：只在断网时显示一句说明，不做弹窗、不阻断已装内容。
@@ -166,14 +210,14 @@ onMounted(async () => {
 
 <template>
   <div class="app">
-    <nav class="rail" aria-label="主导航">
+    <nav class="rail" :class="{ 'rail--learning': isLearningRoute }" aria-label="主导航">
       <button
         v-for="item in RAIL_ITEMS"
         :key="item.name"
         class="rail__item"
-        :class="{ 'is-on': activeName === item.name }"
+        :class="{ 'is-on': railActive === item.name }"
         type="button"
-        @click="router.push({ name: item.name })"
+        @click="railGo(item.name)"
       >
         <UIcon :name="item.icon" />
         <span>{{ item.label }}</span>
@@ -192,4 +236,17 @@ onMounted(async () => {
     </div>
     <UpdateNotice />
   </div>
+
+  <SheetShell v-model:open="railConfirmOpen" title="退出本轮学习？">
+    <span class="card__title">退出本轮学习？</span>
+    <p class="meta">当前进度会保存，下次可以从断点继续。</p>
+    <div class="row">
+      <button class="btn btn--primary btn--sm grow" type="button" @click="confirmRailGo">
+        退出并前往
+      </button>
+      <button class="btn btn--secondary btn--sm" type="button" @click="cancelRailGo">
+        继续学习
+      </button>
+    </div>
+  </SheetShell>
 </template>

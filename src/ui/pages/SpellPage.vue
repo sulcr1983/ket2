@@ -325,19 +325,44 @@ onMounted(load)
 </script>
 
 <template>
-  <section class="screen">
-    <div v-if="session.loading.value" class="stack" role="status" aria-live="polite" aria-busy="true">
+  <LearnShell
+    v-if="session.loading.value"
+    :index="0"
+    :total="0"
+    stage="拼写"
+    :can-skip="false"
+    @exit="exit"
+  >
+    <div class="stack" role="status" aria-live="polite" aria-busy="true">
       <div v-for="i in 3" :key="i" class="skeleton" />
       <p class="meta">正在准备本轮单词…</p>
     </div>
+  </LearnShell>
 
-    <div v-else-if="session.error.value" class="empty">
+  <LearnShell
+    v-else-if="session.error.value"
+    :index="0"
+    :total="0"
+    stage="拼写"
+    :can-skip="false"
+    @exit="exit"
+  >
+    <div class="empty">
       <p class="empty__title">这一轮没能加载</p>
       <p class="meta">{{ session.error.value }}</p>
       <button class="btn btn--primary" type="button" @click="exit">返回</button>
     </div>
+  </LearnShell>
 
-    <div v-else-if="!session.total.value" class="empty">
+  <LearnShell
+    v-else-if="!session.total.value"
+    :index="0"
+    :total="0"
+    stage="拼写"
+    :can-skip="false"
+    @exit="exit"
+  >
+    <div class="empty">
       <img class="empty__art" src="/assets/generated/emptyshelf-96@2x.webp" alt="" />
       <p class="empty__title">{{ emptyCopy.title }}</p>
       <p class="meta">{{ emptyCopy.hint }}</p>
@@ -348,9 +373,10 @@ onMounted(load)
         返回
       </button>
     </div>
+  </LearnShell>
 
-    <LearnShell
-      v-else
+  <LearnShell
+    v-else
       :index="session.index.value + 1"
       :total="session.total.value"
       stage="拼写"
@@ -460,5 +486,4 @@ onMounted(load)
         </div>
       </section>
     </LearnShell>
-  </section>
 </template>

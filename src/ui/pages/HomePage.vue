@@ -20,7 +20,6 @@ import { evaluateResume, type ResumeEvaluation } from '@/services/learning/resum
 import { remainingNewQuota, buildReviewSessionPlan } from '@/services/learning/queue'
 import { getLearningSettings } from '@/services/settings'
 import { installPoolFromUrl, DEFAULT_POOL_MANIFEST } from '@/services/content/install'
-import QuickLinkCard from '@/ui/components/QuickLinkCard.vue'
 
 const router = useRouter()
 const app = useApp()
@@ -112,7 +111,7 @@ function goLearning() {
 </script>
 
 <template>
-  <section class="screen screen--page">
+  <section class="screen">
     <div class="hero hero--img hero--home">
       <div class="topbar topbar--brand">
         <img class="brand__logo" src="/assets/generated/logo@2x.webp" alt="" />
@@ -239,31 +238,31 @@ function goLearning() {
 
       <div class="col-b" data-reveal style="--i: 1">
         <p class="section-title">词库</p>
-        <button class="card card--row card--current" type="button" @click="router.push({ name: 'packs' })">
-          <span class="tileicon tileicon--sky"><UIcon name="i-ph-package" /></span>
-          <span class="grow">
-            <span class="entry__name">词库商店</span>
-            <span class="entry__sub">换一个词库学</span>
-          </span>
-          <UIcon name="i-ph-caret-right" />
-        </button>
-        <div class="quick-grid">
-          <QuickLinkCard
-            image="/assets/generated/vocab-64@2x.webp"
-            icon="i-ph-book-open"
-            title="词汇表"
-            :meta="metaLine"
-            tone="sky"
-            @click="router.push({ name: 'vocab' })"
-          />
-          <QuickLinkCard
-            image="/assets/generated/wrongbook-64@2x.webp"
-            icon="i-ph-warning-circle"
-            title="错题本"
-            meta="把错的捡回来"
-            tone="violet"
-            @click="router.push({ name: 'wrongbook' })"
-          />
+        <div class="card list list--compact">
+          <button class="list__item" type="button" @click="router.push({ name: 'packs' })">
+            <span class="tileicon tileicon--sky"><UIcon name="i-ph-package" /></span>
+            <span class="grow">
+              <span class="entry__name">词库商店</span>
+              <span class="entry__sub">换一个词库学</span>
+            </span>
+            <UIcon name="i-ph-caret-right" />
+          </button>
+          <button class="list__item" type="button" @click="router.push({ name: 'vocab' })">
+            <span class="tileicon tileicon--violet"><UIcon name="i-ph-book-open" /></span>
+            <span class="grow">
+              <span class="entry__name">词汇表</span>
+              <span class="entry__sub">{{ metaLine || '查看已学单词' }}</span>
+            </span>
+            <UIcon name="i-ph-caret-right" />
+          </button>
+          <button class="list__item" type="button" @click="router.push({ name: 'wrongbook' })">
+            <span class="tileicon tileicon--amber"><UIcon name="i-ph-warning-circle" /></span>
+            <span class="grow">
+              <span class="entry__name">错题本</span>
+              <span class="entry__sub">把错的捡回来</span>
+            </span>
+            <UIcon name="i-ph-caret-right" />
+          </button>
         </div>
 
         <section v-if="pet?.enabled" class="card card--row pet-card" aria-label="宠物">

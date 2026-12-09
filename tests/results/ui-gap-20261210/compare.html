@@ -1,0 +1,247 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<title>生产 vs 原型（412）</title>
+<style>
+  :root { color-scheme: light; }
+  body { margin: 0; padding: 24px; background: #f3f6f4; font: 14px/1.5 system-ui, sans-serif; color: #14251f; }
+  h1 { font-size: 20px; margin: 0 0 4px; }
+  .meta { margin: 0 0 20px; color: #5b6f66; }
+  .row { margin: 0 0 28px; }
+  .label { font-weight: 700; margin: 0 0 8px; }
+  .pair { display: flex; gap: 20px; align-items: flex-start; }
+  figure { margin: 0; background: #fff; border: 1px solid #d8e2dc; border-radius: 12px; overflow: hidden; }
+  figcaption { padding: 8px 12px; font-size: 12px; color: #5b6f66; border-bottom: 1px solid #e6ece8; }
+  img { display: block; width: 412px; height: auto; }
+</style>
+</head>
+<body>
+  <h1>生产 vs 原型（412）</h1>
+  <p class="meta">左：0.1.5 生产页面（真实夹具）；右：delivery/ai-20261207 原型 phone 档。差异以并排图为准。</p>
+
+  <section class="row">
+    <div class="label">1. home</div>
+    <div class="pair">
+      <figure>
+        <figcaption>生产 412×915</figcaption>
+        <img src="screenshots/412/home.png" alt="home 生产" />
+      </figure>
+      <figure>
+        <figcaption>原型 phone</figcaption>
+        <img src="../../../delivery/ai-20261207/shots/phone-home.png" alt="home 原型" />
+      </figure>
+    </div>
+  </section>
+
+  <section class="row">
+    <div class="label">2. words</div>
+    <div class="pair">
+      <figure>
+        <figcaption>生产 412×915</figcaption>
+        <img src="screenshots/412/words.png" alt="words 生产" />
+      </figure>
+      <figure>
+        <figcaption>原型 phone</figcaption>
+        <img src="../../../delivery/ai-20261207/shots/phone-words.png" alt="words 原型" />
+      </figure>
+    </div>
+  </section>
+
+  <section class="row">
+    <div class="label">3. packs</div>
+    <div class="pair">
+      <figure>
+        <figcaption>生产 412×915</figcaption>
+        <img src="screenshots/412/packs.png" alt="packs 生产" />
+      </figure>
+      <figure>
+        <figcaption>原型 phone</figcaption>
+        <img src="../../../delivery/ai-20261207/shots/phone-packs.png" alt="packs 原型" />
+      </figure>
+    </div>
+  </section>
+
+  <section class="row">
+    <div class="label">4. pack</div>
+    <div class="pair">
+      <figure>
+        <figcaption>生产 412×915</figcaption>
+        <img src="screenshots/412/pack.png" alt="pack 生产" />
+      </figure>
+      <figure>
+        <figcaption>原型 phone</figcaption>
+        <img src="../../../delivery/ai-20261207/shots/phone-pack.png" alt="pack 原型" />
+      </figure>
+    </div>
+  </section>
+
+  <section class="row">
+    <div class="label">5. parts</div>
+    <div class="pair">
+      <figure>
+        <figcaption>生产 412×915</figcaption>
+        <img src="screenshots/412/parts.png" alt="parts 生产" />
+      </figure>
+      <figure>
+        <figcaption>原型 phone</figcaption>
+        <img src="../../../delivery/ai-20261207/shots/phone-parts.png" alt="parts 原型" />
+      </figure>
+    </div>
+  </section>
+
+  <section class="row">
+    <div class="label">6. quiz</div>
+    <div class="pair">
+      <figure>
+        <figcaption>生产 412×915</figcaption>
+        <img src="screenshots/412/quiz.png" alt="quiz 生产" />
+      </figure>
+      <figure>
+        <figcaption>原型 phone</figcaption>
+        <img src="../../../delivery/ai-20261207/shots/phone-quiz.png" alt="quiz 原型" />
+      </figure>
+    </div>
+  </section>
+
+  <section class="row">
+    <div class="label">7. card</div>
+    <div class="pair">
+      <figure>
+        <figcaption>生产 412×915</figcaption>
+        <img src="screenshots/412/card.png" alt="card 生产" />
+      </figure>
+      <figure>
+        <figcaption>原型 phone</figcaption>
+        <img src="../../../delivery/ai-20261207/shots/phone-card.png" alt="card 原型" />
+      </figure>
+    </div>
+  </section>
+
+  <section class="row">
+    <div class="label">8. read</div>
+    <div class="pair">
+      <figure>
+        <figcaption>生产 412×915</figcaption>
+        <img src="screenshots/412/read.png" alt="read 生产" />
+      </figure>
+      <figure>
+        <figcaption>原型 phone</figcaption>
+        <img src="../../../delivery/ai-20261207/shots/phone-speak.png" alt="speak 原型" />
+      </figure>
+    </div>
+  </section>
+
+  <section class="row">
+    <div class="label">9. spell</div>
+    <div class="pair">
+      <figure>
+        <figcaption>生产 412×915</figcaption>
+        <img src="screenshots/412/spell.png" alt="spell 生产" />
+      </figure>
+      <figure>
+        <figcaption>原型 phone</figcaption>
+        <img src="../../../delivery/ai-20261207/shots/phone-spell.png" alt="spell 原型" />
+      </figure>
+    </div>
+  </section>
+
+  <section class="row">
+    <div class="label">10. result</div>
+    <div class="pair">
+      <figure>
+        <figcaption>生产 412×915</figcaption>
+        <img src="screenshots/412/result.png" alt="result 生产" />
+      </figure>
+      <figure>
+        <figcaption>原型 phone</figcaption>
+        <img src="../../../delivery/ai-20261207/shots/phone-result.png" alt="result 原型" />
+      </figure>
+    </div>
+  </section>
+
+  <section class="row">
+    <div class="label">11. stats</div>
+    <div class="pair">
+      <figure>
+        <figcaption>生产 412×915</figcaption>
+        <img src="screenshots/412/stats.png" alt="stats 生产" />
+      </figure>
+      <figure>
+        <figcaption>原型 phone</figcaption>
+        <img src="../../../delivery/ai-20261207/shots/phone-stats.png" alt="stats 原型" />
+      </figure>
+    </div>
+  </section>
+
+  <section class="row">
+    <div class="label">12. me</div>
+    <div class="pair">
+      <figure>
+        <figcaption>生产 412×915</figcaption>
+        <img src="screenshots/412/me.png" alt="me 生产" />
+      </figure>
+      <figure>
+        <figcaption>原型 phone</figcaption>
+        <img src="../../../delivery/ai-20261207/shots/phone-me.png" alt="me 原型" />
+      </figure>
+    </div>
+  </section>
+
+  <section class="row">
+    <div class="label">13. vocab</div>
+    <div class="pair">
+      <figure>
+        <figcaption>生产 412×915</figcaption>
+        <img src="screenshots/412/vocab.png" alt="vocab 生产" />
+      </figure>
+      <figure>
+        <figcaption>原型 phone</figcaption>
+        <img src="../../../delivery/ai-20261207/shots/phone-vocab.png" alt="vocab 原型" />
+      </figure>
+    </div>
+  </section>
+
+  <section class="row">
+    <div class="label">14. wrongbook</div>
+    <div class="pair">
+      <figure>
+        <figcaption>生产 412×915</figcaption>
+        <img src="screenshots/412/wrongbook.png" alt="wrongbook 生产" />
+      </figure>
+      <figure>
+        <figcaption>原型 phone</figcaption>
+        <img src="../../../delivery/ai-20261207/shots/phone-wrong.png" alt="wrong 原型" />
+      </figure>
+    </div>
+  </section>
+
+  <section class="row">
+    <div class="label">15. word-settings</div>
+    <div class="pair">
+      <figure>
+        <figcaption>生产 412×915</figcaption>
+        <img src="screenshots/412/word-settings.png" alt="word-settings 生产" />
+      </figure>
+      <figure>
+        <figcaption>原型 phone</figcaption>
+        <img src="../../../delivery/ai-20261207/shots/phone-word-settings.png" alt="word-settings 原型" />
+      </figure>
+    </div>
+  </section>
+
+  <section class="row">
+    <div class="label">16. xunfei</div>
+    <div class="pair">
+      <figure>
+        <figcaption>生产 412×915</figcaption>
+        <img src="screenshots/412/xunfei.png" alt="xunfei 生产" />
+      </figure>
+      <figure>
+        <figcaption>原型 phone</figcaption>
+        <img src="../../../delivery/ai-20261207/shots/phone-xunfei.png" alt="xunfei 原型" />
+      </figure>
+    </div>
+  </section>
+</body>
+</html>

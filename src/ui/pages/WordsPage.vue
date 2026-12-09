@@ -247,7 +247,7 @@ onMounted(load)
 </script>
 
 <template>
-  <section class="screen screen--page">
+  <section class="screen">
     <div class="hero hero--img hero--words">
       <div class="topbar">
         <div class="topbar__title">
@@ -323,7 +323,22 @@ onMounted(load)
             <template v-if="currentPart">· {{ currentPart.name }}进度 {{ currentPartPct }}%</template>
             <span class="sr-only">额度是每天最多学几个新词，可以在背词设置里改。</span>
           </p>
-          <p class="meta">本次关卡</p>
+          <button class="btn btn--primary btn--block" type="button" @click="startPrimary">
+            {{ primaryLabel }}
+          </button>
+        </section>
+
+        <section class="card card--tint stack stack--sm">
+          <div class="row row--between">
+            <span class="card__title">本次关卡</span>
+            <button
+              class="link"
+              type="button"
+              @click="router.push({ name: 'wordSettings' })"
+            >
+              调整
+            </button>
+          </div>
           <div class="row row--wrap">
             <button
               v-for="gate in GATES"
@@ -341,9 +356,6 @@ onMounted(load)
             </button>
           </div>
           <p class="meta">识别关必开；关闭的关卡本次不出现。</p>
-          <button class="btn btn--primary btn--block" type="button" @click="startPrimary">
-            {{ primaryLabel }}
-          </button>
         </section>
 
         <button

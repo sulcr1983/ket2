@@ -105,7 +105,7 @@ onMounted(load)
 </script>
 
 <template>
-  <section class="screen screen--page">
+  <section class="screen">
     <div class="lightbar">
       <div class="topbar">
         <button class="iconbtn iconbtn--plain" type="button" aria-label="返回" @click="back">

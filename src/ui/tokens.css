@@ -145,7 +145,7 @@
   --fw-bold: 700;
 
   /* ---------- 字号（标准档；大字体档在下方覆盖） ---------- */
-  --fs-caption: 11px;
+  --fs-tab: 12px;
   --fs-meta: 13px;
   --fs-body: 16px;
   --fs-strong: 17px;
@@ -164,6 +164,11 @@
   --space-5: 20px;
   --space-6: 24px;
   --page-pad: 20px;
+  /* 吸顶栏与首个内容块之间的固定间距 */
+  --sticky-gap: 16px;
+  /* 内容列宽度：平板竖屏 / 横屏与桌面 */
+  --content-max: 760px;
+  --content-max-wide: 980px;
 
   --radius-ctl: 14px;
   --radius-row: 16px;
@@ -182,7 +187,7 @@
   --tap-btn: 52px;
   --tap-opt: 62px;
   --topbar-h: 52px;
-  --tabbar-h: 56px;
+  --tabbar-h: 64px;
   --rail-w: 88px;
   --icon-btn: 44px;
 
@@ -229,7 +234,6 @@
 
 /* ---------- 大字体档 ---------- */
 body.font-lg {
-  --fs-caption: 13px;
   --fs-meta: 15px;
   --fs-body: 19px;
   --fs-strong: 20px;
