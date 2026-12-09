@@ -2,7 +2,7 @@
 
 > **地位**：MVP-1 的唯一执行任务板；不是产品/契约真源。任务范围、验收以 BLUEPRINT、PRODUCT、DECISIONS、docs/spec 为准。
 >
-> **当前**：2026-12-09；生产测试 **233/233**（58 文件，`npm run check` 实测）；**T-014～T-018、T-062～T-065 已完成，MVP-1 浏览器验收通过**（`tests/results/mvp1-acceptance-2026-12-08.json`）；**0.1.1 已发布**（deployment `8fac7c93`，`index-CzNz_KzM.js`，生产冒烟 9/9）；T-106 自动化审计完成，真机项 BLOCKED（见 T-106 / `docs/spec/10` §10）。状态对齐依据 D-092。
+> **当前**：2026-12-09；生产测试 **233/233**（58 文件，`npm run check` 实测）；**T-014～T-018、T-062～T-065 已完成，MVP-1 浏览器验收通过**（`tests/results/mvp1-acceptance-2026-12-08.json`）；**0.1.1 已发布**（deployment `8fac7c93`，`index-CzNz_KzM.js`，生产冒烟 9/9）；T-107 开源方案优先机制完成（D-098）；T-106 自动化审计完成，真机项 BLOCKED（见 T-106 / `docs/spec/10` §10）。状态对齐依据 D-092。
 
 ---
 
@@ -68,7 +68,7 @@
 
 | 状态 | 数量 | 任务 |
 |---|---:|---|
-| 已完成 | 65 | T-001～T-065（含 T-018、T-058～T-065） |
+| 已完成 | 66 | T-001～T-065（含 T-018、T-058～T-065）、T-107 |
 | 待办 | 0 | — |
 | 阻塞 | 1 | T-106（真机待执行） |
 | 末位验收 | 0 | — |
@@ -346,6 +346,22 @@
   - 验收：四关按配置/顺序；跳过无确认；拼写错误反馈；朗读降级明示；四关可走到结果页；`npm run check` + 浏览器证据。
   - 证据：`npm run check` 46 文件 / 170 项全过（2026-12-08）；`NODE_OPTIONS= npm run build` 通过；浏览器实跑 @ localhost:5199 全链路通过（结果页完成 1 / 正确率 100% / 跳过 10 / 用时 13 秒；奖励页能量 +12、宠物能量 12、连签 1 天）。
   - 未验证（转 T-018 跟踪）：真机麦克风 / 讯飞真实录音链路（D-067 §3 已知未验证项）。
+
+- [x] **T-107 开源方案优先研究机制（D-098）** — DONE 2026-12-09
+  - 依赖：无。
+  - 依据：D-098；AGENTS §一.2；ENGINEERING §1.1。
+  - 交付：
+    - [x] `AGENTS.md` §一.2 改为可执行原则：A→B→C→D 复用顺序、复杂功能五项结论、简单低风险任务豁免、联网核实诚实要求。
+    - [x] `ENGINEERING.md` 新增 §1.1「技术选型与开源复用」：触发条件、检索顺序、8 项评估表、四级复用表、调研记录分级、边界。
+    - [x] `DECISIONS.md` 追加 D-098，同步头部日期/总数；`README.md` 决策范围与 `ENGINEERING.md` 头部决策索引同步。
+    - [x] `TASKS.md` 登记 T-107，更新顶部当前状态与状态总览。
+  - 验收：五个文件口径一致；不新增文件、检查器或依赖；不改变产品范围、架构分层与 D-080 冻结状态。
+  - 证据（2026-12-09 实测）：
+    - `npm run check:layout` → `layout check: OK`（1464 paths；仅 `auto-imports.d.ts` / `components.d.ts` 两条已忽略生成物 WARN）。
+    - `npm run check` → `58 passed (58)` / `233 passed (233)`，layout + typecheck + test 全过。
+    - `git status --short` 仅 5 个 `M` 文件（AGENTS/ENGINEERING/DECISIONS/TASKS/README）；无新增文件；`package.json` 未改，无新增依赖或检查器。
+    - 2026-12-09 复测：`registry.npmjs.org` API 200（`vue@3.5.47`）、`api.github.com` 200（`vuejs/core`，`pushed_at` 2026-12-09T03:49:33Z）；`npmjs.com` 网页仍被 Cloudflare 安全验证拦截，§1.1 已补充 registry API/CLI 与 GitHub API 的核对方式。
+    - 2026-12-09 接口实测：`npm view vue version license repository.url time.modified` 成功（3.5.47 / MIT / 2026-12-04）；GitHub `releases/latest` 200（v3.5.47）、`commits?per_page=1` 200。
 
 ## 3. MVP-1 待办（按执行顺序）
 
