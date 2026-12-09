@@ -4,6 +4,7 @@ import { localDayKey } from '@/kernel/day'
 import { closeDatabase, deleteDatabase, getAll, get, openDatabase, put } from '@/platform/idb'
 import {
   BackupVersionError,
+  assertBackupDocument,
   backupFileName,
   exportBackup,
   importBackup,
@@ -188,5 +189,56 @@ describe('backup export/import', () => {
     expect(() => parseBackupJson(JSON.stringify({ ...document, version: 2 }))).toThrow(
       BackupVersionError,
     )
+  })
+
+  it('rejects malformed records before writing a snapshot', async () => {
+    const document = await exportBackup(db, 5000)
+    const cases: Array<[string, BackupDocument]> = [
+      ['cards key', { ...structuredClone(document), cards: [{ ...document.cards[0], key: '' }] }],
+      [
+        'reviews opId',
+        { ...structuredClone(document), reviews: [{ ...document.reviews[0], opId: '' }] },
+      ],
+      [
+        'events ts',
+        { ...structuredClone(document), events: [{ ...document.events[0], ts: 'bad' }] },
+      ],
+      ['settings k', { ...structuredClone(document), settings: [{ wordPerDay: 1 }] }],
+      [
+        'wordDay learned',
+        { ...structuredClone(document), wordDay: [{ k: 'wordDay:x', learned: -1 }] },
+      ],
+      [
+        'partProgress k',
+        { ...structuredClone(document), partProgress: [{ packId: 'x', parts: {} }] },
+      ],
+    ]
+
+    for (const [label, bad] of cases) {
+      await expect(importBackup(db, bad, { now: 6000 }), label).rejects.toThrow(
+        /invalid backup record/,
+      )
+      expect(() => parseBackupJson(JSON.stringify(bad)), label).toThrow(/invalid backup record/)
+    }
+    expect(await get(db, 'backups', 'preImport')).toBeUndefined()
+  })
+
+  it('accepts minimal legacy records and extra fields', () => {
+    const document: BackupDocument = {
+      format: 'xiaos3-backup',
+      version: 1,
+      exportedAt: 1,
+      meta: {},
+      cards: [{ key: 'w:p:e_1', futureField: 1 }],
+      reviews: [{ opId: 'op_1', cardKey: 'w:p:e_1', ts: 1 }],
+      events: [{ opId: 'op_2', ts: 2, module: 'words' }],
+      settings: [{ k: 'learning' }],
+      wordDay: [{ k: 'wordDay:p:2026-12-09' }],
+      partProgress: [{ k: 'partProgress:p' }],
+      pet: null,
+    }
+
+    expect(() => assertBackupDocument(document)).not.toThrow()
+    expect(parseBackupJson(JSON.stringify(document))).toEqual(document)
   })
 })

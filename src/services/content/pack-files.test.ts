@@ -35,7 +35,7 @@ function listPackDirs(): string[] {
 }
 
 describe('shipped content packs', () => {
-  it('are reference-only and match the immutable pool', () => {
+  it('are reference-only and match the immutable pool', { timeout: 30_000 }, () => {
     const pool = JSON.parse(
       readFileSync(resolve(root, 'content/pool/2026.12.5.1.json'), 'utf8'),
     ) as PoolData

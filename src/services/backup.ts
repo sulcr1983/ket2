@@ -50,6 +50,151 @@ function isStringArray(value: unknown): value is RecordValue[] {
   return Array.isArray(value) && value.every(isObject)
 }
 
+type BackupSection = 'cards' | 'reviews' | 'events' | 'settings' | 'wordDay' | 'partProgress'
+
+const BACKUP_SECTIONS: readonly BackupSection[] = [
+  'cards',
+  'reviews',
+  'events',
+  'settings',
+  'wordDay',
+  'partProgress',
+]
+
+function isNonEmptyString(value: unknown): value is string {
+  return typeof value === 'string' && value.trim().length > 0
+}
+
+function isFiniteNumber(value: unknown): value is number {
+  return typeof value === 'number' && Number.isFinite(value)
+}
+
+function isDateLike(value: unknown): boolean {
+  if (value instanceof Date) return !Number.isNaN(value.getTime())
+  return isNonEmptyString(value) || isFiniteNumber(value)
+}
+
+function assertRecordField(
+  section: BackupSection,
+  index: number,
+  record: RecordValue,
+  field: string,
+  check: (value: unknown) => boolean,
+  expected: string,
+  required = false,
+): void {
+  const value = record[field]
+  if (value === undefined || value === null) {
+    if (required) {
+      throw new Error(`invalid backup record: ${section}[${index}].${field} (${expected})`)
+    }
+    return
+  }
+  if (!check(value)) {
+    throw new Error(`invalid backup record: ${section}[${index}].${field} (${expected})`)
+  }
+}
+
+const SECTION_VALIDATORS: Record<
+  BackupSection,
+  (record: RecordValue, index: number) => void
+> = {
+  cards: (record, index) => {
+    assertRecordField('cards', index, record, 'key', isNonEmptyString, 'non-empty string', true)
+    for (const field of ['packId', 'eid']) {
+      assertRecordField('cards', index, record, field, isNonEmptyString, 'non-empty string')
+    }
+    for (const field of [
+      'updatedAt',
+      'createdAt',
+      'seen',
+      'state',
+      'stability',
+      'difficulty',
+      'elapsed_days',
+      'scheduled_days',
+      'reps',
+      'lapses',
+      'learning_steps',
+      'wrongCount',
+      'wrongUpdatedAt',
+      'favUpdatedAt',
+    ]) {
+      assertRecordField('cards', index, record, field, isFiniteNumber, 'finite number')
+    }
+    for (const field of ['due', 'last_review']) {
+      assertRecordField('cards', index, record, field, isDateLike, 'date string or timestamp')
+    }
+    for (const field of ['wrong', 'fav', 'archived', 'legacy']) {
+      assertRecordField('cards', index, record, field, (value) => typeof value === 'boolean', 'boolean')
+    }
+    assertRecordField(
+      'cards',
+      index,
+      record,
+      'task',
+      (value) => value === null || isNonEmptyString(value),
+      'non-empty string or null',
+    )
+  },
+  reviews: (record, index) => {
+    assertRecordField('reviews', index, record, 'opId', isNonEmptyString, 'non-empty string', true)
+    assertRecordField('reviews', index, record, 'cardKey', isNonEmptyString, 'non-empty string', true)
+    assertRecordField('reviews', index, record, 'ts', isFiniteNumber, 'finite number', true)
+    for (const field of [
+      'module',
+      'rating',
+      'deviceId',
+      'poolVer',
+      'fsrsVersion',
+      'baseRef',
+      'mode',
+    ]) {
+      assertRecordField('reviews', index, record, field, isNonEmptyString, 'non-empty string')
+    }
+    for (const field of ['nextState', 'snapshot']) {
+      assertRecordField('reviews', index, record, field, isObject, 'object')
+    }
+  },
+  events: (record, index) => {
+    assertRecordField('events', index, record, 'opId', isNonEmptyString, 'non-empty string', true)
+    assertRecordField('events', index, record, 'ts', isFiniteNumber, 'finite number', true)
+    assertRecordField('events', index, record, 'module', isNonEmptyString, 'non-empty string', true)
+    for (const field of ['type', 'deviceId']) {
+      assertRecordField('events', index, record, field, isNonEmptyString, 'non-empty string')
+    }
+    assertRecordField('events', index, record, 'payload', isObject, 'object')
+  },
+  settings: (record, index) => {
+    assertRecordField('settings', index, record, 'k', isNonEmptyString, 'non-empty string', true)
+  },
+  wordDay: (record, index) => {
+    assertRecordField('wordDay', index, record, 'k', isNonEmptyString, 'non-empty string', true)
+    assertRecordField(
+      'wordDay',
+      index,
+      record,
+      'learned',
+      (value) => isFiniteNumber(value) && value >= 0,
+      'non-negative finite number',
+    )
+    assertRecordField('wordDay', index, record, 'updatedAt', isFiniteNumber, 'finite number')
+  },
+  partProgress: (record, index) => {
+    assertRecordField(
+      'partProgress',
+      index,
+      record,
+      'k',
+      isNonEmptyString,
+      'non-empty string',
+      true,
+    )
+    assertRecordField('partProgress', index, record, 'packId', isNonEmptyString, 'non-empty string')
+    assertRecordField('partProgress', index, record, 'parts', isObject, 'object')
+  },
+}
+
 export function assertBackupDocument(value: unknown): asserts value is BackupDocument {
   if (!isObject(value) || value.format !== BACKUP_FORMAT) {
     throw new Error('unsupported backup format')
@@ -57,8 +202,10 @@ export function assertBackupDocument(value: unknown): asserts value is BackupDoc
   const version = Number(value.version)
   if (!Number.isInteger(version) || version < 1) throw new Error('invalid backup version')
   if (version > BACKUP_VERSION) throw new BackupVersionError('backup schema is newer than app')
-  for (const key of ['cards', 'reviews', 'events', 'settings', 'wordDay', 'partProgress']) {
-    if (!isStringArray(value[key])) throw new Error(`invalid backup section: ${key}`)
+  for (const section of BACKUP_SECTIONS) {
+    const records = value[section]
+    if (!isStringArray(records)) throw new Error(`invalid backup section: ${section}`)
+    records.forEach((record, index) => SECTION_VALIDATORS[section](record, index))
   }
   if (value.pet !== null && !isObject(value.pet)) throw new Error('invalid backup section: pet')
 }
