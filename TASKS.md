@@ -2,7 +2,7 @@
 
 > **地位**：MVP-1 的唯一执行任务板；不是产品/契约真源。任务范围、验收以 BLUEPRINT、PRODUCT、DECISIONS、docs/spec 为准。
 >
-> **当前**：2026-12-09；生产测试 **240/240**（59 文件，`npm run check` 实测）；**T-014～T-018、T-062～T-065 已完成，MVP-1 浏览器验收通过**（`tests/results/mvp1-acceptance-2026-12-08.json`）；**0.1.2 已发布**（deployment `7d84ffb9`，`index-72HznvDS.js`，生产冒烟 24/24）；T-107 开源方案优先机制完成（D-098）；T-108～T-110 完成（备份校验/测试稳定性/调研前置）；**T-111～T-113 前端差距修复三批已完成**（P0×3、hero/触控/续练/未安装详情、D-100 商店元数据、词汇/错题详情、下载取消/共享模块，`delivery/frontend-audit-20261209/`）；T-106 自动化审计完成，真机项 BLOCKED（见 T-106 / `docs/spec/10` §10）。状态对齐依据 D-092。
+> **当前**：2026-12-09；生产测试 **241/241**（59 文件，`npm run check` 实测）；**T-014～T-018、T-062～T-065 已完成，MVP-1 浏览器验收通过**（`tests/results/mvp1-acceptance-2026-12-08.json`）；**0.1.3 已发布**（deployment `21a2d196`，`index-Bppy1sZo.js`，生产冒烟 29/29）；T-107 开源方案优先机制完成（D-098）；T-108～T-110 完成（备份校验/测试稳定性/调研前置）；**T-111～T-114 前端差距修复与真机反馈修复已完成**（P0×3、hero/触控/续练/未安装详情、D-100 商店元数据、词汇/错题详情、下载取消/共享模块，`delivery/frontend-audit-20261209/`）；T-106 自动化审计完成，真机项 BLOCKED（见 T-106 / `docs/spec/10` §10）。状态对齐依据 D-092。
 
 ---
 
@@ -68,7 +68,7 @@
 
 | 状态 | 数量 | 任务 |
 |---|---:|---|
-| 已完成 | 72 | T-001～T-065（含 T-018、T-058～T-065）、T-107～T-113 |
+| 已完成 | 73 | T-001～T-065（含 T-018、T-058～T-065）、T-107～T-114 |
 | 待办 | 0 | — |
 | 阻塞 | 1 | T-106（真机待执行） |
 | 末位验收 | 0 | — |
@@ -78,7 +78,7 @@
 
 **时间盒**：D-064 目标 2026-12-20 全量 MVP-1（目标非承诺；未达只调日期不砍功能，改期需用户确认）。
 
-**状态口径**（D-092）：完成数与测试数以实测为准；`npm run check` 当前 **59 文件 / 240 项全过**。
+**状态口径**（D-092）：完成数与测试数以实测为准；`npm run check` 当前 **59 文件 / 241 项全过**。
 
 ---
 
@@ -618,6 +618,19 @@
   - 证据：`delivery/frontend-audit-20261209/修复记录-第二批.md`；`screenshots/after-phase2/`（含 `phone-vocab-alpha-b.png`、`phone-vocab-inline-fav.png`）。
   - 未做：CSS 全量分层/去重、PageScaffold/Hero 组件抽取、错题 events 历史。
 
+- [x] **T-114 真机反馈修复：V2 商店分组、下载复用与四关体验** — DONE 2026-12-09
+  - 依据：用户真机反馈；D-101/D-102；spec 12 §4.3/§4.7–4.10。
+  - 交付物：
+    - [x] 商店按 V2 五大类分组（剑桥/教材/国内考试/出国考试/启蒙），组内折叠、默认 4 张；catalog schema 3（83/83 group/sub）
+    - [x] 下载复用同 SHA 词池（不再重复 3.5MB/24k 写入）；串行队列，多包排队状态
+    - [x] 内容包 hero + 文字“返回”/底部“返回词库商店”
+    - [x] 识别关 1 词小队列也保证 4 选项；醒目“听发音”；右上“识别关”
+    - [x] 词卡图片 contain 完整展示；主释义/单例句/搭配/场景紧凑，更多义项折叠
+    - [x] 拼写只保留目标词字母（不再加干扰字母）；答对轻“叮”声后下一词
+  - 验收：`npm run check` 59 文件 / 241 项全过；构建通过；本地/生产冒烟均 **29/29**；生产无 console/HTTP 错误。
+  - 证据：`tests/results/release-0.1.3-20261209-1801/`（release/smoke/summary/三档截图）；生产 `https://ket2.pages.dev` 指纹 `assets/index-Bppy1sZo.js`。
+  - 未做：真机 iPhone/iPad/Android、真实讯飞录音（用户执行）。
+
 ---
 
 ## 5. 后置任务
@@ -629,6 +642,7 @@
     - [x] 用户明确授权（2026-12-09「你完成部署和冒烟修复」）
     - [x] Cloudflare Pages 正式部署 0.1.1（deployment `8fac7c93`）
     - [x] Cloudflare Pages 正式部署 0.1.2（deployment `7d84ffb9-2caa-462c-bf8a-d6fdc32254f5`，2026-12-09）
+    - [x] Cloudflare Pages 正式部署 0.1.3（deployment `21a2d196-b8aa-4ee3-a2f3-c0f0e8cc25e6`，2026-12-09）
     - [ ] Worker/R2 部署（L7/S5，未开工；不创建空部署）
   - 验收：不创建空部署；未授权不部署；发布检查通过。
   - 证据（2026-12-09）：
@@ -636,7 +650,8 @@
     - 冒烟 9/9：首页 / 首启装池 24,079 / 装包 / 10 条路由 / 四关到结果页 / 三档 0 溢出 / 音频+图+manifest 200 / SW `controller=true` / 0 console error。
     - 证据目录 `tests/results/release-0.1.1-20261209-1221/`（all-tests、summary、release、smoke、三档截图）。
     - **0.1.2 发布证据**：`tests/results/release-0.1.2-20261209-1731/`（all-tests、summary、release、smoke、三档截图）；生产指纹 `assets/index-72HznvDS.js` 与本地一致；生产冒烟 24/24（首启/装包/四关/结果奖励/17 路由三档/静态资源/PWA/0 console/0 HTTP≥400）。
-    - 0.1.2 回滚目标 `8fac7c93-32c3-4215-bc95-7628abec5d06`（`index-CzNz_KzM.js`）；回滚命令见 spec 11 §4.8 D。
+    - **0.1.3 发布证据**：`tests/results/release-0.1.3-20261209-1801/`；生产指纹 `assets/index-Bppy1sZo.js`，生产冒烟 29/29。
+    - 0.1.3 回滚目标 `7d84ffb9-2caa-462c-bf8a-d6fdc32254f5`（`index-72HznvDS.js`）；回滚命令见 spec 11 §4.8 D。
 
 - [ ] **T-101 真题模块** — DEFERRED · L5
   - 依据：BLUEPRINT §4.1；`02-真题.md`

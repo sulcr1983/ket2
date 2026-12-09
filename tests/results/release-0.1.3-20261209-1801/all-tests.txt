@@ -1,0 +1,108 @@
+
+> ket2@0.1.3 check
+> npm run check:layout && npm run typecheck && npm test
+
+
+> ket2@0.1.3 check:layout
+> node scripts/check-layout.mjs
+
+layout check: 1504 paths (tracked + untracked non-ignored)
+WARN generated file present (ignored, do not edit): auto-imports.d.ts
+WARN generated file present (ignored, do not edit): components.d.ts
+layout check: OK
+
+> ket2@0.1.3 typecheck
+> vue-tsc --noEmit
+
+
+> ket2@0.1.3 test
+> vitest run
+
+
+[1m[30m[46m RUN [49m[39m[22m [36mv5.1.2 [39m[90mD:/test/ket2[39m
+
+ [32m✓[39m src/services/audio/word-audio.test.ts [2m([22m[2m7 tests[22m[2m)[22m[32m 263[2mms[22m[39m
+ [32m✓[39m src/services/content/update.test.ts [2m([22m[2m5 tests[22m[2m)[22m[33m 349[2mms[22m[39m
+ [32m✓[39m src/services/content/download.test.ts [2m([22m[2m7 tests[22m[2m)[22m[33m 465[2mms[22m[39m
+ [32m✓[39m src/platform/ise.test.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 173[2mms[22m[39m
+ [32m✓[39m src/services/system/bootstrap.test.ts [2m([22m[2m2 tests[22m[2m)[22m[33m 362[2mms[22m[39m
+   [32m✓[39m app bootstrap [2m(2)[22m
+     [33m[2m✓[22m[39m creates a stable device id, installs the starter pack and reports storage[33m 347[2mms[22m[39m
+ [32m✓[39m src/services/content/catalog.test.ts [2m([22m[2m7 tests[22m[2m)[22m[32m 114[2mms[22m[39m
+ [32m✓[39m src/services/learning/spelling.test.ts [2m([22m[2m7 tests[22m[2m)[22m[32m 156[2mms[22m[39m
+ [32m✓[39m src/services/learning/resume.test.ts [2m([22m[2m5 tests[22m[2m)[22m[32m 116[2mms[22m[39m
+ [32m✓[39m src/services/backup.test.ts [2m([22m[2m7 tests[22m[2m)[22m[32m 193[2mms[22m[39m
+ [32m✓[39m src/services/learning/skip.test.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 111[2mms[22m[39m
+ [32m✓[39m src/services/content/catalog-source.test.ts [2m([22m[2m9 tests[22m[2m)[22m[32m 151[2mms[22m[39m
+ [32m✓[39m src/services/pet/settings.test.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 49[2mms[22m[39m
+ [32m✓[39m src/services/content/pack-files.test.ts [2m([22m[2m1 test[22m[2m)[22m[33m 7667[2mms[22m[39m
+   [32m✓[39m shipped content packs [2m(1)[22m
+     [33m[2m✓[22m[39m are reference-only and match the immutable pool[33m 7662[2mms[22m[39m
+ [32m✓[39m src/services/learning/queue.test.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 150[2mms[22m[39m
+ [32m✓[39m src/services/content/read.test.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 47[2mms[22m[39m
+ [32m✓[39m src/services/settings.test.ts [2m([22m[2m7 tests[22m[2m)[22m[32m 121[2mms[22m[39m
+ [32m✓[39m src/services/learning/library.test.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 259[2mms[22m[39m
+ [32m✓[39m src/services/learning/loop.test.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 79[2mms[22m[39m
+ [32m✓[39m src/services/learning/session.test.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 89[2mms[22m[39m
+ [32m✓[39m src/services/stats.test.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 46[2mms[22m[39m
+ [32m✓[39m src/services/content/media.test.ts [2m([22m[2m4 tests[22m[2m)[22m[32m 51[2mms[22m[39m
+ [32m✓[39m src/services/pet/settle.test.ts [2m([22m[2m7 tests[22m[2m)[22m[32m 113[2mms[22m[39m
+ [32m✓[39m src/services/learning/quota.test.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 81[2mms[22m[39m
+ [32m✓[39m src/services/pet/read.test.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 68[2mms[22m[39m
+ [32m✓[39m src/services/learning/reading.test.ts [2m([22m[2m4 tests[22m[2m)[22m[32m 71[2mms[22m[39m
+ [32m✓[39m src/core/fsrs.test.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 27[2mms[22m[39m
+ [32m✓[39m src/services/content/install.test.ts [2m([22m[2m5 tests[22m[2m)[22m[33m 12657[2mms[22m[39m
+   [32m✓[39m real ket-core installation [2m(5)[22m
+     [33m[2m✓[22m[39m installs the full real pool and 82-word pack atomically[33m 3363[2mms[22m[39m
+     [33m[2m✓[22m[39m is idempotent for a repeated install[33m 4214[2mms[22m[39m
+     [33m[2m✓[22m[39m rolls back entries if installation is interrupted[33m 4700[2mms[22m[39m
+ [32m✓[39m src/services/secrets.test.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 86[2mms[22m[39m
+ [32m✓[39m src/core/result.test.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 39[2mms[22m[39m
+ [32m✓[39m src/services/content/starter.test.ts [2m([22m[2m3 tests[22m[2m)[22m[33m 14312[2mms[22m[39m
+   [32m✓[39m starter pack bootstrap [2m(3)[22m
+     [33m[2m✓[22m[39m installs the bundled multi-part pack on an empty database[33m 5024[2mms[22m[39m
+     [33m[2m✓[22m[39m keeps an already installed pack instead of replacing it[33m 4766[2mms[22m[39m
+     [33m[2m✓[22m[39m builds new-word queues from the requested Part only[33m 4516[2mms[22m[39m
+ [32m✓[39m src/platform/idb.test.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 38[2mms[22m[39m
+ [32m✓[39m src/ui/pages/pack-update-ui.test.ts [2m([22m[2m4 tests[22m[2m)[22m[32m 12[2mms[22m[39m
+ [32m✓[39m src/core/pack.test.ts [2m([22m[2m8 tests[22m[2m)[22m[32m 38[2mms[22m[39m
+ [32m✓[39m src/services/learning/answer.test.ts [2m([22m[2m4 tests[22m[2m)[22m[33m 13988[2mms[22m[39m
+   [32m✓[39m first-answer production path [2m(4)[22m
+     [33m[2m✓[22m[39m writes card + review and never writes an answer event[33m 2979[2mms[22m[39m
+     [33m[2m✓[22m[39m is idempotent for a duplicate opId[33m 4105[2mms[22m[39m
+     [33m[2m✓[22m[39m derives the daily quota key when the UI omits wordDayKey[33m 3736[2mms[22m[39m
+     [33m[2m✓[22m[39m restores card state from IndexedDB after reopening the database[33m 3164[2mms[22m[39m
+ [32m✓[39m src/core/reward.test.ts [2m([22m[2m4 tests[22m[2m)[22m[32m 19[2mms[22m[39m
+ [32m✓[39m src/core/part.test.ts [2m([22m[2m5 tests[22m[2m)[22m[32m 19[2mms[22m[39m
+ [32m✓[39m src/core/gates.test.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 19[2mms[22m[39m
+ [32m✓[39m src/ui/composables/sessionEmpty.test.ts [2m([22m[2m9 tests[22m[2m)[22m[32m 19[2mms[22m[39m
+ [32m✓[39m src/core/rules.test.ts [2m([22m[2m4 tests[22m[2m)[22m[32m 20[2mms[22m[39m
+ [32m✓[39m src/core/session.test.ts [2m([22m[2m4 tests[22m[2m)[22m[32m 18[2mms[22m[39m
+ [32m✓[39m src/ui/composables/useBackNav.test.ts [2m([22m[2m8 tests[22m[2m)[22m[32m 51[2mms[22m[39m
+ [32m✓[39m src/core/spelling-tiles.test.ts [2m([22m[2m6 tests[22m[2m)[22m[32m 21[2mms[22m[39m
+ [32m✓[39m src/ui/composables/vocabFilters.test.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 19[2mms[22m[39m
+ [32m✓[39m src/core/pet-replay.test.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 16[2mms[22m[39m
+ [32m✓[39m src/ui/pages/confirm-policy.test.ts [2m([22m[2m6 tests[22m[2m)[22m[32m 15[2mms[22m[39m
+ [32m✓[39m src/core/recognition.test.ts [2m([22m[2m5 tests[22m[2m)[22m[32m 15[2mms[22m[39m
+ [32m✓[39m src/services/system/storage.test.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 17[2mms[22m[39m
+ [32m✓[39m src/core/spelling.test.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 16[2mms[22m[39m
+ [32m✓[39m src/core/ise.test.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 18[2mms[22m[39m
+ [32m✓[39m src/ui/pages/filter-reset-policy.test.ts [2m([22m[2m4 tests[22m[2m)[22m[32m 14[2mms[22m[39m
+ [32m✓[39m src/ui/composables/wordsCta.test.ts [2m([22m[2m6 tests[22m[2m)[22m[32m 18[2mms[22m[39m
+ [32m✓[39m src/ui/composables/resultNextHint.test.ts [2m([22m[2m4 tests[22m[2m)[22m[32m 13[2mms[22m[39m
+ [32m✓[39m src/core/session-state.test.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 17[2mms[22m[39m
+ [32m✓[39m src/ui/pages/home-library-visual.test.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 13[2mms[22m[39m
+ [32m✓[39m src/core/mastery.test.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 11[2mms[22m[39m
+ [32m✓[39m src/ui/pages/spelling-tile-wiring.test.ts [2m([22m[2m4 tests[22m[2m)[22m[32m 13[2mms[22m[39m
+ [32m✓[39m src/ui/composables/useSheet.test.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 17[2mms[22m[39m
+ [32m✓[39m src/services/system/app-info.test.ts [2m([22m[2m1 test[22m[2m)[22m[32m 13[2mms[22m[39m
+ [32m✓[39m src/ui/composables/partTheme.test.ts [2m([22m[2m1 test[22m[2m)[22m[32m 11[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m59 passed[39m[22m[90m (59)[39m
+[2m      Tests [22m [1m[32m241 passed[39m[22m[90m (241)[39m
+[2m   Start at [22m 17:59:14
+[2m   Duration [22m 20.40s[2m (tests 77%, import 19%, transform 2%, worker 2%)[22m
+
+[2m    Isolate [22m [33m59 workers spawned[39m[2m · ~1.12s startup each (spawn + environment, per file)[22m
+[2m            [22m [2mat least ~8.31s faster with [22m[33misolate: false[39m[2m — reuses workers across files instead of one per file[22m
+
