@@ -134,10 +134,18 @@
 
   /* ---------- 字体 ---------- */
   --font-sans: "Inter", "PingFang SC", "HarmonyOS Sans SC", "Microsoft YaHei", system-ui, sans-serif;
+  /* 音标专用字体链：Inter / PingFang / 雅黑 对 IPA（ɒ ə ɪ ʃ θ ð ʌ ɔ ː 等）覆盖不全，
+     直接落在 --font-sans 上会出现方框豆腐块（P0-4）。依次尝试系统自带 IPA 字体，
+     最后回落 --font-sans。Windows 的 Segoe UI Symbol / Lucida Sans Unicode、
+     macOS 的 Helvetica/Arial Unicode 都能覆盖 IPA 常用符号。 */
+  --font-ipa: "Charis SIL", "Doulos SIL", "Gentium Plus", "Segoe UI Symbol",
+    "Lucida Sans Unicode", "Arial Unicode MS", "DejaVu Sans", var(--font-sans);
+  --fw-regular: 400;
   --fw-semibold: 600;
   --fw-bold: 700;
 
   /* ---------- 字号（标准档；大字体档在下方覆盖） ---------- */
+  --fs-caption: 11px;
   --fs-meta: 13px;
   --fs-body: 16px;
   --fs-strong: 17px;
@@ -175,12 +183,16 @@
   --tap-opt: 62px;
   --topbar-h: 52px;
   --tabbar-h: 64px;
+  --rail-w: 88px;
   --icon-btn: 44px;
 
-  /* ---------- 动效与层级 ---------- */
+  /* ---------- 动效与层级（spec 14 §2.7） ---------- */
   --dur-fast: 140ms;
   --dur-base: 240ms;
+  --dur-enter: 600ms;
   --ease-out: cubic-bezier(0.22, 0.61, 0.36, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
   --z-deco: 0;
   --z-content: 1;
   --z-sticky: 10;
@@ -217,6 +229,7 @@
 
 /* ---------- 大字体档 ---------- */
 body.font-lg {
+  --fs-caption: 13px;
   --fs-meta: 15px;
   --fs-body: 19px;
   --fs-strong: 20px;

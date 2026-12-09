@@ -161,8 +161,13 @@ export default defineConfig({
         additionalManifestEntries: [{ url: '/', revision: String(Date.now()) }],
         navigateFallback: '/',
         cleanupOutdatedCaches: true,
-        clientsClaim: false,
-        skipWaiting: false,
+        // D-108（2026-12-09）：新 SW 安装后立即接管。
+        // 原来是 false/false，导致新版本长期停在 waiting：用户每次打开都由旧 SW
+        // 返回预缓存的旧 index.html，点“检查更新”也换不到新版。
+        // 立即接管不会自动刷新当前页面，所以不影响学习四关（D-083 的“不打断”仍成立）；
+        // 页面侧由 applyAppUpdate() 决定何时 reload。
+        clientsClaim: true,
+        skipWaiting: true,
       },
     }),
   ],

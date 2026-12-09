@@ -264,7 +264,7 @@ onMounted(load)
     </div>
 
     <div v-else class="content content--float content--split">
-      <div class="col-a">
+      <div class="col-a" data-reveal style="--i: 0">
         <section class="card card--tint">
           <span class="card__title">学习目标</span>
 
@@ -407,7 +407,7 @@ onMounted(load)
         </section>
       </div>
 
-      <div class="col-b">
+      <div class="col-b" data-reveal style="--i: 1">
         <section class="card list">
           <span class="card__title">语音服务</span>
           <button class="list__item" type="button" @click="router.push({ name: 'xunfei' })">

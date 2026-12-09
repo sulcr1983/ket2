@@ -184,7 +184,7 @@ onMounted(load)
         </button>
       </div>
 
-      <div class="row row--scroll alpha-bar" role="group" aria-label="按首字母筛选">
+      <div class="alpha-bar" role="group" aria-label="按首字母筛选">
         <button
           type="button"
           class="chip chip--outline"
@@ -216,7 +216,7 @@ onMounted(load)
         <button class="btn btn--primary" type="button" @click="load">重试</button>
       </div>
 
-      <div v-else-if="!filtered.length" class="empty">
+      <div v-else-if="!filtered.length" class="empty" data-reveal style="--i: 0">
         <img class="empty__art" src="/assets/generated/emptyshelf-96@2x.webp" alt="" />
         <p class="empty__title">{{ hasFilters ? '没有匹配的单词' : '这个词库还没有单词' }}</p>
         <p class="meta">{{ hasFilters ? '换个筛选或关键词试试。' : '先学一轮，词汇表就会有内容。' }}</p>
@@ -286,7 +286,7 @@ onMounted(load)
           </p>
         </section>
 
-        <div class="vlist vlist--rows">
+        <div class="vlist vlist--rows" data-reveal style="--i: 0">
           <div
             v-for="v in visibleItems"
             :key="v.eid"

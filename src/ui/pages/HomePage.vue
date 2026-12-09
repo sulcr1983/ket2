@@ -125,7 +125,7 @@ function goLearning() {
     </div>
 
     <div class="content content--split content--home">
-      <div class="col-a">
+      <div class="col-a" data-reveal style="--i: 0">
         <!-- 首次启动要装内容包（实测约 11s），必须给出反馈，不能干等 -->
         <div v-if="!ready" class="empty" role="status" aria-live="polite">
           <img class="empty__art" src="/assets/generated/emptyshelf-96@2x.webp" alt="" />
@@ -229,7 +229,7 @@ function goLearning() {
         </template>
       </div>
 
-      <div class="col-b">
+      <div class="col-b" data-reveal style="--i: 1">
         <p class="section-title">词库</p>
         <button class="card card--row card--current" type="button" @click="router.push({ name: 'packs' })">
           <span class="tileicon tileicon--sky"><UIcon name="i-ph-package" /></span>

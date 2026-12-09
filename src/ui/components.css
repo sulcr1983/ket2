@@ -91,7 +91,7 @@
 .topbar__sub {
   display: block;
   font-size: var(--fs-meta);
-  font-weight: 500;
+  font-weight: var(--fw-semibold);
   opacity: 0.72;
   white-space: nowrap;
   overflow: hidden;
@@ -184,7 +184,7 @@
   align-items: center;
   justify-content: center;
   gap: 3px;
-  font-size: 12px;
+  font-size: var(--fs-meta);
   font-weight: 600;
   color: var(--color-text-subtle);
 }
@@ -311,13 +311,13 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 8px;
+  gap: var(--space-2);
   min-height: var(--tap-btn);
   padding: 0 20px;
   border-radius: var(--radius-ctl);
   font-size: var(--fs-strong);
   font-weight: 700;
-  transition: transform 0.14s cubic-bezier(0.22, 0.61, 0.36, 1), background 0.14s ease;
+  transition: transform var(--dur-fast) var(--ease-out), background var(--dur-fast) var(--ease-out);
 }
 
 .btn--block {
@@ -363,7 +363,7 @@
 .link {
   display: inline-flex;
   align-items: center;
-  gap: 4px;
+  gap: var(--space-1);
   min-height: var(--tap-min);
   font-size: var(--fs-body);
   font-weight: 600;
@@ -431,7 +431,7 @@ button.chip {
   width: var(--p, 40%);
   border-radius: var(--radius-pill);
   background: linear-gradient(90deg, var(--color-accent-mint), var(--color-primary));
-  transition: width 0.3s ease;
+  transition: width var(--dur-base) var(--ease-out);
 }
 
 .ring {
@@ -505,7 +505,7 @@ button.chip {
 .list__item {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: var(--space-3);
   width: 100%;
   min-height: 58px;
   padding: 12px 4px;
@@ -542,7 +542,7 @@ button.chip {
 .entry__icon {
   width: 48px;
   height: 48px;
-  border-radius: 14px;
+  border-radius: var(--radius-ctl);
   display: grid;
   place-items: center;
   background: var(--color-surface-muted);
@@ -654,6 +654,7 @@ button.chip {
   margin-top: var(--space-2);
   /* 音标用 --fs-lead(22px)：原 16px 与选项 17px 几乎同大，层级不清，
      且单词 50px 之后直接跳到 16px 造成字阶断层（S5） */
+  font-family: var(--font-ipa);
   font-size: var(--fs-lead);
   font-weight: var(--fw-regular);
   color: var(--color-text-subtle);
@@ -696,7 +697,7 @@ button.chip {
 .opt {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: var(--space-3);
   min-height: var(--tap-opt);
   padding: 10px 14px;
   border-radius: var(--radius-row);
@@ -705,7 +706,8 @@ button.chip {
   font-size: var(--fs-strong);
   font-weight: 600;
   text-align: left;
-  transition: transform 0.12s ease, border-color 0.12s ease, background 0.12s ease;
+  transition: transform var(--dur-fast) var(--ease-out), border-color var(--dur-fast) var(--ease-out),
+    background var(--dur-fast) var(--ease-out);
 }
 
 .opt:active {
@@ -720,7 +722,7 @@ button.chip {
   place-items: center;
   background: var(--color-surface-muted);
   color: var(--color-accent-mint);
-  font-size: 13px;
+  font-size: var(--fs-meta);
   font-weight: 700;
   flex: 0 0 auto;
 }
@@ -789,7 +791,7 @@ button.chip {
   font-weight: 600;
   opacity: 0;
   pointer-events: none;
-  transition: opacity 0.2s ease, transform 0.2s ease;
+  transition: opacity var(--dur-fast) var(--ease-out), transform var(--dur-fast) var(--ease-out);
   z-index: var(--z-toast);
 }
 
@@ -824,8 +826,8 @@ button.chip {
 .stepper {
   display: inline-flex;
   align-items: center;
-  gap: 4px;
-  padding: 4px;
+  gap: var(--space-1);
+  padding: var(--space-1);
   border-radius: var(--radius-pill);
   background: var(--color-bg);
 }
@@ -864,7 +866,7 @@ button.chip {
   height: 30px;
   border-radius: var(--radius-pill);
   background: var(--color-line-strong);
-  transition: background-color 0.18s ease;
+  transition: background-color var(--dur-fast) var(--ease-out);
 }
 
 .switch::after {
@@ -877,7 +879,7 @@ button.chip {
   border-radius: 50%;
   background: var(--color-surface);
   box-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
-  transition: transform 0.18s ease;
+  transition: transform var(--dur-fast) var(--ease-out);
 }
 
 .switch.is-on::before {
@@ -912,7 +914,7 @@ button.chip {
 .pack__cover {
   width: 56px;
   height: 56px;
-  border-radius: 16px;
+  border-radius: var(--radius-row);
   display: grid;
   place-items: center;
   background: var(--color-surface-muted);
@@ -941,7 +943,7 @@ button.chip {
 .result-stats {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 8px;
+  gap: var(--space-2);
 }
 
 .result-stats .stat {
@@ -995,7 +997,7 @@ button.chip {
 .ill--entry {
   width: 108px;
   height: 74px;
-  border-radius: 14px;
+  border-radius: var(--radius-ctl);
   object-fit: cover;
   background: var(--color-accent-mint-container);
 }
@@ -1014,7 +1016,7 @@ button.chip {
   width: 100%;
   height: 92px;
   object-fit: cover;
-  border-radius: 16px;
+  border-radius: var(--radius-row);
   background: var(--color-accent-mint-container);
 }
 
@@ -1044,7 +1046,7 @@ button.chip {
   width: 132px;
   height: 90px;
   margin: 2px auto 0;
-  border-radius: 14px;
+  border-radius: var(--radius-ctl);
   object-fit: cover;
   background: var(--color-accent-mint-container);
 }
@@ -1052,7 +1054,7 @@ button.chip {
 .card--tile {
   align-items: center;
   text-align: center;
-  gap: 8px;
+  gap: var(--space-2);
   padding: 16px 12px;
 }
 
@@ -1113,7 +1115,7 @@ button.chip {
 .tileicon {
   width: 44px;
   height: 44px;
-  border-radius: 14px;
+  border-radius: var(--radius-ctl);
   display: grid;
   place-items: center;
   flex: 0 0 auto;
@@ -1152,7 +1154,7 @@ button.chip {
 
 .stars {
   display: flex;
-  gap: 4px;
+  gap: var(--space-1);
   justify-content: center;
   color: var(--color-accent-gold);
 }
@@ -1160,7 +1162,7 @@ button.chip {
 .pack__cover {
   width: 64px;
   height: 64px;
-  border-radius: 16px;
+  border-radius: var(--radius-row);
   object-fit: cover;
   background: var(--color-accent-sky-container);
   flex: 0 0 auto;
@@ -1326,11 +1328,11 @@ button.chip {
 .stack {
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: var(--space-3);
 }
 
 .stack--sm {
-  gap: 8px;
+  gap: var(--space-2);
 }
 
 .center {
@@ -1443,7 +1445,7 @@ button.chip {
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 4px;
+  gap: var(--space-1);
   height: 36px;
   color: var(--color-accent-amber);
 }
@@ -1460,7 +1462,7 @@ button.chip {
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
-  gap: 8px;
+  gap: var(--space-2);
 }
 
 .slot {
@@ -1546,7 +1548,7 @@ button.chip {
 .week {
   display: grid;
   grid-template-columns: repeat(7, 1fr);
-  gap: 8px;
+  gap: var(--space-2);
 }
 
 .week__day {
@@ -1676,7 +1678,7 @@ button.chip {
 .learn-rail {
   display: none;
   flex-direction: column;
-  gap: 12px;
+  gap: var(--space-3);
 }
 
 .col-b--detail {
@@ -1790,6 +1792,32 @@ button.chip {
 @media (prefers-reduced-motion: reduce) {
   .pet-card .pet__img {
     animation: none;
+  }
+}
+
+/* ---------- 入场动效（spec 14 §2.7.1） ----------
+   只有在 <html class="js"> 时才隐藏：脚本没跑起来时内容照常可见，
+   绝不出现「页面空白」。观察器见 src/ui/composables/useReveals.ts。 */
+.js [data-reveal] {
+  opacity: 0;
+  transform: translate3d(0, 16px, 0);
+  transition:
+    opacity var(--dur-enter) var(--ease-out),
+    transform var(--dur-enter) var(--ease-out);
+  transition-delay: calc(var(--i, 0) * 70ms);
+}
+
+.js [data-reveal].is-in {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .js [data-reveal] {
+    opacity: 1;
+    transform: none;
+    transition: none;
+    transition-delay: 0s;
   }
 }
 
@@ -1951,13 +1979,22 @@ button.chip {
   width: 100%;
 }
 
-/* ---------- 字母索引：横向可滚动，触控 44px ---------- */
+/* ---------- 字母索引：横向可滚动，触控 44px ----------
+   独立组件类，**不得**与 `.row--scroll` 叠加：后者的 flex-wrap/滚动条规则
+   会覆盖本类的隐藏滚动条与间距，把字母条压成一条带原生滚动条的窄条（P0-1）。
+   26 个字母超出视口时横滑，滚动条隐藏，靠边缘渐隐提示可滑。 */
 .alpha-bar {
   display: flex;
-  gap: 2px;
+  align-items: center;
+  flex-wrap: nowrap;
+  gap: var(--space-1);
+  min-height: var(--tap-min);
   padding: var(--space-1) 0;
   overflow-x: auto;
+  overscroll-behavior-x: contain;
   scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+  mask-image: linear-gradient(to right, transparent 0, #000 12px, #000 calc(100% - 12px), transparent 100%);
 }
 
 .alpha-bar::-webkit-scrollbar {
@@ -2542,7 +2579,7 @@ button.chip {
 
 .content--home .mod--locked {
   padding: var(--space-2) var(--space-2) var(--space-2);
-  gap: 4px;
+  gap: var(--space-1);
 }
 
 .content--home .list--compact .list__item {
@@ -2625,8 +2662,8 @@ button.chip {
     flex-direction: column;
     align-items: center;
     gap: var(--space-2);
-    width: 76px;
-    flex: 0 0 76px;
+    width: var(--rail-w);
+    flex: 0 0 var(--rail-w);
     padding: var(--space-4) 0;
     background: var(--color-surface);
     border-right: var(--border-w) solid var(--color-line);
@@ -2636,7 +2673,7 @@ button.chip {
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 4px;
+    gap: var(--space-1);
     width: 64px;
     min-height: var(--tap-btn);
     border-radius: var(--radius-ctl);
@@ -2718,7 +2755,7 @@ button.chip {
   gap: 2px;
   background: transparent;
   color: var(--color-text-subtle);
-  font-size: 12px;
+  font-size: var(--fs-meta);
   font-weight: var(--fw-semibold);
 }
 
@@ -2825,7 +2862,7 @@ button.chip {
 }
 
 .stats-kpi__hint {
-  font-size: 10px;
+  font-size: var(--fs-caption);
   font-weight: var(--fw-bold);
   letter-spacing: 0.08em;
   color: var(--color-text-subtle);
@@ -2858,7 +2895,7 @@ button.chip {
   display: inline-flex;
   gap: var(--space-2);
   padding-top: 2px;
-  font-size: 10px;
+  font-size: var(--fs-caption);
   color: var(--color-text-muted);
   white-space: nowrap;
 }
@@ -2866,7 +2903,7 @@ button.chip {
 .stats-legend span {
   display: inline-flex;
   align-items: center;
-  gap: 4px;
+  gap: var(--space-1);
 }
 
 .stats-legend__dot {
@@ -2922,7 +2959,7 @@ button.chip {
   flex: 1;
   min-width: 0;
   text-align: center;
-  font-size: 9px;
+  font-size: var(--fs-caption);
   color: var(--color-text-subtle);
   white-space: nowrap;
 }
@@ -2932,7 +2969,7 @@ button.chip {
 }
 
 .stats-trend__labels.is-dense span {
-  font-size: 8px;
+  font-size: var(--fs-caption);
 }
 
 .stats-trend.is-dense {
@@ -2957,8 +2994,8 @@ button.chip {
 .stats-heat__legend {
   display: inline-flex;
   align-items: center;
-  gap: 4px;
-  font-size: 9px;
+  gap: var(--space-1);
+  font-size: var(--fs-caption);
   color: var(--color-text-subtle);
 }
 
@@ -3069,7 +3106,7 @@ button.chip {
   min-height: 104px;
   padding: 13px;
   text-align: left;
-  gap: 4px;
+  gap: var(--space-1);
   overflow: hidden;
   border-radius: var(--radius-card);
 }

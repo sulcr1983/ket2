@@ -1,6 +1,6 @@
 {
   "name": "ket2",
-  "version": "0.1.4",
+  "version": "0.1.5",
   "private": true,
   "type": "module",
   "description": "小S英语 V3 · 家庭自用英语学习 PWA",
@@ -15,6 +15,7 @@
     "content:catalog": "node content/scripts/build-pack-catalog.mjs",
     "check": "npm run check:layout && npm run typecheck && npm test",
     "check:visual": "node scripts/check-visual.mjs",
+    "check:pages": "node scripts/check-pages.mjs",
     "check:pwa": "node scripts/check-pwa-shell.mjs"
   },
   "engines": {

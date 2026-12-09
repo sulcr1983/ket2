@@ -119,7 +119,7 @@ onMounted(load)
     </div>
 
     <div class="content content--vcenter">
-      <section v-if="!loading && items.length" class="card wrong-summary">
+      <section v-if="!loading && items.length" class="card wrong-summary" data-reveal style="--i: 0">
         <div class="wrong-summary__head">
           <span class="wrong-summary__num">{{ items.length }}</span>
           <span class="grow wrong-summary__copy">
@@ -156,7 +156,7 @@ onMounted(load)
         <button class="btn btn--primary" type="button" @click="load">重试</button>
       </div>
 
-      <div v-else-if="!items.length" class="empty">
+      <div v-else-if="!items.length" class="empty" data-reveal style="--i: 0">
         <img class="empty__art" src="/assets/generated/emptyshelf-96@2x.webp" alt="" />
         <p class="empty__title">错题本是空的</p>
         <p class="meta">拼写错 5 次或跳过单词会自动进来。</p>

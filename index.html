@@ -6,6 +6,10 @@
     <meta name="theme-color" content="#1f4d3f" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <title>小S英语 V3</title>
+    <script>
+      // 入场动效（spec 14 §2.7.1）：先打标记再加载样式，保证脚本失败时内容仍然可见
+      document.documentElement.classList.add('js')
+    </script>
   </head>
   <body>
     <div id="app"></div>

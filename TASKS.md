@@ -68,7 +68,7 @@
 
 | 状态 | 数量 | 任务 |
 |---|---:|---|
-| 已完成 | 75 | T-001～T-065（含 T-018、T-058～T-065）、T-107～T-116 |
+| 已完成 | 79 | T-001～T-065（含 T-018、T-058～T-065）、T-107～T-120 |
 | 待办 | 0 | — |
 | 阻塞 | 1 | T-106（真机待执行） |
 | 末位验收 | 0 | — |
@@ -654,6 +654,64 @@
   - 验收：`npm run check` **62 文件 / 261 项全过**；构建通过；生产冒烟 **29/29**；0 console / 0 HTTP≥400 / 0 请求失败。
   - 证据：`tests/results/release-0.1.4-20261209-1847/`；生产 `https://ket2.pages.dev` 指纹 `assets/index-Ca5YSlaC.js`。
   - 未做：真机 iPhone/iPad/Android、真实讯飞录音（用户执行）。
+
+- [x] **T-117 UI/UX 诊断与 P0 可用性修复 + 五档必测门禁** — DONE 2026-12-09
+  - 依据：用户 2026-12-09 要求 UI/UX 诊断与前端统一；spec 14 §8.2 第 11 条、spec 10 §3。
+  - 交付物：
+    - [x] 有头浏览器按真实流程逐页诊断截图：`delivery/ui-ux-audit-20261209/`（报告 + 诊断图 + 修复后图）
+    - [x] P0-1 词汇表字母索引条塌陷：去掉与 `.row--scroll` 叠加，补 `min-height/overscroll/mask`
+    - [x] P0-2 错题本首块被吸顶栏裁切：`.content--vcenter` 改首末子元素 `margin-block: auto`
+    - [x] P0-3 首页词汇表副标题截断：`.quick-card__copy span` 改两行 line-clamp
+    - [x] P0-4 音标豆腐块：新增 `--font-ipa` 令牌并在 `.stem__ph` 使用；`font-weight: 500` 归位 `--fw-semibold`
+    - [x] 新增 `scripts/check-pages.mjs` + `npm run check:pages`：五档 × 15 页逐页截图与量测，任一不达标退出码 1
+    - [x] spec 10 §3 / spec 14 §8.2 第 11 条：三档升级为五档必测（375/412/768/1024/1280），写明溢出判定与观测项
+  - 验收：`npm run check:pages` 75 组合 / 每档失败 0；`npm run check` 62 文件 / 261 项全过。
+  - 证据：`tests/results/pages-2026-12-09.json`、`tests/results/screenshots/pages-2026-12-09/`；报告 §6–§8。
+  - 未做（待后续批次）：按钮唯一实现（UButton vs `.btn`）、平板竖屏内容宽度、横屏布局与学习页隐藏全局侧栏、px 硬编码清零。
+  - 开源调研：`scrolltide/ai-studio-skill` 为 Claude 提示词包，MIT 部分可借鉴（reveal 模式、滚动数学、检查器思路）；`library/*.md` 为 All rights reserved，未引入。
+
+- [x] **T-118 动效令牌收口 + 入场动效（吸收开源 MIT 实现）** — DONE 2026-12-09
+  - 依据：spec 14 §2.7 / §2.7.1 / §8.1 / §8.4；用户要求「能用开源就用，不自己造轮子」。
+  - 交付物：
+    - [x] 规范先行：§2.7 补 `--dur-enter` / `--ease-spring` / `--ease-in-out` 与「时长三档·曲线三条」规则；新增 §2.7.1 入场动效；新增 §8.4 渲染验收以真实画面为准
+    - [x] `components.css` 6 处裸写过渡全部归位令牌（`.btn`/`.progress__fill`/`.opt`/`.toast`/`.switch::before`/`.switch::after`）
+    - [x] 新增 `src/ui/composables/useReveals.ts`（实现思路取自 scrolltide/ai-studio-skill `patterns/reveals.md`，MIT）
+    - [x] `[data-reveal]` 规则：仅在 `html.js` 时隐藏；reduced-motion 给终态；`index.html` 头部内联加 `js` 类
+    - [x] **2s 兜底**：观察器存在但不回调时首屏元素无条件显示，杜绝白屏
+    - [x] 启用范围限定浏览型页面；学习四关不使用入场位移
+  - 验收：`npm run check` **63 文件 / 266 项全过**；`npm run check:pages` **75 组合失败 0**；浏览器三态实测（正常 0.6s / reduced 1e-05s / 观察器不回调 2s 后可见）。
+  - 证据：`src/ui/composables/useReveals.test.ts`（5 项）；报告 §9。
+  - 未做：其余浏览型页面（商店/统计/我的/词汇/错题）尚未逐一加 `data-reveal` 标记，留待后续按页面逐个打磨。
+
+- [x] **T-119 入场标记补齐、按钮口径、横屏 rail 与 px 收敛 + 部署** — DONE 2026-12-09
+  - 依据：spec 14 §2.4/§2.6/§2.8/§3.1/§8.2/§8.4；spec 11 §4.4/§4.6/§4.7；D-085。
+  - 交付物：
+    - [x] 商店/统计/我的/词汇/错题 5 页加入场标记（含空态分支），六页三档实测 targets 全显示
+    - [x] 按钮口径：实测 `.btn--primary` 与 UButton primary 完全一致（#0D3B2E / 14px / 52px / 17px-700 / 无描边），不改实现，规范 §3.1 写明同源、禁第三种
+    - [x] 横屏：按 §6「rail 常驻所有页面」保留全局 rail（原计划“隐藏”与文档冲突，按文档执行），宽度 76→88px 并新增 `--rail-w` 令牌
+    - [x] px 收敛：圆角裸值清零；图注 8–11px 归一为新增 `--fs-caption`（两档）；文本字号走 `--fs-*`；4 倍数间距全走 `--space-*`；图标 `font-size` 按 §2.8 例外保留
+    - [x] 规范补 §8.4「渲染验收以真实画面为准」
+  - 验收：`npm run check` **63 文件 / 266 项全过**；`npm run check:pages` **75 组合失败 0**；五档 25 组合无溢出、导航不截断。
+  - 部署：Cloudflare Pages `ket2`，deployment **`b0b62a83`**（https://ket2.pages.dev，指纹 `assets/index-BzQb_oen.js`）；生产五档冒烟 **PASS**；回滚目标 `b89691b8`。
+  - 证据：`tests/results/release-0.1.4-ui-20261209-2115/release.json`；`tests/results/pages-2026-12-09.json`。
+  - 未做：真机 iPhone/iPad/Android、讯飞真实录音、奖励页完整走查；改动未提交 Git（用户未要求提交）。
+
+- [x] **T-120 修复“检查更新没发现新版”并发布 0.1.5** — DONE 2026-12-09
+  - 依据：用户 2026-12-09 反馈；D-108（新增）；spec 14 §3.9；spec 11 §4.7。
+  - 根因（实测定位，三项叠加）：
+    - `package.json` 版本未随发布递增，用户可见版本仍是 0.1.4
+    - `vite-plugin-pwa` 的 `updateServiceWorker()` 只发 SKIP_WAITING、**不刷新页面**
+    - `workbox.skipWaiting/clientsClaim=false` 使新 SW 长期 waiting；`navigateFallback:'/'` 让导航始终返回旧壳
+  - 交付物：
+    - [x] 版本 0.1.4 → 0.1.5；`changelog.ts` 追加用户可见条目（标题「细节更稳，界面更整齐」）
+    - [x] `applyAppUpdate()`：等新 SW 装好 → 发 SKIP_WAITING → 等 controllerchange → `location.reload()`
+    - [x] `vite.config.ts`：`skipWaiting: true` + `clientsClaim: true`，新 SW 装好即接管（D-108）
+    - [x] `DECISIONS.md` 新增 D-108；spec 14 §3.9 补两条更新口径
+  - 验收：修复前同一 profile 点检查更新停在 0.1.4；修复后**第一次打开即 0.1.5**（SW active、controlled=true）。
+  - 门禁：`npm run check` **63 文件 / 266 项全过**；`npm run check:pages` **75 组合失败 0**。
+  - 部署：deployment **`21c1f3b2`**（https://ket2.pages.dev，指纹 `assets/index-B2b25LDi.js`，sw.js 含 `self.skipWaiting()` + `clientsClaim()`）。
+  - 证据：`tests/results/release-0.1.5-20261209-2158/release.json`。
+  - 未做：真机 iOS/Android 主屏 PWA 的更新行为（模拟器无法完全代表 Safari 的 SW 生命周期）。
 
 ---
 

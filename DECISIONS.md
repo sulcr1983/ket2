@@ -735,6 +735,21 @@
 - **影响**：`AGENTS.md` §五（铁律）、`BLUEPRINT.md` §4.1、`PRODUCT.md` §8、`TASKS.md` T-101/T-103；不改代码、不改已发布内容。
 - **关联**：D-103、T-101、T-103。
 
+#### D-108　PWA 更新机制修正：新 SW 立即接管，页面自己刷新
+- **状态**：已生效（2026-12-09，用户反馈“点了检查更新没发现新版”后实测定位）
+- **来源**：用户 2026-12-09 反馈；实测 `0.1.4 → 0.1.5` 时提示“发现新版本”但版本号始终不变，关闭标签重开、强制刷新均无效。
+- **根因**（三项叠加）：
+  1. `workbox.navigateFallback: '/'` 把预缓存的**旧 `index.html`** 作为所有导航回退，用户每次打开都由旧 SW 返回旧壳。
+  2. `skipWaiting: false` 使新 SW 长期停在 waiting，不被激活。
+  3. `vite-plugin-pwa` 的 `updateServiceWorker()` **只发 SKIP_WAITING 消息、不刷新页面**（`node_modules/vite-plugin-pwa/dist/client/build/register.js` 的 `updateServiceWorker` 未使用 `_reloadPage`），而我们只调用了它。
+- **决策**：
+  1. `workbox.skipWaiting: true` + `clientsClaim: true`：新 SW 安装后立即接管，用户**下次打开即新版**，不依赖页面配合。
+  2. 保留 `registerType: 'prompt'` 与页面控制的刷新：**不引入自动 reload**，避免打断学习四关（D-083 意图不变）。
+  3. `applyAppUpdate()` 必须自己完成「等新 SW 装好 → 让它接管 → `location.reload()`」。
+- **理由**：更新的目的是“让用户拿到新版本”。原方案把激活时机完全交给页面，而页面侧代码又不会刷新，导致更新机制实际失效；改成 SW 侧立即接管 + 页面侧可控刷新，两头都成立，且不改变“学习时不打断”的约束。
+- **影响**：`vite.config.ts`（workbox）、`src/shell/pwa.ts`、`docs/spec/14` §3.9。
+- **关联**：D-083、D-106。
+
 ---
 
 ## 3. 变更协议

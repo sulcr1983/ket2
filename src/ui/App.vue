@@ -14,6 +14,7 @@ import UpdateNotice from '@/ui/components/UpdateNotice.vue'
 import { useApp } from '@/ui/composables/useApp'
 import { applyFontSize } from '@/ui/composables/useFontSize'
 import { installScrollRestoration } from '@/ui/composables/useBackNav'
+import { watchReveals } from '@/ui/composables/useReveals'
 import { showUpdateNotice } from '@/ui/composables/updateNotice'
 import { getLearningSettings } from '@/services/settings'
 import { onAppUpdateReady } from '@/shell/pwa'
@@ -79,9 +80,29 @@ const disposeUpdate = onAppUpdateReady((apply) => {
 /** 返回时恢复 `.content` 滚动位置（T-065）；学习四关不参与，见 useBackNav 白名单 */
 const disposeScrollRestoration = installScrollRestoration(router)
 
+/**
+ * 入场动效（spec 14 §2.7.1）：只用于浏览型页面。
+ * 学习四关的题干/选项/按钮禁止入场位移（§1 原则 6），笔试/朗读同理。
+ */
+const REVEAL_ROUTES = new Set(['home', 'packs', 'pack', 'parts', 'stats', 'me', 'vocab', 'wrongbook'])
+let disposeReveals: (() => void) | null = null
+
+function syncReveals(): void {
+  disposeReveals?.()
+  disposeReveals = null
+  if (!REVEAL_ROUTES.has(activeName.value)) return
+  // 路由切换后 DOM 才更新，等一帧再开始观察
+  window.setTimeout(() => {
+    if (REVEAL_ROUTES.has(activeName.value)) disposeReveals = watchReveals()
+  }, 0)
+}
+
+watch(activeName, syncReveals, { flush: 'post' })
+
 onUnmounted(() => {
   disposeUpdate()
   disposeScrollRestoration()
+  disposeReveals?.()
   window.clearTimeout(autoApplyTimer)
   document.removeEventListener('visibilitychange', scheduleAutoApply)
   window.removeEventListener('online', syncOnlineState)
@@ -123,6 +144,7 @@ onMounted(async () => {
   syncOnlineState()
   window.addEventListener('online', syncOnlineState)
   window.addEventListener('offline', syncOnlineState)
+  syncReveals()
   await app.boot()
   const db = app.db.value
   if (!db) return

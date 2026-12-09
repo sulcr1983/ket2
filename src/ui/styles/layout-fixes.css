@@ -190,7 +190,7 @@
 /* 四模块态：模块卡更紧凑 */
 .content--home .mod-card {
   padding: var(--space-2);
-  gap: 4px;
+  gap: var(--space-1);
 }
 
 .content--home .mod-card img {
@@ -251,7 +251,7 @@
 }
 
 .content--home .mod--locked {
-  padding: 4px;
+  padding: var(--space-1);
   gap: 0;
 }
 
@@ -693,7 +693,7 @@
   min-width: 0;
 }
 .vlist-grid .vlist__row .chip {
-  font-size: 11px;
+  font-size: var(--fs-caption);
   padding: 2px var(--space-1);
   flex: 0 0 auto;
 }
@@ -702,9 +702,16 @@
   line-height: 1.35;
 }
 
-/* 26) 短信息页：内容垂直居中，避免大片底部留白 */
-.content--vcenter {
-  justify-content: center;
+/* 26) 短信息页：内容垂直居中，避免大片底部留白
+   用 margin-block:auto 而不是 justify-content:center：后者在内容超出视口时
+   （如错题本有数据后首块高于可视区）会把首块顶到吸顶栏下方裁掉，且无法滚回顶部。
+   P0-2 修复。 */
+.content--vcenter > :first-child {
+  margin-block-start: auto;
+}
+
+.content--vcenter > :last-child {
+  margin-block-end: auto;
 }
 
 /* 27) 统计：数字卡保持适中高度，扩展位卡片承担剩余空间 */

@@ -1,0 +1,59 @@
+{
+  "version": "0.1.4",
+  "time": "2026-12-09T21:17:31+08:00",
+  "executor": "Reasonix（用户 2026-12-09 明确要求：继续完成任务并部署）",
+  "authorization": "用户明确要求部署；符合 AGENTS §五「后续真实部署需用户明确授权」",
+  "scope": "UI/UX 诊断后的统一与收口：P0 可用性、动效令牌、入场动效、横屏 rail、px 硬编码、五档门禁",
+  "candidate": {
+    "branch": "feat/s3-foundation",
+    "note": "改动未提交，工作区状态即发布候选"
+  },
+  "build": {
+    "fingerprint": "assets/index-BzQb_oen.js",
+    "command": "NODE_OPTIONS= npm run build"
+  },
+  "tests": {
+    "command": "npm run check",
+    "files": 63,
+    "cases": 266,
+    "passed": 266
+  },
+  "pageGate": {
+    "command": "npm run check:pages",
+    "devices": 5,
+    "pages": 15,
+    "combinations": 75,
+    "failures": 0
+  },
+  "cloudflare": {
+    "project": "ket2",
+    "branch": "main",
+    "deployment": "b0b62a83",
+    "deploymentUrl": "https://b0b62a83.ket2.pages.dev",
+    "url": "https://ket2.pages.dev",
+    "previousDeployment": "b89691b8",
+    "previousFingerprint": "assets/index-Ca5YSlaC.js",
+    "uploadedFiles": 31,
+    "alreadyUploaded": 12458
+  },
+  "smoke": {
+    "fingerprintMatch": true,
+    "homeHttp": 200,
+    "catalogHttp": 200,
+    "catalogBytes": 40198,
+    "missingAssetHttp": 404,
+    "browser": "五档 375/412/768/1024/1280 × home/packs/stats/me：0 溢出、0 console error、关键文案齐全、商店目录加载",
+    "result": "PASS"
+  },
+  "rollbackTarget": {
+    "deployment": "b89691b8",
+    "fingerprint": "assets/index-Ca5YSlaC.js",
+    "command": "npx wrangler pages deployments list --project-name=ket2"
+  },
+  "knownUnverified": [
+    "真机 iPhone/iPad/Android 安装与离线",
+    "Safari persist 授权与 iOS 7 天清理",
+    "讯飞真实录音链路",
+    "奖励页完整走查（需走满一轮学习并点“查看收获”）"
+  ]
+}

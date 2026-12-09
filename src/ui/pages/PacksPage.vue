@@ -359,7 +359,7 @@ onMounted(load)
     </div>
 
     <div class="content content--float content--split">
-      <div class="col-a">
+      <div class="col-a" data-reveal style="--i: 0">
         <label class="search">
           <UIcon name="i-ph-magnifying-glass" />
           <input
@@ -549,7 +549,7 @@ onMounted(load)
         </template>
       </div>
 
-      <div class="col-b col-b--detail">
+      <div class="col-b col-b--detail" data-reveal style="--i: 1">
         <section v-if="currentRow" class="card card--current">
           <div class="row">
             <span class="tileicon tileicon--sky"><UIcon name="i-ph-books" /></span>

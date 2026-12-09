@@ -368,7 +368,7 @@ onMounted(load)
     </div>
 
     <div v-else class="content content--float content--stats stats-page">
-      <div class="card card--float stats-control">
+      <div class="card card--float stats-control" data-reveal style="--i: 0">
         <div class="stats-modules" role="tablist" aria-label="学习模块">
           <button
             v-for="item in modules"
