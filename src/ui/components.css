@@ -228,7 +228,8 @@
 .card--tint,
 .card--sky,
 .card--violet,
-.card--amber {
+.card--amber,
+.card--coral {
   background: var(--card-tone-bg, var(--color-accent-mint-container));
   border-color: var(--card-tone-border, var(--color-accent-mint-border));
   box-shadow: var(--shadow-none);
@@ -252,6 +253,11 @@
 .card--amber {
   --card-tone-bg: var(--color-accent-amber-container);
   --card-tone-border: var(--color-accent-amber-border);
+}
+
+.card--coral {
+  --card-tone-bg: var(--color-state-danger-container);
+  --card-tone-border: var(--color-state-danger-border);
 }
 
 .card--row {
@@ -2677,4 +2683,524 @@ button.chip {
 
 .vlist-grid .vlist__row .chip {
   flex: 0 0 auto;
+}
+
+/* ============================================================
+   统计页（BLUEPRINT §8.1 / spec 09）：四模块 Tab、范围、趋势、热力、掌握度
+   全部引用语义令牌；不引入图表库。
+   ============================================================ */
+
+.stats-page {
+  gap: var(--space-3);
+}
+
+.stats-control {
+  padding: 10px;
+  gap: 10px;
+}
+
+.stats-modules {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--space-1);
+}
+
+.stats-module {
+  position: relative;
+  min-height: 56px;
+  padding: 6px 2px;
+  border: 0;
+  border-radius: var(--radius-row);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  background: transparent;
+  color: var(--color-text-subtle);
+  font-size: 12px;
+  font-weight: var(--fw-semibold);
+}
+
+.stats-module__icon,
+.stats-module svg {
+  width: 20px;
+  height: 20px;
+  font-size: 20px;
+}
+
+.stats-module.is-on {
+  background: var(--color-primary);
+  color: var(--color-on-primary);
+  box-shadow: 0 8px 18px -12px rgba(13, 59, 46, 0.55);
+}
+
+.stats-module.is-locked.is-on {
+  background: var(--color-accent-amber-container);
+  color: var(--color-accent-amber);
+  box-shadow: var(--shadow-none);
+}
+
+.stats-module__lock {
+  position: absolute;
+  top: 5px;
+  right: 5px;
+  width: 14px;
+  height: 14px;
+  font-size: 14px;
+  opacity: 0.55;
+}
+
+.stats-module__lock svg {
+  width: 14px;
+  height: 14px;
+}
+
+.stats-range {
+  margin-top: 2px;
+}
+
+.stats-range button {
+  min-height: var(--tap-min);
+  font-size: var(--fs-meta);
+}
+
+/* 今日条 */
+.stats-today {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-4);
+  padding: 0 var(--space-1);
+  font-size: var(--fs-meta);
+  color: var(--color-text-muted);
+}
+
+.stats-today b {
+  margin-right: 3px;
+  font-size: var(--fs-h2);
+  color: var(--color-text);
+}
+
+.stats-streak {
+  margin-left: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 7px 11px;
+  border-radius: var(--radius-pill);
+  background: var(--color-accent-amber-container);
+  color: var(--color-accent-amber);
+  font-weight: var(--fw-bold);
+  white-space: nowrap;
+}
+
+.stats-streak svg {
+  width: 15px;
+  height: 15px;
+}
+
+/* KPI 卡 */
+.stats-kpi__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+
+.stats-kpi__icon {
+  width: 34px;
+  height: 34px;
+  border-radius: 11px;
+  display: grid;
+  place-items: center;
+  background: var(--color-surface);
+  color: var(--color-primary);
+  font-size: 18px;
+}
+
+.stats-kpi__icon svg {
+  width: 18px;
+  height: 18px;
+}
+
+.stats-kpi__hint {
+  font-size: 10px;
+  font-weight: var(--fw-bold);
+  letter-spacing: 0.08em;
+  color: var(--color-text-subtle);
+}
+
+/* 趋势 / 热力 */
+.stats-insights {
+  display: grid;
+  gap: var(--space-3);
+}
+
+.stats-card__head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+
+.stats-card__foot {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-2);
+  padding-top: var(--space-2);
+  border-top: 1px solid var(--color-line);
+  font-size: var(--fs-meta);
+  color: var(--color-text-subtle);
+}
+
+.stats-legend {
+  display: inline-flex;
+  gap: var(--space-2);
+  padding-top: 2px;
+  font-size: 10px;
+  color: var(--color-text-muted);
+  white-space: nowrap;
+}
+
+.stats-legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.stats-legend__dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  display: inline-block;
+  background: var(--color-primary);
+}
+
+.stats-legend__dot--review {
+  background: var(--color-accent-mint-border);
+}
+
+.stats-trend {
+  display: flex;
+  align-items: flex-end;
+  gap: 7px;
+  height: 132px;
+  padding-top: 6px;
+}
+
+.stats-trend__group {
+  flex: 1;
+  height: 100%;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 3px;
+  min-width: 0;
+}
+
+.stats-trend__bar {
+  width: 42%;
+  max-width: 18px;
+  min-height: 3px;
+  height: var(--h, 4%);
+  border-radius: 6px 6px 2px 2px;
+  background: var(--color-primary);
+}
+
+.stats-trend__bar--review {
+  background: var(--color-accent-mint-border);
+}
+
+.stats-trend__labels {
+  display: flex;
+  gap: 7px;
+  margin-top: 5px;
+}
+
+.stats-trend__labels span {
+  flex: 1;
+  min-width: 0;
+  text-align: center;
+  font-size: 9px;
+  color: var(--color-text-subtle);
+  white-space: nowrap;
+}
+
+.stats-trend__labels.is-dense {
+  gap: 2px;
+}
+
+.stats-trend__labels.is-dense span {
+  font-size: 8px;
+}
+
+.stats-trend.is-dense {
+  gap: 2px;
+}
+
+.stats-trend.is-dense .stats-trend__group {
+  gap: 1px;
+}
+
+.stats-trend.is-dense .stats-trend__bar {
+  width: 46%;
+  max-width: none;
+  border-radius: 3px 3px 1px 1px;
+}
+
+/* 30 天热力 */
+.stats-heat {
+  justify-content: space-between;
+}
+
+.stats-heat__legend {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 9px;
+  color: var(--color-text-subtle);
+}
+
+.stats-heat__legend i {
+  width: 10px;
+  height: 10px;
+  border-radius: 3px;
+  background: var(--color-surface-muted);
+}
+
+.stats-heat__legend i[data-level="1"] {
+  background: var(--color-accent-mint-container);
+}
+
+.stats-heat__legend i[data-level="2"] {
+  background: var(--c-mint-200);
+}
+
+.stats-heat__legend i[data-level="3"] {
+  background: var(--c-mint-400);
+}
+
+.stats-heat__legend i[data-level="4"] {
+  background: var(--color-primary);
+}
+
+.stats-heat__grid {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.stats-heat__cell {
+  aspect-ratio: 1;
+  border-radius: 7px;
+  background: var(--color-surface-muted);
+}
+
+.stats-heat__cell[data-level="1"] {
+  background: var(--color-accent-mint-container);
+}
+
+.stats-heat__cell[data-level="2"] {
+  background: var(--c-mint-200);
+}
+
+.stats-heat__cell[data-level="3"] {
+  background: var(--c-mint-400);
+}
+
+.stats-heat__cell[data-level="4"] {
+  background: var(--color-primary);
+}
+
+/* 掌握度 */
+.stats-mastery {
+  gap: var(--space-2);
+}
+
+.stats-mastery__rate {
+  font-size: var(--fs-num);
+  line-height: 1;
+  color: var(--color-primary);
+  letter-spacing: -0.03em;
+}
+
+.stats-meters {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.stats-meter {
+  display: grid;
+  grid-template-columns: 54px minmax(0, 1fr) 36px;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: var(--tap-min);
+  padding: 0;
+  border: 0;
+  background: transparent;
+  text-align: left;
+  font-size: var(--fs-meta);
+}
+
+.stats-meter b {
+  text-align: right;
+}
+
+.stats-meter__track {
+  height: var(--bar-h);
+  border-radius: var(--radius-pill);
+  background: var(--color-surface-muted);
+  overflow: hidden;
+}
+
+.stats-meter__fill {
+  display: block;
+  width: var(--p, 0%);
+  height: 100%;
+  border-radius: inherit;
+  background: var(--color-primary);
+}
+
+/* 需要关注 */
+.stats-attention {
+  position: relative;
+  min-height: 104px;
+  padding: 13px;
+  text-align: left;
+  gap: 4px;
+  overflow: hidden;
+  border-radius: var(--radius-card);
+}
+
+.stats-attention__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+
+.stats-attention__icon {
+  width: 32px;
+  height: 32px;
+  border-radius: 10px;
+  display: grid;
+  place-items: center;
+  background: var(--color-surface);
+  color: var(--color-primary);
+  font-size: 17px;
+}
+
+.stats-attention__icon svg {
+  width: 17px;
+  height: 17px;
+}
+
+.stats-attention__value {
+  font-size: var(--fs-num);
+  line-height: 1;
+  letter-spacing: -0.03em;
+}
+
+.stats-attention__label {
+  font-size: var(--fs-meta);
+  font-weight: var(--fw-bold);
+}
+
+.stats-attention__chevron {
+  position: absolute;
+  right: 10px;
+  bottom: 10px;
+  width: 15px;
+  height: 15px;
+  opacity: 0.5;
+}
+
+/* 锁定模块 */
+.stats-locked {
+  min-height: 280px;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  padding: var(--space-6) var(--space-5);
+  text-align: center;
+}
+
+.stats-locked__icon {
+  width: 60px;
+  height: 60px;
+  border-radius: 20px;
+  display: grid;
+  place-items: center;
+  background: var(--color-accent-amber-container);
+  color: var(--color-accent-amber);
+  font-size: 28px;
+}
+
+.stats-locked__icon svg {
+  width: 28px;
+  height: 28px;
+}
+
+.stats-locked__kicker {
+  font-size: var(--fs-meta);
+  font-weight: var(--fw-semibold);
+  letter-spacing: 0.08em;
+  color: var(--color-text-subtle);
+}
+
+.stats-locked b {
+  font-size: var(--fs-h2);
+}
+
+.stats-locked .btn {
+  min-width: 180px;
+  margin-top: var(--space-1);
+}
+
+/* 统计 Sheet */
+.stats-sheet {
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+}
+
+.stats-sheet__row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-3) 0;
+  border-bottom: 1px solid var(--color-line);
+}
+
+.stats-sheet__row:last-child {
+  border-bottom: 0;
+}
+
+.stats-sheet__actions {
+  display: flex;
+  gap: var(--space-2);
+  padding-top: var(--space-1);
+}
+
+.stats-sheet__actions .btn--primary {
+  flex: 1;
+}
+
+/* 底部说明 */
+.stats-footnote {
+  padding: 0 var(--space-1);
+  line-height: 1.6;
+}
+
+@container app (min-width: 700px) {
+  .stats-insights {
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+    align-items: start;
+  }
+
+  .stats-trend {
+    height: 150px;
+  }
 }

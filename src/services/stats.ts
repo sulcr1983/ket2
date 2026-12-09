@@ -1,7 +1,7 @@
 import { masteryBucket } from '@/core/mastery'
 import { cardKeyFor } from '@/core/session'
 import { localDayKey } from '@/kernel/day'
-import { get, getAll, type StoreName } from '@/platform/idb'
+import { get, getAll } from '@/platform/idb'
 
 export interface TodayStats {
   dayKey: string
@@ -61,11 +61,22 @@ export interface StatsSummary {
   accuracy: number | null
 }
 
+export type StatsKpiKey = 'new' | 'review' | 'accuracy' | 'streak'
+
+export interface StatsKpi {
+  key: StatsKpiKey
+  label: string
+  value: number | null
+  unit?: string
+  hint?: string
+}
+
 export interface ModuleStats {
   id: StatsModuleId
   label: string
   available: boolean
   plannedMetrics?: string[]
+  kpis?: StatsKpi[]
   summary?: StatsSummary
   today?: TodayStats
   trend?: DailyPoint[]
@@ -80,6 +91,30 @@ export interface ModuleStats {
   spellingErrors?: StatsWordItem[]
   spellingErrorCount?: number
 }
+
+/**
+ * 模块适配器上下文：共享范围、词库与事实数据。
+ * 未来真题/阅读/口语适配器只消费这个上下文，不直接碰页面。
+ */
+interface StatsModuleContext {
+  db: IDBDatabase
+  range: StatsRange
+  from: number
+  to: number
+  packId?: string
+  packName?: string
+  words: PackWordRecord[]
+  reviews: ReviewRecord[]
+  cards: Map<string, CardRecord>
+  events: EventRecord[]
+  summary: StatsSummary
+  today: TodayStats
+  trend: DailyPoint[]
+  activity: DailyPoint[]
+  dayStreak: number
+}
+
+type ModuleAdapter = (context: StatsModuleContext) => Promise<ModuleStats | undefined>
 
 export interface StatsDashboard {
   range: StatsRange
@@ -246,12 +281,6 @@ function summarise(reviews: ReviewRecord[]): StatsSummary {
   }
 }
 
-function reviewsInRange(reviews: ReviewRecord[], from: number, to: number): ReviewRecord[] {
-  return reviews.filter(
-    (review) => typeof review.ts === 'number' && review.ts >= from && review.ts < to,
-  )
-}
-
 function buildSeries(reviews: ReviewRecord[], from: number, to: number): DailyPoint[] {
   const points = new Map(dayKeys(from, to).map((key) => [key, emptyDay(key)]))
   for (const review of reviews) {
@@ -415,6 +444,72 @@ async function resolvePack(
   return { packId: installed?.packId, pack: installed }
 }
 
+function reservedModule(meta: (typeof STATS_MODULES)[number]): ModuleStats {
+  return {
+    id: meta.id,
+    label: meta.label,
+    available: false,
+    plannedMetrics: [...meta.plannedMetrics],
+  }
+}
+
+async function buildWordsModule(context: StatsModuleContext): Promise<ModuleStats> {
+  const { db, words, cards, packId, events, from, to, summary, today, trend, activity, dayStreak } =
+    context
+  const mastery = masteryOf(words, cards, packId)
+  const weakAll = wordItems(words, cards, packId, 'weak')
+  const forgetAll = wordItems(words, cards, packId, 'forget')
+  const wrongAll = wordItems(words, cards, packId, 'wrong')
+  const wordEids = new Set(words.map((word) => word.eid))
+  const spelling = spellingItems(events, wordEids, from, to)
+
+  const [weakWords, forgetfulWords, wrongWords, spellingErrors] = await Promise.all([
+    attachWords(db, weakAll.slice(0, 20)),
+    attachWords(db, forgetAll.slice(0, 20)),
+    attachWords(db, wrongAll.slice(0, 20)),
+    attachWords(db, spelling.slice(0, 20)),
+  ])
+
+  return {
+    id: 'words',
+    label: '背单词',
+    available: true,
+    kpis: [
+      { key: 'new', label: '新学', value: summary.newLearned, unit: '词' },
+      { key: 'review', label: '复习', value: summary.reviewed, unit: '词' },
+      { key: 'accuracy', label: '正确率', value: summary.accuracy, unit: '%' },
+      {
+        key: 'streak',
+        label: '连续学习天数',
+        value: dayStreak,
+        unit: '天',
+        hint: '全应用',
+      },
+    ],
+    summary,
+    today,
+    trend,
+    activity,
+    mastery,
+    weakWords,
+    forgetfulWords,
+    wrongWords,
+    weakCount: weakAll.length,
+    forgetfulCount: forgetAll.length,
+    wrongCount: wrongAll.length,
+    spellingErrors,
+    spellingErrorCount: spelling.reduce((sum, item) => sum + item.count, 0),
+  }
+}
+
+/**
+ * 模块适配器表：未来真题/阅读/口语上线时，只需在这里注册 buildExamModule 等。
+ * 页面只消费 ModuleStats，Tab、卡片布局与 Sheet 不需要改。
+ */
+const MODULE_ADAPTERS: Partial<Record<StatsModuleId, ModuleAdapter>> = {
+  words: buildWordsModule,
+}
+
 export async function getStatsDashboard(
   db: IDBDatabase,
   options: StatsDashboardOptions = {},
@@ -455,58 +550,40 @@ export async function getStatsDashboard(
   const cards = packId
     ? cardMap(await getAll<CardRecord>(db, 'cards'))
     : new Map<string, CardRecord>()
-  const mastery = masteryOf(words, cards, packId)
-  const weakAll = wordItems(words, cards, packId, 'weak')
-  const forgetAll = wordItems(words, cards, packId, 'forget')
-  const wrongAll = wordItems(words, cards, packId, 'wrong')
-  const weak = weakAll.slice(0, 20)
-  const forget = forgetAll.slice(0, 20)
-  const wrong = wrongAll.slice(0, 20)
-
-  const wordEids = new Set(words.map((word) => word.eid))
   const events = await getAll<EventRecord>(
     db,
     'events',
     IDBKeyRange.bound(window.from, window.to, false, true),
     'ts',
   )
-  const spelling = spellingItems(events, wordEids, window.from, window.to)
+  const pet = await get<PetRecord>(db, 'pet', 'state')
+  const dayStreak = Math.max(0, Number(pet?.dayStreak ?? 0))
 
-  const [weakWords, forgetfulWords, wrongWords, spellingErrors, pet] = await Promise.all([
-    attachWords(db, weak),
-    attachWords(db, forget),
-    attachWords(db, wrong),
-    attachWords(db, spelling.slice(0, 20)),
-    get<PetRecord>(db, 'pet', 'state'),
-  ])
-
-  const wordsModule: ModuleStats = {
-    id: 'words',
-    label: '背单词',
-    available: true,
+  const context: StatsModuleContext = {
+    db,
+    range,
+    from: window.from,
+    to: window.to,
+    packId,
+    packName: pack?.name,
+    words,
+    reviews: scoped,
+    cards,
+    events,
     summary,
     today,
     trend,
     activity,
-    mastery,
-    weakWords,
-    forgetfulWords,
-    wrongWords,
-    weakCount: weakAll.length,
-    forgetfulCount: forgetAll.length,
-    wrongCount: wrongAll.length,
-    spellingErrors,
-    spellingErrorCount: spelling.reduce((sum, item) => sum + item.count, 0),
+    dayStreak,
   }
-  const modules = STATS_MODULES.map((meta): ModuleStats => {
-    if (meta.id === 'words') return wordsModule
-    return {
-      id: meta.id,
-      label: meta.label,
-      available: false,
-      plannedMetrics: [...meta.plannedMetrics],
-    }
-  })
+
+  const modules = await Promise.all(
+    STATS_MODULES.map(async (meta): Promise<ModuleStats> => {
+      const adapter = MODULE_ADAPTERS[meta.id]
+      const built = adapter ? await adapter(context) : undefined
+      return built ?? reservedModule(meta)
+    }),
+  )
 
   return {
     range,
@@ -516,7 +593,7 @@ export async function getStatsDashboard(
     generatedAt: now,
     packId,
     packName: pack?.name,
-    dayStreak: Math.max(0, Number(pet?.dayStreak ?? 0)),
+    dayStreak,
     today,
     modules,
   }
@@ -547,5 +624,3 @@ export async function getMinimalStats(db: IDBDatabase, now = Date.now()): Promis
     dayStreak: Math.max(0, Number(pet?.dayStreak ?? 0)),
   }
 }
-
-export type StatsStoreName = StoreName
