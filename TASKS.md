@@ -2,7 +2,7 @@
 
 > **地位**：MVP-1 的唯一执行任务板；不是产品/契约真源。任务范围、验收以 BLUEPRINT、PRODUCT、DECISIONS、docs/spec 为准。
 >
-> **当前**：2026-12-09；生产测试 **254/254**（60 文件，`npm run check` 实测）；**T-014～T-018、T-062～T-065 已完成，MVP-1 浏览器验收通过**（`tests/results/mvp1-acceptance-2026-12-08.json`）；**0.1.3 已发布**（deployment `21a2d196`，`index-Bppy1sZo.js`，生产冒烟 29/29）；T-107 开源方案优先机制完成（D-098）；T-108～T-110 完成（备份校验/测试稳定性/调研前置）；**T-111～T-115 前端差距修复、真机反馈修复与统计仪表盘已完成**（P0×3、hero/触控/续练/未安装详情、D-100 商店元数据、词汇/错题详情、下载取消/共享模块、统计四模块预留，`delivery/frontend-audit-20261209/`）；T-106 自动化审计完成，真机项 BLOCKED（见 T-106 / `docs/spec/10` §10）。状态对齐依据 D-092。
+> **当前**：2026-12-09；生产测试 **254/254**（60 文件，`npm run check` 实测）；**T-014～T-018、T-062～T-065 已完成，MVP-1 浏览器验收通过**（`tests/results/mvp1-acceptance-2026-12-08.json`）；**0.1.3 已发布**（统计页增量 deployment `1daf0dcc`，`index-Y_t4fE2a.js`，生产冒烟 20/20；前一版 `21a2d196` 全量 29/29）；T-107 开源方案优先机制完成（D-098）；T-108～T-110 完成（备份校验/测试稳定性/调研前置）；**T-111～T-115 前端差距修复、真机反馈修复与统计仪表盘已完成**（P0×3、hero/触控/续练/未安装详情、D-100 商店元数据、词汇/错题详情、下载取消/共享模块、统计四模块预留，`delivery/frontend-audit-20261209/`）；T-106 自动化审计完成，真机项 BLOCKED（见 T-106 / `docs/spec/10` §10）。状态对齐依据 D-092。
 
 ---
 
@@ -639,7 +639,7 @@
     - [x] `components.css`：纯 CSS 趋势/热力/掌握度/锁定占位；无图表依赖。
     - [x] 测试：`stats.test.ts` 8 项、`stats-page.test.ts` 8 项；覆盖当前词库、范围、掌握度、薄弱/易忘/错题/拼写、四模块占位、导航审计。
   - 验收：`npm run check` 60 文件 / 254 项全过；`NODE_OPTIONS= npm run build` 通过。
-  - 证据：2026-12-09 实测 `npm run check` 60/254；`vite build` 成功（StatsPage 20.38 kB / gzip 7.58 kB）；浏览器 412/768/1024 三档 0 横向溢出，空态与四模块 Tab 正常。
+  - 证据：2026-12-09 实测 `npm run check` 60/254；`vite build` 成功（StatsPage 20.39 kB / gzip 7.59 kB）；浏览器 412/768/1024 三档 0 横向溢出，空态与四模块 Tab 正常；已部署 deployment `1daf0dcc-d248-4ea9-b69c-11c5af35c5b5`，生产冒烟 20/20（`tests/results/release-stats-20261209-1835/`）。
 
 ---
 
@@ -653,6 +653,7 @@
     - [x] Cloudflare Pages 正式部署 0.1.1（deployment `8fac7c93`）
     - [x] Cloudflare Pages 正式部署 0.1.2（deployment `7d84ffb9-2caa-462c-bf8a-d6fdc32254f5`，2026-12-09）
     - [x] Cloudflare Pages 正式部署 0.1.3（deployment `21a2d196-b8aa-4ee3-a2f3-c0f0e8cc25e6`，2026-12-09）
+    - [x] Cloudflare Pages 统计页增量部署（deployment `1daf0dcc-d248-4ea9-b69c-11c5af35c5b5`，commit `df72d5d`，2026-12-09）
     - [ ] Worker/R2 部署（归入 T-104b，D-103；不创建空部署）
   - 验收：不创建空部署；未授权不部署；发布检查通过。
   - 证据（2026-12-09）：
@@ -661,6 +662,7 @@
     - 证据目录 `tests/results/release-0.1.1-20261209-1221/`（all-tests、summary、release、smoke、三档截图）。
     - **0.1.2 发布证据**：`tests/results/release-0.1.2-20261209-1731/`（all-tests、summary、release、smoke、三档截图）；生产指纹 `assets/index-72HznvDS.js` 与本地一致；生产冒烟 24/24（首启/装包/四关/结果奖励/17 路由三档/静态资源/PWA/0 console/0 HTTP≥400）。
     - **0.1.3 发布证据**：`tests/results/release-0.1.3-20261209-1801/`；生产指纹 `assets/index-Bppy1sZo.js`，生产冒烟 29/29。
+    - **统计页增量发布证据**：`tests/results/release-stats-20261209-1835/`（release/smoke/summary/all-tests/三档截图）；生产指纹 `assets/index-Y_t4fE2a.js`，生产冒烟 20/20，0 console error；回滚目标 `21a2d196-b8aa-4ee3-a2f3-c0f0e8cc25e6`。
     - 0.1.3 回滚目标 `7d84ffb9-2caa-462c-bf8a-d6fdc32254f5`（`index-72HznvDS.js`）；回滚命令见 spec 11 §4.8 D。
 
 - [ ] **T-101 真题模块** — DEFERRED · L5

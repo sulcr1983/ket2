@@ -1,0 +1,130 @@
+{
+  "startedAt": "2026-12-09T10:36:23.522Z",
+  "baseUrl": "https://ket2.pages.dev",
+  "checks": {
+    "title": {
+      "ok": true,
+      "detail": "小S英语 V3"
+    },
+    "home-shell": {
+      "ok": true,
+      "detail": "小S英语 我家的私人英语教练 欢迎使用小S英语 先下载一次基础词池 基础词池 24,079 词 · 约 3.5MB（压缩后） 下载一次，之后离线也能学 下载基础词池 词库 词库商店 换一个词库学 词汇表 错题本 把错的捡回来 首页 背单词 统计"
+    },
+    "home-nav-tabs": {
+      "ok": true,
+      "detail": {
+        "count": 3
+      }
+    },
+    "manifest-link": {
+      "ok": true,
+      "detail": "/manifest.webmanifest"
+    },
+    "manifest-fetch": {
+      "ok": true,
+      "detail": {
+        "ok": true,
+        "type": "application/manifest+json"
+      }
+    },
+    "service-worker": {
+      "ok": true,
+      "detail": {
+        "supported": true,
+        "scope": "https://ket2.pages.dev/",
+        "active": true
+      }
+    },
+    "stats-module-tabs": {
+      "ok": true,
+      "detail": {
+        "count": 4
+      }
+    },
+    "stats-range-buttons": {
+      "ok": true,
+      "detail": {
+        "count": 4
+      }
+    },
+    "stats-content": {
+      "ok": true,
+      "detail": "统计 还没有选词库 · 去词库商店选一个 背单词 真题 读课文 口语 今日 近 7 天 近 30 天 全部 还没有选词库 先去词库商店选一个词库，统计才有归属。 去词库商店 首页 背单词 统计"
+    },
+    "no-horizontal-overflow-412": {
+      "ok": true,
+      "detail": {
+        "overflow": 0
+      }
+    },
+    "no-horizontal-overflow-768": {
+      "ok": true,
+      "detail": {
+        "overflow": 0
+      }
+    },
+    "no-horizontal-overflow-1024": {
+      "ok": true,
+      "detail": {
+        "overflow": 0
+      }
+    },
+    "route-/words": {
+      "ok": true,
+      "detail": {
+        "length": 60,
+        "newConsoleErrors": 0
+      }
+    },
+    "route-/packs": {
+      "ok": true,
+      "detail": {
+        "length": 1771,
+        "newConsoleErrors": 0
+      }
+    },
+    "route-/me": {
+      "ok": true,
+      "detail": {
+        "length": 1395,
+        "newConsoleErrors": 0
+      }
+    },
+    "route-/words/list": {
+      "ok": true,
+      "detail": {
+        "length": 73,
+        "newConsoleErrors": 0
+      }
+    },
+    "route-/words/wrong": {
+      "ok": true,
+      "detail": {
+        "length": 96,
+        "newConsoleErrors": 0
+      }
+    },
+    "route-/me/xunfei": {
+      "ok": true,
+      "detail": {
+        "length": 164,
+        "newConsoleErrors": 0
+      }
+    },
+    "static-image": {
+      "ok": true,
+      "detail": {
+        "ok": true,
+        "type": "image/webp",
+        "bytes": 69174
+      }
+    },
+    "console-errors": {
+      "ok": true,
+      "detail": []
+    }
+  },
+  "errors": [],
+  "finishedAt": "2026-12-09T10:36:41.988Z",
+  "ok": true
+}

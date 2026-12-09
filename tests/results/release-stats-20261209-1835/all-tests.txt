@@ -1,0 +1,11 @@
+2026-12-09 18:30 clean worktree @ df72d5d
+npm run check
+  60 test files / 254 tests passed
+npm run check:pwa
+  ok: 52 entries, 0 forbidden, 0 generated
+NODE_OPTIONS= npm run build
+  ok; local fingerprint assets/index-Y_t4fE2a.js
+wrangler pages deploy dist --project-name=ket2 --branch=main
+  deployment 1daf0dcc-d248-4ea9-b69c-11c5af35c5b5
+production smoke https://ket2.pages.dev
+  20/20 passed; 0 console errors
