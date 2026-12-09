@@ -6,15 +6,17 @@ const root = process.cwd()
 const home = readFileSync(resolve(root, 'src/ui/pages/HomePage.vue'), 'utf8')
 
 describe('home library entry visual', () => {
-  it('uses registered compact card and tile classes for library entries', () => {
-    expect(home).toContain('card card--row card--current')
-    expect(home).toContain('card card--tile card--sky')
-    expect(home).toContain('card card--tile card--violet')
-    expect(home).toContain('class="stats"')
+  it('uses the shared QuickLinkCard for vocabulary and wrong-book entries', () => {
+    expect(home).toContain("import QuickLinkCard from '@/ui/components/QuickLinkCard.vue'")
+    expect(home).toContain('class="quick-grid"')
+    expect(home).toContain('title="词汇表"')
+    expect(home).toContain('title="错题本"')
+    expect(home).not.toContain('card--tile')
   })
 
-  it('does not use the old compact list for the home library block', () => {
-    expect(home).not.toContain('class="card list list--compact"')
+  it('keeps the store entry as a current-pack row, not a hardcoded tile', () => {
+    expect(home).toContain('card card--row card--current')
+    expect(home).not.toContain('class="stats"')
   })
 
   it('keeps all three navigation targets', () => {

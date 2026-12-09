@@ -707,6 +707,21 @@
 - **影响**：`src/services/stats.ts`、`src/ui/pages/StatsPage.vue`、`src/ui/components.css`、stats 页面/服务测试、`docs/spec/09`/`10`/`12`/`15`、`PRODUCT.md` §3.5、`TASKS.md` T-115；不新增依赖、路由或顶层目录。
 - **关联**：BLUEPRINT §8.1；D-024、D-075、D-098、D-103；T-013、T-105。
 
+#### D-106　更新提示、首页快捷卡与本地列表体验
+- **状态**：已生效（2026-12-09 用户真机反馈后授权）
+- **来源**：用户反馈“检查更新太慢、更新记录全量展示、发现新版本还要点按钮、提示土气”；“首页词汇表/错题本格子难看”；“词汇表本地也慢”；“申请持久化没反应/我的页放词库商店不理解”。
+- **决策内容**：
+  1. **检查更新不阻塞**：`registration.update()` 最多等 2.5s；超时返回 `pending` 并提示“后台检查”，新 SW 就绪仍由 `onNeedRefresh` 自动应用；不再固定轮询 5s/1.2s。发现新版本不再显示“立即更新/稍后”按钮，顶层页 1.2s 后自动应用；学习四关/详情页不打断，回到安全页再应用。
+  2. **统一提示**：`UpdateNotice`（`Teleport to="body"`）承载 checking/latest/found/updating/offline/error；顶部浮层、薄荷白卡、图标+两行文字、无操作按钮；checking/updating 持续，其余 2.6s 收起；不新增黄色警告条。
+  3. **更新记录**：设置页只留“更新记录”按钮，打开 `SheetShell`；默认展开最新一条，历史版本折叠，不再全量平铺。
+  4. **首页入口**：词汇表/错题本改用 `QuickLinkCard` 共享组件（图标+标题+副文案+箭头），删除页面硬编码 `.card--tile` 大图标格；词库商店仍是独立当前词库行。
+  5. **词汇表性能**：`getMany` 同一 IDB 事务批量读 entries；页面首批 120 条、`content-visibility:auto`、显示更多；筛选/搜索仍作用于全量。
+  6. **错题本**：顶部待巩固摘要 + 排序 + 全部重刷；列表改单列行卡（词/释义/错误次数/最近），不再两列网格+“查看”药丸。
+  7. **我的页**：只保留学习目标、存储、备份、语音服务、应用更新；移除词库商店/词汇表/错题本重复入口。持久化结果写回存储卡（已开启/未授予原因/主屏幕建议），按钮在已持久化时禁用。
+- **理由**：把“更新”从需要用户决策的横幅改成后台自动完成；把入口和信息架构收敛到单一位置；本地列表按事务批量读取+分批渲染解决大词库卡顿。
+- **影响**：`src/shell/pwa.ts`、`src/ui/composables/updateNotice.ts`、`src/ui/components/UpdateNotice.vue`、`App.vue`、`MePage.vue`、`HomePage.vue`、`QuickLinkCard.vue`、`VocabPage.vue`、`WrongbookPage.vue`、`platform/idb.ts`、`services/learning/library.ts`、对应 CSS/测试、spec 12/14、TASKS T-116。
+- **关联**：D-083、D-101、D-105；版本 0.1.4。
+
 ---
 
 ## 3. 变更协议

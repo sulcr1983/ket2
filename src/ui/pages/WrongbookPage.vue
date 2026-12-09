@@ -119,32 +119,31 @@ onMounted(load)
     </div>
 
     <div class="content content--vcenter">
-      <div class="banner">
-        <UIcon name="i-ph-info" />
-        <span>拼写连续答对 2 次会自动移出，不需要手动删除。</span>
-      </div>
-
-      <div class="row" role="group" aria-label="排序">
-        <button
-          v-for="s in SORTS"
-          :key="s[0]"
-          type="button"
-          class="chip chip--outline"
-          :class="{ 'is-on': sort === s[0] }"
-          @click="sort = s[0]"
-        >
-          {{ s[1] }}
+      <section v-if="!loading && items.length" class="card wrong-summary">
+        <div class="wrong-summary__head">
+          <span class="wrong-summary__num">{{ items.length }}</span>
+          <span class="grow wrong-summary__copy">
+            <b>个待巩固</b>
+            <span class="meta">拼写连对 2 次自动移出；跳过也会进本。</span>
+          </span>
+          <img class="wrong-summary__art" src="/assets/generated/wrongbook@2x.webp" alt="" />
+        </div>
+        <div class="row" role="group" aria-label="排序">
+          <button
+            v-for="s in SORTS"
+            :key="s[0]"
+            type="button"
+            class="chip chip--outline"
+            :class="{ 'is-on': sort === s[0] }"
+            @click="sort = s[0]"
+          >
+            {{ s[1] }}
+          </button>
+        </div>
+        <button class="btn btn--primary btn--block" type="button" @click="drillAll">
+          全部重刷
         </button>
-      </div>
-
-      <button
-        class="btn btn--primary btn--block"
-        type="button"
-        :disabled="!items.length"
-        @click="drillAll"
-      >
-        全部重刷
-      </button>
+      </section>
 
       <div v-if="loading" class="stack" role="status" aria-live="polite" aria-busy="true">
         <div v-for="i in 4" :key="i" class="skeleton" />
@@ -164,22 +163,24 @@ onMounted(load)
       </div>
 
       <template v-else>
-        <p class="section-title">背单词</p>
-        <div class="card list list--grid">
+        <p class="section-title">待巩固单词</p>
+        <div class="wrong-list">
           <button
             v-for="v in sorted"
             :key="v.eid"
             type="button"
-            class="list__item"
+            class="wrong-row"
             @click="openDetail(v)"
           >
-            <span class="grow">
+            <span class="wrong-row__main">
               <b>{{ v.w }}</b>
-              <span class="list__sub">
-                {{ wrongLabel(v) }} · 最近 {{ fmtTime(v.wrongUpdatedAt) }}
-              </span>
+              <span class="meta">{{ v.zh }}</span>
             </span>
-            <span class="chip chip--amber">查看</span>
+            <span class="wrong-row__side">
+              <span class="chip chip--amber">{{ wrongLabel(v) }}</span>
+              <span class="meta">最近 {{ fmtTime(v.wrongUpdatedAt) }}</span>
+            </span>
+            <UIcon name="i-ph-caret-right" class="wrong-row__go" />
           </button>
         </div>
 

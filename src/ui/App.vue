@@ -10,9 +10,11 @@
 import { computed, onMounted, onUnmounted, ref, watch } from 'vue'
 import { RouterView, useRoute, useRouter } from 'vue-router'
 import AppTabbar from '@/ui/components/AppTabbar.vue'
+import UpdateNotice from '@/ui/components/UpdateNotice.vue'
 import { useApp } from '@/ui/composables/useApp'
 import { applyFontSize } from '@/ui/composables/useFontSize'
 import { installScrollRestoration } from '@/ui/composables/useBackNav'
+import { showUpdateNotice } from '@/ui/composables/updateNotice'
 import { getLearningSettings } from '@/services/settings'
 import { onAppUpdateReady } from '@/shell/pwa'
 
@@ -47,23 +49,30 @@ function syncOnlineState(): void {
   offline.value = typeof navigator !== 'undefined' && navigator.onLine === false
 }
 
-/** 自动应用更新只在顶层 tab 与页面可见时进行（D-083：安全时机切换） */
+/** 自动应用更新只在顶层 tab 与页面可见时进行（D-083 安全时机；D-103 去掉手动按钮） */
 const AUTO_APPLY_ROUTES = new Set(['home', 'words', 'stats'])
-const AUTO_APPLY_SECONDS = 15
+const AUTO_APPLY_MS = 1200
 
 const app = useApp()
 
 const updateReady = ref(false)
 const updating = ref(false)
-const autoApplySuppressed = ref(false)
-const autoCountdown = ref(0)
 let runUpdate: (() => Promise<void>) | null = null
 let autoApplyTimer: number | undefined
 
 const disposeUpdate = onAppUpdateReady((apply) => {
   runUpdate = apply
   updateReady.value = true
-  autoApplySuppressed.value = false
+  showUpdateNotice(
+    'found',
+    '发现新版本',
+    isLearningRoute.value
+      ? '学完这一轮会自动更新'
+      : AUTO_APPLY_ROUTES.has(activeName.value)
+        ? '正在为你自动更新，不需要操作'
+        : '回到首页后会自动更新',
+    { persist: true },
+  )
   scheduleAutoApply()
 })
 
@@ -73,33 +82,23 @@ const disposeScrollRestoration = installScrollRestoration(router)
 onUnmounted(() => {
   disposeUpdate()
   disposeScrollRestoration()
-  window.clearInterval(autoApplyTimer)
+  window.clearTimeout(autoApplyTimer)
   document.removeEventListener('visibilitychange', scheduleAutoApply)
   window.removeEventListener('online', syncOnlineState)
   window.removeEventListener('offline', syncOnlineState)
 })
 
 /**
- * 顶层 tab + 页面可见 + 用户未点「稍后」时，倒计时后自动切换。
- * 学习四关、内容包/设置等页面只显示提示，避免打断操作。
+ * 顶层 tab + 页面可见时，1.2s 后自动切换。
+ * 学习四关/详情页不打断；导航回顶层后由 watch 再触发。
  */
 function scheduleAutoApply(): void {
-  window.clearInterval(autoApplyTimer)
+  window.clearTimeout(autoApplyTimer)
   autoApplyTimer = undefined
-  autoCountdown.value = 0
-  if (!updateReady.value || autoApplySuppressed.value) return
+  if (!updateReady.value || updating.value) return
   if (!AUTO_APPLY_ROUTES.has(activeName.value)) return
   if (document.visibilityState !== 'visible') return
-
-  autoCountdown.value = AUTO_APPLY_SECONDS
-  autoApplyTimer = window.setInterval(() => {
-    autoCountdown.value -= 1
-    if (autoCountdown.value <= 0) {
-      window.clearInterval(autoApplyTimer)
-      autoApplyTimer = undefined
-      void applyUpdateNow()
-    }
-  }, 1000)
+  autoApplyTimer = window.setTimeout(() => void applyUpdateNow(), AUTO_APPLY_MS)
 }
 
 watch(() => [updateReady.value, activeName.value], scheduleAutoApply)
@@ -107,19 +106,16 @@ watch(() => [updateReady.value, activeName.value], scheduleAutoApply)
 async function applyUpdateNow(): Promise<void> {
   if (!runUpdate || updating.value) return
   updating.value = true
-  window.clearInterval(autoApplyTimer)
+  window.clearTimeout(autoApplyTimer)
+  showUpdateNotice('updating', '正在更新', '马上就好，不需要操作', { persist: true })
   try {
     await runUpdate()
+  } catch {
+    updateReady.value = false
+    showUpdateNotice('error', '更新失败', '稍后再检查一次就好', { persist: false })
   } finally {
     updating.value = false
   }
-}
-
-function later(): void {
-  updateReady.value = false
-  autoApplySuppressed.value = true
-  window.clearInterval(autoApplyTimer)
-  autoCountdown.value = 0
 }
 
 onMounted(async () => {
@@ -156,30 +152,11 @@ onMounted(async () => {
         <UIcon name="i-ph-wifi-slash" />
         <span>现在离线，已下载的内容可以继续学。</span>
       </div>
-      <div v-if="updateReady && !isLearningRoute" class="lightbar">
-        <div class="banner banner--warn">
-          <span class="grow">
-            {{
-              autoCountdown > 0
-                ? `发现新版本，${autoCountdown} 秒后自动更新`
-                : '有新版本可用，学完这一轮再切换也可以。'
-            }}
-          </span>
-          <button class="btn btn--secondary btn--sm" type="button" @click="later">稍后</button>
-          <button
-            class="btn btn--primary btn--sm"
-            type="button"
-            :disabled="updating"
-            @click="applyUpdateNow"
-          >
-            {{ updating ? '更新中…' : '立即更新' }}
-          </button>
-        </div>
-      </div>
       <RouterView v-slot="{ Component }">
         <component :is="Component" />
       </RouterView>
       <AppTabbar v-if="showTabbar" />
     </div>
+    <UpdateNotice />
   </div>
 </template>

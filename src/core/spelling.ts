@@ -15,6 +15,16 @@ export function normalizeSpelling(value: string): string {
     .toLowerCase()
 }
 
+/**
+ * 拼写目标：只保留字母与 `'`/`-`（与 V1 `spellTarget` 一致）。
+ *
+ * 词组里的空格不能变成不可见的字母块，否则槽位永远填不满；
+ * 中文标点、斜杠、句点等同样不参与拼写。
+ */
+export function spellTarget(value: string): string {
+  return normalizeSpelling(value).replace(/[^a-z'-]/g, '')
+}
+
 function stringList(value: unknown): string[] {
   return Array.isArray(value)
     ? value.filter((item): item is string => typeof item === 'string' && item.trim().length > 0)
@@ -25,13 +35,13 @@ export function acceptedSpellings(entry: SpellingEntry): string[] {
   return [
     ...new Set(
       [entry.w, ...stringList(entry.forms), ...stringList(entry.aliases)]
-        .map(normalizeSpelling)
+        .map(spellTarget)
         .filter(Boolean),
     ),
   ]
 }
 
 export function isSpellingAccepted(value: string, entry: SpellingEntry | PoolEntry): boolean {
-  const normalized = normalizeSpelling(value)
+  const normalized = spellTarget(value)
   return Boolean(normalized) && acceptedSpellings(entry).includes(normalized)
 }

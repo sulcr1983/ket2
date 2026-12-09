@@ -2,7 +2,7 @@ import { registerSW } from 'virtual:pwa-register'
 
 type UpdateApplier = (apply: () => Promise<void>) => void
 
-export type UpdateCheckResult = 'updated' | 'latest' | 'offline' | 'error'
+export type UpdateCheckResult = 'updated' | 'latest' | 'offline' | 'error' | 'pending'
 
 let updateHandler: UpdateApplier | null = null
 let updateSW: ((reloadPage?: boolean) => Promise<void>) | null = null
@@ -15,8 +15,8 @@ let lastCheckAt = 0
 const PERIODIC_CHECK_MS = 30 * 60 * 1000
 /** 回到前台时的检查节流，避免每次切换都请求 sw.js */
 const VISIBLE_CHECK_GAP_MS = 5 * 60 * 1000
-/** update() 之后等待新 SW 进入 waiting 的上限（大壳在慢网下需要时间） */
-const WAIT_FOR_WAITING_MS = 5000
+/** 手动检查的超时：浏览器偶发卡在 update()，不能把设置页按钮拖 60s */
+const CHECK_TIMEOUT_MS = 2500
 
 function notifyReady(): void {
   pendingUpdate = true
@@ -79,32 +79,22 @@ export async function checkForUpdate(force = false): Promise<UpdateCheckResult> 
   lastCheckAt = Date.now()
 
   try {
-    await registration.update()
-    const startedAt = Date.now()
-    const deadline = startedAt + WAIT_FOR_WAITING_MS
-    let sawInstalling = false
-    while (Date.now() < deadline) {
-      // pendingUpdate 说明 workbox-window 已触发 onNeedRefresh（新 SW 已就绪）
-      if (registration.waiting || pendingUpdate) {
-        notifyReady()
-        return 'updated'
-      }
-      if (registration.installing) {
-        sawInstalling = true
-      } else if (sawInstalling) {
-        // 安装结束却没有 waiting：本次更新失败/被放弃，按最新处理
-        break
-      } else if (Date.now() - startedAt >= 1200) {
-        // 1.2s 内没有出现安装：服务端没有新版本
-        break
-      }
-      await new Promise((resolve) => setTimeout(resolve, 300))
-    }
-    if (registration.waiting || pendingUpdate) {
+    // update() 本身可能被浏览器拖住（实测 dev 下 60s）；不能阻塞设置页。
+    // 超时后转为后台检查：若新 SW 就绪，workbox 的 onNeedRefresh 会自动应用。
+    const update = registration.update().then(
+      () => 'done' as const,
+      () => 'error' as const,
+    )
+    const outcome = await Promise.race([
+      update,
+      new Promise<'timeout'>((resolve) => window.setTimeout(() => resolve('timeout'), CHECK_TIMEOUT_MS)),
+    ])
+    if (outcome === 'error') return 'error'
+    if (registration.waiting || registration.installing || pendingUpdate) {
       notifyReady()
       return 'updated'
     }
-    return 'latest'
+    return outcome === 'timeout' ? 'pending' : 'latest'
   } catch {
     return 'error'
   }

@@ -26,6 +26,21 @@ describe('spelling tiles', () => {
     expect(one).toEqual(two)
   })
 
+  it('removes spaces/punctuation from phrase targets instead of making invisible tiles', () => {
+    for (const word of ['ice cream', 'get up', 'a lot of']) {
+      const tiles = buildSpellingTiles(word, { distractors: 0 })
+      expect(canSpellWord(tiles, word)).toBe(true)
+      expect(tiles.length).toBe([...word.replace(/[^a-zA-Z'-]/g, '')].length)
+      expect(tiles.every((tile) => tile.ch !== ' ')).toBe(true)
+    }
+  })
+
+  it('keeps apostrophe and hyphen as tappable tiles', () => {
+    const tiles = buildSpellingTiles("don't", { distractors: 0 })
+    expect([...tiles.map((tile) => tile.ch)].sort()).toEqual([..."don't"].sort())
+    expect(canSpellWord(tiles, "don't")).toBe(true)
+  })
+
   it('only appends distractors and never removes answer letters', () => {
     const tiles = buildSpellingTiles('anytime', { distractors: 0, seed: 7 })
     expect([...tiles.map((tile) => tile.ch)].sort()).toEqual([...'anytime'].sort())

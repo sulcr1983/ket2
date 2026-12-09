@@ -14,7 +14,7 @@
  */
 import { computed, onMounted, ref, watch } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
-import { modulesFromSkip } from '@/ui/composables/useGateQuery'
+import { eidsFromQuery, modulesFromSkip } from '@/ui/composables/useGateQuery'
 import { emptyActionRoute, emptySessionCopy } from '@/ui/composables/sessionEmpty'
 import LearnShell from '@/ui/components/LearnShell.vue'
 import { useApp } from '@/ui/composables/useApp'
@@ -134,15 +134,12 @@ async function load() {
   extras.value = []
   const kind = (route.query.kind as 'new' | 'review' | 'drill') || 'new'
   // drill 可带指定词表（结果页「重新练习本次全部单词」「专项复习薄弱词」）
-  const eids =
-    kind === 'drill' && route.query.eids
-      ? String(route.query.eids).split(',').filter(Boolean)
-      : undefined
+  const eids = kind === 'drill' ? eidsFromQuery(route.query.eids) : undefined
   await session.open(db, {
     packId: packId.value,
     kind,
     ...(route.query.part ? { partId: String(route.query.part) } : {}),
-    ...(eids && eids.length > 0 ? { eids } : {}),
+    ...(eids ? { eids } : {}),
   })
   gates.value = await getGateConfig(db, packId.value, modulesFromSkip(route.query.skip))
 

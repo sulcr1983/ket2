@@ -9,6 +9,8 @@
  *
  * This is a pure helper: no DOM, no IDB, no network (core-layer constraint).
  */
+import { spellTarget } from './spelling'
+
 export interface SpellingTile {
   ch: string
   id: string
@@ -62,7 +64,7 @@ export function buildSpellingTiles(
   word: string,
   options: SpellingTileOptions = {},
 ): SpellingTile[] {
-  const answer = String(word ?? '')
+  const answer = spellTarget(word)
   if (!answer) return []
   const seed = options.seed ?? hash(answer)
   const random = randomFrom(seed)
@@ -82,7 +84,7 @@ export function canSpellWord(tiles: readonly SpellingTile[], word: string): bool
   for (const tile of tiles) {
     available.set(tile.ch, (available.get(tile.ch) ?? 0) + 1)
   }
-  for (const ch of [...String(word ?? '')]) {
+  for (const ch of [...spellTarget(word)]) {
     const left = available.get(ch) ?? 0
     if (left <= 0) return false
     available.set(ch, left - 1)

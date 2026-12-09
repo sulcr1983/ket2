@@ -96,7 +96,7 @@ describe('spelling service', () => {
     expect(accepted.correct).toBe(true)
     const rejected = await submitSpelling(
       db,
-      input({ eid: 'e_aaaaaaab', answer: 'icecream', opId: 'op_dev_0102_cccccc' }),
+      input({ eid: 'e_aaaaaaab', answer: 'icecreamx', opId: 'op_dev_0102_cccccc' }),
     )
     expect(rejected.correct).toBe(false)
     expect(rejected.card).toMatchObject({ wrong: false, wrongCount: 1 })

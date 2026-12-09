@@ -20,6 +20,7 @@ import { evaluateResume, type ResumeEvaluation } from '@/services/learning/resum
 import { remainingNewQuota } from '@/services/learning/queue'
 import { getLearningSettings } from '@/services/settings'
 import { installPoolFromUrl, DEFAULT_POOL_MANIFEST } from '@/services/content/install'
+import QuickLinkCard from '@/ui/components/QuickLinkCard.vue'
 
 const router = useRouter()
 const app = useApp()
@@ -238,17 +239,21 @@ function goLearning() {
           </span>
           <UIcon name="i-ph-caret-right" />
         </button>
-        <div class="stats">
-          <button class="card card--tile card--sky" type="button" @click="router.push({ name: 'vocab' })">
-            <UIcon name="i-ph-book-open" class="ill" />
-            <span class="entry__name">词汇表</span>
-            <span class="entry__sub">{{ metaLine }}</span>
-          </button>
-          <button class="card card--tile card--violet" type="button" @click="router.push({ name: 'wrongbook' })">
-            <UIcon name="i-ph-warning-circle" class="ill" />
-            <span class="entry__name">错题本</span>
-            <span class="entry__sub">把错的捡回来</span>
-          </button>
+        <div class="quick-grid">
+          <QuickLinkCard
+            icon="i-ph-book-open"
+            title="词汇表"
+            :meta="metaLine"
+            tone="sky"
+            @click="router.push({ name: 'vocab' })"
+          />
+          <QuickLinkCard
+            icon="i-ph-warning-circle"
+            title="错题本"
+            meta="把错的捡回来"
+            tone="violet"
+            @click="router.push({ name: 'wrongbook' })"
+          />
         </div>
 
         <section v-if="pet?.enabled" class="card card--row pet-card" aria-label="宠物">

@@ -19,3 +19,13 @@ export function modulesFromSkip(skip: unknown): GateModules | undefined {
   }
   return Object.keys(modules).length ? modules : undefined
 }
+
+/** 解析 drill 的 `?eids=`（结果页/错题本/专项），空值返回 undefined。 */
+export function eidsFromQuery(value: unknown): string[] | undefined {
+  const raw = Array.isArray(value) ? value.join(',') : String(value ?? '')
+  const eids = raw
+    .split(',')
+    .map((item) => item.trim())
+    .filter(Boolean)
+  return eids.length ? eids : undefined
+}

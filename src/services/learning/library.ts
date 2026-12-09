@@ -1,6 +1,6 @@
 import { masteryBucket, type MasteryBucket } from '@/core/mastery'
 import { cardKeyFor } from '@/core/session'
-import { getAll, get, idbRequest, txDone } from '@/platform/idb'
+import { getAll, get, getMany, idbRequest, txDone } from '@/platform/idb'
 
 export interface LibraryOptions {
   packId?: string
@@ -98,8 +98,14 @@ export async function listVocabulary(
   }
 
   const items: VocabularyItem[] = []
-  for (const candidate of candidates) {
-    const entry = await get<EntryRecord>(db, 'entries', candidate.eid)
+  const entries = await getMany<EntryRecord>(
+    db,
+    'entries',
+    candidates.map((candidate) => candidate.eid),
+  )
+  for (let index = 0; index < candidates.length; index += 1) {
+    const candidate = candidates[index]!
+    const entry = entries[index]
     if (!entry?.w) continue
     items.push({
       packId,

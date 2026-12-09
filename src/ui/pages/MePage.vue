@@ -17,6 +17,8 @@ import { useApp } from '@/ui/composables/useApp'
 import { useBackNav } from '@/ui/composables/useBackNav'
 import { QUOTA_OPTIONS, REV_OPTIONS } from '@/ui/composables/learningOptions'
 import { applyFontSize } from '@/ui/composables/useFontSize'
+import { showUpdateNotice } from '@/ui/composables/updateNotice'
+import SheetShell from '@/ui/components/SheetShell.vue'
 import { checkForUpdate, applyAppUpdate } from '@/shell/pwa'
 import { APP_CHANGELOG } from '@/shell/changelog'
 import { getLearningSettings, updateLearningSettings, type LearningSettings } from '@/services/settings'
@@ -57,42 +59,36 @@ const importSummary = ref('')
 const version = computed(() => getAppInfo().version ?? '0.0.0')
 
 const checking = ref(false)
-const updateMsg = ref('')
-const updateFound = ref(false)
-const applying = ref(false)
+const logsOpen = ref(false)
+const persisting = ref(false)
+const storageNote = ref('')
+const storageNoteTone = ref<'ok' | 'warn'>('ok')
+const latestLog = computed(() => APP_CHANGELOG[0])
+const historyLogs = computed(() => APP_CHANGELOG.slice(1))
 
-/** 设置页「检查更新」（spec 10 §4.3）：与定期/回到前台检查共用同一入口 */
+/** 设置页「检查更新」（spec 10 §4.3）：检查后自动更新，不再让用户点“立即更新” */
 async function checkUpdate(): Promise<void> {
   if (checking.value) return
   checking.value = true
-  updateMsg.value = ''
-  updateFound.value = false
+  showUpdateNotice('checking', '正在检查更新', '通常几秒内完成', { persist: true })
   try {
     const result = await checkForUpdate(true)
-    updateFound.value = result === 'updated'
-    updateMsg.value =
-      result === 'updated'
-        ? '发现新版本，可以立即更新'
-        : result === 'latest'
-          ? '已是最新版本'
-          : result === 'offline'
-            ? '当前离线，联网后再试'
-            : '检查失败，请稍后重试'
+    if (result === 'updated') {
+      showUpdateNotice('found', '发现新版本', '正在为你更新，不需要操作', { persist: true })
+      await applyAppUpdate()
+    } else if (result === 'latest') {
+      showUpdateNotice('latest', '已是最新版本', `当前 v${version.value}`)
+    } else if (result === 'pending') {
+      showUpdateNotice('checking', '正在后台检查', '如果有新版本会自动更新', { durationMs: 3200 })
+    } else if (result === 'offline') {
+      showUpdateNotice('offline', '当前离线', '联网后再检查就好')
+    } else {
+      showUpdateNotice('error', '检查失败', '稍后再试一次就好')
+    }
+  } catch {
+    showUpdateNotice('error', '更新失败', '稍后再试一次就好')
   } finally {
     checking.value = false
-  }
-}
-
-/** 手动立即更新：skipWaiting 后由壳重新加载页面 */
-async function applyUpdate(): Promise<void> {
-  if (applying.value) return
-  applying.value = true
-  updateMsg.value = '正在更新…'
-  try {
-    await applyAppUpdate()
-  } catch {
-    applying.value = false
-    updateMsg.value = '更新失败，请稍后重试'
   }
 }
 
@@ -102,7 +98,9 @@ const storageLine = computed(() => {
   if (!s.supported) return '浏览器不支持存储估算'
   const used = typeof s.usage === 'number' ? `${(s.usage / 1048576).toFixed(1)} MB` : '未知'
   const free = typeof s.free === 'number' ? `${(s.free / 1048576).toFixed(1)} MB` : '未知'
-  return `已用 ${used} · 可用 ${free}`
+  const persisted =
+    s.persisted === true ? '持久化已开启' : s.persisted === false ? '尚未持久化' : '持久化状态未知'
+  return `已用 ${used} · 可用 ${free} · ${persisted}`
 })
 
 async function load() {
@@ -139,12 +137,26 @@ async function checkStorage() {
   const r = await readStorageStatus()
   checkOk.value = r.ok
   checkDetail.value = r.error ?? `本机共 ${r.cards} 张学习卡`
+  storage.value = await getStorageInfo()
 }
 
 async function persist() {
-  const ok = await requestPersistentStorage()
-  message.value = ok ? '已申请持久化存储' : '浏览器未授予持久化'
-  await load()
+  if (persisting.value) return
+  persisting.value = true
+  storageNote.value = ''
+  try {
+    const granted = await requestPersistentStorage()
+    storage.value = await getStorageInfo()
+    const persisted = storage.value.persisted === true
+    storageNoteTone.value = persisted ? 'ok' : 'warn'
+    storageNote.value = persisted
+      ? '已开启持久化：系统清理缓存时更不容易删掉本机学习记录。'
+      : granted
+        ? '浏览器已接受申请，但当前仍未标记为持久化；可把应用安装到主屏幕再试。'
+        : '浏览器没有授予持久化；请把应用安装到主屏幕，或在浏览器站点设置中允许存储。'
+  } finally {
+    persisting.value = false
+  }
 }
 
 async function doExport() {
@@ -299,13 +311,28 @@ onMounted(load)
             <button class="btn btn--secondary btn--sm" type="button" @click="checkStorage">
               自检
             </button>
-            <button class="btn btn--secondary btn--sm" type="button" @click="persist">
-              申请持久化
+            <button
+              class="btn btn--secondary btn--sm"
+              type="button"
+              :disabled="persisting || storage?.persisted === true"
+              @click="persist"
+            >
+              {{
+                storage?.persisted === true
+                  ? '已持久化'
+                  : persisting
+                    ? '正在申请…'
+                    : '申请持久化'
+              }}
             </button>
           </div>
           <p v-if="checkOk !== null" class="meta">
             <UIcon :name="checkOk ? 'i-ph-check-circle-fill' : 'i-ph-warning-circle-fill'" />
             {{ checkDetail }}
+          </p>
+          <p v-if="storageNote" class="banner" :class="storageNoteTone === 'ok' ? 'banner--ok' : 'banner--warn'">
+            <UIcon :name="storageNoteTone === 'ok' ? 'i-ph-check-circle-fill' : 'i-ph-info'" />
+            <span>{{ storageNote }}</span>
           </p>
         </section>
 
@@ -382,26 +409,13 @@ onMounted(load)
 
       <div class="col-b">
         <section class="card list">
-          <button class="list__item" type="button" @click="router.push({ name: 'packs' })">
-            <span class="tileicon tileicon--sky"><UIcon name="i-ph-package" /></span>
-            <span class="grow">词库商店</span>
-            <UIcon name="i-ph-caret-right" />
-          </button>
-          <button class="list__item" type="button" @click="router.push({ name: 'vocab' })">
-            <span class="tileicon tileicon--violet"><UIcon name="i-ph-book-open" /></span>
-            <span class="grow">词汇表</span>
-            <UIcon name="i-ph-caret-right" />
-          </button>
-          <button class="list__item" type="button" @click="router.push({ name: 'wrongbook' })">
-            <span class="tileicon tileicon--amber"><UIcon name="i-ph-warning-circle" /></span>
-            <span class="grow">错题本</span>
-            <UIcon name="i-ph-caret-right" />
-          </button>
+          <span class="card__title">语音服务</span>
           <button class="list__item" type="button" @click="router.push({ name: 'xunfei' })">
             <span class="tileicon tileicon--violet"><UIcon name="i-ph-speaker-high" /></span>
             <span class="grow">讯飞服务</span>
             <UIcon name="i-ph-caret-right" />
           </button>
+          <p class="meta">口语评分需要配置讯飞密钥；不配置也能使用朗读降级。</p>
         </section>
 
         <section class="card">
@@ -417,33 +431,36 @@ onMounted(load)
             <button
               class="btn btn--secondary btn--sm"
               type="button"
-              :disabled="checking || applying"
+              :disabled="checking"
               @click="checkUpdate"
             >
               {{ checking ? '正在检查…' : '检查更新' }}
             </button>
-            <button
-              v-if="updateFound"
-              class="btn btn--primary btn--sm"
-              type="button"
-              :disabled="applying"
-              @click="applyUpdate"
-            >
-              {{ applying ? '正在更新…' : '立即更新' }}
+            <button class="btn btn--secondary btn--sm" type="button" @click="logsOpen = true">
+              更新记录
             </button>
           </div>
-          <p v-if="updateMsg" class="meta">{{ updateMsg }}</p>
-
-          <p class="card__title">更新记录</p>
-          <div v-for="entry in APP_CHANGELOG" :key="entry.version">
-            <div class="row row--between">
-              <span class="meta"><b>v{{ entry.version }}</b> · {{ entry.title }}</span>
-              <span class="meta">{{ entry.date }}</span>
-            </div>
-            <p v-for="item in entry.items" :key="item" class="meta">· {{ item }}</p>
-          </div>
+          <p class="meta">v{{ version }} · 发现新版本会自动更新，不需要再点按钮。</p>
         </section>
       </div>
     </div>
+
+    <SheetShell v-model:open="logsOpen" title="更新记录">
+      <div v-if="latestLog" class="update-log">
+        <div class="row row--between">
+          <span class="chip chip--mint">v{{ latestLog.version }}</span>
+          <span class="meta">{{ latestLog.date }}</span>
+        </div>
+        <p class="card__title">{{ latestLog.title }}</p>
+        <p v-for="item in latestLog.items" :key="item" class="meta">· {{ item }}</p>
+      </div>
+      <details v-if="historyLogs.length" class="update-log__history">
+        <summary>历史版本（{{ historyLogs.length }}）</summary>
+        <div v-for="entry in historyLogs" :key="entry.version" class="row row--between">
+          <span class="meta">v{{ entry.version }} · {{ entry.title }}</span>
+          <span class="meta">{{ entry.date }}</span>
+        </div>
+      </details>
+    </SheetShell>
   </section>
 </template>

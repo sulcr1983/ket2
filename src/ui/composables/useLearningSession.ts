@@ -193,12 +193,16 @@ function createLearningSession() {
   async function open(db: IDBDatabase, opts: OpenSessionOptions): Promise<void> {
     // 跨页复用：四关共用同一会话；若是同一会话且尚未结束，直接沿用队列与已答记录
     const current = plan.value
+    const sameDrillEids =
+      opts.kind !== 'drill' ||
+      (opts.eids ?? []).join(',') === current?.items.map((item) => item.word.eid).join(',')
     if (
       current &&
       !finished.value &&
       current.pack.packId === opts.packId &&
       current.kind === opts.kind &&
-      current.partId === opts.partId
+      current.partId === opts.partId &&
+      sameDrillEids
     ) {
       loading.value = false
       return

@@ -24,6 +24,8 @@ const items = ref<VocabularyItem[]>([])
 // 筛选放模块级单例：返回本页时筛选与滚动位置保持一致，不会出现"换了内容却停在中间"
 const { keyword, bucket, letter, expanded } = useVocabFilters()
 const busy = ref('')
+const PAGE_SIZE = 120
+const visibleLimit = ref(PAGE_SIZE)
 
 const BUCKETS = [
   ['all', '全部'],
@@ -63,10 +65,21 @@ const letters = computed(() =>
   ].sort(),
 )
 
-/** 筛选变化时收起详情，避免详情显示一个已被筛掉的词。 */
+const visibleItems = computed(() => filtered.value.slice(0, visibleLimit.value))
+const hasMore = computed(() => visibleLimit.value < filtered.value.length)
+
+/** 筛选变化时收起详情并回到首批，避免详情显示已被筛掉的词。 */
 watch([keyword, bucket, letter], () => {
   expanded.value = null
+  visibleLimit.value = PAGE_SIZE
 })
+
+watch(
+  () => items.value.length,
+  () => {
+    visibleLimit.value = PAGE_SIZE
+  },
+)
 
 const masteredCount = computed(() => items.value.filter((i) => i.bucket === 'mastered').length)
 const expandedItem = computed(() => items.value.find((i) => i.eid === expanded.value))
@@ -273,9 +286,9 @@ onMounted(load)
           </p>
         </section>
 
-        <div class="vlist vlist-grid">
+        <div class="vlist vlist--rows">
           <div
-            v-for="v in filtered"
+            v-for="v in visibleItems"
             :key="v.eid"
             class="vlist__row"
             :class="{ 'is-on': expanded === v.eid }"
@@ -303,6 +316,14 @@ onMounted(load)
           </div>
         </div>
 
+        <button
+          v-if="hasMore"
+          class="btn btn--secondary btn--block"
+          type="button"
+          @click="visibleLimit += PAGE_SIZE"
+        >
+          显示更多（剩余 {{ filtered.length - visibleLimit }} 词）
+        </button>
         <p class="meta center">共 {{ filtered.length }} 词</p>
       </template>
     </div>

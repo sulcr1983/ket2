@@ -4,6 +4,9 @@
 @import './components.css';
 @import './styles/layout-fixes.css';
 @import './styles/store.css';
+@import './styles/update.css';
+@import './styles/quick-links.css';
+@import './styles/library.css';
 
 /* ============================================================
    Tailwind v4 主题桥接（spec 14 §7）

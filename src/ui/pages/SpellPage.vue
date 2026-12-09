@@ -17,13 +17,14 @@
  */
 import { computed, onMounted, ref, watch } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
-import { modulesFromSkip } from '@/ui/composables/useGateQuery'
+import { eidsFromQuery, modulesFromSkip } from '@/ui/composables/useGateQuery'
 import { emptyActionRoute, emptySessionCopy } from '@/ui/composables/sessionEmpty'
 import LearnShell from '@/ui/components/LearnShell.vue'
 import { useApp } from '@/ui/composables/useApp'
 import { useLearningSession, setLastOutcome } from '@/ui/composables/useLearningSession'
 import { submitSpelling } from '@/services/learning/spelling'
 import { buildSpellingTiles } from '@/core/spelling-tiles'
+import { spellTarget } from '@/core/spelling'
 import { getLearningSettings, getGateConfig } from '@/services/settings'
 import type { ResolvedGateConfig } from '@/core/gates'
 import { getWordAudio } from '@/services/audio/word-audio'
@@ -53,10 +54,10 @@ const audioHint = ref('')
 
 const item = computed(() => session.current.value)
 const entry = computed(() => item.value?.entry)
-const answerLength = computed(() => String(entry.value?.w ?? '').length)
+const answerLength = computed(() => spellTarget(String(entry.value?.w ?? '')).length)
 
 const answerPreview = computed(() => {
-  const w = String(entry.value?.w ?? '')
+  const w = spellTarget(String(entry.value?.w ?? ''))
   if (!w) return ''
   // 提示：只显示首字母与长度，不显示完整拼写
   return `${w[0]}${'·'.repeat(Math.max(0, w.length - 1))}`
@@ -65,7 +66,7 @@ const answerPreview = computed(() => {
 /** 字母块：目标词每个字符独立成块，再用确定性 Fisher-Yates 打乱（spec 01 §3.5）。 */
 const tiles = computed(() => {
   const w = String(entry.value?.w ?? '')
-  if (!w) return []
+  if (!spellTarget(w)) return []
   // 用户明确要求：只保留目标词应有的字母，不额外塞干扰字母
   return buildSpellingTiles(w, { distractors: 0 })
 })
@@ -92,10 +93,13 @@ async function load() {
   const settings = await getLearningSettings(db)
   defaultMode.value = settings.spellMode
   mode.value = settings.spellMode
+  const kind = (route.query.kind as 'new' | 'review' | 'drill') || 'new'
+  const eids = kind === 'drill' ? eidsFromQuery(route.query.eids) : undefined
   await session.open(db, {
     packId: packId.value,
-    kind: (route.query.kind as 'new' | 'review' | 'drill') || 'new',
+    kind,
     ...(route.query.part ? { partId: String(route.query.part) } : {}),
+    ...(eids ? { eids } : {}),
   })
   gates.value = await getGateConfig(db, packId.value, modulesFromSkip(route.query.skip))
 }

@@ -16,7 +16,7 @@
  */
 import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
-import { modulesFromSkip } from '@/ui/composables/useGateQuery'
+import { eidsFromQuery, modulesFromSkip } from '@/ui/composables/useGateQuery'
 import { emptyActionRoute, emptySessionCopy } from '@/ui/composables/sessionEmpty'
 import LearnShell from '@/ui/components/LearnShell.vue'
 import { useApp } from '@/ui/composables/useApp'
@@ -61,10 +61,13 @@ onMounted(async () => {
   const db = app.db.value
   if (!db) return
   keys = await getIseKeys(db).catch(() => null)
+  const kind = (route.query.kind as 'new' | 'review' | 'drill') || 'new'
+  const eids = kind === 'drill' ? eidsFromQuery(route.query.eids) : undefined
   await session.open(db, {
     packId: packId.value,
-    kind: (route.query.kind as 'new' | 'review' | 'drill') || 'new',
+    kind,
     ...(route.query.part ? { partId: String(route.query.part) } : {}),
+    ...(eids ? { eids } : {}),
   })
   gates.value = await getGateConfig(db, packId.value, modulesFromSkip(route.query.skip))
   await loadCurrent()

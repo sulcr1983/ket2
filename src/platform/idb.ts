@@ -129,6 +129,23 @@ export async function count(db: IDBDatabase, storeName: StoreName): Promise<numb
   return result
 }
 
+/** 同一事务内批量 get，避免逐词开事务（词汇表大包性能）。 */
+export async function getMany<T>(
+  db: IDBDatabase,
+  storeName: StoreName,
+  keys: readonly IDBValidKey[],
+): Promise<Array<T | undefined>> {
+  if (keys.length === 0) return []
+  const tx = db.transaction(storeName, 'readonly')
+  const done = txDone(tx)
+  const store = tx.objectStore(storeName)
+  const results = await Promise.all(
+    keys.map((key) => request(store.get(key) as IDBRequest<T | undefined>)),
+  )
+  await done
+  return results
+}
+
 export async function getAll<T>(
   db: IDBDatabase,
   storeName: StoreName,

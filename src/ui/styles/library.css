@@ -1,0 +1,138 @@
+/**
+ * 词汇表 / 错题本（D-104）：列表卡与待巩固摘要。
+ * 只补新组件类；既有 .vlist / .card 语义不动。
+ */
+.vlist__row {
+  content-visibility: auto;
+  contain-intrinsic-size: 64px;
+}
+
+.wrong-summary {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  background: linear-gradient(135deg, var(--color-surface), var(--color-accent-mint-container));
+  border-color: var(--color-accent-mint-border);
+}
+
+.wrong-summary__head {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.wrong-summary__num {
+  font-size: var(--fs-display, 32px);
+  font-weight: 700;
+  line-height: 1;
+  color: var(--color-primary-deep);
+}
+
+.wrong-summary__copy {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.wrong-summary__copy b {
+  font-size: var(--fs-body);
+}
+
+.wrong-summary__art {
+  margin-left: auto;
+  width: 56px;
+  height: 56px;
+  object-fit: contain;
+}
+
+.wrong-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.wrong-row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  width: 100%;
+  min-height: 64px;
+  padding: var(--space-3);
+  text-align: left;
+  background: var(--color-surface);
+  border: var(--border-w) solid var(--color-line);
+  border-radius: var(--radius-card);
+}
+
+.wrong-row:active {
+  transform: scale(0.99);
+}
+
+.wrong-row__main,
+.wrong-row__side {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.wrong-row__main {
+  flex: 1;
+}
+
+.wrong-row__main b {
+  font-size: var(--fs-body);
+}
+
+.wrong-row__main span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.wrong-row__side {
+  align-items: flex-end;
+  flex: 0 0 auto;
+}
+
+.wrong-row__go {
+  flex: 0 0 auto;
+  color: var(--color-text-subtle);
+}
+
+
+/* 词汇表单列：长单词/长释义不再被两列宽度截断 */
+.vlist--rows {
+  display: flex;
+  flex-direction: column;
+  height: auto;
+  max-height: none;
+  overflow: visible;
+}
+
+.vlist--rows .vlist__row {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1.55fr) auto;
+  gap: var(--space-2);
+  align-items: center;
+}
+
+.vlist--rows .vlist__row b {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.vlist--rows .vlist__meta {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  min-width: 0;
+}
+
+.vlist--rows .vlist__meta .list__sub {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  max-width: 100%;
+}
