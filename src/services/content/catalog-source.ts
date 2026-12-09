@@ -18,6 +18,9 @@ export interface CatalogPack {
   stage?: string
   category?: string
   intro?: string
+  /** V2 商店五大类 / 小类（D-101）；旧目录可能没有 */
+  group?: string
+  sub?: string
   /** 下载基址，如 /content/packs/ket-core-parts/2026.12.7.1 */
   baseUrl: string
   rawBytes: number
@@ -50,6 +53,8 @@ export interface AvailablePack {
   stage?: string
   category?: string
   intro?: string
+  group?: string
+  sub?: string
   baseUrl: string
   rawBytes: number
   state: AvailablePackState
@@ -131,6 +136,8 @@ export async function listAvailablePacks(
       ...(typeof pack.stage === 'string' && pack.stage ? { stage: pack.stage } : {}),
       ...(typeof pack.category === 'string' && pack.category ? { category: pack.category } : {}),
       ...(typeof pack.intro === 'string' && pack.intro ? { intro: pack.intro } : {}),
+      ...(typeof pack.group === 'string' && pack.group ? { group: pack.group } : {}),
+      ...(typeof pack.sub === 'string' && pack.sub ? { sub: pack.sub } : {}),
       baseUrl: pack.baseUrl,
       rawBytes: pack.rawBytes,
       state,

@@ -95,6 +95,8 @@ describe('available pack catalog', () => {
           stage: '剑桥',
           category: '考试备考',
           intro: '从 KET 官方词表抽出的高频核心词。',
+          group: 'cambridge',
+          sub: 'ket',
         }),
       ]),
     })
@@ -102,6 +104,8 @@ describe('available pack catalog', () => {
       stage: '剑桥',
       category: '考试备考',
       intro: '从 KET 官方词表抽出的高频核心词。',
+      group: 'cambridge',
+      sub: 'ket',
     })
   })
 

@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-09T09:05:29.214Z",
+  "generatedAt": "2026-12-09T09:46:10.711Z",
   "path": "/content/pack-catalog.json",
   "taxonomy": "content/source/pack-taxonomy.json",
   "scannedPacks": 83,
@@ -10,6 +10,8 @@
   "withStage": 83,
   "withCategory": 83,
   "withIntro": 83,
+  "withGroup": 83,
+  "withSub": 83,
   "missingMeta": [],
   "totalWords": 125772
 }

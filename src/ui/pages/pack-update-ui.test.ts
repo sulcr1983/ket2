@@ -12,7 +12,7 @@ describe('content pack update UI wiring', () => {
     expect(packsPage).toContain('deferApply: true')
     expect(packsPage).toContain('applyPendingUpdate(db, pack.packId)')
     expect(packsPage).toContain('discardPendingUpdate(db, pack.packId)')
-    expect(packsPage).toContain("'更新'")
+    expect(packsPage).toMatch(/>\s*更新\s*<\/button>/)
     expect(packsPage).toContain('立即更新')
     expect(packsPage).toContain('稍后')
   })

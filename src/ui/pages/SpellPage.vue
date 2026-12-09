@@ -66,7 +66,8 @@ const answerPreview = computed(() => {
 const tiles = computed(() => {
   const w = String(entry.value?.w ?? '')
   if (!w) return []
-  return buildSpellingTiles(w, { distractors: 2 })
+  // 用户明确要求：只保留目标词应有的字母，不额外塞干扰字母
+  return buildSpellingTiles(w, { distractors: 0 })
 })
 
 /** 已用掉的字母块下标（tiles 模式防重复使用） */
@@ -186,7 +187,8 @@ async function submit() {
 
     if (res.correct) {
       feedback.value = 'ok'
-      // 答对：短暂停留后自动下一词
+      playDing()
+      // 答对：轻“叮”后自动下一词
       window.setTimeout(() => void goNext(), 900)
     } else if (res.revealAnswer) {
       revealed.value = true
@@ -201,6 +203,31 @@ async function submit() {
     console.error('[spell] submit failed', e)
   } finally {
     submitting.value = false
+  }
+}
+
+/** 答对提示音：短促两音“叮”，不依赖音频文件；失败静默，不影响流程。 */
+function playDing(): void {
+  try {
+    const Ctor = window.AudioContext ?? (window as unknown as { webkitAudioContext?: typeof AudioContext }).webkitAudioContext
+    if (!Ctor) return
+    const ctx = new Ctor()
+    const at = ctx.currentTime
+    const osc = ctx.createOscillator()
+    const gain = ctx.createGain()
+    osc.type = 'sine'
+    osc.frequency.setValueAtTime(880, at)
+    osc.frequency.setValueAtTime(1174.66, at + 0.08)
+    gain.gain.setValueAtTime(0.0001, at)
+    gain.gain.exponentialRampToValueAtTime(0.12, at + 0.01)
+    gain.gain.exponentialRampToValueAtTime(0.0001, at + 0.22)
+    osc.connect(gain)
+    gain.connect(ctx.destination)
+    osc.start(at)
+    osc.stop(at + 0.24)
+    window.setTimeout(() => void ctx.close(), 400)
+  } catch {
+    // 提示音失败不阻断学习
   }
 }
 

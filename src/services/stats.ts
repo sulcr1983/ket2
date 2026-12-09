@@ -1,5 +1,7 @@
-import { get, getAll } from '@/platform/idb'
+import { masteryBucket } from '@/core/mastery'
+import { cardKeyFor } from '@/core/session'
 import { localDayKey } from '@/kernel/day'
+import { get, getAll, type StoreName } from '@/platform/idb'
 
 export interface TodayStats {
   dayKey: string
@@ -15,27 +17,217 @@ export interface MinimalStats {
   dayStreak: number
 }
 
+export type StatsRange = 'today' | '7d' | '30d' | 'all'
+export type StatsModuleId = 'words' | 'exam' | 'reading' | 'speaking'
+
+export interface StatsRangeMeta {
+  id: StatsRange
+  label: string
+  from: number
+  to: number
+}
+
+export interface DailyPoint {
+  dayKey: string
+  label: string
+  newLearned: number
+  reviewed: number
+  correct: number
+  total: number
+  active: boolean
+}
+
+export interface MasteryBreakdown {
+  total: number
+  newCount: number
+  learning: number
+  mastered: number
+  masteryRate: number | null
+}
+
+export interface StatsWordItem {
+  eid: string
+  w: string
+  zh: string
+  count: number
+  lastAt?: number
+}
+
+export interface StatsSummary {
+  newLearned: number
+  reviewed: number
+  correct: number
+  total: number
+  accuracy: number | null
+}
+
+export interface ModuleStats {
+  id: StatsModuleId
+  label: string
+  available: boolean
+  plannedMetrics?: string[]
+  summary?: StatsSummary
+  today?: TodayStats
+  trend?: DailyPoint[]
+  activity?: DailyPoint[]
+  mastery?: MasteryBreakdown
+  weakWords?: StatsWordItem[]
+  forgetfulWords?: StatsWordItem[]
+  wrongWords?: StatsWordItem[]
+  weakCount?: number
+  forgetfulCount?: number
+  wrongCount?: number
+  spellingErrors?: StatsWordItem[]
+  spellingErrorCount?: number
+}
+
+export interface StatsDashboard {
+  range: StatsRange
+  rangeLabel: string
+  from: number
+  to: number
+  generatedAt: number
+  packId?: string
+  packName?: string
+  dayStreak: number
+  today: TodayStats
+  modules: ModuleStats[]
+}
+
+export interface StatsDashboardOptions {
+  range?: StatsRange
+  packId?: string
+  now?: number
+}
+
+/** 四模块固定顺序：与蓝图最终导航一致。未上线模块只返回预告，不返回零值。 */
+export const STATS_MODULES: Array<{
+  id: StatsModuleId
+  label: string
+  plannedMetrics: string[]
+}> = [
+  { id: 'words', label: '背单词', plannedMetrics: [] },
+  {
+    id: 'exam',
+    label: '真题',
+    plannedMetrics: ['完成套数', '正确率', '各题型得分', '薄弱题型'],
+  },
+  {
+    id: 'reading',
+    label: '读课文',
+    plannedMetrics: ['读完篇数', '跟读评分', '重点词复习'],
+  },
+  {
+    id: 'speaking',
+    label: '口语',
+    plannedMetrics: ['完成对话', '评分与降级', '练习记录'],
+  },
+]
+
 interface ReviewRecord {
+  opId?: string
+  cardKey?: string
+  module?: string
   ts?: number
   mode?: string
   rating?: string
 }
+
+interface CardRecord {
+  key?: string
+  packId?: string
+  eid?: string
+  state?: number | null
+  seen?: number | boolean
+  stability?: number | null
+  lapses?: number
+  wrong?: boolean
+  wrongCount?: number
+  wrongUpdatedAt?: number
+}
+
+interface PackWordRecord {
+  eid: string
+  task?: string
+}
+
+interface PackRecord {
+  packId?: string
+  name?: string
+  status?: string
+  words?: PackWordRecord[]
+}
+
+interface EntryRecord {
+  eid?: string
+  w?: string
+  zh?: string
+  senses?: Array<{ zh?: string }>
+}
+
+interface EventRecord {
+  ts?: number
+  module?: string
+  type?: string
+  itemId?: string
+  correct?: boolean
+}
+
+interface PetRecord {
+  dayStreak?: number
+}
+
+const DAY_MS = 86_400_000
 
 function dayStart(now: number): number {
   const date = new Date(now)
   return new Date(date.getFullYear(), date.getMonth(), date.getDate()).getTime()
 }
 
-export async function getMinimalStats(db: IDBDatabase, now = Date.now()): Promise<MinimalStats> {
-  const start = dayStart(now)
-  const end = start + 86_400_000
-  const reviews = await getAll<ReviewRecord>(
-    db,
-    'reviews',
-    IDBKeyRange.bound(start, end),
-    'ts',
-  )
+function dayLabel(dayKey: string): string {
+  const [, month, day] = dayKey.split('-')
+  return `${Number(month)}/${Number(day)}`
+}
 
+function rangeWindow(range: StatsRange, now: number): StatsRangeMeta {
+  const start = dayStart(now)
+  const end = start + DAY_MS
+  if (range === 'today') return { id: range, label: '今日', from: start, to: end }
+  if (range === '7d') return { id: range, label: '近 7 天', from: start - 6 * DAY_MS, to: end }
+  if (range === '30d') return { id: range, label: '近 30 天', from: start - 29 * DAY_MS, to: end }
+  return { id: range, label: '全部', from: 0, to: end }
+}
+
+function dayKeys(from: number, to: number): string[] {
+  const keys: string[] = []
+  const start = dayStart(from)
+  for (let ts = start; ts < to; ts += DAY_MS) {
+    // 用本地日期重新构造，避免夏令时切换导致 86400000 的累计偏移。
+    const date = new Date(ts)
+    keys.push(localDayKey(date))
+  }
+  return keys
+}
+
+function emptyDay(dayKey: string): DailyPoint {
+  return {
+    dayKey,
+    label: dayLabel(dayKey),
+    newLearned: 0,
+    reviewed: 0,
+    correct: 0,
+    total: 0,
+    active: false,
+  }
+}
+
+function isScopedReview(review: ReviewRecord, packId: string | undefined): boolean {
+  if (review.module !== undefined && review.module !== 'words') return false
+  if (!packId) return false
+  return typeof review.cardKey === 'string' && review.cardKey.startsWith(`w:${packId}:`)
+}
+
+function summarise(reviews: ReviewRecord[]): StatsSummary {
   let newLearned = 0
   let reviewed = 0
   let correct = 0
@@ -45,17 +237,315 @@ export async function getMinimalStats(db: IDBDatabase, now = Date.now()): Promis
     if (review.rating === 'good') correct += 1
   }
   const total = newLearned + reviewed
-  const pet = await get<{ dayStreak?: number }>(db, 'pet', 'state')
+  return {
+    newLearned,
+    reviewed,
+    correct,
+    total,
+    accuracy: total > 0 ? correct / total : null,
+  }
+}
+
+function reviewsInRange(reviews: ReviewRecord[], from: number, to: number): ReviewRecord[] {
+  return reviews.filter(
+    (review) => typeof review.ts === 'number' && review.ts >= from && review.ts < to,
+  )
+}
+
+function buildSeries(reviews: ReviewRecord[], from: number, to: number): DailyPoint[] {
+  const points = new Map(dayKeys(from, to).map((key) => [key, emptyDay(key)]))
+  for (const review of reviews) {
+    if (typeof review.ts !== 'number' || review.ts < from || review.ts >= to) continue
+    const key = localDayKey(new Date(review.ts))
+    const point = points.get(key)
+    if (!point) continue
+    if (review.mode === 'review') point.reviewed += 1
+    else point.newLearned += 1
+    if (review.rating === 'good') point.correct += 1
+    point.total += 1
+    point.active = true
+  }
+  return [...points.values()]
+}
+
+function uniqueWords(pack: PackRecord | undefined): PackWordRecord[] {
+  const seen = new Set<string>()
+  const words: PackWordRecord[] = []
+  for (const word of pack?.words ?? []) {
+    if (seen.has(word.eid)) continue
+    seen.add(word.eid)
+    words.push(word)
+  }
+  return words
+}
+
+function cardMap(cards: CardRecord[]): Map<string, CardRecord> {
+  return new Map(cards.filter((card) => card.key).map((card) => [card.key as string, card]))
+}
+
+function masteryOf(
+  words: PackWordRecord[],
+  cards: Map<string, CardRecord>,
+  packId: string | undefined,
+): MasteryBreakdown {
+  let newCount = 0
+  let learning = 0
+  let mastered = 0
+  for (const word of words) {
+    const key = packId ? cardKeyFor(packId, word) : undefined
+    const bucket = masteryBucket(key ? cards.get(key) : undefined)
+    if (bucket === 'new') newCount += 1
+    else if (bucket === 'learning') learning += 1
+    else mastered += 1
+  }
+  const total = words.length
+  return {
+    total,
+    newCount,
+    learning,
+    mastered,
+    masteryRate: total > 0 ? mastered / total : null,
+  }
+}
+
+async function attachWords(
+  db: IDBDatabase,
+  items: Array<{ eid: string; count: number; lastAt?: number }>,
+): Promise<StatsWordItem[]> {
+  if (items.length === 0) return []
+  const entries = await Promise.all(
+    items.map(async (item) => {
+      const entry = await get<EntryRecord>(db, 'entries', item.eid)
+      return { item, entry }
+    }),
+  )
+  return entries.map(({ item, entry }) => ({
+    eid: item.eid,
+    w: entry?.w ?? item.eid,
+    zh: entry?.zh ?? entry?.senses?.[0]?.zh ?? '',
+    count: item.count,
+    ...(item.lastAt !== undefined ? { lastAt: item.lastAt } : {}),
+  }))
+}
+
+function wordItems(
+  words: PackWordRecord[],
+  cards: Map<string, CardRecord>,
+  packId: string | undefined,
+  kind: 'weak' | 'forget' | 'wrong',
+): Array<{ eid: string; count: number; lastAt?: number }> {
+  if (!packId) return []
+  const out: Array<{ eid: string; count: number; lastAt?: number }> = []
+  for (const word of words) {
+    const card = cards.get(cardKeyFor(packId, word))
+    if (!card) continue
+    if (kind === 'weak') {
+      const count = Number(card.wrongCount ?? 0)
+      if (card.wrong === true && count >= 2) {
+        out.push({
+          eid: word.eid,
+          count,
+          ...(card.wrongUpdatedAt ? { lastAt: Number(card.wrongUpdatedAt) } : {}),
+        })
+      }
+      continue
+    }
+    if (kind === 'forget') {
+      const count = Number(card.lapses ?? 0)
+      if (count >= 2) {
+        out.push({
+          eid: word.eid,
+          count,
+          ...(card.wrongUpdatedAt ? { lastAt: Number(card.wrongUpdatedAt) } : {}),
+        })
+      }
+      continue
+    }
+    if (card.wrong === true) {
+      out.push({
+        eid: word.eid,
+        count: Number(card.wrongCount ?? 0),
+        ...(card.wrongUpdatedAt ? { lastAt: Number(card.wrongUpdatedAt) } : {}),
+      })
+    }
+  }
+  out.sort((a, b) => b.count - a.count || (b.lastAt ?? 0) - (a.lastAt ?? 0))
+  return out
+}
+
+function spellingItems(
+  events: EventRecord[],
+  wordEids: Set<string>,
+  from: number,
+  to: number,
+): Array<{ eid: string; count: number; lastAt?: number }> {
+  const byEid = new Map<string, { eid: string; count: number; lastAt?: number }>()
+  for (const event of events) {
+    if (event.module !== 'words' || event.type !== 'spelling' || event.correct !== false) continue
+    if (typeof event.ts !== 'number' || event.ts < from || event.ts >= to) continue
+    if (typeof event.itemId !== 'string' || !wordEids.has(event.itemId)) continue
+    const current = byEid.get(event.itemId)
+    if (current) {
+      current.count += 1
+      current.lastAt = Math.max(current.lastAt ?? 0, event.ts)
+    } else {
+      byEid.set(event.itemId, { eid: event.itemId, count: 1, lastAt: event.ts })
+    }
+  }
+  return [...byEid.values()].sort(
+    (a, b) => b.count - a.count || (b.lastAt ?? 0) - (a.lastAt ?? 0),
+  )
+}
+
+async function resolvePack(
+  db: IDBDatabase,
+  packId?: string,
+): Promise<{ packId?: string; pack?: PackRecord }> {
+  let resolved = packId
+  if (!resolved) {
+    const settings = await get<{ currentPackId?: string }>(db, 'settings', 'learning')
+    resolved = settings?.currentPackId
+  }
+  if (resolved) {
+    const pack = await get<PackRecord>(db, 'packs', resolved)
+    if (pack?.status === 'installed') return { packId: resolved, pack }
+  }
+  const packs = await getAll<PackRecord>(db, 'packs')
+  const installed = packs.find((item) => item.status === 'installed')
+  return { packId: installed?.packId, pack: installed }
+}
+
+export async function getStatsDashboard(
+  db: IDBDatabase,
+  options: StatsDashboardOptions = {},
+): Promise<StatsDashboard> {
+  const now = options.now ?? Date.now()
+  const range = options.range ?? '7d'
+  const window = rangeWindow(range, now)
+  const { packId, pack } = await resolvePack(db, options.packId)
+  const words = uniqueWords(pack)
+
+  const reviews = await getAll<ReviewRecord>(
+    db,
+    'reviews',
+    IDBKeyRange.bound(window.from, window.to, false, true),
+    'ts',
+  )
+  const scoped = reviews.filter((review) => isScopedReview(review, packId))
+  const summary = summarise(scoped)
+  const todayWindow = rangeWindow('today', now)
+  const todaySummary = summarise(
+    scoped.filter(
+      (review) =>
+        typeof review.ts === 'number' &&
+        review.ts >= todayWindow.from &&
+        review.ts < todayWindow.to,
+    ),
+  )
+  const today: TodayStats = {
+    dayKey: localDayKey(new Date(now)),
+    ...todaySummary,
+  }
+
+  const trendDays = range === '30d' || range === 'all' ? 30 : 7
+  const trendFrom = dayStart(now) - (trendDays - 1) * DAY_MS
+  const trend = buildSeries(scoped, trendFrom, dayStart(now) + DAY_MS)
+  const activity = buildSeries(scoped, dayStart(now) - 29 * DAY_MS, dayStart(now) + DAY_MS)
+
+  const cards = packId
+    ? cardMap(await getAll<CardRecord>(db, 'cards'))
+    : new Map<string, CardRecord>()
+  const mastery = masteryOf(words, cards, packId)
+  const weakAll = wordItems(words, cards, packId, 'weak')
+  const forgetAll = wordItems(words, cards, packId, 'forget')
+  const wrongAll = wordItems(words, cards, packId, 'wrong')
+  const weak = weakAll.slice(0, 20)
+  const forget = forgetAll.slice(0, 20)
+  const wrong = wrongAll.slice(0, 20)
+
+  const wordEids = new Set(words.map((word) => word.eid))
+  const events = await getAll<EventRecord>(
+    db,
+    'events',
+    IDBKeyRange.bound(window.from, window.to, false, true),
+    'ts',
+  )
+  const spelling = spellingItems(events, wordEids, window.from, window.to)
+
+  const [weakWords, forgetfulWords, wrongWords, spellingErrors, pet] = await Promise.all([
+    attachWords(db, weak),
+    attachWords(db, forget),
+    attachWords(db, wrong),
+    attachWords(db, spelling.slice(0, 20)),
+    get<PetRecord>(db, 'pet', 'state'),
+  ])
+
+  const wordsModule: ModuleStats = {
+    id: 'words',
+    label: '背单词',
+    available: true,
+    summary,
+    today,
+    trend,
+    activity,
+    mastery,
+    weakWords,
+    forgetfulWords,
+    wrongWords,
+    weakCount: weakAll.length,
+    forgetfulCount: forgetAll.length,
+    wrongCount: wrongAll.length,
+    spellingErrors,
+    spellingErrorCount: spelling.reduce((sum, item) => sum + item.count, 0),
+  }
+  const modules = STATS_MODULES.map((meta): ModuleStats => {
+    if (meta.id === 'words') return wordsModule
+    return {
+      id: meta.id,
+      label: meta.label,
+      available: false,
+      plannedMetrics: [...meta.plannedMetrics],
+    }
+  })
+
+  return {
+    range,
+    rangeLabel: window.label,
+    from: window.from,
+    to: window.to,
+    generatedAt: now,
+    packId,
+    packName: pack?.name,
+    dayStreak: Math.max(0, Number(pet?.dayStreak ?? 0)),
+    today,
+    modules,
+  }
+}
+
+/**
+ * 兼容 MVP-1 的最小统计：只算全部 reviews，不受当前词库限制。
+ * 新页面使用 getStatsDashboard；首页/旧调用继续走这里，避免行为变化。
+ */
+export async function getMinimalStats(db: IDBDatabase, now = Date.now()): Promise<MinimalStats> {
+  const start = dayStart(now)
+  const end = start + DAY_MS
+  const reviews = await getAll<ReviewRecord>(
+    db,
+    'reviews',
+    IDBKeyRange.bound(start, end),
+    'ts',
+  )
+
+  const summary = summarise(reviews)
+  const pet = await get<PetRecord>(db, 'pet', 'state')
 
   return {
     today: {
       dayKey: localDayKey(new Date(now)),
-      newLearned,
-      reviewed,
-      correct,
-      total,
-      accuracy: total > 0 ? correct / total : null,
+      ...summary,
     },
     dayStreak: Math.max(0, Number(pet?.dayStreak ?? 0)),
   }
 }
+
+export type StatsStoreName = StoreName

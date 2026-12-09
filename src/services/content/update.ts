@@ -65,6 +65,8 @@ interface PoolSnapshotRecord {
   pack: Record<string, unknown>
   pool?: Record<string, unknown>
   entries: unknown[]
+  /** 池未变化：回滚只恢复 pack/settings，不重写 entries */
+  reusePool?: boolean
   settingsCurrentPackId?: string
 }
 
@@ -89,9 +91,11 @@ export async function rollbackPackUpdate(
       return { rolledBack: false, reason: 'no-snapshot', packId }
     }
 
-    await idbRequest(entries.clear())
-    for (const entry of snapshot.entries) {
-      await idbRequest(entries.put(entry))
+    if (!snapshot.reusePool) {
+      await idbRequest(entries.clear())
+      for (const entry of snapshot.entries) {
+        await idbRequest(entries.put(entry))
+      }
     }
     await idbRequest(packs.put(snapshot.pack))
     if (snapshot.pool) await idbRequest(meta.put(snapshot.pool))
@@ -179,7 +183,7 @@ export async function applyPendingUpdate(
   const result = await applyPackUpdate(db, {
     pack: staged.pack,
     packManifest: staged.packManifest,
-    pool: staged.pool,
+    ...(staged.reusePool ? { reusePool: true } : { pool: staged.pool }),
     poolManifest: staged.poolManifest,
     now: staged.downloadedAt,
   })

@@ -16,8 +16,11 @@ import { fetchBytes, fetchJson, sha256Hex, type FetchProgress } from '@/platform
 export interface InstallData {
   pack: WordPack
   packManifest: PackManifest
-  pool: PoolData
+  /** 首次安装/池版本变化时必须提供；reusePool=true 时可省略 */
+  pool?: PoolData
   poolManifest: PoolManifest
+  /** 本地 meta.pool 已与目标池 SHA/版本/条数一致：跳过池下载与 entries 重写 */
+  reusePool?: boolean
   now?: number
   faultAfterEntries?: boolean
   snapshot?: boolean
@@ -46,12 +49,24 @@ function verifyManifestLinks(
 }
 
 export async function installPackData(db: IDBDatabase, input: InstallData): Promise<InstallResult> {
-  const { pack, packManifest, pool, poolManifest, now = Date.now(), faultAfterEntries = false, snapshot = false } = input
+  const {
+    pack,
+    packManifest,
+    pool,
+    poolManifest,
+    reusePool = false,
+    now = Date.now(),
+    faultAfterEntries = false,
+    snapshot = false,
+  } = input
   assertPack(pack)
   assertPackManifest(packManifest)
-  assertPool(pool)
   assertPoolManifest(poolManifest)
-  verifyManifestLinks(pack, packManifest, pool, poolManifest)
+  if (!reusePool) {
+    if (!pool) throw new Error('pool data is required when reusePool is false')
+    assertPool(pool)
+    verifyManifestLinks(pack, packManifest, pool, poolManifest)
+  }
 
   const tx = db.transaction(['packs', 'entries', 'meta', 'settings', 'backups'], 'readwrite')
   const done = txDone(tx)
@@ -65,14 +80,28 @@ export async function installPackData(db: IDBDatabase, input: InstallData): Prom
     | (Record<string, unknown> & { version?: string; status?: string })
     | undefined
   const currentPool = (await idbRequest(meta.get('pool'))) as
-    | (Record<string, unknown> & { ver?: string; sha256?: string })
+    | (Record<string, unknown> & { ver?: string; sha256?: string; count?: number })
     | undefined
+
+  if (reusePool) {
+    if (
+      !currentPool ||
+      currentPool.ver !== pack.poolRef.ver ||
+      currentPool.sha256 !== poolManifest.sha256 ||
+      Number(currentPool.count ?? -1) !== poolManifest.count
+    ) {
+      throw new Error('local pool does not match manifest; cannot reuse')
+    }
+  }
+  const poolVer = reusePool ? currentPool?.ver : pool?.ver
+  const poolSha = reusePool ? currentPool?.sha256 : poolManifest.sha256
+  const poolCount = reusePool ? Number(currentPool?.count ?? 0) : Number(pool?.count ?? 0)
 
   if (
     existing?.version === pack.version &&
     existing.status === 'installed' &&
-    currentPool?.ver === pool.ver &&
-    currentPool.sha256 === poolManifest.sha256
+    currentPool?.ver === poolVer &&
+    currentPool?.sha256 === poolSha
   ) {
     await done
     return {
@@ -80,7 +109,7 @@ export async function installPackData(db: IDBDatabase, input: InstallData): Prom
       duplicate: true,
       packId: pack.packId,
       version: pack.version,
-      entries: pool.count,
+      entries: poolCount,
     }
   }
 
@@ -89,7 +118,8 @@ export async function installPackData(db: IDBDatabase, input: InstallData): Prom
   }
 
   if (snapshot && existing) {
-    const previousEntries = (await idbRequest(entries.getAll())) as unknown[]
+    // reusePool 时池未变化，快照不再复制 24k entries；回滚也跳过 entries 重写。
+    const previousEntries = reusePool ? [] : ((await idbRequest(entries.getAll())) as unknown[])
     await idbRequest(
       backups.put({
         k: `poolSnapshot:${pack.packId}`,
@@ -98,16 +128,20 @@ export async function installPackData(db: IDBDatabase, input: InstallData): Prom
         pack: existing,
         pool: currentPool,
         entries: previousEntries,
+        reusePool,
         settingsCurrentPackId:
           typeof learning.currentPackId === 'string' ? learning.currentPackId : undefined,
       }),
     )
   }
 
-  const requests: IDBRequest[] = [entries.clear()]
-  for (const entry of pool.entries) requests.push(entries.put(entry))
+  const requests: IDBRequest[] = []
+  if (!reusePool) {
+    requests.push(entries.clear())
+    for (const entry of pool!.entries) requests.push(entries.put(entry))
+  }
 
-  if (faultAfterEntries) {
+  if (faultAfterEntries && !reusePool) {
     tx.abort()
     try {
       await done
@@ -132,16 +166,18 @@ export async function installPackData(db: IDBDatabase, input: InstallData): Prom
       installedAt,
     }),
   )
-  requests.push(
-    meta.put({
-      k: 'pool',
-      ver: pool.ver,
-      sha256: poolManifest.sha256,
-      count: pool.count,
-      importedAt: installedAt,
-      deprecatedCount: pool.entries.filter((entry) => entry.deprecated).length,
-    }),
-  )
+  if (!reusePool) {
+    requests.push(
+      meta.put({
+        k: 'pool',
+        ver: pool!.ver,
+        sha256: poolManifest.sha256,
+        count: pool!.count,
+        importedAt: installedAt,
+        deprecatedCount: pool!.entries.filter((entry) => entry.deprecated).length,
+      }),
+    )
+  }
   requests.push(
     settings.put({
       ...learning,
@@ -167,7 +203,7 @@ export async function installPackData(db: IDBDatabase, input: InstallData): Prom
     duplicate: false,
     packId: pack.packId,
     version: pack.version,
-    entries: pool.count,
+    entries: poolCount,
   }
 }
 

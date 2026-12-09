@@ -72,6 +72,19 @@ const senses = computed(() => {
     .filter((s) => s.zh || s.kid || s.example)
 })
 
+/** 主卡只展示一个例句，避免整页重复；更多义项折叠。 */
+const example = computed(() => {
+  if (detail.value.kidEx.en) {
+    return { en: detail.value.kidEx.en, zh: detail.value.kidEx.zh }
+  }
+  const first = senses.value.find((s) => s.example)
+  return first ? { en: first.example, zh: first.exampleZh } : { en: '', zh: '' }
+})
+
+const moreSenses = computed(() =>
+  senses.value.filter((s) => s.zh && s.zh !== entry.value?.zh),
+)
+
 async function load() {
   await app.boot()
   const db = app.db.value
@@ -213,8 +226,9 @@ onMounted(load)
       <section class="card card--stem card--stem-photo stack">
         <div class="row row--between">
           <span class="chip">词卡</span>
-          <button class="audio" type="button" aria-label="播放发音" @click="playAudio">
+          <button class="btn btn--secondary btn--sm" type="button" @click="playAudio">
             <UIcon name="i-ph-speaker-high" />
+            听发音
           </button>
         </div>
 
@@ -223,34 +237,14 @@ onMounted(load)
           <p v-if="entry?.ph" class="stem__ph">{{ entry.ph }}</p>
         </div>
 
-        <!-- 词图：逐词映射优先；缺失时用衬底占位，不遮挡释义（spec 14 §4.2） -->
+        <!-- 词图完整展示（contain），不再用 cover 裁切 -->
         <img v-if="media?.image" class="scene" :src="media.image" :alt="entry?.w" />
-        <div v-else class="card card--tint stack stack--sm">
-          <p class="meta">这个词暂时没有配图</p>
-        </div>
+        <p v-else class="meta center">这个词暂时没有配图</p>
 
         <p v-if="entry?.zh" class="stem__zh">{{ entry.zh }}</p>
-        <p v-if="detail.kidZh" class="meta">{{ detail.kidZh }}</p>
+        <p v-if="detail.kidZh" class="meta center">{{ detail.kidZh }}</p>
 
-        <div v-for="(s, i) in senses" :key="i" class="card card--tint stack stack--sm">
-          <p v-if="s.pos" class="meta">{{ s.pos }}</p>
-          <p class="stem__zh">{{ s.zh }}</p>
-          <p v-if="s.kid" class="meta">{{ s.kid }}</p>
-          <p v-if="s.example" class="ex__en">{{ s.example }}</p>
-          <p v-if="s.exampleZh" class="muted">{{ s.exampleZh }}</p>
-        </div>
-
-        <div v-if="detail.kidColl" class="card card--tint stack stack--sm">
-          <p class="meta">常用搭配</p>
-          <p class="meta">{{ detail.kidColl }}</p>
-        </div>
-
-        <div v-if="detail.kidScene" class="card card--tint stack stack--sm">
-          <p class="meta">什么时候用</p>
-          <p class="meta">{{ detail.kidScene }}</p>
-        </div>
-
-        <div v-if="detail.kidEx.en" class="card card--tint stack stack--sm">
+        <div v-if="example.en" class="card card--tint stack stack--sm">
           <div class="row row--between">
             <p class="meta">例句</p>
             <button
@@ -262,14 +256,34 @@ onMounted(load)
               听例句
             </button>
           </div>
-          <p class="ex__en">{{ detail.kidEx.en }}</p>
-          <p v-if="detail.kidEx.zh" class="muted">{{ detail.kidEx.zh }}</p>
+          <p class="ex__en">{{ example.en }}</p>
+          <p v-if="example.zh" class="muted">{{ example.zh }}</p>
         </div>
 
-        <div v-if="detail.defEn.length" class="card card--tint stack stack--sm">
-          <p class="meta">英文释义</p>
-          <p v-for="(line, i) in detail.defEn" :key="i" class="meta">{{ line }}</p>
+        <div v-if="detail.kidColl || detail.kidScene" class="row row--wrap">
+          <span v-if="detail.kidColl" class="chip chip--outline">
+            搭配 · {{ detail.kidColl }}
+          </span>
+          <span v-if="detail.kidScene" class="chip chip--outline">
+            场景 · {{ detail.kidScene }}
+          </span>
         </div>
+
+        <details v-if="moreSenses.length || detail.defEn.length" class="details">
+          <summary>更多义项与英文释义</summary>
+          <div v-for="(sense, index) in moreSenses" :key="index" class="stack stack--sm">
+            <p class="meta">
+              {{ sense.pos || '释义' }}
+              <template v-if="sense.kid"> · {{ sense.kid }}</template>
+            </p>
+            <p class="stem__zh">{{ sense.zh }}</p>
+            <p v-if="sense.example" class="ex__en">{{ sense.example }}</p>
+            <p v-if="sense.exampleZh" class="muted">{{ sense.exampleZh }}</p>
+          </div>
+          <div v-for="(line, index) in detail.defEn" :key="'def' + index" class="meta">
+            {{ line }}
+          </div>
+        </details>
 
         <div v-if="audioHint" class="banner banner--warn">
           <UIcon name="i-ph-info" />

@@ -652,6 +652,31 @@
 - **影响**：`content/source/pack-taxonomy.json`（新增）、`content/scripts/build-pack-catalog.mjs`、`public/content/pack-catalog.json`（生成物）、`src/services/content/catalog-source.ts` + 测试、`src/ui/pages/PacksPage.vue`、`PackPage.vue`、`components.css`、`docs/spec/12` §4.3 注记、`TASKS.md` T-112。
 - **关联**：D-050、D-080、D-098、D-099；FE-012/FE-013。
 
+#### D-101　词库商店按 V2 五大类分组（catalog schema v3）
+- **状态**：已生效（2026-12-09 用户真机反馈后授权）
+- **来源**：用户反馈“82 个包乱七八糟摆放，没分类，查看 V2 版本设计”；V2 `storecat.js` 已定义 5 大类 × 小类（剑桥考级/教材同步/国内考试/出国考试/启蒙与高频）。
+- **决策内容**：
+  1. `pack-taxonomy.json` 增加 `group` / `sub`，采用 V2 五组：`cambridge`、`textbook`、`exam-cn`、`exam-abroad`、`basics`；小类用于卡片副标题。
+  2. `pack-catalog.json` 升 schemaVersion 3，增加可选 `group` / `sub`；构建器白名单校验，缺映射仍不丢包、报告 `missingMeta`。
+  3. 商店改为 **5 组分组卡片**：组头显示组名/说明/已下载数/折叠；组内默认只渲染 4 张，点“显示全部 N 个”再展开；不再平铺 83 条，也不再每包加载通用封面图。
+  4. 卡片显示名称、词数/Part、小类、简介、状态与操作（安装/更新/学习/详情）；默认已下载优先、组内按名称。
+  5. 搜索匹配名称/简介/小类；保留全部/已下载/可下载与排序；每次进入恢复默认。
+- **理由**：83 条平铺既难找也造成首屏 DOM/图片压力；V2 已验证的分组结构能同时解决可发现性和性能。
+- **影响**：`content/source/pack-taxonomy.json`、`content/scripts/build-pack-catalog.mjs`、`public/content/pack-catalog.json`、`catalog-source.ts`、`PacksPage.vue`、`styles/store.css`、`docs/spec/12` §4.3、TASKS T-114。
+- **关联**：D-100、D-080、D-098。
+
+#### D-102　内容包下载复用已装词池与串行队列
+- **状态**：已生效（2026-12-09 用户真机反馈后授权）
+- **来源**：用户反馈“下载速度太慢、不允许同时下载多个词库包”。根因：每个包都重新下载 3.5MB 池并重写 24k entries；UI 又是单 `busyId` 全禁。
+- **决策内容**：
+  1. `downloadPack` 先校验本地 `meta.pool` 的 ver/sha/count 与目标 pool manifest 一致；一致时跳过池下载，`installPackData({reusePool:true})` 只写 pack/settings，不重写 entries/meta.pool。
+  2. `reusePool` 时更新快照不复制 24k entries；回滚只恢复 pack/settings，不重写 entries。
+  3. 商店安装使用 `createDownloadQueue` 串行队列，UI 每包独立状态（排队中/下载中 x%），允许连续点多个包；不再用全局 `busyId` 禁止所有安装。
+  4. 新包/池版本不一致/本地池缺失时仍完整下载并校验 SHA，不改变安全边界。
+- **理由**：消除重复 3.5MB 流量与 24k 写入，保留 SHA/版本校验与半装保护。
+- **影响**：`download.ts`、`install.ts`、`update.ts`、`PacksPage.vue`、download/update 测试、TASKS T-114。
+- **关联**：D-050、D-100、D-101；spec 11 发布冒烟。
+
 ---
 
 ## 3. 变更协议

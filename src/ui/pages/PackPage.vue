@@ -272,21 +272,27 @@ onMounted(load)
 
 <template>
   <section class="screen">
-    <div class="lightbar">
+    <div class="hero hero--img hero--pack">
       <div class="topbar">
-        <button class="iconbtn iconbtn--plain" type="button" aria-label="返回" @click="back">
+        <button class="btn btn--secondary btn--sm" type="button" aria-label="返回词库商店" @click="back">
           <UIcon name="i-ph-caret-right" class="rotate-180" />
+          返回
         </button>
         <div class="topbar__title">内容包</div>
         <button
           v-if="detail"
-          class="iconbtn iconbtn--plain"
+          class="iconbtn"
           type="button"
           aria-label="卸载"
           @click="confirmUninstall = true"
         >
           <UIcon name="i-ph-trash" />
         </button>
+      </div>
+      <div class="hero__body">
+        <div class="hero__text">
+          <p class="hero__meta">下载后可离线学习 · 学习记录保存在本机</p>
+        </div>
       </div>
     </div>
 
@@ -436,6 +442,10 @@ onMounted(load)
           {{ busy ? '切换中…' : '使用这个词库' }}
         </button>
 
+        <button class="btn btn--secondary btn--block" type="button" @click="back">
+          返回词库商店
+        </button>
+
         <button class="btn btn--danger btn--block" type="button" @click="confirmUninstall = true">
           卸载内容包
         </button>
@@ -516,6 +526,9 @@ onMounted(load)
             @click="installFromDetail"
           >
             安装
+          </button>
+          <button class="btn btn--secondary btn--block" type="button" @click="back">
+            返回词库商店
           </button>
         </section>
       </div>

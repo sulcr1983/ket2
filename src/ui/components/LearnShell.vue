@@ -80,7 +80,7 @@ const session = useLearningSession()
         </div>
       </div>
 
-      <span class="chip chip--mint">{{ stage }}</span>
+      <span class="chip chip--mint" title="当前关卡">{{ stage }}关</span>
 
       <UButton
         v-if="rightIcon"

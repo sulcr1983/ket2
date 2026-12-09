@@ -86,6 +86,7 @@ function makeFixture(packId: string, version: string) {
     version,
     poolBytes,
     base,
+    poolPath: poolRoutes.path,
   }
 }
 
@@ -150,6 +151,26 @@ describe('pack download service', () => {
     })
     const again = await downloadPack(db, { packId: 'dl-test', version: '1.0.0' })
     expect(again).toMatchObject({ installed: true, skipped: true, reason: 'installed' })
+  })
+
+  it('reuses the installed pool instead of downloading and rewriting it again', async () => {
+    const first = makeFixture('dl-reuse-a', '1.0.0')
+    const second = makeFixture('dl-reuse-b', '1.0.0')
+    const routes = new Map([...first.routes, ...second.routes])
+    const fetched: string[] = []
+    stubRoutes(routes, { fetched })
+
+    await downloadPack(db, { packId: first.packId, version: first.version })
+    fetched.length = 0
+
+    const result = await downloadPack(db, { packId: second.packId, version: second.version })
+    expect(result).toMatchObject({ installed: true, entries: 2 })
+    expect(fetched).toContain(`/content/packs/${second.packId}/${second.version}/pack.json`)
+    // 关键：同 SHA 池不再下载、不再重写 entries
+    expect(fetched).not.toContain(second.poolPath)
+    expect(await count(db, 'entries')).toBe(2)
+    expect(await count(db, 'packs')).toBe(2)
+    expect(await get<Record<string, unknown>>(db, 'meta', 'pool')).toMatchObject({ count: 2 })
   })
 
   it('does not write anything when the user cancels before install', async () => {

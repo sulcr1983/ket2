@@ -3,6 +3,7 @@
 @import './tokens.css';
 @import './components.css';
 @import './styles/layout-fixes.css';
+@import './styles/store.css';
 
 /* ============================================================
    Tailwind v4 主题桥接（spec 14 §7）

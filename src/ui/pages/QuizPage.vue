@@ -28,6 +28,8 @@ import {
   type RecognitionVariant,
 } from '@/core/recognition'
 import { getWordAudio } from '@/services/audio/word-audio'
+import { getEntry, getInstalledPack } from '@/services/content/read'
+import type { PoolEntry } from '@/core/pack'
 import { getGateConfig } from '@/services/settings'
 import type { ResolvedGateConfig } from '@/core/gates'
 
@@ -38,10 +40,18 @@ const session = useLearningSession()
 
 const packId = computed(() => String(route.params.packId ?? ''))
 
-/** 干扰项池：直接用本轮队列里的词条，不再加载整包（避免 24k 词条的 IO） */
-const pool = computed(() =>
-  session.items.value.map((i) => i.entry).filter((e): e is NonNullable<typeof e> => Boolean(e)),
-)
+/**
+ * 干扰项池：本轮队列优先；队列不足 4 个时从当前包补 24 个，
+ * 否则 1 个词的小队列会只显示 1 个选项，既不像题也没法练。
+ */
+const extras = ref<PoolEntry[]>([])
+const pool = computed(() => {
+  const current = session.items.value
+    .map((i) => i.entry)
+    .filter((e): e is NonNullable<typeof e> => Boolean(e))
+  const seen = new Set(current.map((e) => e.eid))
+  return [...current, ...extras.value.filter((e) => !seen.has(e.eid))]
+})
 /** 手动切换的变体覆盖（按 item.key） */
 const overrides = ref<Record<string, RecognitionVariant>>({})
 /** 已选中并答错的选项（同词内保留，便于继续选） */
@@ -50,6 +60,7 @@ const pickedCorrect = ref(false)
 const submitting = ref(false)
 const feedback = ref<'ok' | 'bad' | ''>('')
 const audioState = ref<'idle' | 'playing' | 'failed'>('idle')
+const audioHint = ref('')
 /** 保存失败时可见错误 + 重试；不能假装首答已落库 */
 const answerError = ref('')
 const pendingPick = ref<{ opt: string; correct: boolean } | null>(null)
@@ -120,6 +131,7 @@ async function load() {
   await app.boot()
   const db = app.db.value
   if (!db) return
+  extras.value = []
   const kind = (route.query.kind as 'new' | 'review' | 'drill') || 'new'
   // drill 可带指定词表（结果页「重新练习本次全部单词」「专项复习薄弱词」）
   const eids =
@@ -133,6 +145,18 @@ async function load() {
     ...(eids && eids.length > 0 ? { eids } : {}),
   })
   gates.value = await getGateConfig(db, packId.value, modulesFromSkip(route.query.skip))
+
+  // 小队列（1 个到期/剩余额度 1）也要有 3 个干扰项；只取 24 个，避免读整包
+  if (session.items.value.length < 4) {
+    const pack = await getInstalledPack(db, packId.value)
+    if (pack) {
+      const used = new Set(session.items.value.map((i) => i.word.eid))
+      const candidates = pack.words.filter((w) => !used.has(w.eid)).slice(0, 24)
+      const entries = await Promise.all(candidates.map((w) => getEntry(db, w.eid)))
+      extras.value = entries.filter((e): e is PoolEntry => Boolean(e))
+    }
+  }
+  if (entry.value?.slug) void playAudio()
 }
 
 const gates = ref<ResolvedGateConfig>()
@@ -164,6 +188,7 @@ function resetPerWord() {
   pickedCorrect.value = false
   feedback.value = ''
   audioState.value = 'idle'
+  audioHint.value = ''
   answerError.value = ''
   pendingPick.value = null
 }
@@ -276,6 +301,7 @@ async function playAudio() {
   const db = app.db.value
   const e = entry.value
   if (!db || !e) return
+  audioHint.value = ''
   audioState.value = 'playing'
   try {
     const res = await getWordAudio(db, e.eid)
@@ -286,9 +312,11 @@ async function playAudio() {
       await audio.play()
     } else {
       audioState.value = 'failed'
+      audioHint.value = '这个词暂时没有发音，先按拼写选。'
     }
   } catch {
     audioState.value = 'failed'
+    audioHint.value = '浏览器阻止了发音，点“听发音”再试一次。'
   }
 }
 
@@ -341,12 +369,13 @@ onMounted(load)
           <span class="chip">{{ VARIANT_LABEL[variant] }}</span>
           <button
             v-if="variant !== 'listening'"
-            class="audio"
+            class="btn btn--secondary btn--sm"
             type="button"
-            aria-label="播放发音"
+            aria-label="听单词发音"
             @click="playAudio"
           >
             <UIcon name="i-ph-speaker-high" />
+            听发音
           </button>
         </div>
 
@@ -378,6 +407,11 @@ onMounted(load)
       <div v-if="degraded" class="banner banner--warn">
         <UIcon name="i-ph-info" />
         <span>发音暂时放不出来，先按拼写选。</span>
+      </div>
+
+      <div v-if="audioHint" class="banner banner--warn" role="status">
+        <UIcon name="i-ph-info" />
+        <span>{{ audioHint }}</span>
       </div>
 
       <!-- 选项（原型 .opts / .opt / .opt__key） -->

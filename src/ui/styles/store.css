@@ -1,0 +1,74 @@
+/**
+ * 词库商店分组卡片（V2 五大类设计，D-101）
+ * 只使用语义令牌；不再使用 83 张通用封面。
+ */
+.pack-group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.pack-group__head {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  width: 100%;
+  min-height: var(--tap-min);
+  padding: var(--space-3);
+  text-align: left;
+  background: var(--color-surface);
+  border: var(--border-w) solid var(--color-line);
+  border-radius: var(--radius-row);
+}
+
+.pack-group__head > .grow > b {
+  display: block;
+  font-size: var(--fs-strong);
+}
+
+.pack-group__head > .grow > .meta {
+  display: block;
+  margin-top: 2px;
+}
+
+.pack-group__head .tileicon {
+  flex: 0 0 auto;
+}
+
+.pack-card {
+  gap: var(--space-2);
+  padding: var(--space-4);
+}
+
+.pack-card__chips {
+  align-items: flex-end;
+  flex: 0 0 auto;
+}
+
+.pack-card__foot {
+  gap: var(--space-2);
+  flex-wrap: wrap;
+  padding-top: var(--space-2);
+  border-top: var(--border-w) dashed var(--color-line);
+}
+
+.pack-card__actions {
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+
+.pack-group__more {
+  align-self: center;
+  min-height: var(--tap-min);
+}
+
+@container app (max-width: 699px) {
+  .pack-card__foot {
+    align-items: flex-start;
+  }
+
+  .pack-card__actions {
+    width: 100%;
+    justify-content: flex-start;
+  }
+}

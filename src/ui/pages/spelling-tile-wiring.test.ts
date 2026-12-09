@@ -10,7 +10,7 @@ const spellPage = readFileSync(
 describe('spelling page tile wiring', () => {
   it('uses the shared deterministic tile builder', () => {
     expect(spellPage).toContain("import { buildSpellingTiles } from '@/core/spelling-tiles'")
-    expect(spellPage).toContain('buildSpellingTiles(w, { distractors: 2 })')
+    expect(spellPage).toContain('buildSpellingTiles(w, { distractors: 0 })')
   })
 
   it('does not use the old inline shuffle implementation', () => {

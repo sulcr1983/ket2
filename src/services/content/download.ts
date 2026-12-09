@@ -155,18 +155,30 @@ export async function downloadPack(
   assertPoolManifest(poolManifest)
   throwIfAborted(options.signal)
 
-  const estimate = await (options.estimate ?? defaultEstimate)()
-  if (estimate && Number.isFinite(estimate.quota)) {
-    const freeBytes = Math.max(0, Number(estimate.quota) - Number(estimate.usage ?? 0))
-    if (freeBytes < poolManifest.rawBytes) {
-      return {
-        installed: false,
-        skipped: true,
-        reason: 'insufficient-space',
-        packId: options.packId,
-        version: options.version,
-        requiredBytes: poolManifest.rawBytes,
-        freeBytes,
+  /**
+   * 词池已经是同一版本时不再重复下载 3.5MB，也不重写 24k entries。
+   * 这是“每装一个词库都要等很久”的主因。
+   */
+  const localPool = await get<{ ver?: string; sha256?: string; count?: number }>(db, 'meta', 'pool')
+  const reusePool =
+    localPool?.ver === poolManifest.ver &&
+    localPool.sha256 === poolManifest.sha256 &&
+    Number(localPool.count ?? -1) === poolManifest.count
+
+  if (!reusePool) {
+    const estimate = await (options.estimate ?? defaultEstimate)()
+    if (estimate && Number.isFinite(estimate.quota)) {
+      const freeBytes = Math.max(0, Number(estimate.quota) - Number(estimate.usage ?? 0))
+      if (freeBytes < poolManifest.rawBytes) {
+        return {
+          installed: false,
+          skipped: true,
+          reason: 'insufficient-space',
+          packId: options.packId,
+          version: options.version,
+          requiredBytes: poolManifest.rawBytes,
+          freeBytes,
+        }
       }
     }
   }
@@ -185,18 +197,21 @@ export async function downloadPack(
   assertPack(pack)
   assertPackMatchesManifest(pack, manifest)
 
-  const poolBytes = await fetchWithProgress(
-    manifest.pool.path,
-    'pool',
-    poolManifest.rawBytes,
-    options.onProgress,
-    options.signal,
-  )
-  throwIfAborted(options.signal)
-  assertBytes(poolBytes, poolManifest.rawBytes, 'pool')
-  if ((await sha256Hex(poolBytes)) !== poolManifest.sha256) throw new Error('pool sha256 mismatch')
-  const pool = JSON.parse(new TextDecoder().decode(poolBytes)) as PoolData
-  assertPool(pool)
+  let pool: PoolData | undefined
+  if (!reusePool) {
+    const poolBytes = await fetchWithProgress(
+      manifest.pool.path,
+      'pool',
+      poolManifest.rawBytes,
+      options.onProgress,
+      options.signal,
+    )
+    throwIfAborted(options.signal)
+    assertBytes(poolBytes, poolManifest.rawBytes, 'pool')
+    if ((await sha256Hex(poolBytes)) !== poolManifest.sha256) throw new Error('pool sha256 mismatch')
+    pool = JSON.parse(new TextDecoder().decode(poolBytes)) as PoolData
+    assertPool(pool)
+  }
 
   throwIfAborted(options.signal)
   if (options.deferApply) {
@@ -207,7 +222,7 @@ export async function downloadPack(
       downloadedAt: options.now ?? Date.now(),
       pack,
       packManifest: manifest,
-      pool,
+      ...(reusePool ? { reusePool: true } : { pool }),
       poolManifest,
     })
     return {
@@ -223,7 +238,7 @@ export async function downloadPack(
   const result: InstallResult = await installPackData(db, {
     pack,
     packManifest: manifest,
-    pool,
+    ...(reusePool ? { reusePool: true } : { pool: pool! }),
     poolManifest,
     now: options.now,
   })

@@ -928,3 +928,22 @@
   top: 4px;
   right: 4px;
 }
+
+/* 41) 词卡：词图完整展示（contain，不再裁切），并压缩重复区块的间距 */
+.card--stem .scene {
+  width: min(100%, 180px);
+  height: auto;
+  max-height: 180px;
+  aspect-ratio: auto;
+  object-fit: contain;
+  padding: var(--space-2);
+  background: var(--color-surface-muted);
+}
+
+.card--stem {
+  gap: var(--space-2);
+}
+
+.card--stem .details {
+  margin-top: 2px;
+}

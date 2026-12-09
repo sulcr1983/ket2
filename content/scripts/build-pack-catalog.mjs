@@ -9,13 +9,13 @@
  *     [--out=public/content/pack-catalog.json]
  *     [--report=content/reports/pack-catalog-2026.12.8.json]
  *
- * Output shape (schemaVersion 2):
+ * Output shape (schemaVersion 3):
  *   {
- *     schemaVersion: 2,
+ *     schemaVersion: 3,
  *     generatedAt: "<iso>",
  *     packs: [
  *       { packId, version, name, count, partCount, stage?, category?, intro?,
- *         baseUrl, rawBytes, poolVer, schemaVersion, generatedAt, source? }
+ *         group?, sub?, baseUrl, rawBytes, poolVer, schemaVersion, generatedAt, source? }
  *     ]
  *   }
  *
@@ -48,16 +48,24 @@ const PACK_ID = /^[a-z][a-z0-9-]{2,39}$/
 const VERSION = /^\d+(?:\.\d+)*$/
 const SHA256 = /^[a-f0-9]{64}$/
 
-/** 商店元信息（D-100）：只允许这两组受控值，避免页面出现自由文本分类。 */
+/** 商店元信息（D-100/D-101）：只允许受控值，避免页面出现自由文本分类。 */
 const STAGES = ['小学', '初中', '高中', '大学', '出国', '剑桥', '成人', '基础']
 const CATEGORIES = ['教材同步', '考试备考', '高频词', '综合词汇']
+const GROUPS = ['cambridge', 'textbook', 'exam-cn', 'exam-abroad', 'basics']
+const SUBS = [
+  'yle', 'ket', 'pet',
+  'pep-primary', 'pep-junior', 'pep-senior', 'waiyanshe-junior', 'beishi-senior',
+  'zhongkao-gaokao', 'cet4', 'cet6', 'kaoyan', 'zhuan4-8',
+  'ielts', 'toefl', 'gre', 'gmat', 'sat', 'bec',
+  'sight', 'vocab',
+]
 
 function loadTaxonomy() {
   if (!existsSync(taxonomyPath)) {
     throw new Error(`taxonomy file not found: ${taxonomyPath}`)
   }
   const taxonomy = JSON.parse(readFileSync(taxonomyPath, 'utf8'))
-  if (taxonomy?.schemaVersion !== 1) throw new Error('taxonomy schemaVersion must be 1')
+  if (taxonomy?.schemaVersion !== 2) throw new Error('taxonomy schemaVersion must be 2')
   if (!taxonomy.packs || typeof taxonomy.packs !== 'object') {
     throw new Error('taxonomy.packs must be an object')
   }
@@ -68,6 +76,12 @@ function loadTaxonomy() {
     }
     if (!CATEGORIES.includes(meta?.category)) {
       throw new Error(`invalid category for ${packId}: ${String(meta?.category)}`)
+    }
+    if (!GROUPS.includes(meta?.group)) {
+      throw new Error(`invalid group for ${packId}: ${String(meta?.group)}`)
+    }
+    if (!SUBS.includes(meta?.sub)) {
+      throw new Error(`invalid sub for ${packId}: ${String(meta?.sub)}`)
     }
     if (meta.intro !== undefined && typeof meta.intro !== 'string') {
       throw new Error(`invalid intro for ${packId}`)
@@ -174,6 +188,8 @@ for (const packId of packIds.sort()) {
     ...(meta?.stage ? { stage: meta.stage } : {}),
     ...(meta?.category ? { category: meta.category } : {}),
     ...(meta?.intro ? { intro: meta.intro } : {}),
+    ...(meta?.group ? { group: meta.group } : {}),
+    ...(meta?.sub ? { sub: meta.sub } : {}),
     baseUrl: `/content/packs/${packId}/${version}`,
     rawBytes: manifest.rawBytes,
     poolVer: manifest.poolRef.ver,
@@ -186,7 +202,7 @@ for (const packId of packIds.sort()) {
 packs.sort((a, b) => a.packId.localeCompare(b.packId))
 
 const catalog = {
-  schemaVersion: 2,
+  schemaVersion: 3,
   generatedAt: new Date().toISOString(),
   packs,
 }
@@ -205,7 +221,9 @@ const report = {
   withStage: packs.filter((pack) => pack.stage).length,
   withCategory: packs.filter((pack) => pack.category).length,
   withIntro: packs.filter((pack) => pack.intro).length,
-  missingMeta: packs.filter((pack) => !pack.stage || !pack.category).map((pack) => pack.packId),
+  withGroup: packs.filter((pack) => pack.group).length,
+  withSub: packs.filter((pack) => pack.sub).length,
+  missingMeta: packs.filter((pack) => !pack.stage || !pack.category || !pack.group || !pack.sub).map((pack) => pack.packId),
   totalWords: packs.reduce((sum, pack) => sum + pack.count, 0),
 }
 mkdirSync(dirname(resolve(root, reportPath)), { recursive: true })
