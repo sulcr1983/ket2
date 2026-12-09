@@ -87,8 +87,9 @@ onMounted(load)
     </div>
 
     <div class="content content--center">
-      <div v-if="loading" class="empty">
-        <p class="empty__title">正在准备…</p>
+      <div v-if="loading" class="stack" role="status" aria-live="polite" aria-busy="true">
+        <div v-for="i in 3" :key="i" class="skeleton" />
+        <p class="meta">正在准备 Part…</p>
       </div>
 
       <div v-else-if="error" class="empty">

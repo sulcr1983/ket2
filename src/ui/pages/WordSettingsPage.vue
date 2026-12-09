@@ -238,8 +238,9 @@ onMounted(load)
     </div>
 
     <div v-if="loading" class="content">
-      <div class="empty">
-        <p class="empty__title">正在读取设置…</p>
+      <div class="stack" role="status" aria-live="polite" aria-busy="true">
+        <div v-for="i in 4" :key="i" class="skeleton" />
+        <p class="meta">正在读取设置…</p>
       </div>
     </div>
 

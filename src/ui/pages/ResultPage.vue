@@ -15,6 +15,7 @@ import { useApp } from '@/ui/composables/useApp'
 import { useLastOutcome, setLastReward, type SessionOutcome } from '@/ui/composables/useLearningSession'
 import { settleSession } from '@/services/pet/settle'
 import { getEntry } from '@/services/content/read'
+import { resultNextHint } from '@/ui/composables/resultNextHint'
 
 const app = useApp()
 const router = useRouter()
@@ -93,10 +94,13 @@ const titleText = computed(() => {
   return isNewKind.value ? `今天这 ${n} 个词走完啦` : `这次复习了 ${n} 个词`
 })
 
-const subText = computed(() => {
-  if (weakWords.value.length > 0) return '做得很稳，下面几个词可以再练一次。'
-  return '全部答对，继续保持。'
-})
+const subText = computed(() =>
+  resultNextHint({
+    weakCount: weakWords.value.length,
+    // 只有结算成功才会渲染「查看收获」按钮，提示必须与按钮一致
+    settled: Boolean(settle.value?.settled),
+  }),
+)
 
 const selectedCount = computed(() => selected.value.size)
 
@@ -233,7 +237,9 @@ function backToWords(): void {
         <div class="col-b">
           <template v-if="isNewKind && weakWords.length > 0">
             <p class="section-title">本次薄弱词</p>
-            <p class="meta">跳过的词不进这里，它们在错题本。</p>
+            <p class="meta">
+              薄弱度越高越需要再练；跳过的词不进这里，它们在错题本。
+            </p>
             <section class="card list">
               <div v-for="w in weakWords" :key="w.eid" class="weak-row">
                 <button

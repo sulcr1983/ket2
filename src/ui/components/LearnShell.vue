@@ -123,8 +123,13 @@ const session = useLearningSession()
         variant="ghost"
         size="lg"
         label="跳过"
+        aria-describedby="learn-skip-hint"
         @click="emit('skip')"
       />
+      <!-- 跳过会写错题本，这条后果必须在按钮上可被读屏关联（T-065 自解释） -->
+      <span id="learn-skip-hint" class="sr-only">
+        跳过会把这个词放进错题本，稍后可以重刷；不影响本次进度。
+      </span>
       <UButton
         v-if="primaryLabel"
         color="primary"

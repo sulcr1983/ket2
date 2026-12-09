@@ -17,6 +17,7 @@
 import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { modulesFromSkip } from '@/ui/composables/useGateQuery'
+import { emptyActionRoute, emptySessionCopy } from '@/ui/composables/sessionEmpty'
 import LearnShell from '@/ui/components/LearnShell.vue'
 import { useApp } from '@/ui/composables/useApp'
 import { useLearningSession, setLastOutcome } from '@/ui/composables/useLearningSession'
@@ -247,6 +248,15 @@ async function exit(): Promise<void> {
   await router.replace({ name: 'words' })
 }
 
+/** 空态文案与下一步（契约 §1.4：三种空态都不是错误） */
+const emptyCopy = computed(() => emptySessionCopy(route.query.kind))
+
+function emptyAction(): void {
+  const target = emptyActionRoute(emptyCopy.value, packId.value)
+  if (target) void router.replace(target)
+  else void exit()
+}
+
 onBeforeUnmount(() => {
   recording?.cancel()
   recording = undefined
@@ -272,8 +282,16 @@ onBeforeUnmount(() => {
       <p class="meta">{{ session.error.value }}</p>
     </div>
 
-    <div v-else-if="!item" class="empty">
-      <p class="empty__title">暂时没有可以朗读的单词</p>
+    <div v-else-if="!session.total.value || !item" class="empty">
+      <img class="empty__art" src="/assets/generated/emptyshelf-96@2x.webp" alt="" />
+      <p class="empty__title">{{ emptyCopy.title }}</p>
+      <p class="meta">{{ emptyCopy.hint }}</p>
+      <button class="btn btn--primary" type="button" @click="emptyAction">
+        {{ emptyCopy.actionLabel }}
+      </button>
+      <button v-if="emptyCopy.action !== 'back'" class="btn btn--ghost" type="button" @click="exit">
+        返回
+      </button>
     </div>
 
     <section v-else class="card card--stem card--stem-photo stack">

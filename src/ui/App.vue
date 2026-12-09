@@ -12,6 +12,7 @@ import { RouterView, useRoute, useRouter } from 'vue-router'
 import AppTabbar from '@/ui/components/AppTabbar.vue'
 import { useApp } from '@/ui/composables/useApp'
 import { applyFontSize } from '@/ui/composables/useFontSize'
+import { installScrollRestoration } from '@/ui/composables/useBackNav'
 import { getLearningSettings } from '@/services/settings'
 import { onAppUpdateReady } from '@/shell/pwa'
 
@@ -36,6 +37,16 @@ const activeName = computed(() => String(route.name ?? ''))
 const LEARNING_ROUTES = new Set(['quiz', 'card', 'read', 'spell'])
 const isLearningRoute = computed(() => LEARNING_ROUTES.has(activeName.value))
 
+/**
+ * 离线细条（spec 14 §3.10）：只在断网时显示一句说明，不做弹窗、不阻断已装内容。
+ * 用 navigator.onLine + online/offline 事件，与平台层 isOffline 口径一致。
+ */
+const offline = ref(false)
+
+function syncOnlineState(): void {
+  offline.value = typeof navigator !== 'undefined' && navigator.onLine === false
+}
+
 /** 自动应用更新只在顶层 tab 与页面可见时进行（D-083：安全时机切换） */
 const AUTO_APPLY_ROUTES = new Set(['home', 'words', 'stats'])
 const AUTO_APPLY_SECONDS = 15
@@ -56,10 +67,16 @@ const disposeUpdate = onAppUpdateReady((apply) => {
   scheduleAutoApply()
 })
 
+/** 返回时恢复 `.content` 滚动位置（T-065）；学习四关不参与，见 useBackNav 白名单 */
+const disposeScrollRestoration = installScrollRestoration(router)
+
 onUnmounted(() => {
   disposeUpdate()
+  disposeScrollRestoration()
   window.clearInterval(autoApplyTimer)
   document.removeEventListener('visibilitychange', scheduleAutoApply)
+  window.removeEventListener('online', syncOnlineState)
+  window.removeEventListener('offline', syncOnlineState)
 })
 
 /**
@@ -107,6 +124,9 @@ function later(): void {
 
 onMounted(async () => {
   document.addEventListener('visibilitychange', scheduleAutoApply)
+  syncOnlineState()
+  window.addEventListener('online', syncOnlineState)
+  window.addEventListener('offline', syncOnlineState)
   await app.boot()
   const db = app.db.value
   if (!db) return
@@ -132,6 +152,10 @@ onMounted(async () => {
     </nav>
 
     <div class="app__body">
+      <div class="offline-bar" :class="{ 'is-on': offline }" role="status" aria-live="polite">
+        <UIcon name="i-ph-wifi-slash" />
+        <span>现在离线，已下载的内容可以继续学。</span>
+      </div>
       <div v-if="updateReady && !isLearningRoute" class="lightbar">
         <div class="banner banner--warn">
           <span class="grow">

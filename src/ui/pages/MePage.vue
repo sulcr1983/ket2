@@ -14,6 +14,7 @@
 import { computed, onMounted, ref, shallowRef } from 'vue'
 import { useRouter } from 'vue-router'
 import { useApp } from '@/ui/composables/useApp'
+import { useBackNav } from '@/ui/composables/useBackNav'
 import { applyFontSize } from '@/ui/composables/useFontSize'
 import { checkForUpdate, applyAppUpdate } from '@/shell/pwa'
 import { APP_CHANGELOG } from '@/shell/changelog'
@@ -33,6 +34,7 @@ import {
 
 const router = useRouter()
 const app = useApp()
+const backNav = useBackNav()
 
 const loading = ref(true)
 const settings = ref<LearningSettings>()
@@ -169,7 +171,8 @@ async function doExport() {
 }
 
 function back(): void {
-  router.push({ name: 'home' })
+  // 有应用内历史就回真实来路（横屏从侧栏进入时不会被强行送回首页）
+  backNav.back({ name: 'home' })
 }
 
 function openImportPicker(): void {
@@ -249,8 +252,9 @@ onMounted(load)
     </div>
 
     <div v-if="loading" class="content">
-      <div class="empty">
-        <p class="empty__title">正在读取设置…</p>
+      <div class="stack" role="status" aria-live="polite" aria-busy="true">
+        <div v-for="i in 4" :key="i" class="skeleton" />
+        <p class="meta">正在读取设置…</p>
       </div>
     </div>
 

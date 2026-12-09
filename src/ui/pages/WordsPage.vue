@@ -15,9 +15,10 @@
 import { computed, onMounted, ref } from 'vue'
 import { useRouter } from 'vue-router'
 import { useApp } from '@/ui/composables/useApp'
-import { remainingNewQuota } from '@/services/learning/queue'
+import { buildReviewSessionPlan, remainingNewQuota } from '@/services/learning/queue'
 import { evaluateResume, type ResumeEvaluation } from '@/services/learning/resume'
 import { getGateConfig, getLearningSettings } from '@/services/settings'
+import { wordsPrimaryAction, wordsPrimaryLabel } from '@/ui/composables/wordsCta'
 import type { LearningGate } from '@/core/gates'
 
 const router = useRouter()
@@ -85,6 +86,18 @@ const reviewText = computed(() => {
   return `还有 ${reviewDue.value} 个到期，慢慢来。`
 })
 
+/** 主行动：额度用完且确有到期词时切到「去复习」（T-065 意图驱动） */
+const primaryAction = computed(() =>
+  wordsPrimaryAction({ remaining: remaining.value, due: reviewDue.value }),
+)
+
+const primaryLabel = computed(() => wordsPrimaryLabel(primaryAction.value))
+
+function startPrimary(): void {
+  if (primaryAction.value === 'review') startReview()
+  else startNew()
+}
+
 async function load() {
   loading.value = true
   error.value = ''
@@ -98,6 +111,10 @@ async function load() {
     const settings = await getLearningSettings(db)
     remaining.value = await remainingNewQuota(db, current.value.packId, settings.wordPerDay)
     resume.value = await evaluateResume(db)
+    // 到期数复用只读的复习队列装配（不新增服务层接口）；包未装/读取失败时保持 null → 文案回落
+    reviewDue.value = await buildReviewSessionPlan(db, current.value.packId)
+      .then((plan) => plan.items.length + (plan.more ?? 0))
+      .catch(() => null)
     const config = await getGateConfig(db, current.value.packId)
     gatesOn.value = {
       recognition: true,
@@ -177,8 +194,9 @@ onMounted(load)
     </div>
 
     <div v-if="loading" class="content content--home">
-      <div class="empty">
-        <p class="empty__title">正在准备…</p>
+      <div class="stack" role="status" aria-live="polite" aria-busy="true">
+        <div v-for="i in 4" :key="i" class="skeleton" />
+        <p class="meta">正在准备…</p>
       </div>
     </div>
 
@@ -211,12 +229,19 @@ onMounted(load)
             <span class="card__title">
               {{ remaining !== null && remaining <= 0 ? '今天已完成' : '继续学习' }}
             </span>
-            <span v-if="packMeta && packMeta.partCount > 0" class="chip chip--mint">多 Part</span>
+            <span
+              v-if="packMeta && packMeta.partCount > 0"
+              class="chip chip--mint"
+              aria-label="多 Part：这个词库分成几段，可以分段学习"
+            >多 Part</span>
           </div>
           <div class="progress">
             <div class="progress__fill" :style="{ '--p': overallPct + '%' }" />
           </div>
-          <p class="meta">{{ quotaText }}</p>
+          <p class="meta">
+            {{ quotaText }}
+            <span class="sr-only">额度是每天最多学几个新词，可以在背词设置里改。</span>
+          </p>
           <p class="meta">本次关卡</p>
           <div class="row">
             <button
@@ -232,8 +257,8 @@ onMounted(load)
             </button>
           </div>
           <p class="meta">识别关必开；关闭的关卡本次不出现。</p>
-          <button class="btn btn--primary btn--block" type="button" @click="startNew">
-            开始学习新词
+          <button class="btn btn--primary btn--block" type="button" @click="startPrimary">
+            {{ primaryLabel }}
           </button>
         </section>
 

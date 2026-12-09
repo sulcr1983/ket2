@@ -14,6 +14,7 @@
 import { computed, onMounted, ref, watch } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { modulesFromSkip } from '@/ui/composables/useGateQuery'
+import { emptyActionRoute, emptySessionCopy } from '@/ui/composables/sessionEmpty'
 import LearnShell from '@/ui/components/LearnShell.vue'
 import { useApp } from '@/ui/composables/useApp'
 import { useLearningSession, setLastOutcome } from '@/ui/composables/useLearningSession'
@@ -155,6 +156,15 @@ async function exit() {
   await router.replace({ name: 'words' })
 }
 
+/** 空态文案与下一步（契约 §1.4：三种空态都不是错误） */
+const emptyCopy = computed(() => emptySessionCopy(route.query.kind))
+
+function emptyAction(): void {
+  const target = emptyActionRoute(emptyCopy.value, packId.value)
+  if (target) void router.replace(target)
+  else void exit()
+}
+
 watch(
   () => session.index.value,
   () => {
@@ -179,8 +189,14 @@ onMounted(load)
 
     <div v-else-if="!session.total.value" class="empty">
       <img class="empty__art" src="/assets/generated/emptyshelf-96@2x.webp" alt="" />
-      <p class="empty__title">今日新词已完成</p>
-      <button class="btn btn--primary" type="button" @click="exit">返回</button>
+      <p class="empty__title">{{ emptyCopy.title }}</p>
+      <p class="meta">{{ emptyCopy.hint }}</p>
+      <button class="btn btn--primary" type="button" @click="emptyAction">
+        {{ emptyCopy.actionLabel }}
+      </button>
+      <button v-if="emptyCopy.action !== 'back'" class="btn btn--ghost" type="button" @click="exit">
+        返回
+      </button>
     </div>
 
     <LearnShell

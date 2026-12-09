@@ -10,19 +10,19 @@
  * 口径：未掌握 = 无卡或 state=New 且未首答；学习中 = 有卡未达掌握；已掌握 = state=Review 且达阈值。
  */
 import { computed, onMounted, ref } from 'vue'
-import { useRouter } from 'vue-router'
 import { useApp } from '@/ui/composables/useApp'
+import { useBackNav } from '@/ui/composables/useBackNav'
+import { useVocabFilters } from '@/ui/composables/vocabFilters'
 import { listVocabulary, setFavorite, type VocabularyItem } from '@/services/learning/library'
 
-const router = useRouter()
 const app = useApp()
+const backNav = useBackNav()
 
 const loading = ref(true)
 const error = ref('')
 const items = ref<VocabularyItem[]>([])
-const keyword = ref('')
-const bucket = ref<'all' | 'new' | 'learning' | 'mastered'>('all')
-const expanded = ref<string | null>(null)
+// 筛选放模块级单例：返回本页时筛选与滚动位置保持一致，不会出现"换了内容却停在中间"
+const { keyword, bucket, expanded } = useVocabFilters()
 const busy = ref('')
 
 const BUCKETS = [
@@ -90,7 +90,8 @@ async function toggleFav(v: VocabularyItem): Promise<void> {
 }
 
 function back(): void {
-  router.push({ name: 'words' })
+  // 有应用内历史就回真实来路（从首页、我的或背词页进来都能正确返回）
+  backNav.back({ name: 'words' })
 }
 
 onMounted(load)
@@ -135,8 +136,9 @@ onMounted(load)
         </button>
       </div>
 
-      <div v-if="loading" class="empty">
-        <p class="empty__title">正在读取词汇…</p>
+      <div v-if="loading" class="stack" role="status" aria-live="polite" aria-busy="true">
+        <div v-for="i in 4" :key="i" class="skeleton" />
+        <p class="meta">正在读取词汇…</p>
       </div>
 
       <div v-else-if="error" class="empty">
