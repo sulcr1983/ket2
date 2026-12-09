@@ -15,19 +15,28 @@
 import { computed, onMounted, ref } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { useApp } from '@/ui/composables/useApp'
+import { useBackNav } from '@/ui/composables/useBackNav'
+import SheetShell from '@/ui/components/SheetShell.vue'
 import { getPackDetail, setCurrentPack, type PackDetailView } from '@/services/content/catalog'
-import { uninstallPack } from '@/services/content/update'
+import { listAvailablePacks, type AvailablePack } from '@/services/content/catalog-source'
+import { downloadPack } from '@/services/content/download'
+import { get } from '@/platform/idb'
+import { applyPendingUpdate, discardPendingUpdate, uninstallPack } from '@/services/content/update'
 
 const route = useRoute()
 const router = useRouter()
 const app = useApp()
+const backNav = useBackNav()
 
 const packId = computed(() => String(route.params.packId ?? ''))
 const loading = ref(true)
 const error = ref('')
 const detail = ref<PackDetailView>()
+const available = ref<AvailablePack>()
 const busy = ref(false)
 const confirmUninstall = ref(false)
+const pendingUpdate = ref(false)
+const packMessage = ref('')
 
 const isCurrent = computed(() => packId.value === app.currentPackId.value)
 
@@ -52,6 +61,11 @@ async function load() {
     if (!db) return
     detail.value = await getPackDetail(db, packId.value)
     if (!detail.value) error.value = '这个内容包不在本机，可能已被卸载。'
+    const list = await listAvailablePacks(db)
+    available.value = list.find((pack) => pack.packId === packId.value)
+    pendingUpdate.value = Boolean(
+      await get(db, 'backups', `pendingUpdate:${packId.value}`),
+    )
   } catch (e) {
     error.value = e instanceof Error ? e.message : String(e)
   } finally {
@@ -71,6 +85,72 @@ async function useThis() {
   } finally {
     busy.value = false
   }
+}
+
+async function updatePack(): Promise<void> {
+  const db = app.db.value
+  const target = available.value
+  if (!db || !target || busy.value) return
+  busy.value = true
+  packMessage.value = ''
+  try {
+    const result = await downloadPack(db, {
+      packId: target.packId,
+      version: target.version,
+      baseUrl: target.baseUrl,
+      deferApply: true,
+    })
+    if (result.reason === 'cellular-confirmation') {
+      packMessage.value = '当前不在 Wi-Fi，确认后可用流量下载'
+    } else if (result.reason === 'insufficient-space') {
+      const need = result.requiredBytes ? `${(result.requiredBytes / 1048576).toFixed(1)} MB` : '未知'
+      const free = result.freeBytes ? `${(result.freeBytes / 1048576).toFixed(1)} MB` : '未知'
+      packMessage.value = `空间不足：需要 ${need}，可用 ${free}`
+    } else if (result.staged) {
+      pendingUpdate.value = true
+      packMessage.value = '新版本已下载，可立即更新或稍后再说。'
+    } else if (result.skipped && result.reason === 'installed') {
+      packMessage.value = '已经是最新版本'
+    } else {
+      await load()
+      await app.reloadCurrent()
+      packMessage.value = '内容包已更新'
+    }
+  } catch (e) {
+    packMessage.value = e instanceof Error ? e.message : String(e)
+  } finally {
+    busy.value = false
+  }
+}
+
+async function applyUpdate(): Promise<void> {
+  const db = app.db.value
+  if (!db || busy.value) return
+  busy.value = true
+  packMessage.value = ''
+  try {
+    const result = await applyPendingUpdate(db, packId.value)
+    if (!result.applied && result.reason === 'no-staged') {
+      packMessage.value = '没有待应用的更新，请重新下载'
+    } else {
+      pendingUpdate.value = false
+      await load()
+      await app.reloadCurrent()
+      packMessage.value = `已切换到新版本 v${result.version ?? ''}`
+    }
+  } catch (e) {
+    packMessage.value = e instanceof Error ? e.message : String(e)
+  } finally {
+    busy.value = false
+  }
+}
+
+async function deferUpdate(): Promise<void> {
+  const db = app.db.value
+  if (!db) return
+  await discardPendingUpdate(db, packId.value)
+  pendingUpdate.value = false
+  packMessage.value = '已稍后处理更新'
 }
 
 async function doUninstall() {
@@ -107,7 +187,8 @@ function openPart(partId: string) {
 }
 
 function back(): void {
-  router.push({ name: 'packs' })
+  // 有应用内历史就回真实来路（从商店、我的或结果页进来都能正确返回）
+  backNav.back({ name: 'packs' })
 }
 
 /** Part 主题：服务给的是内部标识（如 ket-core），转成用户能看的中文 */
@@ -145,8 +226,9 @@ onMounted(load)
     </div>
 
     <div v-if="loading" class="content">
-      <div class="empty">
-        <p class="empty__title">正在读取内容包…</p>
+      <div class="stack" role="status" aria-live="polite" aria-busy="true">
+        <div v-for="i in 3" :key="i" class="skeleton" />
+        <p class="meta">正在读取内容包…</p>
       </div>
     </div>
 
@@ -235,6 +317,43 @@ onMounted(load)
           </details>
         </section>
 
+        <section v-if="available?.state === 'needsUpdate' || pendingUpdate" class="card stack stack--sm">
+          <span class="card__title">有新版本</span>
+          <p class="meta">
+            目录版本 v{{ available?.version }}。更新会先下载暂存，切换前保留旧版快照。
+          </p>
+          <div class="row">
+            <button
+              v-if="pendingUpdate"
+              class="btn btn--primary btn--sm"
+              type="button"
+              :disabled="busy"
+              @click="applyUpdate"
+            >
+              {{ busy ? '更新中…' : '立即更新' }}
+            </button>
+            <button
+              v-if="pendingUpdate"
+              class="btn btn--secondary btn--sm"
+              type="button"
+              :disabled="busy"
+              @click="deferUpdate"
+            >
+              稍后
+            </button>
+            <button
+              v-else
+              class="btn btn--secondary btn--sm"
+              type="button"
+              :disabled="busy"
+              @click="updatePack"
+            >
+              {{ busy ? '下载中…' : '下载更新' }}
+            </button>
+          </div>
+          <p v-if="packMessage" class="meta">{{ packMessage }}</p>
+        </section>
+
         <button v-if="isCurrent" class="btn btn--primary btn--block" type="button" @click="startLearn">
           继续学习
         </button>
@@ -248,11 +367,19 @@ onMounted(load)
           {{ busy ? '切换中…' : '使用这个词库' }}
         </button>
 
-        <div v-if="confirmUninstall" class="card card--tint stack stack--sm">
-          <p class="meta">卸载只删除词库文件，学习记录会保留。确定卸载？</p>
+        <button class="btn btn--danger btn--block" type="button" @click="confirmUninstall = true">
+          卸载内容包
+        </button>
+
+        <!-- 危险操作走 Sheet（spec 14 §3.9）：写明影响与可恢复方式 -->
+        <SheetShell v-model:open="confirmUninstall" title="卸载内容包">
+          <span class="card__title">卸载「{{ detail.pack.name ?? packId }}」？</span>
+          <p class="meta">
+            只删除这个词库的文件，学习记录会保留。卸载后可以随时在词库商店重新安装恢复。
+          </p>
           <div class="row">
             <button
-              class="btn btn--danger btn--sm"
+              class="btn btn--danger btn--sm grow"
               type="button"
               :disabled="busy"
               @click="doUninstall"
@@ -262,20 +389,13 @@ onMounted(load)
             <button
               class="btn btn--secondary btn--sm"
               type="button"
+              :disabled="busy"
               @click="confirmUninstall = false"
             >
               取消
             </button>
           </div>
-        </div>
-        <button
-          v-else
-          class="btn btn--danger btn--block"
-          type="button"
-          @click="confirmUninstall = true"
-        >
-          卸载内容包
-        </button>
+        </SheetShell>
       </div>
     </div>
   </section>

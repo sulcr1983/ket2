@@ -230,30 +230,24 @@ function goLearning() {
 
       <div class="col-b">
         <p class="section-title">词库</p>
-        <div class="card list list--compact">
-          <button class="list__item" type="button" @click="router.push({ name: 'packs' })">
-            <span class="tileicon tileicon--sky"><UIcon name="i-ph-package" /></span>
-            <span class="grow">
-              <span class="entry__name">词库商店</span>
-              <span class="entry__sub">换一个词库学</span>
-            </span>
-            <UIcon name="i-ph-caret-right" />
+        <button class="card card--row card--current" type="button" @click="router.push({ name: 'packs' })">
+          <span class="tileicon tileicon--sky"><UIcon name="i-ph-package" /></span>
+          <span class="grow">
+            <span class="entry__name">词库商店</span>
+            <span class="entry__sub">换一个词库学</span>
+          </span>
+          <UIcon name="i-ph-caret-right" />
+        </button>
+        <div class="stats">
+          <button class="card card--tile card--sky" type="button" @click="router.push({ name: 'vocab' })">
+            <UIcon name="i-ph-book-open" class="ill" />
+            <span class="entry__name">词汇表</span>
+            <span class="entry__sub">{{ metaLine }}</span>
           </button>
-          <button class="list__item" type="button" @click="router.push({ name: 'vocab' })">
-            <span class="tileicon tileicon--violet"><UIcon name="i-ph-book-open" /></span>
-            <span class="grow">
-              <span class="entry__name">词汇表</span>
-              <span class="entry__sub">{{ metaLine }}</span>
-            </span>
-            <UIcon name="i-ph-caret-right" />
-          </button>
-          <button class="list__item" type="button" @click="router.push({ name: 'wrongbook' })">
-            <span class="tileicon tileicon--amber"><UIcon name="i-ph-warning-circle" /></span>
-            <span class="grow">
-              <span class="entry__name">错题本</span>
-              <span class="entry__sub">把错的捡回来</span>
-            </span>
-            <UIcon name="i-ph-caret-right" />
+          <button class="card card--tile card--violet" type="button" @click="router.push({ name: 'wrongbook' })">
+            <UIcon name="i-ph-warning-circle" class="ill" />
+            <span class="entry__name">错题本</span>
+            <span class="entry__sub">把错的捡回来</span>
           </button>
         </div>
 

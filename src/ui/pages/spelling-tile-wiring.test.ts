@@ -1,0 +1,30 @@
+import { readFileSync } from 'node:fs'
+import { resolve } from 'node:path'
+import { describe, expect, it } from 'vitest'
+
+const spellPage = readFileSync(
+  resolve(process.cwd(), 'src/ui/pages/SpellPage.vue'),
+  'utf8',
+)
+
+describe('spelling page tile wiring', () => {
+  it('uses the shared deterministic tile builder', () => {
+    expect(spellPage).toContain("import { buildSpellingTiles } from '@/core/spelling-tiles'")
+    expect(spellPage).toContain('buildSpellingTiles(w, { distractors: 2 })')
+  })
+
+  it('does not use the old inline shuffle implementation', () => {
+    expect(spellPage).not.toContain('const pool = \'abcdefghijklmnopqrstuvwxyz\'')
+    expect(spellPage).not.toContain("const j = (seed + i * 13) % (i + 1)")
+  })
+
+  it('requires a full-length answer before submitting tiles', () => {
+    expect(spellPage).toContain('typedWord.value.length === answerLength.value')
+    expect(spellPage).toContain(':primary-disabled="!revealed && !canSubmit"')
+  })
+
+  it('keeps backspace and peek behavior', () => {
+    expect(spellPage).toContain('function backspace()')
+    expect(spellPage).toContain('function peek()')
+  })
+})

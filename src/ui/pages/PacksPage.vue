@@ -16,10 +16,13 @@ import { computed, onMounted, ref } from 'vue'
 import { useRouter } from 'vue-router'
 import { listAvailablePacks, type AvailablePack } from '@/services/content/catalog-source'
 import { downloadPack } from '@/services/content/download'
+import { applyPendingUpdate, discardPendingUpdate } from '@/services/content/update'
 import { useApp } from '@/ui/composables/useApp'
+import { useBackNav } from '@/ui/composables/useBackNav'
 
 const router = useRouter()
 const app = useApp()
+const backNav = useBackNav()
 
 const loading = ref(true)
 const error = ref('')
@@ -30,6 +33,7 @@ const sort = ref<'default' | 'name' | 'recent'>('default')
 const visibleCount = ref(8)
 const busyId = ref('')
 const notice = ref('')
+const pendingPackId = ref('')
 
 const currentId = computed(() => app.currentPackId.value)
 
@@ -132,8 +136,74 @@ async function install(pack: AvailablePack) {
   }
 }
 
+async function updatePack(pack: AvailablePack): Promise<void> {
+  const db = app.db.value
+  if (!db || busyId.value) return
+  busyId.value = pack.packId
+  notice.value = ''
+  try {
+    const result = await downloadPack(db, {
+      packId: pack.packId,
+      version: pack.version,
+      baseUrl: pack.baseUrl,
+      deferApply: true,
+    })
+    if (result.reason === 'cellular-confirmation') {
+      notice.value = '当前不在 Wi-Fi，确认后可用流量下载'
+    } else if (result.reason === 'insufficient-space') {
+      const need = result.requiredBytes ? `${(result.requiredBytes / 1048576).toFixed(1)} MB` : '未知'
+      const free = result.freeBytes ? `${(result.freeBytes / 1048576).toFixed(1)} MB` : '未知'
+      notice.value = `空间不足：需要 ${need}，可用 ${free}`
+    } else if (result.staged) {
+      pendingPackId.value = pack.packId
+      notice.value = `「${pack.name}」新版本已下载，点“立即更新”切换，或稍后处理。`
+    } else if (result.skipped && result.reason === 'installed') {
+      notice.value = '已经是最新版本'
+    } else {
+      await load()
+      await app.reloadCurrent()
+      notice.value = `已更新「${pack.name}」`
+    }
+  } catch (e) {
+    notice.value = e instanceof Error ? e.message : String(e)
+  } finally {
+    busyId.value = ''
+  }
+}
+
+async function applyUpdate(pack: AvailablePack): Promise<void> {
+  const db = app.db.value
+  if (!db || busyId.value) return
+  busyId.value = pack.packId
+  notice.value = ''
+  try {
+    const result = await applyPendingUpdate(db, pack.packId)
+    if (!result.applied && result.reason === 'no-staged') {
+      notice.value = '没有待应用的更新，请重新下载'
+    } else {
+      pendingPackId.value = ''
+      await load()
+      await app.reloadCurrent()
+      notice.value = `已切换到「${pack.name}」新版本`
+    }
+  } catch (e) {
+    notice.value = e instanceof Error ? e.message : String(e)
+  } finally {
+    busyId.value = ''
+  }
+}
+
+async function deferUpdate(pack: AvailablePack): Promise<void> {
+  const db = app.db.value
+  if (!db) return
+  await discardPendingUpdate(db, pack.packId)
+  pendingPackId.value = ''
+  notice.value = '已稍后处理，下次可继续更新'
+}
+
 function back(): void {
-  router.push({ name: 'words' })
+  // 有应用内历史就回真实来路（例如从「我的」进来的就回「我的」）
+  backNav.back({ name: 'words' })
 }
 
 function openPack(p: AvailablePack): void {
@@ -210,8 +280,9 @@ onMounted(load)
           <span>{{ notice }}</span>
         </div>
 
-        <div v-if="loading" class="packs" aria-busy="true">
+        <div v-if="loading" class="packs" role="status" aria-live="polite" aria-busy="true">
           <div v-for="i in 5" :key="i" class="skeleton" />
+          <p class="meta">正在读取词库…</p>
         </div>
 
         <div v-else-if="error" class="empty">
@@ -240,30 +311,57 @@ onMounted(load)
             <p v-if="installedRows.length" class="section-title">
               已安装（{{ installedRows.length }}）
             </p>
-            <button
-              v-for="p in installedRows"
-              :key="p.packId"
-              type="button"
-              class="card card--row"
-              :class="{ 'card--current': p.packId === currentId }"
-              @click="openPack(p)"
-            >
-              <img class="pack__cover" src="/assets/generated/pack-64@2x.webp" alt="" />
-              <span class="grow">
-                <span class="pack__name">{{ p.name }}</span>
-                <span class="pack__desc">{{ descLine(p) }}</span>
-                <span class="row">
-                  <span
-                    v-for="c in stateChips(p)"
-                    :key="c.text"
-                    class="chip"
-                    :class="`chip--${c.tone}`"
-                  >
-                    {{ c.text }}
+            <div v-for="p in installedRows" :key="p.packId" class="card">
+              <button class="row" type="button" @click="openPack(p)">
+                <img class="pack__cover" src="/assets/generated/pack-64@2x.webp" alt="" />
+                <span class="grow">
+                  <span class="pack__name">{{ p.name }}</span>
+                  <span class="pack__desc">{{ descLine(p) }}</span>
+                  <span class="row">
+                    <span
+                      v-for="c in stateChips(p)"
+                      :key="c.text"
+                      class="chip"
+                      :class="`chip--${c.tone}`"
+                    >
+                      {{ c.text }}
+                    </span>
                   </span>
                 </span>
-              </span>
-            </button>
+              </button>
+              <div v-if="p.state === 'needsUpdate'" class="row row--between">
+                <span class="meta">有新版本，可先下载后切换</span>
+                <span class="row">
+                  <button
+                    v-if="pendingPackId === p.packId"
+                    class="btn btn--primary btn--sm"
+                    type="button"
+                    :disabled="Boolean(busyId)"
+                    @click="applyUpdate(p)"
+                  >
+                    {{ busyId === p.packId ? '更新中…' : '立即更新' }}
+                  </button>
+                  <button
+                    v-if="pendingPackId === p.packId"
+                    class="btn btn--secondary btn--sm"
+                    type="button"
+                    :disabled="Boolean(busyId)"
+                    @click="deferUpdate(p)"
+                  >
+                    稍后
+                  </button>
+                  <button
+                    v-else
+                    class="btn btn--secondary btn--sm"
+                    type="button"
+                    :disabled="Boolean(busyId)"
+                    @click="updatePack(p)"
+                  >
+                    {{ busyId === p.packId ? '下载中…' : '更新' }}
+                  </button>
+                </span>
+              </div>
+            </div>
 
             <p v-if="availableRows.length" class="section-title">
               可安装（{{ availableRows.length }}）

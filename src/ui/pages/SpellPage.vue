@@ -18,10 +18,12 @@
 import { computed, onMounted, ref, watch } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { modulesFromSkip } from '@/ui/composables/useGateQuery'
+import { emptyActionRoute, emptySessionCopy } from '@/ui/composables/sessionEmpty'
 import LearnShell from '@/ui/components/LearnShell.vue'
 import { useApp } from '@/ui/composables/useApp'
 import { useLearningSession, setLastOutcome } from '@/ui/composables/useLearningSession'
 import { submitSpelling } from '@/services/learning/spelling'
+import { buildSpellingTiles } from '@/core/spelling-tiles'
 import { getLearningSettings, getGateConfig } from '@/services/settings'
 import type { ResolvedGateConfig } from '@/core/gates'
 import { getWordAudio } from '@/services/audio/word-audio'
@@ -60,26 +62,11 @@ const answerPreview = computed(() => {
   return `${w[0]}${'·'.repeat(Math.max(0, w.length - 1))}`
 })
 
-/** 字母块：目标词打乱（同一词稳定） */
+/** 字母块：目标词每个字符独立成块，再用确定性 Fisher-Yates 打乱（spec 01 §3.5）。 */
 const tiles = computed(() => {
   const w = String(entry.value?.w ?? '')
   if (!w) return []
-  const letters = w.split('')
-  // 字母块 = 单词全部字母（重复字母就重复出现），再补几个干扰块。
-  // 关键：**同一字母的出现次数必须 ≥ 单词里该字母的次数**，否则孩子永远拼不出正确答案，
-  // 提交按钮会一直因长度不足而禁用（实测 information 的 3 个 i 曾因去重而无法完成）。
-  const seed = w.split('').reduce((a, c) => a + c.charCodeAt(0), 0) + session.index.value
-  const arr = [...letters]
-  // 补 2 个干扰字母（不从单词里删，只追加），让难度不至于完全等于原顺序
-  const pool = 'abcdefghijklmnopqrstuvwxyz'
-  for (let k = 0; k < 2; k += 1) {
-    arr.push(pool[(seed + k * 7) % pool.length])
-  }
-  for (let i = arr.length - 1; i > 0; i--) {
-    const j = (seed + i * 13) % (i + 1)
-    ;[arr[i], arr[j]] = [arr[j], arr[i]]
-  }
-  return arr.map((ch, i) => ({ ch, id: `${i}-${ch}` }))
+  return buildSpellingTiles(w, { distractors: 2 })
 })
 
 /** 已用掉的字母块下标（tiles 模式防重复使用） */
@@ -89,7 +76,13 @@ const typedWord = computed(() =>
   mode.value === 'tiles' ? typed.value.join('') : keyboardValue.value,
 )
 
-const canSubmit = computed(() => typedWord.value.length > 0 && !revealed.value && !submitting.value)
+const canSubmit = computed(() => {
+  if (revealed.value || submitting.value) return false
+  if (mode.value === 'tiles') {
+    return typedWord.value.length > 0 && typedWord.value.length === answerLength.value
+  }
+  return typedWord.value.length > 0
+})
 
 async function load() {
   await app.boot()
@@ -237,6 +230,15 @@ async function exit() {
   await router.replace({ name: 'words' })
 }
 
+/** 空态文案与下一步（契约 §1.4：三种空态都不是错误） */
+const emptyCopy = computed(() => emptySessionCopy(route.query.kind))
+
+function emptyAction(): void {
+  const target = emptyActionRoute(emptyCopy.value, packId.value)
+  if (target) void router.replace(target)
+  else void exit()
+}
+
 async function playAudio() {
   const db = app.db.value
   const e = entry.value
@@ -280,8 +282,14 @@ onMounted(load)
 
     <div v-else-if="!session.total.value" class="empty">
       <img class="empty__art" src="/assets/generated/emptyshelf-96@2x.webp" alt="" />
-      <p class="empty__title">今日新词已完成</p>
-      <button class="btn btn--primary" type="button" @click="exit">返回</button>
+      <p class="empty__title">{{ emptyCopy.title }}</p>
+      <p class="meta">{{ emptyCopy.hint }}</p>
+      <button class="btn btn--primary" type="button" @click="emptyAction">
+        {{ emptyCopy.actionLabel }}
+      </button>
+      <button v-if="emptyCopy.action !== 'back'" class="btn btn--ghost" type="button" @click="exit">
+        返回
+      </button>
     </div>
 
     <LearnShell
