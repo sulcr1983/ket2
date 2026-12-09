@@ -2,7 +2,7 @@
 
 > **地位**：MVP-1 的唯一执行任务板；不是产品/契约真源。任务范围、验收以 BLUEPRINT、PRODUCT、DECISIONS、docs/spec 为准。
 >
-> **当前**：2026-12-08；生产测试 **171/171**（46 文件，`npm run check` 实测）；**T-014～T-018 已完成，MVP-1 浏览器验收通过**（`tests/results/mvp1-acceptance-2026-12-08.json`）；真机项未验证（见 T-018 / PRODUCT §8）。状态对齐依据 D-092。
+> **当前**：2026-12-09；生产测试 **233/233**（58 文件，`npm run check` 实测）；**T-014～T-018、T-062～T-065 已完成，MVP-1 浏览器验收通过**（`tests/results/mvp1-acceptance-2026-12-08.json`）；真机项未验证（见 T-018 / PRODUCT §8）。状态对齐依据 D-092。
 
 ---
 
@@ -68,7 +68,7 @@
 
 | 状态 | 数量 | 任务 |
 |---|---:|---|
-| 已完成 | 61 | T-001～T-061（含 T-018、T-058、T-059、T-060、T-061） |
+| 已完成 | 65 | T-001～T-065（含 T-018、T-058～T-065） |
 | 待办 | 0 | — |
 | 阻塞 | 0 | — |
 | 末位验收 | 0 | — |
@@ -78,7 +78,7 @@
 
 **时间盒**：D-064 目标 2026-12-20 全量 MVP-1（目标非承诺；未达只调日期不砍功能，改期需用户确认）。
 
-**状态口径**（D-092）：完成数与测试数以实测为准；`npm run check` 当前 **46 文件 / 171 项全过**。
+**状态口径**（D-092）：完成数与测试数以实测为准；`npm run check` 当前 **58 文件 / 233 项全过**。
 
 ---
 
@@ -420,6 +420,85 @@
   - 交付：CDP 脚本遍历 17 条路由、点击 170 个按钮；报告 `tests/results/e2e-2026-12-08.json`。
   - 证据：0 console error；抽样复核筛选（已掌握空态）、排序（is-on 切换）、关卡 chips、音频资源均正常。
   - 未覆盖：每页仅前 12 个按钮；卸载/导入/导出/立即更新未执行；视觉一致性需人工对照原型。
+
+- [x] **T-062 PWA 预缓存壳层修复与回归检查** — DONE 2026-12-09
+  - 依据：D-083 §3（Workbox 只预缓存应用壳）、`docs/spec/10-UI与验收.md` §4.1。
+  - 来源：用户反馈线上「非常慢」；现场排查发现旧 `dist/sw.js` 预缓存 138 条，其中 82 条为 `assets/generated/**` 插画，超出应用壳范围。
+  - 交付：
+    - [x] `vite.config.ts` 的 `workbox.globPatterns` 收窄为 `assets/**/*.{js,css}` + favicon/manifest/icons，不再把 `assets/generated/**` 纳入 Workbox。
+    - [x] 新增 `scripts/check-pwa-shell.mjs` 与 `npm run check:pwa`，检查 `dist/sw.js` 不含 `assets/generated/`、`/content/pool/`、`/content/packs/`、`/content/audio/`，且预缓存条目数小于 80。
+  - 证据：
+    - 修复前 `npm run check:pwa` 如实失败：entries=138、generatedEntries=82、forbiddenHits=[`assets/generated/`]。
+    - 修复后 `npm run check`：46 文件 / 174 项全过。
+    - 修复后 `NODE_OPTIONS= npm run build` 通过；PWA precache **48 entries / 934.67 KiB**。
+    - 修复后 `npm run check:pwa`：`ok=true`、entries=48、forbiddenHits=[]、generatedEntries=[]、hasRoot=true。
+    - 词库目录复核：本地与线上 `/content/pack-catalog.json` 均为 83 包；`px-ket-listen@2026.12.8.1` 27 Part、`px-ket-read@2026.12.8.1` 25 Part、`ket-core-parts@2026.12.7.1` 2 Part；搜索“培训机构”线上实测正确显示 27/25 Part。未改动内容包或词池。
+  - 部署：2026-12-09 用户明确授权后按 `docs/spec/11` §4.4 部署到 Cloudflare Pages `ket2` / `main`；deployment `689863f9`，生产 `https://ket2.pages.dev`。
+  - 部署证据：发布快照 `tests/results/release-0.1.0-T062-20261209-0954/`；本地/生产/预览首页均引用 `assets/index-D5C_16S5.js`；线上 `sw.js` 预缓存 48 条且 `assets/generated` 命中 0；生产浏览器冒烟 18/18 通过，0 console/page/request error。
+  - 复测确认：线上搜索“培训机构”正确显示 27/25 个 Part；manifest 可读、插画 HTTP 200、三档无横向溢出。
+  - 未验证：真机 PWA 安装/更新速度未复测；新 profile 中 SW active 接管状态与用户端旧 SW 切换时点未验证；真实讯飞评分不属于本次发布验证。
+  - 关联：D-083、T-017、T-025、T-061。
+
+- [x] **T-063 内容包更新 UI 与首页词库模块视觉修复** — DONE 2026-12-09
+  - 依据：`docs/spec/06-内容包与Part.md` §3.2/§3.3/§6.1、`docs/spec/12-前端UI设计.md` §4.1/§4.3/§4.4/§4.17、`docs/spec/15-服务层UI契约.md` §6.4、`docs/spec/14-UI设计规范.md` §1/§3 组件令牌。
+  - 来源：用户反馈“词库包没有按钮，系统点击手动更新也没反应”，并指出首页词库模块观感不适配整体设计；现场确认 `needsUpdate` 仅显示徽标，页面未接 `downloadPack(deferApply)` / `applyPendingUpdate` / `discardPendingUpdate`。
+  - 交付：
+    - [x] `PacksPage` 已安装有新版本包增加“更新 → 立即更新 / 稍后”操作，并展示可见提示。
+    - [x] `PackPage` 详情页增加“有新版本 / 下载更新 / 立即更新 / 稍后”状态与操作，保留切换前快照说明。
+    - [x] 首页“词库”模块由三条普通列表改为主入口卡 + 词汇表/错题本两张彩色卡，复用已登记 `card--tile card--sky/card--violet` 等组件类。
+    - [x] 新增 `pack-update-ui.test.ts` 与 `home-library-visual.test.ts` 回归测试；新增 `scripts/verify-t063-tests.mjs`、`scripts/verify-t063-browser.mjs` 验证脚本。
+  - 证据：
+    - `npm run check`：48 文件 / 180 项全过（layout + typecheck + test）。
+    - `scripts/verify-t063-tests.mjs`：5 项汇总断言全通过。
+    - 有头浏览器本地生产构建复测 `tests/results/t063-browser-verify.json`：6/6 通过，0 console error；首页词库主入口/彩色卡、商店“更新”、点击后“立即更新/稍后”、详情页更新入口均通过。
+    - 复测说明：为稳定进入 `needsUpdate` UI 状态，浏览器脚本在隔离 profile 中把本地包版本模拟为旧版并整页刷新；未修改线上内容或用户数据。
+  - 部署：2026-12-09 用户明确授权后按 `docs/spec/11` §4.4 部署到 Cloudflare Pages `ket2` / `main`；deployment `a08de16a`，生产 `https://ket2.pages.dev`。
+  - 部署证据：发布快照 `tests/results/release-0.1.0-T063-T064-20261209-1049/`；本地/生产/预览首页均为 `assets/index-B-QOKCzf.js`；生产浏览器冒烟 19/19 通过、0 console error，含首页词库新卡片、商店“更新→立即更新/稍后”。
+  - 未验证：真机视觉走查未做；拼写字母块错乱另立 T-064 修复。
+  - 关联：D-083、D-089、T-014、T-021、T-062、T-064。
+
+- [x] **T-064 拼写字母块错乱修复** — DONE 2026-12-09
+  - 依据：`docs/spec/01-背词.md` §3.5（tiles 乱序字母块；重复字母每块独立；支持退格；看一眼只提示不改变评分）。
+  - 来源：用户截图反馈“字母块完全拼不出、错乱”；现场定位在 `SpellPage.vue` 内联的自制乱序（`seed + i * 13` 取模）与索引绑定，服务层 `submitSpelling` 只做判定，不负责生成块。
+  - 交付：
+    - [x] 新增 `src/core/spelling-tiles.ts` 纯函数：目标词每个字符独立成块（含重复字母），干扰块只追加不替换，使用确定性 Fisher-Yates（mulberry32 种子）打乱；`canSpellWord` 用 multiset 计数校验可拼性。未新增第三方依赖（项目规则要求新依赖先走 D-xxx，10 行标准算法不值得引入依赖）。
+    - [x] `SpellPage.vue` 改用 `buildSpellingTiles`，移除旧内联乱序逻辑。
+    - [x] tile 模式提交条件收紧为“填满答案长度”，避免未拼完就提交；键盘模式保持原语义。
+    - [x] 新增 `src/core/spelling-tiles.test.ts`（6 项）与 `src/ui/pages/spelling-tile-wiring.test.ts`（4 项）。
+  - 证据：
+    - `npx vitest run src/core/spelling-tiles.test.ts src/ui/pages/spelling-tile-wiring.test.ts`：2 文件 / 10 项全过。
+    - `npm run check`：50 文件 / 190 项全过（layout + typecheck + test）。
+    - 有头 Chrome 本地生产构建复测 `tests/results/t064-browser-verify.json`：9/9 通过、0 console error；目标词 `project`，字母块 `[l,r,p,c,i,t,e,j,o]`，逐字符点击后槽位拼接为 `project`，提交后推进到下一词。
+  - 部署：随 T-063 同批部署到 Cloudflare Pages `ket2` / `main`；deployment `a08de16a`，生产 `https://ket2.pages.dev`，生产指纹 `assets/index-B-QOKCzf.js`。
+  - 部署证据：生产域名有头 Chrome 冒烟 19/19 通过、0 console error（`tests/results/release-0.1.0-T063-T064-20261209-1049/prod-smoke.json`）；拼写关目标词 `project`，字母块 `[l,r,p,c,i,t,e,j,o]`，逐字符点击后槽位拼接为 `project`，提交后推进到下一词。
+  - 未验证：真机触控走查未做；真实讯飞朗读不属于本任务。
+  - 关联：`docs/spec/01` §3.5、T-005、T-063。
+
+- [x] **T-065 UI 打磨第一批：状态块、返回连续性、意图驱动与危险操作 Sheet** — DONE 2026-12-09
+  - 依据：D-097；`docs/spec/12` §4.6/§4.16/§4.17/§4.18；`docs/spec/14` §3.9/§3.10/§6；`docs/spec/15` §1.4。
+  - 来源：用户要求按九条 UI 标准优化；评估后拆两批，**只做第一批**（边缘态、返回连续性、上下文感知、意图驱动、自解释、卸载 Sheet）。第二批（学习四关键盘、全局 Toast 撤销、乐观更新回滚、渐进式披露改版）经用户确认不做。
+  - 交付：
+    - [x] 全局底座：`App.vue` 接 `.offline-bar`（`navigator.onLine` + `online`/`offline`，断网显示「现在离线，已下载的内容可以继续学。」）；`components.css` 增 `.offline-bar.is-on`，**未使用全局 `data-state`**。
+    - [x] `useBackNav`：`resolveBackTarget` 纯函数 + `history.state.back` 判定；有应用内历史走 `router.back()`，否则回落声明目标。四个页面去掉写死的 `back()`。
+    - [x] 滚动连续性：`installScrollRestoration` 在 `beforeEach` 存 `.content` 的 `scrollTop`、`afterEach` + `nextTick` 恢复；白名单 10 个页面，**学习四关与 result/reward 排除**；恢复用 3s 时间预算逐帧重试（列表页要 2–3s 才撑开内容）。
+    - [x] `useSheet` + `SheetShell.vue`：Esc 关闭（捕获阶段阻止冒泡）、焦点移入面板并在关闭后归位、`role="dialog"` + `aria-modal`、点遮罩关闭。
+    - [x] 状态块统一：11 个页面加载态改为 `.skeleton` + 一句说明 + `role="status"`/`aria-live`/`aria-busy`；四关空态按契约 §1.4 区分 new/review/drill，均给插画 + 解释 + 下一步。
+    - [x] 意图驱动：`wordsCta` 使主 CTA 在「额度用完且有到期词」时切「去复习」；到期数复用只读 `buildReviewSessionPlan`（未新增服务层接口，失败回落「稍后可见」）。`resultNextHint` 保证提示与真实渲染的按钮一致（未结算不提示「看收获」）。
+    - [x] 自解释：跳过按钮 `aria-describedby` 关联后果说明；薄弱度、额度、多 Part 补人话解释；新增 `.sr-only` 并登记进 spec 14 §6。
+    - [x] 筛选口径：`PacksPage` 搜索/tab/排序保持页面内 ref（每次进入恢复默认，spec 12 §4.3）；`VocabPage` 用 `vocabFilters` 单例保持筛选，与滚动位置一致。
+    - [x] 卸载改 `SheetShell` 确认，写明「只删词库文件、学习记录保留、可重新安装恢复」；导入「完整替换」确认与跳过无确认**保持不变**。
+  - 证据：
+    - `npm run check`：**58 文件 / 233 项全过**（layout + typecheck + test；基线 50/190，新增 8 文件 43 项）。
+    - 新增测试：`useBackNav`(8)、`useSheet`(2)、`sessionEmpty`(9)、`wordsCta`(6)、`resultNextHint`(4)、`vocabFilters`(3)、`filter-reset-policy`(4)、`confirm-policy`(6)，并扩充 `pack-update-ui`(+1)。
+    - `NODE_OPTIONS= npm run build` 通过；PWA precache 48 entries / 950.36 KiB。
+    - 三档浏览器实测 **15/15 通过**（有头 Chrome，412×915 / 768×1024 / 1024×768）：9 个路由三档均无横向溢出、离线条断网出现/恢复消失、卸载 Sheet 打开并含 dialog 语义、Esc 关闭且焦点回到触发按钮、从「我的」进商店返回回到「我的」、商店返回恢复滚动位置 523→523、全程 0 console error。
+  - 说明：滚动恢复两次失败经排查为测试手法问题——Playwright `locator.click()` 会先 `scrollIntoView` 把页面滚回顶部；改用原生 `element.click()` 后精确恢复。非产品缺陷，已写入测试脚本注释。
+  - 部署：2026-12-09 部署到 Cloudflare Pages `ket2` / `main`；deployment `a65f4d04`，生产 `https://ket2.pages.dev`，生产指纹 `assets/index-DBaslrYs.js`（与本地 dist 一致）。
+  - 部署证据：发布快照 `tests/results/release-0.1.0-T065-20261209/`（`release.json` + `prod-smoke.json` + 三档截图）。
+  - 生产冒烟 **22/22 通过**、0 console error、0 page error：首页渲染、3 tab、9 条关键路由、识别关作答、首启下载词池、三档无溢出、静态资源 MIME、PWA manifest+SW，以及本次全部新功能（离线条三态、卸载 Sheet + Esc、返回连续性、滚动恢复）。
+  - 冒烟排查：首次 1 项失败为断网测试窗口内浏览器取消在途 `logo@2x.webp` 请求（ERR_ABORTED）；直连该资源实测 200 / image/webp / 111,990 bytes，属测试窗口预期，已在判定中排除并记录于 `release.json`。
+  - 未验证：真机触控与视觉走查未做；第二批四项按用户决定不做；老用户旧 SW 切换时点未验证。
+  - 关联：D-081、D-085、D-086、D-087、D-096、D-097、T-063、T-064。
 
 ---
 

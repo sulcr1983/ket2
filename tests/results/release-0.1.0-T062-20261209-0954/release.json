@@ -1,0 +1,65 @@
+{
+  "version": "0.1.0",
+  "candidate": "T-062 PWA shell precache fix",
+  "time": "2026-12-09T01:54:25.486Z",
+  "executor": "Reasonix",
+  "environment": {
+    "sourceBranch": "feat/s3-foundation",
+    "browser": "Windows Chrome 156.0.8078.80",
+    "node": "24.18.0",
+    "wrangler": "4.172.1 (installed in session scratch; project dependency unchanged)"
+  },
+  "deployTarget": {
+    "provider": "Cloudflare Pages",
+    "project": "ket2",
+    "branch": "main",
+    "productionUrl": "https://ket2.pages.dev",
+    "deploymentUrl": "https://689863f9.ket2.pages.dev",
+    "deploymentId": "689863f9",
+    "uploadedFiles": 27,
+    "alreadyUploadedFiles": 12458
+  },
+  "fingerprints": {
+    "localDistIndex": "assets/index-D5C_16S5.js",
+    "productionIndex": "assets/index-D5C_16S5.js",
+    "deploymentPreviewIndex": "assets/index-D5C_16S5.js",
+    "consistent": true
+  },
+  "pwa": {
+    "localSwEntries": 48,
+    "onlineSwEntries": 48,
+    "generatedPrecacheEntries": 0,
+    "forbiddenContentPrecacheEntries": 0,
+    "checkPwaOk": true
+  },
+  "tests": {
+    "npmRunCheck": "46 files / 174 tests passed",
+    "productionBuild": "NODE_OPTIONS= npm run build passed",
+    "checkPwa": "entries=48, forbiddenHits=[], generatedEntries=[], hasRoot=true",
+    "postDeploySmoke": "18/18 passed after documented-state assertion corrections; 0 console/page/request errors"
+  },
+  "contentVerification": {
+    "catalogPacks": 83,
+    "partPacks": {
+      "ket-core-parts": { "version": "2026.12.7.1", "partCount": 2 },
+      "px-ket-listen": { "version": "2026.12.8.1", "partCount": 27 },
+      "px-ket-read": { "version": "2026.12.8.1", "partCount": 25 }
+    },
+    "note": "Local and online catalogs match; training packs were not modified."
+  },
+  "knownNotRun": [
+    "Cloudflare rollback was not exercised because deployment and smoke passed.",
+    "Real iPad/iPhone/Android Safari and system-level offline mode were not tested.",
+    "Existing user agents with old SW may require a later update/refresh cycle to activate the new SW.",
+    "Real iFlytek microphone scoring was not part of this release verification."
+  ],
+  "rollbackTarget": "Previous verified Cloudflare Pages deployment before 689863f9; use Dashboard/API deployment history if rollback is needed.",
+  "evidenceFiles": [
+    "tests/results/release-0.1.0-T062-20261209-0954/all-tests.txt",
+    "tests/results/release-0.1.0-T062-20261209-0954/summary.json",
+    "tests/results/release-0.1.0-T062-20261209-0954/browser-experiment.json",
+    "tests/results/release-0.1.0-T062-20261209-0954/real-pool-smoke.json",
+    "tests/results/release-0.1.0-T062-20261209-0954/xunfei-ise-real.json",
+    "tests/results/release-0.1.0-T062-20261209-0954/smoke.json"
+  ]
+}

@@ -1,0 +1,61 @@
+{
+  "version": "0.1.0",
+  "candidate": "T-063 content pack update UI + home library visual; T-064 spelling tiles fix",
+  "time": "2026-12-09T10:49:19+08:00",
+  "executor": "Reasonix",
+  "environment": {
+    "sourceBranch": "feat/s3-foundation",
+    "browser": "Windows Chrome 156.0.8078.80",
+    "node": "v24.18.0",
+    "wrangler": "4.172.1 (installed in session scratch; project dependency unchanged)"
+  },
+  "deployTarget": {
+    "provider": "Cloudflare Pages",
+    "project": "ket2",
+    "branch": "main",
+    "productionUrl": "https://ket2.pages.dev",
+    "deploymentUrl": "https://a08de16a.ket2.pages.dev",
+    "deploymentId": "a08de16a",
+    "uploadedFiles": 28,
+    "alreadyUploadedFiles": 12457
+  },
+  "fingerprints": {
+    "localDistIndex": "assets/index-B-QOKCzf.js",
+    "productionIndex": "assets/index-B-QOKCzf.js",
+    "deploymentPreviewIndex": "assets/index-B-QOKCzf.js",
+    "consistent": true
+  },
+  "pwa": {
+    "precacheEntries": 48,
+    "onlinePrecacheEntries": 48,
+    "generatedPrecacheEntries": 0,
+    "checkPwaOk": true,
+    "spellChunkHttp": 200
+  },
+  "tests": {
+    "npmRunCheck": "50 files / 190 tests passed",
+    "t064Browser": "9/9 passed, 0 console error",
+    "t063Browser": "6/6 passed, 0 console error",
+    "productionSmoke": "19/19 passed, 0 console error"
+  },
+  "productionSmokeCoverage": [
+    "首页词库主入口与词汇表/错题本彩色卡",
+    "关键路由 /packs /words /stats /me /words/list /words/wrong",
+    "下载基础词池 + 安装 ket-core-parts",
+    "商店“更新” → “立即更新/稍后”",
+    "四关进入拼写关，目标词 project 逐字符拼出并提交推进"
+  ],
+  "knownNotRun": [
+    "Real device iPad/iPhone/Android",
+    "Real iFlytek microphone scoring",
+    "Existing users' old SW activation timing"
+  ],
+  "rollbackTarget": "Previous verified Cloudflare Pages deployment before a08de16a (use Dashboard deployment history).",
+  "evidenceFiles": [
+    "tests/results/release-0.1.0-T063-T064-20261209-1049/release.json",
+    "tests/results/release-0.1.0-T063-T064-20261209-1049/prod-smoke.json",
+    "tests/results/release-0.1.0-T063-T064-20261209-1049/t063-browser-verify.json",
+    "tests/results/release-0.1.0-T063-T064-20261209-1049/t064-browser-verify.json",
+    "tests/results/release-0.1.0-T063-T064-20261209-1049/all-tests.txt"
+  ]
+}

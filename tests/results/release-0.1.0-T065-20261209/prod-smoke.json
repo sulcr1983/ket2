@@ -1,0 +1,153 @@
+{
+  "deployment": "a65f4d04",
+  "fingerprint": "index-DBaslrYs.js",
+  "startedAt": "2026-12-09T03:41:06.139Z",
+  "checks": [
+    {
+      "name": "B1 首页渲染完整（品牌栏/主卡/锁定入口/词库/宠物）",
+      "pass": true,
+      "detail": "小S英语 我家的私人英语教练 背单词 培训机构 KET 听力讲义 · 真题高频词 904 词 · 27 个 Part 今日还剩 15 个新词 开始学习 即将开放 真题 即将开放 读课文 即将开放 口语 即将开放 词库 词库商店 换一个词库学 词汇表 904 词 · 27 个 Part 错题本 把错的捡回来 Lumi 陪着你 连续 0 天 · 能量 0/100 首页 背单词 统计"
+    },
+    {
+      "name": "B6 首启下载词池成功",
+      "pass": true,
+      "detail": "词池已存在"
+    },
+    {
+      "name": "内容包装载成功（packs 表非空）",
+      "pass": true,
+      "detail": "px-ket-listen"
+    },
+    {
+      "name": "B3 底部导航 3 tab 可切换且有内容",
+      "pass": true,
+      "detail": [
+        "背单词:背单词 培训机构 KET 听力讲义 · 真题高频词 还剩 15 个新词 904 词 · 27 个 Part · 已完成 ",
+        "统计:统计 今日已学 1 词 · 连续 0 天 1 今日新学 0 今日复习 0% 正确率 0 天 连续天数 统计扩展位 周视图"
+      ]
+    },
+    {
+      "name": "B4 关键路由全部可达",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "name": "T065 联网时离线条隐藏",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "T065 断网显示离线条",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "T065 恢复网络离线条消失",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "T065 卸载 Sheet 打开并写明影响与恢复",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "T065 Esc 关闭 Sheet",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "T065 从「我的」进商店返回回到「我的」",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "T065 商店返回恢复滚动位置",
+      "pass": true,
+      "detail": {
+        "scrolled": 523,
+        "restored": 523
+      }
+    },
+    {
+      "name": "B5 进入识别关",
+      "pass": true,
+      "detail": "第 1 / 5 词 识别 英文 → 中文 different 'difərənt A n. 迂回路线 B n. 旅游、观光旅行、任期 C adj. 不同的 D 了解、学习到 跳过 跳过会把这个词放进错题本，稍后可以重刷；不影响本次进度。"
+    },
+    {
+      "name": "B5 识别关可作答",
+      "pass": true,
+      "detail": "第 1 / 5 词 识别 英文 → 中文 different 'difərənt A n. 迂回路线 B n. 旅游、观光旅行、任期 C adj. 不同的 D 了解、学习到 答错了，再试一次。 跳过 跳过会把这个词放进错题本，稍后可以重刷；"
+    },
+    {
+      "name": "B7 412 无横向溢出",
+      "pass": true,
+      "detail": {
+        "sw": 412,
+        "cw": 412
+      }
+    },
+    {
+      "name": "B7 768 无横向溢出",
+      "pass": true,
+      "detail": {
+        "sw": 768,
+        "cw": 768
+      }
+    },
+    {
+      "name": "B7 1024 无横向溢出",
+      "pass": true,
+      "detail": {
+        "sw": 1024,
+        "cw": 1024
+      }
+    },
+    {
+      "name": "B8 静态图片 200 且 MIME 正确",
+      "pass": true,
+      "detail": {
+        "status": 200,
+        "type": "image/webp"
+      }
+    },
+    {
+      "name": "B9 PWA manifest + SW 注册",
+      "pass": true,
+      "detail": {
+        "manifestName": "小S英语 V3",
+        "swScope": "https://ket2.pages.dev/"
+      }
+    },
+    {
+      "name": "B2 全程 0 console error",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "name": "B2 全程 0 page error",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "name": "B2 无失败请求（断网窗口的取消除外）",
+      "pass": true,
+      "detail": {
+        "unexpected": [],
+        "offlineAborted": 1
+      }
+    }
+  ],
+  "consoleErrors": [],
+  "pageErrors": [],
+  "failedRequests": [
+    "https://ket2.pages.dev/assets/generated/logo@2x.webp :: net::ERR_ABORTED"
+  ],
+  "offlineWindow": {
+    "from": 0
+  },
+  "finishedAt": "2026-12-09T03:42:03.900Z",
+  "passed": 22,
+  "failed": 0,
+  "screenshots": "C:\\Users\\ADMINI~1\\AppData\\Local\\Temp\\reasonix-session-tmp-2755474138\\ket2-t065-prod-qDpxOS\\shots"
+}

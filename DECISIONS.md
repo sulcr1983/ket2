@@ -591,6 +591,21 @@
 - **影响**：`router.ts`、`GuidePage.vue`（删除）、`HomePage`/`PackPage`/`PartsPage`/`WordsPage`、`AppTabbar`、`CardPage`、四关 `getGateConfig` 调用、spec 12/14、PRODUCT。
 - **关联**：D-073、D-085、D-089、T-059。
 
+#### D-097　UI 打磨第一批：状态块、返回连续性、意图驱动与危险操作 Sheet
+- **状态**：已生效（2026-12-09 用户拍板「只做第一批，第二批不做」）
+- **来源**：用户要求按九条 UI 标准（自解释、渐进式披露、空间连续性、键盘优先、乐观更新、撤销优于确认、边缘态、上下文感知、意图驱动）优化。评估后按收益/风险拆分，只执行第一批。
+- **决策内容**：
+  1. **范围**：第一批 = 边缘状态统一、返回与滚动连续性、上下文感知返回、意图驱动 CTA、自解释文案、卸载改 Sheet。**第二批不做**：学习四关键盘操作、全局 Toast 撤销通道、乐观更新回滚、渐进式披露改版。
+  2. **离线条**：`.offline-bar` 由 `App.vue` 按 `navigator.onLine` + `online`/`offline` 切换 `.is-on`，**不使用全局 `data-state`**（`.app` 上的单值状态被多页共用会互相覆盖）。
+  3. **返回与滚动**：新增 `useBackNav`，有应用内历史（`history.state.back`）走 `router.back()`，否则回落声明目标；滚动记忆限定白名单，学习四关与结果/奖励页**不参与**（换词会看到上一词残留滚动）。
+  4. **筛选口径**：词库商店每次进入恢复默认筛选（spec 12 §4.3），筛选状态必须是页面内 ref；词汇表无此约束，筛选放模块级单例，与滚动位置保持一致。
+  5. **危险操作**：卸载改 `SheetShell`（`.sheet` / `.sheet__panel` 复用，无新增视觉类），必须写明影响与可恢复方式。导入「完整替换」的显式确认与跳过单词的无确认**保持不变**。
+  6. **意图驱动**：额度用完且有到期词时，背词页主 CTA 切为「去复习」；结果页提示与真实渲染的按钮一致（未结算不得提示「看收获」）。
+  7. **到期数**：复用只读的 `buildReviewSessionPlan` 的 `items.length + more`，不新增服务层接口；读取失败回落为「稍后可见」。
+- **理由**：九条标准中前五条是真实体验缺口；键盘/撤销/乐观更新在「孩子用手机背单词」场景收益低，且会给学习核心路径引入「一次跳两题」类风险。
+- **影响**：`App.vue`、`components.css`（`.offline-bar.is-on`、`.sr-only`）、`components/LearnShell.vue`、`components/SheetShell.vue`（新增）、`composables/useBackNav.ts`、`useSheet.ts`、`sessionEmpty.ts`、`wordsCta.ts`、`resultNextHint.ts`、`vocabFilters.ts`（新增）、11 个页面、`docs/spec/12`、`docs/spec/14`。
+- **关联**：D-081、D-085、D-086、D-087、D-096、T-065。
+
 ---
 
 ## 3. 变更协议

@@ -1,0 +1,71 @@
+{
+  "version": "0.1.0",
+  "candidate": "T-065 UI polish batch 1: state blocks, back/scroll continuity, intent-driven CTA, uninstall sheet",
+  "time": "2026-12-09T11:45:00+08:00",
+  "executor": "Reasonix",
+  "environment": {
+    "sourceBranch": "feat/s3-foundation",
+    "browser": "Windows Chrome (headless, persistent profile)",
+    "node": "v24.18.0",
+    "wrangler": "4.172.1 (npx, project dependency unchanged)"
+  },
+  "deployTarget": {
+    "provider": "Cloudflare Pages",
+    "project": "ket2",
+    "branch": "main",
+    "productionUrl": "https://ket2.pages.dev",
+    "deploymentUrl": "https://a65f4d04.ket2.pages.dev",
+    "deploymentId": "a65f4d04",
+    "uploadedFiles": 29,
+    "alreadyUploadedFiles": 12456
+  },
+  "fingerprints": {
+    "localDistIndex": "assets/index-DBaslrYs.js",
+    "productionIndex": "assets/index-DBaslrYs.js",
+    "consistent": true
+  },
+  "pwa": {
+    "precacheEntries": 48,
+    "generatedPrecacheEntries": 0,
+    "forbiddenHits": [],
+    "checkPwaOk": true
+  },
+  "tests": {
+    "npmRunCheck": "58 files / 233 tests passed",
+    "npmRunTypecheck": "vue-tsc --noEmit passed",
+    "npmRunBuild": "passed",
+    "productionSmoke": "22/22 passed, 0 console error, 0 page error"
+  },
+  "productionSmokeCoverage": [
+    "B1 首页渲染完整（品牌栏/主卡/锁定入口/词库/宠物）",
+    "B2 0 console error / 0 page error / 无意外失败请求",
+    "B3 底部导航 3 tab 可切换且有内容",
+    "B4 关键路由全部可达（9 条，含内容包与 Part）",
+    "B5 进入识别关并可作答",
+    "B6 首启下载词池成功",
+    "B7 412/768/1024 三档无横向溢出",
+    "B8 静态图片 200 且 MIME 正确",
+    "B9 PWA manifest + SW 注册成功",
+    "T065 离线条：联网隐藏 / 断网显示 / 恢复消失",
+    "T065 卸载 Sheet：写明影响与恢复、Esc 可关闭",
+    "T065 返回连续性：从「我的」进商店返回回到「我的」",
+    "T065 滚动恢复：商店返回 scrollTop 精确恢复"
+  ],
+  "knownNotRun": [
+    "Real device iPad/iPhone/Android touch and visual walkthrough",
+    "Real iFlytek microphone scoring",
+    "Existing users' old Service Worker activation timing",
+    "Batch 2 UI work (keyboard ops, global toast undo, optimistic rollback, progressive disclosure) — explicitly out of scope by user decision"
+  ],
+  "rollbackTarget": "Previous verified Cloudflare Pages deployment before a65f4d04 (use Dashboard deployment history; prior verified = a08de16a).",
+  "notes": [
+    "生产冒烟中唯一一次失败为断网测试窗口内浏览器取消在途 logo 请求（ERR_ABORTED）；直连该资源返回 200/image/webp/111990 bytes，属测试窗口预期，已在判定中排除。"
+  ],
+  "evidenceFiles": [
+    "tests/results/release-0.1.0-T065-20261209/release.json",
+    "tests/results/release-0.1.0-T065-20261209/prod-smoke.json",
+    "tests/results/release-0.1.0-T065-20261209/home-412.png",
+    "tests/results/release-0.1.0-T065-20261209/home-768.png",
+    "tests/results/release-0.1.0-T065-20261209/home-1024.png"
+  ]
+}

@@ -1,0 +1,39 @@
+{
+  "url": "http://127.0.0.1:10327/",
+  "chrome": "156.0.8078.80",
+  "steps": {
+    "idbAbort": {
+      "result": {
+        "committed": false
+      },
+      "counts": {
+        "cards": 0,
+        "reviews": 0,
+        "meta": 0
+      }
+    },
+    "idbCommit": {
+      "result": {
+        "committed": true
+      },
+      "counts": {
+        "cards": 1,
+        "reviews": 1,
+        "meta": 1
+      }
+    },
+    "storage": {
+      "usage": 73728,
+      "quota": 10737491968,
+      "persist": false
+    },
+    "cache": {
+      "supported": true,
+      "hit": true,
+      "text": "ok"
+    },
+    "lockHeldByA": "denied",
+    "lockAfterRelease": "granted"
+  },
+  "ok": true
+}

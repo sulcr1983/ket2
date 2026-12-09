@@ -1,0 +1,170 @@
+{
+  "generatedAt": "2026-12-06T11:42:03.135Z",
+  "node": "v24.18.0",
+  "npm": "11.16.0",
+  "dependencies": {
+    "ts-fsrs": "5.4.2",
+    "fake-indexeddb": "6.2.9",
+    "playwright-core": "1.65.2"
+  },
+  "v1Oracle": {
+    "vendoredVersion": "v5.4.2 using FSRS-6.0",
+    "vendoredFileSha256": "ad4a4b3b7e259fcbf02764454c8f9db4ea3bf5aae2f473198129ecb7728f1a19",
+    "srsFileSha256": "262b438b578f0cdbdb1d192fae90fe1b0f60936c0b597deaa150876fb1de75ca",
+    "scheduler": {
+      "enable_fuzz": false,
+      "learning_steps": [
+        "1m",
+        "1d"
+      ],
+      "relearning_steps": [
+        "10m"
+      ],
+      "request_retention": 0.9,
+      "maximum_interval": 36500
+    }
+  },
+  "realPoolReadonly": {
+    "path": "external/ket/pool/lex/2026.12.5.json",
+    "ver": "2026.12.5",
+    "count": 24079,
+    "rawBytes": 11195472,
+    "gzipBytes": 3116169,
+    "sha256": "96e15af1f94750302725c7934fa0d520dd655607a0d9b58723dcab7d63c33111",
+    "entriesWithEid": 0,
+    "note": "V1 pool has slug/w/senses but no eid/sid; S3 content pipeline must assign them."
+  },
+  "tests": {
+    "total": 83,
+    "pass": 82,
+    "fail": 0,
+    "skipped": 1,
+    "durationMs": 1370.0175,
+    "note": "multi-tab.test.mjs has 1 test.skip for Safari/Android real-device Web Locks; skipped is NOT counted as pass.",
+    "files": {
+      "fsrs.test.mjs": 9,
+      "idb-transaction.test.mjs": 7,
+      "multi-tab.test.mjs": 3,
+      "pool-lifecycle.test.mjs": 12,
+      "migration.test.mjs": 7,
+      "sync.test.mjs": 15,
+      "backup.test.mjs": 9,
+      "contract.test.mjs": 7,
+      "content-ownership.test.mjs": 2,
+      "pet-settlement.test.mjs": 7,
+      "quota.test.mjs": 2,
+      "conversion-identity.test.mjs": 3
+    }
+  },
+  "browserExperiment": {
+    "chrome": "156.0.8078.80",
+    "ok": true,
+    "idbAbort": {
+      "cards": 0,
+      "reviews": 0,
+      "meta": 0
+    },
+    "idbCommit": {
+      "cards": 1,
+      "reviews": 1,
+      "meta": 1
+    },
+    "storage": {
+      "usage": 73728,
+      "quota": 10737491968,
+      "persist": false
+    },
+    "cache": {
+      "supported": true,
+      "hit": true
+    },
+    "locks": {
+      "heldByA": "denied",
+      "afterRelease": "granted"
+    }
+  },
+  "realPoolConversion": {
+    "sourceVer": "2026.12.5",
+    "sourceCount": 24079,
+    "sourceSha256": "96e15af1f94750302725c7934fa0d520dd655607a0d9b58723dcab7d63c33111",
+    "outVer": "2026.12.5.1",
+    "outCount": 24079,
+    "outSha256": "67050a68b204a55a4b1825ecf4adadc550855e52e2dfa022f2439bd416e0cb91",
+    "rawBytes": 13539732,
+    "gzipBytes": 3653126,
+    "assignedEids": 0,
+    "reusedEids": 24079,
+    "assignedSids": 0,
+    "reusedSids": 26621,
+    "noSenseEntries": 12321,
+    "synthesizedSenses": 12321,
+    "duplicateSlugs": 0,
+    "duplicateWords": 13,
+    "firstRun": {
+      "assignedEids": 24079,
+      "assignedSids": 26621
+    },
+    "repeatRun": {
+      "assignedEids": 0,
+      "assignedSids": 0,
+      "sameSha": true
+    }
+  },
+  "realPoolSmoke": {
+    "verify": {
+      "ok": true,
+      "sha": "67050a68b204a55a4b1825ecf4adadc550855e52e2dfa022f2439bd416e0cb91"
+    },
+    "file": {
+      "sha256": "67050a68b204a55a4b1825ecf4adadc550855e52e2dfa022f2439bd416e0cb91",
+      "shaMatchesManifest": true,
+      "rawBytes": 13539732,
+      "rawBytesMatchesManifest": true,
+      "gzipBytes": 3653126,
+      "gzipMatchesManifest": true
+    },
+    "parse": {
+      "ms": 185.47,
+      "entries": 24079,
+      "deprecated": 0
+    },
+    "commit": {
+      "ms": 1725.17,
+      "heapDeltaMB": 51.81
+    },
+    "state": {
+      "metaVer": "2026.12.5.1",
+      "entries": 24079,
+      "packs": 0
+    },
+    "pack": {
+      "installMs": 0.61,
+      "words": 100,
+      "status": "installed",
+      "missing": []
+    },
+    "cardsAfterContentOps": 0,
+    "abort": {
+      "aborted": true,
+      "entries": 0,
+      "meta": null
+    }
+  },
+  "cloudflare": {
+    "pagesProject": "ket2",
+    "pagesDomain": "ket2.pages.dev (after first deployment)",
+    "r2ContentBucket": "ket2-cloud-packs",
+    "r2BackupBucket": "ket2-cloud-backup",
+    "workerPlanned": "ket2-cloud",
+    "workerDomainPlanned": "ket2-cloud.tizifree.ccwu.cc"
+  },
+  "xfyunIseReal": {
+    "ok": true,
+    "word": "available",
+    "pcmBytes": 46400,
+    "score": "4.640765",
+    "accuracy": "4.640765",
+    "fluency": null,
+    "finishedAt": "2026-12-06T11:22:21.929Z"
+  }
+}
