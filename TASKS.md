@@ -2,7 +2,7 @@
 
 > **地位**：MVP-1 的唯一执行任务板；不是产品/契约真源。任务范围、验收以 BLUEPRINT、PRODUCT、DECISIONS、docs/spec 为准。
 >
-> **当前**：2026-12-09；生产测试 **233/233**（58 文件，`npm run check` 实测）；**T-014～T-018、T-062～T-065 已完成，MVP-1 浏览器验收通过**（`tests/results/mvp1-acceptance-2026-12-08.json`）；T-106 自动化审计（三档 51 组合/离线/多标签/返回连续性）已完成，真机项 BLOCKED（见 T-106 / `docs/spec/10` §10）；生产 `a65f4d04`（`index-DBaslrYs.js`），其后两个提交未部署（T-023 待授权）。状态对齐依据 D-092。
+> **当前**：2026-12-09；生产测试 **233/233**（58 文件，`npm run check` 实测）；**T-014～T-018、T-062～T-065 已完成，MVP-1 浏览器验收通过**（`tests/results/mvp1-acceptance-2026-12-08.json`）；**0.1.1 已发布**（deployment `8fac7c93`，`index-CzNz_KzM.js`，生产冒烟 9/9）；T-106 自动化审计完成，真机项 BLOCKED（见 T-106 / `docs/spec/10` §10）。状态对齐依据 D-092。
 
 ---
 
@@ -538,14 +538,19 @@
 
 ## 5. 后置任务
 
-- [ ] **T-023 发布与部署** — DEFERRED · P0 · M · L10
-  - 依据：AGENTS §五；D-057/D-064
+- [ ] **T-023 发布与部署** — 部分完成（Pages 已发布）· P0 · M · L10
+  - 依据：AGENTS §五；D-057/D-064；`docs/spec/11` §4.8
   - 交付物：
-    - [x] 发布/回滚检查清单（`docs/spec/11` §4.8，2026-12-09）——发布前 A、发布 B、发布后 C、回滚 D 四段可勾选
-    - [ ] Cloudflare Pages/Worker/R2 正式部署与回滚预案
-    - [ ] 部署前用户明确授权
+    - [x] 发布/回滚检查清单（`docs/spec/11` §4.8，2026-12-09）
+    - [x] 用户明确授权（2026-12-09「你完成部署和冒烟修复」）
+    - [x] Cloudflare Pages 正式部署 0.1.1（deployment `8fac7c93`）
+    - [ ] Worker/R2 部署（L7/S5，未开工；不创建空部署）
   - 验收：不创建空部署；未授权不部署；发布检查通过。
-  - 证据：发布清单已就绪；当前生产 `a65f4d04` / `index-DBaslrYs.js`，其后 `1465175`、`2d20917` 未部署（行为等价、指纹不同）。部署动作暂停，待用户明确授权。
+  - 证据（2026-12-09）：
+    - 生产 `https://ket2.pages.dev` 指纹 `assets/index-CzNz_KzM.js`，与本地 dist 一致；生产 `pack-catalog.json` sha256 与本地一致。
+    - 冒烟 9/9：首页 / 首启装池 24,079 / 装包 / 10 条路由 / 四关到结果页 / 三档 0 溢出 / 音频+图+manifest 200 / SW `controller=true` / 0 console error。
+    - 证据目录 `tests/results/release-0.1.1-20261209-1221/`（all-tests、summary、release、smoke、三档截图）。
+    - 回滚目标 `a65f4d04`（`index-DBaslrYs.js`）；回滚命令见 spec 11 §4.8 D。
 
 - [ ] **T-101 真题模块** — DEFERRED · L5
   - 依据：BLUEPRINT §4.1；`02-真题.md`
@@ -580,6 +585,7 @@
     - [x] 离线壳：停服务后 reload 与 5 条路由均可用，识别关能出真题。
     - [x] 多标签：新标签同源数据一致（池 24,079 / 2 包），0 console error。
     - [x] 返回连续性：商店滚动 400 → 进详情 → 返回后恢复 400。
+    - [x] 生产 0.1.1 冒烟 9/9（`tests/results/release-0.1.1-20261209-1221/smoke.json`）：四关走到结果页、三档 0 溢出、SW 接管、0 console error。
     - [x] 证据 `tests/results/t106-audit-2026-12-09.json`；真机清单 `docs/spec/10` §10。
   - 待执行：`docs/spec/10` §10 真机清单 10.1～10.9，逐项留证。
   - 验收：三档/真机/离线/多标签全通过；最终审计报告。

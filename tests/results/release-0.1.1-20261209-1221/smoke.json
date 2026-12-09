@@ -1,0 +1,482 @@
+{
+  "kind": "release-smoke",
+  "version": "0.1.1",
+  "date": "2026-12-09T04:39:37.196Z",
+  "url": "https://ket2.pages.dev/",
+  "buildFingerprint": "https://ket2.pages.dev/assets/index-CzNz_KzM.js",
+  "steps": {
+    "home": {
+      "brand": true,
+      "wordsEntry": true,
+      "locked": [
+        "真题",
+        "读课文",
+        "口语"
+      ],
+      "library": true,
+      "pet": true,
+      "starterPrompt": false,
+      "textLen": 199,
+      "text": "小S英语 我家的私人英语教练 背单词 强化词 · KET Part1 必背核心词 · 多 Part 82 词 · 2 个 Part 今日还剩 50 个新词 开始学习 即将开放 真题 即将开放 读课文 即将开放 口语 即将开放 词库 词库商店 换一个词库学 词汇表 82 词 · 2 个 Part 错题本 把错的捡回来 L"
+    },
+    "pool": {
+      "log": "already",
+      "state": {
+        "ver": "2026.12.5.1",
+        "count": 24079
+      }
+    },
+    "install": {
+      "log": "already",
+      "installed": [
+        "ket-core-parts"
+      ]
+    },
+    "routes": [
+      {
+        "route": "#/words",
+        "ok": true,
+        "textLen": 291
+      },
+      {
+        "route": "#/stats",
+        "ok": true,
+        "textLen": 172
+      },
+      {
+        "route": "#/packs",
+        "ok": true,
+        "textLen": 322
+      },
+      {
+        "route": "#/pack/ket-core-parts",
+        "ok": true,
+        "textLen": 163
+      },
+      {
+        "route": "#/pack/ket-core-parts/parts",
+        "ok": true,
+        "textLen": 123
+      },
+      {
+        "route": "#/words/list",
+        "ok": true,
+        "textLen": 1726
+      },
+      {
+        "route": "#/words/wrong",
+        "ok": true,
+        "textLen": 1709
+      },
+      {
+        "route": "#/words/settings",
+        "ok": true,
+        "textLen": 429
+      },
+      {
+        "route": "#/me",
+        "ok": true,
+        "textLen": 723
+      },
+      {
+        "route": "#/me/xunfei",
+        "ok": true,
+        "textLen": 151
+      }
+    ],
+    "flow": {
+      "ok": true,
+      "trail": [
+        {
+          "stage": "quiz",
+          "clicked": "option:Aadj. 特别的",
+          "hash": "#/learn/ket-core-parts/quiz?kind=new"
+        },
+        {
+          "stage": "quiz",
+          "clicked": "跳过",
+          "hash": "#/learn/ket-core-parts/quiz?kind=new"
+        },
+        {
+          "stage": "card",
+          "clicked": "继续",
+          "hash": "#/learn/ket-core-parts/card?kind=new"
+        },
+        {
+          "stage": "read",
+          "clicked": "继续",
+          "hash": "#/learn/ket-core-parts/read?kind=new"
+        },
+        {
+          "stage": "spell",
+          "clicked": "跳过",
+          "hash": "#/learn/ket-core-parts/spell?kind=new"
+        },
+        {
+          "stage": "quiz",
+          "clicked": "option:Av. 收到",
+          "hash": "#/learn/ket-core-parts/quiz?kind=new"
+        },
+        {
+          "stage": "card",
+          "clicked": "继续",
+          "hash": "#/learn/ket-core-parts/card?kind=new"
+        },
+        {
+          "stage": "read",
+          "clicked": "继续",
+          "hash": "#/learn/ket-core-parts/read?kind=new"
+        },
+        {
+          "stage": "spell",
+          "clicked": "跳过",
+          "hash": "#/learn/ket-core-parts/spell?kind=new"
+        },
+        {
+          "stage": "quiz",
+          "clicked": "option:Av. 提供；提议",
+          "hash": "#/learn/ket-core-parts/quiz?kind=new"
+        },
+        {
+          "stage": "quiz",
+          "clicked": "跳过",
+          "hash": "#/learn/ket-core-parts/quiz?kind=new"
+        },
+        {
+          "stage": "card",
+          "clicked": "继续",
+          "hash": "#/learn/ket-core-parts/card?kind=new"
+        },
+        {
+          "stage": "read",
+          "clicked": "继续",
+          "hash": "#/learn/ket-core-parts/read?kind=new"
+        },
+        {
+          "stage": "spell",
+          "clicked": "跳过",
+          "hash": "#/learn/ket-core-parts/spell?kind=new"
+        },
+        {
+          "stage": "quiz",
+          "clicked": "option:An. 表演；表现",
+          "hash": "#/learn/ket-core-parts/quiz?kind=new"
+        },
+        {
+          "stage": "card",
+          "clicked": "继续",
+          "hash": "#/learn/ket-core-parts/card?kind=new"
+        },
+        {
+          "stage": "read",
+          "clicked": "继续",
+          "hash": "#/learn/ket-core-parts/read?kind=new"
+        },
+        {
+          "stage": "spell",
+          "clicked": "跳过",
+          "hash": "#/learn/ket-core-parts/spell?kind=new"
+        },
+        {
+          "stage": "quiz",
+          "clicked": "option:Av. 收到",
+          "hash": "#/learn/ket-core-parts/quiz?kind=new"
+        },
+        {
+          "stage": "quiz",
+          "clicked": "跳过",
+          "hash": "#/learn/ket-core-parts/quiz?kind=new"
+        },
+        {
+          "stage": "card",
+          "clicked": "继续",
+          "hash": "#/learn/ket-core-parts/card?kind=new"
+        },
+        {
+          "stage": "read",
+          "clicked": "继续",
+          "hash": "#/learn/ket-core-parts/read?kind=new"
+        },
+        {
+          "stage": "spell",
+          "clicked": "跳过",
+          "hash": "#/learn/ket-core-parts/spell?kind=new"
+        },
+        {
+          "stage": "quiz",
+          "clicked": "option:An. 课程；课",
+          "hash": "#/learn/ket-core-parts/quiz?kind=new"
+        },
+        {
+          "stage": "quiz",
+          "clicked": "跳过",
+          "hash": "#/learn/ket-core-parts/quiz?kind=new"
+        },
+        {
+          "stage": "card",
+          "clicked": "继续",
+          "hash": "#/learn/ket-core-parts/card?kind=new"
+        },
+        {
+          "stage": "read",
+          "clicked": "继续",
+          "hash": "#/learn/ket-core-parts/read?kind=new"
+        },
+        {
+          "stage": "spell",
+          "clicked": "跳过",
+          "hash": "#/learn/ket-core-parts/spell?kind=new"
+        },
+        {
+          "stage": "quiz",
+          "clicked": "option:Av. 引导；导游",
+          "hash": "#/learn/ket-core-parts/quiz?kind=new"
+        },
+        {
+          "stage": "quiz",
+          "clicked": "跳过",
+          "hash": "#/learn/ket-core-parts/quiz?kind=new"
+        },
+        {
+          "stage": "card",
+          "clicked": "继续",
+          "hash": "#/learn/ket-core-parts/card?kind=new"
+        },
+        {
+          "stage": "read",
+          "clicked": "继续",
+          "hash": "#/learn/ket-core-parts/read?kind=new"
+        },
+        {
+          "stage": "spell",
+          "clicked": "跳过",
+          "hash": "#/learn/ket-core-parts/spell?kind=new"
+        },
+        {
+          "stage": "quiz",
+          "clicked": "option:Av. 要紧；有关系",
+          "hash": "#/learn/ket-core-parts/quiz?kind=new"
+        },
+        {
+          "stage": "quiz",
+          "clicked": "跳过",
+          "hash": "#/learn/ket-core-parts/quiz?kind=new"
+        },
+        {
+          "stage": "card",
+          "clicked": "继续",
+          "hash": "#/learn/ket-core-parts/card?kind=new"
+        },
+        {
+          "stage": "read",
+          "clicked": "继续",
+          "hash": "#/learn/ket-core-parts/read?kind=new"
+        },
+        {
+          "stage": "spell",
+          "clicked": "跳过",
+          "hash": "#/learn/ket-core-parts/spell?kind=new"
+        },
+        {
+          "stage": "quiz",
+          "clicked": "option:Aadj. 特别的",
+          "hash": "#/learn/ket-core-parts/quiz?kind=new"
+        },
+        {
+          "stage": "quiz",
+          "clicked": "跳过",
+          "hash": "#/learn/ket-core-parts/quiz?kind=new"
+        },
+        {
+          "stage": "card",
+          "clicked": "继续",
+          "hash": "#/learn/ket-core-parts/card?kind=new"
+        },
+        {
+          "stage": "read",
+          "clicked": "继续",
+          "hash": "#/learn/ket-core-parts/read?kind=new"
+        },
+        {
+          "stage": "spell",
+          "clicked": "跳过",
+          "hash": "#/learn/ket-core-parts/spell?kind=new"
+        },
+        {
+          "stage": "quiz",
+          "clicked": "option:Av. 引导；导游",
+          "hash": "#/learn/ket-core-parts/quiz?kind=new"
+        },
+        {
+          "stage": "quiz",
+          "clicked": "跳过",
+          "hash": "#/learn/ket-core-parts/quiz?kind=new"
+        },
+        {
+          "stage": "card",
+          "clicked": "继续",
+          "hash": "#/learn/ket-core-parts/card?kind=new"
+        },
+        {
+          "stage": "read",
+          "clicked": "继续",
+          "hash": "#/learn/ket-core-parts/read?kind=new"
+        },
+        {
+          "stage": "spell",
+          "clicked": "跳过",
+          "hash": "#/learn/ket-core-parts/spell?kind=new"
+        },
+        {
+          "stage": "quiz",
+          "clicked": "option:Av. 提供；提议",
+          "hash": "#/learn/ket-core-parts/quiz?kind=new"
+        },
+        {
+          "stage": "quiz",
+          "clicked": "跳过",
+          "hash": "#/learn/ket-core-parts/quiz?kind=new"
+        },
+        {
+          "stage": "card",
+          "clicked": "继续",
+          "hash": "#/learn/ket-core-parts/card?kind=new"
+        },
+        {
+          "stage": "read",
+          "clicked": "继续",
+          "hash": "#/learn/ket-core-parts/read?kind=new"
+        },
+        {
+          "stage": "spell",
+          "clicked": "跳过",
+          "hash": "#/learn/ket-core-parts/spell?kind=new"
+        },
+        {
+          "stage": "quiz",
+          "clicked": "option:Aadj. 每天的",
+          "hash": "#/learn/ket-core-parts/quiz?kind=new"
+        },
+        {
+          "stage": "card",
+          "clicked": "继续",
+          "hash": "#/learn/ket-core-parts/card?kind=new"
+        },
+        {
+          "stage": "read",
+          "clicked": "继续",
+          "hash": "#/learn/ket-core-parts/read?kind=new"
+        },
+        {
+          "stage": "spell",
+          "clicked": "跳过",
+          "hash": "#/learn/ket-core-parts/spell?kind=new"
+        },
+        {
+          "stage": "quiz",
+          "clicked": "option:Aprep. 每",
+          "hash": "#/learn/ket-core-parts/quiz?kind=new"
+        },
+        {
+          "stage": "quiz",
+          "clicked": "跳过",
+          "hash": "#/learn/ket-core-parts/quiz?kind=new"
+        },
+        {
+          "stage": "card",
+          "clicked": "继续",
+          "hash": "#/learn/ket-core-parts/card?kind=new"
+        },
+        {
+          "stage": "read",
+          "clicked": "继续",
+          "hash": "#/learn/ket-core-parts/read?kind=new"
+        },
+        {
+          "stage": "spell",
+          "clicked": "跳过",
+          "hash": "#/learn/ket-core-parts/spell?kind=new"
+        },
+        {
+          "stage": "quiz",
+          "clicked": "option:An. 桌子；表格",
+          "hash": "#/learn/ket-core-parts/quiz?kind=new"
+        },
+        {
+          "stage": "card",
+          "clicked": "继续",
+          "hash": "#/learn/ket-core-parts/card?kind=new"
+        },
+        {
+          "stage": "read",
+          "clicked": "继续",
+          "hash": "#/learn/ket-core-parts/read?kind=new"
+        },
+        {
+          "stage": "spell",
+          "clicked": "跳过",
+          "hash": "#/learn/ket-core-parts/spell?kind=new"
+        },
+        {
+          "stage": "result",
+          "ok": true,
+          "text": "本轮完成 今天这 14 个词走完啦 想再稳一点，可以专项复习下面选中的词。 14 完成 29% 正确率 24 跳过 2:01 用时 本次薄弱词 薄弱度越高越需要再练；跳过的词不进这里，它们在错题本。 swimmer 薄弱度 2 再练一次 less 薄弱度 2 再练一次 offer 薄弱度 2 再练一次 helpful "
+        }
+      ],
+      "endHash": "#/result"
+    },
+    "screenshots": [
+      {
+        "size": "412x915",
+        "file": "D:/test/ket2/tests/results/release-0.1.1-20261209-1221/smoke-412x915.png",
+        "overflow": 0,
+        "textLen": 291
+      },
+      {
+        "size": "768x1024",
+        "file": "D:/test/ket2/tests/results/release-0.1.1-20261209-1221/smoke-768x1024.png",
+        "overflow": 0,
+        "textLen": 291
+      },
+      {
+        "size": "1024x768",
+        "file": "D:/test/ket2/tests/results/release-0.1.1-20261209-1221/smoke-1024x768.png",
+        "overflow": 0,
+        "textLen": 294
+      }
+    ],
+    "assets": {
+      "/content/audio/w/bridge.mp3": {
+        "status": 200,
+        "type": "audio/mpeg"
+      },
+      "/content/images/w/bridge.png": {
+        "status": 200,
+        "type": "image/png"
+      },
+      "/manifest.webmanifest": {
+        "status": 200,
+        "type": "application/manifest+json"
+      }
+    },
+    "pwa": {
+      "registration": true,
+      "active": true,
+      "controller": true,
+      "scriptURL": "https://ket2.pages.dev/sw.js"
+    },
+    "consoleErrors": [],
+    "consoleErrorCount": 0
+  },
+  "verdict": {
+    "home": true,
+    "starter": true,
+    "install": true,
+    "routes": true,
+    "flow": true,
+    "screenshots": true,
+    "assets": true,
+    "pwa": true,
+    "console": true
+  }
+}
