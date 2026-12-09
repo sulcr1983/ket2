@@ -741,6 +741,24 @@
   - 验收：浏览器实测拼写点完最后一个字母自动跳到下一词；词卡“孩子说”可见；首页显示今日新词 0/15 与复习已清空；`npm run typecheck` 通过。
   - 证据：`npm run check` **63 文件 / 267 项全过**；`NODE_OPTIONS= npm run build` 通过；生产部署 **`309c6bb5`**，`ket2.pages.dev` 指纹 `assets/index-yK4WRFQd.js`；生产实测词库弹窗（已装列表 + 当前 ✓ + 商店入口）与词卡“孩子说”均生效；拼写自动跳本地实测通过。
 
+- [x] **T-123 拼写字母块完整性修复（D-114）** — DONE 2026-12-09
+  - 依据：D-114；`docs/spec/01` §3.5。
+  - 交付物：
+    - [x] `spellTarget` 先 NFD 去重音再保留 `[a-z'-]`：café→cafe、naïve→naive，字母块不再缺字母
+    - [x] 词组/含点/括号/超长词默认键盘输入（可手动切回字母块）
+    - [x] 10 个真实词 + 重音词 + 连字符/撇号词的字母块完整性测试
+  - 验收：`npx vitest run src/core/spelling-tiles.test.ts` **11 项全过**；UI 实测 `advice`、`at the front`、`information` 均可按顺序拼出并自动判定。
+  - 证据：本地浏览器实测 3 个词自动跳转；测试文件 `src/core/spelling-tiles.test.ts`。
+
+- [x] **T-124 拼写退格改为点输入槽字母（D-115）** — DONE 2026-12-09
+  - 依据：D-115；用户要求“退格根本不需要，点字母就可以退格”。
+  - 交付物：
+    - [x] 已填输入槽改为按钮，点第 N 个字母删除它及之后所有字母
+    - [x] 字母块模式同步释放对应 tiles
+    - [x] 移除页面“退格”按钮；键盘模式用系统 Backspace
+  - 验收：本地实测点 d/i/f 后，点第 2 个字母 i，输入槽只剩 d，tiles 的 i/f 恢复可用；`npm run typecheck` 通过。
+  - 证据：本地浏览器实测；`SpellPage.vue`、`components.css`。
+
 ---
 
 ## 5. 后置任务

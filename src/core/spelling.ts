@@ -20,9 +20,15 @@ export function normalizeSpelling(value: string): string {
  *
  * 词组里的空格不能变成不可见的字母块，否则槽位永远填不满；
  * 中文标点、斜杠、句点等同样不参与拼写。
+ *
+ * D-114：先把重音字母归一化为基本字母（café → cafe，naïve → naive），
+ * 否则 `[^a-z'-]` 会把 é/ï 直接删掉，字母块缺少目标字母，孩子永远拼不出。
  */
 export function spellTarget(value: string): string {
-  return normalizeSpelling(value).replace(/[^a-z'-]/g, '')
+  return normalizeSpelling(value)
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .replace(/[^a-z'-]/g, '')
 }
 
 function stringList(value: unknown): string[] {

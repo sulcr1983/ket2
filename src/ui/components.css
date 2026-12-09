@@ -1584,6 +1584,13 @@ button.chip:disabled {
   color: var(--color-state-warn-on-container);
 }
 
+/* D-115：已填输入槽是按钮，点它退回；重置 button 默认样式 */
+button.slot {
+  border: 0;
+  font-family: inherit;
+  cursor: pointer;
+}
+
 .tile {
   width: 52px;
   height: 56px;

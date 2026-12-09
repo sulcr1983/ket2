@@ -13,6 +13,17 @@ export interface ChangelogEntry {
  */
 export const APP_CHANGELOG: ChangelogEntry[] = [
   {
+    version: '0.1.8',
+    date: '2026-12-09',
+    title: '拼写更可靠',
+    items: [
+      '修好重音字母（café / blasé / naïve）导致字母块缺字母、怎么拼都不对的问题',
+      '词组、含点/括号和超长词自动改用键盘输入，不再用一堆字母块硬拼',
+      '点输入槽里已填的字母就能退回，去掉多余的“退格”按钮',
+      '新增 10 个真实单词与特殊词的拼写自检，防止同类问题再回归',
+    ],
+  },
+  {
     version: '0.1.7',
     date: '2026-12-09',
     title: '学得更顺：选词库、拼写自动、读完即评',

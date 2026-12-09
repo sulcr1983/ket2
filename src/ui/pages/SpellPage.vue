@@ -56,6 +56,16 @@ const item = computed(() => session.current.value)
 const entry = computed(() => item.value?.entry)
 const answerLength = computed(() => spellTarget(String(entry.value?.w ?? '')).length)
 
+/**
+ * D-114：词组、含点/括号的词、超长词用字母块很难拼。
+ * 规范 §3.5 允许“空格/连字符作为块或提示改用键盘”，这里默认切键盘（仍可手动切回）。
+ */
+const isTrickyWord = computed(() => {
+  const w = String(entry.value?.w ?? '')
+  if (!w) return false
+  return /[\s.（）()]/.test(w) || spellTarget(w).length > 12
+})
+
 const answerPreview = computed(() => {
   const w = spellTarget(String(entry.value?.w ?? ''))
   if (!w) return ''
@@ -139,8 +149,8 @@ function resetPerWord() {
   peeked.value = false
   audioHint.value = ''
   submitError.value = ''
-  // 拼写方式可临时切换，下一词恢复默认（spec 12 §4.10）
-  mode.value = defaultMode.value
+  // 拼写方式可临时切换，下一词恢复默认（spec 12 §4.10）；D-114：词组/超长词默认键盘
+  mode.value = isTrickyWord.value ? 'keyboard' : defaultMode.value
 }
 
 watch(
@@ -169,14 +179,14 @@ function tapTile(t: { ch: string; id: string }, idx: number) {
   usedTiles.value = [...usedTiles.value, idx]
 }
 
-function backspace() {
+/** D-115：点输入槽里已填的字母直接退回；字母块模式同步释放对应 tiles，不再需要“退格”按钮 */
+function unfill(index: number): void {
   if (revealed.value) return
   if (mode.value === 'tiles') {
-    if (!typed.value.length) return
-    typed.value = typed.value.slice(0, -1)
-    usedTiles.value = usedTiles.value.slice(0, -1)
+    typed.value = typed.value.slice(0, index)
+    usedTiles.value = usedTiles.value.slice(0, index)
   } else {
-    keyboardValue.value = keyboardValue.value.slice(0, -1)
+    keyboardValue.value = keyboardValue.value.slice(0, index)
   }
 }
 
@@ -372,9 +382,18 @@ onMounted(load)
         <!-- 提示：只显示首字母与长度；看一眼后显示完整拼写 -->
         <p class="meta center">{{ peeked ? entry?.w : answerPreview }}</p>
 
-        <!-- 输入槽（原型 slot-row / slot.is-filled） -->
+        <!-- 输入槽（原型 slot-row / slot.is-filled）；D-115：点已填字母直接退回 -->
         <div class="slot-row">
-          <span v-for="(ch, i) in typedWord.split('')" :key="i" class="slot is-filled">{{ ch }}</span>
+          <button
+            v-for="(ch, i) in typedWord.split('')"
+            :key="i"
+            type="button"
+            class="slot is-filled"
+            :aria-label="`退回到第 ${i + 1} 个字母`"
+            @click="unfill(i)"
+          >
+            {{ ch }}
+          </button>
           <span
             v-for="n in Math.max(0, answerLength - typedWord.length)"
             :key="'e' + n"
@@ -412,13 +431,7 @@ onMounted(load)
           @keyup.enter="submit"
         />
 
-        <div class="row row--between">
-          <p class="meta">连续答错 {{ sessionErrors }} 次</p>
-          <button class="btn btn--secondary btn--sm" type="button" @click="backspace">
-            <UIcon name="i-ph-backspace" />
-            退格
-          </button>
-        </div>
+        <p class="meta">连续答错 {{ sessionErrors }} 次</p>
 
         <!-- 连错 4 次的完整出口（契约 §3.4） -->
         <div v-if="revealed" class="banner banner--warn">

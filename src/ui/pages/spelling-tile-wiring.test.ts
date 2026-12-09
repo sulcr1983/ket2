@@ -25,8 +25,10 @@ describe('spelling page tile wiring', () => {
     expect(spellPage).toContain(':primary-disabled="!revealed && !canSubmit"')
   })
 
-  it('keeps backspace and peek behavior', () => {
-    expect(spellPage).toContain('function backspace()')
+  it('keeps peek and lets filled slots remove letters (D-115)', () => {
+    expect(spellPage).toContain('function unfill(')
+    expect(spellPage).toContain('@click="unfill(i)"')
+    expect(spellPage).not.toContain('function backspace()')
     expect(spellPage).toContain('function peek()')
   })
 })

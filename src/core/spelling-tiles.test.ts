@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest'
+import { spellTarget } from './spelling'
 import {
   buildSpellingTiles,
   canSpellWord,
@@ -56,5 +57,54 @@ describe('spelling tiles', () => {
     const output = shuffleWithRandom(input, () => 0.5)
     expect(input).toEqual([1, 2, 3, 4, 5])
     expect([...output].sort((a, b) => a - b)).toEqual([1, 2, 3, 4, 5])
+  })
+
+  it('10 real words: clicking in target order always reproduces the word', () => {
+    const words = [
+      'information',
+      'different',
+      'appointment',
+      'available',
+      'brilliantly',
+      'at the front',
+      'coffee',
+      'letter',
+      'communication',
+      'environment',
+    ]
+    for (const word of words) {
+      const target = spellTarget(word)
+      const tiles = buildSpellingTiles(word, { distractors: 0 })
+      expect(tiles.length, word).toBe(target.length)
+      const used = new Set<number>()
+      const typed: string[] = []
+      for (const ch of target) {
+        const idx = tiles.findIndex((tile, i) => !used.has(i) && tile.ch === ch)
+        expect(idx, `${word}: missing tile ${ch}`).toBeGreaterThanOrEqual(0)
+        used.add(idx)
+        typed.push(tiles[idx].ch)
+      }
+      expect(typed.join(''), word).toBe(target)
+    }
+  })
+
+  it('accented words keep a spellable base form (D-114)', () => {
+    for (const word of ['café', 'blasé', 'naïve']) {
+      const target = spellTarget(word)
+      expect(target, word).toBe(
+        word.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase(),
+      )
+      const tiles = buildSpellingTiles(word, { distractors: 0 })
+      expect(canSpellWord(tiles, word), word).toBe(true)
+      expect(tiles.length, word).toBe(target.length)
+    }
+  })
+
+  it('hyphen/apostrophe words keep their symbol tiles', () => {
+    for (const word of ["don't", 'T-shirt', 'ice-cream']) {
+      const tiles = buildSpellingTiles(word, { distractors: 0 })
+      expect(canSpellWord(tiles, word), word).toBe(true)
+      expect(tiles.length, word).toBe(spellTarget(word).length)
+    }
   })
 })
