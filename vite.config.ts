@@ -150,11 +150,13 @@ export default defineConfig({
         // D-083 §3：Workbox 只缓存应用壳；词池、内容包、词音、词图等 content/** 不进 Workbox。
         // Cloudflare Pages 对 /index.html、/404.html 发 308 重定向，Workbox 拒绝缓存重定向响应；
         // 因此改为预缓存根路径 `/`（Pages 对 `/` 返回 200）并作为导航回退。
+        // Vite 会把 src/assets 中的插画也输出到 assets/，因此不能用 assets/**/*.webp|png
+        // 这类宽泛规则，否则会把 assets/generated/** 一起预缓存，拖慢 SW 安装/更新。
         globPatterns: [
           'favicon.svg',
           'manifest.webmanifest',
           'icons/**/*.{png,svg}',
-          'assets/**/*.{js,css,webp,png,svg,woff2}',
+          'assets/**/*.{js,css}',
         ],
         additionalManifestEntries: [{ url: '/', revision: String(Date.now()) }],
         navigateFallback: '/',

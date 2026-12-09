@@ -14,7 +14,8 @@
     "check:layout": "node scripts/check-layout.mjs",
     "content:catalog": "node content/scripts/build-pack-catalog.mjs",
     "check": "npm run check:layout && npm run typecheck && npm test",
-    "check:visual": "node scripts/check-visual.mjs"
+    "check:visual": "node scripts/check-visual.mjs",
+    "check:pwa": "node scripts/check-pwa-shell.mjs"
   },
   "engines": {
     "node": ">=24"
