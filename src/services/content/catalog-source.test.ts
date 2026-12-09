@@ -88,6 +88,23 @@ describe('available pack catalog', () => {
     expect(packs.find((pack) => pack.packId === 'ket-core-parts')?.partCount).toBe(2)
   })
 
+  it('carries stage/category/intro from the catalog for store filters and detail', async () => {
+    const packs = await listAvailablePacks(db, {
+      loadCatalog: loader([
+        entry({
+          stage: '剑桥',
+          category: '考试备考',
+          intro: '从 KET 官方词表抽出的高频核心词。',
+        }),
+      ]),
+    })
+    expect(packs[0]).toMatchObject({
+      stage: '剑桥',
+      category: '考试备考',
+      intro: '从 KET 官方词表抽出的高频核心词。',
+    })
+  })
+
   it('marks an installed pack as installed and keeps its install time', async () => {
     await installPackData(db, { pack, packManifest, pool, poolManifest })
     const packs = await listAvailablePacks(db, {

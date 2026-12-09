@@ -12,6 +12,7 @@
 import { computed, onMounted, ref } from 'vue'
 import { useRouter } from 'vue-router'
 import { useApp } from '@/ui/composables/useApp'
+import SheetShell from '@/ui/components/SheetShell.vue'
 import { listWrongBook, type VocabularyItem } from '@/services/learning/library'
 
 const router = useRouter()
@@ -21,6 +22,21 @@ const loading = ref(true)
 const error = ref('')
 const items = ref<VocabularyItem[]>([])
 const sort = ref<'recent' | 'count'>('recent')
+const detail = ref<VocabularyItem>()
+const detailOpen = ref(false)
+const sourceName = computed(
+  () => app.current.value?.meta.name ?? detail.value?.packId ?? '当前词库',
+)
+
+function openDetail(v: VocabularyItem): void {
+  detail.value = v
+  detailOpen.value = true
+}
+
+function closeDetail(): void {
+  detailOpen.value = false
+  detail.value = undefined
+}
 
 const SORTS = [
   ['recent', '按最近错误'],
@@ -40,6 +56,11 @@ function fmtTime(ts?: number): string {
   const m = String(d.getMonth() + 1).padStart(2, '0')
   const day = String(d.getDate()).padStart(2, '0')
   return `${m}-${day}`
+}
+
+/** 跳过也会入本，但 wrongCount 不增加；不要把“错 0 次”误读成系统 bug。 */
+function wrongLabel(v: VocabularyItem): string {
+  return v.wrongCount > 0 ? `错 ${v.wrongCount} 次` : '跳过加入'
 }
 
 async function load(): Promise<void> {
@@ -72,6 +93,7 @@ function drillAll(): void {
 }
 
 function drillOne(v: VocabularyItem): void {
+  closeDetail()
   drill([v.eid])
 }
 
@@ -149,20 +171,46 @@ onMounted(load)
             :key="v.eid"
             type="button"
             class="list__item"
-            @click="drillOne(v)"
+            @click="openDetail(v)"
           >
             <span class="grow">
               <b>{{ v.w }}</b>
               <span class="list__sub">
-                错 {{ v.wrongCount }} 次 · 最近 {{ fmtTime(v.wrongUpdatedAt) }}
+                {{ wrongLabel(v) }} · 最近 {{ fmtTime(v.wrongUpdatedAt) }}
               </span>
             </span>
-            <span class="chip chip--amber">重刷</span>
+            <span class="chip chip--amber">查看</span>
           </button>
         </div>
 
         <p class="meta center">MVP-1 只有背单词模块，不显示其他模块的空分组。</p>
       </template>
     </div>
+
+    <SheetShell v-model:open="detailOpen" title="错题详情">
+      <template v-if="detail">
+        <span class="card__title">{{ detail.w }}</span>
+        <span v-if="detail.ph" class="stem__ph">{{ detail.ph }}</span>
+        <span class="stem__zh">{{ detail.zh }}</span>
+        <span class="meta">
+          来源：{{ sourceName }} · {{ wrongLabel(detail) }} · 最近
+          {{ fmtTime(detail.wrongUpdatedAt) }}
+        </span>
+        <span class="meta">
+          当前状态：{{ detail.bucket === 'mastered' ? '已掌握' : detail.bucket === 'learning' ? '学习中' : '未掌握' }}
+        </span>
+        <p class="meta">
+          拼写连续答对 2 次会自动移出；跳过也会进错题本。重刷是非评分练习，不改 FSRS。
+        </p>
+        <div class="row">
+          <button class="btn btn--primary btn--sm grow" type="button" @click="drillOne(detail)">
+            重刷这个词
+          </button>
+          <button class="btn btn--secondary btn--sm" type="button" @click="closeDetail">
+            关闭
+          </button>
+        </div>
+      </template>
+    </SheetShell>
   </section>
 </template>

@@ -15,6 +15,7 @@ import { computed, onMounted, ref, shallowRef } from 'vue'
 import { useRouter } from 'vue-router'
 import { useApp } from '@/ui/composables/useApp'
 import { useBackNav } from '@/ui/composables/useBackNav'
+import { QUOTA_OPTIONS, REV_OPTIONS } from '@/ui/composables/learningOptions'
 import { applyFontSize } from '@/ui/composables/useFontSize'
 import { checkForUpdate, applyAppUpdate } from '@/shell/pwa'
 import { APP_CHANGELOG } from '@/shell/changelog'
@@ -52,14 +53,6 @@ const importMode = ref<'merge' | 'replace'>('merge')
 const importing = ref(false)
 const importError = ref('')
 const importSummary = ref('')
-
-const quotaOptions = [10, 15, 20, 30, 50]
-const revOptions: Array<{ label: string; value: number | null }> = [
-  { label: '20', value: 20 },
-  { label: '40', value: 40 },
-  { label: '80', value: 80 },
-  { label: '不限', value: null },
-]
 
 const version = computed(() => getAppInfo().version ?? '0.0.0')
 
@@ -268,7 +261,7 @@ onMounted(load)
           </div>
           <div class="row">
             <button
-              v-for="n in quotaOptions"
+              v-for="n in QUOTA_OPTIONS"
               :key="n"
               type="button"
               class="chip chip--outline"
@@ -284,7 +277,7 @@ onMounted(load)
           </div>
           <div class="row">
             <button
-              v-for="o in revOptions"
+              v-for="o in REV_OPTIONS"
               :key="o.label"
               type="button"
               class="chip chip--outline"

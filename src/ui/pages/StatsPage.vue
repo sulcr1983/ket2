@@ -112,7 +112,7 @@ onMounted(load)
         </div>
 
         <section class="card card--tint stats-future">
-          <img class="ill ill--stats" src="/assets/generated/stats@2x.webp" alt="" />
+          <img class="ill ill--stats" src="/assets/generated/calendar@2x.webp" alt="" />
           <div class="stack stack--sm center">
             <b>统计扩展位</b>
             <p class="meta">周视图、曲线、题型正确率以后再加，这里先留位置。</p>

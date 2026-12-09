@@ -152,6 +152,23 @@ describe('pack download service', () => {
     expect(again).toMatchObject({ installed: true, skipped: true, reason: 'installed' })
   })
 
+  it('does not write anything when the user cancels before install', async () => {
+    const fixture = makeFixture('dl-cancel', '1.0.0')
+    stubRoutes(fixture.routes)
+    const controller = new AbortController()
+    controller.abort()
+
+    await expect(
+      downloadPack(db, {
+        packId: fixture.packId,
+        version: fixture.version,
+        signal: controller.signal,
+      }),
+    ).rejects.toMatchObject({ name: 'AbortError' })
+    expect(await count(db, 'packs')).toBe(0)
+    expect(await get(db, 'settings', 'learning')).toBeUndefined()
+  })
+
   it('waits for confirmation on cellular or unknown networks', async () => {
     vi.stubGlobal('fetch', async () => {
       throw new Error('must not fetch')

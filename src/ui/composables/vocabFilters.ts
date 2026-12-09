@@ -16,15 +16,18 @@ export type VocabBucket = 'all' | 'new' | 'learning' | 'mastered'
 
 const keyword = ref('')
 const bucket = ref<VocabBucket>('all')
+/** '' = 全部字母；否则单个大写字母 A-Z */
+const letter = ref('')
 const expanded = ref<string | null>(null)
 
 export function useVocabFilters() {
-  return { keyword, bucket, expanded }
+  return { keyword, bucket, letter, expanded }
 }
 
 /** 清空筛选（供测试与「清空搜索」复用，避免两处各写一遍） */
 export function resetVocabFilters(): void {
   keyword.value = ''
   bucket.value = 'all'
+  letter.value = ''
   expanded.value = null
 }

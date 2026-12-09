@@ -252,7 +252,6 @@ function createLearningSession() {
 
     const first = !answered.has(item.key)
     if (first) {
-      answered.add(item.key)
       // D-072 / PRODUCT §4.1：只有 new/review 的首答写 card+review；
       // drill/browse 零 review、不改 FSRS，也不能借用 'new' 模式绕过。
       if (plan.value.kind === 'new' || plan.value.kind === 'review') {
@@ -266,11 +265,13 @@ function createLearningSession() {
           ...(extra?.wordDayKey ? { wordDayKey: extra.wordDayKey } : {}),
         })
       }
+      // 写入成功后才标记“已提交首答”：失败时允许用户重试，不会被误判为重复提交。
+      answered.add(item.key)
     }
-    // 重试时只更新事实，不再写库
+    // 重试时只更新“最后答案”，首答 firstCorrect 永远不变；结果页/薄弱词按首答算。
     const existing = attempts.value.find((a) => a.eid === item.word.eid)
     if (existing) existing.correct = correct
-    else attempts.value = [...attempts.value, { eid: item.word.eid, correct }]
+    else attempts.value = [...attempts.value, { eid: item.word.eid, correct, firstCorrect: correct }]
   }
 
   async function skip(db: IDBDatabase, deviceId: string): Promise<void> {

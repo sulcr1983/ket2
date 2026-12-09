@@ -9,15 +9,19 @@
  *     [--out=public/content/pack-catalog.json]
  *     [--report=content/reports/pack-catalog-2026.12.8.json]
  *
- * Output shape (schemaVersion 1):
+ * Output shape (schemaVersion 2):
  *   {
- *     schemaVersion: 1,
+ *     schemaVersion: 2,
  *     generatedAt: "<iso>",
  *     packs: [
- *       { packId, version, name, count, partCount, baseUrl, rawBytes, poolVer,
- *         schemaVersion, generatedAt, source? }
+ *       { packId, version, name, count, partCount, stage?, category?, intro?,
+ *         baseUrl, rawBytes, poolVer, schemaVersion, generatedAt, source? }
  *     ]
  *   }
+ *
+ * stage/category/intro come from content/source/pack-taxonomy.json (D-100).
+ * They are optional in the catalog; a pack without a taxonomy entry is still
+ * published, but reported as missingMeta instead of inventing a category.
  *
  * Rules:
  * - One entry per packId; if several version dirs exist, pick the highest by
@@ -38,10 +42,41 @@ const arg = (name, fallback) =>
 const packsDir = resolve(root, arg('packs', 'public/content/packs'))
 const outPath = arg('out', 'public/content/pack-catalog.json')
 const reportPath = arg('report', 'content/reports/pack-catalog-2026.12.8.json')
+const taxonomyPath = resolve(root, arg('taxonomy', 'content/source/pack-taxonomy.json'))
 
 const PACK_ID = /^[a-z][a-z0-9-]{2,39}$/
 const VERSION = /^\d+(?:\.\d+)*$/
 const SHA256 = /^[a-f0-9]{64}$/
+
+/** 商店元信息（D-100）：只允许这两组受控值，避免页面出现自由文本分类。 */
+const STAGES = ['小学', '初中', '高中', '大学', '出国', '剑桥', '成人', '基础']
+const CATEGORIES = ['教材同步', '考试备考', '高频词', '综合词汇']
+
+function loadTaxonomy() {
+  if (!existsSync(taxonomyPath)) {
+    throw new Error(`taxonomy file not found: ${taxonomyPath}`)
+  }
+  const taxonomy = JSON.parse(readFileSync(taxonomyPath, 'utf8'))
+  if (taxonomy?.schemaVersion !== 1) throw new Error('taxonomy schemaVersion must be 1')
+  if (!taxonomy.packs || typeof taxonomy.packs !== 'object') {
+    throw new Error('taxonomy.packs must be an object')
+  }
+  for (const [packId, meta] of Object.entries(taxonomy.packs)) {
+    if (!PACK_ID.test(packId)) throw new Error(`invalid taxonomy packId: ${packId}`)
+    if (!STAGES.includes(meta?.stage)) {
+      throw new Error(`invalid stage for ${packId}: ${String(meta?.stage)}`)
+    }
+    if (!CATEGORIES.includes(meta?.category)) {
+      throw new Error(`invalid category for ${packId}: ${String(meta?.category)}`)
+    }
+    if (meta.intro !== undefined && typeof meta.intro !== 'string') {
+      throw new Error(`invalid intro for ${packId}`)
+    }
+  }
+  return taxonomy
+}
+
+const taxonomy = loadTaxonomy()
 
 function compareVersions(a, b) {
   const left = a.split('.').map((part) => Number(part))
@@ -129,12 +164,16 @@ for (const packId of packIds.sort()) {
   }
 
   const partCount = readPartCount(versionDir)
+  const meta = taxonomy.packs[packId]
   packs.push({
     packId,
     version,
     name: manifest.name,
     count: manifest.count,
     ...(partCount === undefined ? {} : { partCount }),
+    ...(meta?.stage ? { stage: meta.stage } : {}),
+    ...(meta?.category ? { category: meta.category } : {}),
+    ...(meta?.intro ? { intro: meta.intro } : {}),
     baseUrl: `/content/packs/${packId}/${version}`,
     rawBytes: manifest.rawBytes,
     poolVer: manifest.poolRef.ver,
@@ -147,7 +186,7 @@ for (const packId of packIds.sort()) {
 packs.sort((a, b) => a.packId.localeCompare(b.packId))
 
 const catalog = {
-  schemaVersion: 1,
+  schemaVersion: 2,
   generatedAt: new Date().toISOString(),
   packs,
 }
@@ -157,11 +196,16 @@ writeFileSync(resolve(root, outPath), JSON.stringify(catalog) + '\n')
 const report = {
   generatedAt: catalog.generatedAt,
   path: `/${outPath.replace(/^public\//, '')}`,
+  taxonomy: 'content/source/pack-taxonomy.json',
   scannedPacks: packIds.length,
   published: packs.length,
   skipped: skipped.length,
   skippedDetail: skipped,
   withPartCount: packs.filter((pack) => pack.partCount !== undefined).length,
+  withStage: packs.filter((pack) => pack.stage).length,
+  withCategory: packs.filter((pack) => pack.category).length,
+  withIntro: packs.filter((pack) => pack.intro).length,
+  missingMeta: packs.filter((pack) => !pack.stage || !pack.category).map((pack) => pack.packId),
   totalWords: packs.reduce((sum, pack) => sum + pack.count, 0),
 }
 mkdirSync(dirname(resolve(root, reportPath)), { recursive: true })

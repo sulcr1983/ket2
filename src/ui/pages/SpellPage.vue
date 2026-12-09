@@ -270,8 +270,9 @@ onMounted(load)
 
 <template>
   <section class="screen">
-    <div v-if="session.loading.value" class="empty">
-      <p class="empty__title">正在准备本轮单词…</p>
+    <div v-if="session.loading.value" class="stack" role="status" aria-live="polite" aria-busy="true">
+      <div v-for="i in 3" :key="i" class="skeleton" />
+      <p class="meta">正在准备本轮单词…</p>
     </div>
 
     <div v-else-if="session.error.value" class="empty">

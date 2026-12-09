@@ -50,6 +50,9 @@ const pickedCorrect = ref(false)
 const submitting = ref(false)
 const feedback = ref<'ok' | 'bad' | ''>('')
 const audioState = ref<'idle' | 'playing' | 'failed'>('idle')
+/** 保存失败时可见错误 + 重试；不能假装首答已落库 */
+const answerError = ref('')
+const pendingPick = ref<{ opt: string; correct: boolean } | null>(null)
 /** 听音变体降级提示 */
 const degraded = ref(false)
 
@@ -161,12 +164,39 @@ function resetPerWord() {
   pickedCorrect.value = false
   feedback.value = ''
   audioState.value = 'idle'
+  answerError.value = ''
+  pendingPick.value = null
 }
 
 watch(
   () => session.index.value,
   () => resetPerWord(),
 )
+
+/** 提交一次作答；失败时保留可重试状态，不推进关卡。 */
+async function commitAnswer(correct: boolean, opt: string): Promise<boolean> {
+  const db = app.db.value
+  if (!db) return false
+  try {
+    await session.answer(db, app.deviceId.value, correct)
+    answerError.value = ''
+    pendingPick.value = null
+    return true
+  } catch (e) {
+    answerError.value =
+      e instanceof Error ? `保存失败：${e.message}` : '保存失败，请检查存储后重试。'
+    pendingPick.value = { opt, correct }
+    return false
+  }
+}
+
+function applyCorrect(): void {
+  pickedCorrect.value = true
+  feedback.value = 'ok'
+  window.setTimeout(() => {
+    if (pickedCorrect.value) goNext()
+  }, 1400)
+}
 
 async function pick(opt: string) {
   if (!item.value || pickedCorrect.value || submitting.value) return
@@ -175,25 +205,34 @@ async function pick(opt: string) {
 
   const correct = opt === answerText.value
   if (!correct) {
+    if (!(await commitAnswer(false, opt))) return
     if (!wrongPicks.value.includes(opt)) wrongPicks.value = [...wrongPicks.value, opt]
     feedback.value = 'bad'
-    // 首答记错（同词只提交一次，由 composable 保证）
-    await session.answer(db, app.deviceId.value, false)
     return
   }
 
-  pickedCorrect.value = true
-  feedback.value = 'ok'
   submitting.value = true
-  try {
-    await session.answer(db, app.deviceId.value, true)
-  } finally {
-    submitting.value = false
+  const saved = await commitAnswer(true, opt)
+  submitting.value = false
+  if (saved) applyCorrect()
+}
+
+/** 保存失败后的显式重试：只重发同一答案，不改变首答内容。 */
+async function retryAnswer() {
+  const pending = pendingPick.value
+  if (!pending || submitting.value) return
+  submitting.value = true
+  const saved = await commitAnswer(pending.correct, pending.opt)
+  submitting.value = false
+  if (!saved) return
+  if (pending.correct) {
+    applyCorrect()
+  } else {
+    if (!wrongPicks.value.includes(pending.opt)) {
+      wrongPicks.value = [...wrongPicks.value, pending.opt]
+    }
+    feedback.value = 'bad'
   }
-  // 契约：答对约 1.4s 自动进入下一词
-  window.setTimeout(() => {
-    if (pickedCorrect.value) goNext()
-  }, 1400)
 }
 
 async function goNext() {
@@ -258,8 +297,9 @@ onMounted(load)
 
 <template>
   <section class="screen">
-    <div v-if="session.loading.value" class="empty">
-      <p class="empty__title">正在准备本轮单词…</p>
+    <div v-if="session.loading.value" class="stack" role="status" aria-live="polite" aria-busy="true">
+      <div v-for="i in 3" :key="i" class="skeleton" />
+      <p class="meta">正在准备本轮单词…</p>
     </div>
 
     <div v-else-if="session.error.value" class="empty">
@@ -299,16 +339,15 @@ onMounted(load)
       <section class="card card--stem card--stem-photo">
         <div class="row row--between">
           <span class="chip">{{ VARIANT_LABEL[variant] }}</span>
-          <UButton
+          <button
             v-if="variant !== 'listening'"
-            color="neutral"
-            variant="ghost"
-            square
-            size="sm"
-            icon="i-ph-speaker-high"
+            class="audio"
+            type="button"
             aria-label="播放发音"
             @click="playAudio"
-          />
+          >
+            <UIcon name="i-ph-speaker-high" />
+          </button>
         </div>
 
         <!-- 听音变体不显示词形 -->
@@ -368,6 +407,19 @@ onMounted(load)
       <div v-else-if="feedback === 'bad'" class="banner banner--error">
         <UIcon name="i-ph-x-circle-fill" />
         <span>答错了，再试一次。</span>
+      </div>
+
+      <div v-if="answerError" class="banner banner--error" role="alert">
+        <UIcon name="i-ph-warning-circle-fill" />
+        <span class="grow">{{ answerError }}</span>
+        <button
+          class="btn btn--secondary btn--sm"
+          type="button"
+          :disabled="submitting"
+          @click="retryAnswer"
+        >
+          重试
+        </button>
       </div>
     </LearnShell>
   </section>

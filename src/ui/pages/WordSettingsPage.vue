@@ -11,6 +11,7 @@ import { computed, onMounted, ref } from 'vue'
 import { useRouter } from 'vue-router'
 import { useApp } from '@/ui/composables/useApp'
 import { applyFontSize } from '@/ui/composables/useFontSize'
+import { QUOTA_OPTIONS, REV_OPTIONS } from '@/ui/composables/learningOptions'
 import {
   applyGatePreset,
   applyPackGatePreset,
@@ -46,14 +47,6 @@ const SPELL_MODES: Array<{ id: SpellMode; label: string }> = [
 const FONT_SIZES: Array<{ id: 'medium' | 'large'; label: string }> = [
   { id: 'medium', label: '标准' },
   { id: 'large', label: '大字体' },
-]
-
-const QUOTA_OPTIONS = [10, 15, 20, 30, 50]
-const REV_OPTIONS: Array<{ label: string; value: number | null }> = [
-  { label: '20', value: 20 },
-  { label: '40', value: 40 },
-  { label: '80', value: 80 },
-  { label: '不限', value: null },
 ]
 
 const router = useRouter()

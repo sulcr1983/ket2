@@ -11,7 +11,14 @@ const pool = {
   ver: '2026.12.5.1',
   count: 3,
   entries: [
-    { eid: 'e_aaaaaaaa', slug: 'apple', w: 'apple', senses: [{ sid: 's_aaaa', zh: '苹果' }] },
+    {
+      eid: 'e_aaaaaaaa',
+      slug: 'apple',
+      w: 'apple',
+      kidZh: '圆圆的苹果',
+      kidEx: { en: 'An apple a day.', zh: '一天一苹果。' },
+      senses: [{ sid: 's_aaaa', zh: '苹果', ex: { en: 'I ate an apple.', zh: '我吃了一个苹果。' } }],
+    },
     { eid: 'e_aaaaaaab', slug: 'banana', w: 'banana', senses: [{ sid: 's_aaab', zh: '香蕉' }] },
     { eid: 'e_aaaaaaac', slug: 'cherry', w: 'cherry', senses: [{ sid: 's_aaac', zh: '樱桃' }] },
   ],
@@ -85,6 +92,10 @@ describe('vocabulary and wrong-book views', () => {
     expect(all.map((item) => item.w)).toEqual(['apple', 'banana', 'cherry'])
     expect(all.map((item) => item.bucket)).toEqual(['new', 'learning', 'mastered'])
     expect(all.map((item) => item.zh)).toEqual(['苹果', '香蕉', '樱桃'])
+    // 详情教学字段随聚合返回，页面不再直接读 entries
+    expect(all[0]?.kidZh).toBe('圆圆的苹果')
+    expect(all[0]?.kidEx?.en).toBe('An apple a day.')
+    expect(all[0]?.senses?.[0]?.ex?.zh).toBe('我吃了一个苹果。')
 
     expect((await listVocabulary(db, { packId: 'library-test', bucket: 'new' })).map((i) => i.w)).toEqual([
       'apple',

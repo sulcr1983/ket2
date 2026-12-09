@@ -37,6 +37,8 @@ export interface DownloadOptions {
   deferApply?: boolean
   estimate?: () => Promise<StorageEstimate | undefined>
   onProgress?: (progress: DownloadProgress) => void
+  /** 用户取消下载：中止 fetch/流读取；已下载字节不写库，安装事务不会开始。 */
+  signal?: AbortSignal
   now?: number
 }
 
@@ -60,19 +62,26 @@ async function defaultEstimate(): Promise<StorageEstimate | undefined> {
   return { quota: info.quota, usage: info.usage }
 }
 
+function throwIfAborted(signal?: AbortSignal): void {
+  if (signal?.aborted) throw new DOMException('Aborted', 'AbortError')
+}
+
 async function fetchWithProgress(
   url: string,
   phase: DownloadPhase,
   expectedTotal: number | undefined,
   onProgress?: (progress: DownloadProgress) => void,
+  signal?: AbortSignal,
 ): Promise<Uint8Array> {
-  const response = await fetch(url)
+  throwIfAborted(signal)
+  const response = await fetch(url, signal ? { signal } : undefined)
   if (!response.ok) throw new Error(`fetch failed ${response.status}: ${url}`)
   const headerTotal = Number(response.headers.get('content-length')) || 0
   const total = expectedTotal ?? (headerTotal || undefined)
 
   if (!response.body) {
     const bytes = new Uint8Array(await response.arrayBuffer())
+    throwIfAborted(signal)
     onProgress?.({ phase, received: bytes.length, total: total ?? bytes.length })
     return bytes
   }
@@ -80,12 +89,18 @@ async function fetchWithProgress(
   const reader = response.body.getReader()
   const chunks: Uint8Array[] = []
   let received = 0
-  for (;;) {
-    const { done, value } = await reader.read()
-    if (done) break
-    chunks.push(value)
-    received += value.length
-    onProgress?.({ phase, received, total })
+  try {
+    for (;;) {
+      throwIfAborted(signal)
+      const { done, value } = await reader.read()
+      if (done) break
+      chunks.push(value)
+      received += value.length
+      onProgress?.({ phase, received, total })
+    }
+  } catch (error) {
+    await reader.cancel().catch(() => {})
+    throw error
   }
   const bytes = new Uint8Array(received)
   let offset = 0
@@ -133,10 +148,12 @@ export async function downloadPack(
     }
   }
 
-  const manifest = await fetchJson<PackManifest>(`${baseUrl}/manifest.json`)
+  throwIfAborted(options.signal)
+  const manifest = await fetchJson<PackManifest>(`${baseUrl}/manifest.json`, options.signal)
   assertPackManifest(manifest)
-  const poolManifest = await fetchJson<PoolManifest>(manifest.pool.manifestPath)
+  const poolManifest = await fetchJson<PoolManifest>(manifest.pool.manifestPath, options.signal)
   assertPoolManifest(poolManifest)
+  throwIfAborted(options.signal)
 
   const estimate = await (options.estimate ?? defaultEstimate)()
   if (estimate && Number.isFinite(estimate.quota)) {
@@ -159,7 +176,9 @@ export async function downloadPack(
     'pack',
     manifest.rawBytes,
     options.onProgress,
+    options.signal,
   )
+  throwIfAborted(options.signal)
   assertBytes(packBytes, manifest.rawBytes, 'pack')
   if ((await sha256Hex(packBytes)) !== manifest.sha256) throw new Error('pack sha256 mismatch')
   const pack = JSON.parse(new TextDecoder().decode(packBytes)) as WordPack
@@ -171,12 +190,15 @@ export async function downloadPack(
     'pool',
     poolManifest.rawBytes,
     options.onProgress,
+    options.signal,
   )
+  throwIfAborted(options.signal)
   assertBytes(poolBytes, poolManifest.rawBytes, 'pool')
   if ((await sha256Hex(poolBytes)) !== poolManifest.sha256) throw new Error('pool sha256 mismatch')
   const pool = JSON.parse(new TextDecoder().decode(poolBytes)) as PoolData
   assertPool(pool)
 
+  throwIfAborted(options.signal)
   if (options.deferApply) {
     await put(db, 'backups', {
       k: `pendingUpdate:${pack.packId}`,
@@ -197,6 +219,7 @@ export async function downloadPack(
     }
   }
 
+  throwIfAborted(options.signal)
   const result: InstallResult = await installPackData(db, {
     pack,
     packManifest: manifest,

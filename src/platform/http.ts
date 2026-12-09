@@ -40,8 +40,8 @@ export async function fetchBytes(
   return out
 }
 
-export async function fetchJson<T>(url: string): Promise<T> {
-  const response = await fetch(url)
+export async function fetchJson<T>(url: string, signal?: AbortSignal): Promise<T> {
+  const response = await fetch(url, signal ? { signal } : undefined)
   if (!response.ok) throw new Error(`fetch failed ${response.status}: ${url}`)
   return (await response.json()) as T
 }

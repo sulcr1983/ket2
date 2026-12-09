@@ -9,10 +9,10 @@
  * 数据只走 listVocabulary（契约 §7），不直接读 cards 表。
  * 口径：未掌握 = 无卡或 state=New 且未首答；学习中 = 有卡未达掌握；已掌握 = state=Review 且达阈值。
  */
-import { computed, onMounted, ref } from 'vue'
+import { computed, onMounted, ref, watch } from 'vue'
 import { useApp } from '@/ui/composables/useApp'
 import { useBackNav } from '@/ui/composables/useBackNav'
-import { useVocabFilters } from '@/ui/composables/vocabFilters'
+import { resetVocabFilters, useVocabFilters } from '@/ui/composables/vocabFilters'
 import { listVocabulary, setFavorite, type VocabularyItem } from '@/services/learning/library'
 
 const app = useApp()
@@ -22,7 +22,7 @@ const loading = ref(true)
 const error = ref('')
 const items = ref<VocabularyItem[]>([])
 // 筛选放模块级单例：返回本页时筛选与滚动位置保持一致，不会出现"换了内容却停在中间"
-const { keyword, bucket, expanded } = useVocabFilters()
+const { keyword, bucket, letter, expanded } = useVocabFilters()
 const busy = ref('')
 
 const BUCKETS = [
@@ -47,13 +47,48 @@ const BUCKET_CHIP: Record<string, string> = {
 const filtered = computed(() => {
   let rows = items.value
   if (bucket.value !== 'all') rows = rows.filter((i) => i.bucket === bucket.value)
+  if (letter.value) rows = rows.filter((i) => i.w[0]?.toUpperCase() === letter.value)
   const kw = keyword.value.trim().toLowerCase()
   if (kw) rows = rows.filter((i) => i.w.toLowerCase().includes(kw) || i.zh.includes(kw))
   return rows
 })
 
+const letters = computed(() =>
+  [
+    ...new Set(
+      items.value
+        .map((i) => i.w[0]?.toUpperCase())
+        .filter((c): c is string => Boolean(c && /[A-Z]/.test(c))),
+    ),
+  ].sort(),
+)
+
+/** 筛选变化时收起详情，避免详情显示一个已被筛掉的词。 */
+watch([keyword, bucket, letter], () => {
+  expanded.value = null
+})
+
 const masteredCount = computed(() => items.value.filter((i) => i.bucket === 'mastered').length)
 const expandedItem = computed(() => items.value.find((i) => i.eid === expanded.value))
+const hasFilters = computed(
+  () => Boolean(keyword.value.trim()) || bucket.value !== 'all' || Boolean(letter.value),
+)
+const sourceName = computed(
+  () => app.current.value?.meta.name ?? expandedItem.value?.packId ?? '当前词库',
+)
+
+const CARD_STATES = ['新词', '学习中', '复习中', '重学中']
+function cardState(card?: Record<string, unknown>): string {
+  const state = Number(card?.state ?? 0)
+  return CARD_STATES[state] ?? '学习中'
+}
+
+function fmtDate(value: unknown): string {
+  if (typeof value !== 'string' && typeof value !== 'number') return '—'
+  const date = new Date(value)
+  if (Number.isNaN(date.getTime())) return '—'
+  return `${String(date.getMonth() + 1).padStart(2, '0')}-${String(date.getDate()).padStart(2, '0')}`
+}
 
 async function load(): Promise<void> {
   loading.value = true
@@ -136,6 +171,27 @@ onMounted(load)
         </button>
       </div>
 
+      <div class="row row--scroll alpha-bar" role="group" aria-label="按首字母筛选">
+        <button
+          type="button"
+          class="chip chip--outline"
+          :class="{ 'is-on': letter === '' }"
+          @click="letter = ''"
+        >
+          全部
+        </button>
+        <button
+          v-for="l in letters"
+          :key="l"
+          type="button"
+          class="chip chip--outline"
+          :class="{ 'is-on': letter === l }"
+          @click="letter = l"
+        >
+          {{ l }}
+        </button>
+      </div>
+
       <div v-if="loading" class="stack" role="status" aria-live="polite" aria-busy="true">
         <div v-for="i in 4" :key="i" class="skeleton" />
         <p class="meta">正在读取词汇…</p>
@@ -149,10 +205,15 @@ onMounted(load)
 
       <div v-else-if="!filtered.length" class="empty">
         <img class="empty__art" src="/assets/generated/emptyshelf-96@2x.webp" alt="" />
-        <p class="empty__title">{{ keyword ? '没有匹配的单词' : '这个词库还没有单词' }}</p>
-        <p class="meta">{{ keyword ? '换个关键词试试。' : '先学一轮，词汇表就会有内容。' }}</p>
-        <button v-if="keyword" class="btn btn--secondary" type="button" @click="keyword = ''">
-          清空搜索
+        <p class="empty__title">{{ hasFilters ? '没有匹配的单词' : '这个词库还没有单词' }}</p>
+        <p class="meta">{{ hasFilters ? '换个筛选或关键词试试。' : '先学一轮，词汇表就会有内容。' }}</p>
+        <button
+          v-if="hasFilters"
+          class="btn btn--secondary"
+          type="button"
+          @click="resetVocabFilters()"
+        >
+          清空筛选
         </button>
       </div>
 
@@ -172,32 +233,74 @@ onMounted(load)
           </div>
           <p v-if="expandedItem.ph" class="stem__ph">{{ expandedItem.ph }}</p>
           <p class="stem__zh">{{ expandedItem.zh }}</p>
+          <p v-if="expandedItem.kidZh" class="meta">{{ expandedItem.kidZh }}</p>
           <p v-if="expandedItem.defEn?.length" class="muted">
             {{ expandedItem.defEn.join('; ') }}
           </p>
+
+          <template v-for="(sense, index) in expandedItem.senses ?? []" :key="index">
+            <div v-if="sense.pos || sense.zh || sense.kid || sense.ex?.en" class="stack stack--sm">
+              <p v-if="sense.pos" class="meta">{{ sense.pos }}</p>
+              <p v-if="sense.zh" class="stem__zh">{{ sense.zh }}</p>
+              <p v-if="sense.kid" class="meta">{{ sense.kid }}</p>
+              <p v-if="sense.ex?.en" class="ex__en">{{ sense.ex.en }}</p>
+              <p v-if="sense.ex?.zh" class="muted">{{ sense.ex.zh }}</p>
+            </div>
+          </template>
+
+          <div v-if="expandedItem.kidEx?.en" class="stack stack--sm">
+            <p class="meta">例句</p>
+            <p class="ex__en">{{ expandedItem.kidEx.en }}</p>
+            <p v-if="expandedItem.kidEx.zh" class="muted">{{ expandedItem.kidEx.zh }}</p>
+          </div>
+          <p v-if="expandedItem.kidColl" class="meta">常用搭配：{{ expandedItem.kidColl }}</p>
+          <p v-if="expandedItem.kidScene" class="meta">什么时候用：{{ expandedItem.kidScene }}</p>
+
           <p class="meta">
-            {{ BUCKET_LABEL[expandedItem.bucket] }}
+            来源：{{ sourceName }} · {{ BUCKET_LABEL[expandedItem.bucket] }}
             <template v-if="expandedItem.wrongCount > 0">
               · 错 {{ expandedItem.wrongCount }} 次
             </template>
           </p>
+          <p class="meta">
+            FSRS：{{ cardState(expandedItem.card) }} · 复习
+            {{ Number(expandedItem.card?.reps ?? 0) }} 次 · 稳定度
+            {{ Number(expandedItem.card?.stability ?? 0).toFixed(1) }}
+          </p>
+          <p class="meta">
+            最近复习：{{ fmtDate(expandedItem.card?.last_review) }} · 下次复习：
+            {{ fmtDate(expandedItem.card?.due) }}
+          </p>
         </section>
 
         <div class="vlist vlist-grid">
-          <button
+          <div
             v-for="v in filtered"
             :key="v.eid"
-            type="button"
             class="vlist__row"
             :class="{ 'is-on': expanded === v.eid }"
+            role="button"
+            tabindex="0"
             @click="toggle(v.eid)"
+            @keydown.enter.prevent="toggle(v.eid)"
+            @keydown.space.prevent="toggle(v.eid)"
           >
             <b>{{ v.w }}</b>
             <span class="vlist__meta">
               <span class="list__sub">{{ v.zh }}</span>
               <span class="chip" :class="BUCKET_CHIP[v.bucket]">{{ BUCKET_LABEL[v.bucket] }}</span>
             </span>
-          </button>
+            <button
+              class="iconbtn vlist__fav"
+              type="button"
+              :aria-label="v.fav ? `取消收藏 ${v.w}` : `收藏 ${v.w}`"
+              :aria-pressed="v.fav"
+              :disabled="busy === v.eid"
+              @click.stop="toggleFav(v)"
+            >
+              <UIcon :name="v.fav ? 'i-ph-star-fill' : 'i-ph-star'" />
+            </button>
+          </div>
         </div>
 
         <p class="meta center">共 {{ filtered.length }} 词</p>

@@ -71,6 +71,28 @@ describe('first-answer production path', () => {
     expect(second.result.card).toEqual(first.result.card)
   })
 
+  it('derives the daily quota key when the UI omits wordDayKey', async () => {
+    const deviceId = await getOrCreateDeviceId(db)
+    const installed = await getInstalledPack(db, 'ket-core')
+    if (!installed) throw new Error('pack missing')
+    const eid = installed.words[0].eid
+    const now = Date.parse('2026-12-06T00:00:00.000Z')
+
+    await submitFirstAnswer(db, {
+      packId: 'ket-core',
+      eid,
+      correct: true,
+      opId: 'op_test_quota_default',
+      deviceId,
+      now,
+      mode: 'new',
+      // 关键：不传 wordDayKey，模拟真实 UI 调用
+    })
+
+    const key = `wordDay:ket-core:${localDayKey(new Date(now))}`
+    expect(await get(db, 'meta', key)).toMatchObject({ learned: 1 })
+  })
+
   it('restores card state from IndexedDB after reopening the database', async () => {
     const { cardKey } = await answer()
     const before = await get<Record<string, unknown>>(db, 'cards', cardKey)

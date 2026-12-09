@@ -14,6 +14,10 @@ export interface CatalogPack {
   count: number
   /** Part 数；旧包无 parts 时为 undefined（页面按"无 Part"处理） */
   partCount?: number
+  /** 商店阶段/分类/简介（D-100，来自 pack-taxonomy；旧目录可能没有） */
+  stage?: string
+  category?: string
+  intro?: string
   /** 下载基址，如 /content/packs/ket-core-parts/2026.12.7.1 */
   baseUrl: string
   rawBytes: number
@@ -42,6 +46,10 @@ export interface AvailablePack {
   version: string
   count: number
   partCount?: number
+  /** 商店阶段/分类/简介（D-100）；本地独有包可能没有 */
+  stage?: string
+  category?: string
+  intro?: string
   baseUrl: string
   rawBytes: number
   state: AvailablePackState
@@ -120,6 +128,9 @@ export async function listAvailablePacks(
       version: pack.version,
       count: pack.count,
       ...(pack.partCount === undefined ? {} : { partCount: pack.partCount }),
+      ...(typeof pack.stage === 'string' && pack.stage ? { stage: pack.stage } : {}),
+      ...(typeof pack.category === 'string' && pack.category ? { category: pack.category } : {}),
+      ...(typeof pack.intro === 'string' && pack.intro ? { intro: pack.intro } : {}),
       baseUrl: pack.baseUrl,
       rawBytes: pack.rawBytes,
       state,

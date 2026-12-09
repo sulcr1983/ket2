@@ -17,6 +17,7 @@ import { useRoute, useRouter } from 'vue-router'
 import { useApp } from '@/ui/composables/useApp'
 import { useBackNav } from '@/ui/composables/useBackNav'
 import SheetShell from '@/ui/components/SheetShell.vue'
+import { partTheme } from '@/ui/composables/partTheme'
 import { getPackDetail, setCurrentPack, type PackDetailView } from '@/services/content/catalog'
 import { listAvailablePacks, type AvailablePack } from '@/services/content/catalog-source'
 import { downloadPack } from '@/services/content/download'
@@ -37,8 +38,29 @@ const busy = ref(false)
 const confirmUninstall = ref(false)
 const pendingUpdate = ref(false)
 const packMessage = ref('')
+/** 未安装包的安装状态（FE-010） */
+const installing = ref(false)
+const installPct = ref(0)
+const installError = ref('')
+let installController: AbortController | null = null
 
 const isCurrent = computed(() => packId.value === app.currentPackId.value)
+const isAvailable = computed(
+  () => !detail.value && available.value?.state === 'available',
+)
+
+const availableSizeLine = computed(() => {
+  const a = available.value
+  if (!a) return ''
+  const size =
+    a.rawBytes <= 0
+      ? ''
+      : a.rawBytes >= 1048576
+        ? ` · ${(a.rawBytes / 1048576).toFixed(1)} MB`
+        : ` · ${Math.max(1, Math.round(a.rawBytes / 1024))} KB`
+  const parts = a.partCount ? ` · ${a.partCount} 个 Part` : ''
+  return `${a.count} 词${parts}${size}`
+})
 
 const overallPct = computed(() => {
   const r = detail.value?.overall.ratio
@@ -60,9 +82,12 @@ async function load() {
     const db = app.db.value
     if (!db) return
     detail.value = await getPackDetail(db, packId.value)
-    if (!detail.value) error.value = '这个内容包不在本机，可能已被卸载。'
     const list = await listAvailablePacks(db)
     available.value = list.find((pack) => pack.packId === packId.value)
+    // 未安装包也有详情：从在线目录取元信息；只有目录里也没有时才报错。
+    if (!detail.value && !available.value) {
+      error.value = '这个内容包不在本机，目录里也没有找到。'
+    }
     pendingUpdate.value = Boolean(
       await get(db, 'backups', `pendingUpdate:${packId.value}`),
     )
@@ -153,6 +178,57 @@ async function deferUpdate(): Promise<void> {
   packMessage.value = '已稍后处理更新'
 }
 
+/** 未安装包从详情直接安装：进度可见，失败可重试。 */
+async function installFromDetail(): Promise<void> {
+  const db = app.db.value
+  const target = available.value
+  if (!db || !target || installing.value) return
+  installing.value = true
+  installPct.value = 0
+  installError.value = ''
+  packMessage.value = ''
+  installController = new AbortController()
+  try {
+    const result = await downloadPack(db, {
+      packId: target.packId,
+      version: target.version,
+      baseUrl: target.baseUrl,
+      signal: installController.signal,
+      onProgress: (p) => {
+        if (typeof p.total === 'number' && p.total > 0) {
+          installPct.value = Math.min(99, Math.round((p.received / p.total) * 100))
+        }
+      },
+    })
+    if (result.reason === 'cellular-confirmation') {
+      installError.value = '当前不在 Wi-Fi，确认后可用流量下载'
+    } else if (result.reason === 'insufficient-space') {
+      const need = result.requiredBytes ? `${(result.requiredBytes / 1048576).toFixed(1)} MB` : '未知'
+      const free = result.freeBytes ? `${(result.freeBytes / 1048576).toFixed(1)} MB` : '未知'
+      installError.value = `空间不足：需要 ${need}，可用 ${free}`
+    } else {
+      installPct.value = 100
+      await load()
+      await app.reloadCurrent()
+      packMessage.value = `已安装「${target.name}」`
+    }
+  } catch (e) {
+    if (e instanceof Error && e.name === 'AbortError') {
+      installError.value = '已取消安装，没有写入任何内容。'
+    } else {
+      installError.value = e instanceof Error ? e.message : String(e)
+    }
+  } finally {
+    installing.value = false
+    installController = null
+  }
+}
+
+/** 取消下载：中止 fetch，已下载字节不写库，不产生半装。 */
+function cancelInstall(): void {
+  installController?.abort()
+}
+
 async function doUninstall() {
   const db = app.db.value
   if (!db || busy.value) return
@@ -189,17 +265,6 @@ function openPart(partId: string) {
 function back(): void {
   // 有应用内历史就回真实来路（从商店、我的或结果页进来都能正确返回）
   backNav.back({ name: 'packs' })
-}
-
-/** Part 主题：服务给的是内部标识（如 ket-core），转成用户能看的中文 */
-function partTheme(p: { theme?: string }): string {
-  const t = p.theme
-  if (!t) return '核心词'
-  if (t.includes('core')) return '核心词'
-  if (t.includes('phrase')) return '短语'
-  if (t.includes('academic')) return '学术词'
-  if (t.includes('topic')) return '主题词'
-  return '词汇'
 }
 
 onMounted(load)
@@ -246,11 +311,15 @@ onMounted(load)
           <img class="ill--packcover" src="/assets/generated/pack@2x.webp" alt="" />
           <span class="grow">
             <span class="card__title">{{ detail.pack.name ?? packId }}</span>
-            <span class="row">
+            <span class="row row--wrap">
               <span class="chip">v{{ detail.pack.version }}</span>
               <span class="chip chip--mint">{{ isCurrent ? '正在使用' : '已安装' }}</span>
+              <span v-if="available?.stage" class="chip chip--outline">
+                {{ available.stage }} · {{ available.category }}
+              </span>
             </span>
             <span class="pack__desc">{{ sizeLine }}</span>
+            <span v-if="available?.intro" class="pack__intro">{{ available.intro }}</span>
           </span>
         </section>
 
@@ -290,7 +359,7 @@ onMounted(load)
           >
             <span class="grow">
               <b>{{ p.name }}</b>
-              <span class="part__theme">{{ partTheme(p) }}</span>
+              <span class="part__theme">{{ partTheme(p.theme) }}</span>
             </span>
             <span class="stack stack--sm part__right">
               <span class="chip" :class="p.done || p.seen > 0 ? 'chip--mint' : ''">
@@ -396,6 +465,59 @@ onMounted(load)
             </button>
           </div>
         </SheetShell>
+      </div>
+    </div>
+
+    <!-- 未安装：从在线目录展示元信息并允许直接安装（FE-010） -->
+    <div v-else-if="isAvailable && available" class="content content--split">
+      <div class="col-a">
+        <section class="card card--row">
+          <img class="ill--packcover" src="/assets/generated/pack@2x.webp" alt="" />
+          <span class="grow">
+            <span class="card__title">{{ available.name }}</span>
+            <span class="row row--wrap">
+              <span class="chip">v{{ available.version }}</span>
+              <span class="chip chip--outline">未安装</span>
+              <span v-if="available.stage" class="chip chip--outline">
+                {{ available.stage }} · {{ available.category }}
+              </span>
+            </span>
+            <span class="pack__desc">{{ availableSizeLine }}</span>
+            <span v-if="available.intro" class="pack__intro">{{ available.intro }}</span>
+          </span>
+        </section>
+
+        <section class="card">
+          <span class="card__title">安装后</span>
+          <p class="meta">下载一次后离线也能学；安装只增加词库文件，不会清空已有学习记录。</p>
+        </section>
+      </div>
+
+      <div class="col-b">
+        <section class="card stack stack--sm">
+          <span class="card__title">安装这个词库</span>
+          <p class="meta">{{ availableSizeLine }}。安装后可查看 Part 并开始学习。</p>
+          <div class="progress">
+            <div class="progress__fill" :style="{ '--p': installPct + '%' }" />
+          </div>
+          <p v-if="installError" class="banner banner--error" role="alert">{{ installError }}</p>
+          <button
+            v-if="installing"
+            class="btn btn--secondary btn--block"
+            type="button"
+            @click="cancelInstall"
+          >
+            取消安装（{{ installPct }}%）
+          </button>
+          <button
+            v-else
+            class="btn btn--primary btn--block"
+            type="button"
+            @click="installFromDetail"
+          >
+            安装
+          </button>
+        </section>
       </div>
     </div>
   </section>

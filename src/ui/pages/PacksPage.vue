@@ -35,7 +35,27 @@ const busyId = ref('')
 const notice = ref('')
 const pendingPackId = ref('')
 
+const STAGE_OPTIONS = ['全部', '小学', '初中', '高中', '大学', '出国', '剑桥', '成人', '基础']
+const CATEGORY_OPTIONS = ['全部', '教材同步', '考试备考', '高频词', '综合词汇']
+const stageFilter = ref('全部')
+const categoryFilter = ref('全部')
+
 const currentId = computed(() => app.currentPackId.value)
+const currentProgress = computed(() => {
+  const detail = app.packDetail.value
+  return detail ? Math.round(detail.overall.ratio * 100) : null
+})
+
+/** 通用封面只有两张：按 packId 稳定分配，避免 83 个包视觉上完全一样。 */
+const PACK_COVERS = [
+  '/assets/generated/pack-a@2x.webp',
+  '/assets/generated/pack-b@2x.webp',
+]
+function coverFor(packId: string): string {
+  let sum = 0
+  for (const ch of packId) sum += ch.charCodeAt(0)
+  return PACK_COVERS[sum % PACK_COVERS.length]
+}
 
 const TABS = [
   ['all', '全部'],
@@ -52,9 +72,17 @@ const SORTS = [
 const filtered = computed(() => {
   const kw = keyword.value.trim().toLowerCase()
   let rows = packs.value
+  if (stageFilter.value !== '全部') rows = rows.filter((p) => p.stage === stageFilter.value)
+  if (categoryFilter.value !== '全部') {
+    rows = rows.filter((p) => p.category === categoryFilter.value)
+  }
   if (tab.value === 'installed') rows = rows.filter((p) => p.state !== 'available')
   else if (tab.value === 'available') rows = rows.filter((p) => p.state === 'available')
-  if (kw) rows = rows.filter((p) => p.name.toLowerCase().includes(kw))
+  if (kw) {
+    rows = rows.filter(
+      (p) => p.name.toLowerCase().includes(kw) || (p.intro ?? '').toLowerCase().includes(kw),
+    )
+  }
 
   const out = [...rows]
   if (sort.value === 'name') out.sort((a, b) => a.name.localeCompare(b.name, 'zh-Hans-CN'))
@@ -75,6 +103,21 @@ const totalLine = computed(() => {
   const n = filtered.value.length
   return n === packs.value.length ? `共 ${n} 个词库` : `筛选出 ${n} 个 / 共 ${packs.value.length} 个词库`
 })
+
+const hasFilters = computed(
+  () =>
+    Boolean(keyword.value.trim()) ||
+    stageFilter.value !== '全部' ||
+    categoryFilter.value !== '全部' ||
+    tab.value !== 'all',
+)
+
+function clearFilters(): void {
+  keyword.value = ''
+  stageFilter.value = '全部'
+  categoryFilter.value = '全部'
+  tab.value = 'all'
+}
 
 function stateChips(p: AvailablePack): Array<{ text: string; tone: string }> {
   const chips: Array<{ text: string; tone: string }> = []
@@ -261,6 +304,32 @@ onMounted(load)
           </button>
         </div>
 
+        <!-- 阶段 / 分类（D-100；数据来自 pack-taxonomy，不在前端猜） -->
+        <div class="row row--wrap row--scroll" role="group" aria-label="学习阶段">
+          <button
+            v-for="s in STAGE_OPTIONS"
+            :key="s"
+            type="button"
+            class="chip chip--outline"
+            :class="{ 'is-on': stageFilter === s }"
+            @click="stageFilter = s"
+          >
+            {{ s }}
+          </button>
+        </div>
+        <div class="row row--wrap" role="group" aria-label="词库分类">
+          <button
+            v-for="c in CATEGORY_OPTIONS"
+            :key="c"
+            type="button"
+            class="chip chip--outline"
+            :class="{ 'is-on': categoryFilter === c }"
+            @click="categoryFilter = c"
+          >
+            {{ c }}
+          </button>
+        </div>
+
         <!-- 排序（原型 chip--outline） -->
         <div class="row" role="group" aria-label="排序">
           <button
@@ -293,16 +362,16 @@ onMounted(load)
 
         <div v-else-if="!filtered.length" class="empty">
           <img class="empty__art" src="/assets/generated/emptyshelf-96@2x.webp" alt="" />
-          <p class="empty__title">{{ keyword ? '没有匹配的词库' : '这里还没有词库' }}</p>
+          <p class="empty__title">{{ hasFilters ? '没有匹配的词库' : '这里还没有词库' }}</p>
           <p class="meta">
-            {{ keyword ? '换个关键词试试。' : '词库目录暂时读不到，稍后重试。' }}
+            {{ hasFilters ? '换个阶段、分类或关键词试试。' : '词库目录暂时读不到，稍后重试。' }}
           </p>
           <button
             class="btn btn--primary"
             type="button"
-            @click="keyword ? (keyword = '') : load()"
+            @click="hasFilters ? clearFilters() : load()"
           >
-            {{ keyword ? '清空搜索' : '重试' }}
+            {{ hasFilters ? '清空筛选' : '重试' }}
           </button>
         </div>
 
@@ -313,10 +382,11 @@ onMounted(load)
             </p>
             <div v-for="p in installedRows" :key="p.packId" class="card">
               <button class="row" type="button" @click="openPack(p)">
-                <img class="pack__cover" src="/assets/generated/pack-64@2x.webp" alt="" />
+                <img class="pack__cover" :src="coverFor(p.packId)" alt="" />
                 <span class="grow">
                   <span class="pack__name">{{ p.name }}</span>
                   <span class="pack__desc">{{ descLine(p) }}</span>
+                  <span v-if="p.intro" class="pack__intro">{{ p.intro }}</span>
                   <span class="row">
                     <span
                       v-for="c in stateChips(p)"
@@ -326,6 +396,15 @@ onMounted(load)
                     >
                       {{ c.text }}
                     </span>
+                    <span v-if="p.stage" class="chip chip--outline">
+                      {{ p.stage }} · {{ p.category }}
+                    </span>
+                  </span>
+                  <span v-if="p.packId === currentId && currentProgress !== null" class="stack stack--sm">
+                    <span class="progress">
+                      <span class="progress__fill" :style="{ '--p': currentProgress + '%' }" />
+                    </span>
+                    <span class="meta">整体进度 {{ currentProgress }}%</span>
                   </span>
                 </span>
               </button>
@@ -368,10 +447,11 @@ onMounted(load)
             </p>
             <div v-for="p in shownAvailable" :key="p.packId" class="card">
               <button class="row" type="button" @click="openPack(p)">
-                <img class="pack__cover" src="/assets/generated/pack-64@2x.webp" alt="" />
+                <img class="pack__cover" :src="coverFor(p.packId)" alt="" />
                 <span class="grow">
                   <span class="pack__name">{{ p.name }}</span>
                   <span class="pack__desc">{{ descLine(p) }}</span>
+                  <span v-if="p.intro" class="pack__intro">{{ p.intro }}</span>
                 </span>
               </button>
               <div class="row row--between">
@@ -383,6 +463,9 @@ onMounted(load)
                     :class="`chip--${c.tone}`"
                   >
                     {{ c.text }}
+                  </span>
+                  <span v-if="p.stage" class="chip chip--outline">
+                    {{ p.stage }} · {{ p.category }}
                   </span>
                 </span>
                 <button

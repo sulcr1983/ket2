@@ -638,6 +638,20 @@
 - **影响**：`src/services/backup.ts`、`src/services/backup.test.ts`、`TASKS.md` T-108；不改变备份格式、产品范围与架构。
 - **关联**：D-098、T-108。
 
+#### D-100　词库商店阶段/分类/简介数据契约（catalog schema v2）
+- **状态**：已生效（2026-12-09 用户授权按推荐执行）
+- **来源**：前端审计 FE-012；`docs/spec/12` §4.3 要求阶段/分类/简介，但 `pack.json` 与 `pack-catalog.json` 没有这些字段。核对 `content/source/packs-v1/catalog.json` 已有 `desc` 简介；83 个已发布包的阶段/分类需要人工维护，不能从包名在运行时猜。D-098 调研候选 `zod@4.6.7`（MIT，registry 2026-12-09 可查）：能校验 schema，但本次是构建期静态映射、规则很小，按 D-098 C 级自研并复用 D-099 的结论，不引入依赖。
+- **决策内容**：
+  1. **单一数据源**：新增 `content/source/pack-taxonomy.json`，显式列出 83 个已发布包的 `stage` / `category` / `intro`。简介优先取 V1 目录 `desc`；缺失的两个讲义包与 `ket-core-parts` 用明确人工文案，不根据包名猜。
+  2. **受控值**：`stage` 只允许「小学 / 初中 / 高中 / 大学 / 出国 / 剑桥 / 成人 / 基础」；`category` 只允许「教材同步 / 考试备考 / 高频词 / 综合词汇」。新增值必须先改本决策与构建器白名单。
+  3. **catalog schemaVersion 2**：`pack-catalog.json` 增加可选 `stage` / `category` / `intro`；`pack.json` 不改（内容版本不可变，D-050），商店/详情通过 catalog 元信息合并展示。
+  4. **缺映射处理**：构建器校验受控值；某包缺映射时不丢包、不伪造，catalog 省略字段并在报告 `missingMeta` 列出，页面显示“未分类”。
+  5. **UI 口径**：商店提供阶段/分类筛选、简介、阶段 chip、当前包整体进度；内容包详情（已安装/未安装）显示阶段/分类/简介；筛选每次进入恢复默认（spec 12 §4.3）。
+  6. **不引入依赖**：`zod`/`valibot` 均不加入；构建期用显式白名单校验，避免为 83 行静态数据增加构建面。
+- **理由**：满足 spec 12 §4.3 的商店信息架构，同时保持内容版本不可变、分类可审计、页面零猜测。
+- **影响**：`content/source/pack-taxonomy.json`（新增）、`content/scripts/build-pack-catalog.mjs`、`public/content/pack-catalog.json`（生成物）、`src/services/content/catalog-source.ts` + 测试、`src/ui/pages/PacksPage.vue`、`PackPage.vue`、`components.css`、`docs/spec/12` §4.3 注记、`TASKS.md` T-112。
+- **关联**：D-050、D-080、D-098、D-099；FE-012/FE-013。
+
 ---
 
 ## 3. 变更协议

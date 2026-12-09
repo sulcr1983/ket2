@@ -1,4 +1,5 @@
 import { FSRS_VERSION, grade, type StoredCard } from '@/core/fsrs'
+import { localDayKey } from '@/kernel/day'
 import { idbRequest, txDone } from '@/platform/idb'
 
 export interface SubmitAnswerInput {
@@ -41,6 +42,16 @@ export async function submitFirstAnswer(
   const now = input.now ?? Date.now()
   const cardKey = `w:${input.packId}:${input.eid}`
   const mode = input.mode ?? 'new'
+  /**
+   * 额度键必须由服务层兜底派生。
+   *
+   * 之前只有测试显式传 `wordDayKey`，UI 从未传，导致 `wordDay` 永不 +1：
+   * 首页/背单词永远显示满额，CTA 不会切到“去复习”，每日上限形同虚设。
+   * 保留显式入参以兼容测试/导入场景；未传时按“包 + 本地自然日”派生。
+   */
+  const wordDayKey =
+    input.wordDayKey ??
+    (mode === 'new' ? `wordDay:${input.packId}:${localDayKey(new Date(now))}` : undefined)
   const tx = db.transaction(['cards', 'reviews', 'meta', 'packs', 'entries'], 'readwrite')
   const done = txDone(tx)
   const cards = tx.objectStore('cards')
@@ -119,8 +130,8 @@ export async function submitFirstAnswer(
     await idbRequest(cards.put(card))
     await idbRequest(reviews.add(review))
 
-    if (!prev && input.wordDayKey) {
-      const key = input.wordDayKey
+    if (!prev && wordDayKey) {
+      const key = wordDayKey
       const day = (await idbRequest(meta.get(key))) as { learned?: number } | undefined
       await idbRequest(meta.put({ k: key, learned: Number(day?.learned ?? 0) + 1, updatedAt: now }))
     }

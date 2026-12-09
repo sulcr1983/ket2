@@ -91,7 +91,7 @@ function backToPack(): void {
 
 <template>
   <section class="screen">
-    <div class="hero hero--plain">
+    <div class="hero hero--img hero--reward">
       <div class="topbar">
         <button class="iconbtn" type="button" aria-label="返回" @click="backToPack">
           <UIcon name="i-ph-caret-right" class="rotate-180" />

@@ -10,12 +10,26 @@ export interface LibraryOptions {
   bucket?: MasteryBucket
 }
 
+export interface VocabularySense {
+  pos?: string
+  zh?: string
+  kid?: string
+  ex?: { en?: string; zh?: string }
+}
+
 export interface VocabularyItem {
+  packId: string
   eid: string
   w: string
   ph?: string
   zh: string
   defEn?: string[]
+  /** 教学层补充字段（spec 05 §1.2；有则展示，不伪造） */
+  kidZh?: string
+  kidColl?: string
+  kidScene?: string
+  kidEx?: { en?: string; zh?: string }
+  senses?: VocabularySense[]
   bucket: MasteryBucket
   wrong: boolean
   wrongCount: number
@@ -36,7 +50,11 @@ interface EntryRecord {
   w?: string
   ph?: string
   zh?: string
-  senses?: Array<{ zh?: string }>
+  kidZh?: string
+  kidColl?: string
+  kidScene?: string
+  kidEx?: { en?: string; zh?: string }
+  senses?: VocabularySense[]
   defEn?: string[]
 }
 
@@ -84,11 +102,17 @@ export async function listVocabulary(
     const entry = await get<EntryRecord>(db, 'entries', candidate.eid)
     if (!entry?.w) continue
     items.push({
+      packId,
       eid: candidate.eid,
       w: entry.w,
       ph: entry.ph,
       zh: entry.zh ?? entry.senses?.[0]?.zh ?? '',
       defEn: entry.defEn,
+      kidZh: entry.kidZh,
+      kidColl: entry.kidColl,
+      kidScene: entry.kidScene,
+      kidEx: entry.kidEx,
+      senses: entry.senses,
       bucket: masteryBucket(candidate.card, options),
       wrong: candidate.card?.wrong === true,
       wrongCount: Number(candidate.card?.wrongCount ?? 0),

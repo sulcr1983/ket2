@@ -13,6 +13,7 @@
 import { computed, onMounted, ref } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { useApp } from '@/ui/composables/useApp'
+import { partTheme } from '@/ui/composables/partTheme'
 import { getPackDetail, type PackDetailView } from '@/services/content/catalog'
 
 const route = useRoute()
@@ -25,6 +26,16 @@ const error = ref('')
 const detail = ref<PackDetailView>()
 
 const packName = computed(() => detail.value?.pack.name ?? '')
+
+/** 默认高亮：优先进行中的 Part，否则第一个未完成 Part（spec 12 §4.5） */
+const currentPartId = computed(() => {
+  const parts = detail.value?.parts ?? []
+  return (
+    parts.find((p) => !p.done && p.seen > 0)?.partId ??
+    parts.find((p) => !p.done)?.partId ??
+    undefined
+  )
+})
 
 async function load() {
   loading.value = true
@@ -56,17 +67,6 @@ function openPart(partId: string) {
 
 function back(): void {
   router.push({ name: 'pack', params: { packId: packId.value } })
-}
-
-/** Part 主题：服务给的是内部标识（如 ket-core），转成用户能看的中文 */
-function partTheme(p: { theme?: string }): string {
-  const t = p.theme
-  if (!t) return '核心词'
-  if (t.includes('core')) return '核心词'
-  if (t.includes('phrase')) return '短语'
-  if (t.includes('academic')) return '学术词'
-  if (t.includes('topic')) return '主题词'
-  return '词汇'
 }
 
 onMounted(load)
@@ -112,13 +112,13 @@ onMounted(load)
             v-for="p in detail.parts"
             :key="p.partId"
             class="card card--row"
-            :class="{ 'card--current': !p.done && p.seen > 0 }"
+            :class="{ 'card--current': p.partId === currentPartId }"
             type="button"
             @click="openPart(p.partId)"
           >
             <span class="grow">
               <b>{{ p.name }}</b>
-              <span class="part__theme">{{ partTheme(p) }}</span>
+              <span class="part__theme">{{ partTheme(p.theme) }}</span>
             </span>
             <span class="stack stack--sm part__right">
               <span v-if="p.done" class="chip chip--mint">已完成 · 可重学</span>

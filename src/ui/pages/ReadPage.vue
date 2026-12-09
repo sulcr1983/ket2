@@ -210,12 +210,12 @@ const statusText = computed(() => {
   return ''
 })
 
-const starText = computed(() => {
+const starCount = computed(() => {
   const s = score.value
-  if (s === null) return ''
-  if (s >= 85) return '★★★'
-  if (s >= 70) return '★★☆'
-  return '★☆☆'
+  if (s === null) return 0
+  if (s >= 85) return 3
+  if (s >= 70) return 2
+  return 1
 })
 
 /** 波形 8 根柱子：静态高度（动效克制，不做持续动画） */
@@ -273,8 +273,9 @@ onBeforeUnmount(() => {
     @exit="exit"
     @primary="goNext"
   >
-    <div v-if="session.loading.value" class="empty">
-      <p class="empty__title">正在准备…</p>
+    <div v-if="session.loading.value" class="stack" role="status" aria-live="polite" aria-busy="true">
+      <div v-for="i in 3" :key="i" class="skeleton" />
+      <p class="meta">正在准备…</p>
     </div>
 
     <div v-else-if="session.error.value" class="empty">
@@ -331,7 +332,9 @@ onBeforeUnmount(() => {
           <b>本次评分</b>
           <span class="chip chip--mint">{{ score }} 分</span>
         </div>
-        <p class="muted">{{ starText }}</p>
+        <span class="stars" :aria-label="`${starCount} 星`">
+          <UIcon v-for="n in 3" :key="n" :name="n <= starCount ? 'i-ph-star-fill' : 'i-ph-star'" />
+        </span>
       </div>
 
       <!-- 未评分（原型 speakUnscored，中性色不用错误色） -->

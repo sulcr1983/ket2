@@ -15,6 +15,8 @@
 import { computed, onMounted, ref } from 'vue'
 import { useRouter } from 'vue-router'
 import { useApp } from '@/ui/composables/useApp'
+import SheetShell from '@/ui/components/SheetShell.vue'
+import { resetLearningSession } from '@/ui/composables/useLearningSession'
 import { buildReviewSessionPlan, remainingNewQuota } from '@/services/learning/queue'
 import { evaluateResume, type ResumeEvaluation } from '@/services/learning/resume'
 import { getGateConfig, getLearningSettings } from '@/services/settings'
@@ -31,6 +33,9 @@ const remaining = ref<number | null>(null)
 const resume = ref<ResumeEvaluation>()
 /** 复习到期数：没有专门接口时留空（原型文案为「还有 N 个到期」） */
 const reviewDue = ref<number | null>(null)
+/** 有可续练会话时，开始学习先询问“继续/重新开始”（PRODUCT §3.4） */
+const resumePrompt = ref(false)
+const pendingAction = ref<'new' | 'review'>('new')
 
 /** 本次关卡（D-096）：识别固定开启，其余可关；只影响本次会话，不改全局设置。 */
 const GATES: Array<{ id: LearningGate; label: string; fixed?: boolean }> = [
@@ -68,6 +73,19 @@ const overallPct = computed(() => {
   return typeof r === 'number' ? Math.round(r * 100) : 0
 })
 
+/** 主卡优先显示当前 Part 进度（spec 12 §4.2）；无 Part 时回退整包进度。 */
+const currentPart = computed(() => {
+  const parts = packDetail.value?.parts ?? []
+  return (
+    parts.find((p) => !p.done && p.seen > 0) ??
+    parts.find((p) => !p.done) ??
+    parts[0]
+  )
+})
+const currentPartPct = computed(() =>
+  currentPart.value ? Math.round(currentPart.value.ratio * 100) : overallPct.value,
+)
+
 const quotaText = computed(() => {
   if (remaining.value === null) return '额度未知'
   if (remaining.value <= 0) return '今日新词已完成'
@@ -94,7 +112,22 @@ const primaryAction = computed(() =>
 const primaryLabel = computed(() => wordsPrimaryLabel(primaryAction.value))
 
 function startPrimary(): void {
-  if (primaryAction.value === 'review') startReview()
+  const action = primaryAction.value === 'review' ? 'review' : 'new'
+  if (resume.value?.status === 'ok') {
+    pendingAction.value = action
+    resumePrompt.value = true
+    return
+  }
+  if (action === 'review') startReview()
+  else startNew()
+}
+
+/** 用户选择“重新开始”：丢弃旧会话，再按原意图开新会话。 */
+function restartLearning(): void {
+  resetLearningSession()
+  resume.value = undefined
+  resumePrompt.value = false
+  if (pendingAction.value === 'review') startReview()
   else startNew()
 }
 
@@ -150,6 +183,7 @@ function startReview() {
 }
 
 function continueLast() {
+  resumePrompt.value = false
   const rec = resume.value?.session
   const packId = rec?.packId ?? current.value?.packId
   if (!packId) return
@@ -188,7 +222,9 @@ onMounted(load)
       <div class="hero__body">
         <div class="hero__text">
           <h1 class="hero__headline">{{ headline }}</h1>
-          <p class="hero__meta">{{ metaLine }} · 已完成 {{ overallPct }}%</p>
+          <p class="hero__meta">
+            {{ metaLine }} · {{ currentPart ? `${currentPart.name} ${currentPartPct}%` : `已完成 ${overallPct}%` }}
+          </p>
         </div>
       </div>
     </div>
@@ -236,10 +272,11 @@ onMounted(load)
             >多 Part</span>
           </div>
           <div class="progress">
-            <div class="progress__fill" :style="{ '--p': overallPct + '%' }" />
+            <div class="progress__fill" :style="{ '--p': currentPartPct + '%' }" />
           </div>
           <p class="meta">
             {{ quotaText }}
+            <template v-if="currentPart">· {{ currentPart.name }}进度 {{ currentPartPct }}%</template>
             <span class="sr-only">额度是每天最多学几个新词，可以在背词设置里改。</span>
           </p>
           <p class="meta">本次关卡</p>
@@ -315,5 +352,21 @@ onMounted(load)
         </div>
       </div>
     </div>
+
+    <!-- 续练询问（PRODUCT §3.4）：继续上次，或明确丢掉旧会话重新开始 -->
+    <SheetShell v-model:open="resumePrompt" title="继续上次学习">
+      <span class="card__title">继续上次的学习？</span>
+      <p class="meta">
+        上次还有没学完的词。继续会回到原来的位置；重新开始会丢弃这轮的续练点，从第一个词重来。
+      </p>
+      <div class="row">
+        <button class="btn btn--primary btn--sm grow" type="button" @click="continueLast">
+          继续上次
+        </button>
+        <button class="btn btn--secondary btn--sm" type="button" @click="restartLearning">
+          重新开始
+        </button>
+      </div>
+    </SheetShell>
   </section>
 </template>

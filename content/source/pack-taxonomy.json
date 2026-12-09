@@ -1,0 +1,437 @@
+{
+  "schemaVersion": 1,
+  "source": "人工维护；简介优先取 content/source/packs-v1/catalog.json 的 desc，缺失时用明确人工文案",
+  "stages": [
+    "小学",
+    "初中",
+    "高中",
+    "大学",
+    "出国",
+    "剑桥",
+    "成人",
+    "基础"
+  ],
+  "categories": [
+    "教材同步",
+    "考试备考",
+    "高频词",
+    "综合词汇"
+  ],
+  "packs": {
+    "bec-2": {
+      "stage": "成人",
+      "category": "考试备考",
+      "intro": "剑桥商务英语（BEC）词汇：商务英语词汇"
+    },
+    "bec-3": {
+      "stage": "成人",
+      "category": "考试备考",
+      "intro": "剑桥商务英语（BEC）词汇：新东方BEC词汇"
+    },
+    "beishigaozhong-1": {
+      "stage": "高中",
+      "category": "教材同步",
+      "intro": "北师大版高中英语教材同步词表：北师大版高中必修一"
+    },
+    "beishigaozhong-10": {
+      "stage": "高中",
+      "category": "教材同步",
+      "intro": "北师大版高中英语教材同步词表：北师大版高中选修十"
+    },
+    "beishigaozhong-11": {
+      "stage": "高中",
+      "category": "教材同步",
+      "intro": "北师大版高中英语教材同步词表：北师大版高中选修十一"
+    },
+    "beishigaozhong-2": {
+      "stage": "高中",
+      "category": "教材同步",
+      "intro": "北师大版高中英语教材同步词表：北师大版高中必修二"
+    },
+    "beishigaozhong-3": {
+      "stage": "高中",
+      "category": "教材同步",
+      "intro": "北师大版高中英语教材同步词表：北师大版高中必修三"
+    },
+    "beishigaozhong-4": {
+      "stage": "高中",
+      "category": "教材同步",
+      "intro": "北师大版高中英语教材同步词表：北师大版高中必修四"
+    },
+    "beishigaozhong-5": {
+      "stage": "高中",
+      "category": "教材同步",
+      "intro": "北师大版高中英语教材同步词表：北师大版高中必修五"
+    },
+    "beishigaozhong-6": {
+      "stage": "高中",
+      "category": "教材同步",
+      "intro": "北师大版高中英语教材同步词表：北师大版高中选修六"
+    },
+    "beishigaozhong-7": {
+      "stage": "高中",
+      "category": "教材同步",
+      "intro": "北师大版高中英语教材同步词表：北师大版高中选修七"
+    },
+    "beishigaozhong-8": {
+      "stage": "高中",
+      "category": "教材同步",
+      "intro": "北师大版高中英语教材同步词表：北师大版高中选修八"
+    },
+    "beishigaozhong-9": {
+      "stage": "高中",
+      "category": "教材同步",
+      "intro": "北师大版高中英语教材同步词表：北师大版高中选修九"
+    },
+    "cet4-1": {
+      "stage": "大学",
+      "category": "考试备考",
+      "intro": "大学英语四级词汇：四级真题核心词（正序版）"
+    },
+    "cet4-2": {
+      "stage": "大学",
+      "category": "考试备考",
+      "intro": "大学英语四级词汇：四级英语词汇（正序版）"
+    },
+    "cet4-3": {
+      "stage": "大学",
+      "category": "考试备考",
+      "intro": "大学英语四级词汇：新东方四级词汇"
+    },
+    "cet6-1": {
+      "stage": "大学",
+      "category": "考试备考",
+      "intro": "大学英语六级词汇：六级真题核心词（正序版）"
+    },
+    "cet6-2": {
+      "stage": "大学",
+      "category": "考试备考",
+      "intro": "大学英语六级词汇：六级英语词汇"
+    },
+    "cet6-3": {
+      "stage": "大学",
+      "category": "考试备考",
+      "intro": "大学英语六级词汇：新东方六级词汇"
+    },
+    "chuzhong-2": {
+      "stage": "初中",
+      "category": "综合词汇",
+      "intro": "初中英语词汇：初中英语词汇（正序版）"
+    },
+    "chuzhong-3": {
+      "stage": "初中",
+      "category": "综合词汇",
+      "intro": "初中英语词汇：新东方初中词汇"
+    },
+    "gaozhong-2": {
+      "stage": "高中",
+      "category": "综合词汇",
+      "intro": "高中英语词汇：高中英语词汇（正序版）"
+    },
+    "gaozhong-3": {
+      "stage": "高中",
+      "category": "综合词汇",
+      "intro": "高中英语词汇：新东方高中词汇"
+    },
+    "gmat-2": {
+      "stage": "出国",
+      "category": "考试备考",
+      "intro": "GMAT 考试词汇：GMAT词汇（正序版）"
+    },
+    "gmat-3": {
+      "stage": "出国",
+      "category": "考试备考",
+      "intro": "GMAT 考试词汇：新东方GMAT词汇"
+    },
+    "gre-2": {
+      "stage": "出国",
+      "category": "考试备考",
+      "intro": "GRE 考试词汇：GRE词汇"
+    },
+    "gre-3": {
+      "stage": "出国",
+      "category": "考试备考",
+      "intro": "GRE 考试词汇：新东方GRE词汇"
+    },
+    "ielts-2": {
+      "stage": "出国",
+      "category": "考试备考",
+      "intro": "雅思（IELTS）考试词汇：雅思词汇（正序版）"
+    },
+    "ielts-3": {
+      "stage": "出国",
+      "category": "考试备考",
+      "intro": "雅思（IELTS）考试词汇：新东方雅思词汇"
+    },
+    "kaoyan-1": {
+      "stage": "大学",
+      "category": "考试备考",
+      "intro": "考研英语词汇：考研必考词汇（正序版）"
+    },
+    "kaoyan-2": {
+      "stage": "大学",
+      "category": "考试备考",
+      "intro": "考研英语词汇：考研英语词汇"
+    },
+    "kaoyan-3": {
+      "stage": "大学",
+      "category": "考试备考",
+      "intro": "考研英语词汇：新东方考研词汇"
+    },
+    "ket-1500": {
+      "stage": "剑桥",
+      "category": "考试备考",
+      "intro": "剑桥 A2 Key 官方词表全量 1711 词，覆盖 KET 考试全部话题"
+    },
+    "ket-core": {
+      "stage": "剑桥",
+      "category": "考试备考",
+      "intro": "从 KET 官方词表抽出的 82 个高频核心词，适合冲刺速记"
+    },
+    "ket-core-parts": {
+      "stage": "剑桥",
+      "category": "考试备考",
+      "intro": "从 KET 官方词表抽出的 82 个高频核心词，按 Part 分段学习，适合冲刺速记。"
+    },
+    "ket-topic-all": {
+      "stage": "剑桥",
+      "category": "考试备考",
+      "intro": "剑桥官方 A2 词表按 6 大话题重排（衣服/家庭/饮食/居家/运动/旅行），一词可归多话题"
+    },
+    "level4-1": {
+      "stage": "大学",
+      "category": "考试备考",
+      "intro": "英语专业四级（TEM-4）词汇：专四真题高频词（正序版）"
+    },
+    "level4-2": {
+      "stage": "大学",
+      "category": "考试备考",
+      "intro": "英语专业四级（TEM-4）词汇：专四核心词汇（正序版）"
+    },
+    "level8-1": {
+      "stage": "大学",
+      "category": "考试备考",
+      "intro": "英语专业八级（TEM-8）词汇：专八真题高频词"
+    },
+    "level8-2": {
+      "stage": "大学",
+      "category": "考试备考",
+      "intro": "英语专业八级（TEM-8）词汇：专八核心词汇（正序版）"
+    },
+    "pep-chuzhong-7-1": {
+      "stage": "初中",
+      "category": "教材同步",
+      "intro": "人教版英语教材同步词表，按课本册次编排：人教版初中英语-七年级上册"
+    },
+    "pep-chuzhong-7-2": {
+      "stage": "初中",
+      "category": "教材同步",
+      "intro": "人教版英语教材同步词表，按课本册次编排：人教版初中英语-七年级下册"
+    },
+    "pep-chuzhong-8-1": {
+      "stage": "初中",
+      "category": "教材同步",
+      "intro": "人教版英语教材同步词表，按课本册次编排：人教版初中英语-八年级上册"
+    },
+    "pep-chuzhong-9-1": {
+      "stage": "初中",
+      "category": "教材同步",
+      "intro": "人教版英语教材同步词表，按课本册次编排：人教版初中英语-九年级全册"
+    },
+    "pep-gaozhong-1": {
+      "stage": "高中",
+      "category": "教材同步",
+      "intro": "人教版英语教材同步词表，按课本册次编排：人教版高中英语-必修1"
+    },
+    "pep-gaozhong-10": {
+      "stage": "高中",
+      "category": "教材同步",
+      "intro": "人教版英语教材同步词表，按课本册次编排：人教版高中英语-选修10"
+    },
+    "pep-gaozhong-11": {
+      "stage": "高中",
+      "category": "教材同步",
+      "intro": "人教版英语教材同步词表，按课本册次编排：人教版高中英语-选修11"
+    },
+    "pep-gaozhong-2": {
+      "stage": "高中",
+      "category": "教材同步",
+      "intro": "人教版英语教材同步词表，按课本册次编排：人教版高中英语-必修2"
+    },
+    "pep-gaozhong-3": {
+      "stage": "高中",
+      "category": "教材同步",
+      "intro": "人教版英语教材同步词表，按课本册次编排：人教版高中英语-必修3"
+    },
+    "pep-gaozhong-4": {
+      "stage": "高中",
+      "category": "教材同步",
+      "intro": "人教版英语教材同步词表，按课本册次编排：人教版高中英语-必修4"
+    },
+    "pep-gaozhong-5": {
+      "stage": "高中",
+      "category": "教材同步",
+      "intro": "人教版英语教材同步词表，按课本册次编排：人教版高中英语-必修5"
+    },
+    "pep-gaozhong-6": {
+      "stage": "高中",
+      "category": "教材同步",
+      "intro": "人教版英语教材同步词表，按课本册次编排：人教版高中英语-选修6"
+    },
+    "pep-gaozhong-7": {
+      "stage": "高中",
+      "category": "教材同步",
+      "intro": "人教版英语教材同步词表，按课本册次编排：人教版高中英语-选修7"
+    },
+    "pep-gaozhong-8": {
+      "stage": "高中",
+      "category": "教材同步",
+      "intro": "人教版英语教材同步词表，按课本册次编排：人教版高中英语-选修8"
+    },
+    "pep-gaozhong-9": {
+      "stage": "高中",
+      "category": "教材同步",
+      "intro": "人教版英语教材同步词表，按课本册次编排：人教版高中英语-选修9"
+    },
+    "pep-xiaoxue-3-1": {
+      "stage": "小学",
+      "category": "教材同步",
+      "intro": "人教版英语教材同步词表，按课本册次编排：人教版小学英语-三年级上册"
+    },
+    "pep-xiaoxue-3-2": {
+      "stage": "小学",
+      "category": "教材同步",
+      "intro": "人教版英语教材同步词表，按课本册次编排：人教版小学英语-三年级下册"
+    },
+    "pep-xiaoxue-4-1": {
+      "stage": "小学",
+      "category": "教材同步",
+      "intro": "人教版英语教材同步词表，按课本册次编排：人教版小学英语-四年级上册"
+    },
+    "pep-xiaoxue-4-2": {
+      "stage": "小学",
+      "category": "教材同步",
+      "intro": "人教版英语教材同步词表，按课本册次编排：人教版小学英语-四年级下册"
+    },
+    "pep-xiaoxue-5-1": {
+      "stage": "小学",
+      "category": "教材同步",
+      "intro": "人教版英语教材同步词表，按课本册次编排：人教版小学英语-五年级上册"
+    },
+    "pep-xiaoxue-5-2": {
+      "stage": "小学",
+      "category": "教材同步",
+      "intro": "人教版英语教材同步词表，按课本册次编排：人教版小学英语-五年级下册"
+    },
+    "pep-xiaoxue-6-1": {
+      "stage": "小学",
+      "category": "教材同步",
+      "intro": "人教版英语教材同步词表，按课本册次编排：人教版小学英语-六年级上册"
+    },
+    "pep-xiaoxue-6-2": {
+      "stage": "小学",
+      "category": "教材同步",
+      "intro": "人教版英语教材同步词表，按课本册次编排：人教版小学英语-六年级下册"
+    },
+    "pet-b1": {
+      "stage": "剑桥",
+      "category": "考试备考",
+      "intro": "剑桥 B1 Preliminary 官方词表 2851 词，KET 之后的下一级"
+    },
+    "px-ket-listen": {
+      "stage": "剑桥",
+      "category": "考试备考",
+      "intro": "培训机构 KET 听力讲义高频词，按 Test/Part 分组，适合听力专项突破。"
+    },
+    "px-ket-read": {
+      "stage": "剑桥",
+      "category": "考试备考",
+      "intro": "培训机构 KET 阅读讲义高频词，按 Test/Part 分组，适合阅读专项突破。"
+    },
+    "sat-2": {
+      "stage": "出国",
+      "category": "考试备考",
+      "intro": "SAT 考试词汇：SAT词汇"
+    },
+    "sat-3": {
+      "stage": "出国",
+      "category": "考试备考",
+      "intro": "SAT 考试词汇：新东方SAT词汇"
+    },
+    "sight-dolch": {
+      "stage": "小学",
+      "category": "高频词",
+      "intro": "Dolch 220 高频词 + 95 名词，美国小学低年级必认的「看词即读」词表"
+    },
+    "sight-fry": {
+      "stage": "小学",
+      "category": "高频词",
+      "intro": "Fry 十个百词表按官方词频序，覆盖小学到初中高频词"
+    },
+    "sight-preschool": {
+      "stage": "小学",
+      "category": "高频词",
+      "intro": "Dolch 前两级高频词，适合零基础幼儿认读"
+    },
+    "toefl-2": {
+      "stage": "出国",
+      "category": "考试备考",
+      "intro": "托福（TOEFL）考试词汇：TOEFL词汇"
+    },
+    "toefl-3": {
+      "stage": "出国",
+      "category": "考试备考",
+      "intro": "托福（TOEFL）考试词汇：新东方TOEFL词汇"
+    },
+    "vocab": {
+      "stage": "基础",
+      "category": "综合词汇",
+      "intro": "基础词汇，覆盖常用词汇，适合按自己的节奏补充词汇量。"
+    },
+    "waiyanshe-chuzhong-1": {
+      "stage": "初中",
+      "category": "教材同步",
+      "intro": "外研社（新标准）英语教材同步词表：外研社版初中英语-七年级上册"
+    },
+    "waiyanshe-chuzhong-2": {
+      "stage": "初中",
+      "category": "教材同步",
+      "intro": "外研社（新标准）英语教材同步词表：外研社版初中英语-七年级下册"
+    },
+    "waiyanshe-chuzhong-3": {
+      "stage": "初中",
+      "category": "教材同步",
+      "intro": "外研社（新标准）英语教材同步词表：外研社版初中英语-八年级上册"
+    },
+    "waiyanshe-chuzhong-4": {
+      "stage": "初中",
+      "category": "教材同步",
+      "intro": "外研社（新标准）英语教材同步词表：外研社版初中英语-八年级下册"
+    },
+    "waiyanshe-chuzhong-5": {
+      "stage": "初中",
+      "category": "教材同步",
+      "intro": "外研社（新标准）英语教材同步词表：外研社版初中英语-九年级上册"
+    },
+    "waiyanshe-chuzhong-6": {
+      "stage": "初中",
+      "category": "教材同步",
+      "intro": "外研社（新标准）英语教材同步词表：外研社版初中英语-九年级下册"
+    },
+    "yle-flyers": {
+      "stage": "小学",
+      "category": "考试备考",
+      "intro": "剑桥少儿英语三级（A2），难度接近 KET"
+    },
+    "yle-movers": {
+      "stage": "小学",
+      "category": "考试备考",
+      "intro": "剑桥少儿英语二级（A1），Starters 之后、Flyers 之前"
+    },
+    "yle-starters": {
+      "stage": "小学",
+      "category": "考试备考",
+      "intro": "剑桥少儿英语一级（Pre A1），适合小学低年级起步"
+    }
+  }
+}

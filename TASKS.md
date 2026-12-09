@@ -2,7 +2,7 @@
 
 > **地位**：MVP-1 的唯一执行任务板；不是产品/契约真源。任务范围、验收以 BLUEPRINT、PRODUCT、DECISIONS、docs/spec 为准。
 >
-> **当前**：2026-12-09；生产测试 **235/235**（58 文件，`npm run check` 实测）；**T-014～T-018、T-062～T-065 已完成，MVP-1 浏览器验收通过**（`tests/results/mvp1-acceptance-2026-12-08.json`）；**0.1.1 已发布**（deployment `8fac7c93`，`index-CzNz_KzM.js`，生产冒烟 9/9）；T-107 开源方案优先机制完成（D-098）；T-108～T-110 完成（备份校验/测试稳定性/调研前置）；T-106 自动化审计完成，真机项 BLOCKED（见 T-106 / `docs/spec/10` §10）。状态对齐依据 D-092。
+> **当前**：2026-12-09；生产测试 **240/240**（59 文件，`npm run check` 实测）；**T-014～T-018、T-062～T-065 已完成，MVP-1 浏览器验收通过**（`tests/results/mvp1-acceptance-2026-12-08.json`）；**0.1.1 已发布**（deployment `8fac7c93`，`index-CzNz_KzM.js`，生产冒烟 9/9）；T-107 开源方案优先机制完成（D-098）；T-108～T-110 完成（备份校验/测试稳定性/调研前置）；**T-111～T-113 前端差距修复三批已完成**（P0×3、hero/触控/续练/未安装详情、D-100 商店元数据、词汇/错题详情、下载取消/共享模块，`delivery/frontend-audit-20261209/`）；T-106 自动化审计完成，真机项 BLOCKED（见 T-106 / `docs/spec/10` §10）。状态对齐依据 D-092。
 
 ---
 
@@ -68,7 +68,7 @@
 
 | 状态 | 数量 | 任务 |
 |---|---:|---|
-| 已完成 | 69 | T-001～T-065（含 T-018、T-058～T-065）、T-107～T-110 |
+| 已完成 | 72 | T-001～T-065（含 T-018、T-058～T-065）、T-107～T-113 |
 | 待办 | 0 | — |
 | 阻塞 | 1 | T-106（真机待执行） |
 | 末位验收 | 0 | — |
@@ -78,7 +78,7 @@
 
 **时间盒**：D-064 目标 2026-12-20 全量 MVP-1（目标非承诺；未达只调日期不砍功能，改期需用户确认）。
 
-**状态口径**（D-092）：完成数与测试数以实测为准；`npm run check` 当前 **58 文件 / 235 项全过**。
+**状态口径**（D-092）：完成数与测试数以实测为准；`npm run check` 当前 **59 文件 / 240 项全过**。
 
 ---
 
@@ -569,6 +569,54 @@
   - 交付：T-101～T-105 均增加“开工前置：按 D-098 完成五项调研（候选/对比/推荐级别/复用边界/自研理由），附真实链接与可核对维护状态；无法联网核实标「未核实」”。
   - 验收：T-101～T-105 均有该前置；未改变任务范围与优先级。
   - 证据：`TASKS.md` §5 五个后置任务均已含该条；`npm run check:layout` 通过（2026-12-09）。
+
+---
+
+## 4.1 当前专项（2026-12-09）
+
+- [x] **T-111 前端差距修复第一批（P0 + 视觉硬伤）** — DONE 2026-12-09
+  - 依据：`delivery/frontend-audit-20261209/前端差距审计报告.md`、`前端修复路线图.md`；用户 2026-12-09 要求“查清楚和修复”。
+  - 交付物：
+    - [x] FE-003 每日新词额度落账（`answer.ts` 派生 `wordDayKey` + 单测）
+    - [x] FE-002 结果页首答口径（`AttemptFact.firstCorrect` + 单测）
+    - [x] FE-001 词卡手机端主词/音标裁切（`learn-col` 顶部对齐 + 三档回归）
+    - [x] FE-011 5 张 hero 插画接线（words/store/stats/settings/reward）
+    - [x] FE-021 主 CTA 52px / chip 与图标 ≥44px（含发音按钮）
+    - [x] FE-014 识别关保存失败可见错误 + 重试（含 answered 成功后标记）
+    - [x] FE-015 续练询问“继续/重开”（WordsPage Sheet）
+    - [x] FE-010 未安装内容包详情 + 安装进度（下载取消未做，转第二批）
+  - 验收：`npm run check` 58 文件 / 237 项全过；`NODE_OPTIONS= npm run build` 通过；Playwright 17 路由×3 档 0 溢出/0 console error/0 破图/0 HTTP≥400；结果先错后对显示 0% + 薄弱词；额度 15→14、耗尽后 CTA 切“去复习”；词卡主词三档可见；5 页 hero 加载；未安装包可安装。
+  - 证据：`delivery/frontend-audit-20261209/修复记录-第一批.md`；`screenshots/after-phase1/`（三档 + 关键交互态）；`git diff --stat` 14 文件 +378/−41。
+  - 未做（第二批）：商店 stage/category/intro 数据契约、下载取消/更新状态、词汇表/错题本详情、CSS 3,530 行/39 修复块收敛、组件抽取。
+
+- [x] **T-112 词库商店元数据契约与第二批页面补全** — DONE 2026-12-09
+  - 依据：D-100；`docs/spec/12` §4.3/§4.13/§4.14；审计 FE-012/FE-013/FE-022/FE-023/FE-024。
+  - 交付物：
+    - [x] `content/source/pack-taxonomy.json`：83 包 stage/category/intro，简介优先取 V1 `desc`
+    - [x] catalog schemaVersion 2 + 构建期白名单校验 + `missingMeta` 报告（83/83，0 缺失）
+    - [x] `CatalogPack`/`AvailablePack` 可选元信息 + catalog-source 测试
+    - [x] 商店阶段（9）/分类（5）筛选、简介、阶段 chip、当前包整体进度、空筛选清空
+    - [x] 内容包详情（已装/未装）显示阶段/分类/简介；chip 行可换行
+    - [x] 词汇表详情补义项/例句/搭配/场景/来源/FSRS/最近/下次复习；聚合层透出教学字段
+    - [x] 错题本详情 Sheet（当前释义/来源/错误次数/最近/状态/重刷）+ 跳过来源标签
+    - [x] 四关加载骨架、朗读星级改 Phosphor 图标
+  - 验收：`npm run check` 58 文件 / 238 项全过；`NODE_OPTIONS= npm run build` 通过；17 路由×3 档 0 溢出/0 破图/0 console；阶段筛选“剑桥”=7 包；详情显示“剑桥 · 考试备考”与简介；词汇详情含 FSRS；错题 Sheet 可开。
+  - 证据：`delivery/frontend-audit-20261209/修复记录-第二批.md`；`screenshots/after-phase2/`；`public/content/pack-catalog.json` 83/83。
+  - 未做（第三批）：更新状态页、CSS 3,530 行/39 修复块全量分层、组件抽取、错题历史 events 展示。
+
+- [x] **T-113 第三批：下载取消、四关状态与共享模块收敛** — DONE 2026-12-09
+  - 依据：审计 FE-014/FE-024/FE-027/FE-028；路线图第三阶段。
+  - 交付物：
+    - [x] `downloadPack` 支持 `AbortSignal`；取消不写库、不产生半装；新增 Abort 单测
+    - [x] 内容包详情安装/取消按钮与进度；取消显示“没有写入任何内容”
+    - [x] 四关加载态改骨架（`role=status` + `aria-busy`）
+    - [x] 朗读评分星级改 Phosphor 图标
+    - [x] `partTheme`、额度/复习选项抽成共享模块；删除重复 `.content--home .mod-main__cta` 覆盖
+    - [x] 错题“跳过加入”标签，避免“错 0 次”误读
+    - [x] 词汇表 A-Z 横向字母筛选 + 行内 44px 收藏星标（role=button 可键盘操作）
+  - 验收：`npm run check` 59 文件 / 240 项全过；`NODE_OPTIONS= npm run build` 通过；17 路由×3 档 0 溢出/0 破图/0 console。
+  - 证据：`delivery/frontend-audit-20261209/修复记录-第二批.md`；`screenshots/after-phase2/`（含 `phone-vocab-alpha-b.png`、`phone-vocab-inline-fav.png`）。
+  - 未做：CSS 全量分层/去重、PageScaffold/Hero 组件抽取、错题 events 历史。
 
 ---
 
