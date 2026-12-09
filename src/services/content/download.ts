@@ -15,7 +15,7 @@ import { getStorageInfo } from '@/services/system/storage'
 import { installPackData, type InstallResult } from './install'
 
 export type NetworkKind = 'wifi' | 'cellular' | 'unknown'
-export type DownloadPhase = 'pack' | 'pool'
+export type DownloadPhase = 'pack' | 'pool' | 'entries'
 
 export interface DownloadProgress {
   phase: DownloadPhase
@@ -241,6 +241,9 @@ export async function downloadPack(
     ...(reusePool ? { reusePool: true } : { pool: pool! }),
     poolManifest,
     now: options.now,
+    // D-112：写入 entries 的阶段进度，页面映射到 90–99%
+    onProgress: (p) =>
+      options.onProgress?.({ phase: 'entries', received: p.done, total: p.total }),
   })
   return {
     installed: result.installed,

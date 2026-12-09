@@ -24,6 +24,45 @@ export interface InstallData {
   now?: number
   faultAfterEntries?: boolean
   snapshot?: boolean
+  /** D-112：entries 分批写入进度（不改变事务原子性） */
+  onProgress?: (p: { phase: 'entries'; done: number; total: number }) => void
+}
+
+/**
+ * D-112：entries 分批泵入。
+ *
+ * 一次性创建 24k 个 put 请求会造成长任务与内存峰值；这里在上一批最后一次
+ * put 的 onsuccess 中创建下一批，事务始终保持活跃，原子性不变。
+ */
+function writeEntriesInBatches<T>(
+  store: IDBObjectStore,
+  items: T[],
+  onProgress?: (p: { phase: 'entries'; done: number; total: number }) => void,
+  batchSize = 2000,
+): Promise<void> {
+  return new Promise((resolve, reject) => {
+    let index = 0
+    const total = items.length
+    const pump = (): void => {
+      if (index >= total) {
+        resolve()
+        return
+      }
+      const end = Math.min(index + batchSize, total)
+      let last: IDBRequest | undefined
+      for (; index < end; index++) last = store.put(items[index])
+      if (!last) {
+        resolve()
+        return
+      }
+      last.onsuccess = () => {
+        onProgress?.({ phase: 'entries', done: end, total })
+        pump()
+      }
+      last.onerror = () => reject(last?.error ?? new Error('entries write failed'))
+    }
+    pump()
+  })
 }
 
 export interface InstallResult {
@@ -136,10 +175,6 @@ export async function installPackData(db: IDBDatabase, input: InstallData): Prom
   }
 
   const requests: IDBRequest[] = []
-  if (!reusePool) {
-    requests.push(entries.clear())
-    for (const entry of pool!.entries) requests.push(entries.put(entry))
-  }
 
   if (faultAfterEntries && !reusePool) {
     tx.abort()
@@ -149,6 +184,12 @@ export async function installPackData(db: IDBDatabase, input: InstallData): Prom
       // expected abort
     }
     return { installed: false, duplicate: false, aborted: true, packId: pack.packId, version: pack.version, entries: 0 }
+  }
+
+  if (!reusePool) {
+    await idbRequest(entries.clear())
+    // D-112：分批泵入，避免一次性创建 24k 请求；事务仍保持原子性
+    await writeEntriesInBatches(entries, pool!.entries, input.onProgress)
   }
 
   const installedAt = now
@@ -178,13 +219,19 @@ export async function installPackData(db: IDBDatabase, input: InstallData): Prom
       }),
     )
   }
-  requests.push(
-    settings.put({
-      ...learning,
-      k: 'learning',
-      currentPackId: pack.packId,
-    }),
-  )
+  // D-109：安装 ≠ 使用。只有本机还没有当前包时才自动设为当前包；
+  // 已有当前包时保持不动，由用户点「使用」显式切换。
+  const hasCurrentPack =
+    typeof learning.currentPackId === 'string' && learning.currentPackId.length > 0
+  if (!hasCurrentPack) {
+    requests.push(
+      settings.put({
+        ...learning,
+        k: 'learning',
+        currentPackId: pack.packId,
+      }),
+    )
+  }
 
   try {
     await Promise.all(requests.map((request) => idbRequest(request)))

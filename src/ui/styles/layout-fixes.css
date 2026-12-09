@@ -477,23 +477,25 @@
   opacity: 0.45;
 }
 
-/* 10) 首页 hero：顶部压暗，保证 logo/slogan 与标题可读 */
-.hero--home {
-  background-image:
-    linear-gradient(180deg, var(--color-overlay-strong) 0%, var(--color-overlay-subtle) 52%, var(--color-overlay-medium) 100%),
-    url("/assets/generated/hero-home-m@2x.webp");
-}
+/* 10) 首页 hero：渐变底由 components.css 统一提供（D-111），这里不再铺整图。
+   规范 §2.9 禁止把 3:2 场景图 cover 成 96–150px 条。 */
 @container app (min-width: 700px) {
-  .hero--home {
-    background-image:
-      linear-gradient(180deg, var(--color-overlay-strong) 0%, var(--color-overlay-subtle) 52%, var(--color-overlay-medium) 100%),
-      url("/assets/generated/hero-home-t@2x.webp");
-  }
   .content--home {
     align-items: stretch;
+    /* 平板竖屏内容少，剩余空间上下均分，避免中间/底部大片空白 */
+    justify-content: center;
   }
   .content--home .mods-grid {
     grid-auto-rows: 1fr;
+  }
+  /* D-110：平板竖屏也不把 col / 卡片拉到与对栏同高 */
+  .content--home > .col-a,
+  .content--home > .col-b {
+    flex: 0 0 auto;
+  }
+  .content--home > .col-a > .card,
+  .content--home > .col-b > .card {
+    flex: 0 0 auto;
   }
 }
 
@@ -508,6 +510,8 @@
 @container app (min-width: 900px) and (orientation: landscape) {
   .content--home {
     justify-content: center;
+    /* 横屏内容量少于视口时，整体垂直居中，空白上下均分 */
+    align-items: center;
   }
 
   .content--home > .col-a,

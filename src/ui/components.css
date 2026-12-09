@@ -151,6 +151,10 @@
 
 .content--float {
   padding-top: 0;
+  /* D-110：上浮 34px 在 768 会把卡片顶部压进 hero 圆角被裁，降到 20px */
+  margin-top: -20px;
+  position: relative;
+  z-index: var(--z-content);
 }
 
 .content--page {
@@ -171,7 +175,8 @@
 .tabbar {
   flex: 0 0 auto;
   display: flex;
-  height: var(--tabbar-h);
+  height: calc(var(--tabbar-h) + env(safe-area-inset-bottom, 0px));
+  padding-bottom: env(safe-area-inset-bottom, 0px);
   background: var(--color-on-dark-strong);
   backdrop-filter: blur(10px);
   border-top: 1px solid var(--color-line);
@@ -191,6 +196,11 @@
 
 .tab.is-active {
   color: var(--color-primary);
+}
+
+.tab svg {
+  width: 22px;
+  height: 22px;
 }
 
 .tab.is-active .tab__dot {
@@ -389,6 +399,16 @@ button.chip {
   min-height: var(--tap-min);
 }
 
+/* D-110：关卡开关三态——开=实心、关=描边+「· 关」、必开=带锁且不可点 */
+button.chip:disabled {
+  cursor: default;
+  opacity: 0.9;
+}
+
+.chip--outline.is-fixed {
+  border-style: dashed;
+}
+
 .chip--amber {
   background: var(--color-accent-amber-container);
   color: var(--color-accent-amber);
@@ -532,6 +552,11 @@ button.chip {
   display: flex;
   align-items: center;
   gap: 10px;
+}
+
+/* D-110：需要换行的 chip/按钮组显式允许 wrap；此前页面用了 .row--wrap 但组件层没有定义 */
+.row--wrap {
+  flex-wrap: wrap;
 }
 
 .row--between {
@@ -898,11 +923,13 @@ button.chip {
 }
 
 .segmented button {
-  padding: 8px 14px;
+  padding: 8px 10px;
   border-radius: var(--radius-pill);
   font-size: var(--fs-body);
   font-weight: 600;
   color: var(--color-text-muted);
+  white-space: nowrap;
+  flex: 0 0 auto;
 }
 
 .segmented button.is-on {
@@ -1003,8 +1030,8 @@ button.chip {
 }
 
 .ill--cover {
-  width: 56px;
-  height: 56px;
+  width: var(--ill-cover);
+  height: var(--ill-cover);
 }
 
 .ill--mini {
@@ -1242,7 +1269,9 @@ button.chip {
   display: none;
 }
 
-/* ---------- hero 主视觉（生成图，右侧主体 + 左侧文字区） ---------- */
+/* ---------- hero 主视觉（渐变底 + 右侧 --ill-hero-w 3D 插画） ----------
+   D-111 / spec 14 §2.9：不得把 3:2 场景图用 cover 压成 96–150px 条。
+   背景只保留渐变；插画由页面用 .hero__art 显式放置，保证主体完整。 */
 .hero--img {
   background-size: cover;
   background-position: right center;
@@ -1250,47 +1279,68 @@ button.chip {
 }
 
 .hero--home {
-  background-image:
-    linear-gradient(90deg, var(--color-overlay-strong) 0%, var(--color-overlay-medium) 45%, var(--color-overlay-subtle) 100%),
-    url("/assets/generated/home@2x.webp");
+  background-image: linear-gradient(
+    90deg,
+    var(--color-overlay-strong) 0%,
+    var(--color-overlay-medium) 45%,
+    var(--color-overlay-subtle) 100%
+  );
 }
 
-/* 五个高频页面的专属 hero 素材已在 public/assets/generated/ 中：
-   words / store / reward / stats / settings。用同一套深墨玉 overlay 保证文字对比度。 */
+/* 五个高频页面的专属 hero 插画由页面 .hero__art 引用；
+   背景统一用同一套深墨玉 overlay 保证文字对比度。 */
 .hero--words {
-  background-image:
-    linear-gradient(90deg, var(--color-overlay-strong) 0%, var(--color-overlay-medium) 48%, var(--color-overlay-subtle) 100%),
-    url("/assets/generated/words@2x.webp");
+  background-image: linear-gradient(
+    90deg,
+    var(--color-overlay-strong) 0%,
+    var(--color-overlay-medium) 48%,
+    var(--color-overlay-subtle) 100%
+  );
 }
 
 .hero--store {
-  background-image:
-    linear-gradient(90deg, var(--color-overlay-strong) 0%, var(--color-overlay-medium) 48%, var(--color-overlay-subtle) 100%),
-    url("/assets/generated/store@2x.webp");
+  background-image: linear-gradient(
+    90deg,
+    var(--color-overlay-strong) 0%,
+    var(--color-overlay-medium) 48%,
+    var(--color-overlay-subtle) 100%
+  );
 }
 
 .hero--reward {
-  background-image:
-    linear-gradient(90deg, var(--color-overlay-strong) 0%, var(--color-overlay-medium) 48%, var(--color-overlay-subtle) 100%),
-    url("/assets/generated/reward@2x.webp");
+  background-image: linear-gradient(
+    90deg,
+    var(--color-overlay-strong) 0%,
+    var(--color-overlay-medium) 48%,
+    var(--color-overlay-subtle) 100%
+  );
 }
 
 .hero--stats {
-  background-image:
-    linear-gradient(90deg, var(--color-overlay-strong) 0%, var(--color-overlay-medium) 48%, var(--color-overlay-subtle) 100%),
-    url("/assets/generated/stats@2x.webp");
+  background-image: linear-gradient(
+    90deg,
+    var(--color-overlay-strong) 0%,
+    var(--color-overlay-medium) 48%,
+    var(--color-overlay-subtle) 100%
+  );
 }
 
 .hero--settings {
-  background-image:
-    linear-gradient(90deg, var(--color-overlay-strong) 0%, var(--color-overlay-medium) 48%, var(--color-overlay-subtle) 100%),
-    url("/assets/generated/settings@2x.webp");
+  background-image: linear-gradient(
+    90deg,
+    var(--color-overlay-strong) 0%,
+    var(--color-overlay-medium) 48%,
+    var(--color-overlay-subtle) 100%
+  );
 }
 
 .hero--pack {
-  background-image:
-    linear-gradient(90deg, var(--color-overlay-strong) 0%, var(--color-overlay-medium) 48%, var(--color-overlay-subtle) 100%),
-    url("/assets/generated/pack@2x.webp");
+  background-image: linear-gradient(
+    90deg,
+    var(--color-overlay-strong) 0%,
+    var(--color-overlay-medium) 48%,
+    var(--color-overlay-subtle) 100%
+  );
 }
 
 /* 题干卡淡背景（暂无专属素材，用语义令牌渐变） */
@@ -1348,7 +1398,24 @@ button.chip {
   display: block;
   border-radius: var(--radius-row);
   background: var(--color-surface-muted);
-  padding: var(--space-2);
+  box-sizing: border-box;
+}
+
+/* D-111：词图缺失时用衬底占位，不显示“没有配图”文字 */
+.scene--empty {
+  background: var(--color-accent-mint-container);
+}
+
+/* D-111：hero 内的 3D 插画，绝对定位在右下，避开品牌栏与按钮 */
+.hero__art--float {
+  position: absolute;
+  right: var(--space-4);
+  bottom: var(--space-3);
+  width: var(--ill-hero-w);
+  height: auto;
+  object-fit: contain;
+  border-radius: var(--radius-row);
+  pointer-events: none;
 }
 
 .ex__en {
@@ -2194,19 +2261,23 @@ button.chip {
 .hero--home {
   min-height: 196px;
   padding-bottom: var(--space-6);
-  background-image:
-    linear-gradient(180deg, var(--color-overlay-medium) 0%, var(--color-overlay-subtle) 46%, var(--color-overlay-subtle) 100%),
-    url("/assets/generated/hero-home-m@2x.webp");
-  background-size: cover;
-  background-position: center;
+  background-image: linear-gradient(
+    180deg,
+    var(--color-overlay-medium) 0%,
+    var(--color-overlay-subtle) 46%,
+    var(--color-overlay-subtle) 100%
+  );
 }
 
 @container app (min-width: 700px) {
   .hero--home {
     min-height: 260px;
-    background-image:
-      linear-gradient(180deg, var(--color-overlay-medium) 0%, var(--color-overlay-subtle) 46%, var(--color-overlay-subtle) 100%),
-      url("/assets/generated/hero-home-t@2x.webp");
+    background-image: linear-gradient(
+      180deg,
+      var(--color-overlay-medium) 0%,
+      var(--color-overlay-subtle) 46%,
+      var(--color-overlay-subtle) 100%
+    );
   }
 }
 

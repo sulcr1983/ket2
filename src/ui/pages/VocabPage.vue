@@ -12,6 +12,7 @@
 import { computed, onMounted, ref, watch } from 'vue'
 import { useApp } from '@/ui/composables/useApp'
 import { useBackNav } from '@/ui/composables/useBackNav'
+import SheetShell from '@/ui/components/SheetShell.vue'
 import { resetVocabFilters, useVocabFilters } from '@/ui/composables/vocabFilters'
 import { listVocabulary, setFavorite, type VocabularyItem } from '@/services/learning/library'
 
@@ -24,6 +25,8 @@ const items = ref<VocabularyItem[]>([])
 // 筛选放模块级单例：返回本页时筛选与滚动位置保持一致，不会出现"换了内容却停在中间"
 const { keyword, bucket, letter, expanded } = useVocabFilters()
 const busy = ref('')
+/** D-111：详情统一走底部 Sheet，不再行内展开整页 */
+const sheetOpen = ref(false)
 const PAGE_SIZE = 120
 const visibleLimit = ref(PAGE_SIZE)
 
@@ -118,9 +121,26 @@ async function load(): Promise<void> {
   }
 }
 
-function toggle(eid: string): void {
-  expanded.value = expanded.value === eid ? null : eid
+/** 打开详情 Sheet（D-111） */
+function openDetail(eid: string): void {
+  expanded.value = eid
+  sheetOpen.value = true
 }
+
+watch(sheetOpen, (open) => {
+  if (!open) expanded.value = null
+})
+
+/** 主例句只取一条，避免同一句在义项与 kidEx 里重复出现（D-111） */
+const primaryExample = computed(() => {
+  const item = expandedItem.value
+  if (!item) return null
+  if (item.kidEx?.en) return { en: item.kidEx.en, zh: item.kidEx.zh }
+  for (const sense of item.senses ?? []) {
+    if (sense.ex?.en) return { en: sense.ex.en, zh: sense.ex.zh }
+  }
+  return null
+})
 
 async function toggleFav(v: VocabularyItem): Promise<void> {
   const db = app.db.value
@@ -231,60 +251,6 @@ onMounted(load)
       </div>
 
       <template v-else>
-        <!-- 详情（原型 §1.2：音标 / 释义 / 英文解释 / 错误次数 / 收藏） -->
-        <section v-if="expandedItem" class="card card--tint stack stack--sm">
-          <div class="row row--between">
-            <b>{{ expandedItem.w }}</b>
-            <button
-              class="chip chip--outline"
-              type="button"
-              :disabled="busy === expandedItem.eid"
-              @click="toggleFav(expandedItem)"
-            >
-              {{ expandedItem.fav ? '取消收藏' : '收藏' }}
-            </button>
-          </div>
-          <p v-if="expandedItem.ph" class="stem__ph">{{ expandedItem.ph }}</p>
-          <p class="stem__zh">{{ expandedItem.zh }}</p>
-          <p v-if="expandedItem.kidZh" class="meta">{{ expandedItem.kidZh }}</p>
-          <p v-if="expandedItem.defEn?.length" class="muted">
-            {{ expandedItem.defEn.join('; ') }}
-          </p>
-
-          <template v-for="(sense, index) in expandedItem.senses ?? []" :key="index">
-            <div v-if="sense.pos || sense.zh || sense.kid || sense.ex?.en" class="stack stack--sm">
-              <p v-if="sense.pos" class="meta">{{ sense.pos }}</p>
-              <p v-if="sense.zh" class="stem__zh">{{ sense.zh }}</p>
-              <p v-if="sense.kid" class="meta">{{ sense.kid }}</p>
-              <p v-if="sense.ex?.en" class="ex__en">{{ sense.ex.en }}</p>
-              <p v-if="sense.ex?.zh" class="muted">{{ sense.ex.zh }}</p>
-            </div>
-          </template>
-
-          <div v-if="expandedItem.kidEx?.en" class="stack stack--sm">
-            <p class="meta">例句</p>
-            <p class="ex__en">{{ expandedItem.kidEx.en }}</p>
-            <p v-if="expandedItem.kidEx.zh" class="muted">{{ expandedItem.kidEx.zh }}</p>
-          </div>
-          <p v-if="expandedItem.kidColl" class="meta">常用搭配：{{ expandedItem.kidColl }}</p>
-          <p v-if="expandedItem.kidScene" class="meta">什么时候用：{{ expandedItem.kidScene }}</p>
-
-          <p class="meta">
-            来源：{{ sourceName }} · {{ BUCKET_LABEL[expandedItem.bucket] }}
-            <template v-if="expandedItem.wrongCount > 0">
-              · 错 {{ expandedItem.wrongCount }} 次
-            </template>
-          </p>
-          <p class="meta">
-            FSRS：{{ cardState(expandedItem.card) }} · 复习
-            {{ Number(expandedItem.card?.reps ?? 0) }} 次 · 稳定度
-            {{ Number(expandedItem.card?.stability ?? 0).toFixed(1) }}
-          </p>
-          <p class="meta">
-            最近复习：{{ fmtDate(expandedItem.card?.last_review) }} · 下次复习：
-            {{ fmtDate(expandedItem.card?.due) }}
-          </p>
-        </section>
 
         <div class="vlist vlist--rows" data-reveal style="--i: 0">
           <div
@@ -294,11 +260,14 @@ onMounted(load)
             :class="{ 'is-on': expanded === v.eid }"
             role="button"
             tabindex="0"
-            @click="toggle(v.eid)"
-            @keydown.enter.prevent="toggle(v.eid)"
-            @keydown.space.prevent="toggle(v.eid)"
+            @click="openDetail(v.eid)"
+            @keydown.enter.prevent="openDetail(v.eid)"
+            @keydown.space.prevent="openDetail(v.eid)"
           >
-            <b>{{ v.w }}</b>
+            <span class="vlist__word">
+              <b>{{ v.w }}</b>
+              <span v-if="v.ph" class="vlist__ph">{{ v.ph }}</span>
+            </span>
             <span class="vlist__meta">
               <span class="list__sub">{{ v.zh }}</span>
               <span class="chip" :class="BUCKET_CHIP[v.bucket]">{{ BUCKET_LABEL[v.bucket] }}</span>
@@ -327,5 +296,66 @@ onMounted(load)
         <p class="meta center">共 {{ filtered.length }} 词</p>
       </template>
     </div>
+
+    <!-- 词汇详情（D-111）：概览 → 例句与搭配 → 学习状态 → 操作 -->
+    <SheetShell v-model:open="sheetOpen" :title="expandedItem ? expandedItem.w : '单词详情'">
+      <div v-if="expandedItem" class="stack">
+        <div class="row row--between">
+          <span class="stack stack--sm">
+            <b class="stem__word">{{ expandedItem.w }}</b>
+            <span v-if="expandedItem.ph" class="stem__ph">{{ expandedItem.ph }}</span>
+          </span>
+          <button
+            class="chip chip--outline"
+            type="button"
+            :disabled="busy === expandedItem.eid"
+            @click="toggleFav(expandedItem)"
+          >
+            {{ expandedItem.fav ? '取消收藏' : '收藏' }}
+          </button>
+        </div>
+
+        <p class="stem__zh">{{ expandedItem.zh }}</p>
+        <p v-if="expandedItem.kidZh" class="meta">{{ expandedItem.kidZh }}</p>
+
+        <section class="stack stack--sm">
+          <p class="section-title">例句与搭配</p>
+          <template v-if="primaryExample">
+            <p class="ex__en">{{ primaryExample.en }}</p>
+            <p v-if="primaryExample.zh" class="muted">{{ primaryExample.zh }}</p>
+          </template>
+          <p v-if="expandedItem.kidColl" class="meta">常用搭配：{{ expandedItem.kidColl }}</p>
+          <p v-if="expandedItem.kidScene" class="meta">什么时候用：{{ expandedItem.kidScene }}</p>
+        </section>
+
+        <section class="stack stack--sm">
+          <p class="section-title">学习状态</p>
+          <p class="meta">
+            来源：{{ sourceName }} · {{ BUCKET_LABEL[expandedItem.bucket] }}
+            <template v-if="expandedItem.wrongCount > 0">
+              · 错 {{ expandedItem.wrongCount }} 次
+            </template>
+          </p>
+          <p class="meta">
+            最近复习：{{ fmtDate(expandedItem.card?.last_review) }} · 下次复习：
+            {{ fmtDate(expandedItem.card?.due) }}
+          </p>
+          <details v-if="expandedItem.defEn?.length" class="details">
+            <summary>英文释义</summary>
+            <p v-for="(line, index) in expandedItem.defEn.slice(0, 2)" :key="index" class="muted">
+              {{ line }}
+            </p>
+          </details>
+          <details class="details">
+            <summary>FSRS 技术字段</summary>
+            <p class="meta">
+              状态 {{ cardState(expandedItem.card) }} · 复习
+              {{ Number(expandedItem.card?.reps ?? 0) }} 次 · 稳定度
+              {{ Number(expandedItem.card?.stability ?? 0).toFixed(1) }}
+            </p>
+          </details>
+        </section>
+      </div>
+    </SheetShell>
   </section>
 </template>

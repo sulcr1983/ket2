@@ -9,6 +9,7 @@ import {
   deleteDatabase,
   get,
   openDatabase,
+  put,
 } from '@/platform/idb'
 import {
   installPackData,
@@ -65,6 +66,13 @@ describe('real ket-core installation', () => {
     expect(meta).toMatchObject({ ver: '2026.12.5.1', count: 24079 })
     const settings = await get<{ currentPackId: string }>(db, 'settings', 'learning')
     expect(settings?.currentPackId).toBe('ket-core')
+  })
+
+  it('keeps an existing current pack instead of switching on install (D-109)', async () => {
+    await put(db, 'settings', { k: 'learning', currentPackId: 'another-pack' })
+    await installPackData(db, input())
+    const settings = await get<{ currentPackId: string }>(db, 'settings', 'learning')
+    expect(settings?.currentPackId).toBe('another-pack')
   })
 
   it('is idempotent for a repeated install', async () => {

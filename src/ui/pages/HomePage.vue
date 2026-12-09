@@ -98,13 +98,9 @@ onMounted(async () => {
 })
 
 function goLearning() {
-  const packId = current.value?.packId
-  if (!packId) return
-  if (packMeta.value?.partCount) {
-    router.push({ name: 'parts', params: { packId } })
-    return
-  }
-  router.push({ name: 'quiz', params: { packId }, query: { kind: 'new' } })
+  // D-109 / spec 12 §4.1：首页只负责进入背单词页，由背单词页决定去 Part 还是识别关。
+  if (!current.value?.packId) return
+  router.push({ name: 'words' })
 }
 </script>
 
@@ -122,6 +118,8 @@ function goLearning() {
           <UIcon name="i-ph-gear-six" />
         </button>
       </div>
+      <!-- D-111 / spec 14 §2.9：hero 用 148px 3D 插画，不把 3:2 场景 cover 成横条 -->
+      <img class="hero__art hero__art--float" src="/assets/generated/home@2x.webp" alt="" />
     </div>
 
     <div class="content content--split content--home">
@@ -241,6 +239,7 @@ function goLearning() {
         </button>
         <div class="quick-grid">
           <QuickLinkCard
+            image="/assets/generated/vocab-64@2x.webp"
             icon="i-ph-book-open"
             title="词汇表"
             :meta="metaLine"
@@ -248,6 +247,7 @@ function goLearning() {
             @click="router.push({ name: 'vocab' })"
           />
           <QuickLinkCard
+            image="/assets/generated/wrongbook-64@2x.webp"
             icon="i-ph-warning-circle"
             title="错题本"
             meta="把错的捡回来"

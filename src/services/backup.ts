@@ -301,6 +301,13 @@ function mergePet(
   return petTimestamp(importedPet) > petTimestamp(localPet) ? importedPet : localPet
 }
 
+/** D-112：批量写入，避免逐条 await 的串行往返；每批 2000 控制内存峰值 */
+async function putAll<T>(store: IDBObjectStore, items: T[], batchSize = 2000): Promise<void> {
+  for (let i = 0; i < items.length; i += batchSize) {
+    await Promise.all(items.slice(i, i + batchSize).map((item) => idbRequest(store.put(item))))
+  }
+}
+
 export async function importBackup(
   db: IDBDatabase,
   document: BackupDocument,
@@ -333,41 +340,34 @@ export async function importBackup(
     const applyCards = async (): Promise<number> => {
       if (mode === 'replace') {
         await idbRequest(cards.clear())
-        for (const card of document.cards) await idbRequest(cards.put(card))
+        await putAll(cards, document.cards)
         return document.cards.length
       }
       const byKey = new Map(localCards.map((card) => [String(card.key), card]))
-      let written = 0
-      for (const incoming of document.cards) {
+      const toWrite = document.cards.filter((incoming) => {
         const key = String(incoming.key ?? '')
-        if (!key) continue
+        if (!key) return false
         const local = byKey.get(key)
-        if (!local || cardTimestamp(incoming) > cardTimestamp(local)) {
-          await idbRequest(cards.put(incoming))
-          written += 1
-        }
-      }
-      return written
+        return !local || cardTimestamp(incoming) > cardTimestamp(local)
+      })
+      await putAll(cards, toWrite)
+      return toWrite.length
     }
 
     const applyUnion = async (
-      store: typeof reviews,
+      store: IDBObjectStore,
       incoming: RecordValue[],
       local: RecordValue[],
     ): Promise<number> => {
       if (mode === 'replace') {
         await idbRequest(store.clear())
-        for (const record of incoming) await idbRequest(store.put(record))
+        await putAll(store, incoming)
         return incoming.length
       }
       const existing = new Set(local.map((record) => String(record.opId)))
-      let written = 0
-      for (const record of incoming) {
-        if (existing.has(String(record.opId))) continue
-        await idbRequest(store.put(record))
-        written += 1
-      }
-      return written
+      const toWrite = incoming.filter((record) => !existing.has(String(record.opId)))
+      await putAll(store, toWrite)
+      return toWrite.length
     }
 
     const writtenCards = await applyCards()

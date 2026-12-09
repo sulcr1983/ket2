@@ -20,7 +20,18 @@ import { getLearningSettings } from '@/services/settings'
 import { onAppUpdateReady } from '@/shell/pwa'
 
 /** 显示底部导航的顶层页面 */
-const TAB_ROUTES = new Set(['home', 'words', 'stats'])
+const TAB_ROUTES = new Set([
+  'home',
+  'words',
+  'stats',
+  // D-110：内容包与词库相关子页显示底栏，归属「背单词」
+  'packs',
+  'pack',
+  'parts',
+  'vocab',
+  'wrongbook',
+  'wordSettings',
+])
 
 const route = useRoute()
 const router = useRouter()

@@ -105,6 +105,8 @@ async function useThis() {
   try {
     const view = await setCurrentPack(db, packId.value)
     app.applyCurrent(view)
+    // D-109：显式切换当前词库后回首页，主卡立即显示新包。
+    await router.replace({ name: 'home' })
   } catch (e) {
     error.value = e instanceof Error ? e.message : String(e)
   } finally {
@@ -195,9 +197,13 @@ async function installFromDetail(): Promise<void> {
       baseUrl: target.baseUrl,
       signal: installController.signal,
       onProgress: (p) => {
-        if (typeof p.total === 'number' && p.total > 0) {
-          installPct.value = Math.min(99, Math.round((p.received / p.total) * 100))
-        }
+        if (typeof p.total !== 'number' || p.total <= 0) return
+        const ratio = p.received / p.total
+        // D-112：下载阶段 0–90%，entries 写入阶段 90–99%
+        installPct.value =
+          p.phase === 'entries'
+            ? 90 + Math.min(9, Math.round(ratio * 9))
+            : Math.min(90, Math.round(ratio * 90))
       },
     })
     if (result.reason === 'cellular-confirmation') {

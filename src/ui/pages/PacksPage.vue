@@ -11,6 +11,7 @@
 import { computed, onMounted, ref } from 'vue'
 import { useRouter } from 'vue-router'
 import { listAvailablePacks, type AvailablePack } from '@/services/content/catalog-source'
+import { setCurrentPack } from '@/services/content/catalog'
 import { createDownloadQueue, downloadPack } from '@/services/content/download'
 import { applyPendingUpdate, discardPendingUpdate } from '@/services/content/update'
 import { useApp } from '@/ui/composables/useApp'
@@ -237,10 +238,13 @@ async function install(pack: AvailablePack) {
       version: pack.version,
       baseUrl: pack.baseUrl,
       onProgress: (p) => {
+        if (typeof p.total !== 'number' || p.total <= 0) return
+        const ratio = p.received / p.total
+        // D-112：下载阶段 0–90%，entries 写入阶段 90–99%
         const pct =
-          typeof p.total === 'number' && p.total > 0
-            ? Math.min(99, Math.round((p.received / p.total) * 100))
-            : 0
+          p.phase === 'entries'
+            ? 90 + Math.min(9, Math.round(ratio * 9))
+            : Math.min(90, Math.round(ratio * 90))
         setDownload(pack.packId, { status: 'downloading', pct })
       },
     })
@@ -253,7 +257,10 @@ async function install(pack: AvailablePack) {
     } else {
       await load()
       await app.reloadCurrent()
-      notice.value = `已安装「${pack.name}」`
+      const active = app.currentPackId.value === pack.packId
+      notice.value = active
+        ? `已安装「${pack.name}」并设为当前词库`
+        : `已安装「${pack.name}」，点「使用」切换`
     }
   } catch (e) {
     notice.value = e instanceof Error ? e.message : String(e)
@@ -329,6 +336,23 @@ async function deferUpdate(pack: AvailablePack): Promise<void> {
 
 function back(): void {
   backNav.back({ name: 'words' })
+}
+
+/** D-109：安装 ≠ 使用。已安装但不是当前包时，由用户点「使用」显式切换。 */
+async function usePack(p: AvailablePack): Promise<void> {
+  const db = app.db.value
+  if (!db || busyId.value) return
+  busyId.value = p.packId
+  notice.value = ''
+  try {
+    const view = await setCurrentPack(db, p.packId)
+    app.applyCurrent(view)
+    await router.replace({ name: 'home' })
+  } catch (e) {
+    notice.value = e instanceof Error ? e.message : String(e)
+  } finally {
+    busyId.value = ''
+  }
 }
 
 function openPack(p: AvailablePack): void {
@@ -449,6 +473,8 @@ onMounted(load)
             <div v-if="expanded[g.id]" class="packs">
               <article v-for="p in g.visible" :key="p.packId" class="card pack-card">
                 <div class="row row--between">
+                  <!-- D-111 / spec 14 §3.12：内容包卡恢复 64px 3D 封面 -->
+                  <img class="ill ill--cover" src="/assets/generated/pack-64@2x.webp" alt="" />
                   <span class="grow">
                     <span class="pack__name">{{ p.name }}</span>
                     <span class="pack__desc">
@@ -519,6 +545,15 @@ onMounted(load)
                         更新
                       </button>
                     </template>
+                    <button
+                      v-else-if="p.packId !== currentId"
+                      class="btn btn--secondary btn--sm"
+                      type="button"
+                      :disabled="Boolean(busyId)"
+                      @click="usePack(p)"
+                    >
+                      使用
+                    </button>
                     <button
                       v-if="p.packId === currentId && p.state !== 'available'"
                       class="btn btn--secondary btn--sm"

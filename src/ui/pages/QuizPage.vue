@@ -153,7 +153,8 @@ async function load() {
       extras.value = entries.filter((e): e is PoolEntry => Boolean(e))
     }
   }
-  if (entry.value?.slug) void playAudio()
+  // D-111：只有听音变体在进入时自动播放；英文→中文 / 中文→英文不自动播。
+  if (variant.value === 'listening' && entry.value?.slug) void playAudio()
 }
 
 const gates = ref<ResolvedGateConfig>()
@@ -192,7 +193,11 @@ function resetPerWord() {
 
 watch(
   () => session.index.value,
-  () => resetPerWord(),
+  () => {
+    resetPerWord()
+    // 听音变体换词后自动播一遍；其他变体不自动播。
+    if (variant.value === 'listening') void playAudio()
+  },
 )
 
 /** 提交一次作答；失败时保留可重试状态，不推进关卡。 */
@@ -292,6 +297,7 @@ function cycleVariant() {
   const nextVariant = RECOGNITION_VARIANTS[(idx + 1) % RECOGNITION_VARIANTS.length]
   overrides.value = withVariantOverride(overrides.value, it.key, nextVariant)
   resetPerWord()
+  if (variant.value === 'listening') void playAudio()
 }
 
 async function playAudio() {

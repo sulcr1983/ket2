@@ -112,14 +112,30 @@
 
 .vlist--rows .vlist__row {
   display: grid;
-  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1.55fr) auto;
+  grid-template-columns: minmax(120px, 1.35fr) minmax(0, 1.45fr) auto;
   gap: var(--space-2);
   align-items: center;
 }
 
+.vlist--rows .vlist__word {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
 .vlist--rows .vlist__row b {
   min-width: 0;
-  overflow-wrap: anywhere;
+  /* D-111：长单词不得在中间断词；仅在单词本身超过列宽时按整词换行 */
+  overflow-wrap: break-word;
+  word-break: normal;
+}
+
+.vlist__ph {
+  font-family: var(--font-ipa);
+  font-size: var(--fs-meta);
+  color: var(--color-text-muted);
+  line-height: 1.2;
 }
 
 .vlist--rows .vlist__meta {

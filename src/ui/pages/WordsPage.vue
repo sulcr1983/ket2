@@ -280,17 +280,20 @@ onMounted(load)
             <span class="sr-only">额度是每天最多学几个新词，可以在背词设置里改。</span>
           </p>
           <p class="meta">本次关卡</p>
-          <div class="row">
+          <div class="row row--wrap">
             <button
               v-for="gate in GATES"
               :key="gate.id"
               type="button"
               class="chip chip--outline"
-              :class="{ 'is-on': gatesOn[gate.id] }"
+              :class="{ 'is-on': gatesOn[gate.id], 'is-fixed': gate.fixed }"
               :disabled="gate.fixed"
+              :aria-pressed="gatesOn[gate.id]"
               @click="toggleGate(gate.id)"
             >
+              <UIcon v-if="gate.fixed" name="i-ph-lock-simple" />
               {{ gate.label }}
+              <template v-if="!gate.fixed && !gatesOn[gate.id]"> · 关</template>
             </button>
           </div>
           <p class="meta">识别关必开；关闭的关卡本次不出现。</p>

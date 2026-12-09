@@ -160,6 +160,9 @@ onMounted(load)
         <img class="empty__art" src="/assets/generated/emptyshelf-96@2x.webp" alt="" />
         <p class="empty__title">错题本是空的</p>
         <p class="meta">拼写错 5 次或跳过单词会自动进来。</p>
+        <button class="btn btn--primary" type="button" @click="router.push({ name: 'words' })">
+          去背单词
+        </button>
       </div>
 
       <template v-else>

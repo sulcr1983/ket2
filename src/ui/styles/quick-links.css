@@ -41,6 +41,21 @@
   font-size: 20px;
 }
 
+/* D-111：64px 3D 插画档，@2x 素材正好 128px，符合 spec 14 §2.9 */
+.quick-card__art {
+  display: grid;
+  place-items: center;
+  flex: 0 0 auto;
+  width: var(--ill-card);
+  height: var(--ill-card);
+}
+
+.quick-card__art img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
 .quick-card--sky .quick-card__icon {
   background: var(--color-accent-sky-container);
   color: var(--color-accent-sky);

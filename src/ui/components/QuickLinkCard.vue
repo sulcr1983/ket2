@@ -9,6 +9,8 @@ withDefaults(
     title: string
     meta: string
     tone?: 'sky' | 'violet' | 'mint' | 'amber'
+    /** D-111：有 64px 3D 插画时优先用图，图标仅作缺图回退 */
+    image?: string
   }>(),
   { tone: 'mint' },
 )
@@ -23,7 +25,8 @@ defineEmits<{ click: [] }>()
     type="button"
     @click="$emit('click')"
   >
-    <span class="quick-card__icon"><UIcon :name="icon" /></span>
+    <span v-if="image" class="quick-card__art"><img :src="image" alt="" /></span>
+    <span v-else class="quick-card__icon"><UIcon :name="icon" /></span>
     <span class="quick-card__copy">
       <b>{{ title }}</b>
       <span>{{ meta }}</span>

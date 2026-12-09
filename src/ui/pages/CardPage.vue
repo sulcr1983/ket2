@@ -242,7 +242,7 @@ onMounted(load)
 
         <!-- 词图完整展示（contain），不再用 cover 裁切 -->
         <img v-if="media?.image" class="scene" :src="media.image" :alt="entry?.w" />
-        <p v-else class="meta center">这个词暂时没有配图</p>
+        <div v-else class="scene scene--empty" aria-hidden="true" />
 
         <p v-if="entry?.zh" class="stem__zh">{{ entry.zh }}</p>
         <p v-if="detail.kidZh" class="meta center">{{ detail.kidZh }}</p>
@@ -263,13 +263,9 @@ onMounted(load)
           <p v-if="example.zh" class="muted">{{ example.zh }}</p>
         </div>
 
-        <div v-if="detail.kidColl || detail.kidScene" class="row row--wrap">
-          <span v-if="detail.kidColl" class="chip chip--outline">
-            搭配 · {{ detail.kidColl }}
-          </span>
-          <span v-if="detail.kidScene" class="chip chip--outline">
-            场景 · {{ detail.kidScene }}
-          </span>
+        <div v-if="detail.kidColl || detail.kidScene" class="stack stack--sm">
+          <p v-if="detail.kidColl" class="meta">搭配 · {{ detail.kidColl }}</p>
+          <p v-if="detail.kidScene" class="meta">场景 · {{ detail.kidScene }}</p>
         </div>
 
         <details v-if="moreSenses.length || detail.defEn.length" class="details">

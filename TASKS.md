@@ -2,7 +2,7 @@
 
 > **地位**：MVP-1 的唯一执行任务板；不是产品/契约真源。任务范围、验收以 BLUEPRINT、PRODUCT、DECISIONS、docs/spec 为准。
 >
-> **当前**：2026-12-09；生产测试 **261/261**（62 文件，`npm run check` 实测）；**T-014～T-018、T-062～T-065 已完成，MVP-1 浏览器验收通过**（`tests/results/mvp1-acceptance-2026-12-08.json`）；**0.1.4 已发布**（deployment `b89691b8`，`index-Ca5YSlaC.js`，生产冒烟 29/29；前一版统计增量 `1daf0dcc` 20/20）；T-107 开源方案优先机制完成（D-098）；T-108～T-110 完成（备份校验/测试稳定性/调研前置）；**T-111～T-116 前端差距修复、真机反馈修复、统计仪表盘与更新/列表体验已完成**（P0×3、hero/触控/续练/未安装详情、D-100 商店元数据、词汇/错题详情、下载取消/共享模块、统计四模块预留，`delivery/frontend-audit-20261209/`）；T-106 自动化审计完成，真机项 BLOCKED（见 T-106 / `docs/spec/10` §10）。状态对齐依据 D-092。
+> **当前**：2026-12-09；生产测试 **267/267**（63 文件，`npm run check` 实测）；**T-014～T-018、T-062～T-065 已完成，MVP-1 浏览器验收通过**（`tests/results/mvp1-acceptance-2026-12-08.json`）；**0.1.4 已发布**（deployment `b89691b8`，`index-Ca5YSlaC.js`，生产冒烟 29/29；前一版统计增量 `1daf0dcc` 20/20）；T-107 开源方案优先机制完成（D-098）；T-108～T-110 完成（备份校验/测试稳定性/调研前置）；**T-111～T-116 前端差距修复、真机反馈修复、统计仪表盘与更新/列表体验已完成**（P0×3、hero/触控/续练/未安装详情、D-100 商店元数据、词汇/错题详情、下载取消/共享模块、统计四模块预留，`delivery/frontend-audit-20261209/`）；**T-121 UI 还原与交互修复完成（D-109～D-112）**；T-106 自动化审计完成，真机项 BLOCKED（见 T-106 / `docs/spec/10` §10）。状态对齐依据 D-092。
 
 ---
 
@@ -68,7 +68,7 @@
 
 | 状态 | 数量 | 任务 |
 |---|---:|---|
-| 已完成 | 79 | T-001～T-065（含 T-018、T-058～T-065）、T-107～T-120 |
+| 已完成 | 80 | T-001～T-065（含 T-018、T-058～T-065）、T-107～T-121 |
 | 待办 | 0 | — |
 | 阻塞 | 1 | T-106（真机待执行） |
 | 末位验收 | 0 | — |
@@ -78,7 +78,7 @@
 
 **时间盒**：D-064 目标 2026-12-20 全量 MVP-1（目标非承诺；未达只调日期不砍功能，改期需用户确认）。
 
-**状态口径**（D-092）：完成数与测试数以实测为准；`npm run check` 当前 **62 文件 / 261 项全过**。
+**状态口径**（D-092）：完成数与测试数以实测为准；`npm run check` 当前 **63 文件 / 267 项全过**。
 
 ---
 
@@ -712,6 +712,23 @@
   - 部署：deployment **`21c1f3b2`**（https://ket2.pages.dev，指纹 `assets/index-B2b25LDi.js`，sw.js 含 `self.skipWaiting()` + `clientsClaim()`）。
   - 证据：`tests/results/release-0.1.5-20261209-2158/release.json`。
   - 未做：真机 iOS/Android 主屏 PWA 的更新行为（模拟器无法完全代表 Safari 的 SW 生命周期）。
+
+- [x] **T-121 UI 还原与交互修复（D-109～D-112）** — DONE 2026-12-09
+  - 依据：D-109 安装≠使用、D-110 导航与底栏、D-111 详情页结构、D-112 分批写入；`docs/spec/12` §4.1/§4.7/§4.8/§4.13；`docs/spec/14` §2.9/§3.11/§4.2；`docs/spec/15` §6.4。
+  - 交付物：
+    - [x] 识别关仅 listening 变体自动播放（`QuizPage`；en2zh 实测无 mp3，listening 实测 media 206 + fetch 200）
+    - [x] 安装不写 `currentPackId`（空时例外）；商店「使用」切换并回首页（`install.ts`/`PacksPage`/`PackPage` + 单测）
+    - [x] 子页面底栏：packs/pack/parts/vocab/wrongbook/wordSettings；底栏 56px + 安全区
+    - [x] 首页 CTA 进 `words`，不直达 Part
+    - [x] hero 移除全部整图 cover，改渐变底 + 148px 3D 插画
+    - [x] 首页词汇表/错题本恢复 64px 3D 图；商店包卡恢复 64px 封面
+    - [x] 词汇表详情改 Sheet 四组；列表补音标；`appointment` 不拆词
+    - [x] 词卡缺图静默衬底；搭配/场景改可换行文本（修横向溢出）
+    - [x] 横屏/768 半截化；关卡 chip 三态（锁/实心/描边+「关」）；统计「近 30 天」不换行；错题本空态补「去背单词」
+    - [x] 24k entries 分批泵入（2000/批）+ entries 阶段进度；备份导入分批 `Promise.all`
+  - 验收：`npm run check` **63 文件 / 267 项全过**；`npm run check:pages` **75 组合失败 0**；三端（375/768/1024）逐页实测无溢出、无裁切、chip 不重叠。
+  - 证据：`tests/results/pages-2026-12-09.json`、`tests/results/screenshots/pages-2026-12-09/`；`install.test.ts` 新增 D-109 回归；install 真实池安装 1857ms → 1154ms。
+  - 未做：统计 KPI 的 3D 替换（缺 52px 级 3D 素材，按 §2.9 不缩大图凑数）；横屏内容量少于视口时仍有空白（信息架构决定）；真机 iPhone/iPad/Android 待用户执行。
 
 ---
 
