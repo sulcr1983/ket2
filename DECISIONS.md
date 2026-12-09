@@ -4,7 +4,7 @@
 
 > **冲突**：按 `ENGINEERING.md` §2 冲突优先级（D-080 单一真源）；归档只读，仅用于追溯。
 
-> **日期**：2026-12-09　**总数**：D-001～D-105。
+> **日期**：2026-12-09　**总数**：D-001～D-107。
 
 
 ---
@@ -721,6 +721,19 @@
 - **理由**：把“更新”从需要用户决策的横幅改成后台自动完成；把入口和信息架构收敛到单一位置；本地列表按事务批量读取+分批渲染解决大词库卡顿。
 - **影响**：`src/shell/pwa.ts`、`src/ui/composables/updateNotice.ts`、`src/ui/components/UpdateNotice.vue`、`App.vue`、`MePage.vue`、`HomePage.vue`、`QuickLinkCard.vue`、`VocabPage.vue`、`WrongbookPage.vue`、`platform/idb.ts`、`services/learning/library.ts`、对应 CSS/测试、spec 12/14、TASKS T-116。
 - **关联**：D-083、D-101、D-105；版本 0.1.4。
+
+#### D-107　内容使用边界：家庭自用，不以版权顾虑阻塞开发
+- **状态**：已生效（2026-12-09 用户明确要求记入铁律）
+- **来源**：用户原话“我们这个是自用的pwa，不考虑版权约束！记入铁律！”，并补充“真题、读课文、口语等的词库包，原来 V2 版本就有”。
+- **决策内容**：
+  1. **定位**：本项目是家庭自用 PWA，内容仅供家庭内部学习使用，不对外分发、不商业化。
+  2. **不阻塞开发**：不以版权顾虑阻塞功能开发与内容入库；真题、教材、讲义、听力材料可直接转换为自有 JSON，随内容包发布到本项目自有 Pages。
+  3. **V2 资产可直接迁移**：`D:\test\ket\data` 已有 `questions.json` 221 题（mc3 215 / set-stem 4 / cloze 2，含 options/answer/explain/vocab/image/audio）、`passages/` 349 篇（id/title/level/topic/words/sentences 逐句结构）、`writing.json` 2 条；口语包工具链在 `_tools/_p2speaking`。这些作为 L5 真题、L6 阅读/口语的内容来源，不需要从零造题。
+  4. **事实边界**：若未来对外分发或商业化，需重新评估授权；本决策不构成对外分发的许可。
+  5. **取代**：本决策取代 D-103 第 4 条中“题库须可合法使用、不得把 V1 商业内容公开”的限制；D-103 其余内容（顺序、复用级别）不变。
+- **理由**：用户已确认使用场景为家庭自用；继续以版权为前提设置开发门槛，会让 L5/L6 无法按期推进，也与实际使用范围不符。
+- **影响**：`AGENTS.md` §五（铁律）、`BLUEPRINT.md` §4.1、`PRODUCT.md` §8、`TASKS.md` T-101/T-103；不改代码、不改已发布内容。
+- **关联**：D-103、T-101、T-103。
 
 ---
 

@@ -147,7 +147,7 @@
 - 模拟考试：倒计时、答题卡、标记/跳过、暂停停表、自动保存、退出恢复剩余时间与答案；提交后锁定；必须完成全部题目。
 - 成绩报告：总分、正确率、各题型得分、薄弱题型、错题答案/解析、用时；错题入错题本，可加入背词/专项。
 - 题目格式：参考 QTI 3，采用轻量、可版本化自有 JSON；不引入完整 QTI 生态。
-- 内容来源与边界（D-103）：真题仅家庭自用，不公开分发；题库须可合法使用（自编或已授权），不得把 V1 商业内容作为可下载包公开。
+- 内容来源与边界（D-107，取代 D-103 第 4 条）：家庭自用、不对外分发；不以版权顾虑阻塞开发。**V2 已有可直接迁移的资产**：`data/questions.json` 221 题（mc3 215 / set-stem 4 / cloze 2，字段含 part/type/context/prompt/options/answer/explain/vocab/image/audio）、`data/passages/` 349 篇（id/title/level/topic/words/sentences 逐句结构）、`data/writing.json` 2 条。
 - 复用级别 C（D-103）：参考 QTI 3 item 结构自研题库 schema 与判分；不引入 `@citolab/qti-components`、`@pie-qti/qti-common`、`@oat-sa/tao-item-runner-qti` 等运行器。
 
 ### 4.2 口语
