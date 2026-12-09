@@ -730,6 +730,17 @@
   - 证据：`tests/results/pages-2026-12-09.json`、`tests/results/screenshots/pages-2026-12-09/`；`install.test.ts` 新增 D-109 回归；install 真实池安装 1857ms → 1154ms。
   - 未做：统计 KPI 的 3D 替换（缺 52px 级 3D 素材，按 §2.9 不缩大图凑数）；横屏内容量少于视口时仍有空白（信息架构决定）；真机 iPhone/iPad/Android 待用户执行。
 
+- [x] **T-122 学习体验回归 V2（D-113）** — DONE 2026-12-09
+  - 依据：D-113；V2 `showLibPanel` 与 `platform/recorder` VAD；`docs/spec/12` §4.8/§4.9/§4.10。
+  - 交付物：
+    - [x] 背单词页“切换”弹窗选已装词库（V2 showLibPanel 迁移），底部保留词库商店
+    - [x] 拼写拼对后自动判定并进入下一词，不再要求点“提交”
+    - [x] 朗读接 VAD 自动停止回调：静音 900ms 自动评分
+    - [x] 词卡“孩子说”气泡、移除英文释义、词图收紧 140px
+    - [x] 首页主卡补“今日新词 x/y、复习 N 个到期”，横屏内容垂直居中
+  - 验收：浏览器实测拼写点完最后一个字母自动跳到下一词；词卡“孩子说”可见；首页显示今日新词 0/15 与复习已清空；`npm run typecheck` 通过。
+  - 证据：`npm run check` **63 文件 / 267 项全过**；`NODE_OPTIONS= npm run build` 通过；生产部署 **`309c6bb5`**，`ket2.pages.dev` 指纹 `assets/index-yK4WRFQd.js`；生产实测词库弹窗（已装列表 + 当前 ✓ + 商店入口）与词卡“孩子说”均生效；拼写自动跳本地实测通过。
+
 ---
 
 ## 5. 后置任务

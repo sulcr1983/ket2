@@ -510,8 +510,13 @@
 @container app (min-width: 900px) and (orientation: landscape) {
   .content--home {
     justify-content: center;
-    /* 横屏内容量少于视口时，整体垂直居中，空白上下均分 */
-    align-items: center;
+  }
+
+  /* D-113：grid 行高按内容，整行垂直居中，避免内容只占上半屏 */
+  .content--split.content--home {
+    align-items: start;
+    align-content: center;
+    grid-template-rows: auto;
   }
 
   .content--home > .col-a,

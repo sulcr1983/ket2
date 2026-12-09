@@ -148,6 +148,19 @@ watch(
   () => resetPerWord(),
 )
 
+/**
+ * D-113：拼对自动提交。
+ * 拼写关的“提交”按钮只为拼错后主动确认保留；拼对的最后一个字母落下即判定并自动下一词。
+ */
+function maybeAutoSubmit(): void {
+  if (revealed.value || submitting.value) return
+  const target = spellTarget(String(entry.value?.w ?? ''))
+  if (!target || typedWord.value !== target) return
+  void submit()
+}
+
+watch(typedWord, () => maybeAutoSubmit())
+
 /** 点字母块 */
 function tapTile(t: { ch: string; id: string }, idx: number) {
   if (revealed.value || usedTiles.value.includes(idx)) return

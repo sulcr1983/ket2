@@ -23,6 +23,8 @@ export interface RecordingOptions {
   maxMs?: number
   /** 静音多少毫秒后自动停止；`0` 表示关闭自动停，只能手动 stop */
   silenceMs?: number
+  /** D-113：VAD/超时自动停止后回调，页面据此直接进入评分，不需要用户再点一次 */
+  onAutoStop?: () => void
 }
 
 export interface RecordingSession {
@@ -152,6 +154,7 @@ export async function startRecording(
     }
   }
 
+  let autoStopNotified = false
   const hardStop = () => {
     if (recorder.state === 'recording') {
       try {
@@ -161,6 +164,10 @@ export async function startRecording(
       }
     }
     cleanupVad()
+    if (!autoStopNotified) {
+      autoStopNotified = true
+      options.onAutoStop?.()
+    }
   }
 
   try {

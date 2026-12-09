@@ -245,7 +245,11 @@ onMounted(load)
         <div v-else class="scene scene--empty" aria-hidden="true" />
 
         <p v-if="entry?.zh" class="stem__zh">{{ entry.zh }}</p>
-        <p v-if="detail.kidZh" class="meta center">{{ detail.kidZh }}</p>
+        <!-- D-113：儿童白话升级为“孩子说”气泡，不再是一行灰字 -->
+        <div v-if="detail.kidZh" class="kid-say">
+          <span class="kid-say__label">孩子说</span>
+          <p class="kid-say__text">{{ detail.kidZh }}</p>
+        </div>
 
         <div v-if="example.en" class="card card--tint stack stack--sm">
           <div class="row row--between">
@@ -268,8 +272,8 @@ onMounted(load)
           <p v-if="detail.kidScene" class="meta">场景 · {{ detail.kidScene }}</p>
         </div>
 
-        <details v-if="moreSenses.length || detail.defEn.length" class="details">
-          <summary>更多义项与英文释义</summary>
+        <details v-if="moreSenses.length" class="details">
+          <summary>更多义项</summary>
           <div v-for="(sense, index) in moreSenses" :key="index" class="stack stack--sm">
             <p class="meta">
               {{ sense.pos || '释义' }}
@@ -278,9 +282,6 @@ onMounted(load)
             <p class="stem__zh">{{ sense.zh }}</p>
             <p v-if="sense.example" class="ex__en">{{ sense.example }}</p>
             <p v-if="sense.exampleZh" class="muted">{{ sense.exampleZh }}</p>
-          </div>
-          <div v-for="(line, index) in detail.defEn" :key="'def' + index" class="meta">
-            {{ line }}
           </div>
         </details>
 

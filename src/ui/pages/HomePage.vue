@@ -17,7 +17,7 @@ import { useRouter } from 'vue-router'
 import { useApp } from '@/ui/composables/useApp'
 import { getPetView, type PetView } from '@/services/pet/read'
 import { evaluateResume, type ResumeEvaluation } from '@/services/learning/resume'
-import { remainingNewQuota } from '@/services/learning/queue'
+import { remainingNewQuota, buildReviewSessionPlan } from '@/services/learning/queue'
 import { getLearningSettings } from '@/services/settings'
 import { installPoolFromUrl, DEFAULT_POOL_MANIFEST } from '@/services/content/install'
 import QuickLinkCard from '@/ui/components/QuickLinkCard.vue'
@@ -29,6 +29,9 @@ const { current, packMeta, packDetail, ready, hasPack, poolReady, pool } = app
 const pet = ref<PetView>()
 const resume = ref<ResumeEvaluation>()
 const remaining = ref<number>()
+/** V2 首页口径：今日新词 x/y + 复习到期数，让主卡信息完整 */
+const wordPerDay = ref<number>()
+const reviewDue = ref<number | null>(null)
 
 /** 首次下载离线资源（用户点按钮才开始，避免一进来就静默拉 13MB） */
 const installing = ref(false)
@@ -93,7 +96,11 @@ onMounted(async () => {
     evaluateResume(db),
   ])
   pet.value = petView
+  wordPerDay.value = settings.wordPerDay
   remaining.value = await remainingNewQuota(db, current.value.packId, settings.wordPerDay)
+  reviewDue.value = await buildReviewSessionPlan(db, current.value.packId)
+    .then((plan) => plan.items.length + (plan.more ?? 0))
+    .catch(() => null)
   resume.value = resumeEval
 })
 
@@ -198,8 +205,11 @@ function goLearning() {
 
             <div class="mod-main__stats">
               <span class="mod-main__meta">{{ metaLine }}</span>
-              <span v-if="typeof remaining === 'number'" class="mod-main__meta">
-                今日还剩 {{ remaining }} 个新词
+              <span v-if="typeof remaining === 'number' && wordPerDay" class="mod-main__meta">
+                今日新词 {{ Math.max(0, wordPerDay - remaining) }}/{{ wordPerDay }}
+              </span>
+              <span v-if="reviewDue !== null" class="mod-main__meta">
+                {{ reviewDue > 0 ? `复习 ${reviewDue} 个到期` : '复习已清空' }}
               </span>
             </div>
 

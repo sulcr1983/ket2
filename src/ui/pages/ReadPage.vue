@@ -130,7 +130,12 @@ async function toggleRecord(): Promise<void> {
   score.value = null
   scored.value = false
 
-  const started = await startRecording()
+  const started = await startRecording({
+    // D-113：孩子读完停顿后 VAD 自动停，直接进入评分，不用再点一次
+    onAutoStop: () => {
+      void stopAndEvaluate()
+    },
+  })
   if (!('stop' in started)) {
     degradeText.value = reasonText(started.reason)
     return

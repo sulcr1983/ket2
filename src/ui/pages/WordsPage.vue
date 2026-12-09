@@ -20,6 +20,8 @@ import { resetLearningSession } from '@/ui/composables/useLearningSession'
 import { buildReviewSessionPlan, remainingNewQuota } from '@/services/learning/queue'
 import { evaluateResume, type ResumeEvaluation } from '@/services/learning/resume'
 import { getGateConfig, getLearningSettings } from '@/services/settings'
+import { listAvailablePacks, type AvailablePack } from '@/services/content/catalog-source'
+import { setCurrentPack } from '@/services/content/catalog'
 import { wordsPrimaryAction, wordsPrimaryLabel } from '@/ui/composables/wordsCta'
 import type { LearningGate } from '@/core/gates'
 
@@ -36,6 +38,10 @@ const reviewDue = ref<number | null>(null)
 /** 有可续练会话时，开始学习先询问“继续/重新开始”（PRODUCT §3.4） */
 const resumePrompt = ref(false)
 const pendingAction = ref<'new' | 'review'>('new')
+/** V2 showLibPanel 迁移：背单词页直接弹窗选已装词库，不必先去商店 */
+const libOpen = ref(false)
+const libs = ref<AvailablePack[]>([])
+const libBusy = ref('')
 
 /** 本次关卡（D-096）：识别固定开启，其余可关；只影响本次会话，不改全局设置。 */
 const GATES: Array<{ id: LearningGate; label: string; fixed?: boolean }> = [
@@ -199,6 +205,44 @@ function continueLast() {
   })
 }
 
+/** V2 showLibPanel 迁移：打开已装词库列表，直接切换当前词库 */
+async function openLibPicker(): Promise<void> {
+  const db = app.db.value
+  if (!db) return
+  libOpen.value = true
+  try {
+    const all = await listAvailablePacks(db)
+    libs.value = all.filter((p) => p.state !== 'available')
+  } catch {
+    libs.value = []
+  }
+}
+
+async function pickLib(p: AvailablePack): Promise<void> {
+  const db = app.db.value
+  if (!db || libBusy.value) return
+  if (p.packId === current.value?.packId) {
+    libOpen.value = false
+    return
+  }
+  libBusy.value = p.packId
+  try {
+    const view = await setCurrentPack(db, p.packId)
+    app.applyCurrent(view)
+    libOpen.value = false
+    await load()
+  } catch (e) {
+    error.value = e instanceof Error ? e.message : String(e)
+  } finally {
+    libBusy.value = ''
+  }
+}
+
+function goStoreFromLib(): void {
+  libOpen.value = false
+  void router.push({ name: 'packs' })
+}
+
 onMounted(load)
 </script>
 
@@ -332,13 +376,13 @@ onMounted(load)
           </button>
         </div>
 
-        <button class="card card--row card--current" type="button" @click="router.push({ name: 'packs' })">
+        <button class="card card--row card--current" type="button" @click="openLibPicker">
           <img class="pack__cover" src="/assets/generated/pack-64@2x.webp" alt="" />
           <span class="grow">
             <span class="pack__name">{{ current?.meta.name }}</span>
             <span class="pack__desc">{{ metaLine }} · 正在使用</span>
           </span>
-          <span class="chip chip--mint">当前</span>
+          <span class="chip chip--mint">切换</span>
         </button>
 
         <div class="stats">
@@ -369,6 +413,40 @@ onMounted(load)
         <button class="btn btn--secondary btn--sm" type="button" @click="restartLearning">
           重新开始
         </button>
+      </div>
+    </SheetShell>
+
+    <!-- V2 showLibPanel 迁移：背单词页直接切换已装词库 -->
+    <SheetShell v-model:open="libOpen" title="选择要练的词库">
+      <div class="stack">
+        <button
+          v-for="p in libs"
+          :key="p.packId"
+          class="card card--row"
+          :class="{ 'card--current': p.packId === current?.packId }"
+          type="button"
+          :disabled="libBusy === p.packId"
+          @click="pickLib(p)"
+        >
+          <img class="pack__cover" src="/assets/generated/pack-64@2x.webp" alt="" />
+          <span class="grow">
+            <span class="pack__name">{{ p.name }}</span>
+            <span class="pack__desc">
+              {{ p.count }} 词{{ p.partCount ? ` · ${p.partCount} 个 Part` : '' }}
+            </span>
+          </span>
+          <span v-if="p.packId === current?.packId" class="chip chip--mint">✓ 当前</span>
+        </button>
+
+        <button class="card card--row" type="button" @click="goStoreFromLib">
+          <span class="tileicon tileicon--sky"><UIcon name="i-ph-storefront" /></span>
+          <span class="grow">
+            <span class="pack__name">词库商店</span>
+            <span class="pack__desc">下载新词库</span>
+          </span>
+          <UIcon name="i-ph-caret-right" />
+        </button>
+        <p class="meta">词库的管理与移除在「词汇表」；下载新词库去词库商店。</p>
       </div>
     </SheetShell>
   </section>

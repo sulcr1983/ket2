@@ -1067,6 +1067,35 @@ button.chip:disabled {
 
 .card--stem {
   position: relative;
+  gap: var(--space-2);
+}
+
+/* D-113：词卡收紧——词图不再占满首屏，孩子说与释义优先露出 */
+.card--stem .scene {
+  max-width: 140px;
+}
+
+/* D-113：词卡“孩子说”气泡，替代低对比灰字 */
+.kid-say {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: var(--space-3);
+  border-radius: var(--radius-row);
+  background: var(--color-accent-amber-container);
+  border: var(--border-w) solid var(--color-accent-amber-border);
+}
+
+.kid-say__label {
+  font-size: var(--fs-meta);
+  font-weight: var(--fw-bold);
+  color: var(--color-accent-amber);
+}
+
+.kid-say__text {
+  font-size: var(--fs-body);
+  color: var(--color-text);
+  line-height: 1.5;
 }
 
 .ill--stem {
