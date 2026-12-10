@@ -78,8 +78,8 @@ const manifest = {
   path: 'pack.json',
   poolRef: pack.poolRef,
   pool: {
-    manifestPath: '/content/pool/2026.12.5.1.manifest.json',
-    path: '/content/pool/2026.12.5.1.json',
+    manifestPath: `/content/pool/${pool.ver}.manifest.json`,
+    path: `/content/pool/${pool.ver}.json`,
   },
   source: 'content/source/data/wordpacks/ket-core.json',
   generatedAt: new Date().toISOString(),

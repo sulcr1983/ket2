@@ -1,0 +1,20 @@
+{
+  "packId": "cet6-3",
+  "version": "2026.12.10.1",
+  "schemaVersion": 1,
+  "name": "新东方六级词汇",
+  "count": 2342,
+  "sha256": "b75c47882b42776281c50e31c0975090bd215c9a1daf96e2e02c4c9869c4859f",
+  "rawBytes": 78753,
+  "path": "pack.json",
+  "poolRef": {
+    "ver": "2026.12.10.1",
+    "sha256": "a54185bb9d4c34e4f13adf412ce7f7ea685accf2caf90a37c98bb66e8a0501f1"
+  },
+  "pool": {
+    "manifestPath": "/content/pool/2026.12.10.1.manifest.json",
+    "path": "/content/pool/2026.12.10.1.json"
+  },
+  "source": "content/source/packs-v1/p/cet6-3/2026.10.1/pack.json",
+  "generatedAt": "2026-12-10T14:38:39.450Z"
+}

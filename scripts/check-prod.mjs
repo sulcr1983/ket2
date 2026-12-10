@@ -81,17 +81,23 @@ async function main() {
     }
   }
 
-  // 2) 关键静态资源
+  // 2) 关键静态资源（池与词包版本从本地目录动态读取，避免写死旧版本）
+  const catalog = JSON.parse(readFileSync(resolve(root, 'public/content/pack-catalog.json'), 'utf8'))
+  const catalogPacks = Array.isArray(catalog.packs) ? catalog.packs : []
+  const readPack = catalogPacks.find((p) => p.packId === 'px-ket-read') ?? catalogPacks[0]
+  const poolVer = readPack?.poolVer ?? ''
   const assets = [
     'content/pack-catalog.json',
-    'content/pool/2026.12.5.1.manifest.json',
-    'content/packs/px-ket-read/2026.12.8.1/pack.json',
+    ...(poolVer ? [`content/pool/${poolVer}.manifest.json`] : []),
+    ...(readPack ? [`${String(readPack.baseUrl).replace(/^\//, '')}/pack.json`] : []),
     'content/audio/w/available.mp3',
     'content/images/w/ball.svg',
     'content/audio/e2/a_0.mp3',
     'registerSW.js',
     'sw.js',
   ]
+  if (!poolVer) bad('目录池版本', 'pack-catalog.json 里读不到 poolVer')
+  if (!readPack) bad('目录词包', 'pack-catalog.json 里没有可用的 pack')
   for (const path of assets) {
     const r = await head(`${BASE}/${path}`)
     if (r.status === 200) ok(path, r.type || '200')

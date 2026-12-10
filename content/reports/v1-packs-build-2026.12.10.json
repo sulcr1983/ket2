@@ -1,0 +1,607 @@
+{
+  "generatedAt": "2026-12-10T14:38:40.725Z",
+  "version": "2026.12.10.1",
+  "built": 69,
+  "skipped": [
+    {
+      "id": "ket-1500",
+      "skipped": true,
+      "reason": "teaching-layer-canonical"
+    },
+    {
+      "id": "ket-builtin-original",
+      "skipped": true,
+      "reason": "type:questions"
+    },
+    {
+      "id": "ket-core",
+      "skipped": true,
+      "reason": "teaching-layer-canonical"
+    },
+    {
+      "id": "ket-listen-images",
+      "skipped": true,
+      "reason": "type:questions"
+    },
+    {
+      "id": "ket-official-sample",
+      "skipped": true,
+      "reason": "type:questions"
+    },
+    {
+      "id": "ket-schools-sample",
+      "skipped": true,
+      "reason": "type:questions"
+    },
+    {
+      "id": "ket-topic-all",
+      "skipped": true,
+      "reason": "teaching-layer-canonical"
+    },
+    {
+      "id": "passage-boutique",
+      "skipped": true,
+      "reason": "type:passage"
+    },
+    {
+      "id": "passage-ket-a2",
+      "skipped": true,
+      "reason": "type:passage"
+    },
+    {
+      "id": "passage-pet-b1",
+      "skipped": true,
+      "reason": "type:passage"
+    },
+    {
+      "id": "pet-b1",
+      "skipped": true,
+      "reason": "teaching-layer-canonical"
+    },
+    {
+      "id": "pet-official-sample",
+      "skipped": true,
+      "reason": "type:questions"
+    },
+    {
+      "id": "pet-schools-sample",
+      "skipped": true,
+      "reason": "type:questions"
+    },
+    {
+      "id": "px-ket-listen",
+      "skipped": true,
+      "reason": "teaching-layer-canonical"
+    },
+    {
+      "id": "px-ket-read",
+      "skipped": true,
+      "reason": "teaching-layer-canonical"
+    },
+    {
+      "id": "sight-dolch",
+      "skipped": true,
+      "reason": "teaching-layer-canonical"
+    },
+    {
+      "id": "sight-fry",
+      "skipped": true,
+      "reason": "teaching-layer-canonical"
+    },
+    {
+      "id": "sight-preschool",
+      "skipped": true,
+      "reason": "teaching-layer-canonical"
+    },
+    {
+      "id": "speaking-ket-part1-part2",
+      "skipped": true,
+      "reason": "type:speaking"
+    },
+    {
+      "id": "writing-b1",
+      "skipped": true,
+      "reason": "type:writing"
+    },
+    {
+      "id": "yle-flyers",
+      "skipped": true,
+      "reason": "teaching-layer-canonical"
+    },
+    {
+      "id": "yle-movers",
+      "skipped": true,
+      "reason": "teaching-layer-canonical"
+    },
+    {
+      "id": "yle-starters",
+      "skipped": true,
+      "reason": "teaching-layer-canonical"
+    }
+  ],
+  "packs": [
+    {
+      "id": "bec-2",
+      "name": "商务英语词汇",
+      "words": 2752,
+      "sha256": "489241a12505cb46c0380a8ae0f8ce50ce225752e1f0e4ed2cb98a4dd5902c8a",
+      "outDir": "D:\\test\\ket2\\public\\content\\packs\\bec-2\\2026.12.10.1"
+    },
+    {
+      "id": "bec-3",
+      "name": "新东方BEC词汇",
+      "words": 2825,
+      "sha256": "2417566dfd2bff24b8eed6b56da3da5b8e628252735da316252ab8c438362e69",
+      "outDir": "D:\\test\\ket2\\public\\content\\packs\\bec-3\\2026.12.10.1"
+    },
+    {
+      "id": "beishigaozhong-1",
+      "name": "北师大版高中必修一",
+      "words": 226,
+      "sha256": "8c60aa100a6ed312b8dddd523a0e509982294320dccae98fba6b30e40869a0ad",
+      "outDir": "D:\\test\\ket2\\public\\content\\packs\\beishigaozhong-1\\2026.12.10.1"
+    },
+    {
+      "id": "beishigaozhong-10",
+      "name": "北师大版高中选修十",
+      "words": 266,
+      "sha256": "c1c80747301b398c805c681b700eae7fbe7037bf21a39d47047df64cd51bf4c2",
+      "outDir": "D:\\test\\ket2\\public\\content\\packs\\beishigaozhong-10\\2026.12.10.1"
+    },
+    {
+      "id": "beishigaozhong-11",
+      "name": "北师大版高中选修十一",
+      "words": 329,
+      "sha256": "f9c551ac7da458fd7a6ad16d2c2882cbcf9f80e7d01d986ac76ff1ac91519754",
+      "outDir": "D:\\test\\ket2\\public\\content\\packs\\beishigaozhong-11\\2026.12.10.1"
+    },
+    {
+      "id": "beishigaozhong-2",
+      "name": "北师大版高中必修二",
+      "words": 243,
+      "sha256": "04715e455be5bd05c8b7df192fc0e7aae82d5c2cba332f99b25a3d9f3ef31747",
+      "outDir": "D:\\test\\ket2\\public\\content\\packs\\beishigaozhong-2\\2026.12.10.1"
+    },
+    {
+      "id": "beishigaozhong-3",
+      "name": "北师大版高中必修三",
+      "words": 294,
+      "sha256": "4367e63e5577252533f77513243eb536baca69e46f7945050542c17d4675fe66",
+      "outDir": "D:\\test\\ket2\\public\\content\\packs\\beishigaozhong-3\\2026.12.10.1"
+    },
+    {
+      "id": "beishigaozhong-4",
+      "name": "北师大版高中必修四",
+      "words": 336,
+      "sha256": "4ddeab0a837f574b92b5e3e2797b1e5953cb567adc1b80a6d086099851df37a4",
+      "outDir": "D:\\test\\ket2\\public\\content\\packs\\beishigaozhong-4\\2026.12.10.1"
+    },
+    {
+      "id": "beishigaozhong-5",
+      "name": "北师大版高中必修五",
+      "words": 327,
+      "sha256": "8137ee26afe609c73fd1d6b785da8ad237db9859f45da5486546935a31fa24d8",
+      "outDir": "D:\\test\\ket2\\public\\content\\packs\\beishigaozhong-5\\2026.12.10.1"
+    },
+    {
+      "id": "beishigaozhong-6",
+      "name": "北师大版高中选修六",
+      "words": 271,
+      "sha256": "f9c65ddc906fa6349d8fba1d3a1a1a958566aa2d71fd31ddc9acd208ea853c30",
+      "outDir": "D:\\test\\ket2\\public\\content\\packs\\beishigaozhong-6\\2026.12.10.1"
+    },
+    {
+      "id": "beishigaozhong-7",
+      "name": "北师大版高中选修七",
+      "words": 333,
+      "sha256": "54969edd06670c48e085aeb0662073aec4fbadbb8106b77e8a45cc172c0ac401",
+      "outDir": "D:\\test\\ket2\\public\\content\\packs\\beishigaozhong-7\\2026.12.10.1"
+    },
+    {
+      "id": "beishigaozhong-8",
+      "name": "北师大版高中选修八",
+      "words": 364,
+      "sha256": "9bfdb311e99a0370636ac3e3481bedfa575229469bd1edf08d66a24daf978ad8",
+      "outDir": "D:\\test\\ket2\\public\\content\\packs\\beishigaozhong-8\\2026.12.10.1"
+    },
+    {
+      "id": "beishigaozhong-9",
+      "name": "北师大版高中选修九",
+      "words": 299,
+      "sha256": "b3b967fffe20902c2084a0649ed9b78592b60abcdaf1746086fdc819c5df8af1",
+      "outDir": "D:\\test\\ket2\\public\\content\\packs\\beishigaozhong-9\\2026.12.10.1"
+    },
+    {
+      "id": "cet4-1",
+      "name": "四级真题核心词（正序版）",
+      "words": 1162,
+      "sha256": "c57725b19cce560c5d2be8ba82a98356fdfbcddb9feaf79bb4757ea9c35096cd",
+      "outDir": "D:\\test\\ket2\\public\\content\\packs\\cet4-1\\2026.12.10.1"
+    },
+    {
+      "id": "cet4-2",
+      "name": "四级英语词汇（正序版）",
+      "words": 3739,
+      "sha256": "befdd8708d96a63a9595a526db3e6da96311c99e722bc25e2cb52af557d9aa01",
+      "outDir": "D:\\test\\ket2\\public\\content\\packs\\cet4-2\\2026.12.10.1"
+    },
+    {
+      "id": "cet4-3",
+      "name": "新东方四级词汇",
+      "words": 2607,
+      "sha256": "d5fc2f185282b4f39e7d59b26b36909811cee154217ce0369053730b105a4674",
+      "outDir": "D:\\test\\ket2\\public\\content\\packs\\cet4-3\\2026.12.10.1"
+    },
+    {
+      "id": "cet6-1",
+      "name": "六级真题核心词（正序版）",
+      "words": 1228,
+      "sha256": "9a8e3d926093141dfc74e56c1466d1d4dbb37202b7a47455db3097a8f0c62aaf",
+      "outDir": "D:\\test\\ket2\\public\\content\\packs\\cet6-1\\2026.12.10.1"
+    },
+    {
+      "id": "cet6-2",
+      "name": "六级英语词汇",
+      "words": 2077,
+      "sha256": "6cd7021d81f70d2823779dbe27c742dc7f540f3941a776ecc38dbfb69b94cace",
+      "outDir": "D:\\test\\ket2\\public\\content\\packs\\cet6-2\\2026.12.10.1"
+    },
+    {
+      "id": "cet6-3",
+      "name": "新东方六级词汇",
+      "words": 2342,
+      "sha256": "b75c47882b42776281c50e31c0975090bd215c9a1daf96e2e02c4c9869c4859f",
+      "outDir": "D:\\test\\ket2\\public\\content\\packs\\cet6-3\\2026.12.10.1"
+    },
+    {
+      "id": "chuzhong-2",
+      "name": "初中英语词汇（正序版）",
+      "words": 1413,
+      "sha256": "e0dbf86e691d893b00f37c80a0cc957f3b83cca0052c8aa41ef320b591fdadcb",
+      "outDir": "D:\\test\\ket2\\public\\content\\packs\\chuzhong-2\\2026.12.10.1"
+    },
+    {
+      "id": "chuzhong-3",
+      "name": "新东方初中词汇",
+      "words": 1799,
+      "sha256": "002bfaf34dee8f3ade725fe69f84c4f2c61c8da32476b959e86f0a44f419ebd5",
+      "outDir": "D:\\test\\ket2\\public\\content\\packs\\chuzhong-3\\2026.12.10.1"
+    },
+    {
+      "id": "gaozhong-2",
+      "name": "高中英语词汇（正序版）",
+      "words": 3665,
+      "sha256": "9b6748bf1e000f03a8ae879aaaa83dd3970774b175ad36cacf5c8de76fe00c7c",
+      "outDir": "D:\\test\\ket2\\public\\content\\packs\\gaozhong-2\\2026.12.10.1"
+    },
+    {
+      "id": "gaozhong-3",
+      "name": "新东方高中词汇",
+      "words": 2340,
+      "sha256": "a79a55cf79d43ba45586c0bed6d0387709e5f411769d07f331e719a64379efb3",
+      "outDir": "D:\\test\\ket2\\public\\content\\packs\\gaozhong-3\\2026.12.10.1"
+    },
+    {
+      "id": "gmat-2",
+      "name": "GMAT词汇（正序版）",
+      "words": 3253,
+      "sha256": "addf7082e8cfa5f34d00dd956d43281e81b9af6a869df17d7862fee1fce8261f",
+      "outDir": "D:\\test\\ket2\\public\\content\\packs\\gmat-2\\2026.12.10.1"
+    },
+    {
+      "id": "gmat-3",
+      "name": "新东方GMAT词汇",
+      "words": 3046,
+      "sha256": "ae7f7dd5dbc37eeeb5667de87a7622b17b91c7073ff4758f7b2fa06998a052ff",
+      "outDir": "D:\\test\\ket2\\public\\content\\packs\\gmat-3\\2026.12.10.1"
+    },
+    {
+      "id": "gre-2",
+      "name": "GRE词汇",
+      "words": 7169,
+      "sha256": "ef9b7dff0494e35c6706e15bef5098f327c358fbecf3e4f167ae21fff1f8809a",
+      "outDir": "D:\\test\\ket2\\public\\content\\packs\\gre-2\\2026.12.10.1"
+    },
+    {
+      "id": "gre-3",
+      "name": "新东方GRE词汇",
+      "words": 6513,
+      "sha256": "220e531446c2c83a04b95c3a2650324c16eadb396c799653d57620e31d3fb326",
+      "outDir": "D:\\test\\ket2\\public\\content\\packs\\gre-3\\2026.12.10.1"
+    },
+    {
+      "id": "ielts-2",
+      "name": "雅思词汇（正序版）",
+      "words": 3421,
+      "sha256": "99d7bc394580df2f2b77d8163d033bafbb6835bd66b04e41b0c85fa82276b0a3",
+      "outDir": "D:\\test\\ket2\\public\\content\\packs\\ielts-2\\2026.12.10.1"
+    },
+    {
+      "id": "ielts-3",
+      "name": "新东方雅思词汇",
+      "words": 3572,
+      "sha256": "29d03818cfe1b45d74d99bc8acfd2ee5c3261221f4a5fddfab028e4ea8e241b6",
+      "outDir": "D:\\test\\ket2\\public\\content\\packs\\ielts-3\\2026.12.10.1"
+    },
+    {
+      "id": "kaoyan-1",
+      "name": "考研必考词汇（正序版）",
+      "words": 1340,
+      "sha256": "f958cec0170a8b99921615f75041968d71195a91c2462c27680603632999d7c7",
+      "outDir": "D:\\test\\ket2\\public\\content\\packs\\kaoyan-1\\2026.12.10.1"
+    },
+    {
+      "id": "kaoyan-2",
+      "name": "考研英语词汇",
+      "words": 4532,
+      "sha256": "b19a1e5c737c8e4f4f73e095d241f2d2026b51945bf72c06fb5264d9bf4be2d9",
+      "outDir": "D:\\test\\ket2\\public\\content\\packs\\kaoyan-2\\2026.12.10.1"
+    },
+    {
+      "id": "kaoyan-3",
+      "name": "新东方考研词汇",
+      "words": 3700,
+      "sha256": "ef6a877a08110c154405caafedc68140ac28bcd28aceb5fb7f528b1e86969669",
+      "outDir": "D:\\test\\ket2\\public\\content\\packs\\kaoyan-3\\2026.12.10.1"
+    },
+    {
+      "id": "level4-1",
+      "name": "专四真题高频词（正序版）",
+      "words": 594,
+      "sha256": "26572ba62b3bbdce0fba433e7009ff933664dd1a1c83e46f0b5b83146b240af7",
+      "outDir": "D:\\test\\ket2\\public\\content\\packs\\level4-1\\2026.12.10.1"
+    },
+    {
+      "id": "level4-2",
+      "name": "专四核心词汇（正序版）",
+      "words": 4019,
+      "sha256": "b3b317be49466032f9fc418051ab852a27d8b1211eee43fd4a4120bfff936cd5",
+      "outDir": "D:\\test\\ket2\\public\\content\\packs\\level4-2\\2026.12.10.1"
+    },
+    {
+      "id": "level8-1",
+      "name": "专八真题高频词",
+      "words": 682,
+      "sha256": "3e8ead4d03b5520c9938eecf5ac586e1c7f64c37d2c281eda11e120db6e9333d",
+      "outDir": "D:\\test\\ket2\\public\\content\\packs\\level8-1\\2026.12.10.1"
+    },
+    {
+      "id": "level8-2",
+      "name": "专八核心词汇（正序版）",
+      "words": 12186,
+      "sha256": "d12dbb9236841201424462f1d00bfbded8aea7065294d30bd04b0faa99426b7f",
+      "outDir": "D:\\test\\ket2\\public\\content\\packs\\level8-2\\2026.12.10.1"
+    },
+    {
+      "id": "pep-chuzhong-7-1",
+      "name": "人教版初中英语-七年级上册",
+      "words": 368,
+      "sha256": "7221fd1dca3f5247b3fb0adedc3e7d73053fe44dd5c2c54448315d58b47fd154",
+      "outDir": "D:\\test\\ket2\\public\\content\\packs\\pep-chuzhong-7-1\\2026.12.10.1"
+    },
+    {
+      "id": "pep-chuzhong-7-2",
+      "name": "人教版初中英语-七年级下册",
+      "words": 441,
+      "sha256": "8a89bfc9b54334e0c4542247033c51fec4dc6d7a22f1a449c015cc4743d05fcc",
+      "outDir": "D:\\test\\ket2\\public\\content\\packs\\pep-chuzhong-7-2\\2026.12.10.1"
+    },
+    {
+      "id": "pep-chuzhong-8-1",
+      "name": "人教版初中英语-八年级上册",
+      "words": 403,
+      "sha256": "f4ff9d3dcc0b070ada9cd05f7c5015279300d815bc0812863e67c080e975be34",
+      "outDir": "D:\\test\\ket2\\public\\content\\packs\\pep-chuzhong-8-1\\2026.12.10.1"
+    },
+    {
+      "id": "pep-chuzhong-9-1",
+      "name": "人教版初中英语-九年级全册",
+      "words": 519,
+      "sha256": "562c5774ec897fca2e8a6f08f0c6896221b7ed00b210ff03fdbbc025e0d54bbf",
+      "outDir": "D:\\test\\ket2\\public\\content\\packs\\pep-chuzhong-9-1\\2026.12.10.1"
+    },
+    {
+      "id": "pep-gaozhong-1",
+      "name": "人教版高中英语-必修1",
+      "words": 311,
+      "sha256": "6db575d6778014daf7061e4e3f4c4302b2424b7d77817fe6a5085f3a6810be0d",
+      "outDir": "D:\\test\\ket2\\public\\content\\packs\\pep-gaozhong-1\\2026.12.10.1"
+    },
+    {
+      "id": "pep-gaozhong-10",
+      "name": "人教版高中英语-选修10",
+      "words": 361,
+      "sha256": "898cc0da8a81e9d87d61070c5b16b30c2ec093738e2854726006aad50225b5ea",
+      "outDir": "D:\\test\\ket2\\public\\content\\packs\\pep-gaozhong-10\\2026.12.10.1"
+    },
+    {
+      "id": "pep-gaozhong-11",
+      "name": "人教版高中英语-选修11",
+      "words": 309,
+      "sha256": "5eee91ac6302fad451a6c34c77c066c674f419d62d3bf9baadaf0e7363b54402",
+      "outDir": "D:\\test\\ket2\\public\\content\\packs\\pep-gaozhong-11\\2026.12.10.1"
+    },
+    {
+      "id": "pep-gaozhong-2",
+      "name": "人教版高中英语-必修2",
+      "words": 318,
+      "sha256": "73469350d1e2f448d8ffb2604e0610bdfa1f96aaf6651a3640dd6e43f0ab1932",
+      "outDir": "D:\\test\\ket2\\public\\content\\packs\\pep-gaozhong-2\\2026.12.10.1"
+    },
+    {
+      "id": "pep-gaozhong-3",
+      "name": "人教版高中英语-必修3",
+      "words": 366,
+      "sha256": "211addd5cad9af9582262e7889eb008c7ee33676b9904738395d3621c69af2b1",
+      "outDir": "D:\\test\\ket2\\public\\content\\packs\\pep-gaozhong-3\\2026.12.10.1"
+    },
+    {
+      "id": "pep-gaozhong-4",
+      "name": "人教版高中英语-必修4",
+      "words": 307,
+      "sha256": "e071c81bed319dadce38bf4fb01043b62296c6782ed9fb24b689d292037aa30d",
+      "outDir": "D:\\test\\ket2\\public\\content\\packs\\pep-gaozhong-4\\2026.12.10.1"
+    },
+    {
+      "id": "pep-gaozhong-5",
+      "name": "人教版高中英语-必修5",
+      "words": 357,
+      "sha256": "95744a195b7af4b7ed5c38327bd8380ec8a8bbc179c9d86b3e20d3994fe7ff9f",
+      "outDir": "D:\\test\\ket2\\public\\content\\packs\\pep-gaozhong-5\\2026.12.10.1"
+    },
+    {
+      "id": "pep-gaozhong-6",
+      "name": "人教版高中英语-选修6",
+      "words": 391,
+      "sha256": "62deb241028e3580e06803b897cbf9fa254d8569cd21da66cbb4a8834e7f4467",
+      "outDir": "D:\\test\\ket2\\public\\content\\packs\\pep-gaozhong-6\\2026.12.10.1"
+    },
+    {
+      "id": "pep-gaozhong-7",
+      "name": "人教版高中英语-选修7",
+      "words": 384,
+      "sha256": "ae189974d6b5de3466a3d6a037655150611969c73f280c68f0735422dcdcff25",
+      "outDir": "D:\\test\\ket2\\public\\content\\packs\\pep-gaozhong-7\\2026.12.10.1"
+    },
+    {
+      "id": "pep-gaozhong-8",
+      "name": "人教版高中英语-选修8",
+      "words": 420,
+      "sha256": "7bee3b17a62e81dabb61b3668f565f1880372433fc3427aebbfd9b9b275b8893",
+      "outDir": "D:\\test\\ket2\\public\\content\\packs\\pep-gaozhong-8\\2026.12.10.1"
+    },
+    {
+      "id": "pep-gaozhong-9",
+      "name": "人教版高中英语-选修9",
+      "words": 352,
+      "sha256": "83f483da778432e74698acadb56976d66abe3855b3b11a7d1e03ea0f71f129e5",
+      "outDir": "D:\\test\\ket2\\public\\content\\packs\\pep-gaozhong-9\\2026.12.10.1"
+    },
+    {
+      "id": "pep-xiaoxue-3-1",
+      "name": "人教版小学英语-三年级上册",
+      "words": 62,
+      "sha256": "15bb6d499cbcbfbf3c64b8c72ca0b3262004156e2a95cee85531e62fb4e3adf6",
+      "outDir": "D:\\test\\ket2\\public\\content\\packs\\pep-xiaoxue-3-1\\2026.12.10.1"
+    },
+    {
+      "id": "pep-xiaoxue-3-2",
+      "name": "人教版小学英语-三年级下册",
+      "words": 72,
+      "sha256": "09d99a4059c36e8cd9f380abecb95314b1eb26d22e3b42be779db10c315aaab7",
+      "outDir": "D:\\test\\ket2\\public\\content\\packs\\pep-xiaoxue-3-2\\2026.12.10.1"
+    },
+    {
+      "id": "pep-xiaoxue-4-1",
+      "name": "人教版小学英语-四年级上册",
+      "words": 79,
+      "sha256": "bceb194ca18576bb99902d6dca528a4a49b7bf583689259875d34ba2209087b5",
+      "outDir": "D:\\test\\ket2\\public\\content\\packs\\pep-xiaoxue-4-1\\2026.12.10.1"
+    },
+    {
+      "id": "pep-xiaoxue-4-2",
+      "name": "人教版小学英语-四年级下册",
+      "words": 94,
+      "sha256": "0e68eca77251256ac6e5fcf5e8990cc99c5efeb95208fc134b540515df9ab274",
+      "outDir": "D:\\test\\ket2\\public\\content\\packs\\pep-xiaoxue-4-2\\2026.12.10.1"
+    },
+    {
+      "id": "pep-xiaoxue-5-1",
+      "name": "人教版小学英语-五年级上册",
+      "words": 118,
+      "sha256": "7473dd101d0fa374fdbbe8ec6627a26960cbfbdef55c0aeb1b87b8b947060bed",
+      "outDir": "D:\\test\\ket2\\public\\content\\packs\\pep-xiaoxue-5-1\\2026.12.10.1"
+    },
+    {
+      "id": "pep-xiaoxue-5-2",
+      "name": "人教版小学英语-五年级下册",
+      "words": 135,
+      "sha256": "adbede60ec6b28ad7831d745ca01f698bbd6c8ee42a4e064a637073644a4f399",
+      "outDir": "D:\\test\\ket2\\public\\content\\packs\\pep-xiaoxue-5-2\\2026.12.10.1"
+    },
+    {
+      "id": "pep-xiaoxue-6-1",
+      "name": "人教版小学英语-六年级上册",
+      "words": 124,
+      "sha256": "6fcdec3b9f5dfe662fb41fb42864dcaf65b4ff4a379406c57c467c26b1b25348",
+      "outDir": "D:\\test\\ket2\\public\\content\\packs\\pep-xiaoxue-6-1\\2026.12.10.1"
+    },
+    {
+      "id": "pep-xiaoxue-6-2",
+      "name": "人教版小学英语-六年级下册",
+      "words": 103,
+      "sha256": "8d25e58f81f048cfe7dc6dccab0aaa9d76950f5bf9ffa6aa2e96b7f51fbd5ca6",
+      "outDir": "D:\\test\\ket2\\public\\content\\packs\\pep-xiaoxue-6-2\\2026.12.10.1"
+    },
+    {
+      "id": "sat-2",
+      "name": "SAT词汇",
+      "words": 4418,
+      "sha256": "06ba58b7794b4af6a8039b9f12cbea67189d502e80308b355f43642deff561a5",
+      "outDir": "D:\\test\\ket2\\public\\content\\packs\\sat-2\\2026.12.10.1"
+    },
+    {
+      "id": "sat-3",
+      "name": "新东方SAT词汇",
+      "words": 4456,
+      "sha256": "ae461cc96e3e9113023544c0efc379053c871a5b5fa135c900f1c1484ef41b2f",
+      "outDir": "D:\\test\\ket2\\public\\content\\packs\\sat-3\\2026.12.10.1"
+    },
+    {
+      "id": "toefl-2",
+      "name": "TOEFL词汇",
+      "words": 9211,
+      "sha256": "f223682fb1384b2c75311c06fea16a2b427fb283761da1de0590906be7b0b136",
+      "outDir": "D:\\test\\ket2\\public\\content\\packs\\toefl-2\\2026.12.10.1"
+    },
+    {
+      "id": "toefl-3",
+      "name": "新东方TOEFL词汇",
+      "words": 4262,
+      "sha256": "d25260c34465b4302fa463a85fd1fb5fa90928f0632c4d1d515506fee28d15c2",
+      "outDir": "D:\\test\\ket2\\public\\content\\packs\\toefl-3\\2026.12.10.1"
+    },
+    {
+      "id": "waiyanshe-chuzhong-1",
+      "name": "外研社版初中英语-七年级上册",
+      "words": 591,
+      "sha256": "45052b790ff97077f44c003d39503ee8bfd6d821a80cee10882e828fd7c75808",
+      "outDir": "D:\\test\\ket2\\public\\content\\packs\\waiyanshe-chuzhong-1\\2026.12.10.1"
+    },
+    {
+      "id": "waiyanshe-chuzhong-2",
+      "name": "外研社版初中英语-七年级下册",
+      "words": 406,
+      "sha256": "50ceacfd4878cbd9de48a1115a2e244b6727b0f1fd28e309978eb1fd44972e04",
+      "outDir": "D:\\test\\ket2\\public\\content\\packs\\waiyanshe-chuzhong-2\\2026.12.10.1"
+    },
+    {
+      "id": "waiyanshe-chuzhong-3",
+      "name": "外研社版初中英语-八年级上册",
+      "words": 305,
+      "sha256": "4b2013873c060a4a4819e34cd660d39a64fd2efc0a6c0968eb1de66a1a980b1e",
+      "outDir": "D:\\test\\ket2\\public\\content\\packs\\waiyanshe-chuzhong-3\\2026.12.10.1"
+    },
+    {
+      "id": "waiyanshe-chuzhong-4",
+      "name": "外研社版初中英语-八年级下册",
+      "words": 250,
+      "sha256": "5a3df3b0e1698ae62c7d19de1b3ff556121b795937ed36c7f672de0c90be6c34",
+      "outDir": "D:\\test\\ket2\\public\\content\\packs\\waiyanshe-chuzhong-4\\2026.12.10.1"
+    },
+    {
+      "id": "waiyanshe-chuzhong-5",
+      "name": "外研社版初中英语-九年级上册",
+      "words": 356,
+      "sha256": "880e15c820588acd467483623d843d0ece2428f7088829748b79d3db2b7787a3",
+      "outDir": "D:\\test\\ket2\\public\\content\\packs\\waiyanshe-chuzhong-5\\2026.12.10.1"
+    },
+    {
+      "id": "waiyanshe-chuzhong-6",
+      "name": "外研社版初中英语-九年级下册",
+      "words": 126,
+      "sha256": "f5473253c970322048bda398530fd037ee9df8f9bea4495bf31d493b071dd599",
+      "outDir": "D:\\test\\ket2\\public\\content\\packs\\waiyanshe-chuzhong-6\\2026.12.10.1"
+    }
+  ]
+}

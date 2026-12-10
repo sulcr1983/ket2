@@ -1,0 +1,111 @@
+{
+  "generatedAt": "2026-12-10T13:43:22.735Z",
+  "source": "content/source/pool/lex/2026.12.5.json",
+  "out": "content/source/pool/lex/2026.12.5.json",
+  "scannedAuto": 2436,
+  "filled": 2198,
+  "skippedNoTip": 237,
+  "skippedTemplate": 1,
+  "samples": [
+    {
+      "slug": "ability",
+      "source": "entry.tip",
+      "en": "She has the ability to learn languages quickly."
+    },
+    {
+      "slug": "abroad",
+      "source": "entry.tip",
+      "en": "My brother wants to study abroad next year."
+    },
+    {
+      "slug": "absent",
+      "source": "entry.tip",
+      "en": "Two students were absent from class today."
+    },
+    {
+      "slug": "absolutely",
+      "source": "entry.tip",
+      "en": "The film was absolutely wonderful."
+    },
+    {
+      "slug": "accent",
+      "source": "entry.tip",
+      "en": "He speaks English with an American accent."
+    },
+    {
+      "slug": "accept",
+      "source": "entry.tip",
+      "en": "Please accept this small gift from us."
+    },
+    {
+      "slug": "acceptable",
+      "source": "entry.tip",
+      "en": "Your work is good, but this part is not acceptable."
+    },
+    {
+      "slug": "access",
+      "source": "entry.tip",
+      "en": "Students have free access to the library."
+    },
+    {
+      "slug": "accommodation",
+      "source": "entry.tip",
+      "en": "The price includes accommodation and breakfast."
+    },
+    {
+      "slug": "accompany",
+      "source": "entry.tip",
+      "en": "I will accompany you to the doctor."
+    },
+    {
+      "slug": "account",
+      "source": "entry.tip",
+      "en": "She opened a bank account last week."
+    },
+    {
+      "slug": "accountant",
+      "source": "entry.tip",
+      "en": "My uncle works as an accountant in a big company."
+    },
+    {
+      "slug": "accurate",
+      "source": "entry.tip",
+      "en": "Please give me an accurate answer."
+    },
+    {
+      "slug": "ache",
+      "source": "entry.tip",
+      "en": "I have a bad ache in my back."
+    },
+    {
+      "slug": "achieve",
+      "source": "entry.tip",
+      "en": "You can achieve your dream if you work hard."
+    },
+    {
+      "slug": "achievement",
+      "source": "entry.tip",
+      "en": "Winning the prize was a great achievement."
+    },
+    {
+      "slug": "active",
+      "source": "entry.tip",
+      "en": "My grandmother is still very active at eighty."
+    },
+    {
+      "slug": "actress",
+      "source": "entry.tip",
+      "en": "The actress won an award for her role."
+    },
+    {
+      "slug": "ad",
+      "source": "entry.tip",
+      "en": "I saw an ad for a new phone online."
+    },
+    {
+      "slug": "addition",
+      "source": "entry.tip",
+      "en": "In addition to English, she studies French."
+    }
+  ]
+}

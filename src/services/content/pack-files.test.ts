@@ -35,13 +35,22 @@ function listPackDirs(): string[] {
 }
 
 describe('shipped content packs', () => {
-  it('are reference-only and match the immutable pool', { timeout: 30_000 }, () => {
-    const pool = JSON.parse(
-      readFileSync(resolve(root, 'content/pool/2026.12.5.1.json'), 'utf8'),
-    ) as PoolData
-    const poolManifest = JSON.parse(
-      readFileSync(resolve(root, 'public/content/pool/2026.12.5.1.manifest.json'), 'utf8'),
-    ) as PoolManifest
+  it('are reference-only and match the immutable pool', { timeout: 60_000 }, () => {
+    const pools = new Map<string, { pool: PoolData; manifest: PoolManifest }>()
+    const loadPool = (ver: string) => {
+      const cached = pools.get(ver)
+      if (cached) return cached
+      const pool = JSON.parse(
+        readFileSync(resolve(root, `public/content/pool/${ver}.json`), 'utf8'),
+      ) as PoolData
+      const manifest = JSON.parse(
+        readFileSync(resolve(root, `public/content/pool/${ver}.manifest.json`), 'utf8'),
+      ) as PoolManifest
+      const value = { pool, manifest }
+      pools.set(ver, value)
+      return value
+    }
+
     const dirs = listPackDirs()
     expect(dirs.length).toBeGreaterThanOrEqual(14)
 
@@ -57,7 +66,10 @@ describe('shipped content packs', () => {
       const pack = JSON.parse(packBytes.toString('utf8')) as WordPack
       assertPack(pack)
       assertPackMatchesManifest(pack, manifest)
-      expect(pack.poolRef.ver).toBe(poolManifest.ver)
+
+      // 每个包引用它自己 manifest 声明的池版本：新旧内容版本可以共存
+      const { pool, manifest: poolManifest } = loadPool(pack.poolRef.ver)
+      expect(manifest.pool?.path).toBe(`/content/pool/${poolManifest.ver}.json`)
       expect(pack.poolRef.sha256).toBe(poolManifest.sha256)
       assertPackCoverage(pack, pool)
 

@@ -4,7 +4,7 @@
 
 > **冲突**：按 `ENGINEERING.md` §2 冲突优先级（D-080 单一真源）；归档只读，仅用于追溯。
 
-> **日期**：2026-12-10　**总数**：D-001～D-141。
+> **日期**：2026-12-10　**总数**：D-001～D-143。
 
 
 ---
@@ -1176,6 +1176,35 @@
 - **理由**：默认键盘是为了避免 `a lot of` 这类短句被拼成 `alotof`；但用户明确选择字母块时必须尊重，不能“改了也没用”。
 - **影响**：`SpellPage.vue`、`docs/spec/01`、`docs/spec/12`、`docs/spec/14`、`spelling-tile-wiring.test.ts`。
 - **关联**：D-114、D-118、T-141。
+
+#### D-142　组件路线回归 Nuxt UI，解除 D-117 单轨限制
+- **状态**：已生效（2026-12-10，用户拍板；用户原话「不要老是自己造轮子……有成熟的 vue 组件，为啥会弄得这么复杂」「我的第一性需求做出更好看的前端，其他都可以让路」）
+- **根因**：
+  1. 项目已装 `@nuxt/ui@4.13.1` + `tailwindcss@4.3.5`，`main.ts` 已 `.use(ui)`、`vite.config.ts` 已配 `ui()` 并桥接品牌令牌；但全站只用了 `<UIcon>`（96 处），`UButton` / `UCard` / `UTable` / `UBadge` 均为 0 处。
+  2. D-117 决策 2 规定「业务按钮统一 `.btn`，`UButton` 不再承载业务按钮」，理由是「生成式重写风险高，收编更稳」。该决策避免了当时的大重构风险，但把所有组件都推进了手写 CSS：`components.css` 3722 行 + `patterns.css` 835 行，出现 3 套 `.vlist`、7 个按钮变体、11 个卡片变体、121 处布局声明混入组件层。
+  3. 手写 CSS 类名与 `@apply` 是同一个病：都给样式起名字并集中管理，失去组件封装与局部性。社区共识（Evil Martians《5 best practices for preventing chaos in Tailwind CSS》）明确：Tailwind 的前提是「有设计系统 + 用组件化方式」，并反对 `@apply`。
+- **决策**：
+  1. **组件优先用 Nuxt UI v4**：`UButton` / `UCard` / `UTable` / `UBadge` / `UChip` / `UTabs` / `UAccordion` / `UProgress` / `USwitch` / `UDrawer` 等直接使用，通过 `@theme` + `ui.colors` 语义令牌套用墨玉品牌色，不再手写等价组件。
+  2. **解除 D-117 决策 2**：业务按钮不再强制 `.btn` 单轨；`UButton` 恢复承载业务按钮。`.btn` 保留给 Nuxt UI 不便覆盖的场景，两者不得在同一层级混用。
+  3. **`components.css` 只减不增**：新页面/新功能不得再新增手写组件类；现有类按页面逐步迁移到 Nuxt UI 组件，迁移完成一段删一段。
+  4. **视觉优先**：D-122/D-131 的「对齐原型 v3」从硬约束降为参考基线；当原型与更成熟的组件/规范冲突时，以更好看、更完整、更有设计感为准，并在 `design/visual-gaps.md` 记录偏离。
+  5. **渐进式落地**：先以词汇表页为验证对象（UTable/UBadge + 工具类），签核后再推广到其他页面。
+- **理由**：组件库已装未用是最大的浪费；手写 3722 行 CSS 复刻组件库能力，导致每次新需求只能加补丁。用户明确「做出更好看的前端」是第一性需求，其余约束让路。
+- **影响**：`docs/spec/14`、`docs/spec/12`、`src/ui/components.css`（只减不增）、`src/ui/pages/VocabPage.vue`、`design/visual-gaps.md`。
+- **取代/补充**：取代 D-117 决策 2；补充 D-131（视觉基线可升级）；不改变 D-041 技术栈冻结。
+- **关联**：D-117、D-122、D-131、D-080。
+
+#### D-143　例句内容回填与新版内容发布
+- **状态**：进行中（2026-12-10，用户要求“继续完成例句，不是只隐藏”）
+- **背景**：D-137 已在 UI 层隐藏 `kidSrc=auto` 的模板句并回退 `tip/tipZh`；但这只是显示策略，源池里仍有 2436 条模板句。线上下载的是 `public/content`，词包含 `poolRef`，不能原地改已发布内容版本。
+- **决策**：
+  1. 新增可重复脚本 `content/scripts/backfill-examples.mjs`，只从同一词条自带的 `tip/tipZh` 回填 `kidEx`，并把 `kidSrc` 标为 `v1-tip`；禁止凭空生成或跨词移植例句。
+  2. 找不到可靠 `tip/tipZh` 的条目保持 `auto`，UI 继续隐藏，不显示模板句。
+  3. 生成新 pool 版本，保留旧 `2026.12.5.1` 不覆盖；重建所有引用新 pool 的 pack 版本和 `pack-catalog.json`。
+  4. 更新内容校验与生产冒烟脚本，使它们按新内容版本检查。
+- **理由**：例句属于内容数据，必须进入用户实际下载的新内容版本；同时保留不可变发布历史和可追溯报告。
+- **影响**：`content/scripts/backfill-examples.mjs`、`content/source/pool/lex/2026.12.5.json`、`content/pool/<new>`、`public/content/pool/<new>`、`public/content/packs/*/<new>`、`public/content/pack-catalog.json`、`src/services/content/pack-files.test.ts`、`scripts/check-prod.mjs`。
+- **关联**：D-107、D-137、T-138。
 
 ---
 

@@ -1,0 +1,20 @@
+{
+  "packId": "pep-gaozhong-6",
+  "version": "2026.12.10.1",
+  "schemaVersion": 1,
+  "name": "人教版高中英语-选修6",
+  "count": 391,
+  "sha256": "62deb241028e3580e06803b897cbf9fa254d8569cd21da66cbb4a8834e7f4467",
+  "rawBytes": 13043,
+  "path": "pack.json",
+  "poolRef": {
+    "ver": "2026.12.10.1",
+    "sha256": "a54185bb9d4c34e4f13adf412ce7f7ea685accf2caf90a37c98bb66e8a0501f1"
+  },
+  "pool": {
+    "manifestPath": "/content/pool/2026.12.10.1.manifest.json",
+    "path": "/content/pool/2026.12.10.1.json"
+  },
+  "source": "content/source/packs-v1/p/pep-gaozhong-6/2026.10.1/pack.json",
+  "generatedAt": "2026-12-10T14:38:40.303Z"
+}

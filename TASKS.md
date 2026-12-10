@@ -934,6 +934,18 @@
   - 验收：`npm run check` **65 文件 / 277 项全过**；`npm run check:prod` **13 项全过**，线上 v0.1.19、入口 `index-BJgEI4es.js`、部署 `065443e6`。
   - 证据：`tests/results/prod-smoke/2026-12-10-1796908376309.json`；讯飞服务页实测“连接正常，朗读评测已可用”。
 
+- [x] **T-138 例句回填与新内容版本发布（D-143）** — DONE 2026-12-10
+  - 依据：D-143；用户要求“例句继续完成，不是只隐藏”。
+  - 根因：源池 2436 条 `kidSrc=auto` 是模板句（如 `Look at the nearly.`），线上读 `public/content` 且词包带 `poolRef`，不能原地改已发布内容。
+  - 交付物：
+    - [x] `content/scripts/backfill-examples.mjs`：只从同词条 `tip/tipZh` 回填，禁止编造
+    - [x] 回填 2198 条为 `v1-tip`；237 条无来源、1 条来源仍像模板，保持 `auto` 由 UI 隐藏
+    - [x] 生成新 pool `2026.12.10.1`，24079 个 eid 全复用，旧 `2026.12.5.1` 不覆盖
+    - [x] 重建 83 个词包、`ket-core-parts`、`media-index.json`、`pack-catalog.json` 到 `2026.12.10.1`
+    - [x] 生成脚本改为按 `pool.ver` 动态声明池路径；`pack-files.test` 与 `check-prod` 改为按目录动态取版本
+  - 验收：`npm run check` **65 文件 / 277 项全过**；`npm run check:prod` **13 项全过**，线上池 `2026.12.10.1`、`px-ket-read/2026.12.10.1/pack.json` 可下载、v0.1.19。
+  - 证据：`tests/results/prod-smoke/2026-12-10-1796914180350.json`；部署 `e8124813`；入口 `index-BK2snRzt.js`。
+
 ---
 
 ## 5. 后置任务

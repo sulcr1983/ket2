@@ -1,0 +1,20 @@
+{
+  "packId": "level8-2",
+  "version": "2026.12.10.1",
+  "schemaVersion": 1,
+  "name": "专八核心词汇（正序版）",
+  "count": 12186,
+  "sha256": "d12dbb9236841201424462f1d00bfbded8aea7065294d30bd04b0faa99426b7f",
+  "rawBytes": 415650,
+  "path": "pack.json",
+  "poolRef": {
+    "ver": "2026.12.10.1",
+    "sha256": "a54185bb9d4c34e4f13adf412ce7f7ea685accf2caf90a37c98bb66e8a0501f1"
+  },
+  "pool": {
+    "manifestPath": "/content/pool/2026.12.10.1.manifest.json",
+    "path": "/content/pool/2026.12.10.1.json"
+  },
+  "source": "content/source/packs-v1/p/level8-2/2026.10.1/pack.json",
+  "generatedAt": "2026-12-10T14:38:40.193Z"
+}

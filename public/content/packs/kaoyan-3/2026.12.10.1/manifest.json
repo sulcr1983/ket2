@@ -1,0 +1,20 @@
+{
+  "packId": "kaoyan-3",
+  "version": "2026.12.10.1",
+  "schemaVersion": 1,
+  "name": "新东方考研词汇",
+  "count": 3700,
+  "sha256": "ef6a877a08110c154405caafedc68140ac28bcd28aceb5fb7f528b1e86969669",
+  "rawBytes": 124927,
+  "path": "pack.json",
+  "poolRef": {
+    "ver": "2026.12.10.1",
+    "sha256": "a54185bb9d4c34e4f13adf412ce7f7ea685accf2caf90a37c98bb66e8a0501f1"
+  },
+  "pool": {
+    "manifestPath": "/content/pool/2026.12.10.1.manifest.json",
+    "path": "/content/pool/2026.12.10.1.json"
+  },
+  "source": "content/source/packs-v1/p/kaoyan-3/2026.10.1/pack.json",
+  "generatedAt": "2026-12-10T14:38:39.842Z"
+}
