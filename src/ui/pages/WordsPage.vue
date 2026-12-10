@@ -43,7 +43,7 @@ const pendingAction = ref<'new' | 'review'>('new')
 const libOpen = ref(false)
 const libs = ref<AvailablePack[]>([])
 const libBusy = ref('')
-/** D-130：打开背单词时自动升级当前包的旧版本（避免旧包无 parts、Part 列表为空） */
+/** D-132：打开背单词时自动升级当前包的旧版本（避免旧包无 parts、Part 列表为空） */
 const autoUpdating = ref(false)
 const autoUpdateNote = ref('')
 
@@ -208,7 +208,7 @@ async function load() {
   } finally {
     loading.value = false
   }
-  // D-130：加载完成后检查当前包是否有新版本，有就静默升级（失败不阻断）
+  // D-132：加载完成后检查当前包是否有新版本，有就静默升级（失败不阻断）
   void autoUpdateCurrentPack()
 }
 
