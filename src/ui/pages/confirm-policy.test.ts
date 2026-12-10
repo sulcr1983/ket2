@@ -34,15 +34,17 @@ describe('import replace keeps explicit confirmation', () => {
   })
 })
 
-describe('skip stays confirmation-free', () => {
-  it('skips immediately in the recognition gate', () => {
-    expect(quizPage).toContain('async function skip()')
-    expect(quizPage).not.toMatch(/skip[\s\S]{0,200}confirm\(/)
+describe('skip stays confirmation-free where it exists', () => {
+  it('has no skip entry in the recognition gate (D-140)', () => {
+    expect(quizPage).not.toContain('async function skip()')
+    expect(quizPage).not.toContain('@skip=')
+    expect(quizPage).toContain(':can-skip="false"')
   })
 
   it('skips immediately in the spelling gate', () => {
     expect(spellPage).toContain('async function skip()')
     expect(spellPage).not.toMatch(/skip[\s\S]{0,200}confirm\(/)
+    expect(spellPage).toContain('跳过（入错题本）')
   })
 
   it('never asks for confirmation through the learning shell', () => {

@@ -1,6 +1,7 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { effectScope } from 'vue'
 import { useWordAudioPlayer } from './useWordAudioPlayer'
+import { resetAudioUnlockForTest, unlockAudioForTest } from './useAudioUnlock'
 
 const getWordAudio = vi.fn()
 
@@ -33,6 +34,7 @@ function installFakeAudio(state: FakeState): void {
 
 describe('useWordAudioPlayer', () => {
   beforeEach(() => {
+    resetAudioUnlockForTest()
     getWordAudio.mockReset()
     getWordAudio.mockResolvedValue({ eid: 'e_test', url: 'blob:test', status: 'fetched' })
     vi.unstubAllGlobals()
@@ -59,6 +61,46 @@ describe('useWordAudioPlayer', () => {
 
     player.stop()
     expect(state.instances[2].paused).toBe(true)
+    vi.unstubAllGlobals()
+  })
+
+  it('registers a silent retry when autoplay is blocked, then replays after unlock', async () => {
+    let wordPlays = 0
+    class AutoplayFakeAudio {
+      onended: (() => void) | null = null
+      onerror: (() => void) | null = null
+      constructor(public src: string) {}
+      pause(): void {}
+      async play(): Promise<void> {
+        if (this.src.startsWith('data:audio/wav')) return
+        wordPlays += 1
+        if (wordPlays === 1) {
+          const error = new Error('play() failed because the user did not interact')
+          error.name = 'NotAllowedError'
+          throw error
+        }
+      }
+    }
+    vi.stubGlobal('Audio', AutoplayFakeAudio)
+
+    const scope = effectScope()
+    const player = scope.run(() => useWordAudioPlayer(() => ({}) as IDBDatabase))
+    expect(player).toBeTruthy()
+    if (!player) return
+
+    const ok = await player.play('e_test', { auto: true, blockedHint: '被拦截' })
+    expect(ok).toBe(false)
+    expect(player.hint.value).toBe('')
+    expect(player.status.value).toBe('idle')
+    expect(wordPlays).toBe(1)
+
+    unlockAudioForTest()
+    await Promise.resolve()
+    await Promise.resolve()
+
+    expect(wordPlays).toBe(2)
+    expect(player.hint.value).toBe('')
+    player.stop()
     vi.unstubAllGlobals()
   })
 

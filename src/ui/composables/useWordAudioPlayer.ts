@@ -11,6 +11,7 @@
  */
 import { getCurrentInstance, onUnmounted, ref } from 'vue'
 import { getWordAudio } from '@/services/audio/word-audio'
+import { whenAudioUnlocked } from './useAudioUnlock'
 
 export type AudioPlayStatus = 'idle' | 'playing' | 'failed'
 
@@ -19,6 +20,18 @@ export interface PlayAudioOptions {
   missingHint?: string
   /** 浏览器拒绝播放时的提示 */
   blockedHint?: string
+  /** 是否为自动播放；自动播放被用户手势策略拦截时静默登记补播 */
+  auto?: boolean
+}
+
+function isAutoplayBlocked(error: unknown): boolean {
+  const name = (error as { name?: string } | null)?.name
+  const message = error instanceof Error ? error.message : String(error ?? '')
+  return (
+    name === 'NotAllowedError' ||
+    name === 'SecurityError' ||
+    /autoplay|user.{0,20}interact|play\(\) failed/i.test(message)
+  )
 }
 
 /**
@@ -30,8 +43,11 @@ export function useWordAudioPlayer(db: () => IDBDatabase | undefined) {
   const hint = ref('')
   let current: HTMLAudioElement | null = null
   let playToken = 0
+  let cancelPending: (() => void) | null = null
 
   function stop(): void {
+    cancelPending?.()
+    cancelPending = null
     playToken += 1
     if (!current) return
     current.pause()
@@ -77,8 +93,17 @@ export function useWordAudioPlayer(db: () => IDBDatabase | undefined) {
       }
       await audio.play()
       return true
-    } catch {
+    } catch (error) {
       if (token !== playToken) return false
+      if (options.auto && isAutoplayBlocked(error)) {
+        // D-139：首次自动播放被浏览器策略拦截时静默等待首个用户手势补播，不弹错误提示
+        status.value = 'idle'
+        cancelPending = whenAudioUnlocked(`auto-audio:${eid}:${token}`, () => {
+          cancelPending = null
+          void play(eid, { ...options, auto: false })
+        })
+        return false
+      }
       status.value = 'failed'
       hint.value = options.blockedHint ?? '发音暂时放不出来，点喇叭再试一次。'
       return false

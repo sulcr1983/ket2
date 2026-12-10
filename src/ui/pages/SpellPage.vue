@@ -37,7 +37,6 @@ const session = useLearningSession()
 const packId = computed(() => String(route.params.packId ?? ''))
 
 type Mode = 'tiles' | 'keyboard'
-const mode = ref<Mode>('tiles')
 const defaultMode = ref<Mode>('tiles')
 
 /** 用户已输入的字母（tiles 模式逐个追加；keyboard 模式直接绑定） */
@@ -67,6 +66,13 @@ const isTrickyWord = computed(() => {
   return /[\s.（）()]/.test(w) || spellTarget(w).length > 12
 })
 
+/**
+ * D-141：词组默认键盘，但用户可在“字母块 / 键盘”间手动切换。
+ * 手动选择必须在当前词内生效，不能被 isTrickyWord 反复覆盖。
+ */
+const modeOverride = ref<'tiles' | 'keyboard' | null>(null)
+const effectiveMode = computed(() => modeOverride.value ?? (isTrickyWord.value ? 'keyboard' : defaultMode.value))
+
 const answerPreview = computed(() => {
   const w = spellTarget(String(entry.value?.w ?? ''))
   if (!w) return ''
@@ -86,12 +92,12 @@ const tiles = computed(() => {
 const usedTiles = ref<number[]>([])
 
 const typedWord = computed(() =>
-  mode.value === 'tiles' ? typed.value.join('') : keyboardValue.value,
+  effectiveMode.value === 'tiles' ? typed.value.join('') : keyboardValue.value,
 )
 
 const canSubmit = computed(() => {
   if (revealed.value || submitting.value) return false
-  if (mode.value === 'tiles') {
+  if (effectiveMode.value === 'tiles') {
     return typedWord.value.length > 0 && typedWord.value.length === answerLength.value
   }
   return typedWord.value.length > 0
@@ -102,8 +108,9 @@ async function load() {
   const db = app.db.value
   if (!db) return
   const settings = await getLearningSettings(db)
+  // D-141：当前词重置为默认模式；用户手动切换由 modeOverride 保持到换词
   defaultMode.value = settings.spellMode
-  mode.value = settings.spellMode
+  modeOverride.value = null
   const kind = (route.query.kind as 'new' | 'review' | 'drill') || 'new'
   const eids = kind === 'drill' ? eidsFromQuery(route.query.eids) : undefined
   await session.open(db, {
@@ -152,8 +159,8 @@ function resetPerWord() {
   peeked.value = false
   audioHint.value = ''
   submitError.value = ''
-  // 拼写方式可临时切换，下一词恢复默认（spec 12 §4.10）；D-114：词组/超长词默认键盘
-  mode.value = isTrickyWord.value ? 'keyboard' : defaultMode.value
+  // D-141：下一词恢复默认；词组默认键盘，但本词内用户手动切换由 modeOverride 保持
+  modeOverride.value = null
 }
 
 watch(
@@ -185,7 +192,7 @@ function tapTile(t: { ch: string; id: string }, idx: number) {
 /** D-115：点输入槽里已填的字母直接退回；字母块模式同步释放对应 tiles，不再需要“退格”按钮 */
 function unfill(index: number): void {
   if (revealed.value) return
-  if (mode.value === 'tiles') {
+  if (effectiveMode.value === 'tiles') {
     typed.value = typed.value.slice(0, index)
     usedTiles.value = usedTiles.value.slice(0, index)
   } else {
@@ -208,7 +215,7 @@ async function submit() {
       packId: packId.value,
       eid: entry.value.eid,
       answer: typedWord.value,
-      spellMode: mode.value,
+      spellMode: effectiveMode.value,
       opId: `op_${app.deviceId.value}_${Date.now()}_${Math.random().toString(36).slice(2, 8)}`,
       deviceId: app.deviceId.value,
       sessionErrors: sessionErrors.value,
@@ -279,7 +286,8 @@ function onPrimary(): void {
 async function skip() {
   const db = app.db.value
   if (!db) return
-  await session.skip(db, app.deviceId.value)
+  // D-140：只写跳过事实，不在这里 next；由 advanceGate 统一推进，避免多跳一个词
+  await session.skip(db, app.deviceId.value, 'spelling')
   await advanceGate()
 }
 
@@ -307,7 +315,7 @@ function playAudio(): void {
 
 /** 拼写方式临时切换（当前词生效，下一词恢复默认） */
 function toggleMode() {
-  mode.value = mode.value === 'tiles' ? 'keyboard' : 'tiles'
+  modeOverride.value = effectiveMode.value === 'tiles' ? 'keyboard' : 'tiles'
   typed.value = []
   usedTiles.value = []
   keyboardValue.value = ''
@@ -372,20 +380,19 @@ onMounted(load)
       :index="session.index.value + 1"
       :total="session.total.value"
       stage="拼写"
-      :can-skip="true"
+      :can-skip="false"
       :primary-label="revealed ? (session.isLast.value ? '完成本轮' : '继续') : '提交'"
       :primary-busy="submitting"
       :primary-disabled="!revealed && !canSubmit"
       right-icon="i-ph-keyboard"
       right-label="切换拼写方式"
       @exit="exit"
-      @skip="skip"
       @primary="onPrimary"
       @right="toggleMode"
     >
       <section class="card card--stem card--stem-photo stack">
         <div class="stack stack--sm center">
-          <span class="chip">拼写 · {{ mode === 'tiles' ? '字母块' : '键盘' }}</span>
+          <span class="chip">拼写 · {{ effectiveMode === 'tiles' ? '字母块' : '键盘' }}</span>
           <p v-if="entry?.zh" class="stem__zh">{{ entry.zh }}</p>
           <p v-if="entry?.ph" class="stem__ph">{{ entry.ph }}</p>
           <div class="row">
@@ -396,7 +403,19 @@ onMounted(load)
               <UIcon name="i-ph-eye" />
               看一眼（不计错）
             </button>
+            <button
+              v-if="!revealed"
+              class="link"
+              type="button"
+              aria-describedby="spell-skip-hint"
+              @click="skip"
+            >
+              跳过（入错题本）
+            </button>
           </div>
+          <span id="spell-skip-hint" class="sr-only">
+            跳过会把这个词放进错题本，不计错次；不影响本次进度。
+          </span>
         </div>
 
         <!-- 提示：只显示首字母与长度；看一眼后显示完整拼写 -->
@@ -422,7 +441,7 @@ onMounted(load)
         </div>
 
         <!-- 字母块（原型 slot-row / tile.is-used） -->
-        <div v-if="mode === 'tiles'" class="slot-row">
+        <div v-if="effectiveMode === 'tiles'" class="slot-row">
           <button
             v-for="(t, i) in tiles"
             :key="t.id"

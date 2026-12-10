@@ -278,18 +278,18 @@ function createLearningSession() {
     else attempts.value = [...attempts.value, { eid: item.word.eid, correct, firstCorrect: correct }]
   }
 
-  async function skip(db: IDBDatabase, deviceId: string): Promise<void> {
+  async function skip(db: IDBDatabase, deviceId: string, stage: 'recognition' | 'spelling' = 'recognition'): Promise<void> {
     const item = current.value
     if (!item || !plan.value) return
     await skipWord(db, {
       packId: plan.value.pack.packId,
       eid: item.word.eid,
-      stage: 'recognition',
+      stage,
       opId: newOpId(deviceId),
       deviceId,
     })
     attempts.value = [...attempts.value, { eid: item.word.eid, skipped: true }]
-    next()
+    // D-140：不再 next()；页面调用 advanceGate 统一推进，避免多跳一个词
   }
 
   function next(): boolean {

@@ -31,4 +31,14 @@ describe('spelling page tile wiring', () => {
     expect(spellPage).not.toContain('function backspace()')
     expect(spellPage).toContain('function peek()')
   })
+
+  it('lets a short phrase switch back from keyboard to tiles (D-141)', () => {
+    expect(spellPage).toContain('const modeOverride = ref')
+    expect(spellPage).toContain('const effectiveMode = computed')
+    expect(spellPage).toContain('modeOverride.value = effectiveMode.value')
+    expect(spellPage).not.toContain('const mode = ref')
+    expect(spellPage).not.toContain('mode.value')
+    expect(spellPage).not.toContain('{{ mode ===')
+    expect(spellPage).toContain('effectiveMode === \'tiles\'')
+  })
 })

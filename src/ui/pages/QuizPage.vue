@@ -27,11 +27,11 @@ import {
   RECOGNITION_VARIANTS,
   type RecognitionVariant,
 } from '@/core/recognition'
-import { getWordAudio } from '@/services/audio/word-audio'
 import { getEntry, getInstalledPack } from '@/services/content/read'
+import { getWordMedia, type WordMedia } from '@/services/content/media'
 import type { PoolEntry } from '@/core/pack'
 import { getGateConfig, getLearningSettings } from '@/services/settings'
-import { useWordAudioPlayer } from '@/ui/composables/useWordAudioPlayer'
+import { useWordAudioPlayer, type PlayAudioOptions } from '@/ui/composables/useWordAudioPlayer'
 import type { ResolvedGateConfig } from '@/core/gates'
 
 const route = useRoute()
@@ -66,6 +66,8 @@ const feedback = ref<'ok' | 'bad' | ''>('')
 const audio = useWordAudioPlayer(() => app.db.value)
 const audioState = audio.status
 const audioHint = audio.hint
+/** D-138：识别卡显示当前词真实图片；无图收起 */
+const media = ref<WordMedia | null>(null)
 /** 保存失败时可见错误 + 重试；不能假装首答已落库 */
 const answerError = ref('')
 const pendingPick = ref<{ opt: string; correct: boolean } | null>(null)
@@ -132,6 +134,16 @@ const options = computed<string[]>(() => {
 
 /** D-137：非最后一句答对后自动跳转，不再显示“继续”按钮 */
 
+async function refreshMedia(): Promise<void> {
+  const db = app.db.value
+  const e = entry.value
+  if (!db || !e) {
+    media.value = null
+    return
+  }
+  media.value = await getWordMedia(db, e.eid).catch(() => null)
+}
+
 async function load() {
   await app.boot()
   const db = app.db.value
@@ -148,6 +160,7 @@ async function load() {
     ...(eids ? { eids } : {}),
   })
   gates.value = await getGateConfig(db, packId.value, modulesFromSkip(route.query.skip))
+  await refreshMedia()
 
   // 小队列（1 个到期/剩余额度 1）也要有 3 个干扰项；只取 24 个，避免读整包
   if (session.items.value.length < 4) {
@@ -160,7 +173,7 @@ async function load() {
     }
   }
   // D-133：识别关承担单词音；所有变体进入时按 autoSpeak 自动播一次
-  if (autoSpeak.value && entry.value?.slug) void playAudio()
+  if (autoSpeak.value && entry.value?.slug) void playAudio({ auto: true })
 }
 
 const gates = ref<ResolvedGateConfig>()
@@ -201,8 +214,9 @@ watch(
   () => session.index.value,
   () => {
     resetPerWord()
-    // 听音变体换词后自动播一遍；其他变体不自动播。
-    if (autoSpeak.value) void playAudio()
+    void refreshMedia()
+    // 换词后的自动发音同样允许在首个手势后补播
+    if (autoSpeak.value) void playAudio({ auto: true })
   },
 )
 
@@ -273,14 +287,6 @@ async function goNext() {
   await advanceGate()
 }
 
-async function skip() {
-  const db = app.db.value
-  if (!db) return
-  // 跳过：入错词本、不评 FSRS、不计额度（契约 §3.1），随后推进关卡
-  await session.skip(db, app.deviceId.value)
-  await advanceGate()
-}
-
 async function exit() {
   // 退出不弹确认，自动保存续练点（契约 §4：saveDrillSession 已在 open 时保存）
   await router.replace({ name: 'words' })
@@ -303,15 +309,16 @@ function cycleVariant() {
   const nextVariant = RECOGNITION_VARIANTS[(idx + 1) % RECOGNITION_VARIANTS.length]
   overrides.value = withVariantOverride(overrides.value, it.key, nextVariant)
   resetPerWord()
-  if (autoSpeak.value) void playAudio()
+  if (autoSpeak.value) void playAudio({ auto: true })
 }
 
-function playAudio(): void {
+function playAudio(options: PlayAudioOptions = {}): void {
   const e = entry.value
   if (!e) return
   void audio.play(e.eid, {
     missingHint: '这个词暂时没有发音，先按拼写选。',
     blockedHint: '浏览器阻止了发音，点“听发音”再试一次。',
+    ...options,
   })
 }
 
@@ -374,15 +381,14 @@ onMounted(load)
       :index="session.index.value + 1"
       :total="session.total.value"
       stage="识别"
-      :can-skip="!pickedCorrect"
+      :can-skip="false"
       :primary-label="session.isLast.value && pickedCorrect ? '完成本轮' : ''"
       :primary-busy="submitting"
       right-icon="i-ph-speaker-high"
       right-label="重播单词发音"
       @exit="exit"
-      @skip="skip"
       @primary="goNext"
-      @right="playAudio"
+      @right="playAudio({})"
     >
       <!-- 题干卡（原型 .card--stem） -->
       <section class="card card--stem card--stem-photo">
@@ -397,7 +403,7 @@ onMounted(load)
               class="audio"
               type="button"
               aria-label="听单词发音"
-              @click="playAudio"
+              @click="playAudio({})"
             >
               <UIcon name="i-ph-speaker-high" />
             </button>
@@ -406,7 +412,7 @@ onMounted(load)
 
         <!-- 听音变体不显示词形 -->
         <div v-if="variant === 'listening'" class="stack stack--sm center">
-          <button class="audio audio--lg" type="button" aria-label="点这里听发音" @click="playAudio">
+          <button class="audio audio--lg" type="button" aria-label="点这里听发音" @click="playAudio({})">
             <UIcon name="i-ph-speaker-high" />
           </button>
           <p class="stem__ph">听发音，选出正确的意思</p>
@@ -420,6 +426,9 @@ onMounted(load)
           <p class="stem__word">{{ entry?.w }}</p>
           <p v-if="entry?.ph" class="stem__ph">{{ entry.ph }}</p>
         </div>
+
+        <!-- D-138：当前词真实图片；无图直接收起 -->
+        <img v-if="media?.image" class="ill ill--stem" :src="media.image" alt="" />
       </section>
 
       <div v-if="degraded" class="banner banner--warn">
