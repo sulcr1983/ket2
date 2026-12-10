@@ -1,0 +1,20 @@
+{
+  "packId": "pep-gaozhong-9",
+  "version": "2026.12.11.1",
+  "schemaVersion": 1,
+  "name": "人教版高中英语-选修9",
+  "count": 352,
+  "sha256": "d87df499f798c94cfb5fd92346291946c108e5de9a1ab46b61aa06b2116890a0",
+  "rawBytes": 11756,
+  "path": "pack.json",
+  "poolRef": {
+    "ver": "2026.12.11.1",
+    "sha256": "bd775491f8888c8c313994d37b86e003a5d08af1162361e6a792b61767d5a39c"
+  },
+  "pool": {
+    "manifestPath": "/content/pool/2026.12.11.1.manifest.json",
+    "path": "/content/pool/2026.12.11.1.json"
+  },
+  "source": "content/source/packs-v1/p/pep-gaozhong-9/2026.10.1/pack.json",
+  "generatedAt": "2026-12-10T14:58:16.802Z"
+}

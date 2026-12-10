@@ -1,0 +1,113 @@
+{
+  "generatedAt": "2026-12-10T14:58:03.235Z",
+  "version": "2026.12.11.1",
+  "poolVer": "2026.12.11.1",
+  "built": 13,
+  "skipped": [],
+  "packs": [
+    {
+      "packId": "ket-1500",
+      "name": "KET 官方词库",
+      "words": 1711,
+      "sha256": "b2318798374869754cb8c5cd3a1199294007f0379a301a1bb9e784939a56de03",
+      "rawBytes": 57296,
+      "outDir": "D:\\test\\ket2\\public\\content\\packs\\ket-1500\\2026.12.11.1"
+    },
+    {
+      "packId": "ket-core",
+      "name": "强化词 · KET Part1 必背核心词",
+      "words": 82,
+      "sha256": "c306dca922ee28295330348bff7aa6cf904455acae4367b17baca1ac2df11bb4",
+      "rawBytes": 2866,
+      "outDir": "D:\\test\\ket2\\public\\content\\packs\\ket-core\\2026.12.11.1"
+    },
+    {
+      "packId": "ket-topic-all",
+      "name": "KET 考试配搭词库",
+      "words": 372,
+      "sha256": "e1caf8b1b41eff464dae51b565fbe23d001d70c21c73299c1b26ed334214eea5",
+      "rawBytes": 12408,
+      "outDir": "D:\\test\\ket2\\public\\content\\packs\\ket-topic-all\\2026.12.11.1"
+    },
+    {
+      "packId": "pet-b1",
+      "name": "PET 官方词库（B1）",
+      "words": 2851,
+      "sha256": "8040cc95a88a06555b3346842d81c6c6bc5db21b6dc2704fcb7fdab02baea75d",
+      "rawBytes": 96062,
+      "outDir": "D:\\test\\ket2\\public\\content\\packs\\pet-b1\\2026.12.11.1"
+    },
+    {
+      "packId": "px-ket-listen",
+      "name": "培训机构 KET 听力讲义 · 真题高频词",
+      "words": 904,
+      "sha256": "82f16bdc225f26acd7fad6fffb7b337e29240bc7b6bf45802aa9788f4197d1ea",
+      "rawBytes": 47485,
+      "outDir": "D:\\test\\ket2\\public\\content\\packs\\px-ket-listen\\2026.12.11.1"
+    },
+    {
+      "packId": "px-ket-read",
+      "name": "培训机构 KET 阅读讲义 · 真题高频词",
+      "words": 646,
+      "sha256": "47c2b16d3a1dfe610b693355f8217aeef233ca1484b4fe983c2574f4ada6960a",
+      "rawBytes": 34259,
+      "outDir": "D:\\test\\ket2\\public\\content\\packs\\px-ket-read\\2026.12.11.1"
+    },
+    {
+      "packId": "sight-dolch",
+      "name": "Sight Words 全套 · 道尔奇 315",
+      "words": 315,
+      "sha256": "6c18202f56a908a4c7777cce9ba0106d19a805723e48e5c2200c01fd6b1e2be1",
+      "rawBytes": 10538,
+      "outDir": "D:\\test\\ket2\\public\\content\\packs\\sight-dolch\\2026.12.11.1"
+    },
+    {
+      "packId": "sight-fry",
+      "name": "Fry 高频词 1000",
+      "words": 1000,
+      "sha256": "3b0c8bb480356a71f4117b074e9672050f155a38779dfb772691b10b42f3dea7",
+      "rawBytes": 33125,
+      "outDir": "D:\\test\\ket2\\public\\content\\packs\\sight-fry\\2026.12.11.1"
+    },
+    {
+      "packId": "sight-preschool",
+      "name": "幼儿高频词 · Sight Words 92",
+      "words": 92,
+      "sha256": "5142ad77fa2b89a144d1a521f0a687027f979417f7904f21fb3c1ebce46eaac3",
+      "rawBytes": 3188,
+      "outDir": "D:\\test\\ket2\\public\\content\\packs\\sight-preschool\\2026.12.11.1"
+    },
+    {
+      "packId": "vocab",
+      "name": "基础词汇",
+      "words": 380,
+      "sha256": "add17f5fc434eb297c080e2bd7f8262992f458741f5c5b35f7553b1f084432be",
+      "rawBytes": 12654,
+      "outDir": "D:\\test\\ket2\\public\\content\\packs\\vocab\\2026.12.11.1"
+    },
+    {
+      "packId": "yle-flyers",
+      "name": "YLE Flyers 词表（A2）",
+      "words": 504,
+      "sha256": "7acc4134cfa306324128071e2f531a0f4323d0c5ffda5b03ff2be61f8d215a3f",
+      "rawBytes": 16764,
+      "outDir": "D:\\test\\ket2\\public\\content\\packs\\yle-flyers\\2026.12.11.1"
+    },
+    {
+      "packId": "yle-movers",
+      "name": "YLE Movers 词表（A1）",
+      "words": 353,
+      "sha256": "c880b5bc433afc796912ca1417625da64d8d787ace481acfe1fe01ba392a1226",
+      "rawBytes": 11781,
+      "outDir": "D:\\test\\ket2\\public\\content\\packs\\yle-movers\\2026.12.11.1"
+    },
+    {
+      "packId": "yle-starters",
+      "name": "YLE Starters 词表（Pre A1）",
+      "words": 441,
+      "sha256": "fe8e95afaccb0c697884eeb01ae306c52a734bde338606ca9e8e619ae0c066dc",
+      "rawBytes": 14693,
+      "outDir": "D:\\test\\ket2\\public\\content\\packs\\yle-starters\\2026.12.11.1"
+    }
+  ]
+}

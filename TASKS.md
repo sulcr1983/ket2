@@ -946,6 +946,18 @@
   - 验收：`npm run check` **65 文件 / 277 项全过**；`npm run check:prod` **13 项全过**，线上池 `2026.12.10.1`、`px-ket-read/2026.12.10.1/pack.json` 可下载、v0.1.19。
   - 证据：`tests/results/prod-smoke/2026-12-10-1796914180350.json`；部署 `e8124813`；入口 `index-BK2snRzt.js`。
 
+- [x] **T-139 剩余 238 条无源例句人工撰写与全覆盖发布（D-144）** — DONE 2026-12-10
+  - 依据：D-144；用户要求“继续执行”，把例句彻底补完。
+  - 前提：这 238 条在 V1 词包中也无 `tip/tipZh`（探测 `canFill: 0`），全是基础词、专名、缩写、复数、过去式。
+  - 交付物：
+    - [x] `content/scripts/fill-example-gaps.mjs`：238 条人工例句映射表，一条一行可 review，禁止模板拼接
+    - [x] 覆盖 `adjective`/`April`/`am`/`can_t`/`birds`/`climbed` 等全部 238 条，`stillAuto: 0`
+    - [x] 生成新 pool `2026.12.11.1`（24079 条，eid 全复用），旧 `2026.12.10.1`/`2026.12.5.1` 保留
+    - [x] 重建 83 个词包、`ket-core-parts`、媒体索引、目录到 `2026.12.11.1`
+  - 验收：`npm run check` **65 文件 / 277 项全过**；`npm run check:prod` **13 项全过**，线上池 `2026.12.11.1`、`px-ket-read/2026.12.11.1/pack.json` 可下载、v0.1.19。
+  - 证据：`tests/results/prod-smoke/2026-12-10-1796915038903.json`；部署 `362f1072`。
+  - 结果：词库中 `kidSrc=auto` 模板句已清零（`hand` 370 + `v1-tip` 2198），不再有 `Look at the xxx.` 这类例句。
+
 ---
 
 ## 5. 后置任务

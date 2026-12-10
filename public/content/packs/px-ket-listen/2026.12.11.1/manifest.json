@@ -1,0 +1,20 @@
+{
+  "packId": "px-ket-listen",
+  "version": "2026.12.11.1",
+  "schemaVersion": 1,
+  "name": "培训机构 KET 听力讲义 · 真题高频词",
+  "count": 904,
+  "sha256": "82f16bdc225f26acd7fad6fffb7b337e29240bc7b6bf45802aa9788f4197d1ea",
+  "rawBytes": 47485,
+  "path": "pack.json",
+  "poolRef": {
+    "ver": "2026.12.11.1",
+    "sha256": "bd775491f8888c8c313994d37b86e003a5d08af1162361e6a792b61767d5a39c"
+  },
+  "pool": {
+    "manifestPath": "/content/pool/2026.12.11.1.manifest.json",
+    "path": "/content/pool/2026.12.11.1.json"
+  },
+  "source": "content/source/teach/px-ket-listen.json",
+  "generatedAt": "2026-12-10T14:58:03.054Z"
+}

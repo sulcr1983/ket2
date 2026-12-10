@@ -1,0 +1,20 @@
+{
+  "packId": "level4-2",
+  "version": "2026.12.11.1",
+  "schemaVersion": 1,
+  "name": "专四核心词汇（正序版）",
+  "count": 4019,
+  "sha256": "60274937d0f1338364691caf918a923d445f0f23620ee428287c5e6b56b8d7d7",
+  "rawBytes": 135785,
+  "path": "pack.json",
+  "poolRef": {
+    "ver": "2026.12.11.1",
+    "sha256": "bd775491f8888c8c313994d37b86e003a5d08af1162361e6a792b61767d5a39c"
+  },
+  "pool": {
+    "manifestPath": "/content/pool/2026.12.11.1.manifest.json",
+    "path": "/content/pool/2026.12.11.1.json"
+  },
+  "source": "content/source/packs-v1/p/level4-2/2026.10.1/pack.json",
+  "generatedAt": "2026-12-10T14:58:16.327Z"
+}

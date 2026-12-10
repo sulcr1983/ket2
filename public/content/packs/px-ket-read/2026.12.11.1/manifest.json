@@ -1,0 +1,20 @@
+{
+  "packId": "px-ket-read",
+  "version": "2026.12.11.1",
+  "schemaVersion": 1,
+  "name": "培训机构 KET 阅读讲义 · 真题高频词",
+  "count": 646,
+  "sha256": "47c2b16d3a1dfe610b693355f8217aeef233ca1484b4fe983c2574f4ada6960a",
+  "rawBytes": 34259,
+  "path": "pack.json",
+  "poolRef": {
+    "ver": "2026.12.11.1",
+    "sha256": "bd775491f8888c8c313994d37b86e003a5d08af1162361e6a792b61767d5a39c"
+  },
+  "pool": {
+    "manifestPath": "/content/pool/2026.12.11.1.manifest.json",
+    "path": "/content/pool/2026.12.11.1.json"
+  },
+  "source": "content/source/teach/px-ket-read.json",
+  "generatedAt": "2026-12-10T14:58:03.090Z"
+}

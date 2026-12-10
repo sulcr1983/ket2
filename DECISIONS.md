@@ -4,7 +4,7 @@
 
 > **冲突**：按 `ENGINEERING.md` §2 冲突优先级（D-080 单一真源）；归档只读，仅用于追溯。
 
-> **日期**：2026-12-10　**总数**：D-001～D-143。
+> **日期**：2026-12-10　**总数**：D-001～D-144。
 
 
 ---
@@ -1205,6 +1205,19 @@
 - **理由**：例句属于内容数据，必须进入用户实际下载的新内容版本；同时保留不可变发布历史和可追溯报告。
 - **影响**：`content/scripts/backfill-examples.mjs`、`content/source/pool/lex/2026.12.5.json`、`content/pool/<new>`、`public/content/pool/<new>`、`public/content/packs/*/<new>`、`public/content/pack-catalog.json`、`src/services/content/pack-files.test.ts`、`scripts/check-prod.mjs`。
 - **关联**：D-107、D-137、T-138。
+
+#### D-144　剩余 238 条无源例句人工撰写
+- **状态**：进行中（2026-12-10，用户要求“继续执行”，把例句彻底补完）
+- **背景**：D-143 已回填 2198 条；剩余 238 条在 V1 词包中也无 `tip/tipZh`（探测 `canFill: 0`），全是基础词、专名、缩写、复数与过去式（如 `April`、`am`、`can_t`、`birds`、`climbed`）。
+- **决策**：
+  1. 只对这 238 条**人工撰写**例句：一句简单英文 + 对应中文，写在可 review 的映射表 `content/scripts/fill-example-gaps.mjs` 里，一条一行。
+  2. 硬规则：语法必须成立；句子长度以 4–9 词为主；用词不超出该词条释义；不使用 `Look at the X.` 这类模板；缩写、复数、过去式要与词形一致。
+  3. 回填后 `kidSrc` 标为 `hand`（与既有手工例句同源可信），并生成覆盖报告：已写、未写、样例。
+  4. 未在映射表中的 `auto` 条目保持原样并由 UI 隐藏，不得为了“覆盖率”硬塞句子。
+  5. 生成新的不可变内容版本（`2026.12.11.1`），旧版本保留。
+- **理由**：家庭自用场景下，基础词需要的是一句正确的示范，而不是继续缺例句；人工逐条写可控、可查，避免再次出现批量模板垃圾。
+- **影响**：`content/scripts/fill-example-gaps.mjs`、`content/source/pool/lex/2026.12.5.json`、新 pool/词包/目录、`TASKS.md`。
+- **关联**：D-107、D-137、D-143、T-139。
 
 ---
 

@@ -1,0 +1,20 @@
+{
+  "packId": "gmat-2",
+  "version": "2026.12.11.1",
+  "schemaVersion": 1,
+  "name": "GMAT词汇（正序版）",
+  "count": 3253,
+  "sha256": "a96cf4d4d47ddb73b90a3e305dcb814c2b2b3662064cb755dcfd004e7789436d",
+  "rawBytes": 109731,
+  "path": "pack.json",
+  "poolRef": {
+    "ver": "2026.12.11.1",
+    "sha256": "bd775491f8888c8c313994d37b86e003a5d08af1162361e6a792b61767d5a39c"
+  },
+  "pool": {
+    "manifestPath": "/content/pool/2026.12.11.1.manifest.json",
+    "path": "/content/pool/2026.12.11.1.json"
+  },
+  "source": "content/source/packs-v1/p/gmat-2/2026.10.1/pack.json",
+  "generatedAt": "2026-12-10T14:58:15.687Z"
+}

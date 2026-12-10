@@ -1,0 +1,20 @@
+{
+  "packId": "beishigaozhong-9",
+  "version": "2026.12.11.1",
+  "schemaVersion": 1,
+  "name": "北师大版高中选修九",
+  "count": 299,
+  "sha256": "da4b0cc1293a653972ca3700469cedf4976f23c90b4ee6b71583a75ebb10a267",
+  "rawBytes": 10007,
+  "path": "pack.json",
+  "poolRef": {
+    "ver": "2026.12.11.1",
+    "sha256": "bd775491f8888c8c313994d37b86e003a5d08af1162361e6a792b61767d5a39c"
+  },
+  "pool": {
+    "manifestPath": "/content/pool/2026.12.11.1.manifest.json",
+    "path": "/content/pool/2026.12.11.1.json"
+  },
+  "source": "content/source/packs-v1/p/beishigaozhong-9/2026.10.1/pack.json",
+  "generatedAt": "2026-12-10T14:58:15.417Z"
+}

@@ -1,0 +1,20 @@
+{
+  "packId": "pep-xiaoxue-5-2",
+  "version": "2026.12.11.1",
+  "schemaVersion": 1,
+  "name": "人教版小学英语-五年级下册",
+  "count": 135,
+  "sha256": "a46874d96c682b8ae516f2ca65ff7ead78e73eaa618f6dee253e0eedd5fa30c0",
+  "rawBytes": 4604,
+  "path": "pack.json",
+  "poolRef": {
+    "ver": "2026.12.11.1",
+    "sha256": "bd775491f8888c8c313994d37b86e003a5d08af1162361e6a792b61767d5a39c"
+  },
+  "pool": {
+    "manifestPath": "/content/pool/2026.12.11.1.manifest.json",
+    "path": "/content/pool/2026.12.11.1.json"
+  },
+  "source": "content/source/packs-v1/p/pep-xiaoxue-5-2/2026.11.1/pack.json",
+  "generatedAt": "2026-12-10T14:58:16.855Z"
+}

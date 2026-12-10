@@ -1,0 +1,20 @@
+{
+  "packId": "pep-gaozhong-4",
+  "version": "2026.12.11.1",
+  "schemaVersion": 1,
+  "name": "人教版高中英语-必修4",
+  "count": 307,
+  "sha256": "706f9de0e8d218c6747bc1bc37a8bb3be7394916a0ede420fff0ee39b643a33c",
+  "rawBytes": 10271,
+  "path": "pack.json",
+  "poolRef": {
+    "ver": "2026.12.11.1",
+    "sha256": "bd775491f8888c8c313994d37b86e003a5d08af1162361e6a792b61767d5a39c"
+  },
+  "pool": {
+    "manifestPath": "/content/pool/2026.12.11.1.manifest.json",
+    "path": "/content/pool/2026.12.11.1.json"
+  },
+  "source": "content/source/packs-v1/p/pep-gaozhong-4/2026.10.1/pack.json",
+  "generatedAt": "2026-12-10T14:58:16.728Z"
+}
