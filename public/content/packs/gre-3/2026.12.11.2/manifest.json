@@ -1,0 +1,20 @@
+{
+  "packId": "gre-3",
+  "version": "2026.12.11.2",
+  "schemaVersion": 1,
+  "name": "新东方GRE词汇",
+  "count": 6513,
+  "sha256": "e17c7729889d99ad35a09a656cc05fb313081fcf031bac0c9c58cb15811ebfea",
+  "rawBytes": 220563,
+  "path": "pack.json",
+  "poolRef": {
+    "ver": "2026.12.11.2",
+    "sha256": "fdca7a9a8322a9252d6212f5469b3911a340cb4b2ac6d9316a8bb29070e9d7ab"
+  },
+  "pool": {
+    "manifestPath": "/content/pool/2026.12.11.2.manifest.json",
+    "path": "/content/pool/2026.12.11.2.json"
+  },
+  "source": "content/source/packs-v1/p/gre-3/2026.10.1/pack.json",
+  "generatedAt": "2026-12-10T16:19:43.180Z"
+}

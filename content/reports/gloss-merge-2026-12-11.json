@@ -1,0 +1,117 @@
+{
+  "generatedAt": "2026-12-10T16:16:14.835Z",
+  "source": "content/source/pool/lex/2026.12.5.json",
+  "glossDir": "D:/test/ket/data/pool-enrich/ai-gloss",
+  "replacedTemplateCount": 6,
+  "replacedOffTargetCount": 92,
+  "keptV1": 3238,
+  "keptNoCandidate": 4,
+  "candidateRejected": 3,
+  "replacedTemplate": [
+    {
+      "slug": "board",
+      "from": "Look at the board.",
+      "to": "Workers boarded the broken window."
+    },
+    {
+      "slug": "chart",
+      "from": "Look at the chart on the wall.",
+      "to": "The chart shows how tall we grew."
+    },
+    {
+      "slug": "clock",
+      "from": "Look at the clock.",
+      "to": "The clock on the kitchen wall stopped at six."
+    },
+    {
+      "slug": "look",
+      "from": "Look at the book.",
+      "to": "Take a quick look at my new bike."
+    },
+    {
+      "slug": "look_at",
+      "from": "Look at the bright moon.",
+      "to": "Look at the big bird in the tree."
+    },
+    {
+      "slug": "scale",
+      "from": "Look at the scale on the ruler.",
+      "to": "The flood was on a huge scale."
+    }
+  ],
+  "replacedOffTarget": [
+    {
+      "slug": "admit",
+      "from": "He admitted that he had made a mistake.",
+      "to": "He admits that he broke the cup."
+    },
+    {
+      "slug": "agreed",
+      "from": "I agree with my sister about the film.",
+      "to": "We agreed to meet after school."
+    },
+    {
+      "slug": "arrived",
+      "from": "We arrive at school at eight.",
+      "to": "They arrived at the station at six."
+    },
+    {
+      "slug": "ate",
+      "from": "Do you eat eggs for breakfast?",
+      "to": "I ate two eggs before school."
+    },
+    {
+      "slug": "became",
+      "from": "Caterpillars become beautiful butterflies.",
+      "to": "The caterpillar became a butterfly in spring."
+    },
+    {
+      "slug": "been",
+      "from": "My cat is under the bed.",
+      "to": "She has been to the science museum twice."
+    },
+    {
+      "slug": "began",
+      "from": "The film begins at seven.",
+      "to": "The film began before we sat down."
+    },
+    {
+      "slug": "being",
+      "from": "My cat is under the bed.",
+      "to": "The old bridge is being repaired today."
+    },
+    {
+      "slug": "bite",
+      "from": "The dog bit my shoe but it did not hurt.",
+      "to": "Don't bite your nails when you are nervous."
+    },
+    {
+      "slug": "bought",
+      "from": "Where can I buy a birthday cake?",
+      "to": "Mum bought me a red kite yesterday."
+    }
+  ],
+  "rejectedSamples": [
+    {
+      "slug": "bury",
+      "current": "The pirates buried the treasure on the island.",
+      "candidates": [
+        "The dog buried its bone under the tree."
+      ]
+    },
+    {
+      "slug": "grab",
+      "current": "He grabbed my arm and pulled me back.",
+      "candidates": [
+        "He grabbed the last cookie from the tin."
+      ]
+    },
+    {
+      "slug": "granddad",
+      "current": "My granddad tells me funny stories.",
+      "candidates": [
+        "My granddad tells funny stories."
+      ]
+    }
+  ]
+}

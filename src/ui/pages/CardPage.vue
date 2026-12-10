@@ -73,8 +73,8 @@ const senses = computed(() => {
     .filter((s) => s.zh || s.kid || s.example)
 })
 
-/** D-137：例句可信度——auto 生成的模板句一律不用，优先人工例句，其次 V1 真实 tip */
-const TRUSTED_EXAMPLE_SRC = new Set(['hand', ''])
+/** D-137/D-147：可信例句来源。空 src 为历史人工数据；hand 为人工撰写；v1-tip 为 V1 真实例句；gloss 为 ket ai-gloss 交叉校验替换（均需命中目标词） */
+const TRUSTED_EXAMPLE_SRC = new Set(['hand', '', 'v1-tip', 'gloss'])
 
 const kidExTrusted = computed(() => {
   const raw = (entry.value ?? {}) as Record<string, unknown>

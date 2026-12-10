@@ -1,16 +1,11 @@
 {
-  "generatedAt": "2026-12-10T14:57:20.228Z",
+  "generatedAt": "2026-12-10T16:14:58.598Z",
   "source": "content/source/pool/lex/2026.12.5.json",
   "out": "content/source/pool/lex/2026.12.5.json",
-  "scannedAuto": 1,
-  "written": 1,
+  "scannedAuto": 0,
+  "written": 0,
   "stillAuto": 0,
   "stillAutoSlugs": [],
   "unmappedKeys": [],
-  "samples": [
-    {
-      "slug": "thursday",
-      "en": "We have art on Thursday."
-    }
-  ]
+  "samples": []
 }

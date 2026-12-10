@@ -18,4 +18,9 @@ describe('card example trust wiring', () => {
   it('only shows the example audio button for trusted examples (D-137)', () => {
     expect(cardPage).toContain('media?.exampleAudio && exampleAudioTrusted')
   })
+
+  it('trusts hand / v1-tip / gloss sources (D-147)', () => {
+    expect(cardPage).toContain("new Set(['hand', '', 'v1-tip', 'gloss'])")
+    expect(cardPage).not.toContain("new Set(['hand', ''])")
+  })
 })

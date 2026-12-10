@@ -1,0 +1,20 @@
+{
+  "packId": "pep-gaozhong-10",
+  "version": "2026.12.11.2",
+  "schemaVersion": 1,
+  "name": "人教版高中英语-选修10",
+  "count": 361,
+  "sha256": "32af161b4ce73185b27103c2c0255a27d3d071ba835a4270a35227dc044d5e8f",
+  "rawBytes": 12055,
+  "path": "pack.json",
+  "poolRef": {
+    "ver": "2026.12.11.2",
+    "sha256": "fdca7a9a8322a9252d6212f5469b3911a340cb4b2ac6d9316a8bb29070e9d7ab"
+  },
+  "pool": {
+    "manifestPath": "/content/pool/2026.12.11.2.manifest.json",
+    "path": "/content/pool/2026.12.11.2.json"
+  },
+  "source": "content/source/packs-v1/p/pep-gaozhong-10/2026.10.1/pack.json",
+  "generatedAt": "2026-12-10T16:19:43.692Z"
+}

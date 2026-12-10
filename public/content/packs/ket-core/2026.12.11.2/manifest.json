@@ -1,0 +1,20 @@
+{
+  "packId": "ket-core",
+  "version": "2026.12.11.2",
+  "schemaVersion": 1,
+  "name": "强化词 · KET Part1 必背核心词",
+  "count": 82,
+  "sha256": "7cecf5e6c8f0d83d06636242c93e179d362b003bc4ca0fbfaede50c9abd42512",
+  "rawBytes": 2866,
+  "path": "pack.json",
+  "poolRef": {
+    "ver": "2026.12.11.2",
+    "sha256": "fdca7a9a8322a9252d6212f5469b3911a340cb4b2ac6d9316a8bb29070e9d7ab"
+  },
+  "pool": {
+    "manifestPath": "/content/pool/2026.12.11.2.manifest.json",
+    "path": "/content/pool/2026.12.11.2.json"
+  },
+  "source": "content/source/teach/ket-core.json",
+  "generatedAt": "2026-12-10T16:19:30.881Z"
+}

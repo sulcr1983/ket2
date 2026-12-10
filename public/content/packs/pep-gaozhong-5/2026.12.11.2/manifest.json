@@ -1,0 +1,20 @@
+{
+  "packId": "pep-gaozhong-5",
+  "version": "2026.12.11.2",
+  "schemaVersion": 1,
+  "name": "人教版高中英语-必修5",
+  "count": 357,
+  "sha256": "ee1d12576ca239e0a9d7991b8878f1f05b8e919160f07d9cf449bec038141eb0",
+  "rawBytes": 11921,
+  "path": "pack.json",
+  "poolRef": {
+    "ver": "2026.12.11.2",
+    "sha256": "fdca7a9a8322a9252d6212f5469b3911a340cb4b2ac6d9316a8bb29070e9d7ab"
+  },
+  "pool": {
+    "manifestPath": "/content/pool/2026.12.11.2.manifest.json",
+    "path": "/content/pool/2026.12.11.2.json"
+  },
+  "source": "content/source/packs-v1/p/pep-gaozhong-5/2026.10.1/pack.json",
+  "generatedAt": "2026-12-10T16:19:43.723Z"
+}

@@ -1,0 +1,17 @@
+{
+  "generatedAt": "2026-12-10T16:20:49.831Z",
+  "path": "/content/pack-catalog.json",
+  "taxonomy": "content/source/pack-taxonomy.json",
+  "scannedPacks": 83,
+  "published": 83,
+  "skipped": 0,
+  "skippedDetail": [],
+  "withPartCount": 3,
+  "withStage": 83,
+  "withCategory": 83,
+  "withIntro": 83,
+  "withGroup": 83,
+  "withSub": 83,
+  "missingMeta": [],
+  "totalWords": 125772
+}

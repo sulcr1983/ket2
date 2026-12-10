@@ -265,6 +265,31 @@ const EXAMPLES = {
   you_re: ["You're my best friend.", '你是我最好的朋友。'],
 }
 
+/**
+ * 当前在用词库（培训机构 KET 阅读讲义 646 词）里完全没有例句的 17 条。
+ * 这些词在 ket 全库都扫不到任何例句来源，只能手写。
+ * 与 EXAMPLES 分开维护：EXAMPLES 处理 kidSrc=auto 的模板句，GAP_EXAMPLES 处理"根本没有例句"。
+ */
+const GAP_EXAMPLES = {
+  make_a_difference: ['Reading every day can make a difference.', '每天阅读会带来改变。'],
+  with_the_help_of: ['She stood up with the help of a chair.', '她借着一把椅子站了起来。'],
+  greece: ['Greece has many small islands.', '希腊有很多小岛。'],
+  thailand: ['We saw elephants in Thailand.', '我们在泰国看到了大象。'],
+  thousands_of: ['Thousands of birds fly south in winter.', '冬天成千上万只鸟往南飞。'],
+  worry_about: ["Don't worry about the test.", '别为考试担心。'],
+  chase: ['The dog likes to chase the ball.', '这只狗喜欢追球。'],
+  more_than: ['This box is more than ten kilos.', '这个箱子超过十公斤。'],
+  at_the_end_of: ['We clapped at the end of the show.', '演出结束时我们鼓掌了。'],
+  a_bit: ['I am a bit tired today.', '我今天有点累。'],
+  follower: ['He is a follower, not a leader.', '他是跟随者，不是领导者。'],
+  get_used_to: ['New pupils soon get used to the rules.', '新同学很快就习惯了这些规矩。'],
+  telescope: ['We looked at the moon with a telescope.', '我们用望远镜看月亮。'],
+  american: ['She likes American cartoons.', '她喜欢美国动画片。'],
+  make_a_mistake: ['Everyone can make a mistake.', '每个人都会犯错。'],
+  organize: ['They organize a party every spring.', '他们每年春天组织一次聚会。'],
+  tennessee: ['Tennessee has many green hills.', '田纳西州有很多绿色的小山。'],
+}
+
 const text = (value) => (typeof value === 'string' ? value.trim() : '')
 
 const pool = JSON.parse(readFileSync(resolve(root, sourcePath), 'utf8'))
@@ -272,11 +297,22 @@ if (!Array.isArray(pool.entries)) throw new Error('source pool has no entries ar
 
 const samples = []
 const stillAuto = []
+const filledGaps = []
+const gapMissing = []
 let written = 0
 let scanned = 0
 
 for (const entry of pool.entries) {
-  if (entry?.kidSrc !== 'auto') continue
+  if (entry?.kidSrc !== 'auto') {
+    // 完全没有例句的条目：只处理 GAP_EXAMPLES 里点名的词，其它一律不动
+    const gap = GAP_EXAMPLES[entry?.slug]
+    if (Array.isArray(gap) && text(gap[0]) && text(gap[1]) && !text(entry.kidEx?.en)) {
+      entry.kidEx = { en: text(gap[0]), zh: text(gap[1]) }
+      entry.kidSrc = 'hand'
+      filledGaps.push(entry.slug)
+    }
+    continue
+  }
   scanned += 1
   const pair = EXAMPLES[entry.slug]
   if (!Array.isArray(pair) || !text(pair[0]) || !text(pair[1])) {
@@ -287,6 +323,10 @@ for (const entry of pool.entries) {
   entry.kidSrc = 'hand'
   written += 1
   if (samples.length < 10) samples.push({ slug: entry.slug, en: text(pair[0]) })
+}
+
+for (const slug of Object.keys(GAP_EXAMPLES)) {
+  if (!filledGaps.includes(slug)) gapMissing.push(slug)
 }
 
 const unmappedKeys = Object.keys(EXAMPLES).filter(

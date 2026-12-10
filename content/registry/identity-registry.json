@@ -50709,11 +50709,11 @@
     "sid": 26621
   },
   "createdAt": "2026-12-06T11:07:10.269Z",
-  "updatedAt": "2026-12-10T14:57:32.581Z",
+  "updatedAt": "2026-12-10T16:18:58.831Z",
   "source": {
     "path": "content/source/pool/lex/2026.12.5.json",
     "ver": "2026.12.5",
-    "sha256": "45ed8c723da4cda055c35f9b3e8e24314662c3436efc558e9c5a9048c79f018d",
+    "sha256": "4054d98461bda42f038d3c421c35425136ed367f5ba53c0114fb7e932dc966e0",
     "count": 24079
   }
 }

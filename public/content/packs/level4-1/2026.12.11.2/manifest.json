@@ -1,0 +1,20 @@
+{
+  "packId": "level4-1",
+  "version": "2026.12.11.2",
+  "schemaVersion": 1,
+  "name": "专四真题高频词（正序版）",
+  "count": 594,
+  "sha256": "2287342ecad56a7fec70b43567dd527e0028d2b96eb0e1eced3468185420d4cd",
+  "rawBytes": 19743,
+  "path": "pack.json",
+  "poolRef": {
+    "ver": "2026.12.11.2",
+    "sha256": "fdca7a9a8322a9252d6212f5469b3911a340cb4b2ac6d9316a8bb29070e9d7ab"
+  },
+  "pool": {
+    "manifestPath": "/content/pool/2026.12.11.2.manifest.json",
+    "path": "/content/pool/2026.12.11.2.json"
+  },
+  "source": "content/source/packs-v1/p/level4-1/2026.10.1/pack.json",
+  "generatedAt": "2026-12-10T16:19:43.496Z"
+}
