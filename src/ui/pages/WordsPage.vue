@@ -215,14 +215,12 @@ async function load() {
 function startNew() {
   const packId = current.value?.packId
   if (!packId) return
-  if (packMeta.value?.partCount) {
-    router.push({ name: 'parts', params: { packId }, query: skipQuery() })
-    return
-  }
+  // D-137：主按钮固定“按当前 Part 开始/继续”，选 Part 交给独立的“选择 Part”入口
+  const partId = currentPart.value?.partId
   router.push({
     name: 'quiz',
     params: { packId },
-    query: { kind: 'new', ...skipQuery() },
+    query: { kind: 'new', ...(partId ? { part: partId } : {}), ...skipQuery() },
   })
 }
 

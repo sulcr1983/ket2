@@ -73,17 +73,40 @@ const senses = computed(() => {
     .filter((s) => s.zh || s.kid || s.example)
 })
 
+/** D-137：例句可信度——auto 生成的模板句一律不用，优先人工例句，其次 V1 真实 tip */
+const TRUSTED_EXAMPLE_SRC = new Set(['hand', ''])
+
+const kidExTrusted = computed(() => {
+  const raw = (entry.value ?? {}) as Record<string, unknown>
+  const src = typeof raw.kidSrc === 'string' ? raw.kidSrc : ''
+  const kidEx = detail.value.kidEx
+  if (!kidEx.en) return null
+  // 空 src 视为历史人工数据；auto 明确是批量模板，必须丢弃
+  if (src === 'auto') return null
+  if (!TRUSTED_EXAMPLE_SRC.has(src) && src !== 'hand') return null
+  return kidEx
+})
+
 /** 主卡只展示一个例句，避免整页重复；更多义项折叠。 */
 const example = computed(() => {
-  if (detail.value.kidEx.en) {
-    return { en: detail.value.kidEx.en, zh: detail.value.kidEx.zh }
+  if (kidExTrusted.value) {
+    return { en: kidExTrusted.value.en, zh: kidExTrusted.value.zh }
   }
+  const raw = (entry.value ?? {}) as Record<string, unknown>
+  const tip = str(raw.tip)
+  if (tip) return { en: tip, zh: str(raw.tipZh) }
   const first = senses.value.find((s) => s.example)
   return first ? { en: first.example, zh: first.exampleZh } : { en: '', zh: '' }
 })
 
-const moreSenses = computed(() =>
-  senses.value.filter((s) => s.zh && s.zh !== entry.value?.zh),
+/** 例句音来自 V1 真实录音，只对 tip / 人工例句可信；模板句场景不显示按钮（D-137） */
+const exampleAudioTrusted = computed(() => {
+  const raw = (entry.value ?? {}) as Record<string, unknown>
+  if (str(raw.tip)) return true
+  return Boolean(kidExTrusted.value)
+})
+
+const moreSenses = computed(() =>  senses.value.filter((s) => s.zh && s.zh !== entry.value?.zh),
 )
 
 async function load() {
@@ -271,7 +294,7 @@ onMounted(load)
           <div class="row row--between">
             <p class="meta">例句</p>
             <button
-              v-if="media?.exampleAudio"
+              v-if="media?.exampleAudio && exampleAudioTrusted"
               class="btn btn--secondary btn--sm"
               type="button"
               @click="playExample"

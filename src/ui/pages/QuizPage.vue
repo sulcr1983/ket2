@@ -130,7 +130,7 @@ const options = computed<string[]>(() => {
   return list
 })
 
-const canContinue = computed(() => pickedCorrect.value)
+/** D-137：非最后一句答对后自动跳转，不再显示“继续”按钮 */
 
 async function load() {
   await app.boot()
@@ -375,7 +375,7 @@ onMounted(load)
       :total="session.total.value"
       stage="识别"
       :can-skip="!pickedCorrect"
-      :primary-label="canContinue ? (session.isLast.value ? '完成本轮' : '继续') : ''"
+      :primary-label="session.isLast.value && pickedCorrect ? '完成本轮' : ''"
       :primary-busy="submitting"
       right-icon="i-ph-speaker-high"
       right-label="重播单词发音"
@@ -420,8 +420,6 @@ onMounted(load)
           <p class="stem__word">{{ entry?.w }}</p>
           <p v-if="entry?.ph" class="stem__ph">{{ entry.ph }}</p>
         </div>
-
-        <img class="ill ill--stem" src="/assets/generated/flashcards-52@2x.webp" alt="" />
       </section>
 
       <div v-if="degraded" class="banner banner--warn">

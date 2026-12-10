@@ -13,6 +13,24 @@ export interface ChangelogEntry {
  */
 export const APP_CHANGELOG: ChangelogEntry[] = [
   {
+    version: '0.1.18',
+    date: '2026-12-10',
+    title: '例句更可信，学习入口更清楚',
+    items: [
+      '修掉模板生成的错误例句（如 “Look at the nearly.”），改为人工例句或真实例句；对不上的例句音不再显示',
+      '识别关答对后直接进入下一关，去掉多余的“继续”按钮',
+      '背单词主按钮按当前 Part 直接开始/继续；“选择 Part”仍是独立入口，两者不再重复',
+    ],
+  },
+  {
+    version: '0.1.17',
+    date: '2026-12-10',
+    title: '识别关更专注',
+    items: [
+      '识别关去掉音标下方那张与单词无关的装饰图，避免让孩子误以为它就是词义',
+    ],
+  },
+  {
     version: '0.1.16',
     date: '2026-12-10',
     title: '发音更清楚，入口更明确',
