@@ -1,6 +1,6 @@
 {
   "name": "ket2",
-  "version": "0.1.15",
+  "version": "0.1.16",
   "private": true,
   "type": "module",
   "description": "小S英语 V3 · 家庭自用英语学习 PWA",
@@ -13,7 +13,9 @@
     "typecheck": "vue-tsc --noEmit",
     "check:layout": "node scripts/check-layout.mjs",
     "content:catalog": "node content/scripts/build-pack-catalog.mjs",
-    "check": "npm run check:layout && npm run check:classes && npm run check:css && npm run typecheck && npm test",
+    "check:version": "node scripts/check-version.mjs",
+    "check:prod": "node scripts/check-prod.mjs",
+    "check": "npm run check:version && npm run check:layout && npm run check:classes && npm run check:css && npm run typecheck && npm test",
     "check:visual": "node scripts/check-visual.mjs",
     "check:pages": "node scripts/check-pages.mjs",
     "check:classes": "node scripts/check-classes.mjs",

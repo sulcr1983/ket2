@@ -13,6 +13,16 @@ export interface ChangelogEntry {
  */
 export const APP_CHANGELOG: ChangelogEntry[] = [
   {
+    version: '0.1.16',
+    date: '2026-12-10',
+    title: '发音更清楚，入口更明确',
+    items: [
+      '识别关承担单词发音，进入时自动播一次；词卡关改为例句音手动听，不再重复播单词',
+      '连续点喇叭不再叠加播放；识别关右上角现在就是发音按钮',
+      '背单词首页可直接选择 Part，不用先开始学习再找入口',
+    ],
+  },
+  {
     version: '0.1.15',
     date: '2026-12-10',
     title: '旧词库自动升级，Part 练习不再缺',

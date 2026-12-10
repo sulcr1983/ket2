@@ -27,7 +27,7 @@ import { buildSpellingTiles } from '@/core/spelling-tiles'
 import { spellTarget } from '@/core/spelling'
 import { getLearningSettings, getGateConfig } from '@/services/settings'
 import type { ResolvedGateConfig } from '@/core/gates'
-import { getWordAudio } from '@/services/audio/word-audio'
+import { useWordAudioPlayer } from '@/ui/composables/useWordAudioPlayer'
 
 const route = useRoute()
 const router = useRouter()
@@ -50,7 +50,8 @@ const feedback = ref<'ok' | 'bad' | ''>('')
 const peeked = ref(false)
 const submitting = ref(false)
 const submitError = ref('')
-const audioHint = ref('')
+const audioPlayer = useWordAudioPlayer(() => app.db.value)
+const audioHint = audioPlayer.hint
 
 const item = computed(() => session.current.value)
 const entry = computed(() => item.value?.entry)
@@ -295,22 +296,13 @@ function emptyAction(): void {
   else void exit()
 }
 
-async function playAudio() {
-  const db = app.db.value
+function playAudio(): void {
   const e = entry.value
-  if (!db || !e) return
-  audioHint.value = ''
-  try {
-    const res = await getWordAudio(db, e.eid)
-    if (res.blob || res.url) {
-      const url = res.url ?? URL.createObjectURL(res.blob!)
-      await new Audio(url).play()
-    } else {
-      audioHint.value = '这个词暂时没有发音'
-    }
-  } catch {
-    audioHint.value = '发音暂时放不出来'
-  }
+  if (!e) return
+  void audioPlayer.play(e.eid, {
+    missingHint: '这个词暂时没有发音',
+    blockedHint: '发音暂时放不出来',
+  })
 }
 
 /** 拼写方式临时切换（当前词生效，下一词恢复默认） */

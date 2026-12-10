@@ -216,17 +216,14 @@ onMounted(load)
 
 <template>
   <section class="screen">
-    <div class="hero hero--img hero--settings">
+    <!-- D-122 决策 2：背词设置用 lightbar（原型 data-screen="word-settings"），
+         .hero--settings 只属于「我的」页；此处不用 hero 整图。 -->
+    <div class="lightbar">
       <div class="topbar">
-        <button class="iconbtn" type="button" aria-label="返回" @click="back">
+        <button class="iconbtn iconbtn--plain" type="button" aria-label="返回" @click="back">
           <UIcon name="i-ph-caret-right" class="rotate-180" />
         </button>
         <div class="topbar__title">背词设置</div>
-      </div>
-      <div class="hero__body">
-        <div class="hero__text">
-          <p class="hero__meta">关卡、节奏与拼写方式</p>
-        </div>
       </div>
     </div>
 
@@ -237,9 +234,13 @@ onMounted(load)
       </div>
     </div>
 
-    <div v-else class="content content--float content--split">
+    <!-- D-122 决策 2：顶栏改 lightbar 后去掉 content--float（margin-top:-20px 是给 hero
+         上浮卡片用的，lightbar 页保留会把首块压进顶栏）；content--split 仅横屏两栏，
+         属 §3.3 允许的生产扩展，其余 lightbar 页（PackPage/ResultPage）同样口径。 -->
+    <div v-else class="content content--split">
       <div class="col-a">
-        <section class="card card--tint">
+        <!-- D-122：原型 word-settings 首卡为纯 card（jade-v3.html:1239），不用 card--tint -->
+        <section class="card">
           <span class="card__title">作用范围</span>
           <p class="meta">选择这次修改是全局生效，还是只作用于当前词库。</p>
           <div class="segmented segmented--full">
@@ -368,6 +369,8 @@ onMounted(load)
             />
           </div>
 
+          <p class="meta">识别关进入时自动播放单词发音，帮助建立音—形—义联系；词卡关不再自动播单词音，例句音可点按钮听。</p>
+
           <p class="meta">字号</p>
           <div class="segmented segmented--full">
             <button
@@ -441,17 +444,17 @@ onMounted(load)
       <div class="col-b">
         <section class="card list">
           <button class="list__item" type="button" @click="router.push({ name: 'packs' })">
-            <span class="tileicon tileicon--sky"><UIcon name="i-ph-package" /></span>
+            <span class="tileicon tileicon--sky"><UIcon name="i-ph-package-fill" /></span>
             <span class="grow">词库商店</span>
             <UIcon name="i-ph-caret-right" />
           </button>
           <button class="list__item" type="button" @click="router.push({ name: 'vocab' })">
-            <span class="tileicon tileicon--violet"><UIcon name="i-ph-book-open" /></span>
+            <span class="tileicon tileicon--violet"><UIcon name="i-ph-book-open-fill" /></span>
             <span class="grow">词汇表</span>
             <UIcon name="i-ph-caret-right" />
           </button>
           <button class="list__item" type="button" @click="router.push({ name: 'wrongbook' })">
-            <span class="tileicon tileicon--amber"><UIcon name="i-ph-warning-circle" /></span>
+            <span class="tileicon tileicon--amber"><UIcon name="i-ph-warning-circle-fill" /></span>
             <span class="grow">错题本</span>
             <UIcon name="i-ph-caret-right" />
           </button>

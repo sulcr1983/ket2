@@ -890,6 +890,25 @@
   - 验收（生产实测）：旧阅读包升级后显示“646 词 · 25 个 Part”，开始学习进 Part 列表，点第三份 `Test1 · P21` 进入 15 词队列。
   - 证据：`https://ket2.pages.dev` 实测；`WordsPage.vue`。
 
+- [x] **T-134 音频播放器单例化与识别关右上喇叭（D-133/D-134）** — DONE 2026-12-10
+  - 依据：D-133（识别关音频主责、词卡例句音、首页选 Part）、D-134（单例播放器 + 右上入口）。
+  - 交付物：
+    - [x] 识别关所有变体按 autoSpeak 自动播单词音；词卡不自动播单词音，例句音手动
+    - [x] 背单词首页多 Part 包增加「选择 Part（N）」按钮
+    - [x] 新增 `useWordAudioPlayer`：同一实例只播一个 Audio，连点重播先停旧音频，卸载释放
+    - [x] Quiz/Card/Read/Spell 单词音接入共享播放器；识别关右上改喇叭，题型切换移到题干卡
+  - 验收：`npm run check` **64 文件 / 272 项全过**；`useWordAudioPlayer.test.ts` 断言连点 3 次前两次 pause、最后一次播放、stop 释放；浏览器实测右上喇叭 5 连点每次都有播放请求。
+  - 证据：`src/ui/composables/useWordAudioPlayer.ts`、`src/ui/composables/useWordAudioPlayer.test.ts`、各页面 Vue。
+
+- [x] **T-135 版本号与发布冒烟门禁（D-135）** — DONE 2026-12-10
+  - 依据：D-135；用户反馈“升级之后还是 0.1.15”“部署后要做冒烟”。
+  - 交付物：
+    - [x] `scripts/check-version.mjs`：package.json 与 changelog 首条一致、无重复、从新到旧
+    - [x] `scripts/check-prod.mjs`：首页/入口 JS/资源 200、入口与本地 dist 一致、缺失资源 404、SW 可访问、线上实际版本号比对
+    - [x] `npm run check` 前置 `check:version`；新增 `npm run check:prod`
+  - 验收（实测）：`node scripts/check-version.mjs` → v0.1.16 通过；`node scripts/check-prod.mjs` → **13 项全过**，线上版本 v0.1.16、入口 `index-CYCUYjJq.js` 与本地一致。
+  - 证据：`tests/results/prod-smoke/2026-12-10-1796899418965.json`。
+
 ---
 
 ## 5. 后置任务

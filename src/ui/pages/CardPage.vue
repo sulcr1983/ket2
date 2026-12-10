@@ -18,9 +18,9 @@ import { emptyActionRoute, emptySessionCopy } from '@/ui/composables/sessionEmpt
 import LearnShell from '@/ui/components/LearnShell.vue'
 import { useApp } from '@/ui/composables/useApp'
 import { useLearningSession, setLastOutcome } from '@/ui/composables/useLearningSession'
-import { getWordAudio } from '@/services/audio/word-audio'
+import { getGateConfig } from '@/services/settings'
+import { useWordAudioPlayer } from '@/ui/composables/useWordAudioPlayer'
 import { getWordMedia, type WordMedia } from '@/services/content/media'
-import { getLearningSettings, getGateConfig } from '@/services/settings'
 import type { ResolvedGateConfig } from '@/core/gates'
 
 const route = useRoute()
@@ -29,8 +29,9 @@ const app = useApp()
 const session = useLearningSession()
 
 const packId = computed(() => String(route.params.packId ?? ''))
-const audioHint = ref('')
-const autoSpeak = ref(false)
+const audioPlayer = useWordAudioPlayer(() => app.db.value)
+let exampleAudio: HTMLAudioElement | null = null
+const audioHint = audioPlayer.hint
 const media = ref<WordMedia | null>(null)
 
 const item = computed(() => session.current.value)
@@ -89,8 +90,6 @@ async function load() {
   await app.boot()
   const db = app.db.value
   if (!db) return
-  const settings = await getLearningSettings(db)
-  autoSpeak.value = settings.autoSpeak
   const kind = (route.query.kind as 'new' | 'review' | 'drill') || 'new'
   const eids = kind === 'drill' ? eidsFromQuery(route.query.eids) : undefined
   await session.open(db, {
@@ -103,7 +102,6 @@ async function load() {
   media.value = entry.value
     ? await getWordMedia(db, entry.value.eid).catch(() => null)
     : null
-  if (autoSpeak.value) await playAudio()
 }
 
 const gates = ref<ResolvedGateConfig>()
@@ -130,31 +128,27 @@ async function advanceGate() {
   })
 }
 
-async function playAudio() {
-  const db = app.db.value
+function playAudio(): void {
   const e = entry.value
-  if (!db || !e) return
-  audioHint.value = ''
-  try {
-    const res = await getWordAudio(db, e.eid)
-    if (res.blob || res.url) {
-      const url = res.url ?? URL.createObjectURL(res.blob!)
-      await new Audio(url).play()
-    } else {
-      audioHint.value = '这个词暂时没有发音'
-    }
-  } catch {
-    audioHint.value = '发音暂时放不出来'
-  }
+  if (!e) return
+  exampleAudio?.pause()
+  exampleAudio = null
+  void audioPlayer.play(e.eid, {
+    missingHint: '这个词暂时没有发音',
+    blockedHint: '发音暂时放不出来',
+  })
 }
 
 /** 例句音（媒体索引里有才显示按钮） */
 async function playExample(): Promise<void> {
   const url = media.value?.exampleAudio
   if (!url) return
+  audioPlayer.stop()
+  exampleAudio?.pause()
   audioHint.value = ''
   try {
-    await new Audio(url).play()
+    exampleAudio = new Audio(url)
+    await exampleAudio.play()
   } catch {
     audioHint.value = '例句音频暂时放不出来'
   }
@@ -162,10 +156,7 @@ async function playExample(): Promise<void> {
 
 /** 继续 → 下一关（词卡零写入） */
 async function next() {
-  const before = session.index.value
   await advanceGate()
-  // 换词时回到第一关，页内自动发音只在换词后触发
-  if (session.index.value !== before && autoSpeak.value) await playAudio()
 }
 
 async function exit() {

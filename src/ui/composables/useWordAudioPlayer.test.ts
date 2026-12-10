@@ -1,0 +1,84 @@
+import { beforeEach, describe, expect, it, vi } from 'vitest'
+import { effectScope } from 'vue'
+import { useWordAudioPlayer } from './useWordAudioPlayer'
+
+const getWordAudio = vi.fn()
+
+vi.mock('@/services/audio/word-audio', () => ({ getWordAudio: (...args: unknown[]) => getWordAudio(...args) }))
+
+interface FakeState {
+  instances: Array<{ src: string; paused: boolean; played: boolean; token: number }>
+}
+
+function installFakeAudio(state: FakeState): void {
+  class FakeAudio {
+    paused = false
+    played = false
+    token: number
+    onended: (() => void) | null = null
+    onerror: (() => void) | null = null
+    constructor(public src: string) {
+      this.token = state.instances.length + 1
+      state.instances.push(this as unknown as { src: string; paused: boolean; played: boolean; token: number })
+    }
+    pause(): void {
+      this.paused = true
+    }
+    async play(): Promise<void> {
+      this.played = true
+    }
+  }
+  vi.stubGlobal('Audio', FakeAudio)
+}
+
+describe('useWordAudioPlayer', () => {
+  beforeEach(() => {
+    getWordAudio.mockReset()
+    getWordAudio.mockResolvedValue({ eid: 'e_test', url: 'blob:test', status: 'fetched' })
+    vi.unstubAllGlobals()
+  })
+
+  it('stops the previous audio before starting a new one', async () => {
+    const state: FakeState = { instances: [] }
+    installFakeAudio(state)
+
+    const scope = effectScope()
+    const player = scope.run(() => useWordAudioPlayer(() => ({}) as IDBDatabase))
+    expect(player).toBeTruthy()
+    if (!player) return
+
+    await player.play('e_test')
+    await player.play('e_test')
+    await player.play('e_test')
+
+    expect(state.instances.length).toBe(3)
+    expect(state.instances[0].paused).toBe(true)
+    expect(state.instances[1].paused).toBe(true)
+    expect(state.instances[2].paused).toBe(false)
+    expect(state.instances.every((a) => a.played)).toBe(true)
+
+    player.stop()
+    expect(state.instances[2].paused).toBe(true)
+    vi.unstubAllGlobals()
+  })
+
+  it('reports missing audio with a light hint', async () => {
+    const state: FakeState = { instances: [] }
+    installFakeAudio(state)
+    getWordAudio.mockResolvedValueOnce({ eid: 'e_test', status: 'missing' })
+
+    const scope = effectScope()
+    const player = scope.run(() => useWordAudioPlayer(() => ({}) as IDBDatabase))
+    expect(player).toBeTruthy()
+    if (!player) return
+
+    const ok = await player.play('e_test', { missingHint: '没有发音' })
+    expect(ok).toBe(false)
+    expect(state.instances).toHaveLength(0)
+    expect(player.hint.value).toBe('没有发音')
+    expect(player.status.value).toBe('failed')
+
+    player.stop()
+    vi.unstubAllGlobals()
+  })
+})

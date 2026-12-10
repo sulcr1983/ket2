@@ -377,6 +377,16 @@ onMounted(load)
           <button class="btn btn--primary btn--block" type="button" @click="startPrimary">
             {{ primaryLabel }}
           </button>
+          <button
+            v-if="packMeta && packMeta.partCount > 0"
+            class="btn btn--secondary btn--block"
+            type="button"
+            :aria-label="`选择 Part，当前 ${currentPart?.name ?? '未选择'}`"
+            @click="router.push({ name: 'parts', params: { packId: current.packId } })"
+          >
+            选择 Part（{{ packMeta.partCount }}）
+            <UIcon name="i-ph-caret-right" />
+          </button>
         </section>
 
         <section class="card card--tint stack stack--sm">

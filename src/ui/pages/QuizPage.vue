@@ -30,13 +30,17 @@ import {
 import { getWordAudio } from '@/services/audio/word-audio'
 import { getEntry, getInstalledPack } from '@/services/content/read'
 import type { PoolEntry } from '@/core/pack'
-import { getGateConfig } from '@/services/settings'
+import { getGateConfig, getLearningSettings } from '@/services/settings'
+import { useWordAudioPlayer } from '@/ui/composables/useWordAudioPlayer'
 import type { ResolvedGateConfig } from '@/core/gates'
 
 const route = useRoute()
 const router = useRouter()
 const app = useApp()
 const session = useLearningSession()
+
+/** D-133：识别关承担单词音，autoSpeak 默认开 */
+const autoSpeak = ref(true)
 
 const packId = computed(() => String(route.params.packId ?? ''))
 
@@ -59,8 +63,9 @@ const wrongPicks = ref<string[]>([])
 const pickedCorrect = ref(false)
 const submitting = ref(false)
 const feedback = ref<'ok' | 'bad' | ''>('')
-const audioState = ref<'idle' | 'playing' | 'failed'>('idle')
-const audioHint = ref('')
+const audio = useWordAudioPlayer(() => app.db.value)
+const audioState = audio.status
+const audioHint = audio.hint
 /** 保存失败时可见错误 + 重试；不能假装首答已落库 */
 const answerError = ref('')
 const pendingPick = ref<{ opt: string; correct: boolean } | null>(null)
@@ -131,6 +136,7 @@ async function load() {
   await app.boot()
   const db = app.db.value
   if (!db) return
+  autoSpeak.value = (await getLearningSettings(db)).autoSpeak
   extras.value = []
   const kind = (route.query.kind as 'new' | 'review' | 'drill') || 'new'
   // drill 可带指定词表（结果页「重新练习本次全部单词」「专项复习薄弱词」）
@@ -153,8 +159,8 @@ async function load() {
       extras.value = entries.filter((e): e is PoolEntry => Boolean(e))
     }
   }
-  // D-111：只有听音变体在进入时自动播放；英文→中文 / 中文→英文不自动播。
-  if (variant.value === 'listening' && entry.value?.slug) void playAudio()
+  // D-133：识别关承担单词音；所有变体进入时按 autoSpeak 自动播一次
+  if (autoSpeak.value && entry.value?.slug) void playAudio()
 }
 
 const gates = ref<ResolvedGateConfig>()
@@ -196,7 +202,7 @@ watch(
   () => {
     resetPerWord()
     // 听音变体换词后自动播一遍；其他变体不自动播。
-    if (variant.value === 'listening') void playAudio()
+    if (autoSpeak.value) void playAudio()
   },
 )
 
@@ -297,30 +303,16 @@ function cycleVariant() {
   const nextVariant = RECOGNITION_VARIANTS[(idx + 1) % RECOGNITION_VARIANTS.length]
   overrides.value = withVariantOverride(overrides.value, it.key, nextVariant)
   resetPerWord()
-  if (variant.value === 'listening') void playAudio()
+  if (autoSpeak.value) void playAudio()
 }
 
-async function playAudio() {
-  const db = app.db.value
+function playAudio(): void {
   const e = entry.value
-  if (!db || !e) return
-  audioHint.value = ''
-  audioState.value = 'playing'
-  try {
-    const res = await getWordAudio(db, e.eid)
-    if (res.blob || res.url) {
-      const url = res.url ?? URL.createObjectURL(res.blob!)
-      const audio = new Audio(url)
-      audio.onended = () => (audioState.value = 'idle')
-      await audio.play()
-    } else {
-      audioState.value = 'failed'
-      audioHint.value = '这个词暂时没有发音，先按拼写选。'
-    }
-  } catch {
-    audioState.value = 'failed'
-    audioHint.value = '浏览器阻止了发音，点“听发音”再试一次。'
-  }
+  if (!e) return
+  void audio.play(e.eid, {
+    missingHint: '这个词暂时没有发音，先按拼写选。',
+    blockedHint: '浏览器阻止了发音，点“听发音”再试一次。',
+  })
 }
 
 onMounted(load)
@@ -385,26 +377,31 @@ onMounted(load)
       :can-skip="!pickedCorrect"
       :primary-label="canContinue ? (session.isLast.value ? '完成本轮' : '继续') : ''"
       :primary-busy="submitting"
-      right-icon="i-ph-arrows-clockwise"
-      right-label="切换题型"
+      right-icon="i-ph-speaker-high"
+      right-label="重播单词发音"
       @exit="exit"
       @skip="skip"
       @primary="goNext"
-      @right="cycleVariant"
+      @right="playAudio"
     >
       <!-- 题干卡（原型 .card--stem） -->
       <section class="card card--stem card--stem-photo">
         <div class="row row--between">
-          <span class="chip">{{ VARIANT_LABEL[variant] }}</span>
-          <button
-            v-if="variant !== 'listening'"
-            class="audio"
-            type="button"
-            aria-label="听单词发音"
-            @click="playAudio"
-          >
-            <UIcon name="i-ph-speaker-high" />
-          </button>
+          <div class="row row--wrap">
+            <span class="chip">{{ VARIANT_LABEL[variant] }}</span>
+            <button class="chip chip--outline" type="button" @click="cycleVariant">
+              切换题型
+            </button>
+            <button
+              v-if="variant !== 'listening'"
+              class="audio"
+              type="button"
+              aria-label="听单词发音"
+              @click="playAudio"
+            >
+              <UIcon name="i-ph-speaker-high" />
+            </button>
+          </div>
         </div>
 
         <!-- 听音变体不显示词形 -->

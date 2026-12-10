@@ -23,12 +23,12 @@ import { useApp } from '@/ui/composables/useApp'
 import { useLearningSession, setLastOutcome } from '@/ui/composables/useLearningSession'
 import { getEntry } from '@/services/content/read'
 import type { PoolEntry } from '@/core/pack'
-import { getWordAudio } from '@/services/audio/word-audio'
 import { getIseKeys } from '@/services/secrets'
 import { evaluateWord, type IseKeys } from '@/platform/ise'
 import { startRecording, type RecordingSession } from '@/platform/recorder'
 import { submitReading } from '@/services/learning/reading'
 import { getGateConfig } from '@/services/settings'
+import { useWordAudioPlayer } from '@/ui/composables/useWordAudioPlayer'
 import type { ResolvedGateConfig } from '@/core/gates'
 
 type Phase = 'idle' | 'recording' | 'submitting'
@@ -39,8 +39,8 @@ const router = useRouter()
 const session = useLearningSession()
 
 const entry = ref<PoolEntry>()
-const audioUrl = ref('')
-const audioHint = ref('')
+const audioPlayer = useWordAudioPlayer(() => app.db.value)
+const audioHint = audioPlayer.hint
 
 const phase = ref<Phase>('idle')
 const score = ref<number | null>(null)
@@ -93,30 +93,14 @@ async function loadCurrent(): Promise<void> {
 }
 
 async function playSample(): Promise<void> {
-  const db = app.db.value
   const e = entry.value
-  if (!db || !e) return
+  if (!e) return
   audioHint.value = ''
-  try {
-    const res = await getWordAudio(db, e.eid)
-    if (res.status === 'missing') {
-      // 不是错误，静默降级（契约 §8.2）
-      audioHint.value = '这个单词暂时没有示范发音'
-      return
-    }
-    if (res.status === 'failed') {
-      audioHint.value = '发音加载失败，可以再试一次'
-      return
-    }
-    if (res.url) {
-      audioUrl.value = res.url
-      new Audio(res.url).play().catch(() => {
-        audioHint.value = '浏览器阻止了播放，点一下屏幕再试'
-      })
-    }
-  } catch {
-    audioHint.value = '发音暂时播不了'
-  }
+  const ok = await audioPlayer.play(e.eid, {
+    missingHint: '这个单词暂时没有示范发音',
+    blockedHint: '浏览器阻止了播放，点一下屏幕再试',
+  })
+  void ok
 }
 
 async function toggleRecord(): Promise<void> {
