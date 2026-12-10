@@ -10,7 +10,7 @@
  * 三处都明确「不显示总词数 / 预计时间」。按 D-080 冲突优先级（PRODUCT/docs 高于原型），
  * 这里**不显示词数**，只显示主题。
  */
-import { computed, onMounted, ref } from 'vue'
+import { computed, ref, watch } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { useApp } from '@/ui/composables/useApp'
 import { partTheme } from '@/ui/composables/partTheme'
@@ -66,10 +66,12 @@ function openPart(partId: string) {
 }
 
 function back(): void {
-  router.push({ name: 'pack', params: { packId: packId.value } })
+  // D-119：Part 列表的返回目标是背单词首页（不是内容包详情）
+  router.push({ name: 'words' })
 }
 
-onMounted(load)
+// D-119：/pack/A/parts → /pack/B/parts 会复用组件，必须按 packId 重新加载
+watch(packId, () => void load(), { immediate: true })
 </script>
 
 <template>

@@ -12,7 +12,7 @@
  * - Part 列表（有 Part）/ 学习说明（无 Part）
  * - 操作：使用（切换当前包）/ 卸载（二次确认，保留学习历史）
  */
-import { computed, onMounted, ref } from 'vue'
+import { computed, ref, watch } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { useApp } from '@/ui/composables/useApp'
 import { useBackNav } from '@/ui/composables/useBackNav'
@@ -273,7 +273,8 @@ function back(): void {
   backNav.back({ name: 'packs' })
 }
 
-onMounted(load)
+// D-119：/pack/A → /pack/B 会复用组件，必须按 packId 重新加载
+watch(packId, () => void load(), { immediate: true })
 </script>
 
 <template>
