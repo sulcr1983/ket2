@@ -2,7 +2,7 @@
 
 > **地位**：MVP-1 的唯一执行任务板；不是产品/契约真源。任务范围、验收以 BLUEPRINT、PRODUCT、DECISIONS、docs/spec 为准。
 >
-> **当前**：2026-12-10；生产测试 **270/270**（63 文件，`npm run check` 实测）；**T-014～T-018、T-062～T-065 已完成，MVP-1 浏览器验收通过**（`tests/results/mvp1-acceptance-2026-12-08.json`）；**0.1.11 已发布**（deployment `24276a1d`，`index-MCpBNRdf.js`；0.1.10 为 `f58afae3`，0.1.8 为 `5d49b694`）；T-107 开源方案优先机制完成（D-098）；T-108～T-110 完成（备份校验/测试稳定性/调研前置）；**T-111～T-116 前端差距修复、真机反馈修复、统计仪表盘与更新/列表体验已完成**；**T-121 UI 还原与交互修复完成（D-109～D-112）**；**T-122 学习体验回归 V2 完成（D-113）**；**T-123 拼写字母块完整性（D-114）、T-124 点字母退格（D-115）已完成**；T-106 自动化审计完成，真机项 BLOCKED（见 T-106 / `docs/spec/10` §10）。**T-126/T-127 UI 对齐 v3 完成（D-117）**；**T-128 词组拼写首次进入即切键盘完成（D-118）**。状态对齐依据 D-092。
+> **当前**：2026-12-10；生产测试 **270/270**（63 文件，`npm run check` 实测）；**T-014～T-018、T-062～T-065 已完成，MVP-1 浏览器验收通过**（`tests/results/mvp1-acceptance-2026-12-08.json`）；**0.1.12 已发布**（deployment `a63b1d5d`，`index-Crxv0g4X.js`，生产冒烟 16/16；0.1.11 为 `24276a1d` / `index-MCpBNRdf.js`）；T-107 开源方案优先机制完成（D-098）；T-108～T-110 完成（备份校验/测试稳定性/调研前置）；**T-111～T-116 前端差距修复、真机反馈修复、统计仪表盘与更新/列表体验已完成**；**T-121 UI 还原与交互修复完成（D-109～D-112）**；**T-122 学习体验回归 V2 完成（D-113）**；**T-123 拼写字母块完整性（D-114）、T-124 点字母退格（D-115）已完成**；T-106 自动化审计完成，真机项 BLOCKED（见 T-106 / `docs/spec/10` §10）。**T-126/T-127 UI 对齐 v3 完成（D-117）**；**T-128 词组拼写首次进入即切键盘完成（D-118）**；**T-129 UI 对齐 v3 收口完成（D-119～D-123）**——相似度门禁 17 页 244 项全 OK，技术债清零。**T-130 应用身份统一与界面层级/触控修复完成（D-124～D-127）**——主屏图标换品牌墨玉底色、theme-color 三处统一、manifest/iOS meta 补齐、KPI 与商店焦点收敛、可点 chip ≥44、字母条换行。**T-131 彩色图标块改实心 + 恢复 44px（D-128）完成**——0.1.14 已发布（deployment `5bfde583`，`index-DcCR__23.js`）。状态对齐依据 D-092。
 
 ---
 
@@ -68,7 +68,7 @@
 
 | 状态 | 数量 | 任务 |
 |---|---:|---|
-| 已完成 | 80 | T-001～T-065（含 T-018、T-058～T-065）、T-107～T-121 |
+| 已完成 | 83 | T-001～T-065（含 T-018、T-058～T-065）、T-107～T-121、T-129、T-130、T-131 |
 | 待办 | 0 | — |
 | 阻塞 | 1 | T-106（真机待执行） |
 | 末位验收 | 0 | — |
@@ -78,7 +78,7 @@
 
 **时间盒**：D-064 目标 2026-12-20 全量 MVP-1（目标非承诺；未达只调日期不砍功能，改期需用户确认）。
 
-**状态口径**（D-092）：完成数与测试数以实测为准；`npm run check` 当前 **63 文件 / 267 项全过**。
+**状态口径**（D-092）：完成数与测试数以实测为准；`npm run check` 当前 **63 文件 / 270 项全过**（含 `check:layout` + `check:classes` + `check:css` + typecheck + test）。
 
 ---
 
@@ -815,6 +815,81 @@
   - 验收：本地浏览器实测通过；`npm run typecheck` 通过。
   - 证据：本地 drill 实测（临时加入包内，测后恢复 82 词）；`SpellPage.vue`。
 
+- [x] **T-129 UI 对齐 v3 收口：hero 整图全面落地、结构对齐、技术债清零与门禁固化（D-119～D-123）** — DONE 2026-12-10
+  - 依据：D-119～D-123；spec 14 §2.8/§2.9/§3.11/§3.12；`design/visual-gaps.md`；`design/ui-exemptions.json`。
+  - 范围：只改 UI 样式层、页面顶栏结构与门禁脚本；不改 `src/services/**`、`src/core/**`、`src/platform/**`、路由、FSRS、内容协议；功能点不删。
+  - 交付物：
+    - [x] **hero 整图六变体**：`.hero--words/--store/--stats/--settings/--reward` 与首页同口径改整图铺底（D-122 决策 1），渐变中点 48%→45%；`RewardPage.vue`「生产无此素材」过时注释已更正
+    - [x] **背词设置顶栏**：`hero--settings` → `lightbar` + `.iconbtn--plain`（D-122 决策 2），并去掉会把首块压进顶栏的 `content--float`
+    - [x] **锁定卡 grayscale**：按实现修订 spec 14 §3.12（`opacity: 0.5`，不加 grayscale；D-122 决策 3）
+    - [x] **卡片变体**：word-settings 首卡 `card--tint` → 纯 `card`；删除覆盖 `.content--stats` 行间距的自造类 `.stats-page`
+    - [x] **真实 bug 修复**：`tokens.css` 中 `--c-brand-900` 重复定义（`#08291f` 被 `#09271e` 覆盖）已删除重复项，统一为 spec 14 §2.2 登记值
+    - [x] **图标尺寸令牌化**：新增 `--icon-xs/--icon-lg`，6 处裸 px 图标字号改为引用令牌（D-123）；spec 14 §2.8 补登记令牌表
+    - [x] **技术债清零**：同文件顶层属性覆盖 78→8（剩余 8 处经核实属多选择器块/多行值的安全边界）；图标裸 px 字号 6→0；跨层覆盖 0
+    - [x] **门禁固化**：`check:classes` / `check:css` 并入 `npm run check`；`check:pages` / `check:font-lg` / `check:ui` 聚合为 `npm run check:browser`
+    - [x] **豁免机制**：`check-ui` 读 `design/ui-exemptions.json`，强制校验 page/probe/property/reason/decision 五项，缺一即退出；首页 hero 196px/24px 已登记
+  - 验收：`npm run check` 全绿；`npm run check:browser` 三门禁全过；`NODE_OPTIONS= npm run build` 通过；`check:ui` 17 页 0 不符。
+  - 证据（2026-12-10）：
+    - `npm run check`：**63 文件 / 270 项全过**（含 `check:layout` 1975 paths、`check:classes` 22 文件/275 类名/未定义 0、`check:css` 声明块 689/裸 px 字号 0/`!important` 0/跨层覆盖 0）。
+    - `npm run check:browser`：`check:pages` **5 档 × 17 页 = 85 组合失败 0**；`check:font-lg` **85 组合失败 0**；`check:ui` **17 页 244 项全部 OK**，2 项已登记豁免、25 项未参与比对、0 运行时错误（`tests/results/ui-2026-12-10/report.json`）。
+    - `NODE_OPTIONS= npm run build` 通过；指纹 `assets/index-B0YcUQ4D.js`；`check:pwa` ok（53 entries / forbiddenHits 空）；`dist/` 无 `.env`。
+    - 视觉证据：`tests/results/screenshots/pages-2026-12-10/`（85 张）、`screenshots/font-lg-2026-12-10/`（85 张）。
+    - 文档：`design/visual-gaps.md`（待改 7 项→0、待拍板 1 项→0、豁免 2 项）、`tests/results/ui-2026-12-10/signoff.md`、`design/ui-exemptions.json`。
+  - 说明：本任务完成 UI 对齐 v3 的收口；**L4 细节（图标语义/插画风格/文案/密度/动效/空态）17 页仍需人工签核**，机器无法替代；真机项见 T-106 BLOCKED。
+
+- [x] **T-130 应用身份统一与界面层级/触控修复（D-124～D-127）** — DONE 2026-12-10
+  - 依据：D-124～D-127；spec 14 §1（第 8 条原则）/§2.12/§3.1/§3.3/§3.4/§8.2（第 14～16 条）/§9；spec 10 §4.1；spec 00 §5 `ART-012`；`delivery/ui-design-fix-20261210/统一修复报告.md`；`tests/results/prod-audit-2026-12-10/视觉诊断报告.md`。
+  - 范围：只改 UI 样式层、图标资产、PWA 元数据、门禁脚本与文档；不改 `src/services/**`、`src/core/**`、`src/platform/**`、路由、FSRS、内容协议；功能点不删。
+  - 根因：功能已完整（四关全流程 17/17），但存在**三层身份断裂**——主屏图标是 V1/V2 蓝色旧图（与 `assets/legacy/icons/*` 字节相同）、`theme-color` 三处不一致、iOS 缺 5 项 meta 且 manifest `lang` 被默认注入为 `en`。规范层从未规定图标/主题色/manifest 完整性，故先补 D-124～D-127 再实施。
+  - 交付物：
+    - [x] **主屏图标重出**：以 `logo@2x.webp`（1254×1254）为源，Playwright/Chromium 106% 满幅渲染 → `icon-{180,192,512}` + `icon-maskable-{192,512}`；四角 `rgb(18,98,53)`、色相 145°（旧图为白角 + 蓝主体，色相 15）；spec 00 §5 登记 `ART-012`（含 SHA256）
+    - [x] **iOS 形态**：`index.html` 补 `apple-mobile-web-app-capable/-status-bar-style/-title`、`apple-touch-icon`(180)、`mobile-web-app-capable`；`theme-color` 由 `#1f4d3f` 改为 `#0d3b2e`（=`--color-primary`）
+    - [x] **manifest 补齐**：`id`/`scope`/`orientation: portrait-primary`/`lang: zh-CN`/`categories`/`shortcuts`(3 个 hash 路由)/`screenshots`(2 张 412×915)；`theme_color` `#0d3b2e`、`background_color` `#f2f5f3`
+    - [x] **统计页 KPI 卡**：新增 `.card--stat` 三段结构；`stats-kpi__hint` 由 700 字重 + `.08em` 字距降为 400 无色距，数值 34px 成为卡内唯一最大字号
+    - [x] **商店页焦点收敛**：新增 `.btn--list`（浅主色底 + 主色字 + 主色描边）；「安装」「立即更新」改用它，可见 `.btn--primary` 由 **19 → 0**
+    - [x] **短内容页居中**：结果页与奖励页补 `content--vcenter`（复用既有实现）；结果页 `!outcome` 空态补 `emptyshelf` 插画。**实测修正**：Parts 页本已由 `content--center` 居中（topGap 223 / bottomGap 231），原记「留白 58%」属正常居中留白，未改
+    - [x] **触控**：`button.chip` 补 `min-width: var(--tap-min)`，「我的」9 个与「背词设置」12 个由 38×44 变为 ≥44×44；`.alpha-bar` 改 `flex-wrap: wrap` + `flex-shrink: 0` 并移除 `overflow`/`mask`，412 档 3 行、768 档 2 行，字母全部落在容器内（越界 0、重叠 0）
+    - [x] **门禁扩展（D-127，未新建检查器）**：`check:ui` 新增四类页面级不变量（主焦点 ≤1 / 可点 chip ≥44 / 短内容页居中 / 数值卡最大字号），触控断言只测 `button.chip`·`a.chip`·`[role=button].chip`；`check:pwa` 新增 manifest 字段、theme-color 三处一致、iOS meta 5 项、图标文件存在性
+  - 验收：`npm run check` 全绿；`npm run check:browser` 三门禁全过；`NODE_OPTIONS= npm run build` 通过；`check:pwa` ok；生产冒烟通过。
+  - 证据（2026-12-10）：
+    - `npm run check`：**63 文件 / 270 项全过**（`check:layout` 2025 paths、`check:classes` 22 文件/276 类名/未定义 0、`check:css` 声明块 691/裸 px 字号 0/`!important` 0/跨层覆盖 0）。
+    - `npm run check:browser`：`check:pages` **85 组合失败 0**；`check:font-lg` **85 组合失败 0**；`check:ui` **17 页 244 项全部 OK**，页面级不变量**全部通过**，2 项已登记豁免、25 项未参与比对、0 运行时错误。
+    - `check:pwa`：`ok: true`，entries 54，`forbiddenHits` 空；identity 组 `missingManifest [] / langOk true / shortcuts 3 / screenshots 2 / themeColor 三处均 #0d3b2e / backgroundColor 均 #f2f5f3 / missingIosMeta [] / missingIcons []`。
+    - 实测探测：KPI 4 张卡 hint 400 字重、数值 34px 为最大字号；商店页 primary 19→0、`.btn--list` 82 个；结果页空态 topGap/bottomGap 16/635 → 267/275；字母条 412 档 21 个/3 行、768 档 21 个/2 行。
+    - 文档：`DECISIONS.md` D-124～D-127；spec 14 七处 + spec 10 §4.1 + spec 00 §5；`design/visual-gaps.md`；`tests/results/ui-2026-12-10/signoff.md`。
+  - 说明：**真机项仍 BLOCKED**（iOS 主屏安装效果、7 天清理、真实麦克风、Safari SW 生命周期、刘海屏安全区，见 T-106）；`favicon.svg` 底色仍为 `#1f4d3f`，不在 D-124 列举的 5 项 meta 内，本轮未改，待后续决策。
+
+- [x] **T-131 彩色图标块改实心 + 恢复 44px（D-128）** — DONE 2026-12-10
+  - 依据：D-128；spec 14 §2.8（新字重口径）/§2.11（图标块 44px）；用户 2026-12-10 反馈「做了这么多东西，和之前一样的」并附图询问首页入口图标。
+  - 根因：原型 `jade-v3.html` **69 处图标全部 `data-w="fill"`（实心）**，其中 14 处在 `.tileicon`；生产 11 处 `.tileicon` 内全部为 `<UIcon>` 默认 **regular（线框）**，且首页被 `patterns.css` 自造覆盖压到 **36×36**（原型与 spec 均为 44）。`check:ui` 只比对 computed style，**测不到 SVG 的 fill/stroke**，故门禁全绿而视觉偏薄。
+  - 交付物：
+    - [x] **11 处图标改实心**：`HomePage.vue`（package/book-open/warning-circle）、`MePage.vue`（speaker-high）、`PacksPage.vue`（books + 6 个分组图标值）、`StatsPage.vue`（book-open）、`WordSettingsPage.vue`（package/book-open/warning-circle）、`WordsPage.vue`（storefront）
+    - [x] **删除自造尺寸覆盖**：`patterns.css` 的 `.content--home .tileicon { width:36px; height:36px }` 已删，恢复 44×44
+    - [x] **规范落地**：D-128；spec 14 §2.8 重写字重口径（彩色块内 fill / 导航按状态 / 行内 regular）
+  - 验收：`npm run typecheck`、`check:classes`、`check:css`、`npm run check:pwa` 全过；有头浏览器实测三个入口 `.tileicon` 均 **44×44** 且图标为实心（`package-fill` / `book-open-fill` / `warning-circle-fill`），0 console error；截图 `$TMPDIR/icons-after.png`。
+  - 发布：`0.1.14`，deployment **`5bfde583`**，指纹 `assets/index-DcCR__23.js`（生产与本地一致）；回滚目标 `0.1.13` / `aab08d64`。
+
+- [x] **T-132 Part 返回落点与包切换刷新 + 对抗性 E2E（D-129）** — DONE 2026-12-10
+  - 依据：D-129；用户反馈“Part 列表和词汇表无法返回”“切换词库后 Part 数没变”。
+  - 交付物：
+    - [x] `PartsPage.back()` 改回背单词首页；`PartsPage`/`PackPage` 改 `watch(packId, load, { immediate: true })`
+    - [x] 新增 `scripts/e2e-adversarial.mjs`：逐页逐按钮点击，检查白屏/死按钮/落点/文案/导航合规/危险操作确认
+  - 验收（生产实测，`https://ket2.pages.dev`）：
+    - Part 列表返回 → `#/words`；旧包（12.7.1）显示“共 0 个 Part”，更新到 12.8.1 后恢复 27 个 Part 并可进入 `part=test2-part1`
+    - 首页→背单词→识别/词卡/朗读/拼写（`all the time` 词组自动键盘并判对）→统计→商店→词汇表（详情 Sheet）→错题本→我的
+    - 点“检查更新”从 v0.1.13 自动更新到 v0.1.14 并刷新
+    - 服务端：`/`、catalog、pool manifest、pack 12.8.1、词音 mp3、词图 svg、例句音、`registerSW.js`、`sw.js` 全 200；缺失音频正确 404
+  - 证据：`tests/results/e2e-adversarial-2026-12-10.json`；`scripts/e2e-adversarial.mjs`。
+
+- [x] **T-133 打开背单词自动升级当前包旧版本（D-132）** — DONE 2026-12-10
+  - 依据：D-132；用户反馈“根本没法用，选阅读词库后没有第三份 Part”。
+  - 根因：装的 `2026.12.7.1` 包无 `parts`，目录已是 `2026.12.8.1`（25/27 个 Part）。
+  - 交付物：
+    - [x] 背单词 `load()` 后检查当前包 `needsUpdate`，自动下载并应用，失败静默
+    - [x] 顶部可见提示（升级中/已完成）
+  - 验收（生产实测）：旧阅读包升级后显示“646 词 · 25 个 Part”，开始学习进 Part 列表，点第三份 `Test1 · P21` 进入 15 词队列。
+  - 证据：`https://ket2.pages.dev` 实测；`WordsPage.vue`。
+
 ---
 
 ## 5. 后置任务
@@ -838,6 +913,8 @@
     - **0.1.3 发布证据**：`tests/results/release-0.1.3-20261209-1801/`；生产指纹 `assets/index-Bppy1sZo.js`，生产冒烟 29/29。
     - **统计页增量发布证据**：`tests/results/release-stats-20261209-1835/`（release/smoke/summary/all-tests/三档截图）；生产指纹 `assets/index-Y_t4fE2a.js`，生产冒烟 20/20，0 console error；回滚目标 `21a2d196-b8aa-4ee3-a2f3-c0f0e8cc25e6`。
     - 0.1.3 回滚目标 `7d84ffb9-2caa-462c-bf8a-d6fdc32254f5`（`index-72HznvDS.js`）；回滚命令见 spec 11 §4.8 D。
+    - **0.1.12 发布证据**：`tests/results/release-0.1.12-20261210-1300/`（all-tests、release、smoke、4 张截图）；deployment `a63b1d5d-3c83-43ff-8884-1f2b3cb684e8`；生产指纹 `assets/index-Crxv0g4X.js` 与本地 dist 一致；生产冒烟 **16/16**（首启/首页/hero 整图/3 tab/10 路由/背词设置 lightbar/装包/识别关渲染与作答/三档 0 溢出/静态图 MIME/PWA manifest+SW/0 console error/0 HTTP≥400/0 请求失败）；回滚目标 `24276a1d`（0.1.11，`index-MCpBNRdf.js`）。
+    - 0.1.12 未验证项：四关完整一轮（朗读关需麦克风授权，无头自动化无法取得）；L4 细节 17 页人工签核 0/17；真机 T-106 BLOCKED。
 
 - [ ] **T-101 真题模块** — DEFERRED · L5
   - 依据：BLUEPRINT §4.1；`02-真题.md`
@@ -889,6 +966,42 @@
     - [x] 证据 `tests/results/t106-audit-2026-12-09.json`；真机清单 `docs/spec/10` §10。
   - 待执行：`docs/spec/10` §10 真机清单 10.1～10.9，逐项留证。
   - 验收：三档/真机/离线/多标签全通过；最终审计报告。
+
+- [ ] **T-133 字号阶梯重建** — NEXT · 视觉升级（D-131 授权）
+  - 依据：**D-131 视觉基线升级**（原型是下限而非上限）；用户 2026-12-10 原话「移动端很多字体都很大，三四个字一个格子要分两行，还有很多字体主次不分、大小不分，根本没做过任何设计。难道没有成熟的规范可以参考借鉴吗？」
+  - 现状问题（`src/ui/tokens.css:151-160` 实测）：`--fs-tab:12 / --fs-meta:13 / --fs-h3:15 / --fs-body:16 / --fs-strong:17 / --fs-h2:20 / --fs-lead:22 / --fs-h1:26 / --fs-num:34 / --fs-word:50`。相邻档 15/16/17 几乎无法区分（主次不分）；档位人为指定而非比例生成；大字体档只是整体 +2~3px，未重建比例。
+  - 交付物：
+    - [ ] 按模块化比例（1.125/1.2/1.25）重建阶梯，相邻比 ≥1.12
+    - [ ] 明确每档语义用途（标题/正文/辅助/数字/词头），禁止「看着差不多就用」
+    - [ ] 中文行高 ≥1.6；标题 1.3–1.4
+    - [ ] 大字体档按同一比例重建，不再整体平移
+  - 参考规范（落地前需核实版本）：Material Design 3 type scale、Apple HIG Dynamic Type、WCAG 2.1 SC 1.4.4
+  - 验收：`npm run check` + `check:browser` 全绿；375 档逐页截图人工比对「层级可辨」；`design/visual-gaps.md` 记录原值→新值+依据，`design/ui-exemptions.json` 登记豁免。
+
+- [ ] **T-134 移动端换行与孤字治理** — 视觉升级（D-131）
+  - 依据：D-131；用户「三四个字一个格子要分两行」
+  - 交付物：
+    - [ ] 逐页排查 375/412 档「单行只剩 1–2 个字」的情况
+    - [ ] 引入 `text-wrap: balance`（标题）/ `pretty`（正文）、`line-break: strict`（CJK 标点不在行首）
+    - [ ] 必要时降档或加宽容器，禁止用 `nowrap` 硬扛导致溢出
+  - 验收：375 档逐页孤字（单行 1–2 字）计数目标 0；`check:pages` 85 组合失败 0。
+
+- [ ] **T-135 背单词首页信息架构重构** — 视觉升级（D-131）
+  - 依据：D-131；用户 2026-12-10 原话「无关内容的字太多了，没有按照重点、按照使用去说…hero 部分会不会字体太多？会不会和首页差不多一样？」
+  - 已核实的问题：hero 第 3 行「还剩 14 个新词」与主卡内「今日还剩 14 个新词」**同一数字重复两次**；hero 有 4 层文字（页面名/词库名/新词数/进度）；与首页同为「hero+大卡+列表」骨架。
+  - **我的评审结论**：用户提的「选词库→背单词→词汇表→词库商店」顺序**不采纳**——那是首次流程，选词库为一次性操作，低频占高频位是反模式；且「换词库」现已可用（点当前词库卡「切换」直接弹窗列出已装词库）。
+  - 交付物：
+    - [ ] hero 4 层 → 2 层（保留页面名 + 动作/数字）
+    - [ ] 删除与主卡重复的文案
+    - [ ] 区块 6 → 4；「复习」并入主卡或保留独立（**待用户拍板**）
+    - [ ] 「本次关卡」折叠成一行摘要 / 保持展开 / 移进设置页（**待用户拍板**）
+    - [ ] 「换词库」保持一级可达
+  - 验收：首屏可见「开始学习新词」主行动；`check:ui` 不变量通过；截图人工签核。
+
+- [ ] **T-136 视觉重量审计（其余页面）** — 视觉升级（D-131）
+  - 依据：D-125（KPI 卡已修）；同类问题可能存在于其他页
+  - 交付物：[ ] 逐页按「一屏一主角」复核，列出「辅助信息与主数值同级」「图标块与正文争注意力」清单并修复
+  - 验收：`design/visual-gaps.md` 更新；截图人工签核。
 
 ---
 

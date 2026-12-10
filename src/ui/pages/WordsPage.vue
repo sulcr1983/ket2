@@ -22,6 +22,7 @@ import { evaluateResume, type ResumeEvaluation } from '@/services/learning/resum
 import { getGateConfig, getLearningSettings } from '@/services/settings'
 import { listAvailablePacks, type AvailablePack } from '@/services/content/catalog-source'
 import { setCurrentPack } from '@/services/content/catalog'
+import { downloadPack } from '@/services/content/download'
 import { wordsPrimaryAction, wordsPrimaryLabel } from '@/ui/composables/wordsCta'
 import type { LearningGate } from '@/core/gates'
 
@@ -42,6 +43,47 @@ const pendingAction = ref<'new' | 'review'>('new')
 const libOpen = ref(false)
 const libs = ref<AvailablePack[]>([])
 const libBusy = ref('')
+/** D-130：打开背单词时自动升级当前包的旧版本（避免旧包无 parts、Part 列表为空） */
+const autoUpdating = ref(false)
+const autoUpdateNote = ref('')
+
+/**
+ * 自动升级当前词库的旧版本。
+ *
+ * 背景：`px-ket-listen` / `px-ket-read` 的 2026.12.7.1 包没有 parts，
+ * 用户装旧版后 Part 列表是「共 0 个 Part」，看起来“根本没法用”。
+ * 这里只升级**当前包**，失败静默（不阻断学习），成功后就地刷新。
+ */
+async function autoUpdateCurrentPack(): Promise<void> {
+  const db = app.db.value
+  const packId = current.value?.packId
+  if (!db || !packId || autoUpdating.value) return
+  try {
+    const list = await listAvailablePacks(db)
+    const target = list.find((p) => p.packId === packId && p.state === 'needsUpdate')
+    if (!target) return
+    autoUpdating.value = true
+    autoUpdateNote.value = '正在更新当前词库到最新版本…'
+    const result = await downloadPack(db, {
+      packId: target.packId,
+      version: target.version,
+      baseUrl: target.baseUrl,
+      allowCellular: true,
+    })
+    if (result.installed) {
+      await app.reloadCurrent()
+      await load()
+      autoUpdateNote.value = '当前词库已更新到最新版本'
+    } else {
+      autoUpdateNote.value = ''
+    }
+  } catch {
+    // 自动升级失败不阻断学习，商店里仍可手动更新
+    autoUpdateNote.value = ''
+  } finally {
+    autoUpdating.value = false
+  }
+}
 
 /** 本次关卡（D-096）：识别固定开启，其余可关；只影响本次会话，不改全局设置。 */
 const GATES: Array<{ id: LearningGate; label: string; fixed?: boolean }> = [
@@ -166,6 +208,8 @@ async function load() {
   } finally {
     loading.value = false
   }
+  // D-130：加载完成后检查当前包是否有新版本，有就静默升级（失败不阻断）
+  void autoUpdateCurrentPack()
 }
 
 function startNew() {
@@ -300,6 +344,13 @@ onMounted(load)
 
     <div v-else class="content content--float content--split content--home">
       <div class="col-a">
+        <div v-if="autoUpdateNote" class="banner" role="status">
+          <UIcon
+            name="i-ph-arrows-clockwise"
+            :style="autoUpdating ? { animation: 'update-spin 1.1s linear infinite' } : undefined"
+          />
+          <span>{{ autoUpdateNote }}</span>
+        </div>
         <section class="card card--float">
           <div class="card-banner">
             <span class="card-banner__label">今日新词</span>
@@ -451,7 +502,7 @@ onMounted(load)
         </button>
 
         <button class="card card--row" type="button" @click="goStoreFromLib">
-          <span class="tileicon tileicon--sky"><UIcon name="i-ph-storefront" /></span>
+          <span class="tileicon tileicon--sky"><UIcon name="i-ph-storefront-fill" /></span>
           <span class="grow">
             <span class="pack__name">词库商店</span>
             <span class="pack__desc">下载新词库</span>
