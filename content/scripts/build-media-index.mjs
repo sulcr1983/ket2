@@ -46,10 +46,22 @@ function exampleFor(slug) {
   return undefined
 }
 
+/**
+ * 例句音频是否可信（D-161）
+ *
+ * `e2/<slug>_0.mp3` 是按 V1 时代的 `kidEx` 录的音。只要该词条的例句文本被改过
+ * （`kidSrc` 非空：v1-tip / hand / gloss），音频与当前文本就不是同一句，
+ * 宁可没有按钮，也不能播错误内容。只有文本未被改动的词条才输出 exampleAudio。
+ */
+function exampleAudioTrusted(entry) {
+  return !entry.kidSrc
+}
+
 const entries = {}
 let withImage = 0
 let withWordAudio = 0
 let withExample = 0
+let skippedStaleExample = 0
 for (const entry of pool.entries) {
   const slug = entry.slug
   if (!slug) continue
@@ -57,7 +69,9 @@ for (const entry of pool.entries) {
   const wordAudio = hasFile(audioDir, 'w', `${slug}.mp3`)
     ? `/content/audio/w/${slug}.mp3`
     : undefined
-  const exampleAudio = exampleFor(slug)
+  const foundExample = exampleFor(slug)
+  const exampleAudio = foundExample && exampleAudioTrusted(entry) ? foundExample : undefined
+  if (foundExample && !exampleAudio) skippedStaleExample += 1
   if (!image && !wordAudio && !exampleAudio) continue
   entries[slug] = { image, wordAudio, exampleAudio }
   if (image) withImage += 1
