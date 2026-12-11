@@ -43,44 +43,52 @@ const pendingAction = ref<'new' | 'review'>('new')
 const libOpen = ref(false)
 const libs = ref<AvailablePack[]>([])
 const libBusy = ref('')
-/** D-132：打开背单词时自动升级当前包的旧版本（避免旧包无 parts、Part 列表为空） */
+/** D-132/D-162：打开背单词时把**所有**已装包的旧版本静默升级到最新 */
 const autoUpdating = ref(false)
 const autoUpdateNote = ref('')
 
 /**
- * 自动升级当前词库的旧版本。
+ * 静默升级所有已安装词库的旧版本。
  *
- * 背景：`px-ket-listen` / `px-ket-read` 的 2026.12.7.1 包没有 parts，
- * 用户装旧版后 Part 列表是「共 0 个 Part」，看起来“根本没法用”。
- * 这里只升级**当前包**，失败静默（不阻断学习），成功后就地刷新。
+ * D-132 原本只升级**当前包**，导致非当前包永远停在旧版本，商店才不得不保留
+ * 「有新版本」提示和手动更新按钮。D-162 改为全量：所有 `needsUpdate` 的包逐个升级。
+ *
+ * 成本可控：词池版本相同时 `downloadPack` 会 `reusePool`，增量只有一个 pack.json。
+ * 失败静默（不阻断学习），下次打开会再试。
  */
-async function autoUpdateCurrentPack(): Promise<void> {
+async function autoUpdateInstalledPacks(): Promise<void> {
   const db = app.db.value
-  const packId = current.value?.packId
-  if (!db || !packId || autoUpdating.value) return
+  if (!db || autoUpdating.value) return
   try {
     const list = await listAvailablePacks(db)
-    const target = list.find((p) => p.packId === packId && p.state === 'needsUpdate')
-    if (!target) return
+    const targets = list.filter((p) => p.state === 'needsUpdate')
+    if (!targets.length) return
+
     autoUpdating.value = true
-    autoUpdateNote.value = '正在更新当前词库到最新版本…'
-    const result = await downloadPack(db, {
-      packId: target.packId,
-      version: target.version,
-      baseUrl: target.baseUrl,
-      allowCellular: true,
-    })
-    if (result.installed) {
+    const currentPackId = current.value?.packId
+    let currentUpdated = false
+    for (const target of targets) {
+      autoUpdateNote.value = `正在更新词库：${target.name}…`
+      try {
+        const result = await downloadPack(db, {
+          packId: target.packId,
+          version: target.version,
+          baseUrl: target.baseUrl,
+          allowCellular: true,
+        })
+        if (result.installed && target.packId === currentPackId) currentUpdated = true
+      } catch {
+        // 单个包失败不影响其它包；下次打开会重试
+      }
+    }
+    if (currentUpdated) {
       await app.reloadCurrent()
       await load()
-      autoUpdateNote.value = '当前词库已更新到最新版本'
-    } else {
-      autoUpdateNote.value = ''
     }
   } catch {
-    // 自动升级失败不阻断学习，商店里仍可手动更新
-    autoUpdateNote.value = ''
+    // 自动升级失败不阻断学习
   } finally {
+    autoUpdateNote.value = ''
     autoUpdating.value = false
   }
 }
@@ -103,6 +111,15 @@ function toggleGate(gate: LearningGate): void {
   if (gate === 'recognition') return
   gatesOn.value = { ...gatesOn.value, [gate]: !gatesOn.value[gate] }
 }
+
+/** D-148：本次关卡默认折叠成一行摘要——关卡开关是会话级低频设置，常驻四个芯片会与主卡 CTA 争注意力。 */
+const gatesOpen = ref(false)
+const gatesSummary = computed(
+  () =>
+    GATES.filter((gate) => gatesOn.value[gate.id])
+      .map((gate) => gate.label)
+      .join(' · ') || '未开启任何关卡',
+)
 
 /** 关闭的关卡 → 路由 query `skip=card,spelling` */
 function skipQuery(): Record<string, string> {
@@ -138,12 +155,6 @@ const quotaText = computed(() => {
   if (remaining.value === null) return '额度未知'
   if (remaining.value <= 0) return '今日新词已完成'
   return `今日还剩 ${remaining.value} 个新词`
-})
-
-const headline = computed(() => {
-  if (remaining.value === null) return '准备开始'
-  if (remaining.value <= 0) return '今天的新词完成啦'
-  return `还剩 ${remaining.value} 个新词`
 })
 
 const reviewText = computed(() => {
@@ -209,7 +220,7 @@ async function load() {
     loading.value = false
   }
   // D-132：加载完成后检查当前包是否有新版本，有就静默升级（失败不阻断）
-  void autoUpdateCurrentPack()
+  void autoUpdateInstalledPacks()
 }
 
 function startNew() {
@@ -292,10 +303,7 @@ onMounted(load)
   <section class="screen">
     <div class="hero hero--img hero--words">
       <div class="topbar">
-        <div class="topbar__title">
-          背单词
-          <span class="topbar__sub">{{ current?.meta.name ?? '' }}</span>
-        </div>
+        <div class="topbar__title">背单词</div>
         <button
           class="iconbtn"
           type="button"
@@ -305,14 +313,9 @@ onMounted(load)
           <UIcon name="i-ph-sliders-horizontal" />
         </button>
       </div>
-      <div class="hero__body">
-        <div class="hero__text">
-          <h1 class="hero__headline">{{ headline }}</h1>
-          <p class="hero__meta">
-            {{ metaLine }} · {{ currentPart ? `${currentPart.name} ${currentPartPct}%` : `已完成 ${overallPct}%` }}
-          </p>
-        </div>
-      </div>
+      <!-- D-148：hero 只留 2 层。额度（还剩 N 个）与 Part 进度都只在主卡出现一次，
+           不再在 hero 重复一遍——这是「无关内容的字太多」的直接来源。 -->
+      <p v-if="current" class="hero__meta">{{ current.meta.name }} · {{ metaLine }}</p>
     </div>
 
     <div v-if="loading" class="content content--home">
@@ -385,36 +388,45 @@ onMounted(load)
             选择 Part（{{ packMeta.partCount }}）
             <UIcon name="i-ph-caret-right" />
           </button>
+          <!-- D-148：复习并入主卡底部。它和学习新词是同一件事的两个分支，不该分居两栏。
+               这里复用已登记的 .row/.meta/.btn 组合，不新增组件类（D-142 只减不增）。 -->
+          <div class="row row--between">
+            <span class="meta grow">复习 · {{ reviewText }}</span>
+            <button class="btn btn--secondary btn--sm" type="button" @click="startReview">
+              去复习
+            </button>
+          </div>
         </section>
 
         <section class="card card--tint stack stack--sm">
           <div class="row row--between">
             <span class="card__title">本次关卡</span>
-            <button
-              class="link"
-              type="button"
-              @click="router.push({ name: 'wordSettings' })"
-            >
-              调整
+            <button class="link" type="button" @click="gatesOpen = !gatesOpen">
+              {{ gatesOpen ? '收起' : '调整' }}
             </button>
           </div>
-          <div class="row row--wrap">
-            <button
-              v-for="gate in GATES"
-              :key="gate.id"
-              type="button"
-              class="chip chip--outline"
-              :class="{ 'is-on': gatesOn[gate.id], 'is-fixed': gate.fixed }"
-              :disabled="gate.fixed"
-              :aria-pressed="gatesOn[gate.id]"
-              @click="toggleGate(gate.id)"
-            >
-              <UIcon v-if="gate.fixed" name="i-ph-lock-simple" />
-              {{ gate.label }}
-              <template v-if="!gate.fixed && !gatesOn[gate.id]"> · 关</template>
-            </button>
-          </div>
-          <p class="meta">识别关必开；关闭的关卡本次不出现。</p>
+          <!-- D-148：默认折叠成一行摘要。关卡开关是会话级低频设置，
+               常驻四个芯片会与主卡 CTA 争注意力；展开后仍可页内切换。 -->
+          <p v-if="!gatesOpen" class="meta">{{ gatesSummary }}</p>
+          <template v-else>
+            <div class="row row--wrap">
+              <button
+                v-for="gate in GATES"
+                :key="gate.id"
+                type="button"
+                class="chip chip--outline"
+                :class="{ 'is-on': gatesOn[gate.id], 'is-fixed': gate.fixed }"
+                :disabled="gate.fixed"
+                :aria-pressed="gatesOn[gate.id]"
+                @click="toggleGate(gate.id)"
+              >
+                <UIcon v-if="gate.fixed" name="i-ph-lock-simple" />
+                {{ gate.label }}
+                <template v-if="!gate.fixed && !gatesOn[gate.id]"> · 关</template>
+              </button>
+            </div>
+            <p class="meta">识别关必开；关闭的关卡本次不出现。</p>
+          </template>
         </section>
 
         <button
@@ -428,17 +440,6 @@ onMounted(load)
       </div>
 
       <div class="col-b">
-        <section class="card card--row card--amber">
-          <img class="ill ill--mini" src="/assets/generated/calendar@2x.webp" alt="" />
-          <span class="grow">
-            <span class="entry__name">复习</span>
-            <span class="entry__sub">{{ reviewText }}</span>
-          </span>
-          <button class="btn btn--secondary btn--sm" type="button" @click="startReview">
-            去复习
-          </button>
-        </section>
-
         <div class="row row--between">
           <p class="section-title">词库</p>
           <button class="link" type="button" @click="router.push({ name: 'packs' })">

@@ -7,30 +7,48 @@ const packsPage = readFileSync(resolve(root, 'src/ui/pages/PacksPage.vue'), 'utf
 const packPage = readFileSync(resolve(root, 'src/ui/pages/PackPage.vue'), 'utf8')
 
 describe('content pack update UI wiring', () => {
-  it('offers update, apply and defer actions in the pack store', () => {
-    expect(packsPage).toContain("from '@/services/content/update'")
-    expect(packsPage).toContain('deferApply: true')
-    expect(packsPage).toContain('applyPendingUpdate(db, pack.packId)')
-    expect(packsPage).toContain('discardPendingUpdate(db, pack.packId)')
-    expect(packsPage).toMatch(/>\s*更新\s*<\/button>/)
-    expect(packsPage).toContain('立即更新')
-    expect(packsPage).toContain('稍后')
+  /**
+   * D-158：词库改为自动更新（前后端分离后，内容版本由服务端推进、客户端静默应用），
+   * 商店**不再提供**手动「更新 / 立即更新 / 稍后」入口——用户明确要求删除，
+   * 因为让用户为「版本号变了」做二次决策是多余的心智负担。
+   * 本条测试因此从「必须有更新按钮」改为「必须不再有手动更新入口」，
+   * 同时锁住自动更新仍由别处承担（D-132 的背包自动升级）。
+   */
+  /**
+   * D-162：词库更新改为**全量静默**（`WordsPage.autoUpdateInstalledPacks` 升级所有已装包），
+   * 前台不再出现「有新版本」提示与手动更新入口；测试从「必须有」改为「必须没有」。
+   */
+  it('no longer exposes manual update actions in the pack store', () => {
+    expect(packsPage).not.toContain("from '@/services/content/update'")
+    expect(packsPage).not.toContain('deferApply: true')
+    expect(packsPage).not.toContain('applyPendingUpdate(')
+    expect(packsPage).not.toContain('discardPendingUpdate(')
+    expect(packsPage).not.toMatch(/>\s*立即更新\s*<\/button>/)
+    expect(packsPage).not.toMatch(/>\s*稍后\s*<\/button>/)
+    // D-162：商店列表不再出现「有新版本」chip
+    expect(packsPage).not.toContain('有新版本')
   })
 
-  it('offers update, apply and defer actions in pack detail', () => {
+  it('auto-upgrades every installed pack when opening the words page (D-162)', () => {
+    const wordsPage = readFileSync(resolve(root, 'src/ui/pages/WordsPage.vue'), 'utf8')
+    expect(wordsPage).toContain('autoUpdateInstalledPacks')
+    // 必须是遍历所有 needsUpdate，而不是只找当前包
+    expect(wordsPage).toContain("list.filter((p) => p.state === 'needsUpdate')")
+    expect(wordsPage).not.toContain('autoUpdateCurrentPack')
+  })
+
+  it('no longer exposes manual update actions in pack detail', () => {
+    expect(packPage).not.toContain('deferApply: true')
+    expect(packPage).not.toContain('applyPendingUpdate(')
+    expect(packPage).not.toContain('discardPendingUpdate(')
+    expect(packPage).not.toContain('有新版本')
+    expect(packPage).not.toContain('下载更新')
+    expect(packPage).not.toContain('立即更新')
+        })
+
+  it('still supports installing an uninstalled pack from detail', () => {
     expect(packPage).toContain("from '@/services/content/download'")
-    expect(packPage).toContain('deferApply: true')
-    expect(packPage).toContain('applyPendingUpdate(db, packId.value)')
-    expect(packPage).toContain('discardPendingUpdate(db, packId.value)')
-    expect(packPage).toContain('有新版本')
-    expect(packPage).toContain('下载更新')
-    expect(packPage).toContain('立即更新')
-    expect(packPage).toContain('稍后')
-  })
-
-  it('keeps destructive update behavior explicit', () => {
-    expect(packPage).toContain('更新会先下载暂存，切换前保留旧版快照')
-    expect(packPage).toContain('confirmUninstall = true')
+    expect(packPage).toContain('installFromDetail')
   })
 
   it('confirms uninstall in a sheet that states impact and how to recover', () => {

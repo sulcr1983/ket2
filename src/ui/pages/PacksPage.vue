@@ -12,8 +12,7 @@ import { computed, onMounted, ref } from 'vue'
 import { useRouter } from 'vue-router'
 import { listAvailablePacks, type AvailablePack } from '@/services/content/catalog-source'
 import { setCurrentPack } from '@/services/content/catalog'
-import { createDownloadQueue, downloadPack } from '@/services/content/download'
-import { applyPendingUpdate, discardPendingUpdate } from '@/services/content/update'
+import { createDownloadQueue } from '@/services/content/download'
 import { useApp } from '@/ui/composables/useApp'
 import { useBackNav } from '@/ui/composables/useBackNav'
 
@@ -30,7 +29,6 @@ const tab = ref<'all' | 'installed' | 'available'>('all')
 const sort = ref<'default' | 'name' | 'recent'>('default')
 const busyId = ref('')
 const notice = ref('')
-const pendingPackId = ref('')
 
 type DownloadState = { status: 'queued' | 'downloading'; pct: number }
 const downloads = ref<Record<string, DownloadState>>({})
@@ -53,13 +51,13 @@ interface GroupDef {
   icon: string
 }
 const GROUP_DEFS: GroupDef[] = [
-  { id: 'cambridge', name: '剑桥考级', desc: 'YLE · KET · PET', icon: 'i-ph-target' },
-  { id: 'textbook', name: '教材同步', desc: '人教 · 外研社 · 北师大', icon: 'i-ph-graduation-cap' },
-  { id: 'exam-cn', name: '国内考试', desc: '四六级 · 考研 · 专四八', icon: 'i-ph-exam' },
-  { id: 'exam-abroad', name: '出国考试', desc: '雅思 · 托福 · GRE · BEC', icon: 'i-ph-airplane' },
-  { id: 'basics', name: '启蒙与高频', desc: 'Sight Words · 基础词', icon: 'i-ph-plant' },
+  { id: 'cambridge', name: '剑桥考级', desc: 'YLE · KET · PET', icon: 'i-ph-target-fill' },
+  { id: 'textbook', name: '教材同步', desc: '人教 · 外研社 · 北师大', icon: 'i-ph-graduation-cap-fill' },
+  { id: 'exam-cn', name: '国内考试', desc: '四六级 · 考研 · 专四八', icon: 'i-ph-exam-fill' },
+  { id: 'exam-abroad', name: '出国考试', desc: '雅思 · 托福 · GRE · BEC', icon: 'i-ph-airplane-fill' },
+  { id: 'basics', name: '启蒙与高频', desc: 'Sight Words · 基础词', icon: 'i-ph-plant-fill' },
 ]
-const OTHER_GROUP: GroupDef = { id: 'other', name: '其他词库', desc: '本机导入 / 未分类', icon: 'i-ph-books' }
+const OTHER_GROUP: GroupDef = { id: 'other', name: '其他词库', desc: '本机导入 / 未分类', icon: 'i-ph-books-fill' }
 const GROUP_BY_ID = new Map([...GROUP_DEFS, OTHER_GROUP].map((g) => [g.id, g]))
 const SUB_NAMES: Record<string, string> = {
   yle: '剑桥少儿',
@@ -194,12 +192,17 @@ function toggleShowAll(id: string): void {
   showAll.value = { ...showAll.value, [id]: !showAll.value[id] }
 }
 
+/**
+ * D-162：不再显示版本更新提示。
+ *
+ * 词库更新已改为全量静默（`WordsPage.autoUpdateInstalledPacks`），
+ * 让用户为「版本号变了」做决策是多余的心智负担；旧版本在下次打开背单词时会自动升级。
+ */
 function stateChips(p: AvailablePack): Array<{ text: string; tone: string }> {
-  if (p.state === 'needsUpdate') {
-    return [{ text: p.packId === currentId.value ? '正在使用 · 有新版本' : '有新版本', tone: 'amber' }]
-  }
   if (p.packId === currentId.value) return [{ text: '正在使用', tone: 'mint' }]
-  if (p.state === 'installed') return [{ text: '已下载', tone: 'outline' }]
+  if (p.state === 'installed' || p.state === 'needsUpdate') {
+    return [{ text: '已下载', tone: 'outline' }]
+  }
   return [{ text: '未下载', tone: 'outline' }]
 }
 
@@ -269,70 +272,9 @@ async function install(pack: AvailablePack) {
   }
 }
 
-async function updatePack(pack: AvailablePack): Promise<void> {
-  const db = app.db.value
-  if (!db || busyId.value) return
-  busyId.value = pack.packId
-  notice.value = ''
-  try {
-    const result = await downloadPack(db, {
-      packId: pack.packId,
-      version: pack.version,
-      baseUrl: pack.baseUrl,
-      deferApply: true,
-    })
-    if (result.reason === 'cellular-confirmation') {
-      notice.value = '当前不在 Wi-Fi，确认后可用流量下载'
-    } else if (result.reason === 'insufficient-space') {
-      const need = result.requiredBytes ? `${(result.requiredBytes / 1048576).toFixed(1)} MB` : '未知'
-      const free = result.freeBytes ? `${(result.freeBytes / 1048576).toFixed(1)} MB` : '未知'
-      notice.value = `空间不足：需要 ${need}，可用 ${free}`
-    } else if (result.staged) {
-      pendingPackId.value = pack.packId
-      notice.value = `「${pack.name}」新版本已下载，点“立即更新”切换，或稍后处理。`
-    } else if (result.skipped && result.reason === 'installed') {
-      notice.value = '已经是最新版本'
-    } else {
-      await load()
-      await app.reloadCurrent()
-      notice.value = `已更新「${pack.name}」`
-    }
-  } catch (e) {
-    notice.value = e instanceof Error ? e.message : String(e)
-  } finally {
-    busyId.value = ''
-  }
-}
-
-async function applyUpdate(pack: AvailablePack): Promise<void> {
-  const db = app.db.value
-  if (!db || busyId.value) return
-  busyId.value = pack.packId
-  notice.value = ''
-  try {
-    const result = await applyPendingUpdate(db, pack.packId)
-    if (!result.applied && result.reason === 'no-staged') {
-      notice.value = '没有待应用的更新，请重新下载'
-    } else {
-      pendingPackId.value = ''
-      await load()
-      await app.reloadCurrent()
-      notice.value = `已切换到「${pack.name}」新版本`
-    }
-  } catch (e) {
-    notice.value = e instanceof Error ? e.message : String(e)
-  } finally {
-    busyId.value = ''
-  }
-}
-
-async function deferUpdate(pack: AvailablePack): Promise<void> {
-  const db = app.db.value
-  if (!db) return
-  await discardPendingUpdate(db, pack.packId)
-  pendingPackId.value = ''
-  notice.value = '已稍后处理，下次可继续更新'
-}
+/* D-156：词库已改为自动更新（前后端分离），本文件不再提供手动更新入口。
+   原 updatePack / applyUpdate / deferUpdate 三个函数仅服务于已删除的
+   「更新 / 立即更新 / 稍后」按钮，已一并移除，避免无人调用的死代码。 */
 
 function back(): void {
   backNav.back({ name: 'words' })
@@ -472,100 +414,63 @@ onMounted(load)
 
             <div v-if="expanded[g.id]" class="packs">
               <article v-for="p in g.visible" :key="p.packId" class="card pack-card">
-                <div class="row row--between">
-                  <!-- D-111 / spec 14 §3.12：内容包卡恢复 64px 3D 封面 -->
-                  <img class="ill ill--cover" src="/assets/generated/pack-64@2x.webp" alt="" />
-                  <span class="grow">
-                    <span class="pack__name">{{ p.name }}</span>
-                    <span class="pack__desc">
-                      {{ descLine(p) }}<template v-if="subName(p)"> · {{ subName(p) }}</template>
-                    </span>
-                  </span>
-                  <span class="stack stack--sm pack-card__chips">
-                    <span
-                      v-for="c in stateChips(p)"
-                      :key="c.text"
-                      class="chip"
-                      :class="`chip--${c.tone}`"
-                    >
-                      {{ c.text }}
-                    </span>
-                  </span>
-                </div>
-
-                <div class="row row--between pack-card__foot">
-                  <span class="meta">
-                    {{ p.count }} 词
-                    <template v-if="p.partCount"> · {{ p.partCount }} 个 Part</template>
+                <!-- D-156：单行式紧凑布局。原为「头部 + footer」两行（实测 190px/张，
+                     20 张共 7.8 屏），翻不动。现合并为一行：封面 44 + 名称/描述 + 状态 + 一个操作按钮，
+                     详情改为整卡点击。既省高度又不丢功能。 -->
+                <img class="ill ill--cover pack-card__cover" src="/assets/generated/pack-64@2x.webp" alt="" />
+                <button class="pack-card__main" type="button" @click="openPack(p)">
+                  <span class="pack__name">{{ p.name }}</span>
+                  <span class="pack__desc">
+                    {{ p.count }} 词<template v-if="p.partCount"> · {{ p.partCount }} Part</template>
                     <template v-if="p.packId === currentId && currentProgress !== null">
                       · 整体 {{ currentProgress }}%
                     </template>
                   </span>
-                  <span class="row pack-card__actions">
-                    <template v-if="downloads[p.packId]">
-                      <span class="chip chip--amber">
-                        {{ downloads[p.packId].status === 'queued' ? '排队中' : `下载中 ${downloads[p.packId].pct}%` }}
-                      </span>
-                    </template>
-                    <button
-                      v-else-if="p.state === 'available'"
-                      class="btn btn--primary btn--sm"
-                      type="button"
-                      @click="install(p)"
-                    >
-                      安装
-                    </button>
-                    <template v-else-if="p.state === 'needsUpdate'">
-                      <button
-                        v-if="pendingPackId === p.packId"
-                        class="btn btn--primary btn--sm"
-                        type="button"
-                        :disabled="Boolean(busyId)"
-                        @click="applyUpdate(p)"
-                      >
-                        立即更新
-                      </button>
-                      <button
-                        v-if="pendingPackId === p.packId"
-                        class="btn btn--secondary btn--sm"
-                        type="button"
-                        :disabled="Boolean(busyId)"
-                        @click="deferUpdate(p)"
-                      >
-                        稍后
-                      </button>
-                      <button
-                        v-else
-                        class="btn btn--secondary btn--sm"
-                        type="button"
-                        :disabled="Boolean(busyId)"
-                        @click="updatePack(p)"
-                      >
-                        更新
-                      </button>
-                    </template>
-                    <button
-                      v-else-if="p.packId !== currentId"
-                      class="btn btn--secondary btn--sm"
-                      type="button"
-                      :disabled="Boolean(busyId)"
-                      @click="usePack(p)"
-                    >
-                      使用
-                    </button>
-                    <button
-                      v-if="p.packId === currentId && p.state !== 'available'"
-                      class="btn btn--secondary btn--sm"
-                      type="button"
-                      @click="openParts(p)"
-                    >
-                      学习
-                    </button>
-                    <button class="btn btn--secondary btn--sm" type="button" @click="openPack(p)">
-                      详情
-                    </button>
+                </button>
+                <span class="pack-card__chips">
+                  <span
+                    v-for="c in stateChips(p)"
+                    :key="c.text"
+                    class="chip"
+                    :class="`chip--${c.tone}`"
+                  >
+                    {{ c.text }}
                   </span>
-                </div>
+                </span>
+                <span class="pack-card__actions">
+                  <template v-if="downloads[p.packId]">
+                    <span class="chip chip--amber">
+                      {{ downloads[p.packId].status === 'queued' ? '排队中' : `${downloads[p.packId].pct}%` }}
+                    </span>
+                  </template>
+                  <button
+                    v-else-if="p.state === 'available'"
+                    class="btn btn--list btn--sm"
+                    type="button"
+                    @click="install(p)"
+                  >
+                    安装
+                  </button>
+                  <!-- D-156：词库支持自动更新（前后端分离），去掉手动「更新 / 立即更新 / 稍后」。
+                       新版本状态由 stateChips 的 chip 表达，不再让用户做二次决策。 -->
+                  <button
+                    v-else-if="p.packId !== currentId"
+                    class="btn btn--secondary btn--sm"
+                    type="button"
+                    :disabled="Boolean(busyId)"
+                    @click="usePack(p)"
+                  >
+                    使用
+                  </button>
+                  <button
+                    v-if="p.packId === currentId && p.state !== 'available'"
+                    class="btn btn--secondary btn--sm"
+                    type="button"
+                    @click="openParts(p)"
+                  >
+                    学习
+                  </button>
+                </span>
               </article>
 
               <button
@@ -586,7 +491,7 @@ onMounted(load)
       <div class="col-b col-b--detail" data-reveal style="--i: 1">
         <section v-if="currentRow" class="card card--current">
           <div class="row">
-            <span class="tileicon tileicon--sky"><UIcon name="i-ph-books" /></span>
+            <span class="tileicon tileicon--sky"><UIcon name="i-ph-books-fill" /></span>
             <span class="grow">
               <span class="pack__name">{{ currentRow.name }}</span>
               <span class="pack__desc">

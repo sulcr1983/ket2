@@ -25,6 +25,10 @@ const TAB_ROUTES = new Set([
   'home',
   'words',
   'stats',
+  // 2026-12-11 修复：「我的」原先不在集合里 → 手机上既无底栏也无 rail，
+  // 一旦 back() 回不到首页就彻底死锁（用户实测）。补齐主入口。
+  'me',
+  'xunfei',
   // D-110：内容包与词库相关子页显示底栏，归属「背单词」
   'packs',
   'pack',
@@ -116,19 +120,16 @@ const updating = ref(false)
 let runUpdate: (() => Promise<void>) | null = null
 let autoApplyTimer: number | undefined
 
+/**
+ * D-162：发现新版本时不再提示，直接静默更新。
+ *
+ * 原实现会弹「发现新版本 / 正在为你自动更新」并 `persist: true`，等于让用户
+ * 盯着一个他无法决策的状态。现在：顶层页面 1.2s 后自动接管刷新；
+ * 学习四关内不打断（D-083），回到顶层后再执行。只有失败才提示。
+ */
 const disposeUpdate = onAppUpdateReady((apply) => {
   runUpdate = apply
   updateReady.value = true
-  showUpdateNotice(
-    'found',
-    '发现新版本',
-    isLearningRoute.value
-      ? '学完这一轮会自动更新'
-      : AUTO_APPLY_ROUTES.has(activeName.value)
-        ? '正在为你自动更新，不需要操作'
-        : '回到首页后会自动更新',
-    { persist: true },
-  )
   scheduleAutoApply()
 })
 

@@ -21,8 +21,7 @@ import { partTheme } from '@/ui/composables/partTheme'
 import { getPackDetail, setCurrentPack, type PackDetailView } from '@/services/content/catalog'
 import { listAvailablePacks, type AvailablePack } from '@/services/content/catalog-source'
 import { downloadPack } from '@/services/content/download'
-import { get } from '@/platform/idb'
-import { applyPendingUpdate, discardPendingUpdate, uninstallPack } from '@/services/content/update'
+import { uninstallPack } from '@/services/content/update'
 
 const route = useRoute()
 const router = useRouter()
@@ -36,7 +35,6 @@ const detail = ref<PackDetailView>()
 const available = ref<AvailablePack>()
 const busy = ref(false)
 const confirmUninstall = ref(false)
-const pendingUpdate = ref(false)
 const packMessage = ref('')
 /** 未安装包的安装状态（FE-010） */
 const installing = ref(false)
@@ -88,9 +86,6 @@ async function load() {
     if (!detail.value && !available.value) {
       error.value = '这个内容包不在本机，目录里也没有找到。'
     }
-    pendingUpdate.value = Boolean(
-      await get(db, 'backups', `pendingUpdate:${packId.value}`),
-    )
   } catch (e) {
     error.value = e instanceof Error ? e.message : String(e)
   } finally {
@@ -112,72 +107,6 @@ async function useThis() {
   } finally {
     busy.value = false
   }
-}
-
-async function updatePack(): Promise<void> {
-  const db = app.db.value
-  const target = available.value
-  if (!db || !target || busy.value) return
-  busy.value = true
-  packMessage.value = ''
-  try {
-    const result = await downloadPack(db, {
-      packId: target.packId,
-      version: target.version,
-      baseUrl: target.baseUrl,
-      deferApply: true,
-    })
-    if (result.reason === 'cellular-confirmation') {
-      packMessage.value = '当前不在 Wi-Fi，确认后可用流量下载'
-    } else if (result.reason === 'insufficient-space') {
-      const need = result.requiredBytes ? `${(result.requiredBytes / 1048576).toFixed(1)} MB` : '未知'
-      const free = result.freeBytes ? `${(result.freeBytes / 1048576).toFixed(1)} MB` : '未知'
-      packMessage.value = `空间不足：需要 ${need}，可用 ${free}`
-    } else if (result.staged) {
-      pendingUpdate.value = true
-      packMessage.value = '新版本已下载，可立即更新或稍后再说。'
-    } else if (result.skipped && result.reason === 'installed') {
-      packMessage.value = '已经是最新版本'
-    } else {
-      await load()
-      await app.reloadCurrent()
-      packMessage.value = '内容包已更新'
-    }
-  } catch (e) {
-    packMessage.value = e instanceof Error ? e.message : String(e)
-  } finally {
-    busy.value = false
-  }
-}
-
-async function applyUpdate(): Promise<void> {
-  const db = app.db.value
-  if (!db || busy.value) return
-  busy.value = true
-  packMessage.value = ''
-  try {
-    const result = await applyPendingUpdate(db, packId.value)
-    if (!result.applied && result.reason === 'no-staged') {
-      packMessage.value = '没有待应用的更新，请重新下载'
-    } else {
-      pendingUpdate.value = false
-      await load()
-      await app.reloadCurrent()
-      packMessage.value = `已切换到新版本 v${result.version ?? ''}`
-    }
-  } catch (e) {
-    packMessage.value = e instanceof Error ? e.message : String(e)
-  } finally {
-    busy.value = false
-  }
-}
-
-async function deferUpdate(): Promise<void> {
-  const db = app.db.value
-  if (!db) return
-  await discardPendingUpdate(db, packId.value)
-  pendingUpdate.value = false
-  packMessage.value = '已稍后处理更新'
 }
 
 /** 未安装包从详情直接安装：进度可见，失败可重试。 */
@@ -393,41 +322,8 @@ watch(packId, () => void load(), { immediate: true })
           </details>
         </section>
 
-        <section v-if="available?.state === 'needsUpdate' || pendingUpdate" class="card stack stack--sm">
-          <span class="card__title">有新版本</span>
-          <p class="meta">
-            目录版本 v{{ available?.version }}。更新会先下载暂存，切换前保留旧版快照。
-          </p>
-          <div class="row">
-            <button
-              v-if="pendingUpdate"
-              class="btn btn--primary btn--sm"
-              type="button"
-              :disabled="busy"
-              @click="applyUpdate"
-            >
-              {{ busy ? '更新中…' : '立即更新' }}
-            </button>
-            <button
-              v-if="pendingUpdate"
-              class="btn btn--secondary btn--sm"
-              type="button"
-              :disabled="busy"
-              @click="deferUpdate"
-            >
-              稍后
-            </button>
-            <button
-              v-else
-              class="btn btn--secondary btn--sm"
-              type="button"
-              :disabled="busy"
-              @click="updatePack"
-            >
-              {{ busy ? '下载中…' : '下载更新' }}
-            </button>
-          </div>
-          <p v-if="packMessage" class="meta">{{ packMessage }}</p>
+        <section v-if="packMessage" class="card">
+          <p class="meta">{{ packMessage }}</p>
         </section>
 
         <button v-if="isCurrent" class="btn btn--primary btn--block" type="button" @click="startLearn">

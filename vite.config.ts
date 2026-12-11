@@ -44,13 +44,13 @@ const uiTheme = {
         },
         // 中号：常规操作，触控 ≥ --tap-min(44px)
         md: {
-          base: 'min-h-[var(--tap-min)] px-[var(--space-5)] text-[length:var(--fs-strong)] gap-2',
+          base: 'min-h-[var(--tap-min)] px-[var(--space-5)] text-[length:var(--fs-body)] gap-2',
           leadingIcon: 'size-5',
           trailingIcon: 'size-5',
         },
         // 大号：主行动，等于原型 .btn 的 --tap-btn(52px)
         lg: {
-          base: 'min-h-[var(--tap-btn)] px-[var(--space-5)] text-[length:var(--fs-strong)] gap-2',
+          base: 'min-h-[var(--tap-btn)] px-[var(--space-5)] text-[length:var(--fs-body)] gap-2',
           leadingIcon: 'size-5',
           trailingIcon: 'size-5',
         },
@@ -77,15 +77,17 @@ const uiTheme = {
   },
 
   // ---------- 徽标：对齐原型 .chip ----------
+  // Nuxt UI v4 的 tv 变体必须写成对象 { base: '...' }；
+  // 写裸字符串会让类名拼接成 "[object Object]"，padding 失效、高度被撑到 76px。
   badge: {
     slots: {
       base: 'inline-flex items-center rounded-[var(--radius-pill)] font-semibold whitespace-nowrap',
     },
     variants: {
       size: {
-        sm: 'px-2 py-0.5 text-[length:var(--fs-meta)]',
-        md: 'px-2.5 py-1 text-[length:var(--fs-meta)]',
-        lg: 'px-3 py-1 text-[length:var(--fs-body)]',
+        sm: { base: 'px-2 py-0.5 text-[length:var(--fs-meta)]' },
+        md: { base: 'px-2.5 py-1 text-[length:var(--fs-meta)]' },
+        lg: { base: 'px-3 py-1 text-[length:var(--fs-body)]' },
       },
     },
   },
@@ -119,17 +121,33 @@ export default defineConfig({
       ui: uiTheme,
     }),
     VitePWA({
-      // 官方注入注册脚本：不依赖应用代码调用 registerSW，避免被 tree-shake 或静默失败
-      registerType: 'prompt',
-      injectRegister: 'script',
+      /**
+       * D-162：采用 Workbox 官方的 autoUpdate 语义。
+       *
+       * - `autoUpdate`：与 `skipWaiting: true` + `clientsClaim: true` 一致（原 `prompt` 与实际行为矛盾）；
+       * - `injectRegister: false`：不再注入简版 `/registerSW.js`，改由 `shell/pwa.ts` 原生注册，
+       *   这样才能传 `updateViaCache: 'none'`，保证每次检查都取真实 `sw.js` 而不是 HTTP 缓存。
+       */
+      registerType: 'autoUpdate',
+      injectRegister: false,
       manifest: {
+        // 应用身份（D-124 / spec 14 §2.12）
+        // - theme_color 取 --color-primary（#0d3b2e = --c-brand-700）
+        // - background_color 取 --color-bg（#f2f5f3 = --c-neutral-50）
+        // 两者必须与 index.html 的 theme-color 及画布色一致，否则 Android 状态栏会出现色带。
+        id: '/',
         name: '小S英语 V3',
         short_name: '小S英语',
         description: '家庭自用的英语学习 PWA',
         start_url: '/',
+        scope: '/',
         display: 'standalone',
-        background_color: '#ffffff',
-        theme_color: '#ffffff',
+        orientation: 'portrait-primary',
+        // lang 必须显式给：vite-plugin-pwa 默认注入 'en'，会让读屏、字体回退与安装对话框按英文处理（D-124 决策 4）
+        lang: 'zh-CN',
+        categories: ['education'],
+        background_color: '#f2f5f3',
+        theme_color: '#0d3b2e',
         icons: [
           { src: '/icons/icon-192.png', sizes: '192x192', type: 'image/png' },
           { src: '/icons/icon-512.png', sizes: '512x512', type: 'image/png' },
@@ -144,6 +162,44 @@ export default defineConfig({
             sizes: '512x512',
             type: 'image/png',
             purpose: 'maskable',
+          },
+        ],
+        // 长按图标快捷入口（D-124 决策 4）；本项目是 hash 路由，url 走 /#/<name>
+        shortcuts: [
+          {
+            name: '继续背单词',
+            short_name: '背单词',
+            url: '/#/words',
+            icons: [{ src: '/icons/icon-192.png', sizes: '192x192', type: 'image/png' }],
+          },
+          {
+            name: '查看学习统计',
+            short_name: '统计',
+            url: '/#/stats',
+            icons: [{ src: '/icons/icon-192.png', sizes: '192x192', type: 'image/png' }],
+          },
+          {
+            name: '打开词汇表',
+            short_name: '词汇表',
+            url: '/#/words/list',
+            icons: [{ src: '/icons/icon-192.png', sizes: '192x192', type: 'image/png' }],
+          },
+        ],
+        // 安装对话框预览（D-124 决策 4）；412×915 取自真实生产截图
+        screenshots: [
+          {
+            src: '/screenshots/home-412.png',
+            sizes: '412x915',
+            type: 'image/png',
+            form_factor: 'narrow',
+            label: '今日学习',
+          },
+          {
+            src: '/screenshots/stats-412.png',
+            sizes: '412x915',
+            type: 'image/png',
+            form_factor: 'narrow',
+            label: '学习统计',
           },
         ],
       },

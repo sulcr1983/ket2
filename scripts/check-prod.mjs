@@ -93,7 +93,7 @@ async function main() {
     'content/audio/w/available.mp3',
     'content/images/w/ball.svg',
     'content/audio/e2/a_0.mp3',
-    'registerSW.js',
+    // D-162：注册改为 shell/pwa.ts 原生注册（injectRegister: false），不再生成 registerSW.js
     'sw.js',
   ]
   if (!poolVer) bad('目录池版本', 'pack-catalog.json 里读不到 poolVer')

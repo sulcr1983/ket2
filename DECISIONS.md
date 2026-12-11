@@ -1219,6 +1219,292 @@
 - **影响**：`content/scripts/fill-example-gaps.mjs`、`content/source/pool/lex/2026.12.5.json`、新 pool/词包/目录、`TASKS.md`。
 - **关联**：D-107、D-137、D-143、T-139。
 
+#### D-145　Nuxt UI 组件化的守护链边界（补充 D-142）
+- **状态**：已生效（2026-12-10）
+- **背景**：D-142 决策 1 要求「组件优先用 Nuxt UI」。按 D-142 决策 5 先在词汇表页做小范围验证，实测（`http://localhost:5173/#/words/list`，375×812）发现两处硬冲突：
+  1. `UBadge` 渲染为 76×76 正方形、`border-radius: 21px`，而设计契约是 30px 高、999px 胶囊。Nuxt UI 的 tv 默认变体输出 `rounded-md` + `ring ring-inset ring-accented`，覆盖项目 `--radius-pill` 与语义底色；仅配 `slots.base` 不足以覆盖。
+  2. 更关键：`design/baseline-412.json` 的探针**按项目类名取值**（`chip`→`.chip`、`btnPrimary`→`.btn--primary`、`card`→`.card`）。把元素换成 `UBadge` 后 `check-ui` 取不到同名元素，该元素**静默退出视觉回归**——不报错，而是失去守护。
+- **决策**：
+  1. **类名即契约**：`.btn` / `.card` / `.chip` / `.vlist` / `.opt` 等既有类名是 `check-ui` 探针的取值锚点，不因引入组件库而改名或移除。
+  2. **Nuxt UI 用于增量**：新增的、且不在 `baseline-412.json` 探针清单内的 UI，优先用 Nuxt UI 组件（经 `vite.config.ts` 的 `ui` 主题映射品牌色与尺寸令牌）。
+  3. **存量替换需同步迁移探针**：确需把存量元素换成 Nuxt UI 组件的，必须在同一改动内更新探针选择器与 `check-ui` 取值口径，并证明新旧选择器等价；否则不得替换。
+  4. 列表页规范化的实质要求（spec 14 §3.6 行结构四区、密度三档、列数自适应）**不依赖**是否使用 Nuxt UI 组件，以结构与令牌为准。
+- **理由**：`check-ui` + `baseline-412.json` 是本项目防止「改一处坏一处」的核心机制。为「用组件库」而让探针失效，等于用可测性换形式，与用户「最怕弄到一团糟」的诉求直接相悖。增量用组件库能同时拿到成熟组件与完整守护。
+- **影响**：`docs/spec/14-UI设计规范.md` §3.6.1；`vite.config.ts` 主题映射沿用（其中 `--fs-strong` 悬空引用改为 `--fs-body`、badge size 变体改为 tv 合法的 `{ base: ... }` 对象形式，均为修 bug，保留）。不新增、不删除任何页面类名。
+- **关联**：D-117、D-142。
+
+#### D-146　统计/我的页结构对齐与数值对齐（补充 D-145）
+- **状态**：已生效（2026-12-10）
+- **背景**：按 D-145「结构优先、组件增量」审查统计页与我的页，实测发现三处问题：
+  1. `patterns.css` 第 33 条「横屏统计居中单列」的选择器是 `.content--split.content--stats`，但 `StatsPage.vue` 的 content 类名是 `content content--float content--stats`、页面也没有 `.col-a/.col-b`——该规则**从写下起从未命中**，属死代码。1024 横屏下 KPI 卡被拉到 426px 宽。
+  2. 同处试图改为 `.content--stats` 后，`max-width` 仍为 980px：被后段通用规则 `.content { max-width: var(--content-max-wide) }` 以同特异性覆盖，且 760px 与 D-117 的横屏内容宽 980px 冲突。故**不复活**该限宽意图，改为解决真实病灶——网格写死列数。
+  3. 5 处数值类（`.stat__value` / `.part__pct` / `.wrong-summary__num` / `.stats-mastery__rate` / `.stats-attention__value`）缺 `tabular-nums`，违反 spec 14 §3.6.5。
+- **决策**：
+  1. 删除从未命中的第 33 条规则，保留注释说明原因，防止后人再「修复」一次。
+  2. `.content--stats .stats` 改 `repeat(auto-fit, minmax(min(100%, 150px), 1fr))`，列数由容器算出：375→2 列、768→4 列、1024→4 列（第 5 空轨道折叠）。
+  3. **只作用于 `.content--stats` 作用域**，不改全局 `.stats`：`WordsPage` 也用 `.stats` 放 2 张入口 tile，其容器 `.col-b` 在 768 仅 293px 宽，改全局会把它挤成单列。
+  4. 5 处数值类补 `font-variant-numeric: tabular-nums`。
+- **理由**：`fontVariantNumeric` 不在 `check-ui` 的 `COMPARE_PROPS` 内，该改动不误伤视觉基线；列数自适应消除横屏卡片过宽，且不写死断点（符合 §3.6.4）。
+- **影响**：`src/ui/patterns.css`（第 33 条、`.content--stats .stats`）、`src/ui/components.css`（5 处数值类）、`docs/spec/14-UI设计规范.md` §3.6.4（补 KPI 最小行宽 150px 与三端反解推导）。
+- **关联**：D-117、D-125、D-145。
+
+#### D-147　check-ui 取数时机修复（等待数据就绪，不放宽阈值）
+- **状态**：已生效（2026-12-11）
+- **背景**：`scripts/check-ui.mjs` 的 `goto()` 原来用固定 `waitForTimeout(1600)` 等页面就绪。实测发现这不足以等到数据落地：
+  1. `packs` 页要加载 83 个包并按 5 个分组渲染。手工实测数据完整后 `.content` 内容高 **4812px**（6.5 屏），而门禁在数据回来前取数，只量到 **0.43 屏**。
+  2. 于是「短内容页未居中」不变量（D-125）**误报**：报 0.43 屏、下留白 416px，而真实页面根本不是短内容页。
+  3. 同一份代码连续四次跑出 **244 / 233 / 233 / 244** 项比对——项数本身在飘，说明取数时刻不稳定。
+  4. 附带发现：SPA 切路由**不刷新文档**，`window` 上的高度采样值会从上一次页面残留；若新页面高度接近旧值，会被立刻误判「已稳定」。
+- **决策**：
+  1. `goto()` 改为两道等待，全部只影响「何时取数」：① 等 `.skeleton` 消失（各页 loading 态统一用该类，`PacksPage:430` / `StatsPage` / `VocabPage` 均如此）；② 等 `.content` 的 `scrollHeight` **连续两次采样一致**（polling 250ms，上限 6s）。
+  2. 每次 `goto()` 前先 `delete window.__lastContentH`，清除上一页残留采样。
+  3. **阈值一律不变**：容差仍为「高度/间距 ±2px、颜色/字号/字重/圆角/背景类型精确」，不变量判定条件与豁免机制均不改。
+- **理由**：这是把判定挪到「数据就绪之后」，属**收紧**而非放宽——数据没回来时取数本就得不出可信结论。修完后 `check-ui` 稳定通过（17 页 244 项 + 页面级不变量全部通过），不再需要为误报登记豁免。
+- **影响**：`scripts/check-ui.mjs`（仅 `goto()` 函数与注释）。
+- **关联**：D-117、D-121、D-122、D-125、D-143。
+
+#### D-148　背单词页信息架构重构（T-135，解除 D-088 的暂缓）
+- **状态**：已生效（2026-12-11）
+- **背景**：D-088 决策 4 曾把「背单词页今日目标卡」暂缓，注明「改动涉及 spec 12 §4.1 的信息架构，需单独决策后再改」。本条即为该单独决策。用户原话：「无关内容的字太多了，没有按照重点、按照使用去说…hero 部分会不会字体太多？」。实测确认三处重复：
+  1. `headline`（`还剩 N 个新词`）与主卡 `quotaText`（`今日还剩 N 个新词`）是**同一个数字的两次呈现**；
+  2. `hero__meta` 里的 Part 进度与主卡 `p.meta` 里的 Part 进度**同一数值出现两次**；
+  3. hero 共 4 层文字：页面名 / pack 名 / headline / metaLine+进度。
+- **决策**：
+  1. **hero 4 层 → 2 层**：保留 `topbar__title`（「背单词」+ 设置入口）与一行 `hero__meta`（`pack 名 · 词数 · Part 数`）。**删除 `hero__headline`**——额度只在主卡出现一次；**删除 hero 里的 Part 进度**——进度只在主卡进度条与文案里出现一次。
+  2. **「复习」并入主卡底部**：原 `col-b` 的独立 `card--row card--amber` 移到主卡 footer，保留「去复习」按钮与到期文案，仍是一级可达。理由：复习与学习新词是同一件事的两个分支，不该分居两栏。
+  3. **「本次关卡」折叠为一行摘要**（默认收起，可点开）：默认显示 `本次关卡：识别 · 词卡 · 朗读 · 拼写`，点击「调整」展开芯片组。理由：关卡开关是会话级设置，低频；常驻四个芯片会与主卡 CTA 争夺注意力。**保留页内切换能力**，不改成只能跳设置页，避免用户多点一次。
+  4. **「换词库」维持一级可达**：当前词库卡的「切换」chip 不改。
+  5. **区块 7 → 4**：主卡（含复习 footer）/ 本次关卡一行 / 词库区（当前词库 + 词汇表 + 错题本）/ 「继续上次」并入主卡（有未完成进度时才出现）。首页那种「hero + 大卡 + 列表」的骨架不再与背单词页重复——后者首屏只有一个主角。
+- **不做**：不采纳「选词库 → 背单词 → 词汇表 → 词库商店」的重排（选词库是一次性操作，低频占高频位属反模式；「切换」已一级可达）。
+- **理由**：首屏只留一个主角（主卡 CTA）。同一数字/同一进度在一屏内只出现一次，是「一屏一主角」最直接的落实。这一条同时是 spec14 §1 原则的延伸。
+- **影响**：`src/ui/pages/WordsPage.vue`、`docs/spec/12-前端UI设计.md` §4.2、`design/ui-exemptions.json`（hero/card 结构变化需登记）、`TASKS.md` T-135。
+- **关联**：D-088、D-090、D-131、D-145、T-135。
+
+#### D-149　删除 patterns.css 的向下覆盖标题（T-136 首项，恢复首页主卡锚点）
+- **状态**：已生效（2026-12-11）
+- **背景**：按 T-136「一屏一主角」做量化审计（逐页量 375 档字号层级）后发现：**首页全页最大字号只有 16px**，与正文字号完全相同，全页没有任何视觉锚点。根因不是字号阶梯，而是 `patterns.css` 有 3 处覆盖把标题向下压：
+  1. `.content--home .mod-main__name { font-size: var(--fs-body) }`（patterns.css:69）——以更高特异度覆盖 `components.css:2318` 的 `--fs-h2`(20px)，把**全 app 最重要的主行动卡**（`card--primary` 深墨玉卡）的标题压成正文级。
+  2. `.content--home .mod-card__name { font-size: var(--fs-body) }`——覆盖值等于基础值，冗余死规则。
+  3. `.content--home .section-title { font-size: var(--fs-meta) }`——覆盖值等于基础值，冗余死规则。
+- **决策**：
+  1. 删除第 1 条整块，让 `components.css` 的基础 `--fs-h2` 生效。`mod-main__name` 的语义是卡片标题，与 `.card__title` 同级（spec14 §3.3「`--card-title` = `--fs-h2`」）。
+  2. 删除第 2、3 条（冗余死规则，删除后视觉零变化）。第 3 条的 `margin: 0` 与基础 `4px 2px 0` 不同，**保留**，只删 `font-size` 行。
+  3. 三处删除均为「减」，符合 D-142「`components.css` 只减不增」且 `patterns.css` 同步减负。
+  4. 每处删除就地在原位置留注释说明原因与依据，防止后人再「补回来」。
+- **理由**：标题字号被覆盖层悄悄压小，是「界面看着乱、主次不分」最隐蔽的来源——它不在令牌层可见，只有逐页量计算样式才能发现。删覆盖而非在新层再写一条覆盖，是从根上消除。
+- **实测结果**：`.mod-main__name` 计算样式由 16px 变为 **20px/700**；首页最大字号 16px → **20px**，TOP1 成为「背单词」，主卡重获锚点。
+- **影响**：`src/ui/patterns.css`（3 处）；`TASKS.md` T-136；`design/visual-gaps.md`。
+- **关联**：D-125、D-142、D-143、D-146、T-136。
+
+#### D-150　移动端排版密度档：字号降一档 + 行高回到 spec 档
+- **状态**：已生效（2026-12-11）
+- **背景**：用户反馈「平板端 16 字号我感觉没问题，但是移动端好似太大了吧」。为判断「大」到底来自字号还是行高，做了 A/B 动态换档实测（只改内存 CSS 变量，不改文件；375/412/768 × 词汇表/词库商店/错题本 × 16/15/14px）：
+  1. **降字号换不来密度**：375 词汇表首屏完整可见行数 16px=4 / 15px=**4** / 14px=5，行高 69/69/66px。说明行高由 `min-height` 与 `padding` 主导，不由字号主导。412 词汇表 6/7/7，降 1px 才多得 1 行。
+  2. **行高本身已违反 spec14 §3.6.3**：词汇表 `.vlist__row` 实测 **69px**、一屏 **4 行**，而该条规定 80+ 项规模化列表应走 compact 档 **44px**、一屏 **≥6 行**。
+  3. `pack-card` 实测 **193px**、首屏只放得下 1 个，其中 ≥37px 被 `.pack-card__foot` 的 `flex-wrap` 把 meta 与按钮换成两行浪费。
+  4. 但用户的判断仍然成立：同一 16px 在 375 宽上的相对占比确实比 768 大。**所以两件事都要做**——移动端字号降一档，行高回到 spec 档。
+- **决策**：
+  1. **移动端档字号**（`< 768px`）：`meta 13 / body 15 / h2 19 / h1 24 / num 30 / word 38`；平板与横屏保持 `16/20/26/34/46`；大字体档 `19/24/30/40/52` 优先级**最高**，不被移动端档压回。推导与步进校验见 spec14 §2.4。
+  2. **`--fs-meta`(13) 与 `--fs-tab`(12) 移动端不降**：已是可读下限，且它们不造成「字大」观感。`meta→body` 1.154 作为移动端栈底豁免。
+  3. **行高回到 spec 档**：`.vlist__meta` 由纵排改横排（释义与状态 chip 同行），使该列从 52px 降到 max(20,30)=30px；行高随之落到 56px 档。
+  4. **`pack-card__foot` 改不换行**：meta 与按钮同行，省下 ≥37px。
+  5. **实现用 `@media (max-width: 767px)` 覆盖 `:root`，不用容器查询**：`--fs-*` 定义在 `:root`/`.app` 自身，而容器查询只能命中容器后代（同 D-143 对 `.app` 的例外说明）。这是规范中第二处允许用 `@media` 判断宽度之处，已在 §2.4 写明。
+- **理由**：用户体感（移动端偏大）与实测（行高违规）指向同一件事的两面，只做其一都会留缺陷。只降字号 = 密度毫无改善且牺牲可读性；只修行高 = 字号相对占比依旧偏大。同时钉死「想提升密度必须动行高」这条结论，避免以后再用降字号糊弄。
+- **影响**：`src/ui/tokens.css`（`:root` + `@media` 移动端档）、`src/ui/components.css`（`.vlist__meta` / `.pack-card__foot`）、`docs/spec/14`（§2.4 / §3.6.3）、`design/ui-exemptions.json`（`.app.fontSize` 移动端 15px）、`TASKS.md`、`design/visual-gaps.md`。
+- **关联**：D-143、D-146、D-149、T-133、T-136。
+
+#### D-151　导航栏视觉升级：磨砂玻璃 + 薄荷胶囊激活态
+- **状态**：已生效（2026-12-11）
+- **背景**：用户明确指出「导航栏巨难看，我没看到你做任何的画面优化」。核查属实：`AppTabbar` 仅有白底 + 灰图标灰字，激活态只是文字变墨绿加一条 18×3 小横线；横屏 `.rail` 在 `patterns.css` 只有 `width: 88px`，**没有任何视觉样式**。此前几轮集中在字号、行高、门禁，属于「正确」而非「好看」。
+- **决策**：两个导航沿用同一套视觉语言。
+  1. **磨砂玻璃底**：`rgba(252,253,252,.82)` + `backdrop-filter: blur(20px) saturate(1.8)`，配内高光（`inset 0 1px 0 rgba(255,255,255,.9)`）与朝内容侧的柔和外阴影。
+  2. **激活态用薄荷胶囊底**：`.tab.is-active` / `.rail__item.is-on` 以伪元素 `inset: 6px 8px` 画圆角胶囊，渐变 `--color-primary-container → --color-accent-mint-border`，配内高光；文字升为 `--color-primary` + 700 字重；图标 `translateY(-1px) scale(1.06)` 轻微抬起。
+  3. **`.tab__dot` 停用**：胶囊底已足够指示当前页，原 18×3 小横线与胶囊叠加显得廉价。
+  4. **不用新类名**：只改既有的 `.tabbar` / `.tab` / `.tab__dot` / `.rail` / `.rail__item` 样式值，并给 `.tab` 补 `position: relative; isolation: isolate` 让伪元素 `z-index: -1` 不越出本元素。
+- **约束**：不改 `--tabbar-h: 64px`（`check:pages` 校验 `tabbarH === 64`）；`check:classes` 不新增类名；触控目标仍 ≥ `--tap-min`。
+- **影响**：`src/ui/components.css`（`.tabbar` / `.tab` / `.tab__dot`）、`src/ui/patterns.css`（`.rail` / `.rail__item`）、`design/ui-exemptions.json`（`.tabbar` 的 `backgroundColor` / `borderTopColor` 因磨砂半透明必然变化）。
+- **关联**：D-125、D-150、T-136。
+
+#### D-152　卡面统一质感：所有卡片带内高光（全站）
+- **状态**：已生效（2026-12-11）
+- **背景**：全站视觉体检发现——`.card--tint/sky/violet/amber/coral` 与 `.pet-card` 全部 `box-shadow: none`，只有默认 `.card` 带 `--shadow-card`。结果是**彩色卡看起来像平贴的色块**，没有卡片该有的厚度；而彩色卡恰恰是首页、统计页、背单词页的主视觉。这是「界面平淡、拼凑感」在组件层的直接来源之一。
+- **决策**：
+  1. **所有卡面带内高光** `inset 0 1px 0 rgba(255,255,255,.65~.7)`，模拟卡面上沿受光。这是「卡片」与「色块」的区分点，且不会产生脏边。
+  2. 默认卡 = `--shadow-card` + 内高光；`--float` = `--shadow-float` + 内高光。
+  3. **彩色卡保留「无外阴影」，但加内高光**。spec14 §3.3 原表写「无阴影」，把内高光一并禁掉了——本条把它精确化为「无外阴影」。外阴影会让色卡显脏，内高光不会。
+  4. `--primary`（墨玉深底主卡）用更弱的内高光 `rgba(255,255,255,.18)`，避免过曝。
+- **理由**：这是「改一处、全站所有卡片一起变」的最高杠杆动作——卡片是所有页面的最高频元素。此前若干轮都在改单个页面的单个元素（字号、某个行高、某条导航），属局部修补；本条才是全局性的视觉统一。
+- **影响**：`src/ui/components.css`（`.card` / `.card--float` / 彩色卡组 / `.pet-card`）、`docs/spec/14` §3.3、`design/ui-exemptions.json`（`card.boxShadow` 因新增 inset 必然变化）。
+- **关联**：D-149、D-151、D-125、T-136。
+
+#### D-153　统计页重叠修复 + 色彩层次（图标块渐变 / 列表行光晕）
+- **状态**：已生效（2026-12-11）
+- **背景**：用户反馈两点，均经实测确认：
+  1. **统计页文字大面积重叠**（「词汇掌握 0%」压在热力图卡上、「需要关注」与说明文字叠在一起）。实测根因：`.content--stats .card--tint { flex: 1 1 auto }` 让 `.stats-mastery` 在 `.content`（flex column）里被压缩到 `min-height: 140px`，而它内部实际需要 **242px**（head 50 + meters 136 + meta 40 + gaps）；容器 `overflow: visible`，超出部分直接压到上方卡片上。
+  2. **首页词库三行「感觉没做设计」**。实测字号为标题 15px / 副标题 13px（**并非偏大**，是 iOS/Material 列表标准值），真正原因是**图标块纯色平涂**（`background: var(--color-accent-sky-border)`，无渐变无内高光）且三行共用一片白底。
+- **决策**：
+  1. `.content--stats .card--tint` 改为 `flex: 0 0 auto`，按内容高度、不伸不缩；短内容页居中由 `.stats-future` 吸收剩余高度保证。实测容器 140→**280px**、`scrollHeight == clientHeight`、子元素全部落在容器内、顶层零重叠。
+  2. **图标块升级**：`background` 由纯色改为 `linear-gradient(160deg, --color-accent-*-container → --color-accent-*-border)` + `inset 0 1px 0 rgba(255,255,255,.75)` 内高光；参数化（`--tile-from` / `--tile-to`），变体只赋变量。**不加描边**——遵守 spec14 「图标块无描边，用容器底色区分」。
+  3. **列表行色彩层次**：`.list__item:has(.tileicon--X)` 从左侧（图标区）向右淡出同色光晕（`linear-gradient(90deg, container 0%, rgba(255,255,255,0) 62%)`）。**不用整行平涂**：整行染色会在白卡片里形成色块并与 1px 分隔线打架。`:has` 守卫确保无图标的列表行不被染色。
+- **理由**：色彩层次要建立在「精致的小面积」上——图标块与行首光晕都是小面积语义色，符合 spec14 §1 原则 7「一屏大面积色相 ≤3，强调色只用于小面积」。全白列表 + 纯色图标块是「没设计」的观感来源。
+- **影响**：`src/ui/patterns.css`（`.card--tint` 的 flex）、`src/ui/components.css`（`.tileicon` 及其 4 个变体、`.list__item` 光晕）、`docs/spec/14` §3.3。
+- **关联**：D-125、D-151、D-152。
+
+#### D-154　列表行圆角：修「四方框」
+- **状态**：已生效（2026-12-11）
+- **背景**：用户指出「语音服务、讯飞服务那个表格莫名其妙出现四方框，我们不都是圆角？」。实测确认：`.list__item` 自身**没有 `border-radius`**，而 D-153 给它加的横向渐变光晕会渲染成**直角矩形色块**，在 `--radius-card`(24px) 的卡片里四角戳出边界——这就是「四方框」。
+- **决策**：`.list > .list__item:first-child` 补 `24px 24px 0 0`、`:last-child` 补 `0 0 24px 24px`、`:only-child` 补四角 24px，让色晕贴合卡片轮廓。
+- **踩坑记录**：第一版写成 `.card > .list > .list__item`，**永远不命中**——因为 `.card` 与 `.list` 是**同一个元素**（实测 `class="card list list--compact"`），后代选择器要求 `.list` 是 `.card` 的子元素。改为 `.list > .list__item` 后实测生效（首行 `24px 24px 0px 0px`、中间 `0px`、末行 `0 0 24px 24px`）。
+- **影响**：`src/ui/components.css`。
+- **关联**：D-153。
+
+#### D-155　拼写关推进时 packId 缺失导致路由抛错
+- **状态**：已生效（2026-12-11）
+- **背景**：浏览器实测捕获运行时错误 `Error: Missing required param "packId"`，来源 `SpellPage.vue:126 advanceGate()` → `router.replace`。
+- **根因**：`packId = computed(() => String(route.params.packId ?? ''))` 在坏 URL 或跳转丢参时得到**空字符串**，而 `/learn/:packId/*` 的 packId 是必填参数，Vue Router 对空字符串同样判定为「缺失」，抛错并**中断整个关卡推进**。
+- **决策**：推进前先判空；为空则 `router.replace({ name: 'home' })` 兜底回首页，不把异常抛到用户面前。
+- **理由**：`?? ''` 把「缺失」伪装成了「有值」，掩盖了错误。判空兜底比让用户卡死在关卡里更好。
+- **影响**：`src/ui/pages/SpellPage.vue`。
+- **关联**：D-038、D-055。
+
+#### D-156　词库商店重设计：单行紧凑 + 去掉手动更新
+- **状态**：已生效（2026-12-11）
+- **背景**：用户两条反馈：「词库商店需要重新设计，要紧凑一些，现在的不太行，词库多了根本没法往下翻」「词库现在可以自动更新，不需要设计更新的内容，你前后端分离了呀」。
+- **实测（修前）**：单卡 **190px**（头部 67 + footer 81 + padding 32 + gap 8），20 张可见卡共 **7.8 屏**。
+- **决策**：
+  1. **单行式布局**：`flex-direction: row` + 封面 44px + 名称/描述 + 状态 chip + 一个操作按钮，`padding: 8px 12px`。详情从独立按钮改为**整卡可点**（`.pack-card__main` 是 button），功能不减。
+  2. **去掉手动更新**：删除 `needsUpdate` 分支的「更新 / 立即更新 / 稍后」三个按钮。新版本状态由 `stateChips` 的 chip 表达，用户不再做二次决策。
+  3. **窄屏不隐藏状态 chip**：初版在 `max-width: 420px` 隐藏 chip，实测芯片宽高变 0、信息丢失。改为 `max-width: 639px` 只压小内边距（`2px 6px`）并保持字号 `--fs-meta`。
+- **实测（修后）**：单卡 **62px**、内容总高 **4935px → 2356px**、**7.8 屏 → 3.7 屏**，状态 chip 可见（正在使用 64px / 已下载 53px / 未下载 53px）。
+- **影响**：`src/ui/pages/PacksPage.vue`、`src/ui/components.css`。
+- **关联**：D-101、D-111。
+
+#### D-157　词汇详情页重做：从文字堆砌到四段层次
+- **状态**：已生效（2026-12-11）
+- **背景**：用户「词汇表里面的词汇，点击开词汇详情页没有做好看的设计，就一堆文字，为啥很多地方的文字堆砌都不做优化设计？」。修前结构是一串平铺的 `<p>`：词头行 → 释义 → 孩子话 → 例句段 → 状态段，全部同权重，没有视觉分组。
+- **决策**：拆成四段层次：
+  1. **词头卡 `.word-detail__head`**：墨玉渐变底 + 反白，单词 `--fs-word`(38px) 成为唯一主角，音标与收藏 chip 反色处理。
+  2. **例句卡 `.word-detail__quote`**：左侧 3px 薄荷竖线的引用块，`ex__en` 升到 `--fs-h2`(19px)，与普通正文区分。
+  3. **状态 KPI `.word-detail__stats`**：错误次数 / 复习次数改成两张并排 `card--stat`（amber / sky），数值比一行「错 2 次 · 复习 5 次」更易读。
+  4. **原始数据折叠**：来源、复习日期、英文释义、FSRS 字段保留在 `<details>` 里，不干扰主信息。
+- **实测**：词头卡 190px 墨玉渐变 + 24px 圆角、单词 38px 纯白；例句卡 179px；KPI 2 张并排。
+- **影响**：`src/ui/pages/VocabPage.vue`、`src/ui/components.css`。
+- **关联**：D-111、D-153。
+
+#### D-158　词库商店去掉手动更新入口（推翻 D-132 决策 3 的「商店手动更新保留」）
+- **状态**：已生效（2026-12-11）
+- **背景**：用户明确指出「我们现在词库是可以自动更新的，不需要设计更新的这个内容，你前后端分离了呀」。D-132 决策 3 当时写的是「只升级当前包，不批量改动其他已装包；**商店手动更新路径保留**」——那条是在自动更新刚落地、只覆盖「当前包」的前提下做的保守决定。
+- **现状核实**：`WordsPage.autoUpdateCurrentPack()`（D-132）已在打开背单词页时自动检测并升级当前包；商店里的「更新 / 立即更新 / 稍后」是一套**并行的手动路径**，让用户为「版本号变了」做二次决策，与自动更新重复。
+- **决策**：
+  1. **删除词库商店的手动更新 UI**：「更新 / 立即更新 / 稍后」三个按钮与 `updatePack` / `applyUpdate` / `deferUpdate` 三个函数、以及 `applyPendingUpdate` / `discardPendingUpdate` 的 import 一并移除。
+  2. **保留内容包详情页（`PackPage`）的更新入口**。理由不是「详情页 vs 列表页」这种形式区分，而是**功能性**的：`autoUpdateCurrentPack()`（D-132）只升级**当前包**，全站**没有**全量自动更新（`grep` 全库无 `checkAllUpdates` 之类）。因此非当前包的唯一更新途径就是这个入口——删掉它会让「已安装但不是当前使用的包」永远停在旧版本，属功能回归。
+  3. 新版本状态改由 `stateChips` 的 chip 表达（`已下载` / `未下载` / `正在使用`），不再额外提示「有新版本」按钮。
+  4. 测试 `pack-update-ui.test.ts` 同步改写：从「必须有更新按钮」改为「必须不再有手动更新入口」，并新增一条锁住 D-132 的自动更新仍在（`autoUpdateCurrentPack` + `needsUpdate` 检测）。
+- **理由**：自动更新已覆盖主导航路径，手动入口只剩心智负担；且「前后端分离」下版本推进由服务端决定，不该让客户端用户参与。
+- **影响**：`src/ui/pages/PacksPage.vue`、`src/ui/pages/pack-update-ui.test.ts`。
+- **关联**：D-102、D-129、D-132、D-156。
+
+#### D-159　内容一律贴顶 + 「我的」补导航 + 识别关图片修正（推翻 D-125 的「短内容页居中」）
+- **状态**：已生效（2026-12-11）
+- **背景**：用户报三个 bug，并明确要求「改完做一次全量诊断，不要让我看到啥指点你才知道错误和问题」。逐项实测确认：
+  1. **内容出现在中间而非顶部**：`.content--home:not(.content--float)` 在 768 用 `justify-content/align-content: safe center`，实测首卡上留白 **185px**；`.content--center` 的 `justify-content: center` 使 Parts 页距顶 **394px**；`.content--vcenter` 的 `margin-block: auto` 使 Result **334px**、Reward **367px**。
+  2. **「我的」死锁**：`me` 不在 `App.vue` 的 `TAB_ROUTES`，`AppTabbar` 的 `TABS` 也只有 3 项——该页**没有任何全局导航**（实测 `tabbar: null`、`rail: none`）。一旦 `back()` 回不到首页即彻底死锁。
+  3. **识别关图片**：词图源文件**全部是 1:1 正方形**（实测 298×298、500×500），而容器是 **132×90（ratio 1.47）** 配 `object-fit: cover`，**必然裁掉上下约 32%**；且无描边。
+- **决策**：
+  1. **内容一律贴顶**：移除 `.content--home` 的 `safe center`（竖屏与横屏两处）、`.content--center` 的 `justify-content: center`（含 `patterns.css` 里覆盖 `components.css` 的同特异性残留）、`.content--vcenter` 的 `margin-block: auto`。留白交给卡片自身间距，不再用容器居中。
+  2. **`me` 与 `xunfei` 加入 `TAB_ROUTES`**；`AppTabbar` 的 `TABS` 增加第 4 项「我的」，并新增 `ME_SUBPAGES` 让讯飞页归属「我的」高亮。**不做**「只靠返回键逃生」的导航模型。
+  3. **识别关图片**：令牌 `--ill-stem-w/h` 由 132×90 改为 **112×112 正方形**；`object-fit` 改 `contain`；补 `inset 0 0 0 1px` 内描边与 `--radius-row` 圆角。并把 `.ill--stem` 从「重做素材」组合选择器（那段写死 `cover`）中移出，否则会被覆盖。
+  4. **`check-ui` 判据同步反转**：`短内容页未居中`（|上留白−下留白| ≤ 24）改为 **`短内容页未贴顶`（首块距顶 ≤ 24px）**。这条不是放宽而是换向——旧判据与新意图直接冲突（贴顶必然下留白远大于上留白），保留旧判据会让规则与设计互相打架。
+- **全站诊断结果**：写了三端 × 17 页的自动诊断（导航存在性、首块距顶、图片裁切比、横向溢出、触控 <40px）。首轮 **21 条** → 修复后 **12 条**，剩余全部是「学习四关 + 结算页无底栏」——经逐页核实**有退出出路**（学习页 `LearnShell` 的「退出学习」、Result「回到背单词」、Reward 返回键），属设计如此，非死锁。
+- **影响**：`src/ui/patterns.css`、`src/ui/components.css`、`src/ui/tokens.css`、`src/ui/App.vue`、`src/ui/components/AppTabbar.vue`、`scripts/check-ui.mjs`。
+- **关联**：D-125、D-150、D-157。
+
+#### D-160　弹窗（Sheet）统一规范：面板高度上限 + 可见标题 + 多义项展示
+- **状态**：已生效（2026-12-11）
+- **背景**：用户提问「弹窗的设计有统一规范吗？符合整体设计风格吗，假如单词有更多释义会如何展示？」。核查后发现规范只覆盖了**容器与交互**（`SheetShell` + Esc/焦点），**没有覆盖高度与内容结构**，存在两个真缺口：
+  1. **面板无高度上限**：`max-height: 82%` + `overflow-y: auto` 只写在 `#detailSheet .sheet__panel` 上，而全库**没有** `id="detailSheet"`（死代码）。等于所有 Sheet 内容超高时直接溢出视口且无法滚动。实测 375×667 小屏 + 多义项词条会顶出屏幕。
+  2. **可见标题写法不一致**：`SheetShell` 的 `title` 只作为 `aria-label`、**不渲染可见标题**，于是各页各自补：`WrongbookPage`/`PackPage`/`WordsPage`/`App` 用 `.card__title`，而 `CardPage`（我新写的）与 `StatsPage` 用 `.meta`。同一类弹窗标题字号不同。
+- **数据事实**（`public/content/pool/2026.12.5.1.json`，24,079 条）：义项数分布 1 义项 21,800 / 2 义项 2,020 / 3 义项 255 / **4 义项 4**，上限 4。
+- **决策**：
+  1. `.sheet__panel` 统一加 `max-height: 86dvh` + `overflow-y: auto` + `overscroll-behavior: contain`；删除死代码 `#detailSheet` 特例。**禁止**给单个弹窗单独加高度上限。
+  2. **每个 Sheet 第一行必须是 `.card__title`** 作可见标题；副标题 `.meta`。禁止只传 `title` 不写可见标题（读屏能读到、用户看不到）。
+  3. 多义项：主屏只展示首义项，其余进「更多义项」Sheet（右上角 `iconbtn`，`aria-label="更多义项"`）；弹窗内每义项一张 `.card`。**不再用 `<details>` 折叠**——折叠行占 44px，而 375 档词卡已超可用区 105px。
+- **实测**：375×667 小屏下 4 义项弹窗 `panelH 307px`、`maxHeight 573.62px`、`overflowY: auto`、`topCutOff: false`、可见标题「更多义项」正常渲染。
+- **影响**：`src/ui/components.css`（`.sheet__panel`）、`src/ui/pages/CardPage.vue`、`docs/spec/14` §3.9。
+- **关联**：D-157、D-159。
+
+#### D-161　图标块内 SVG 尺寸缺失修复（T-136 两项维度审计收尾）
+- **状态**：已生效（2026-12-11）
+- **背景**：T-136「视觉重量审计」剩余两项维度做量化审计（375 档 × 17 页）：
+  1. **图标块与正文争注意力**：判据为「图标块容器 ≥ 同容器最大文字的 2.5 倍」。首轮报 4 处（home 3 + stats 1）。
+  2. **插画与文字遮挡**：判据为「图片矩形与文字矩形相交面积 > 文字面积的 20%」。审计结果 **0 处**。
+- **核实与真因**：维度一的判据本身偏宽——它比的是 44px **容器**与 15px 文字（2.93×），但视觉重量实际由**容器内的 SVG** 决定。实测发现更严重的问题：
+  - `.tileicon` 有 44px 尺寸，但**没有任何 `svg` 尺寸规则**，图标会继承父级 `font-size`（移动端 15px）。
+  - 结果：44px 图标块里图标只占 **34%**，四周留白过多，视觉上「发空」。
+  - 我在 D-153 注释里写过 22px，但**实际规则从未存在**（`grep -c "tileicon svg"` = 0），属注释与实现不一致。
+- **决策**：
+  1. 补 `.tileicon svg { width: 22px; height: 22px }`。44px 容器配 22px 图标（**50%**）是 iOS / Material 的标准比例。
+  2. **不改容器尺寸**：44px 同时是 `--tap-min` 触控下限的视觉参照，改小会连带影响触控观感。
+  3. 审计判据精确化：后续判「图标块是否争注意力」应比**图标本体**与文字（修后 22/15 = 1.47×，合理），不是比容器。
+- **实测**：修前 `iconW 15px`、`iconPct 34%`；修后 `iconW 22px`、`iconPct 50%`、`ratioIconToText 1.47`。home 三个入口（词库商店/词汇表/错题本）全部一致。
+- **影响**：`src/ui/components.css`（`.tileicon svg`）。
+- **关联**：D-153、D-125、T-136。
+
+#### D-162　拼写关三项修复：模式持久化 + 词组分段 + 作答区贴底
+- **状态**：已生效（2026-12-11）
+- **背景**：用户反馈三个问题——「拼写部分默认还是键盘输入，改了之后下次继续这样」「`a lot of` 应该是分开的，有空格才容易区分」「拼写页面居中好难看而且不方便，查一下其他 app 是怎么做界面的」。
+- **根因（逐条实测）**：
+  1. **模式不持久**：`toggleMode()` 只设 `modeOverride`（仅当前词生效），**从不写回设置**（`updateLearningSettings` 调用数 = 0）。下一词 `resetPerWord()` 清空 override 后，词组又被 `isTrickyWord` 判成键盘——用户感受就是「改了之后下次继续这样」。（`grep` 实测确认）
+  2. **词组无空格**：`spellTarget()` 用 `.replace(/[^a-z'-]/g, '')` 把空格**直接删掉**，`a lot of` → `alotof`。全库含空格词组 **1454 个（6.0%）**，最长 31 字符。
+  3. **布局不便**：`patterns.css` 用 `.learn-col > :first-child { margin-top: auto }` + `:last-child { margin-bottom: auto }` 做垂直居中，实测让卡片顶部空出 **110px**、作答区停在 y≈486（屏幕中部），拇指够不到。
+- **决策**：
+  1. **模式写回设置**：`toggleMode()` 改为 `updateLearningSettings(db, { spellMode: next })`，用户手动切换即成为持久偏好；`modeOverride` 保留仅用于「本词立刻生效」。同时收窄 `isTrickyWord`：只对**不含空格**的超长单词（>12 字母）默认键盘，词组交给用户设置——因为分段显示后词组已可用字母块拼。
+  2. **词组分段显示**：`spellTarget()` 不动（校验仍需扁平串），新增 `segments` 按原词空格切段、`slotModel` 映射扁平索引到分段，模板在词段首槽前插 `.slot-gap`。`a lot of` → `a | lot | of` 三段带间隙。
+  3. **作答区贴底**：删除 `.learn-col` 的两条 `margin:auto`（与 D-159「内容一律贴顶」一致）；新增 `.spell-input` 显式容器（`margin-top:auto`）把输入槽/字母块推到底部拇指区；同时用 `:has(.spell-input)` 让拼写卡片撑满可用高度。
+- **踩坑记录**（都已实测）：
+  - `:first-of-type` 匹配的是**第一个 div**（题干区），不是第一个 `.slot-row`，规则完全不生效 → 改用显式 `.spell-input` 容器。
+  - `.input` 基础规则带 `flex: 1`（为横向输入组设计），在纵向 flex 卡片里把输入框**撑到 282px** → `.input--lg` 复位 `flex: 0 0 auto`。
+  - 字母块 flex 自动折行得到 **5+3**（第二行居中参差）→ 改用 grid 定列，`--tile-cols` 由 `tileCols` 计算（8 字母 → 4+4）。
+  - 槽位 44px × 8 + 间距 = 408px > 可用 297px 必然折行 → 改为等分可伸缩（`flex:1 1 0`、`max-width:44px`），8 个单行放下。
+- **成熟参考**（用户要求「查其他 app」）：Duolingo / Quizlet 的拼写练习均为「题干在上、输入/字母块贴近底部拇指区」。本方案照此：题干与提示在上，`.spell-input` 贴底。
+- **实测**：模式刷新后保持 `keyboard`（`persisted:true`）；`a lot of` 段和 = 总长（`[1,3,2]=6`）；槽位单行 `[8]`、字母块 `[4,4]`；作答区 y 596–658（距底部 71px）。
+- **影响**：`src/ui/pages/SpellPage.vue`、`src/ui/components.css`（`.slot-gap`/`.slot-row`/`.slot-row--tiles`/`.input--lg`）、`src/ui/patterns.css`（`.learn-col`/`.spell-input`）、`src/ui/pages/spelling-tile-wiring.test.ts`。
+- **关联**：D-113、D-114、D-115、D-141、D-159。
+
+#### D-163　内联样式门禁：页面只许写 CSS 自定义属性
+- **状态**：已生效（2026-12-11）
+- **背景**：用户核心诉求「我们接下来要做其他功能界面，要保证有充分的设计规范，不然到时新增一个页面又硬编码，要解决这个问题」。核查发现**现有门禁存在盲区**：
+  - `check:classes` 只校验「类名是否已在 CSS 登记」；
+  - `check:css` 只校验 CSS 文件本身（裸 px 字号 / `!important` / 跨层覆盖 / 断点）；
+  - **两者都不看页面里的 `style` 属性** —— 新增页面可以直接写 `style="font-size: 20px; padding: 16px"` 绕过全套令牌。
+- **决策**：新增 `scripts/check-inline.mjs` 并接入 `npm run check` 链（`check:version → check:layout → check:classes → **check:inline** → check:css → typecheck → test`）。
+  - 规则：`.vue` 内联样式**只允许 CSS 自定义属性**（`--x: value`）。
+  - 白名单：`animation`（仅用于「正在更新」转圈态，由运行时开关决定，非设计值）。
+  - 覆盖面：静态 `style="..."` 与动态 `:style="..."` 都扫描，跨行也抓。
+  - 失败时列出文件、属性名与片段，并提示「改成令牌或写进 components.css / patterns.css」。
+- **自检验证**：写入临时违规文件（`font-size`/`padding`/`color`/`width` 各一处 + 合法的 `--p`/`--tile-cols`/`animation`），门禁准确报出 **4 处违规**、放行 3 处合法写法；删除临时文件后回到 0 违规。
+- **当前基线**：22 个 `.vue` 全部通过（现有内联样式只有 `--p` 11、`--i` 11、`--h` 3、`--tile-cols` 1）。
+- **影响**：`scripts/check-inline.mjs`（新增）、`package.json`。
+- **关联**：D-117、D-145。
+
+#### D-164　PWA 更新加速：立即检查 + controllerchange 自动接管 + 全量词库静默更新
+- **状态**：已生效（2026-12-11，用户反馈“更新速度比较慢，采纳最成熟的 PWA 更新方法”“词库自动更新了，前台不需要提示有新版本”）
+- **背景（实测根因）**：
+  1. **检查频率过低**：`PERIODIC_CHECK_MS = 30 分钟`、`VISIBLE_CHECK_GAP_MS = 5 分钟`，且页面**加载后不立即检查**——用户打开应用后最长要等 30 分钟才可能发现新版本。
+  2. **缺少 `updateViaCache: 'none'`**：`injectRegister: 'script'` 生成的 `/registerSW.js` 只调用 `navigator.serviceWorker.register('/sw.js', { scope: '/' })`，`sw.js` 仍受浏览器 HTTP 缓存策略影响，可能长时间拿到旧脚本。
+  3. **未使用 `controllerchange` 自动接管**：当前靠自写 `notifyReady()` + 手动 `reload()`；Workbox 官方 autoUpdate 模式的标准做法是监听 `controllerchange`，新 SW 接管后只刷新一次。
+  4. **词库更新只覆盖当前包**：`WordsPage.autoUpdateCurrentPack()` 仅升级 `currentPackId`，非当前包永远停在旧版本，因此前台不得不保留“有新版本”提示与手动更新按钮。
+- **决策**：
+  1. **`registerType: 'autoUpdate'`**：与已有的 `skipWaiting: true` + `clientsClaim: true` 语义一致（原 `'prompt'` 与实际行为矛盾）。
+  2. **注册时加 `updateViaCache: 'none'`**：改为 `injectRegister: false`，在 `shell/pwa.ts` 用原生 `register()` 注册并显式传该参数，确保每次检查都取真实 `sw.js`。
+  3. **立即检查 + 高频复查**：`ready` 后立刻 `registration.update()`；定期检查 30 分钟 → **5 分钟**；回到前台节流 5 分钟 → **1 分钟**；手动检查超时 2.5s → **6s**（原值在慢网必然超时，导致误报 `error`）。
+  4. **`controllerchange` 自动接管**：新 SW 接管时若无学习会话正在作答，自动 `reload()` 一次（`reloading` 标志防循环）；学习四关内不自动刷新，保持 D-083「不打断」。
+  5. **词库改为全量静默更新**：`autoUpdateCurrentPack()` → `autoUpdateInstalledPacks()`，遍历所有 `state === 'needsUpdate'` 的已装包逐个静默升级；池版本相同时 `reusePool` 使增量只有一个 pack.json。
+  6. **移除前台更新提示**：删除 `PacksPage` 的「有新版本」chip 与 `PackPage` 的「有新版本」卡片/按钮；`App.vue` 不再弹「发现新版本」（改为静默，仅失败时提示）。
+- **理由**：成熟的 PWA 更新模型是「注册即检查、接管即刷新、内容静默同步」；把版本决策留给用户，等于用心智负担换一个用户无法判断的选择。
+- **影响**：`vite.config.ts`、`src/shell/pwa.ts`、`src/ui/App.vue`、`src/ui/pages/WordsPage.vue`、`src/ui/pages/PacksPage.vue`、`src/ui/pages/PackPage.vue`、`src/ui/pages/pack-update-ui.test.ts`。
+- **关联**：D-083、D-108、D-116、D-132、D-158。
+
 ---
 
 ## 3. 变更协议

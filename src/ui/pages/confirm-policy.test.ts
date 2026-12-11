@@ -44,7 +44,10 @@ describe('skip stays confirmation-free where it exists', () => {
   it('skips immediately in the spelling gate', () => {
     expect(spellPage).toContain('async function skip()')
     expect(spellPage).not.toMatch(/skip[\s\S]{0,200}confirm\(/)
-    expect(spellPage).toContain('跳过（入错题本）')
+    // 2026-12-11：按钮文案精简为「跳过」，后果改由 aria-label + aria-describedby 承载
+    expect(spellPage).toContain('aria-label="跳过这个词，把它放进错题本"')
+    expect(spellPage).toContain('aria-describedby="spell-skip-hint"')
+    expect(spellPage).toContain('跳过会把这个词放进错题本')
   })
 
   it('never asks for confirmation through the learning shell', () => {

@@ -7,13 +7,19 @@ let registration: ServiceWorkerRegistration | undefined
 let pendingUpdate = false
 let watching = false
 let lastCheckAt = 0
+/** 新 SW 接管后是否已经刷新过，防止 controllerchange 反复触发 reload */
+let reloading = false
 
-/** 页面打开期间的定期检查 */
-const PERIODIC_CHECK_MS = 30 * 60 * 1000
-/** 回到前台时的检查节流，避免每次切换都请求 sw.js */
-const VISIBLE_CHECK_GAP_MS = 5 * 60 * 1000
-/** 手动检查的超时：浏览器偶发卡在 update()，不能把设置页按钮拖 60s */
-const CHECK_TIMEOUT_MS = 2500
+/**
+ * D-162：采用 Workbox 官方 autoUpdate 的时序。
+ *
+ * 原值 30 分钟 + 加载后不检查，导致用户打开应用后最长要等半小时才发现新版本。
+ * 现在：注册即检查、5 分钟复查、回到前台 1 分钟节流。
+ */
+const PERIODIC_CHECK_MS = 5 * 60 * 1000
+const VISIBLE_CHECK_GAP_MS = 60 * 1000
+/** 手动检查的超时：慢网下 update() 本身可能几秒，2.5s 会误报 error */
+const CHECK_TIMEOUT_MS = 6000
 
 function notifyReady(): void {
   pendingUpdate = true
@@ -36,6 +42,22 @@ function hasPendingWorker(reg: ServiceWorkerRegistration): boolean {
   )
 }
 
+/**
+ * D-162：新 SW 接管后自动刷新一次（Workbox autoUpdate 的标准做法）。
+ *
+ * `skipWaiting` + `clientsClaim` 让新 SW 立即接管并触发 `controllerchange`。
+ * 学习四关正在作答时不刷新，保持 D-083「不打断」；其余页面直接 reload。
+ */
+function watchControllerChange(): void {
+  if (!('serviceWorker' in navigator)) return
+  navigator.serviceWorker.addEventListener('controllerchange', () => {
+    if (reloading) return
+    if (!navigator.serviceWorker.controller) return
+    reloading = true
+    window.location.reload()
+  })
+}
+
 function watchRegistration(reg: ServiceWorkerRegistration): void {
   if (watching) return
   watching = true
@@ -53,32 +75,42 @@ function watchRegistration(reg: ServiceWorkerRegistration): void {
 }
 
 /**
- * D-116：直接用浏览器原生 Service Worker 注册。
+ * D-162：原生注册，显式 `updateViaCache: 'none'`。
  *
- * 之前依赖 `virtual:pwa-register` 的 `registerSW({ immediate: true })`，
- * 生产上实测 `getRegistration()` 为空、页面从未请求 `sw.js`，
- * “检查更新”因此永远无效。SW 本身由 `vite-plugin-pwa` 生成（skipWaiting +
- * clientsClaim），注册不需要再包一层，直接用原生 API 更可控、失败也可见。
- */
-/**
- * D-116：注册交给 `vite-plugin-pwa` 注入的 `/registerSW.js`（injectRegister: 'script'）。
+ * 之前交给 `vite-plugin-pwa` 注入的 `/registerSW.js`（`injectRegister: 'script'`），
+ * 它只调用 `register('/sw.js', { scope: '/' })`，没有 `updateViaCache`，
+ * `sw.js` 仍可能被 HTTP 缓存住，导致「检查更新」拿到旧脚本。
  *
- * 这里只等 SW ready，然后接管“检查更新 / 应用更新”。
- * 不再在应用代码里调用 registerSW，避免生产上注册链路被 tree-shake 或静默失败。
+ * 现在 `injectRegister: false`，由这里注册；`ready` 后**立即**检查一次。
  */
 export function registerAppShell(): void {
   if (!('serviceWorker' in navigator)) {
     console.warn('[pwa] serviceWorker unsupported')
     return
   }
-  navigator.serviceWorker.ready
+
+  watchControllerChange()
+
+  navigator.serviceWorker
+    .register('/sw.js', { scope: '/', updateViaCache: 'none' })
     .then((reg) => {
       registration = reg
-      console.info('[pwa] ready', reg.scope)
+      console.info('[pwa] registered', reg.scope)
       watchRegistration(reg)
+      // D-162：注册完成立刻查一次，用户不必等下一个周期
+      void checkForUpdate(true)
     })
     .catch((error) => {
-      console.error('[pwa] ready failed', error)
+      console.error('[pwa] register failed', error)
+      // 注册失败仍尝试用已有 registration 接管检查/更新
+      void navigator.serviceWorker
+        .getRegistration()
+        .then((reg) => {
+          if (!reg) return
+          registration = reg
+          watchRegistration(reg)
+        })
+        .catch(() => undefined)
     })
 }
 
