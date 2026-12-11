@@ -1,0 +1,110 @@
+{
+  "generatedAt": "2026-12-11T05:03:56.705Z",
+  "source": "content/source/pool/lex/2026.12.5.json",
+  "entriesScanned": 19759,
+  "entriesChanged": 40,
+  "entriesEmptied": 0,
+  "emptiedSlugs": [],
+  "samples": [
+    {
+      "slug": "abalone",
+      "before": "a kind of  shellfish  which is used as food and whose shell contains  mother-of-pearl",
+      "after": "a kind of shellfish which is used as food and whose shell contains mother-of-pearl"
+    },
+    {
+      "slug": "abbess",
+      "before": "a woman who is in charge of a  convent (=  a place where a group of  nun s  live  )",
+      "after": "a woman who is in charge of a convent (= a place where a group of nun s live )"
+    },
+    {
+      "slug": "abbey",
+      "before": "a large church with buildings next to it where  monk s  and  nun s  live or used to live",
+      "after": "a large church with buildings next to it where monk s and nun s live or used to live"
+    },
+    {
+      "slug": "abbot",
+      "before": "a man who is in charge of a  monastery (=  a place where a group of  monk s  live  )",
+      "after": "a man who is in charge of a monastery (= a place where a group of monk s live )"
+    },
+    {
+      "slug": "abdomen",
+      "before": "the part of your body between your chest and legs which contains your stomach,  bowel s  e",
+      "after": "the part of your body between your chest and legs which contains your stomach, bowel s etc"
+    },
+    {
+      "slug": "abit",
+      "before": "3d sing. pres. of Abide.",
+      "after": "3d sing. pres. of Abide"
+    },
+    {
+      "slug": "abort",
+      "before": "to deliberately end a  pregnancy  when the baby is still too young to live",
+      "after": "to deliberately end a pregnancy when the baby is still too young to live"
+    },
+    {
+      "slug": "abortion",
+      "before": "a medical operation to end a  pregnancy  so that the baby is not born alive",
+      "after": "a medical operation to end a pregnancy so that the baby is not born alive"
+    },
+    {
+      "slug": "aboveboard",
+      "before": "An arrangement or deal that is aboveboard is legal and is being carried out openly and hon",
+      "after": "An arrangement or deal that is aboveboard is legal and is being carried out openly and hon"
+    },
+    {
+      "slug": "accordion",
+      "before": "a musical instrument like a large box that you hold in both hands. You play it by pressing",
+      "after": "a musical instrument like a large box that you hold in both hands. You play it by pressing"
+    },
+    {
+      "slug": "ace",
+      "before": "a first shot in tennis or  volleyball  which is hit so well that your opponent cannot reac",
+      "after": "a first shot in tennis or volleyball which is hit so well that your opponent cannot reach "
+    },
+    {
+      "slug": "acid",
+      "before": "a chemical substance that has a  pH  of less than 7. Strong acids can burn holes in materi",
+      "after": "a chemical substance that has a pH of less than 7. Strong acids can burn holes in material"
+    },
+    {
+      "slug": "acorn",
+      "before": "the nut of the  oak  tree",
+      "after": "the nut of the oak tree"
+    },
+    {
+      "slug": "acquaint",
+      "before": "If you acquaint someone with something, you tell them about it so that they know it. If yo",
+      "after": "If you acquaint someone with something, you tell them about it so that they know it. If yo"
+    },
+    {
+      "slug": "acrobat",
+      "before": "someone who entertains people by doing difficult physical actions such as walking on their",
+      "after": "someone who entertains people by doing difficult physical actions such as walking on their"
+    },
+    {
+      "slug": "acronym",
+      "before": "a word made up from the first letters of the name of something such as an organization. Fo",
+      "after": "a word made up from the first letters of the name of something such as an organization. Fo"
+    },
+    {
+      "slug": "add_up",
+      "before": "If you add up numbers or amounts, or if you add them up, you calculate their total.",
+      "after": "If you add up numbers or amounts, or if you add them up, you calculate their total"
+    },
+    {
+      "slug": "adhesion",
+      "before": "a piece of  tissue (=  skin  )  that grows around a cut or diseased area",
+      "after": "a piece of tissue (= skin ) that grows around a cut or diseased area"
+    },
+    {
+      "slug": "adobe",
+      "before": "earth and  straw  that are made into bricks for building houses",
+      "after": "earth and straw that are made into bricks for building houses"
+    },
+    {
+      "slug": "adolescent",
+      "before": "Adolescent is used to describe young people who are no longer children but who have not ye",
+      "after": "Adolescent is used to describe young people who are no longer children but who have not ye"
+    }
+  ]
+}

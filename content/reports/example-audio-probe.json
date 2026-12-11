@@ -1,0 +1,10 @@
+{
+  "generatedAt": "2026-12-11T04:43:43.278487Z",
+  "voice": "en-GB-SoniaNeural",
+  "rate": "-10%",
+  "pool": "content/pool/2026.12.11.2.json",
+  "requested": 3,
+  "ok": 3,
+  "fail": 0,
+  "errors": []
+}

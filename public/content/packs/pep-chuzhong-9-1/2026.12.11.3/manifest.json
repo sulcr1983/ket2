@@ -1,0 +1,20 @@
+{
+  "packId": "pep-chuzhong-9-1",
+  "version": "2026.12.11.3",
+  "schemaVersion": 1,
+  "name": "人教版初中英语-九年级全册",
+  "count": 519,
+  "sha256": "d66b7d6f76f7ec733c68d0bfc8abaf650acabe4407b2612cabff1af98288150e",
+  "rawBytes": 17277,
+  "path": "pack.json",
+  "poolRef": {
+    "ver": "2026.12.11.3",
+    "sha256": "299d562315e3a2beacc65eee45d613b8bd8dbe0d8b9348f4aecbcf570736a330"
+  },
+  "pool": {
+    "manifestPath": "/content/pool/2026.12.11.3.manifest.json",
+    "path": "/content/pool/2026.12.11.3.json"
+  },
+  "source": "content/source/packs-v1/p/pep-chuzhong-9-1/2026.11.1/pack.json",
+  "generatedAt": "2026-12-11T05:08:04.471Z"
+}

@@ -1,0 +1,20 @@
+{
+  "packId": "sight-fry",
+  "version": "2026.12.11.3",
+  "schemaVersion": 1,
+  "name": "Fry 高频词 1000",
+  "count": 1000,
+  "sha256": "19b034a9a5d6b593df2fe5985fdc1afa42b887f623f40dad73964edb044df81e",
+  "rawBytes": 33125,
+  "path": "pack.json",
+  "poolRef": {
+    "ver": "2026.12.11.3",
+    "sha256": "299d562315e3a2beacc65eee45d613b8bd8dbe0d8b9348f4aecbcf570736a330"
+  },
+  "pool": {
+    "manifestPath": "/content/pool/2026.12.11.3.manifest.json",
+    "path": "/content/pool/2026.12.11.3.json"
+  },
+  "source": "content/source/teach/sight-fry.json",
+  "generatedAt": "2026-12-11T05:07:50.672Z"
+}

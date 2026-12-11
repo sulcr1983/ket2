@@ -1,0 +1,20 @@
+{
+  "packId": "ket-1500",
+  "version": "2026.12.11.3",
+  "schemaVersion": 1,
+  "name": "KET 官方词库",
+  "count": 1711,
+  "sha256": "93fc2c7fdeee77fa8bd3dad1e39cc8b8a0014d89eeab317360d5f62d4d8db1cf",
+  "rawBytes": 57296,
+  "path": "pack.json",
+  "poolRef": {
+    "ver": "2026.12.11.3",
+    "sha256": "299d562315e3a2beacc65eee45d613b8bd8dbe0d8b9348f4aecbcf570736a330"
+  },
+  "pool": {
+    "manifestPath": "/content/pool/2026.12.11.3.manifest.json",
+    "path": "/content/pool/2026.12.11.3.json"
+  },
+  "source": "content/source/teach/ket-1500.json",
+  "generatedAt": "2026-12-11T05:07:50.520Z"
+}

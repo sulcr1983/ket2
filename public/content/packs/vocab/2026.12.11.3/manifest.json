@@ -1,0 +1,20 @@
+{
+  "packId": "vocab",
+  "version": "2026.12.11.3",
+  "schemaVersion": 1,
+  "name": "基础词汇",
+  "count": 380,
+  "sha256": "40580febfc0f2785bc6657549ec6761e63e8d920441d52fc77e2d4d20ca34c8b",
+  "rawBytes": 12654,
+  "path": "pack.json",
+  "poolRef": {
+    "ver": "2026.12.11.3",
+    "sha256": "299d562315e3a2beacc65eee45d613b8bd8dbe0d8b9348f4aecbcf570736a330"
+  },
+  "pool": {
+    "manifestPath": "/content/pool/2026.12.11.3.manifest.json",
+    "path": "/content/pool/2026.12.11.3.json"
+  },
+  "source": "content/source/teach/vocab.json",
+  "generatedAt": "2026-12-11T05:07:50.688Z"
+}

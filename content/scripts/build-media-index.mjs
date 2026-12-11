@@ -47,14 +47,16 @@ function exampleFor(slug) {
 }
 
 /**
- * 例句音频是否可信（D-161）
+ * 例句音频是否可信（D-162）
  *
- * `e2/<slug>_0.mp3` 是按 V1 时代的 `kidEx` 录的音。只要该词条的例句文本被改过
- * （`kidSrc` 非空：v1-tip / hand / gloss），音频与当前文本就不是同一句，
- * 宁可没有按钮，也不能播错误内容。只有文本未被改动的词条才输出 exampleAudio。
+ * `e2/<slug>_0.mp3` 由 `content/scripts/gen-example-audio.py` 按**当前** `kidEx` 文本重录
+ * （edge-tts · en-GB-SoniaNeural · rate -10%）。因此只要该词条有例句文本且音频文件存在，
+ * 音频与显示文本就是同一句，可以输出。
+ *
+ * 历史：D-161 曾因「音频按 V1 模板句录制、文本已改」而整体过滤；D-162 重录后该过滤撤销。
  */
 function exampleAudioTrusted(entry) {
-  return !entry.kidSrc
+  return Boolean(String(entry?.kidEx?.en ?? '').trim())
 }
 
 const entries = {}

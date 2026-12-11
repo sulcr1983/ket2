@@ -1,0 +1,20 @@
+{
+  "packId": "pep-chuzhong-7-1",
+  "version": "2026.12.11.3",
+  "schemaVersion": 1,
+  "name": "人教版初中英语-七年级上册",
+  "count": 368,
+  "sha256": "8e851fa2b80838f912ea53915a4fa1691691da45a256419d2d733e1b1ff48667",
+  "rawBytes": 12294,
+  "path": "pack.json",
+  "poolRef": {
+    "ver": "2026.12.11.3",
+    "sha256": "299d562315e3a2beacc65eee45d613b8bd8dbe0d8b9348f4aecbcf570736a330"
+  },
+  "pool": {
+    "manifestPath": "/content/pool/2026.12.11.3.manifest.json",
+    "path": "/content/pool/2026.12.11.3.json"
+  },
+  "source": "content/source/packs-v1/p/pep-chuzhong-7-1/2026.11.1/pack.json",
+  "generatedAt": "2026-12-11T05:08:04.445Z"
+}

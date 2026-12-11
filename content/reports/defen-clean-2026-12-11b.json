@@ -1,0 +1,110 @@
+{
+  "generatedAt": "2026-12-11T05:06:14.055Z",
+  "source": "content/source/pool/lex/2026.12.5.json",
+  "entriesScanned": 19759,
+  "entriesChanged": 40,
+  "entriesEmptied": 0,
+  "emptiedSlugs": [],
+  "samples": [
+    {
+      "slug": "abbess",
+      "before": "a woman who is in charge of a convent (= a place where a group of nun s live )",
+      "after": "a woman who is in charge of a convent (= a place where a group of nuns live )"
+    },
+    {
+      "slug": "abbey",
+      "before": "a large church with buildings next to it where monk s and nun s live or used to live",
+      "after": "a large church with buildings next to it where monks and nuns live or used to live"
+    },
+    {
+      "slug": "abbot",
+      "before": "a man who is in charge of a monastery (= a place where a group of monk s live )",
+      "after": "a man who is in charge of a monastery (= a place where a group of monks live )"
+    },
+    {
+      "slug": "abdomen",
+      "before": "the part of your body between your chest and legs which contains your stomach, bowel s etc",
+      "after": "the part of your body between your chest and legs which contains your stomach, bowels etc"
+    },
+    {
+      "slug": "accordion",
+      "before": "a musical instrument like a large box that you hold in both hands. You play it by pressing",
+      "after": "a musical instrument like a large box that you hold in both hands. You play it by pressing"
+    },
+    {
+      "slug": "alabaster",
+      "before": "a white stone, used for making statue s or other objects for decoration",
+      "after": "a white stone, used for making statues or other objects for decoration"
+    },
+    {
+      "slug": "amino_acid",
+      "before": "one of the substances that combine to form protein s",
+      "after": "one of the substances that combine to form proteins"
+    },
+    {
+      "slug": "anthropology",
+      "before": "the scientific study of people, their societies, culture s etc",
+      "after": "the scientific study of people, their societies, cultures etc"
+    },
+    {
+      "slug": "arcade",
+      "before": "a covered passage at the side of a row of buildings with pillar s and arch es supporting i",
+      "after": "a covered passage at the side of a row of buildings with pillars and arches supporting it "
+    },
+    {
+      "slug": "archaeology",
+      "before": "the study of ancient societies by examining what remains of their buildings, grave s , too",
+      "after": "the study of ancient societies by examining what remains of their buildings, graves , tool"
+    },
+    {
+      "slug": "archer",
+      "before": "someone who shoots arrow s from a bow",
+      "after": "someone who shoots arrows from a bow"
+    },
+    {
+      "slug": "argon",
+      "before": "a colourless gas that is found in very small quantities in the air and is sometimes used i",
+      "after": "a colourless gas that is found in very small quantities in the air and is sometimes used i"
+    },
+    {
+      "slug": "asteroid",
+      "before": "one of the many small planet s that move around the Sun, especially between Mars and Jupit",
+      "after": "one of the many small planets that move around the Sun, especially between Mars and Jupite"
+    },
+    {
+      "slug": "astronomer",
+      "before": "a scientist who studies the stars and planet s",
+      "after": "a scientist who studies the stars and planets"
+    },
+    {
+      "slug": "astronomy",
+      "before": "the scientific study of the stars and planet s",
+      "after": "the scientific study of the stars and planets"
+    },
+    {
+      "slug": "bandleader",
+      "before": "someone who conduct s a band, especially a dance or jazz band",
+      "after": "someone who conducts a band, especially a dance or jazz band"
+    },
+    {
+      "slug": "barque",
+      "before": "a sailing ship with three, four, or five mast s (= poles that the sails are fixed to )",
+      "after": "a sailing ship with three, four, or five masts (= poles that the sails are fixed to )"
+    },
+    {
+      "slug": "bearish",
+      "before": "a bearish market is one where the prices of share s are decreasing",
+      "after": "a bearish market is one where the prices of shares are decreasing"
+    },
+    {
+      "slug": "beehive",
+      "before": "a structure where bee s are kept for producing honey",
+      "after": "a structure where bees are kept for producing honey"
+    },
+    {
+      "slug": "beer",
+      "before": "an alcoholic drink made from malt and hop s",
+      "after": "an alcoholic drink made from malt and hops"
+    }
+  ]
+}

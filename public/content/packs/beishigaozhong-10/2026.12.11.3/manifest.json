@@ -1,0 +1,20 @@
+{
+  "packId": "beishigaozhong-10",
+  "version": "2026.12.11.3",
+  "schemaVersion": 1,
+  "name": "北师大版高中选修十",
+  "count": 266,
+  "sha256": "ed59f6d50a4ad9319ce0bc37e83adc8ce4788945d9cf6c39c0ebfa28836a90ef",
+  "rawBytes": 8919,
+  "path": "pack.json",
+  "poolRef": {
+    "ver": "2026.12.11.3",
+    "sha256": "299d562315e3a2beacc65eee45d613b8bd8dbe0d8b9348f4aecbcf570736a330"
+  },
+  "pool": {
+    "manifestPath": "/content/pool/2026.12.11.3.manifest.json",
+    "path": "/content/pool/2026.12.11.3.json"
+  },
+  "source": "content/source/packs-v1/p/beishigaozhong-10/2026.10.1/pack.json",
+  "generatedAt": "2026-12-11T05:08:03.698Z"
+}

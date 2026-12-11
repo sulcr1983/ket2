@@ -1,0 +1,20 @@
+{
+  "packId": "waiyanshe-chuzhong-6",
+  "version": "2026.12.11.3",
+  "schemaVersion": 1,
+  "name": "外研社版初中英语-九年级下册",
+  "count": 126,
+  "sha256": "c2da46d13f4ccae06fbd657986510fba4425a4fd133ce9e6dbd772a11a0538d9",
+  "rawBytes": 4315,
+  "path": "pack.json",
+  "poolRef": {
+    "ver": "2026.12.11.3",
+    "sha256": "299d562315e3a2beacc65eee45d613b8bd8dbe0d8b9348f4aecbcf570736a330"
+  },
+  "pool": {
+    "manifestPath": "/content/pool/2026.12.11.3.manifest.json",
+    "path": "/content/pool/2026.12.11.3.json"
+  },
+  "source": "content/source/packs-v1/p/waiyanshe-chuzhong-6/2026.11.1/pack.json",
+  "generatedAt": "2026-12-11T05:08:04.880Z"
+}

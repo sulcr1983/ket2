@@ -1,0 +1,20 @@
+{
+  "packId": "beishigaozhong-4",
+  "version": "2026.12.11.3",
+  "schemaVersion": 1,
+  "name": "北师大版高中必修四",
+  "count": 336,
+  "sha256": "1c19858ae76e8405d60600b1389ec3550a8e3dfacd51d830f45de5a52e982b21",
+  "rawBytes": 11228,
+  "path": "pack.json",
+  "poolRef": {
+    "ver": "2026.12.11.3",
+    "sha256": "299d562315e3a2beacc65eee45d613b8bd8dbe0d8b9348f4aecbcf570736a330"
+  },
+  "pool": {
+    "manifestPath": "/content/pool/2026.12.11.3.manifest.json",
+    "path": "/content/pool/2026.12.11.3.json"
+  },
+  "source": "content/source/packs-v1/p/beishigaozhong-4/2026.10.1/pack.json",
+  "generatedAt": "2026-12-11T05:08:03.724Z"
+}
