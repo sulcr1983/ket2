@@ -1,0 +1,1084 @@
+{
+  "base": "https://ket2.pages.dev",
+  "consoleErrors": [],
+  "pages": [
+    {
+      "name": "01-home",
+      "path": "/",
+      "rendered": true,
+      "file": "D:/test/ket2/tests/results/prod-audit-2026-12-10/screenshots/01-home.png",
+      "viewport": {
+        "vw": 412,
+        "vh": 915
+      },
+      "docHeight": 915,
+      "needsScroll": false,
+      "primaries": 0,
+      "primaryCards": 1,
+      "focusCount": 1,
+      "fontSizes": {
+        "12": 3,
+        "13": 17,
+        "15": 1,
+        "16": 29,
+        "17": 5
+      },
+      "smallTaps": [],
+      "overflow": [],
+      "contentHeight": 655,
+      "blankRatio": 0.02,
+      "lowContrast": [
+        {
+          "text": "小S英语",
+          "cls": "brand__name",
+          "ratio": 1.1,
+          "need": 4.5,
+          "fs": 15
+        },
+        {
+          "text": "我家的私人英语教练",
+          "cls": "brand__slogan",
+          "ratio": 1.1,
+          "need": 4.5,
+          "fs": 13
+        },
+        {
+          "text": "背单词",
+          "cls": "mod-main__name",
+          "ratio": 1.1,
+          "need": 4.5,
+          "fs": 17
+        },
+        {
+          "text": "强化词 · KET Part1 必背核心词 · ",
+          "cls": "mod-main__sub",
+          "ratio": 1.1,
+          "need": 4.5,
+          "fs": 13
+        },
+        {
+          "text": "82 词 · 2 个 Part",
+          "cls": "mod-main__meta",
+          "ratio": 1.1,
+          "need": 4.5,
+          "fs": 13
+        },
+        {
+          "text": "今日新词 0/15",
+          "cls": "mod-main__meta",
+          "ratio": 1.1,
+          "need": 4.5,
+          "fs": 13
+        },
+        {
+          "text": "复习已清空",
+          "cls": "mod-main__meta",
+          "ratio": 1.1,
+          "need": 4.5,
+          "fs": 13
+        }
+      ],
+      "images": [
+        {
+          "src": "logo@2x-BQDq0Zn8.webp",
+          "w": 44,
+          "h": 44,
+          "natural": 1254,
+          "broken": false,
+          "fit": "cover"
+        },
+        {
+          "src": "flashcards@2x-BufOTn66.webp",
+          "w": 64,
+          "h": 64,
+          "natural": 1024,
+          "broken": false,
+          "fit": "contain"
+        },
+        {
+          "src": "exam-44@2x.webp",
+          "w": 44,
+          "h": 44,
+          "natural": 88,
+          "broken": false,
+          "fit": "contain"
+        },
+        {
+          "src": "reading-44@2x.webp",
+          "w": 44,
+          "h": 44,
+          "natural": 88,
+          "broken": false,
+          "fit": "contain"
+        },
+        {
+          "src": "speaking-44@2x.webp",
+          "w": 44,
+          "h": 44,
+          "natural": 88,
+          "broken": false,
+          "fit": "contain"
+        },
+        {
+          "src": "lumi-idle@2x-DPwFRhJc.webp",
+          "w": 64,
+          "h": 64,
+          "natural": 1024,
+          "broken": false,
+          "fit": "cover"
+        }
+      ],
+      "topbarType": "hero hero--img hero--home"
+    },
+    {
+      "name": "02-words",
+      "path": "/words",
+      "rendered": true,
+      "file": "D:/test/ket2/tests/results/prod-audit-2026-12-10/screenshots/02-words.png",
+      "viewport": {
+        "vw": 412,
+        "vh": 915
+      },
+      "docHeight": 915,
+      "needsScroll": false,
+      "primaries": 1,
+      "primaryCards": 0,
+      "focusCount": 1,
+      "fontSizes": {
+        "12": 3,
+        "13": 15,
+        "16": 30,
+        "17": 6,
+        "20": 3,
+        "26": 1
+      },
+      "smallTaps": [
+        "chip.chip--mint 64×28",
+        "chip.chip--mint 46×28"
+      ],
+      "overflow": [],
+      "contentHeight": 710,
+      "blankRatio": 0,
+      "lowContrast": [
+        {
+          "text": "背单词 强化词 · KET Part1 必背核心",
+          "cls": "topbar__title",
+          "ratio": 1.1,
+          "need": 3,
+          "fs": 20
+        },
+        {
+          "text": "强化词 · KET Part1 必背核心词 · ",
+          "cls": "topbar__sub",
+          "ratio": 1.1,
+          "need": 4.5,
+          "fs": 13
+        },
+        {
+          "text": "还剩 15 个新词",
+          "cls": "hero__headline",
+          "ratio": 1.1,
+          "need": 3,
+          "fs": 26
+        },
+        {
+          "text": "82 词 · 2 个 Part · Part 1",
+          "cls": "hero__meta",
+          "ratio": 1.1,
+          "need": 4.5,
+          "fs": 16
+        }
+      ],
+      "images": [
+        {
+          "src": "flashcards@2x-BufOTn66.webp",
+          "w": 68,
+          "h": 68,
+          "natural": 1024,
+          "broken": false,
+          "fit": "contain"
+        },
+        {
+          "src": "calendar@2x-DdRzes6q.webp",
+          "w": 52,
+          "h": 52,
+          "natural": 1024,
+          "broken": false,
+          "fit": "cover"
+        },
+        {
+          "src": "pack-64@2x-D78JBLiY.webp",
+          "w": 64,
+          "h": 64,
+          "natural": 128,
+          "broken": false,
+          "fit": "cover"
+        },
+        {
+          "src": "vocab@2x-BMqdHWcu.webp",
+          "w": 64,
+          "h": 64,
+          "natural": 1024,
+          "broken": false,
+          "fit": "contain"
+        },
+        {
+          "src": "wrongbook@2x-BTMaPWb5.webp",
+          "w": 64,
+          "h": 64,
+          "natural": 1024,
+          "broken": false,
+          "fit": "contain"
+        }
+      ],
+      "topbarType": "hero hero--img hero--words"
+    },
+    {
+      "name": "03-packs",
+      "path": "/packs",
+      "rendered": true,
+      "file": "D:/test/ket2/tests/results/prod-audit-2026-12-10/screenshots/03-packs.png",
+      "viewport": {
+        "vw": 412,
+        "vh": 915
+      },
+      "docHeight": 915,
+      "needsScroll": false,
+      "primaries": 19,
+      "primaryCards": 0,
+      "focusCount": 19,
+      "fontSizes": {
+        "12": 3,
+        "13": 74,
+        "16": 201,
+        "17": 25,
+        "20": 1
+      },
+      "smallTaps": [
+        "chip.chip--mint 93×28",
+        "chip.chip--mint 72×28",
+        "chip.chip--outline 61×30",
+        "chip.chip--outline 61×30",
+        "chip.chip--outline 61×30",
+        "chip.chip--mint 93×28",
+        "chip.chip--outline 61×30",
+        "chip.chip--outline 61×30",
+        "chip.chip--outline 61×30",
+        "chip.chip--outline 61×30",
+        "chip.chip--mint 93×28",
+        "chip.chip--outline 61×30",
+        "chip.chip--outline 61×30",
+        "chip.chip--outline 61×30",
+        "chip.chip--outline 61×30",
+        "chip.chip--mint 93×28",
+        "chip.chip--outline 61×30",
+        "chip.chip--outline 61×30",
+        "chip.chip--outline 61×30",
+        "chip.chip--outline 61×30",
+        "chip.chip--mint 85×28",
+        "chip.chip--outline 61×30",
+        "chip.chip--outline 61×30",
+        "chip.chip--outline 61×30",
+        "chip.chip--outline 61×30"
+      ],
+      "overflow": [],
+      "contentHeight": 734,
+      "blankRatio": 0,
+      "lowContrast": [
+        {
+          "text": "词库商店",
+          "cls": "topbar__title",
+          "ratio": 1.1,
+          "need": 3,
+          "fs": 20
+        },
+        {
+          "text": "官方与拓展学习包 · 离线可用",
+          "cls": "hero__meta",
+          "ratio": 1.1,
+          "need": 4.5,
+          "fs": 16
+        }
+      ],
+      "images": [
+        {
+          "src": "pack-64@2x-D78JBLiY.webp",
+          "w": 64,
+          "h": 64,
+          "natural": 128,
+          "broken": false,
+          "fit": "contain"
+        },
+        {
+          "src": "pack-64@2x-D78JBLiY.webp",
+          "w": 64,
+          "h": 64,
+          "natural": 128,
+          "broken": false,
+          "fit": "contain"
+        },
+        {
+          "src": "pack-64@2x-D78JBLiY.webp",
+          "w": 64,
+          "h": 64,
+          "natural": 128,
+          "broken": false,
+          "fit": "contain"
+        },
+        {
+          "src": "pack-64@2x-D78JBLiY.webp",
+          "w": 64,
+          "h": 64,
+          "natural": 128,
+          "broken": false,
+          "fit": "contain"
+        },
+        {
+          "src": "pack-64@2x-D78JBLiY.webp",
+          "w": 64,
+          "h": 64,
+          "natural": 128,
+          "broken": false,
+          "fit": "contain"
+        },
+        {
+          "src": "pack-64@2x-D78JBLiY.webp",
+          "w": 64,
+          "h": 64,
+          "natural": 128,
+          "broken": false,
+          "fit": "contain"
+        },
+        {
+          "src": "pack-64@2x-D78JBLiY.webp",
+          "w": 64,
+          "h": 64,
+          "natural": 128,
+          "broken": false,
+          "fit": "contain"
+        },
+        {
+          "src": "pack-64@2x-D78JBLiY.webp",
+          "w": 64,
+          "h": 64,
+          "natural": 128,
+          "broken": false,
+          "fit": "contain"
+        },
+        {
+          "src": "pack-64@2x-D78JBLiY.webp",
+          "w": 64,
+          "h": 64,
+          "natural": 128,
+          "broken": false,
+          "fit": "contain"
+        },
+        {
+          "src": "pack-64@2x-D78JBLiY.webp",
+          "w": 64,
+          "h": 64,
+          "natural": 128,
+          "broken": false,
+          "fit": "contain"
+        },
+        {
+          "src": "pack-64@2x-D78JBLiY.webp",
+          "w": 64,
+          "h": 64,
+          "natural": 128,
+          "broken": false,
+          "fit": "contain"
+        },
+        {
+          "src": "pack-64@2x-D78JBLiY.webp",
+          "w": 64,
+          "h": 64,
+          "natural": 128,
+          "broken": false,
+          "fit": "contain"
+        },
+        {
+          "src": "pack-64@2x-D78JBLiY.webp",
+          "w": 64,
+          "h": 64,
+          "natural": 128,
+          "broken": false,
+          "fit": "contain"
+        },
+        {
+          "src": "pack-64@2x-D78JBLiY.webp",
+          "w": 64,
+          "h": 64,
+          "natural": 128,
+          "broken": false,
+          "fit": "contain"
+        },
+        {
+          "src": "pack-64@2x-D78JBLiY.webp",
+          "w": 64,
+          "h": 64,
+          "natural": 128,
+          "broken": false,
+          "fit": "contain"
+        },
+        {
+          "src": "pack-64@2x-D78JBLiY.webp",
+          "w": 64,
+          "h": 64,
+          "natural": 128,
+          "broken": false,
+          "fit": "contain"
+        },
+        {
+          "src": "pack-64@2x-D78JBLiY.webp",
+          "w": 64,
+          "h": 64,
+          "natural": 128,
+          "broken": false,
+          "fit": "contain"
+        },
+        {
+          "src": "pack-64@2x-D78JBLiY.webp",
+          "w": 64,
+          "h": 64,
+          "natural": 128,
+          "broken": false,
+          "fit": "contain"
+        },
+        {
+          "src": "pack-64@2x-D78JBLiY.webp",
+          "w": 64,
+          "h": 64,
+          "natural": 128,
+          "broken": false,
+          "fit": "contain"
+        },
+        {
+          "src": "pack-64@2x-D78JBLiY.webp",
+          "w": 64,
+          "h": 64,
+          "natural": 128,
+          "broken": false,
+          "fit": "contain"
+        }
+      ],
+      "topbarType": "hero hero--img hero--store"
+    },
+    {
+      "name": "04-pack",
+      "path": "/pack/ket-core-parts",
+      "rendered": true,
+      "file": "D:/test/ket2/tests/results/prod-audit-2026-12-10/screenshots/04-pack.png",
+      "viewport": {
+        "vw": 412,
+        "vh": 915
+      },
+      "docHeight": 915,
+      "needsScroll": false,
+      "primaries": 1,
+      "primaryCards": 0,
+      "focusCount": 1,
+      "fontSizes": {
+        "12": 3,
+        "13": 11,
+        "15": 1,
+        "16": 32,
+        "17": 3,
+        "20": 2
+      },
+      "smallTaps": [
+        "chip 103×28",
+        "chip.chip--mint 72×28",
+        "chip.chip--outline 113×30",
+        "chip 59×28",
+        "chip 59×28"
+      ],
+      "overflow": [],
+      "contentHeight": 786,
+      "blankRatio": 0,
+      "lowContrast": [],
+      "images": [
+        {
+          "src": "pack@2x-JhiG1hxu.webp",
+          "w": 96,
+          "h": 96,
+          "natural": 1024,
+          "broken": false,
+          "fit": "cover"
+        }
+      ],
+      "topbarType": "lightbar"
+    },
+    {
+      "name": "05-parts",
+      "path": "/pack/ket-core-parts/parts",
+      "rendered": true,
+      "file": "D:/test/ket2/tests/results/prod-audit-2026-12-10/screenshots/05-parts.png",
+      "viewport": {
+        "vw": 412,
+        "vh": 915
+      },
+      "docHeight": 915,
+      "needsScroll": false,
+      "primaries": 0,
+      "primaryCards": 0,
+      "focusCount": 0,
+      "fontSizes": {
+        "12": 3,
+        "13": 7,
+        "16": 21,
+        "17": 1,
+        "20": 1
+      },
+      "smallTaps": [
+        "chip 59×28",
+        "chip 59×28"
+      ],
+      "overflow": [],
+      "contentHeight": 783,
+      "blankRatio": 0.58,
+      "lowContrast": [],
+      "images": [
+        {
+          "src": "calendar@2x-DdRzes6q.webp",
+          "w": 52,
+          "h": 52,
+          "natural": 1024,
+          "broken": false,
+          "fit": "cover"
+        }
+      ],
+      "topbarType": "lightbar"
+    },
+    {
+      "name": "06-quiz",
+      "path": "/learn/ket-core-parts/quiz?kind=new",
+      "rendered": true,
+      "file": "D:/test/ket2/tests/results/prod-audit-2026-12-10/screenshots/06-quiz.png",
+      "viewport": {
+        "vw": 412,
+        "vh": 915
+      },
+      "docHeight": 915,
+      "needsScroll": false,
+      "primaries": 0,
+      "primaryCards": 0,
+      "focusCount": 0,
+      "fontSizes": {
+        "13": 7,
+        "16": 15,
+        "17": 9,
+        "22": 1,
+        "50": 1
+      },
+      "smallTaps": [
+        "chip.chip--mint 59×28",
+        "chip 93×28"
+      ],
+      "overflow": [],
+      "contentHeight": 767,
+      "blankRatio": 0.05,
+      "lowContrast": [],
+      "images": [
+        {
+          "src": "+vPKgt95sEyJQdLkjhYl8TqAgGXItQQnMFsAAA",
+          "w": 132,
+          "h": 90,
+          "natural": 104,
+          "broken": false,
+          "fit": "cover"
+        }
+      ],
+      "topbarType": "learnbar"
+    },
+    {
+      "name": "07-card",
+      "path": "/learn/ket-core-parts/card?kind=new",
+      "rendered": true,
+      "file": "D:/test/ket2/tests/results/prod-audit-2026-12-10/screenshots/07-card.png",
+      "viewport": {
+        "vw": 412,
+        "vh": 915
+      },
+      "docHeight": 915,
+      "needsScroll": false,
+      "primaries": 1,
+      "primaryCards": 0,
+      "focusCount": 1,
+      "fontSizes": {
+        "13": 8,
+        "16": 27,
+        "17": 1,
+        "22": 1,
+        "26": 2,
+        "50": 1
+      },
+      "smallTaps": [
+        "chip.chip--mint 59×28",
+        "chip 46×28"
+      ],
+      "overflow": [],
+      "contentHeight": 767,
+      "blankRatio": 0.05,
+      "lowContrast": [],
+      "images": [],
+      "topbarType": "learnbar"
+    },
+    {
+      "name": "08-read",
+      "path": "/learn/ket-core-parts/read?kind=new",
+      "rendered": true,
+      "file": "D:/test/ket2/tests/results/prod-audit-2026-12-10/screenshots/08-read.png",
+      "viewport": {
+        "vw": 412,
+        "vh": 915
+      },
+      "docHeight": 915,
+      "needsScroll": false,
+      "primaries": 1,
+      "primaryCards": 0,
+      "focusCount": 1,
+      "fontSizes": {
+        "13": 2,
+        "16": 15,
+        "17": 1,
+        "22": 1,
+        "26": 1,
+        "50": 1
+      },
+      "smallTaps": [
+        "chip.chip--mint 59×28"
+      ],
+      "overflow": [],
+      "contentHeight": 767,
+      "blankRatio": 0.05,
+      "lowContrast": [],
+      "images": [],
+      "topbarType": "learnbar"
+    },
+    {
+      "name": "09-spell",
+      "path": "/learn/ket-core-parts/spell?kind=new",
+      "rendered": true,
+      "file": "D:/test/ket2/tests/results/prod-audit-2026-12-10/screenshots/09-spell.png",
+      "viewport": {
+        "vw": 412,
+        "vh": 915
+      },
+      "docHeight": 915,
+      "needsScroll": false,
+      "primaries": 1,
+      "primaryCards": 0,
+      "focusCount": 1,
+      "fontSizes": {
+        "13": 5,
+        "16": 16,
+        "17": 2,
+        "20": 9,
+        "22": 1,
+        "26": 1
+      },
+      "smallTaps": [
+        "chip.chip--mint 59×28",
+        "chip 334×28"
+      ],
+      "overflow": [],
+      "contentHeight": 766,
+      "blankRatio": 0.05,
+      "lowContrast": [],
+      "images": [],
+      "topbarType": "learnbar"
+    },
+    {
+      "name": "10-result",
+      "path": "/result",
+      "rendered": true,
+      "file": "D:/test/ket2/tests/results/prod-audit-2026-12-10/screenshots/10-result.png",
+      "viewport": {
+        "vw": 412,
+        "vh": 915
+      },
+      "docHeight": 915,
+      "needsScroll": false,
+      "primaries": 1,
+      "primaryCards": 0,
+      "focusCount": 1,
+      "fontSizes": {
+        "16": 10,
+        "17": 1,
+        "20": 2
+      },
+      "smallTaps": [],
+      "overflow": [],
+      "contentHeight": 850,
+      "blankRatio": 0.77,
+      "lowContrast": [],
+      "images": [],
+      "topbarType": "lightbar"
+    },
+    {
+      "name": "11-reward",
+      "path": "/reward",
+      "rendered": true,
+      "file": "D:/test/ket2/tests/results/prod-audit-2026-12-10/screenshots/11-reward.png",
+      "viewport": {
+        "vw": 412,
+        "vh": 915
+      },
+      "docHeight": 915,
+      "needsScroll": false,
+      "primaries": 1,
+      "primaryCards": 0,
+      "focusCount": 1,
+      "fontSizes": {
+        "16": 10,
+        "17": 1,
+        "20": 2
+      },
+      "smallTaps": [],
+      "overflow": [],
+      "contentHeight": 823,
+      "blankRatio": 0.76,
+      "lowContrast": [
+        {
+          "text": "收获",
+          "cls": "topbar__title",
+          "ratio": 1.1,
+          "need": 3,
+          "fs": 20
+        }
+      ],
+      "images": [],
+      "topbarType": "hero hero--img hero--reward"
+    },
+    {
+      "name": "12-stats",
+      "path": "/stats",
+      "rendered": true,
+      "file": "D:/test/ket2/tests/results/prod-audit-2026-12-10/screenshots/12-stats.png",
+      "viewport": {
+        "vw": 412,
+        "vh": 915
+      },
+      "docHeight": 915,
+      "needsScroll": false,
+      "primaries": 0,
+      "primaryCards": 0,
+      "focusCount": 0,
+      "fontSizes": {
+        "12": 3,
+        "13": 66,
+        "15": 1,
+        "16": 50,
+        "17": 3,
+        "20": 7,
+        "34": 9
+      },
+      "smallTaps": [],
+      "overflow": [],
+      "contentHeight": 709,
+      "blankRatio": 0,
+      "lowContrast": [
+        {
+          "text": "统计",
+          "cls": "topbar__title",
+          "ratio": 1.1,
+          "need": 3,
+          "fs": 20
+        },
+        {
+          "text": "当前词库：强化词 · KET Part1 必背核",
+          "cls": "hero__meta",
+          "ratio": 1.1,
+          "need": 4.5,
+          "fs": 16
+        }
+      ],
+      "images": [
+        {
+          "src": "lumi-idle@2x-DPwFRhJc.webp",
+          "w": 65,
+          "h": 65,
+          "natural": 1024,
+          "broken": false,
+          "fit": "cover"
+        }
+      ],
+      "topbarType": "hero hero--img hero--stats"
+    },
+    {
+      "name": "13-me",
+      "path": "/me",
+      "rendered": true,
+      "file": "D:/test/ket2/tests/results/prod-audit-2026-12-10/screenshots/13-me.png",
+      "viewport": {
+        "vw": 412,
+        "vh": 915
+      },
+      "docHeight": 915,
+      "needsScroll": false,
+      "primaries": 1,
+      "primaryCards": 0,
+      "focusCount": 1,
+      "fontSizes": {
+        "13": 15,
+        "16": 36,
+        "20": 6
+      },
+      "smallTaps": [
+        "chip.chip--outline 38×44",
+        "chip.chip--outline 38×44",
+        "chip.chip--outline 38×44",
+        "chip.chip--outline 38×44",
+        "chip.chip--outline 38×44",
+        "chip.chip--outline 38×44",
+        "chip.chip--outline 38×44",
+        "chip.chip--outline 38×44"
+      ],
+      "overflow": [],
+      "contentHeight": 798,
+      "blankRatio": 0,
+      "lowContrast": [
+        {
+          "text": "我的",
+          "cls": "topbar__title",
+          "ratio": 1.1,
+          "need": 3,
+          "fs": 20
+        },
+        {
+          "text": "学习节奏与数据",
+          "cls": "hero__meta",
+          "ratio": 1.1,
+          "need": 4.5,
+          "fs": 16
+        }
+      ],
+      "images": [
+        {
+          "src": "logo@2x-BQDq0Zn8.webp",
+          "w": 44,
+          "h": 44,
+          "natural": 1254,
+          "broken": false,
+          "fit": "cover"
+        }
+      ],
+      "topbarType": "hero hero--img hero--settings"
+    },
+    {
+      "name": "14-vocab",
+      "path": "/words/list",
+      "rendered": true,
+      "file": "D:/test/ket2/tests/results/prod-audit-2026-12-10/screenshots/14-vocab.png",
+      "viewport": {
+        "vw": 412,
+        "vh": 915
+      },
+      "docHeight": 915,
+      "needsScroll": false,
+      "primaries": 0,
+      "primaryCards": 0,
+      "focusCount": 0,
+      "fontSizes": {
+        "12": 3,
+        "13": 273,
+        "16": 339,
+        "20": 1
+      },
+      "smallTaps": [
+        "chip.chip--outline 61×30",
+        "chip.chip--outline 61×30",
+        "chip.chip--outline 61×30",
+        "chip.chip--outline 61×30",
+        "chip.chip--outline 61×30",
+        "chip.chip--outline 61×30",
+        "chip.chip--outline 61×30",
+        "chip.chip--outline 61×30",
+        "chip.chip--outline 61×30",
+        "chip.chip--outline 61×30",
+        "chip.chip--outline 61×30",
+        "chip.chip--outline 61×30",
+        "chip.chip--outline 61×30",
+        "chip.chip--outline 61×30",
+        "chip.chip--outline 61×30",
+        "chip.chip--outline 61×30",
+        "chip.chip--outline 61×30",
+        "chip.chip--outline 61×30",
+        "chip.chip--outline 61×30",
+        "chip.chip--outline 61×30",
+        "chip.chip--outline 61×30",
+        "chip.chip--outline 61×30",
+        "chip.chip--outline 61×30",
+        "chip.chip--outline 61×30",
+        "chip.chip--outline 61×30",
+        "chip.chip--outline 61×30",
+        "chip.chip--outline 61×30",
+        "chip.chip--outline 61×30",
+        "chip.chip--outline 61×30",
+        "chip.chip--outline 61×30",
+        "chip.chip--outline 61×30",
+        "chip.chip--outline 61×30",
+        "chip.chip--outline 61×30",
+        "chip.chip--outline 61×30",
+        "chip.chip--outline 61×30",
+        "chip.chip--outline 61×30",
+        "chip.chip--outline 61×30",
+        "chip.chip--outline 61×30",
+        "chip.chip--outline 61×30",
+        "chip.chip--outline 61×30",
+        "chip.chip--outline 61×30",
+        "chip.chip--outline 61×30",
+        "chip.chip--outline 61×30",
+        "chip.chip--outline 61×30",
+        "chip.chip--outline 61×30",
+        "chip.chip--outline 61×30",
+        "chip.chip--outline 61×30",
+        "chip.chip--outline 61×30",
+        "chip.chip--outline 61×30",
+        "chip.chip--outline 61×30",
+        "chip.chip--outline 61×30",
+        "chip.chip--outline 61×30",
+        "chip.chip--outline 61×30",
+        "chip.chip--outline 61×30",
+        "chip.chip--outline 61×30",
+        "chip.chip--outline 61×30",
+        "chip.chip--outline 61×30",
+        "chip.chip--outline 61×30",
+        "chip.chip--outline 61×30",
+        "chip.chip--outline 61×30",
+        "chip.chip--outline 61×30",
+        "chip.chip--outline 61×30",
+        "chip.chip--outline 61×30",
+        "chip.chip--outline 61×30",
+        "chip.chip--outline 61×30",
+        "chip.chip--outline 61×30",
+        "chip.chip--outline 61×30",
+        "chip.chip--outline 61×30",
+        "chip.chip--outline 61×30",
+        "chip.chip--outline 61×30",
+        "chip.chip--outline 61×30",
+        "chip.chip--outline 61×30",
+        "chip.chip--outline 61×30",
+        "chip.chip--outline 61×30",
+        "chip.chip--outline 61×30",
+        "chip.chip--outline 61×30",
+        "chip.chip--outline 61×30",
+        "chip.chip--outline 61×30",
+        "chip.chip--outline 61×30",
+        "chip.chip--outline 61×30",
+        "chip.chip--outline 61×30",
+        "chip.chip--outline 61×30"
+      ],
+      "overflow": [],
+      "contentHeight": 783,
+      "blankRatio": 0,
+      "lowContrast": [],
+      "images": [],
+      "topbarType": "lightbar"
+    },
+    {
+      "name": "15-wrongbook",
+      "path": "/words/wrong",
+      "rendered": true,
+      "file": "D:/test/ket2/tests/results/prod-audit-2026-12-10/screenshots/15-wrongbook.png",
+      "viewport": {
+        "vw": 412,
+        "vh": 915
+      },
+      "docHeight": 915,
+      "needsScroll": false,
+      "primaries": 1,
+      "primaryCards": 0,
+      "focusCount": 1,
+      "fontSizes": {
+        "12": 3,
+        "13": 2,
+        "16": 9,
+        "17": 2,
+        "20": 1
+      },
+      "smallTaps": [],
+      "overflow": [],
+      "contentHeight": 783,
+      "blankRatio": 0.66,
+      "lowContrast": [],
+      "images": [
+        {
+          "src": "emptyshelf-96@2x-C0ZDAL4P.webp",
+          "w": 96,
+          "h": 96,
+          "natural": 192,
+          "broken": false,
+          "fit": "cover"
+        }
+      ],
+      "topbarType": "lightbar"
+    },
+    {
+      "name": "16-word-settings",
+      "path": "/words/settings",
+      "rendered": true,
+      "file": "D:/test/ket2/tests/results/prod-audit-2026-12-10/screenshots/16-word-settings.png",
+      "viewport": {
+        "vw": 412,
+        "vh": 915
+      },
+      "docHeight": 915,
+      "needsScroll": false,
+      "primaries": 0,
+      "primaryCards": 0,
+      "focusCount": 0,
+      "fontSizes": {
+        "12": 3,
+        "13": 24,
+        "16": 67,
+        "20": 7
+      },
+      "smallTaps": [
+        "chip.chip--outline 38×44",
+        "chip.chip--outline 38×44",
+        "chip.chip--outline 38×44",
+        "chip.chip--outline 38×44",
+        "chip.chip--outline 38×44",
+        "chip.chip--outline 38×44",
+        "chip.chip--outline 38×44",
+        "chip.chip--outline 38×44"
+      ],
+      "overflow": [],
+      "contentHeight": 786,
+      "blankRatio": 0,
+      "lowContrast": [],
+      "images": [],
+      "topbarType": "lightbar"
+    },
+    {
+      "name": "17-xunfei",
+      "path": "/me/xunfei",
+      "rendered": true,
+      "file": "D:/test/ket2/tests/results/prod-audit-2026-12-10/screenshots/17-xunfei.png",
+      "viewport": {
+        "vw": 412,
+        "vh": 915
+      },
+      "docHeight": 915,
+      "needsScroll": false,
+      "primaries": 1,
+      "primaryCards": 0,
+      "focusCount": 1,
+      "fontSizes": {
+        "13": 5,
+        "16": 17,
+        "17": 1,
+        "20": 2
+      },
+      "smallTaps": [],
+      "overflow": [],
+      "contentHeight": 850,
+      "blankRatio": 0.3,
+      "lowContrast": [],
+      "images": [],
+      "topbarType": "lightbar"
+    }
+  ]
+}

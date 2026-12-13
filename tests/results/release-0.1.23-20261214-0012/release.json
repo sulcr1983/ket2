@@ -1,0 +1,36 @@
+{
+  "version": "0.1.23",
+  "date": "2026-12-14",
+  "startedAt": "2026-12-14T00:12:00+08:00",
+  "candidateCommit": "cba61532065f8e4aff62e9ff8ffd0ed4ff9cdef0",
+  "dirty": true,
+  "distEntry": "assets/index-DVaQqNWx.js",
+  "cloudflare": {
+    "project": "ket2",
+    "branch": "main",
+    "deployment": "3dea6897-8532-4597-a40e-86b676edd5be",
+    "deploymentUrl": "https://3dea6897.ket2.pages.dev",
+    "productionUrl": "https://ket2.pages.dev"
+  },
+  "tests": "68 files / 289 tests (npm run check)",
+  "browserGates": "pages 85/0, font-lg 85/0, ui 17/0, layout3 pass, portrait pass",
+  "prodHttpSmoke": "12/12 (npm run check:prod), version v0.1.23",
+  "prodBrowserSmoke": "25/25 (scripts/prod-smoke.mjs)",
+  "fixedAfterFirstDeploy": [
+    "D-173：首次安装 SW 被误判为更新，自动 reload 打断首启词池下载",
+    "识别关答错选项未禁用，可重复点同一错误项（spec 01 §3.2）"
+  ],
+  "rollbackTarget": {
+    "deployment": "7ab909b4-1759-4cb9-8883-06fa72ae6049",
+    "note": "0.1.20-0.1.22 未通过首启冒烟，不作为回滚目标；回滚到 0.1.19/D-169 生产批次"
+  },
+  "notVerified": [
+    "真机 iPhone/iPad/Android（T-106 BLOCKED）",
+    "真实讯飞录音评分",
+    "Safari/iOS PWA 安装与 7 天清理"
+  ],
+  "evidence": {
+    "checks": "tests/results/release-0.1.23-20261214-0012/prod-smoke.json",
+    "httpSmoke": "tests/results/prod-smoke/2026-12-13-1797177091318.json"
+  }
+}

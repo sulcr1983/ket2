@@ -1,0 +1,120 @@
+{
+  "version": "0.1.13",
+  "date": "2026-12-10",
+  "title": "应用身份统一与界面细节",
+  "deployment": {
+    "id": "aab08d64",
+    "url": "https://aab08d64.ket2.pages.dev",
+    "production": "https://ket2.pages.dev",
+    "project": "ket2",
+    "branch": "main",
+    "fingerprint": "assets/index-v4RGmY58.js",
+    "fingerprintVerified": "生产首页与本地 dist 一致"
+  },
+  "rollback": {
+    "version": "0.1.12",
+    "deploymentId": "a63b1d5d",
+    "fingerprint": "assets/index-Crxv0g4X.js"
+  },
+  "gates": {
+    "check": {
+      "command": "npm run check",
+      "exitCode": 0,
+      "chain": "check:layout && check:classes && check:css && typecheck && test",
+      "result": "63 文件 / 270 项全过",
+      "layout": "2025 paths",
+      "classes": "22 文件 / 276 类名 / 未定义 0",
+      "css": "声明块 691；裸 px 字号 0；!important 0 未登记；跨层覆盖 0",
+      "evidence": "all-tests.txt"
+    },
+    "browser": {
+      "command": "npm run check:browser",
+      "result": {
+        "check:pages": "5 档 × 17 页 = 85 组合，失败 0",
+        "check:font-lg": "5 档 × 17 页 = 85 组合，失败 0",
+        "check:ui": "17 页 / 244 项属性 0 不符；页面级不变量全部通过；2 项豁免；25 项未参与比对；0 运行时错误"
+      },
+      "evidence": "tests/results/ui-2026-12-10/report.json"
+    },
+    "pwa": {
+      "command": "npm run check:pwa",
+      "ok": true,
+      "entries": 54,
+      "forbiddenHits": [],
+      "identity": {
+        "missingManifest": [],
+        "lang": "zh-CN",
+        "shortcuts": 3,
+        "screenshots": 2,
+        "themeColor": { "html": "#0d3b2e", "manifest": "#0d3b2e", "token": "#0d3b2e", "consistent": true },
+        "backgroundColor": { "manifest": "#f2f5f3", "token": "#f2f5f3", "consistent": true },
+        "missingIosMeta": [],
+        "missingIcons": []
+      }
+    },
+    "build": {
+      "command": "NODE_OPTIONS= npm run build",
+      "exitCode": 0,
+      "durationSeconds": 65,
+      "distHasEnv": false
+    }
+  },
+  "smoke": {
+    "evidence": "fullflow.json",
+    "mode": "有头 Chromium + iPhone 设备模拟（DPR 3 / 触摸 / iOS UA）",
+    "base": "https://ket2.pages.dev",
+    "result": "17/17 通过",
+    "consoleErrors": 0,
+    "httpErrors": 0,
+    "covered": [
+      "§10.2 商店安装内容包",
+      "§10.2 Part 列表不锁后续",
+      "§10.3 识别关 4 选项 / 答错不透露答案 / 有继续按钮",
+      "§10.3 词卡主词+音标+词图+音频",
+      "§10.3 朗读关麦克风+继续始终可用",
+      "§10.3 拼写关槽位+字母块；连错 4 次给答案",
+      "§10.3 四关全部进入",
+      "§10.4 结果页四项统计 / 跳过词不进薄弱词",
+      "§10.4 奖励页可达且无动画",
+      "§10.4 统计页四模块 Tab + 范围四档"
+    ],
+    "unverified": [
+      "§10.1 iOS Safari 分享→添加到主屏幕 / Android Chrome 安装应用（需真机）",
+      "§10.1 主屏幕图标打开全屏无地址栏（需真机）",
+      "§10.3 朗读关真实麦克风授权与讯飞评分（需真实音频输入）",
+      "§10.5 飞行模式离线（本轮脚本未覆盖）",
+      "§10.6 iOS 7 天清理规则与 persist 授权（需真机）",
+      "§10.7 Safari 的 SW 生命周期（Playwright 无法驱动 Safari）",
+      "§10.9 刘海屏安全区遮挡（模拟视口不含真实安全区）"
+    ],
+    "note": "首次冒烟因脚本选择器过时失败（T-130 把「安装」按钮由 .btn--primary 改为 .btn--list），修正脚本后 17/17 通过；生产无缺陷。"
+  },
+  "changes": [
+    "主屏图标重出（106% 满幅品牌图，四角色相 145°），替换 legacy 蓝色旧图标",
+    "index.html 补 5 项 iOS meta；theme-color 由 #1f4d3f 改为 #0d3b2e",
+    "manifest 补 id/scope/orientation/lang(zh-CN)/categories/shortcuts/screenshots；theme_color #0d3b2e、background_color #f2f5f3",
+    "统计页 KPI 卡三段结构 + hint 降级；新增 .card--stat",
+    "新增 .btn--list；商店页可见 .btn--primary 19 → 0",
+    "结果页与奖励页空态居中；结果页补空态插画",
+    "button.chip 补 min-width（我的/设置 38×44 → ≥44×44）",
+    "字母条改换行（412 档 3 行、768 档 2 行，越界 0）",
+    "check:ui 新增四类页面级不变量；check:pwa 新增应用身份断言"
+  ],
+  "decisions": ["D-124", "D-125", "D-126", "D-127"],
+  "task": "T-130",
+  "docs": [
+    "DECISIONS.md（D-124～D-127）",
+    "docs/spec/14-UI设计规范.md（§1/§2.12/§3.1/§3.3/§3.4/§8.2/§9）",
+    "docs/spec/10-UI与验收.md（§4.1）",
+    "docs/spec/00-目录与产出物约定.md（ART-012）",
+    "TASKS.md（T-130）",
+    "design/visual-gaps.md（§1.6/§1.7）",
+    "tests/results/ui-2026-12-10/signoff.md"
+  ],
+  "artifacts": {
+    "allTests": "all-tests.txt",
+    "smoke": "fullflow.json",
+    "screenshots": "tests/results/screenshots/pages-2026-12-10/",
+    "uiReport": "tests/results/ui-2026-12-10/report.json"
+  }
+}

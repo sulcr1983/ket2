@@ -1,0 +1,672 @@
+{
+  "base": "http://localhost:5173",
+  "date": "2026-12-10T05:16:44.238Z",
+  "pages": [
+    {
+      "page": "home",
+      "path": "/",
+      "buttonsTotal": 14,
+      "buttonsVisible": 8,
+      "buttonsTested": 8,
+      "fails": 4,
+      "rows": [
+        {
+          "index": 4,
+          "text": "",
+          "aria": "我的",
+          "disabled": false,
+          "after": {
+            "route": "#/me",
+            "dialog": "退出本轮学习？",
+            "changed": true
+          },
+          "fail": [
+            "首页缺少“背单词”主入口"
+          ]
+        },
+        {
+          "index": 5,
+          "text": "下载基础词池",
+          "aria": "",
+          "disabled": false,
+          "after": {
+            "route": "#/",
+            "dialog": "退出本轮学习？",
+            "changed": true
+          },
+          "fail": [
+            "首页缺少“背单词”主入口"
+          ]
+        },
+        {
+          "index": 6,
+          "text": "词库商店换一个词库学",
+          "aria": "",
+          "disabled": false,
+          "after": {
+            "route": "#/packs",
+            "dialog": "退出本轮学习？",
+            "changed": true
+          },
+          "fail": []
+        },
+        {
+          "index": 7,
+          "text": "词汇表查看已学单词",
+          "aria": "",
+          "disabled": false,
+          "after": {
+            "route": "#/",
+            "dialog": "退出本轮学习？",
+            "changed": false
+          },
+          "fail": [
+            "首页缺少“背单词”主入口"
+          ]
+        },
+        {
+          "index": 8,
+          "text": "错题本把错的捡回来",
+          "aria": "",
+          "disabled": false,
+          "after": {
+            "route": "#/words/wrong",
+            "dialog": "退出本轮学习？",
+            "changed": true
+          },
+          "fail": []
+        },
+        {
+          "index": 9,
+          "text": "首页",
+          "aria": "",
+          "disabled": false,
+          "after": {
+            "route": "#/",
+            "dialog": "退出本轮学习？",
+            "changed": false
+          },
+          "fail": [
+            "首页缺少“背单词”主入口"
+          ]
+        },
+        {
+          "index": 10,
+          "text": "背单词",
+          "aria": "",
+          "disabled": false,
+          "after": {
+            "route": "#/words",
+            "dialog": "退出本轮学习？",
+            "changed": true
+          },
+          "fail": []
+        },
+        {
+          "index": 11,
+          "text": "统计",
+          "aria": "",
+          "disabled": false,
+          "after": {
+            "route": "#/stats",
+            "dialog": "退出本轮学习？",
+            "changed": true
+          },
+          "fail": []
+        }
+      ]
+    },
+    {
+      "page": "words",
+      "path": "/words",
+      "buttonsTotal": 14,
+      "buttonsVisible": 5,
+      "buttonsTested": 5,
+      "fails": 0,
+      "rows": [
+        {
+          "index": 4,
+          "text": "",
+          "aria": "背词设置",
+          "disabled": false,
+          "after": {
+            "route": "#/words/settings",
+            "dialog": "退出本轮学习？",
+            "changed": true
+          },
+          "fail": []
+        },
+        {
+          "index": 5,
+          "text": "去词库商店",
+          "aria": "",
+          "disabled": false,
+          "after": {
+            "route": "#/packs",
+            "dialog": "退出本轮学习？",
+            "changed": true
+          },
+          "fail": []
+        },
+        {
+          "index": 6,
+          "text": "首页",
+          "aria": "",
+          "disabled": false,
+          "after": {
+            "route": "#/",
+            "dialog": "退出本轮学习？",
+            "changed": true
+          },
+          "fail": []
+        },
+        {
+          "index": 7,
+          "text": "背单词",
+          "aria": "",
+          "disabled": false,
+          "after": {
+            "route": "#/words",
+            "dialog": "退出本轮学习？",
+            "changed": false
+          },
+          "fail": []
+        },
+        {
+          "index": 8,
+          "text": "统计",
+          "aria": "",
+          "disabled": false,
+          "after": {
+            "route": "#/stats",
+            "dialog": "退出本轮学习？",
+            "changed": true
+          },
+          "fail": []
+        }
+      ]
+    },
+    {
+      "page": "stats",
+      "path": "/stats",
+      "buttonsTotal": 20,
+      "buttonsVisible": 12,
+      "buttonsTested": 12,
+      "fails": 6,
+      "rows": [
+        {
+          "index": 4,
+          "text": "背单词",
+          "aria": "",
+          "disabled": false,
+          "after": {
+            "route": "#/stats",
+            "dialog": "退出本轮学习？",
+            "changed": false
+          },
+          "fail": []
+        },
+        {
+          "index": 5,
+          "text": "真题",
+          "aria": "",
+          "disabled": false,
+          "after": {
+            "route": "#/stats",
+            "dialog": "退出本轮学习？",
+            "changed": true
+          },
+          "fail": [
+            "统计页缺少范围“今日”",
+            "统计页缺少范围“近 7 天”",
+            "统计页缺少范围“近 30 天”"
+          ]
+        },
+        {
+          "index": 6,
+          "text": "读课文",
+          "aria": "",
+          "disabled": false,
+          "after": {
+            "route": "#/stats",
+            "dialog": "退出本轮学习？",
+            "changed": true
+          },
+          "fail": [
+            "统计页缺少范围“今日”",
+            "统计页缺少范围“近 7 天”",
+            "统计页缺少范围“近 30 天”"
+          ]
+        },
+        {
+          "index": 7,
+          "text": "口语",
+          "aria": "",
+          "disabled": false,
+          "after": {
+            "route": "#/stats",
+            "dialog": "退出本轮学习？",
+            "changed": true
+          },
+          "fail": [
+            "统计页缺少范围“今日”",
+            "统计页缺少范围“近 7 天”",
+            "统计页缺少范围“近 30 天”"
+          ]
+        },
+        {
+          "index": 8,
+          "text": "今日",
+          "aria": "",
+          "disabled": false,
+          "after": {
+            "route": "#/stats",
+            "dialog": "退出本轮学习？",
+            "changed": true
+          },
+          "fail": []
+        },
+        {
+          "index": 9,
+          "text": "近 7 天",
+          "aria": "",
+          "disabled": false,
+          "after": {
+            "route": "#/stats",
+            "dialog": "退出本轮学习？",
+            "changed": false
+          },
+          "fail": []
+        },
+        {
+          "index": 10,
+          "text": "近 30 天",
+          "aria": "",
+          "disabled": false,
+          "after": {
+            "route": "#/stats",
+            "dialog": "退出本轮学习？",
+            "changed": false
+          },
+          "fail": []
+        },
+        {
+          "index": 11,
+          "text": "全部",
+          "aria": "",
+          "disabled": false,
+          "after": {
+            "route": "#/stats",
+            "dialog": "退出本轮学习？",
+            "changed": false
+          },
+          "fail": []
+        },
+        {
+          "index": 12,
+          "text": "去词库商店",
+          "aria": "",
+          "disabled": false,
+          "after": {
+            "route": "#/packs",
+            "dialog": "退出本轮学习？",
+            "changed": true
+          },
+          "fail": [
+            "统计页缺少范围“今日”",
+            "统计页缺少范围“近 7 天”",
+            "统计页缺少范围“近 30 天”"
+          ]
+        },
+        {
+          "index": 13,
+          "text": "首页",
+          "aria": "",
+          "disabled": false,
+          "after": {
+            "route": "#/",
+            "dialog": "退出本轮学习？",
+            "changed": true
+          },
+          "fail": [
+            "统计页缺少范围“今日”",
+            "统计页缺少范围“近 7 天”",
+            "统计页缺少范围“近 30 天”"
+          ]
+        },
+        {
+          "index": 14,
+          "text": "背单词",
+          "aria": "",
+          "disabled": false,
+          "after": {
+            "route": "#/words",
+            "dialog": "退出本轮学习？",
+            "changed": true
+          },
+          "fail": [
+            "统计页缺少范围“今日”",
+            "统计页缺少范围“近 7 天”",
+            "统计页缺少范围“近 30 天”"
+          ]
+        },
+        {
+          "index": 15,
+          "text": "统计",
+          "aria": "",
+          "disabled": false,
+          "after": {
+            "route": "#/stats",
+            "dialog": "退出本轮学习？",
+            "changed": false
+          },
+          "fail": []
+        }
+      ]
+    },
+    {
+      "page": "parts",
+      "path": "/pack/ket-core-parts/parts",
+      "buttonsTotal": 11,
+      "buttonsVisible": 5,
+      "buttonsTested": 5,
+      "fails": 5,
+      "rows": [
+        {
+          "index": 4,
+          "text": "",
+          "aria": "返回",
+          "disabled": false,
+          "after": {
+            "route": "#/words",
+            "dialog": "退出本轮学习？",
+            "changed": true
+          },
+          "fail": [
+            "Part 页缺少“共 N 个 Part”"
+          ]
+        },
+        {
+          "index": 5,
+          "text": "重试",
+          "aria": "",
+          "disabled": false,
+          "after": {
+            "route": "#/pack/ket-core-parts/parts",
+            "dialog": "退出本轮学习？",
+            "changed": false
+          },
+          "fail": [
+            "Part 页缺少“共 N 个 Part”"
+          ]
+        },
+        {
+          "index": 6,
+          "text": "首页",
+          "aria": "",
+          "disabled": false,
+          "after": {
+            "route": "#/",
+            "dialog": "退出本轮学习？",
+            "changed": true
+          },
+          "fail": [
+            "Part 页缺少“共 N 个 Part”",
+            "Part 页不应显示词数（PRODUCT §2.3 / spec 12 §4.5）"
+          ]
+        },
+        {
+          "index": 7,
+          "text": "背单词",
+          "aria": "",
+          "disabled": false,
+          "after": {
+            "route": "#/words",
+            "dialog": "退出本轮学习？",
+            "changed": true
+          },
+          "fail": [
+            "Part 页缺少“共 N 个 Part”"
+          ]
+        },
+        {
+          "index": 8,
+          "text": "统计",
+          "aria": "",
+          "disabled": false,
+          "after": {
+            "route": "#/stats",
+            "dialog": "退出本轮学习？",
+            "changed": true
+          },
+          "fail": [
+            "Part 页缺少“共 N 个 Part”"
+          ]
+        }
+      ]
+    },
+    {
+      "page": "vocab",
+      "path": "/words/list",
+      "buttonsTotal": 15,
+      "buttonsVisible": 9,
+      "buttonsTested": 9,
+      "fails": 0,
+      "rows": [
+        {
+          "index": 4,
+          "text": "",
+          "aria": "返回",
+          "disabled": false,
+          "after": {
+            "route": "#/words/list",
+            "dialog": "退出本轮学习？",
+            "changed": false
+          },
+          "fail": []
+        },
+        {
+          "index": 5,
+          "text": "全部",
+          "aria": "",
+          "disabled": false,
+          "after": {
+            "route": "#/words/list",
+            "dialog": "退出本轮学习？",
+            "changed": false
+          },
+          "fail": []
+        },
+        {
+          "index": 6,
+          "text": "未掌握",
+          "aria": "",
+          "disabled": false,
+          "after": {
+            "route": "#/words/list",
+            "dialog": "退出本轮学习？",
+            "changed": false
+          },
+          "fail": []
+        },
+        {
+          "index": 7,
+          "text": "学习中",
+          "aria": "",
+          "disabled": false,
+          "after": {
+            "route": "#/words/list",
+            "dialog": "退出本轮学习？",
+            "changed": false
+          },
+          "fail": []
+        },
+        {
+          "index": 8,
+          "text": "已掌握",
+          "aria": "",
+          "disabled": false,
+          "after": {
+            "route": "#/words/list",
+            "dialog": "退出本轮学习？",
+            "changed": false
+          },
+          "fail": []
+        },
+        {
+          "index": 9,
+          "text": "全部",
+          "aria": "",
+          "disabled": false,
+          "after": {
+            "route": "#/words/list",
+            "dialog": "退出本轮学习？",
+            "changed": false
+          },
+          "fail": []
+        },
+        {
+          "index": 10,
+          "text": "首页",
+          "aria": "",
+          "disabled": false,
+          "after": {
+            "route": "#/words/list",
+            "dialog": "退出本轮学习？",
+            "changed": false
+          },
+          "fail": []
+        },
+        {
+          "index": 11,
+          "text": "背单词",
+          "aria": "",
+          "disabled": false,
+          "after": {
+            "route": "#/words",
+            "dialog": "退出本轮学习？",
+            "changed": true
+          },
+          "fail": []
+        },
+        {
+          "index": 12,
+          "text": "统计",
+          "aria": "",
+          "disabled": false,
+          "after": {
+            "route": "#/stats",
+            "dialog": "退出本轮学习？",
+            "changed": true
+          },
+          "fail": []
+        }
+      ]
+    },
+    {
+      "page": "wrongbook",
+      "path": "/words/wrong",
+      "buttonsTotal": 11,
+      "buttonsVisible": 5,
+      "buttonsTested": 5,
+      "fails": 0,
+      "rows": [
+        {
+          "index": 4,
+          "text": "",
+          "aria": "返回",
+          "disabled": false,
+          "after": {
+            "route": "#/words",
+            "dialog": "退出本轮学习？",
+            "changed": true
+          },
+          "fail": []
+        },
+        {
+          "index": 5,
+          "text": "去背单词",
+          "aria": "",
+          "disabled": false,
+          "after": {
+            "route": "#/words",
+            "dialog": "退出本轮学习？",
+            "changed": true
+          },
+          "fail": []
+        },
+        {
+          "index": 6,
+          "text": "首页",
+          "aria": "",
+          "disabled": false,
+          "after": {
+            "route": "#/",
+            "dialog": "退出本轮学习？",
+            "changed": true
+          },
+          "fail": []
+        },
+        {
+          "index": 7,
+          "text": "背单词",
+          "aria": "",
+          "disabled": false,
+          "after": {
+            "route": "#/words",
+            "dialog": "退出本轮学习？",
+            "changed": true
+          },
+          "fail": []
+        },
+        {
+          "index": 8,
+          "text": "统计",
+          "aria": "",
+          "disabled": false,
+          "after": {
+            "route": "#/stats",
+            "dialog": "退出本轮学习？",
+            "changed": true
+          },
+          "fail": []
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "pages": 6,
+    "buttonsTested": 44,
+    "fails": 28,
+    "failList": [
+      "[home] 我的 → 首页缺少“背单词”主入口",
+      "[home] 下载基础词池 → 首页缺少“背单词”主入口",
+      "[home] 词汇表查看已学单词 → 首页缺少“背单词”主入口",
+      "[home] 首页 → 首页缺少“背单词”主入口",
+      "[stats] 真题 → 统计页缺少范围“今日”",
+      "[stats] 真题 → 统计页缺少范围“近 7 天”",
+      "[stats] 真题 → 统计页缺少范围“近 30 天”",
+      "[stats] 读课文 → 统计页缺少范围“今日”",
+      "[stats] 读课文 → 统计页缺少范围“近 7 天”",
+      "[stats] 读课文 → 统计页缺少范围“近 30 天”",
+      "[stats] 口语 → 统计页缺少范围“今日”",
+      "[stats] 口语 → 统计页缺少范围“近 7 天”",
+      "[stats] 口语 → 统计页缺少范围“近 30 天”",
+      "[stats] 去词库商店 → 统计页缺少范围“今日”",
+      "[stats] 去词库商店 → 统计页缺少范围“近 7 天”",
+      "[stats] 去词库商店 → 统计页缺少范围“近 30 天”",
+      "[stats] 首页 → 统计页缺少范围“今日”",
+      "[stats] 首页 → 统计页缺少范围“近 7 天”",
+      "[stats] 首页 → 统计页缺少范围“近 30 天”",
+      "[stats] 背单词 → 统计页缺少范围“今日”",
+      "[stats] 背单词 → 统计页缺少范围“近 7 天”",
+      "[stats] 背单词 → 统计页缺少范围“近 30 天”",
+      "[parts] 返回 → Part 页缺少“共 N 个 Part”",
+      "[parts] 重试 → Part 页缺少“共 N 个 Part”",
+      "[parts] 首页 → Part 页缺少“共 N 个 Part”",
+      "[parts] 首页 → Part 页不应显示词数（PRODUCT §2.3 / spec 12 §4.5）",
+      "[parts] 背单词 → Part 页缺少“共 N 个 Part”",
+      "[parts] 统计 → Part 页缺少“共 N 个 Part”"
+    ]
+  }
+}

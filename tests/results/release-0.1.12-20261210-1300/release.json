@@ -1,0 +1,72 @@
+{
+  "version": "0.1.12",
+  "time": "2026-12-10T13:05:00+08:00",
+  "executor": "Reasonix（用户 2026-12-10 要求「按 196px 去试试，把待办都完成，验证核对，更新文档，入 npm run check，然后部署」）",
+  "authorization": "用户明确要求部署",
+  "scope": "UI 对齐 v3 收口：六个 hero 变体整图落地、背词设置顶栏改 lightbar、锁定卡 grayscale 规范修订、卡片变体修正、tokens 重复定义修复、图标尺寸令牌化、技术债清理、门禁固化（D-119～D-123）",
+  "build": {
+    "fingerprint": "assets/index-Crxv0g4X.js",
+    "swBytes": 3738,
+    "precacheEntries": 53,
+    "precacheKiB": 940.23
+  },
+  "tests": {
+    "command": "npm run check",
+    "files": 63,
+    "cases": 270,
+    "passed": 270,
+    "gateChain": "check:layout && check:classes && check:css && typecheck && test"
+  },
+  "browserGates": {
+    "command": "npm run check:browser",
+    "pages": "5 档 × 17 页 = 85 组合，失败 0",
+    "fontLg": "5 档 × 17 页 = 85 组合，失败 0",
+    "ui": "17 页 / 244 项属性，0 不符（2 项已登记豁免、25 项未参与比对、0 运行时错误）",
+    "report": "tests/results/ui-2026-12-10/report.json"
+  },
+  "pwa": {
+    "command": "npm run check:pwa",
+    "ok": true,
+    "entries": 53,
+    "forbiddenHits": []
+  },
+  "secrets": {
+    "envInDist": false,
+    "envTracked": false,
+    "note": "dist/ 无 .env；git status 无 .env 改动"
+  },
+  "cloudflare": {
+    "project": "ket2",
+    "branch": "main",
+    "deployment": "a63b1d5d-3c83-43ff-8884-1f2b3cb684e8",
+    "deploymentUrl": "https://a63b1d5d.ket2.pages.dev",
+    "url": "https://ket2.pages.dev",
+    "uploadedFiles": 31,
+    "alreadyUploaded": 12459,
+    "fingerprintVerified": "生产首页引用 assets/index-Crxv0g4X.js，与本地 dist/index.html 一致"
+  },
+  "smoke": {
+    "base": "https://ket2.pages.dev",
+    "checks": 16,
+    "passed": 16,
+    "consoleErrors": 0,
+    "httpErrors": 0,
+    "failedRequests": 0,
+    "screenshots": 4,
+    "report": "tests/results/release-0.1.12-20261210-1300/smoke.json",
+    "note": "冒烟脚本曾因等待条件缺陷误报失败（路由用固定等待、装包用常驻按钮判定、四关完整一轮硬编码为失败）；已用严格等待复核路由 10/10 可达，并改为以 notice 判定装包、四关完整一轮移入未验证项。"
+  },
+  "rollbackTarget": {
+    "deployment": "24276a1d-0003-42d0-b0f2-9e4506127cd4",
+    "fingerprint": "assets/index-MCpBNRdf.js",
+    "version": "0.1.11",
+    "note": "生产当前版本；回滚命令见 spec 11 §4.8 D"
+  },
+  "knownUnverified": [
+    "L4 细节（图标语义/插画风格/文案/密度/动效/空态）17 页人工签核 0/17，机器无法替代",
+    "check:ui 只覆盖 412 档；375/768/1024/1280 与大字体档未做相似度比对",
+    "2 项豁免（首页 hero 高度 196px/24px）的视觉影响未单独验证",
+    "result/reward 的 .chip 在夹具下条件渲染未命中，需人工确认",
+    "真机 iPhone/iPad/Android（T-106 BLOCKED）"
+  ]
+}

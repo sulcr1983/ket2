@@ -1,0 +1,556 @@
+{
+  "base": "http://localhost:5173",
+  "date": "2026-12-14",
+  "baseline": "design/baseline-412.json",
+  "viewport": "412×915（原型基线为 phone 档，屏幕 392×895）",
+  "fixture": {
+    "answers": 20,
+    "skipped": 3,
+    "favorites": 2,
+    "seeded": 24,
+    "totalWords": 82,
+    "deviceId": "dev-1f1b1ee4",
+    "wordPerDay": 80,
+    "currentPackId": "ket-core-parts"
+  },
+  "tolerance": "高度/间距类 ±2px；颜色/字号/字重/圆角/背景类型精确",
+  "rows": [
+    {
+      "page": "home",
+      "protoScreen": "home",
+      "compared": 23,
+      "issues": [],
+      "invariants": {
+        "primary": {
+          "count": 0,
+          "texts": []
+        },
+        "tappableChip": {
+          "total": 0,
+          "small": 0,
+          "sizes": []
+        },
+        "centering": {
+          "ratio": 1.18,
+          "topGap": 8,
+          "bottomGap": -127
+        },
+        "statCard": {
+          "total": 0,
+          "bad": 0,
+          "maxCls": []
+        }
+      }
+    },
+    {
+      "page": "words",
+      "protoScreen": "words",
+      "compared": 27,
+      "issues": [],
+      "invariants": {
+        "primary": {
+          "count": 1,
+          "texts": [
+            "开始学习新词"
+          ]
+        },
+        "tappableChip": {
+          "total": 0,
+          "small": 0,
+          "sizes": []
+        },
+        "centering": {
+          "ratio": 1.62,
+          "topGap": 8,
+          "bottomGap": -459
+        },
+        "statCard": {
+          "total": 0,
+          "bad": 0,
+          "maxCls": []
+        }
+      }
+    },
+    {
+      "page": "packs",
+      "protoScreen": "packs",
+      "compared": 13,
+      "issues": [],
+      "invariants": {
+        "primary": {
+          "count": 0,
+          "texts": []
+        },
+        "tappableChip": {
+          "total": 3,
+          "small": 0,
+          "sizes": []
+        },
+        "centering": {
+          "ratio": 3.06,
+          "topGap": 0,
+          "bottomGap": -1515
+        },
+        "statCard": {
+          "total": 0,
+          "bad": 0,
+          "maxCls": []
+        }
+      }
+    },
+    {
+      "page": "pack",
+      "protoScreen": "pack",
+      "compared": 17,
+      "issues": [],
+      "invariants": {
+        "primary": {
+          "count": 1,
+          "texts": [
+            "继续学习"
+          ]
+        },
+        "tappableChip": {
+          "total": 0,
+          "small": 0,
+          "sizes": []
+        },
+        "centering": {
+          "ratio": 1.15,
+          "topGap": 16,
+          "bottomGap": -135
+        },
+        "statCard": {
+          "total": 0,
+          "bad": 0,
+          "maxCls": []
+        }
+      }
+    },
+    {
+      "page": "parts",
+      "protoScreen": "parts",
+      "compared": 15,
+      "issues": [],
+      "invariants": {
+        "primary": {
+          "count": 0,
+          "texts": []
+        },
+        "tappableChip": {
+          "total": 0,
+          "small": 0,
+          "sizes": []
+        },
+        "centering": {
+          "ratio": 0.41,
+          "topGap": 16,
+          "bottomGap": 444
+        },
+        "statCard": {
+          "total": 0,
+          "bad": 0,
+          "maxCls": []
+        }
+      }
+    },
+    {
+      "page": "quiz",
+      "protoScreen": "quiz",
+      "compared": 14,
+      "issues": [],
+      "invariants": {
+        "primary": {
+          "count": 0,
+          "texts": []
+        },
+        "tappableChip": {
+          "total": 1,
+          "small": 0,
+          "sizes": []
+        },
+        "centering": null,
+        "statCard": {
+          "total": 0,
+          "bad": 0,
+          "maxCls": []
+        }
+      }
+    },
+    {
+      "page": "card",
+      "protoScreen": "card",
+      "compared": 8,
+      "issues": [],
+      "invariants": {
+        "primary": {
+          "count": 1,
+          "texts": [
+            "继续"
+          ]
+        },
+        "tappableChip": {
+          "total": 0,
+          "small": 0,
+          "sizes": []
+        },
+        "centering": null,
+        "statCard": {
+          "total": 0,
+          "bad": 0,
+          "maxCls": []
+        }
+      }
+    },
+    {
+      "page": "read",
+      "protoScreen": "speak",
+      "compared": 8,
+      "issues": [],
+      "invariants": {
+        "primary": {
+          "count": 1,
+          "texts": [
+            "继续"
+          ]
+        },
+        "tappableChip": {
+          "total": 0,
+          "small": 0,
+          "sizes": []
+        },
+        "centering": null,
+        "statCard": {
+          "total": 0,
+          "bad": 0,
+          "maxCls": []
+        }
+      }
+    },
+    {
+      "page": "spell",
+      "protoScreen": "spell",
+      "compared": 8,
+      "issues": [],
+      "invariants": {
+        "primary": {
+          "count": 1,
+          "texts": [
+            "提交"
+          ]
+        },
+        "tappableChip": {
+          "total": 0,
+          "small": 0,
+          "sizes": []
+        },
+        "centering": null,
+        "statCard": {
+          "total": 0,
+          "bad": 0,
+          "maxCls": []
+        }
+      }
+    },
+    {
+      "page": "result",
+      "protoScreen": "result",
+      "compared": 17,
+      "issues": [],
+      "invariants": {
+        "primary": {
+          "count": 1,
+          "texts": [
+            "回到背单词"
+          ]
+        },
+        "tappableChip": {
+          "total": 0,
+          "small": 0,
+          "sizes": []
+        },
+        "centering": {
+          "ratio": 0.36,
+          "topGap": 16,
+          "bottomGap": 530
+        },
+        "statCard": {
+          "total": 0,
+          "bad": 0,
+          "maxCls": []
+        }
+      }
+    },
+    {
+      "page": "reward",
+      "protoScreen": "reward",
+      "compared": 20,
+      "issues": [],
+      "invariants": {
+        "primary": {
+          "count": 1,
+          "texts": [
+            "回到背单词"
+          ]
+        },
+        "tappableChip": {
+          "total": 0,
+          "small": 0,
+          "sizes": []
+        },
+        "centering": {
+          "ratio": 0.24,
+          "topGap": 0,
+          "bottomGap": 629
+        },
+        "statCard": {
+          "total": 0,
+          "bad": 0,
+          "maxCls": []
+        }
+      }
+    },
+    {
+      "page": "stats",
+      "protoScreen": "stats",
+      "compared": 12,
+      "issues": [],
+      "invariants": {
+        "primary": {
+          "count": 0,
+          "texts": []
+        },
+        "tappableChip": {
+          "total": 0,
+          "small": 0,
+          "sizes": []
+        },
+        "centering": {
+          "ratio": 0.2,
+          "topGap": 0,
+          "bottomGap": 572
+        },
+        "statCard": {
+          "total": 4,
+          "bad": 0,
+          "maxCls": []
+        }
+      }
+    },
+    {
+      "page": "me",
+      "protoScreen": "me",
+      "compared": 14,
+      "issues": [],
+      "invariants": {
+        "primary": {
+          "count": 1,
+          "texts": [
+            "导出备份文件"
+          ]
+        },
+        "tappableChip": {
+          "total": 9,
+          "small": 0,
+          "sizes": []
+        },
+        "centering": {
+          "ratio": 1.81,
+          "topGap": 0,
+          "bottomGap": -593
+        },
+        "statCard": {
+          "total": 0,
+          "bad": 0,
+          "maxCls": []
+        }
+      }
+    },
+    {
+      "page": "vocab",
+      "protoScreen": "vocab",
+      "compared": 10,
+      "issues": [],
+      "invariants": {
+        "primary": {
+          "count": 0,
+          "texts": []
+        },
+        "tappableChip": {
+          "total": 25,
+          "small": 0,
+          "sizes": []
+        },
+        "centering": {
+          "ratio": 6.79,
+          "topGap": 16,
+          "bottomGap": -4555
+        },
+        "statCard": {
+          "total": 0,
+          "bad": 0,
+          "maxCls": []
+        }
+      }
+    },
+    {
+      "page": "wrongbook",
+      "protoScreen": "wrong",
+      "compared": 16,
+      "issues": [],
+      "invariants": {
+        "primary": {
+          "count": 1,
+          "texts": [
+            "全部重刷"
+          ]
+        },
+        "tappableChip": {
+          "total": 2,
+          "small": 0,
+          "sizes": []
+        },
+        "centering": {
+          "ratio": 0.68,
+          "topGap": 16,
+          "bottomGap": 235
+        },
+        "statCard": {
+          "total": 0,
+          "bad": 0,
+          "maxCls": []
+        }
+      }
+    },
+    {
+      "page": "word-settings",
+      "protoScreen": "word-settings",
+      "compared": 11,
+      "issues": [],
+      "invariants": {
+        "primary": {
+          "count": 0,
+          "texts": []
+        },
+        "tappableChip": {
+          "total": 12,
+          "small": 0,
+          "sizes": []
+        },
+        "centering": {
+          "ratio": 2.65,
+          "topGap": 16,
+          "bottomGap": -1310
+        },
+        "statCard": {
+          "total": 0,
+          "bad": 0,
+          "maxCls": []
+        }
+      }
+    },
+    {
+      "page": "xunfei",
+      "protoScreen": "xunfei",
+      "compared": 11,
+      "issues": [],
+      "invariants": {
+        "primary": {
+          "count": 1,
+          "texts": [
+            "保存并测试"
+          ]
+        },
+        "tappableChip": {
+          "total": 0,
+          "small": 0,
+          "sizes": []
+        },
+        "centering": {
+          "ratio": 0.74,
+          "topGap": 16,
+          "bottomGap": 191
+        },
+        "statCard": {
+          "total": 0,
+          "bad": 0,
+          "maxCls": []
+        }
+      }
+    }
+  ],
+  "failures": [],
+  "invariantFailures": [],
+  "skipped": [],
+  "notCompared": [
+    "home.btnPrimary：原型不可见，跳过",
+    "home.modLocked：原型为 disabled 态，跳过",
+    "packs.btnPrimary：原型不可见，跳过",
+    "packs.card：探针取到不同元素（原型 `card card--row card--current` / 生产 `card pack-card`），跳过",
+    "pack.chip：探针取到不同元素（原型 `chip chip--mint` / 生产 `chip`），跳过",
+    "parts.btnPrimary：原型不可见，跳过",
+    "quiz.btnPrimary：原型不可见，跳过",
+    "quiz.card：原型不可见，跳过",
+    "card.btnPrimary：原型不可见，跳过",
+    "card.card：原型不可见，跳过",
+    "read.btnPrimary：原型不可见，跳过",
+    "read.card：原型不可见，跳过",
+    "spell.btnPrimary：原型不可见，跳过",
+    "spell.card：原型不可见，跳过",
+    "result.chip：原型有 .chip，生产当前态未渲染（条件渲染未命中或生产缺失），需人工确认",
+    "reward.chip：原型有 .chip，生产当前态未渲染（条件渲染未命中或生产缺失），需人工确认",
+    "stats.btnPrimary：原型不可见，跳过",
+    "stats.card：探针取到不同元素（原型 `card card--sky` / 生产 `card card--float stats-control is-in`），跳过",
+    "me.btnPrimary：原型不可见，跳过",
+    "me.chip：探针取到不同元素（原型 `chip chip--mint` / 生产 `chip chip--outline`），跳过",
+    "vocab.btnPrimary：原型不可见，跳过",
+    "wrongbook.card：探针取到不同元素（原型 `card list list--grid` / 生产 `card wrong-summary is-in`），跳过",
+    "word-settings.btnPrimary：原型不可见，跳过",
+    "word-settings.chip：探针取到不同元素（原型 `chip chip--outline is-on` / 生产 `chip chip--outline`），跳过",
+    "xunfei.btnPrimary：生产为 disabled 态，跳过"
+  ],
+  "exempted": [
+    "home.app.fontSize：16px → 15px（豁免：D-150（移动端字号档））",
+    "home.hero.minHeight：128px → 196px（差 68.0px）（豁免：D-122 决策 4）",
+    "home.hero.paddingBottom：8px → 24px（差 16.0px）（豁免：D-122 决策 4）",
+    "home.cardPrimary.boxShadow：rgba(15, 23, 20, 0.04) 0px 2px 4px 0px, rgba(9, 22, 18, 0.34) 0px 22px 44px -24px → rgba(15, 23, 20, 0.04) 0px 2px 4px 0px, rgba(9, 22, 18, 0.34) 0px 22px 44px -24px, rgba(255, 255, 255, 0.18) 0px 1px 0px 0px inset（豁免：D-152（卡面统一质感：所有卡片带内高光））",
+    "home.card.boxShadow：rgba(15, 23, 20, 0.04) 0px 2px 4px 0px, rgba(9, 22, 18, 0.34) 0px 22px 44px -24px → rgba(15, 23, 20, 0.04) 0px 2px 4px 0px, rgba(9, 22, 18, 0.34) 0px 22px 44px -24px, rgba(255, 255, 255, 0.18) 0px 1px 0px 0px inset（豁免：D-152（卡面统一质感：所有卡片带内高光））",
+    "home.tabbar.backgroundColor：rgba(255, 255, 255, 0.94) → rgba(252, 253, 252, 0.82)（豁免：D-151（导航栏视觉升级：磨砂玻璃 + 薄荷胶囊激活态））",
+    "home.tabbar.borderTopColor：rgb(226, 232, 228) → rgba(13, 59, 46, 0.06)（豁免：D-151（导航栏视觉升级：磨砂玻璃 + 薄荷胶囊激活态））",
+    "words.app.fontSize：16px → 15px（豁免：D-150（移动端字号档））",
+    "words.btnPrimary.fontSize：17px → 15px（豁免：D-143（删除 --fs-strong 17px 档））",
+    "words.card.boxShadow：rgba(15, 23, 20, 0.04) 0px 2px 4px 0px, rgba(9, 22, 18, 0.34) 0px 22px 44px -24px → rgba(15, 23, 20, 0.04) 0px 2px 4px 0px, rgba(9, 22, 18, 0.34) 0px 22px 44px -24px, rgba(255, 255, 255, 0.7) 0px 1px 0px 0px inset（豁免：D-152（卡面统一质感：所有卡片带内高光））",
+    "words.tabbar.backgroundColor：rgba(255, 255, 255, 0.94) → rgba(252, 253, 252, 0.82)（豁免：D-151（导航栏视觉升级：磨砂玻璃 + 薄荷胶囊激活态））",
+    "words.tabbar.borderTopColor：rgb(226, 232, 228) → rgba(13, 59, 46, 0.06)（豁免：D-151（导航栏视觉升级：磨砂玻璃 + 薄荷胶囊激活态））",
+    "packs.app.fontSize：16px → 15px（豁免：D-150（移动端字号档））",
+    "pack.app.fontSize：16px → 15px（豁免：D-150（移动端字号档））",
+    "pack.btnPrimary.fontSize：17px → 15px（豁免：D-143（删除 --fs-strong 17px 档））",
+    "pack.card.boxShadow：rgba(15, 23, 20, 0.04) 0px 1px 2px 0px, rgba(15, 23, 20, 0.18) 0px 12px 28px -18px → rgba(15, 23, 20, 0.04) 0px 1px 2px 0px, rgba(15, 23, 20, 0.18) 0px 12px 28px -18px, rgba(255, 255, 255, 0.7) 0px 1px 0px 0px inset（豁免：D-152（卡面统一质感：所有卡片带内高光））",
+    "parts.app.fontSize：16px → 15px（豁免：D-150（移动端字号档））",
+    "parts.card.boxShadow：none → rgba(255, 255, 255, 0.65) 0px 1px 0px 0px inset（豁免：D-152（卡面统一质感：所有卡片带内高光））",
+    "quiz.app.fontSize：16px → 15px（豁免：D-150（移动端字号档））",
+    "quiz.opt.fontSize：17px → 15px（豁免：D-143（删除 --fs-strong 17px 档））",
+    "card.app.fontSize：16px → 15px（豁免：D-150（移动端字号档））",
+    "read.app.fontSize：16px → 15px（豁免：D-150（移动端字号档））",
+    "spell.app.fontSize：16px → 15px（豁免：D-150（移动端字号档））",
+    "result.app.fontSize：16px → 15px（豁免：D-150（移动端字号档））",
+    "result.btnPrimary.fontSize：17px → 15px（豁免：D-143（删除 --fs-strong 17px 档））",
+    "result.card.boxShadow：rgba(15, 23, 20, 0.04) 0px 1px 2px 0px, rgba(15, 23, 20, 0.18) 0px 12px 28px -18px → rgba(15, 23, 20, 0.04) 0px 1px 2px 0px, rgba(15, 23, 20, 0.18) 0px 12px 28px -18px, rgba(255, 255, 255, 0.7) 0px 1px 0px 0px inset（豁免：D-152（卡面统一质感：所有卡片带内高光））",
+    "reward.app.fontSize：16px → 15px（豁免：D-150（移动端字号档））",
+    "reward.btnPrimary.fontSize：17px → 15px（豁免：D-143（删除 --fs-strong 17px 档））",
+    "reward.card.boxShadow：rgba(15, 23, 20, 0.04) 0px 1px 2px 0px, rgba(15, 23, 20, 0.18) 0px 12px 28px -18px → rgba(15, 23, 20, 0.04) 0px 1px 2px 0px, rgba(15, 23, 20, 0.18) 0px 12px 28px -18px, rgba(255, 255, 255, 0.7) 0px 1px 0px 0px inset（豁免：D-152（卡面统一质感：所有卡片带内高光））",
+    "stats.app.fontSize：16px → 15px（豁免：D-150（移动端字号档））",
+    "stats.tabbar.backgroundColor：rgba(255, 255, 255, 0.94) → rgba(252, 253, 252, 0.82)（豁免：D-151（导航栏视觉升级：磨砂玻璃 + 薄荷胶囊激活态））",
+    "stats.tabbar.borderTopColor：rgb(226, 232, 228) → rgba(13, 59, 46, 0.06)（豁免：D-151（导航栏视觉升级：磨砂玻璃 + 薄荷胶囊激活态））",
+    "me.app.fontSize：16px → 15px（豁免：D-150（移动端字号档））",
+    "me.card.boxShadow：none → rgba(255, 255, 255, 0.65) 0px 1px 0px 0px inset（豁免：D-152（卡面统一质感：所有卡片带内高光））",
+    "vocab.app.fontSize：16px → 15px（豁免：D-150（移动端字号档））",
+    "wrongbook.app.fontSize：16px → 15px（豁免：D-150（移动端字号档））",
+    "wrongbook.btnPrimary.fontSize：17px → 15px（豁免：D-143（删除 --fs-strong 17px 档））",
+    "word-settings.app.fontSize：16px → 15px（豁免：D-150（移动端字号档））",
+    "word-settings.card.boxShadow：rgba(15, 23, 20, 0.04) 0px 1px 2px 0px, rgba(15, 23, 20, 0.18) 0px 12px 28px -18px → rgba(15, 23, 20, 0.04) 0px 1px 2px 0px, rgba(15, 23, 20, 0.18) 0px 12px 28px -18px, rgba(255, 255, 255, 0.7) 0px 1px 0px 0px inset（豁免：D-152（卡面统一质感：所有卡片带内高光））",
+    "xunfei.app.fontSize：16px → 15px（豁免：D-150（移动端字号档））",
+    "xunfei.card.boxShadow：rgba(15, 23, 20, 0.04) 0px 1px 2px 0px, rgba(15, 23, 20, 0.18) 0px 12px 28px -18px → rgba(15, 23, 20, 0.04) 0px 1px 2px 0px, rgba(15, 23, 20, 0.18) 0px 12px 28px -18px, rgba(255, 255, 255, 0.7) 0px 1px 0px 0px inset（豁免：D-152（卡面统一质感：所有卡片带内高光））"
+  ],
+  "runtimeErrors": []
+}
