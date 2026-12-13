@@ -5,18 +5,18 @@
 家庭自用英语学习 PWA，V3 全新重构。`ket`（V1 线上 / V2 冻结）只读，不修改、不复制运行时代码。
 
 - **仓库**：私有 `sulcr1983/ket2`；`main` 跟踪 `origin/main`；当前分支 `feat/s3-foundation`
-- **当前阶段**（2026-12-09，D-092/D-094/D-097 对齐）：服务层（S3-2～S3-11）与内容管线已完成；**T-001～T-065 全部完成**（内容包/Part、四关闭环、导入备份与背词设置、PWA 壳修复、更新 UI、拼写修复、UI 打磨第一批）；已部署 https://ket2.pages.dev（deployment `b89691b8` / 0.1.4）；生产测试 **62 文件 / 261 项**（T-111～T-116 前端差距修复、真机反馈修复、统计仪表盘与更新/列表体验已完成，见 `delivery/frontend-audit-20261209/`）
+- **当前阶段**（2026-12-14，D-092/D-170/D-173 对齐）：MVP-1 背单词闭环已完成并收口（T-143：错词 3 次入本、复习中英变体、朗读配置入口、备份提醒、商店推荐）；**0.1.23 已部署生产**（deployment `3dea6897`，入口 `assets/index-DVaQqNWx.js`），生产 HTTP 冒烟 12/12、浏览器冒烟 **25/25**；`npm run check` **68 文件 / 289 项全过**，`npm run check:browser` 五档门禁全过；真机与讯飞真实录音仍未验证。
 - **总蓝图**：[BLUEPRINT.md](BLUEPRINT.md)（2026-12-07 整合 18 项拍板；长期阶段 L0–L10）
 - **MVP-1**：完整 phase1 背词 + 内容包优先/Part + 任务内增减 + 全量结果页；朗读、双拼写、zh2en 全部保留（D-059/D-070/D-071）
 - **时间盒 B**：2026-12-20 全量 MVP-1（目标，非承诺；范围较 D-059 扩大，按 D-064 功能不砍、日期可调）
-- **同步**：普通云存储、不做 E2E（D-074）；L7/S5 实现；MVP-1 先用导出/导入换机；D-009 精确合并保留
-- **近期不做**：真题、口语、阅读、自建词库、完整统计、宠物装饰/动作解锁、云同步
+- **同步**：普通云存储、不做 E2E（D-074）；用户确认手机/iPad 交替使用，**T-104 同步与备份为下一阶段首项**；MVP-1 当前用导出/导入换机；D-009 精确合并保留
+- **近期不做**：真题、口语、阅读（用户确认后置）、自建词库、宠物装饰/动作解锁；完整统计仪表盘已部分完成（D-105）
 
 ## 活跃文档（先读这 6 份 + AI 基准 + 任务清单 + 分册）
 
 1. [BLUEPRINT.md](BLUEPRINT.md) — 总蓝图、长期路线、跨模块原则
 2. [PRODUCT.md](PRODUCT.md) — 产品范围、用户旅程、MVP-1 验收口径
-3. [DECISIONS.md](DECISIONS.md) — 唯一决策入口；D-001～D-099
+3. [DECISIONS.md](DECISIONS.md) — 唯一决策入口；D-001～D-170
 4. [DESIGN.md](DESIGN.md) — 架构、ID/存储、事务、同步、词池
 5. [ENGINEERING.md](ENGINEERING.md) — 技术栈、测试、门禁、部署、Git
 6. 本 README
@@ -49,9 +49,10 @@ npm install
 npm run dev
 NODE_OPTIONS= npm run build
 npm run typecheck
-npm test                         # 生产测试 171/171
+npm test                         # 生产测试（当前 68 文件 / 289 项）
 npm run check:layout             # 目录/命名/白名单检查
-npm run check                    # typecheck + test + layout
+npm run check                    # version + layout + classes + inline + css + typecheck + test
+npm run check:browser            # 五档页面 + 大字体 + UI 不变量 + 三端结构 + 竖屏密度（需先起 dev server）
 
 # 参考模型（S2.1 基线 83/82/1；不是产品测试）
 cd tests && npm test

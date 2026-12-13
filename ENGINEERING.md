@@ -84,7 +84,7 @@ AGENTS.md            AI 编程基准（原则/硬约束/治理）
 TASKS.md             唯一执行任务清单（T-xxx）
 BLUEPRINT.md         总蓝图
 PRODUCT.md           产品/验收
-DECISIONS.md         决策入口（D-001～D-099）
+DECISIONS.md         决策入口（D-001～D-170）
 DESIGN.md            架构/数据契约
 ENGINEERING.md       本文件：工程入口
 docs/spec/           00-目录约定 / 01-背词 … 10-UI与验收 / 11-工程运行 / 12-前端UI设计 / 13-AI上下文与规则审计

@@ -29,6 +29,7 @@
     "public",
     "cloudflare",
     "scripts",
+    "design",
     "vibe_images"
   ],
   "allow": [
@@ -47,7 +48,8 @@
     "^vibe_images/.+$",
     "^public/.+$",
     "^cloudflare/README\\.md$",
-    "^scripts/.+\\.mjs$"
+    "^scripts/.+\\.mjs$",
+    "^design/.+\\.(md|json|html|css|js)$"
   ],
   "forbidden": [
     "^(\\.env(?!\\.example$)|\\.dev\\.vars)",
