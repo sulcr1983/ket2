@@ -9,6 +9,14 @@ let watching = false
 let lastCheckAt = 0
 /** 新 SW 接管后是否已经刷新过，防止 controllerchange 反复触发 reload */
 let reloading = false
+/**
+ * 页面加载时是否已被旧 SW 控制（D-173）。
+ *
+ * 首次安装时原本没有 controller；`controllerchange` 触发时 controller 已经指向新 SW，
+ * 不能再靠「controller 非空」判断。否则首次打开会被误判为更新并 reload，
+ * 打断首启词池下载。
+ */
+let hadController = false
 
 /**
  * D-162：采用 Workbox 官方 autoUpdate 的时序。
@@ -34,6 +42,12 @@ function notifyReady(): void {
  * 首次安装时 controller 为空，不算更新，避免一进来就弹“发现新版本”。
  */
 function hasPendingWorker(reg: ServiceWorkerRegistration): boolean {
+  /**
+   * D-173：首次安装时页面原本没有 controller。`register()` 之后立即调用
+   * `checkForUpdate(true)`，此时 `reg.installing` 是首次安装本身，不是新版本；
+   * 若不拦住，会被当成更新并自动 reload，打断首启词池下载。
+   */
+  if (!hadController) return false
   const controlled = navigator.serviceWorker.controller
   return Boolean(
     reg.waiting ||
@@ -50,9 +64,16 @@ function hasPendingWorker(reg: ServiceWorkerRegistration): boolean {
  */
 function watchControllerChange(): void {
   if (!('serviceWorker' in navigator)) return
+  hadController = Boolean(navigator.serviceWorker.controller)
   navigator.serviceWorker.addEventListener('controllerchange', () => {
     if (reloading) return
     if (!navigator.serviceWorker.controller) return
+    if (!hadController) {
+      // D-173：首次安装接管。页面资源本来就是网络加载的，不刷新；
+      // 刷新会打断首启词池下载/安装。
+      hadController = true
+      return
+    }
     reloading = true
     window.location.reload()
   })
@@ -64,7 +85,8 @@ function watchRegistration(reg: ServiceWorkerRegistration): void {
   reg.addEventListener('updatefound', () => {
     const sw = reg.installing
     sw?.addEventListener('statechange', () => {
-      if (sw.state === 'installed' && navigator.serviceWorker.controller) notifyReady()
+      // D-173：首次安装不算「有新版本」；只有原本已被旧 SW 控制才提示/自动更新。
+      if (sw.state === 'installed' && hadController) notifyReady()
     })
   })
   if (reg.waiting) notifyReady()
@@ -84,6 +106,19 @@ function watchRegistration(reg: ServiceWorkerRegistration): void {
  * 现在 `injectRegister: false`，由这里注册；`ready` 后**立即**检查一次。
  */
 export function registerAppShell(): void {
+  /**
+   * dev 环境不注册 Service Worker（2026-12-11 修）。
+   *
+   * 根因：`public/sw.js` 不存在——它由 `vite-plugin-pwa` 在**构建时**生成到 `dist/`。
+   * dev 下请求 `/sw.js` 会被 Vite 回退成 `index.html`，浏览器校验 MIME 得到
+   * `text/html` 而非 `application/javascript`，于是每次开页面都报：
+   *   `[pwa] register failed SecurityError: ... unsupported MIME type ('text/html')`
+   * 这条错误还会被 `check:pages` 计为「运行时错误」，让五档门禁恒红（实测 5 处 home 失败）。
+   *
+   * dev 下本来也不需要 SW：HMR 自己管缓存，SW 反而会缓存旧壳干扰开发。
+   */
+  if (!import.meta.env.PROD) return
+
   if (!('serviceWorker' in navigator)) {
     console.warn('[pwa] serviceWorker unsupported')
     return

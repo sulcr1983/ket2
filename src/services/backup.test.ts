@@ -7,7 +7,9 @@ import {
   assertBackupDocument,
   backupFileName,
   exportBackup,
+  getLastBackupAt,
   importBackup,
+  markBackupExported,
   parseBackupJson,
   serializeBackup,
   type BackupDocument,
@@ -64,6 +66,16 @@ afterEach(async () => {
 })
 
 describe('backup export/import', () => {
+  it('tracks the last successful export without putting it in the document (D-170)', async () => {
+    expect(await getLastBackupAt(db)).toBeNull()
+
+    await markBackupExported(db, 12_345)
+
+    expect(await getLastBackupAt(db)).toBe(12_345)
+    const document = await exportBackup(db, 5000)
+    expect(JSON.stringify(document)).not.toContain('lastExportAt')
+  })
+
   it('exports only the whitelist and excludes secrets/device/pool bodies', async () => {
     const document = await exportBackup(db, 5000)
 

@@ -1,0 +1,676 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>词汇表 · 三态独立设计样张</title>
+<style>
+/* ============================================================
+   词汇表 · 三态独立设计（真实尺寸，无缩放）
+   ------------------------------------------------------------
+   三态不是同一份布局改列宽，而是三套不同的信息架构：
+
+   手机 375    单列流：搜索 → 状态芯片 → 字母横滑 → 列表
+               字母条只占一行（横滑），不换行吃掉 3 行高度
+
+   平板竖屏 768 两栏：左侧 220px 固定「筛选 + 字母索引 + 概览」
+               右侧列表占满剩余宽度，表格 4 列
+
+   平板横屏 1024 三栏：rail 88 + 中间列表 + 右侧 300px 详情面板
+               点行在右侧看详情，不再弹 Sheet
+   ============================================================ */
+
+:root {
+  --bg: #f2f5f3;
+  --surface: #ffffff;
+  --line: #e2e8e4;
+  --line-strong: #d4ddd7;
+  --text: #131d19;
+  --text-muted: #4d5c55;
+  --text-subtle: #58645f;
+  --primary: #0d3b2e;
+  --primary-container: #e3efe9;
+  --on-primary: #ffffff;
+  --amber: #a66314;
+  --font: "Inter", "PingFang SC", "HarmonyOS Sans SC", "Microsoft YaHei", system-ui, sans-serif;
+}
+
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body {
+  font-family: var(--font);
+  background:
+    radial-gradient(70% 40% at 6% 0%, rgba(52, 199, 143, 0.13) 0%, transparent 60%),
+    radial-gradient(52% 36% at 98% 4%, rgba(64, 156, 255, 0.11) 0%, transparent 62%),
+    #eef2ef;
+  color: var(--text);
+  -webkit-font-smoothing: antialiased;
+  padding: 30px 28px 80px;
+}
+
+/* ---------- 审阅页 ---------- */
+.head { max-width: 1120px; margin: 0 auto 30px; }
+.head h1 { margin: 0 0 8px; font-size: 22px; font-weight: 700; letter-spacing: -0.01em; }
+.head p { margin: 0; max-width: 76ch; font-size: 14px; line-height: 1.75; color: var(--text-muted); }
+.head strong { color: var(--text); }
+.head table { margin-top: 14px; border-collapse: collapse; font-size: 13px; }
+.head table th, .head table td { text-align: left; padding: 7px 14px 7px 0; border-bottom: 1px solid var(--line); color: var(--text-muted); }
+.head table th { font-weight: 600; color: var(--text-subtle); font-size: 12px; letter-spacing: .04em; }
+.head table td:first-child { font-weight: 600; color: var(--text); white-space: nowrap; }
+
+.stage { max-width: 1120px; margin: 0 auto; display: flex; flex-direction: column; gap: 44px; }
+.block > header { display: flex; align-items: baseline; gap: 10px; margin-bottom: 10px; }
+.block > header h2 { margin: 0; font-size: 15px; font-weight: 700; }
+.block > header .dim { font-size: 12px; color: var(--text-subtle); }
+
+/* 画框：真实尺寸 */
+.frame {
+  position: relative; background: var(--bg); border-radius: 26px; overflow: hidden;
+  display: flex; box-shadow: 0 26px 60px -36px rgba(9, 22, 18, .5), 0 0 0 1px rgba(19, 29, 25, .08);
+}
+.frame--phone { width: 375px; height: 812px; }
+.frame--tablet { width: 768px; height: 1024px; }
+.frame--landscape { width: 1024px; height: 768px; flex-direction: row; }
+
+/* ---------- 通用外壳 ---------- */
+.rail { display: none; flex: 0 0 88px; flex-direction: column; align-items: center; gap: 6px; padding: 14px 0; background: rgba(255,255,255,.92); border-right: 1px solid var(--line); }
+.frame--landscape .rail { display: flex; }
+.rail__item { width: 64px; padding: 9px 0; border: 0; background: transparent; border-radius: 14px; display: flex; flex-direction: column; align-items: center; gap: 3px; font: inherit; font-size: 12px; color: var(--text-muted); cursor: pointer; }
+.rail__item.is-on { background: var(--primary-container); color: var(--primary); font-weight: 600; }
+
+.body { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; height: 100%; }
+
+/* 空态：3D 插画 + 说明 + 下一步 */
+.frame--empty { width: 375px; height: auto; }
+.empty-state {
+  display: flex; flex-direction: column; align-items: center; text-align: center;
+  gap: 8px; padding: 30px 18px 26px;
+  background: rgba(255,255,255,.7);
+  border: 1px solid rgba(255,255,255,.9);
+  border-radius: 22px;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.9), 0 18px 36px -30px rgba(13,59,46,.55);
+  -webkit-backdrop-filter: blur(16px) saturate(1.4);
+  backdrop-filter: blur(16px) saturate(1.4);
+}
+.empty-state__art {
+  width: 132px; height: 132px; object-fit: contain;
+  filter: drop-shadow(0 14px 24px rgba(13,59,46,.18));
+}
+.empty-state__title { margin: 4px 0 0; font-size: 16px; font-weight: 700; color: var(--text); }
+.empty-state__desc { margin: 0; font-size: 13px; line-height: 1.6; color: var(--text-muted); max-width: 26ch; }
+.empty-state__btn {
+  margin-top: 8px; height: 40px; padding: 0 20px; border-radius: 12px;
+  border: 1px solid rgba(255,255,255,.3); cursor: pointer;
+  background: linear-gradient(155deg, var(--primary) 0%, #2c5e4e 100%);
+  color: var(--on-primary); font: inherit; font-size: 14px; font-weight: 600;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.22), 0 10px 20px -14px rgba(13,59,46,.7);
+}
+
+/* ---------- 通用外壳：磨砂玻璃 ---------- */
+.lightbar {
+  flex: 0 0 auto; padding: 10px 20px 12px;
+  background: rgba(255, 255, 255, 0.72);
+  border-bottom: 1px solid rgba(13, 59, 46, 0.08);
+  -webkit-backdrop-filter: blur(18px) saturate(1.5);
+  backdrop-filter: blur(18px) saturate(1.5);
+}
+.iconbtn {
+  width: 44px; height: 44px; border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.8);
+  background: linear-gradient(155deg, #ffffff 0%, #eef5f1 100%);
+  color: var(--text); display: grid; place-items: center; cursor: pointer;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.9), 0 6px 14px -10px rgba(13,59,46,.4);
+}
+.iconbtn svg { width: 20px; height: 20px; }
+.topbar { display: flex; align-items: center; gap: 10px; }
+.topbar__title { display: flex; align-items: baseline; gap: 8px; font-size: 20px; font-weight: 700; letter-spacing: -0.01em; }
+.topbar__sub { font-size: 13px; font-weight: 400; color: var(--text-muted); }
+
+.tabbar {
+  flex: 0 0 auto; display: grid; grid-template-columns: repeat(3, 1fr);
+  background: rgba(255,255,255,.82);
+  border-top: 1px solid rgba(13,59,46,.08);
+  -webkit-backdrop-filter: blur(18px) saturate(1.5);
+  backdrop-filter: blur(18px) saturate(1.5);
+  padding: 6px 0 max(6px, env(safe-area-inset-bottom));
+}
+.frame--landscape .tabbar { display: none; }
+.tab { display: flex; flex-direction: column; align-items: center; gap: 2px; border: 0; background: transparent; font: inherit; font-size: 12px; color: var(--text-subtle); padding: 4px 0; cursor: pointer; }
+.tab.is-on { color: var(--primary); font-weight: 600; }
+.tab.is-on svg { filter: drop-shadow(0 2px 6px rgba(13,59,46,.28)); }
+.tab svg { width: 22px; height: 22px; }
+
+/* 搜索：磨砂 + 内高光 */
+.search {
+  display: flex; align-items: center; gap: 10px; height: 48px; padding: 0 14px;
+  background: rgba(255,255,255,.7);
+  border: 1px solid rgba(255,255,255,.85);
+  border-radius: 16px; color: var(--text-subtle);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.9), 0 8px 20px -18px rgba(13,59,46,.5);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+}
+.search svg { width: 20px; height: 20px; flex: 0 0 auto; color: var(--primary); opacity: .7; }
+.search input { flex: 1; border: 0; outline: 0; background: transparent; font: inherit; font-size: 15px; color: var(--text); min-width: 0; }
+.search input::placeholder { color: var(--text-subtle); }
+
+/* 状态芯片：磨砂；选中走墨玉渐变 */
+.chips { display: flex; gap: 8px; }
+.chip {
+  border-radius: 999px; border: 1px solid rgba(255,255,255,.85);
+  background: rgba(255,255,255,.72);
+  font: inherit; font-size: 13px; font-weight: 600; color: var(--text-muted); cursor: pointer; white-space: nowrap;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.9), 0 6px 14px -14px rgba(13,59,46,.5);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+}
+.chip.is-on {
+  background: linear-gradient(155deg, var(--primary) 0%, #2c5e4e 100%);
+  border-color: rgba(255,255,255,.3); color: var(--on-primary);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.22), 0 10px 20px -14px rgba(13,59,46,.7);
+}
+.chip b { font-weight: 700; opacity: .75; margin-left: 4px; }
+
+/* 表格：卡片磨砂，表头渐变，行 hover 薄荷 */
+.vtable { width: 100%; border-collapse: collapse; table-layout: fixed; }
+.vtable th {
+  text-align: left; font-size: 12px; font-weight: 700; color: var(--primary);
+  letter-spacing: .04em; padding: 10px 12px; white-space: nowrap;
+  background: linear-gradient(180deg, rgba(227,239,233,.9) 0%, rgba(227,239,233,.55) 100%);
+  border-bottom: 1px solid rgba(13,59,46,.1);
+}
+.vtable td {
+  padding: 9px 12px; vertical-align: middle; color: var(--text-muted); height: 52px;
+  border-bottom: 1px solid rgba(13,59,46,.06);
+}
+.vtable tbody tr { cursor: pointer; transition: background 140ms ease; }
+.vtable tbody tr:last-child td { border-bottom: 0; }
+.vtable tbody tr:hover { background: rgba(227,239,233,.4); }
+.vtable tbody tr.is-on { background: rgba(227,239,233,.72); box-shadow: inset 3px 0 0 var(--primary); }
+
+.word { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.word b { font-size: 16px; font-weight: 700; color: var(--text); line-height: 1.3; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.word .ph { font-size: 12px; color: var(--text-subtle); line-height: 1.3; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-variant-numeric: tabular-nums; }
+.zh { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; line-height: 1.45; font-size: 14px; }
+
+/* 状态徽标：彩色柔和 + 圆点 */
+.badge {
+  display: inline-flex; align-items: center; gap: 5px; padding: 3px 10px;
+  border-radius: 999px; font-size: 12px; font-weight: 600; white-space: nowrap;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.8);
+}
+.badge::before { content: ""; width: 6px; height: 6px; border-radius: 999px; background: currentColor; opacity: .9; }
+.badge--new { color: #5b6b64; background: linear-gradient(150deg, #f3f6f4, #e6ece8); }
+.badge--learning { color: #1e4e79; background: linear-gradient(150deg, #eaf4fe, #d7e8fb); }
+.badge--mastered { color: #0d3b2e; background: linear-gradient(150deg, #e9f8f0, #d2f0e2); }
+
+/* 收藏：圆形磨砂按钮 */
+.fav {
+  width: 34px; height: 34px; border-radius: 999px; border: 1px solid rgba(255,255,255,.9);
+  background: linear-gradient(155deg, #fffdf8, #fdf3e2); color: var(--amber);
+  display: grid; place-items: center; cursor: pointer;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.9), 0 6px 14px -12px rgba(166,99,20,.6);
+  transition: transform 140ms cubic-bezier(.34,1.56,.64,1);
+}
+.fav:active { transform: scale(.92); }
+.fav svg { width: 17px; height: 17px; }
+.fav.is-off { background: rgba(255,255,255,.6); color: #b6c0ba; box-shadow: none; }
+
+/* 墨玉概览卡：用项目 3D 插画 words@2x 做背景（深绿底 + Lumi + 发光卡片堆，
+   左侧留空正好放文字），还原原设计「hero 整图 + 深色卡」的语言。 */
+.hero-card {
+  position: relative; overflow: hidden; border-radius: 22px; padding: 16px 18px;
+  color: var(--on-primary);
+  isolation: isolate;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.24), 0 20px 38px -26px rgba(8,41,31,.8);
+}
+/* 插画层：右侧对齐，让 Lumi 与卡片堆露出，文字区保持深底可读 */
+.hero-card__art {
+  position: absolute; inset: 0; z-index: -2;
+  background: url("../../../public/assets/generated/words@2x.webp") right center / cover no-repeat;
+}
+/* 遮罩层：左深右浅，保证白字对比度，同时不压掉插画 */
+.hero-card__scrim {
+  position: absolute; inset: 0; z-index: -1;
+  background:
+    linear-gradient(100deg, rgba(8,41,31,.94) 0%, rgba(8,41,31,.82) 38%, rgba(8,41,31,.34) 68%, rgba(8,41,31,.08) 100%),
+    radial-gradient(120% 90% at 96% 0%, rgba(167,227,198,.24) 0%, rgba(167,227,198,0) 62%);
+}
+.hero-card__row { position: relative; display: flex; align-items: center; gap: 14px; }
+.hero-card__label { font-size: 12px; font-weight: 600; letter-spacing: .06em; opacity: .78; text-transform: uppercase; }
+.hero-card__num { display: flex; align-items: baseline; gap: 6px; margin-top: 3px; }
+.hero-card__num b { font-size: 32px; font-weight: 700; line-height: 1; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
+.hero-card__num span { font-size: 13px; opacity: .84; }
+.hero-card__meta { position: relative; display: flex; gap: 14px; margin-top: 12px; font-size: 12px; opacity: .9; }
+.hero-card__meta b { font-weight: 700; font-size: 15px; font-variant-numeric: tabular-nums; }
+.hero-card__ring {
+  margin-left: auto; flex: 0 0 auto; width: 62px; height: 62px; border-radius: 50%;
+  display: grid; place-items: center;
+  background: conic-gradient(rgba(255,255,255,.96) calc(var(--p) * 1%), rgba(255,255,255,.22) 0);
+  box-shadow: 0 0 0 1px rgba(255,255,255,.18), 0 8px 20px -10px rgba(0,0,0,.6);
+}
+.hero-card__ring i {
+  width: 46px; height: 46px; border-radius: 50%; background: #124336;
+  display: grid; place-items: center; font-style: normal; font-size: 13px; font-weight: 700;
+}
+
+/* 掌握度分布条：用可视图表达三段占比，比纯数字更快读懂 */
+.hero-card__bar { position: relative; display: flex; gap: 3px; margin-top: 12px; height: 7px; border-radius: 999px; overflow: hidden; background: rgba(255,255,255,.16); }
+.hero-card__bar i { height: 100%; border-radius: 999px; }
+.hero-card__bar .b-mastered { background: linear-gradient(90deg, #8ee9bd 0%, #d9f7e8 100%); }
+.hero-card__bar .b-learning { background: linear-gradient(90deg, #7fc4ff 0%, #b8dcff 100%); }
+.hero-card__bar .b-new { background: rgba(255,255,255,.34); }
+
+
+.f-phone .content { flex: 1 1 auto; min-height: 0; overflow-y: auto; padding: 14px 16px 18px; display: flex; flex-direction: column; gap: 12px; }
+/* .content 是 flex column，子项默认会被压缩：字母条被压成 15px（需 37px）。
+   所有固定高度子项必须 flex: 0 0 auto。 */
+.f-phone .content > * { flex: 0 0 auto; }
+
+/* 手机字母条：一行横滑，不换行。
+   注意：固定 width:38px 会把「全部」压成竖排两字，必须 min-width + 横向 padding。 */
+.f-phone .alpha { display: flex; gap: 6px; overflow-x: auto; overflow-y: hidden; padding-bottom: 2px; scrollbar-width: none; }
+.f-phone .alpha::-webkit-scrollbar { display: none; }
+.f-phone .alpha button {
+  flex: 0 0 auto; min-width: 38px; height: 34px; padding: 0 10px; border-radius: 10px;
+  border: 1px solid rgba(255,255,255,.85); background: rgba(255,255,255,.72);
+  font: inherit; font-size: 13px; font-weight: 600; color: var(--text-muted); cursor: pointer;
+  white-space: nowrap;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.9);
+}
+.f-phone .alpha button.is-on {
+  background: linear-gradient(155deg, var(--primary) 0%, #2c5e4e 100%);
+  border-color: rgba(255,255,255,.3); color: var(--on-primary);
+}
+
+.f-phone .list {
+  background: rgba(255,255,255,.78);
+  border: 1px solid rgba(255,255,255,.9);
+  border-radius: 20px; overflow: hidden;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.9), 0 16px 34px -28px rgba(13,59,46,.55);
+  -webkit-backdrop-filter: blur(16px) saturate(1.4);
+  backdrop-filter: blur(16px) saturate(1.4);
+}
+.f-phone .row {
+  display: grid; grid-template-columns: minmax(0,1fr) auto; gap: 10px;
+  padding: 8px 14px; border-bottom: 1px solid rgba(13,59,46,.06);
+  align-items: center; cursor: pointer; transition: background 140ms ease;
+}
+.f-phone .row:hover { background: rgba(227,239,233,.45); }
+.f-phone .row:last-child { border-bottom: 0; }
+/* 手机行：词名与音标并排一行，释义第二行 —— 三行叠放会让行高到 93px */
+.f-phone .row .word { flex-direction: row; align-items: baseline; gap: 6px; }
+.f-phone .row .word b { font-size: 15px; }
+.f-phone .row .word .ph { font-size: 11px; }
+.f-phone .row__zh { font-size: 13px; color: var(--text-muted); line-height: 1.35; margin-top: 2px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.f-phone .row__side { display: flex; flex-direction: column; align-items: flex-end; gap: 4px; }
+
+/* ============================================================
+   二、平板竖屏 768：左栏 220 + 右列表
+   ============================================================ */
+/* 注意：.body 与 .f-tablet 是同一个元素上的两个类，
+   必须用复合选择器 .body.f-tablet；写成 .f-tablet .body 是后代选择器，匹配不到自身。
+   外层保持 column（tabbar 在底部），内层 .body__row 才是 side + main 的横排。 */
+.body.f-tablet { flex-direction: column; }
+.f-tablet .body__row { flex: 1 1 auto; min-height: 0; display: flex; flex-direction: row; }
+.f-tablet .side { flex: 0 0 220px; border-right: 1px solid var(--line); background: rgba(255,255,255,.6); padding: 16px 14px; display: flex; flex-direction: column; gap: 18px; overflow-y: auto; }
+.f-tablet .main { flex: 1 1 auto; min-width: 0; overflow-y: auto; padding: 16px 20px 20px; display: flex; flex-direction: column; gap: 14px; }
+
+.side__label { font-size: 12px; font-weight: 700; letter-spacing: .06em; color: var(--text-subtle); text-transform: uppercase; margin: 0 0 8px; }
+.side__chips { display: flex; flex-direction: column; gap: 6px; }
+.side__chips .chip { display: flex; align-items: center; justify-content: space-between; width: 100%; padding: 9px 12px; border-radius: 11px; font-size: 13px; }
+/* 竖屏字母条：20 个字母用 5 列 → 4 行整除，不出现孤字；「全部」单独占整行 */
+.side__alpha { display: grid; grid-template-columns: repeat(5, minmax(0,1fr)); gap: 5px; }
+.side__alpha button { height: 32px; border-radius: 8px; border: 1px solid rgba(255,255,255,.85); background: rgba(255,255,255,.72); font: inherit; font-size: 12px; font-weight: 600; color: var(--text-muted); cursor: pointer; padding: 0; white-space: nowrap; }
+.side__alpha button:first-child { grid-column: 1 / -1; }
+.side__alpha button.is-on { background: linear-gradient(155deg, var(--primary) 0%, #2c5e4e 100%); border-color: rgba(255,255,255,.3); color: var(--on-primary); }
+.side__stats { border-top: 1px solid var(--line); padding-top: 14px; display: flex; flex-direction: column; gap: 8px; }
+.side__stat { display: flex; align-items: baseline; justify-content: space-between; font-size: 13px; color: var(--text-muted); }
+.side__stat b { font-size: 18px; font-weight: 700; color: var(--text); font-variant-numeric: tabular-nums; }
+
+/* 竖屏：单词列 30%，长单词不截断 */
+.f-tablet .vtable col.c-w { width: 30%; }
+.f-tablet .vtable col.c-zh { width: 48%; }
+.f-tablet .vtable col.c-st { width: 14%; }
+.f-tablet .vtable col.c-fa { width: 8%; }
+.f-tablet .vtable .word b { font-size: 15px; }
+
+/* ============================================================
+   三、平板横屏 1024：rail + 列表 + 右详情
+   ============================================================ */
+.body.f-landscape { flex-direction: row; }
+.f-landscape .main { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; height: 100%; }
+.f-landscape .main__head { flex: 0 0 auto; padding: 14px 20px 12px; border-bottom: 1px solid var(--line); display: flex; align-items: center; gap: 12px; background: rgba(255,255,255,.7); }
+.f-landscape .main__head .search { flex: 1 1 auto; }
+.f-landscape .main__body { flex: 1 1 auto; min-height: 0; overflow-y: auto; padding: 14px 20px 18px; display: flex; flex-direction: column; gap: 12px; }
+/* 横屏字母条：21 等分时每列仅 ~28px，「全部」两字会被压成竖排。
+   改为「全部」取自然宽度 + 20 个字母等分（20 整除，无孤字）。 */
+.f-landscape .alpha { display: grid; grid-template-columns: auto repeat(20, minmax(0,1fr)); gap: 5px; }
+.f-landscape .alpha button { height: 30px; border-radius: 8px; border: 1px solid rgba(255,255,255,.85); background: rgba(255,255,255,.72); font: inherit; font-size: 12px; font-weight: 600; color: var(--text-muted); cursor: pointer; padding: 0 9px; white-space: nowrap; }
+.f-landscape .alpha button.is-on { background: linear-gradient(155deg, var(--primary) 0%, #2c5e4e 100%); border-color: rgba(255,255,255,.3); color: var(--on-primary); }
+
+.f-landscape .detail { flex: 0 0 300px; border-left: 1px solid var(--line); background: rgba(255,255,255,.72); padding: 18px 18px 20px; display: flex; flex-direction: column; gap: 16px; overflow-y: auto; }
+.detail__eyebrow { font-size: 12px; font-weight: 700; letter-spacing: .06em; color: var(--text-subtle); text-transform: uppercase; margin: 0; }
+.detail__word { font-size: 30px; font-weight: 700; line-height: 1.15; margin: 0; letter-spacing: -0.01em; }
+.detail__ph { font-size: 14px; color: var(--text-subtle); margin: 2px 0 0; }
+.detail__zh { font-size: 15px; color: var(--text); margin: 10px 0 0; line-height: 1.5; }
+.detail__meta { display: flex; flex-direction: column; gap: 8px; border-top: 1px solid var(--line); padding-top: 14px; font-size: 13px; color: var(--text-muted); }
+.detail__meta div { display: flex; justify-content: space-between; gap: 10px; }
+.detail__meta b { color: var(--text); font-weight: 600; }
+.detail__actions { display: flex; flex-direction: column; gap: 8px; margin-top: auto; }
+.detail__actions button { height: 42px; border-radius: 12px; border: 1px solid var(--line-strong); background: var(--surface); font: inherit; font-size: 14px; font-weight: 600; color: var(--text); cursor: pointer; }
+.detail__actions button.primary { background: var(--primary); border-color: var(--primary); color: var(--on-primary); }
+
+.f-landscape .vtable col.c-w { width: 26%; }
+.f-landscape .vtable col.c-zh { width: 54%; }
+.f-landscape .vtable col.c-st { width: 13%; }
+.f-landscape .vtable col.c-fa { width: 7%; }
+
+/* ---------- 说明 ---------- */
+.notes { max-width: 1120px; margin: 42px auto 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; }
+.note { background: rgba(255,255,255,.86); border: 1px solid var(--line); border-radius: 18px; padding: 16px 18px; }
+.note h3 { margin: 0 0 8px; font-size: 14px; font-weight: 700; }
+.note ul { margin: 0; padding-left: 18px; font-size: 13px; line-height: 1.8; color: var(--text-muted); }
+.note code { font-size: 12px; background: #eef2f0; padding: 1px 5px; border-radius: 5px; }
+</style>
+</head>
+<body>
+
+<header class="head">
+  <h1>词汇表 · 三态独立设计</h1>
+  <p>三态<strong>不是同一份布局改列宽</strong>，而是三套信息架构。真实尺寸纵向排列，无 <code>transform:scale()</code>。</p>
+  <table>
+    <tr><th>形态</th><th>骨架</th><th>筛选位置</th><th>详情呈现</th></tr>
+    <tr><td>手机 375</td><td>单列流</td><td>顶部芯片 + 字母横滑一行</td><td>底部 Sheet</td></tr>
+    <tr><td>平板竖屏 768</td><td>左栏 220 + 右列表</td><td>左栏常态可见，不占列表高度</td><td>底部 Sheet</td></tr>
+    <tr><td>平板横屏 1024</td><td>rail + 列表 + 右详情 300</td><td>列表顶部字母条一行</td><td>右侧常驻面板</td></tr>
+  </table>
+</header>
+
+<main class="stage">
+  <section class="block">
+    <header><h2>手机 375 × 812</h2><span class="dim">单列流 · 字母横滑一行 · 详情走 Sheet</span></header>
+    <div class="frame frame--phone"></div>
+  </section>
+  <section class="block">
+    <header><h2>平板竖屏 768 × 1024</h2><span class="dim">左栏 220 放筛选与索引 · 右列表 4 列</span></header>
+    <div class="frame frame--tablet"></div>
+  </section>
+  <section class="block">
+    <header><h2>平板横屏 1024 × 768</h2><span class="dim">rail 88 + 列表 + 右详情 300 · 点行右侧看详情</span></header>
+    <div class="frame frame--landscape"></div>
+  </section>
+
+  <section class="block">
+    <header><h2>空态 · 3D 插画</h2><span class="dim">搜索结果为空 / 词库未装，用项目自带 3D 空书架</span></header>
+    <div class="frame frame--empty">
+      <div class="body f-phone">
+        <div class="lightbar"><div class="topbar">
+          <button class="iconbtn" aria-label="返回"><svg viewBox="0 0 256 256" fill="none" stroke="currentColor" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"><path d="M160 48 80 128l80 80"/></svg></button>
+          <div class="topbar__title">词汇表 <span class="topbar__sub">0 词 · 已掌握 0</span></div>
+        </div></div>
+        <div class="content" style="padding-bottom:28px">
+          <label class="search"><svg viewBox="0 0 256 256" fill="none" stroke="currentColor" stroke-width="18" stroke-linecap="round"><circle cx="112" cy="112" r="72"/><path d="m168 168 48 48"/></svg><input placeholder="搜索单词或释义" aria-label="搜索单词或释义"></label>
+          <div class="empty-state">
+            <img class="empty-state__art" src="../../../public/assets/generated/emptyshelf-96@2x.webp" alt="" width="132" height="132" />
+            <p class="empty-state__title">没有匹配的单词</p>
+            <p class="empty-state__desc">换个关键词，或清空筛选看看全部 82 个词。</p>
+            <button class="empty-state__btn">清空筛选</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<section class="notes">
+  <article class="note">
+    <h3>上一版错在哪</h3>
+    <ul>
+      <li>用 <code>transform:scale()</code> 并排三态 → 平板/横屏被缩小 40%，字小行矮是假象</li>
+      <li>三态只改列宽百分比，骨架完全一样 → 不叫单独设计</li>
+      <li>字母条 flex-wrap 在宽屏排成 <code>[20,1]</code>，最后一行只剩一个 W</li>
+    </ul>
+  </article>
+  <article class="note">
+    <h3>这一版怎么分</h3>
+    <ul>
+      <li>手机：字母条横滑一行，省下 2 行高度给列表</li>
+      <li>竖屏：筛选左置，列表拿满宽度，长释义不挤</li>
+      <li>横屏：详情右置常驻，点行即看，不打断浏览</li>
+    </ul>
+  </article>
+  <article class="note">
+    <h3>落地对应</h3>
+    <ul>
+      <li>三态用容器查询切换骨架，不是三份页面</li>
+      <li>表格仍是 <code>UTable</code>，列定义共用</li>
+      <li>右详情面板复用词条数据，不新增接口</li>
+      <li>规范见 spec14 §3.6，决策 D-142</li>
+    </ul>
+  </article>
+</section>
+
+<script>
+const WORDS = [
+  ['another', "ə'nʌðə", 'adj. 另一个', 'new'],
+  ['appointment', "ə'pɒintmənt", 'n. 预约', 'new'],
+  ['available', "ə'veiləbl", 'adj. 有空的；可用的', 'learning'],
+  ['best', 'best', 'adj. 最好的', 'mastered'],
+  ['book', 'buk', 'v. 预订', 'learning'],
+  ['borrow', "'bɒrəu", 'v. 借入', 'new'],
+  ['brilliantly', "'brijəntli", 'adv. 出色地', 'mastered'],
+  ['bring', 'briŋ', 'v. 带来', 'learning'],
+  ['carefully', "'kɛəfuli", 'adv. 仔细地', 'new'],
+  ['change', 'tʃeindʒ', 'v. 改变', 'mastered'],
+  ['choose', 'tʃu:z', 'v. 选择', 'learning'],
+  ['competition', ".kɒmpi'tiʃən", 'n. 比赛', 'new'],
+  ['complete', "kəm'pli:t", 'v. 完成；完整的', 'learning'],
+  ['concert', "'kɒnsət", 'n. 音乐会', 'mastered'],
+  ['correctly', "kə'rektli", 'adv. 正确地', 'new'],
+  ['daily', "'deili", 'adj. 每天的', 'mastered'],
+  ['dangerous', "'deindʒərəs", 'adj. 危险的', 'learning'],
+];
+const LABEL = { new: '未掌握', learning: '学习中', mastered: '已掌握' };
+const LETTERS = ['全部','A','B','C','D','E','F','G','H','I','L','M','N','O','P','R','S','T','U','V','W'];
+
+const I = {
+  back: '<svg viewBox="0 0 256 256" fill="none" stroke="currentColor" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"><path d="M160 48 80 128l80 80"/></svg>',
+  search: '<svg viewBox="0 0 256 256" fill="none" stroke="currentColor" stroke-width="18" stroke-linecap="round"><circle cx="112" cy="112" r="72"/><path d="m168 168 48 48"/></svg>',
+  star: '<svg viewBox="0 0 256 256" fill="currentColor"><path d="m128 24 30 66 72 8-54 50 15 71-63-36-63 36 15-71-54-50 72-8Z"/></svg>',
+  starOff: '<svg viewBox="0 0 256 256" fill="none" stroke="currentColor" stroke-width="16" stroke-linejoin="round"><path d="m128 24 30 66 72 8-54 50 15 71-63-36-63 36 15-71-54-50 72-8Z"/></svg>',
+  sort: '<svg viewBox="0 0 256 256" fill="none" stroke="currentColor" stroke-width="16" stroke-linecap="round"><path d="M48 96h160M64 152h128M96 208h64"/></svg>',
+  home: '<svg viewBox="0 0 256 256" fill="none" stroke="currentColor" stroke-width="16" stroke-linejoin="round"><path d="m32 120 96-88 96 88v104a8 8 0 0 1-8 8H40a8 8 0 0 1-8-8Z"/></svg>',
+  books: '<svg viewBox="0 0 256 256" fill="none" stroke="currentColor" stroke-width="16" stroke-linejoin="round"><path d="M48 32h144a8 8 0 0 1 8 8v176H56a8 8 0 0 1-8-8Z"/><path d="M80 96h80M80 136h80"/></svg>',
+  chart: '<svg viewBox="0 0 256 256" fill="none" stroke="currentColor" stroke-width="16" stroke-linecap="round"><path d="M40 216h176M72 176V96M128 176V56M184 176v-56"/></svg>',
+};
+
+const rail = `<nav class="rail" aria-label="主导航">
+  <button class="rail__item">${I.home}<span>首页</span></button>
+  <button class="rail__item is-on">${I.books}<span>背单词</span></button>
+  <button class="rail__item">${I.chart}<span>统计</span></button>
+</nav>`;
+const tabbar = `<nav class="tabbar" aria-label="主导航">
+  <button class="tab">${I.home}<span>首页</span></button>
+  <button class="tab is-on">${I.books}<span>背单词</span></button>
+  <button class="tab">${I.chart}<span>统计</span></button>
+</nav>`;
+const lightbar = `<div class="lightbar"><div class="topbar">
+  <button class="iconbtn" aria-label="返回">${I.back}</button>
+  <div class="topbar__title">词汇表 <span class="topbar__sub">82 词 · 已掌握 24</span></div>
+</div></div>`;
+
+const alphaH = (n) => LETTERS.slice(0, n).map((l, i) => `<button class="${i===0?'is-on':''}">${l}</button>`).join('');
+
+/* ---------- 手机 ---------- */
+function phone() {
+  return `<div class="body f-phone">
+    ${lightbar}
+    <div class="content">
+      <div class="hero-card">
+        <div class="hero-card__art"></div>
+        <div class="hero-card__scrim"></div>
+        <div class="hero-card__row">
+          <div>
+            <p class="hero-card__label">当前词库</p>
+            <div class="hero-card__num"><b>82</b><span>词 · 27 Part</span></div>
+          </div>
+          <div class="hero-card__ring" style="--p:29"><i>29%</i></div>
+        </div>
+        <div class="hero-card__bar" aria-hidden="true">
+          <i class="b-mastered" style="width:29%"></i>
+          <i class="b-learning" style="width:21%"></i>
+          <i class="b-new" style="width:50%"></i>
+        </div>
+        <div class="hero-card__meta">
+          <span>已掌握 <b>24</b></span>
+          <span>学习中 <b>17</b></span>
+          <span>未掌握 <b>41</b></span>
+        </div>
+      </div>
+      <label class="search">${I.search}<input placeholder="搜索单词或释义" aria-label="搜索单词或释义"></label>
+      <div class="chips">
+        <button class="chip is-on">全部<b>82</b></button>
+        <button class="chip">未掌握<b>41</b></button>
+        <button class="chip">学习中<b>17</b></button>
+        <button class="chip">已掌握<b>24</b></button>
+      </div>
+      <div class="alpha" aria-label="按首字母筛选">${alphaH(21)}</div>
+      <div class="list">
+        ${WORDS.map(([w,ph,zh,st]) => `<div class="row">
+          <div><span class="word"><b>${w}</b><span class="ph">${ph}</span></span><div class="row__zh">${zh}</div></div>
+          <div class="row__side"><span class="badge badge--${st}">${LABEL[st]}</span></div>
+        </div>`).join('')}
+      </div>
+    </div>
+    ${tabbar}
+  </div>`;
+}
+
+/* ---------- 平板竖屏 ---------- */
+function tablet() {
+  return `<div class="body f-tablet">
+    <div class="body__row">
+    <aside class="side">
+      <div class="hero-card" style="padding:14px">
+        <div class="hero-card__art"></div>
+        <div class="hero-card__scrim"></div>
+        <p class="hero-card__label">当前词库</p>
+        <div class="hero-card__num"><b>82</b><span>词</span></div>
+        <div class="hero-card__bar" aria-hidden="true">
+          <i class="b-mastered" style="width:29%"></i>
+          <i class="b-learning" style="width:21%"></i>
+          <i class="b-new" style="width:50%"></i>
+        </div>
+        <div class="hero-card__meta" style="margin-top:10px">
+          <span>已掌握 <b>24</b></span>
+        </div>
+      </div>
+      <div>
+        <p class="side__label">掌握度</p>
+        <div class="side__chips">
+          <button class="chip is-on">全部 <b>82</b></button>
+          <button class="chip">未掌握 <b>41</b></button>
+          <button class="chip">学习中 <b>17</b></button>
+          <button class="chip">已掌握 <b>24</b></button>
+        </div>
+      </div>
+      <div>
+        <p class="side__label">首字母</p>
+        <div class="side__alpha">${alphaH(21)}</div>
+      </div>
+      <div class="side__stats">
+        <p class="side__label">本月</p>
+        <div class="side__stat"><span>新增词</span><b>126</b></div>
+        <div class="side__stat"><span>复习词</span><b>248</b></div>
+        <div class="side__stat"><span>掌握率</span><b>29%</b></div>
+      </div>
+    </aside>
+    <div class="main">
+      ${lightbar}
+      <label class="search">${I.search}<input placeholder="搜索单词或释义" aria-label="搜索单词或释义"></label>
+      <div class="table-card" style="background:var(--surface);border:1px solid var(--line);border-radius:18px;overflow:hidden">
+        <table class="vtable">
+          <colgroup><col class="c-w"><col class="c-zh"><col class="c-st"><col class="c-fa"></colgroup>
+          <thead><tr><th>单词</th><th>释义</th><th>状态</th><th></th></tr></thead>
+          <tbody>${WORDS.map(([w,ph,zh,st]) => `<tr>
+            <td><span class="word"><b>${w}</b><span class="ph">${ph}</span></span></td>
+            <td><span class="zh">${zh}</span></td>
+            <td><span class="badge badge--${st}">${LABEL[st]}</span></td>
+            <td><button class="fav ${st==='new'?'is-off':''}" aria-label="收藏 ${w}">${st==='new'?I.starOff:I.star}</button></td>
+          </tr>`).join('')}</tbody>
+        </table>
+      </div>
+    </div>
+    </div>
+    ${tabbar}
+  </div>`;
+}
+
+/* ---------- 平板横屏 ---------- */
+function landscape() {
+  const first = WORDS[2];
+  return `${rail}
+  <div class="body f-landscape">
+    <div class="main">
+      <div class="main__head">
+        ${lightbar}
+        <label class="search">${I.search}<input placeholder="搜索单词或释义" aria-label="搜索单词或释义"></label>
+      </div>
+      <div class="main__body">
+        <div class="alpha" aria-label="按首字母筛选">${alphaH(21)}</div>
+        <table class="vtable">
+          <colgroup><col class="c-w"><col class="c-zh"><col class="c-st"><col class="c-fa"></colgroup>
+          <thead><tr><th>单词</th><th>释义</th><th>状态</th><th></th></tr></thead>
+          <tbody>${WORDS.map(([w,ph,zh,st],i) => `<tr class="${i===2?'is-on':''}">
+            <td><span class="word"><b>${w}</b><span class="ph">${ph}</span></span></td>
+            <td><span class="zh">${zh}</span></td>
+            <td><span class="badge badge--${st}">${LABEL[st]}</span></td>
+            <td><button class="fav ${st==='new'?'is-off':''}" aria-label="收藏 ${w}">${st==='new'?I.starOff:I.star}</button></td>
+          </tr>`).join('')}</tbody>
+        </table>
+      </div>
+    </div>
+    <aside class="detail">
+      <div class="hero-card" style="padding:14px">
+        <div class="hero-card__art"></div>
+        <div class="hero-card__scrim"></div>
+        <p class="hero-card__label">当前词库</p>
+        <div class="hero-card__num"><b>82</b><span>词 · 27 Part</span></div>
+        <div class="hero-card__bar" aria-hidden="true">
+          <i class="b-mastered" style="width:29%"></i>
+          <i class="b-learning" style="width:21%"></i>
+          <i class="b-new" style="width:50%"></i>
+        </div>
+        <div class="hero-card__meta" style="margin-top:10px">
+          <span>已掌握 <b>24</b></span>
+          <span>学习中 <b>17</b></span>
+        </div>
+      </div>
+      <div>
+        <p class="detail__eyebrow">词条详情</p>
+        <p class="detail__word">${first[0]}</p>
+        <p class="detail__ph">${first[1]}</p>
+        <p class="detail__zh">${first[2]}</p>
+      </div>
+      <div class="detail__meta">
+        <div><span>掌握状态</span><b>${LABEL[first[3]]}</b></div>
+        <div><span>复习次数</span><b>6 次</b></div>
+        <div><span>错题记录</span><b>1 次</b></div>
+        <div><span>下次复习</span><b>12-14</b></div>
+      </div>
+      <div class="detail__actions">
+        <button class="primary">开始复习这个词</button>
+        <button>收藏</button>
+        <button>加入错题本</button>
+      </div>
+    </aside>
+  </div>`;
+}
+
+document.querySelector('.frame--phone').innerHTML = phone();
+document.querySelector('.frame--tablet').innerHTML = tablet();
+document.querySelector('.frame--landscape').innerHTML = landscape();
+</script>
+</body>
+</html>

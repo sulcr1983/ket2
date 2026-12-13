@@ -20,6 +20,8 @@ const TABS: Tab[] = [
   { name: 'home', label: '首页', icon: 'i-ph-house', iconOn: 'i-ph-house-fill' },
   { name: 'words', label: '背单词', icon: 'i-ph-books', iconOn: 'i-ph-books-fill' },
   { name: 'stats', label: '统计', icon: 'i-ph-chart-bar', iconOn: 'i-ph-chart-bar-fill' },
+  // 2026-12-11 修复：「我的」缺 tab 导致该页无任何全局导航、返回失效即死锁。
+  { name: 'me', label: '我的', icon: 'i-ph-user', iconOn: 'i-ph-user-fill' },
 ]
 
 /** 这些子页面归属「背单词」tab 高亮 */
@@ -37,11 +39,16 @@ const WORDS_SUBPAGES = new Set([
   'wrongbook',
 ])
 
+/** 归属「我的」tab 高亮 */
+const ME_SUBPAGES = new Set(['xunfei'])
+
 const route = useRoute()
 const router = useRouter()
 const current = computed(() => {
   const name = String(route.name ?? '')
-  return WORDS_SUBPAGES.has(name) ? 'words' : name
+  if (WORDS_SUBPAGES.has(name)) return 'words'
+  if (ME_SUBPAGES.has(name)) return 'me'
+  return name
 })
 </script>
 

@@ -1,0 +1,421 @@
+{
+  "$schema": "design/ui-exemptions.json · check-ui 豁免登记（D-122 决策 5）",
+  "usage": [
+    "本文件是 check-ui 唯一的豁免来源；脚本禁止行内硬编码豁免。",
+    "每条豁免必须写 page / probe / property / reason / decision 五项，缺一即视为无效（脚本会报错退出）。",
+    "豁免不是「让它变绿」的手段：只登记有决策依据的有意差异；真实缺陷必须修生产代码。",
+    "登记后 check-ui 仍会把该项列在 exempted 里，供人工复核。"
+  ],
+  "exemptions": [
+    {
+      "page": "home",
+      "probe": "hero",
+      "property": "minHeight",
+      "expected": "128px",
+      "actual": "196px",
+      "reason": "用户拍板保留 196px（D-122 决策 4）。原型 .hero--home 的 min-height 在 CSS 有 5 处声明，级联后手机档实测 128px（jade-v3.css:3375 的 @container app (max-width: 699px) 最后生效）；生产取 196px 以保证整图主体完整，且不落进 spec 14 §2.9 禁止的 96–150px 区间。",
+      "decision": "D-122 决策 4",
+      "verified": "2026-12-10 实跑 check-ui 确认；视觉影响未单独验证（见 signoff.md 未验证项）"
+    },
+    {
+      "page": "home",
+      "probe": "hero",
+      "property": "paddingBottom",
+      "expected": "8px",
+      "actual": "24px",
+      "reason": "与 minHeight 同属 D-122 决策 4 的有意差异。原型级联后手机档为 8px（jade-v3.css:2764 的 var(--space-2) 最后生效），生产沿用 jade-v3.css:2116 的 var(--space-6)=24px 以配合 196px 高度；与 196px 是一组取舍，不单独回退。",
+      "decision": "D-122 决策 4",
+      "verified": "2026-12-10 实跑 check-ui 确认；未单独验证 8px 下首页是否仍满足「一屏放完」"
+    },
+    {
+      "page": "words",
+      "probe": "btnPrimary",
+      "property": "fontSize",
+      "expected": "17px",
+      "actual": "16px",
+      "reason": "D-143 删除了 --fs-strong(17px) 档：它与正文 16px 仅差 1.06，实测无法分辨，正是「主次不分」的根源。原型基线的 .btn 用 17px，迁移口径把按钮字号定为 --fs-body(16px)，层次改由字重 700 承担。这是有意降档，不是漏改。",
+      "decision": "D-143（删除 --fs-strong 17px 档）",
+      "verified": "2026-12-11 实跑 check-ui 确认；check-font-lg 85 组合全通过（大字体档按钮 19px 未受影响）"
+    },
+    {
+      "page": "pack",
+      "probe": "btnPrimary",
+      "property": "fontSize",
+      "expected": "17px",
+      "actual": "16px",
+      "reason": "同 words.btnPrimary：--fs-strong(17px) 已按 D-143 删除，.btn 统一用 --fs-body(16px)，层次由字重承担。",
+      "decision": "D-143（删除 --fs-strong 17px 档）",
+      "verified": "2026-12-11 实跑 check-ui 确认；check-font-lg 85 组合全通过"
+    },
+    {
+      "page": "quiz",
+      "probe": "opt",
+      "property": "fontSize",
+      "expected": "17px",
+      "actual": "16px",
+      "reason": "同 D-143 删档口径：原型 .opt 用 --fs-strong(17px)，现统一为 --fs-body(16px)。选项卡的辨识度由 .opt__key 的字母块与 700 字重承担，不靠 1px 字号差。",
+      "decision": "D-143（删除 --fs-strong 17px 档）",
+      "verified": "2026-12-11 实跑 check-ui 确认；check-font-lg 85 组合全通过（选项 minHeight 70px 未变）"
+    },
+    {
+      "page": "result",
+      "probe": "btnPrimary",
+      "property": "fontSize",
+      "expected": "17px",
+      "actual": "16px",
+      "reason": "同 words.btnPrimary：--fs-strong(17px) 已按 D-143 删除，.btn 统一用 --fs-body(16px)。",
+      "decision": "D-143（删除 --fs-strong 17px 档）",
+      "verified": "2026-12-11 实跑 check-ui 确认；check-font-lg 85 组合全通过"
+    },
+    {
+      "page": "reward",
+      "probe": "btnPrimary",
+      "property": "fontSize",
+      "expected": "17px",
+      "actual": "16px",
+      "reason": "同 words.btnPrimary：--fs-strong(17px) 已按 D-143 删除，.btn 统一用 --fs-body(16px)。",
+      "decision": "D-143（删除 --fs-strong 17px 档）",
+      "verified": "2026-12-11 实跑 check-ui 确认；check-font-lg 85 组合全通过"
+    },
+    {
+      "page": "wrongbook",
+      "probe": "btnPrimary",
+      "property": "fontSize",
+      "expected": "17px",
+      "actual": "15px",
+      "reason": "同 words.btnPrimary：--fs-strong(17px) 已按 D-143 删除，.btn 统一用 --fs-body（移动端 15px）。",
+      "decision": "D-143（删除 --fs-strong 17px 档）",
+      "verified": "2026-12-11 实跑 check-ui 确认；check-font-lg 85 组合全通过"
+    },
+    {
+      "page": "home",
+      "probe": "app",
+      "property": "fontSize",
+      "expected": "16px",
+      "actual": "15px",
+      "reason": "D-150 引入移动端字号档：check-ui 在 412 宽下运行，412 < 768 属移动端，--fs-body 由 16px 降为 15px，.app 继承该值。这是用户明确要求「平板 16px 合适、移动端偏大」的规范落地（spec14 §2.4 移动端档），非缺陷；768 及以上仍为 16px。",
+      "decision": "D-150（移动端字号档）",
+      "verified": "2026-12-11 实跑 check-ui 确认；375/412 实测 15px、768/1024 实测 16px"
+    },
+    {
+      "page": "words",
+      "probe": "app",
+      "property": "fontSize",
+      "expected": "16px",
+      "actual": "15px",
+      "reason": "同 home.app：D-150 移动端字号档，412 属移动端，--fs-body 16→15px。",
+      "decision": "D-150（移动端字号档）",
+      "verified": "2026-12-11 实跑 check-ui 确认"
+    },
+    {
+      "page": "packs",
+      "probe": "app",
+      "property": "fontSize",
+      "expected": "16px",
+      "actual": "15px",
+      "reason": "同 home.app：D-150 移动端字号档，412 属移动端，--fs-body 16→15px。",
+      "decision": "D-150（移动端字号档）",
+      "verified": "2026-12-11 实跑 check-ui 确认"
+    },
+    {
+      "page": "pack",
+      "probe": "app",
+      "property": "fontSize",
+      "expected": "16px",
+      "actual": "15px",
+      "reason": "同 home.app：D-150 移动端字号档，412 属移动端，--fs-body 16→15px。",
+      "decision": "D-150（移动端字号档）",
+      "verified": "2026-12-11 实跑 check-ui 确认"
+    },
+    {
+      "page": "parts",
+      "probe": "app",
+      "property": "fontSize",
+      "expected": "16px",
+      "actual": "15px",
+      "reason": "同 home.app：D-150 移动端字号档，412 属移动端，--fs-body 16→15px。",
+      "decision": "D-150（移动端字号档）",
+      "verified": "2026-12-11 实跑 check-ui 确认"
+    },
+    {
+      "page": "quiz",
+      "probe": "app",
+      "property": "fontSize",
+      "expected": "16px",
+      "actual": "15px",
+      "reason": "同 home.app：D-150 移动端字号档，412 属移动端，--fs-body 16→15px。",
+      "decision": "D-150（移动端字号档）",
+      "verified": "2026-12-11 实跑 check-ui 确认"
+    },
+    {
+      "page": "card",
+      "probe": "app",
+      "property": "fontSize",
+      "expected": "16px",
+      "actual": "15px",
+      "reason": "同 home.app：D-150 移动端字号档，412 属移动端，--fs-body 16→15px。",
+      "decision": "D-150（移动端字号档）",
+      "verified": "2026-12-11 实跑 check-ui 确认"
+    },
+    {
+      "page": "read",
+      "probe": "app",
+      "property": "fontSize",
+      "expected": "16px",
+      "actual": "15px",
+      "reason": "同 home.app：D-150 移动端字号档，412 属移动端，--fs-body 16→15px。",
+      "decision": "D-150（移动端字号档）",
+      "verified": "2026-12-11 实跑 check-ui 确认"
+    },
+    {
+      "page": "spell",
+      "probe": "app",
+      "property": "fontSize",
+      "expected": "16px",
+      "actual": "15px",
+      "reason": "同 home.app：D-150 移动端字号档，412 属移动端，--fs-body 16→15px。",
+      "decision": "D-150（移动端字号档）",
+      "verified": "2026-12-11 实跑 check-ui 确认"
+    },
+    {
+      "page": "stats",
+      "probe": "app",
+      "property": "fontSize",
+      "expected": "16px",
+      "actual": "15px",
+      "reason": "同 home.app：D-150 移动端字号档，412 属移动端，--fs-body 16→15px。",
+      "decision": "D-150（移动端字号档）",
+      "verified": "2026-12-11 实跑 check-ui 确认"
+    },
+    {
+      "page": "stats",
+      "probe": "tabbar",
+      "property": "backgroundColor",
+      "expected": "rgba(255, 255, 255, 0.94)",
+      "actual": "rgba(252, 253, 252, 0.82)",
+      "reason": "同 home.tabbar.backgroundColor：D-151 磨砂玻璃底。",
+      "decision": "D-151（导航栏视觉升级：磨砂玻璃 + 薄荷胶囊激活态）",
+      "verified": "2026-12-11 实跑 check-ui 确认"
+    },
+    {
+      "page": "stats",
+      "probe": "tabbar",
+      "property": "borderTopColor",
+      "expected": "rgb(226, 232, 228)",
+      "actual": "rgba(13, 59, 46, 0.06)",
+      "reason": "同 home.tabbar.borderTopColor：D-151 磨砂玻璃上沿描边。",
+      "decision": "D-151（导航栏视觉升级：磨砂玻璃 + 薄荷胶囊激活态）",
+      "verified": "2026-12-11 实跑 check-ui 确认"
+    },
+    {
+      "page": "me",
+      "probe": "app",
+      "property": "fontSize",
+      "expected": "16px",
+      "actual": "15px",
+      "reason": "同 home.app：D-150 移动端字号档，412 属移动端，--fs-body 16→15px。",
+      "decision": "D-150（移动端字号档）",
+      "verified": "2026-12-11 实跑 check-ui 确认"
+    },
+    {
+      "page": "vocab",
+      "probe": "app",
+      "property": "fontSize",
+      "expected": "16px",
+      "actual": "15px",
+      "reason": "同 home.app：D-150 移动端字号档，412 属移动端，--fs-body 16→15px。",
+      "decision": "D-150（移动端字号档）",
+      "verified": "2026-12-11 实跑 check-ui 确认"
+    },
+    {
+      "page": "wrongbook",
+      "probe": "app",
+      "property": "fontSize",
+      "expected": "16px",
+      "actual": "15px",
+      "reason": "同 home.app：D-150 移动端字号档，412 属移动端，--fs-body 16→15px。",
+      "decision": "D-150（移动端字号档）",
+      "verified": "2026-12-11 实跑 check-ui 确认"
+    },
+    {
+      "page": "word-settings",
+      "probe": "app",
+      "property": "fontSize",
+      "expected": "16px",
+      "actual": "15px",
+      "reason": "同 home.app：D-150 移动端字号档，412 属移动端，--fs-body 16→15px。",
+      "decision": "D-150（移动端字号档）",
+      "verified": "2026-12-11 实跑 check-ui 确认"
+    },
+    {
+      "page": "xunfei",
+      "probe": "app",
+      "property": "fontSize",
+      "expected": "16px",
+      "actual": "15px",
+      "reason": "同 home.app：D-150 移动端字号档，412 属移动端，--fs-body 16→15px。",
+      "decision": "D-150（移动端字号档）",
+      "verified": "2026-12-11 实跑 check-ui 确认"
+    },
+    {
+      "page": "result",
+      "probe": "app",
+      "property": "fontSize",
+      "expected": "16px",
+      "actual": "15px",
+      "reason": "同 home.app：D-150 移动端字号档，412 属移动端，--fs-body 16→15px。",
+      "decision": "D-150（移动端字号档）",
+      "verified": "2026-12-11 实跑 check-ui 确认"
+    },
+    {
+      "page": "reward",
+      "probe": "app",
+      "property": "fontSize",
+      "expected": "16px",
+      "actual": "15px",
+      "reason": "同 home.app：D-150 移动端字号档，412 属移动端，--fs-body 16→15px。",
+      "decision": "D-150（移动端字号档）",
+      "verified": "2026-12-11 实跑 check-ui 确认"
+    },
+    {
+      "page": "home",
+      "probe": "tabbar",
+      "property": "backgroundColor",
+      "expected": "rgba(255, 255, 255, 0.94)",
+      "actual": "rgba(252, 253, 252, 0.82)",
+      "reason": "D-151 导航栏视觉升级：底部导航由不透明白改为磨砂玻璃底（半透明 + backdrop blur + saturate），让内容从底下透出。磨砂玻璃必须降低不透明度，这是该设计的前提，非缺陷。",
+      "decision": "D-151（导航栏视觉升级：磨砂玻璃 + 薄荷胶囊激活态）",
+      "verified": "2026-12-11 实跑 check-ui 确认；375 实测 backdropFilter=blur(20px) saturate(1.8)"
+    },
+    {
+      "page": "home",
+      "probe": "tabbar",
+      "property": "borderTopColor",
+      "expected": "rgb(226, 232, 228)",
+      "actual": "rgba(13, 59, 46, 0.06)",
+      "reason": "D-151：磨砂玻璃上沿改用 6% 墨玉描边（配合 inset 内高光模拟玻璃受光），替代原来的实色分隔线；实色线在磨砂底上会显出生硬的「贴上去」感。",
+      "decision": "D-151（导航栏视觉升级：磨砂玻璃 + 薄荷胶囊激活态）",
+      "verified": "2026-12-11 实跑 check-ui 确认"
+    },
+    {
+      "page": "words",
+      "probe": "tabbar",
+      "property": "backgroundColor",
+      "expected": "rgba(255, 255, 255, 0.94)",
+      "actual": "rgba(252, 253, 252, 0.82)",
+      "reason": "同 home.tabbar.backgroundColor：D-151 磨砂玻璃底。",
+      "decision": "D-151（导航栏视觉升级：磨砂玻璃 + 薄荷胶囊激活态）",
+      "verified": "2026-12-11 实跑 check-ui 确认"
+    },
+    {
+      "page": "words",
+      "probe": "tabbar",
+      "property": "borderTopColor",
+      "expected": "rgb(226, 232, 228)",
+      "actual": "rgba(13, 59, 46, 0.06)",
+      "reason": "同 home.tabbar.borderTopColor：D-151 磨砂玻璃上沿描边。",
+      "decision": "D-151（导航栏视觉升级：磨砂玻璃 + 薄荷胶囊激活态）",
+      "verified": "2026-12-11 实跑 check-ui 确认"
+    },
+    {
+      "page": "home",
+      "probe": "card",
+      "property": "boxShadow",
+      "expected": "var(--shadow-float) 原值",
+      "actual": "原值 + rgba(255,255,255,0.7) 0 1px 0 0 inset",
+      "reason": "D-152 卡面统一质感：所有卡面在原有外阴影之外增加 1px inset 内高光（模拟上沿受光）。这是「卡片」与「平贴色块」的分界，spec14 §3.3 已把「无阴影」精确化为「无外阴影 + 必须有内高光」。",
+      "decision": "D-152（卡面统一质感：所有卡片带内高光）",
+      "verified": "2026-12-11 实跑 check-ui 确认；新增分量均为 inset，未改变外阴影"
+    },
+    {
+      "page": "home",
+      "probe": "cardPrimary",
+      "property": "boxShadow",
+      "expected": "var(--shadow-float) 原值",
+      "actual": "原值 + rgba(255,255,255,0.18) 0 1px 0 0 inset",
+      "reason": "D-152：墨玉深底主卡用更弱的内高光（.18）避免过曝，外阴影仍为 float 档。",
+      "decision": "D-152（卡面统一质感：所有卡片带内高光）",
+      "verified": "2026-12-11 实跑 check-ui 确认"
+    },
+    {
+      "page": "words",
+      "probe": "card",
+      "property": "boxShadow",
+      "expected": "var(--shadow-float) 原值",
+      "actual": "原值 + rgba(255,255,255,0.7) 0 1px 0 0 inset",
+      "reason": "同 home.card：D-152 全部卡面统一加 inset 内高光。",
+      "decision": "D-152（卡面统一质感：所有卡片带内高光）",
+      "verified": "2026-12-11 实跑 check-ui 确认"
+    },
+    {
+      "page": "pack",
+      "probe": "card",
+      "property": "boxShadow",
+      "expected": "var(--shadow-card) 原值",
+      "actual": "原值 + rgba(255,255,255,0.7) 0 1px 0 0 inset",
+      "reason": "同 home.card：D-152 全部卡面统一加 inset 内高光。",
+      "decision": "D-152（卡面统一质感：所有卡片带内高光）",
+      "verified": "2026-12-11 实跑 check-ui 确认"
+    },
+    {
+      "page": "parts",
+      "probe": "card",
+      "property": "boxShadow",
+      "expected": "none",
+      "actual": "rgba(255,255,255,0.65) 0 1px 0 0 inset",
+      "reason": "同 home.card：该页取到的是彩色卡（原 box-shadow:none），D-152 后改为仅 inset 内高光、仍无外阴影。",
+      "decision": "D-152（卡面统一质感：所有卡片带内高光）",
+      "verified": "2026-12-11 实跑 check-ui 确认"
+    },
+    {
+      "page": "result",
+      "probe": "card",
+      "property": "boxShadow",
+      "expected": "var(--shadow-card) 原值",
+      "actual": "原值 + rgba(255,255,255,0.7) 0 1px 0 0 inset",
+      "reason": "同 home.card：D-152 全部卡面统一加 inset 内高光。",
+      "decision": "D-152（卡面统一质感：所有卡片带内高光）",
+      "verified": "2026-12-11 实跑 check-ui 确认"
+    },
+    {
+      "page": "reward",
+      "probe": "card",
+      "property": "boxShadow",
+      "expected": "var(--shadow-card) 原值",
+      "actual": "原值 + rgba(255,255,255,0.7) 0 1px 0 0 inset",
+      "reason": "同 home.card：D-152 全部卡面统一加 inset 内高光。",
+      "decision": "D-152（卡面统一质感：所有卡片带内高光）",
+      "verified": "2026-12-11 实跑 check-ui 确认"
+    },
+    {
+      "page": "me",
+      "probe": "card",
+      "property": "boxShadow",
+      "expected": "none",
+      "actual": "rgba(255,255,255,0.65) 0 1px 0 0 inset",
+      "reason": "同 parts.card：该页取到彩色卡/宠物卡，D-152 后仅 inset 内高光、无外阴影。",
+      "decision": "D-152（卡面统一质感：所有卡片带内高光）",
+      "verified": "2026-12-11 实跑 check-ui 确认"
+    },
+    {
+      "page": "word-settings",
+      "probe": "card",
+      "property": "boxShadow",
+      "expected": "var(--shadow-card) 原值",
+      "actual": "原值 + rgba(255,255,255,0.7) 0 1px 0 0 inset",
+      "reason": "同 home.card：D-152 全部卡面统一加 inset 内高光。",
+      "decision": "D-152（卡面统一质感：所有卡片带内高光）",
+      "verified": "2026-12-11 实跑 check-ui 确认"
+    },
+    {
+      "page": "xunfei",
+      "probe": "card",
+      "property": "boxShadow",
+      "expected": "var(--shadow-card) 原值",
+      "actual": "原值 + rgba(255,255,255,0.7) 0 1px 0 0 inset",
+      "reason": "同 home.card：D-152 全部卡面统一加 inset 内高光。",
+      "decision": "D-152（卡面统一质感：所有卡片带内高光）",
+      "verified": "2026-12-11 实跑 check-ui 确认"
+    }
+  ]
+}

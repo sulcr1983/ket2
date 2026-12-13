@@ -112,7 +112,13 @@ async function run() {
         }
 
         const st = m.styles || {}
-        if (st.bodyFont && st.bodyFont < 16) bad.push(`正文字号 ${st.bodyFont}px < 16px`)
+        // D-150：正文下限按端分档。spec14 §2.4 规定移动端（<768）--fs-body = 15px，
+        // 平板及以上仍为 16px。原先写死 16px 会与移动端字号档直接冲突，
+        // 导致 375/412 两档恒定居于「违规」，门槛失去可执行性。
+        const bodyFloor = device.w < 768 ? 15 : 16
+        if (st.bodyFont && st.bodyFont < bodyFloor) {
+          bad.push(`正文字号 ${st.bodyFont}px < ${bodyFloor}px`)
+        }
         if (st.primaryBg && st.primaryToken && st.primaryBg !== st.primaryToken) {
           bad.push(`主按钮背景 ${st.primaryBg} ≠ ${st.primaryToken}`)
         }

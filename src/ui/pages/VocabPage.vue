@@ -68,6 +68,18 @@ const letters = computed(() =>
   ].sort(),
 )
 
+/**
+ * D-168（2026-12-11）：平板竖屏左筛选栏实测空洞 606px——搜索 + 4 个 chip + 字母条
+ * 只占到 348px，下面全是死白。填充必须用**真实增量信息**，不得拉伸卡片（D-168 修订）、
+ * 也不得复制右列已有数字（D-148）。这里给筛选本身补计数：孩子按字母/按掌握度筛词时，
+ * 「这个字母下有几个词」是筛选决策真正需要、此前却看不到的信息。
+ */
+const bucketCounts = computed(() => {
+  const counts: Record<string, number> = { all: items.value.length, new: 0, learning: 0, mastered: 0 }
+  for (const it of items.value) counts[it.bucket] = (counts[it.bucket] ?? 0) + 1
+  return counts
+})
+
 const visibleItems = computed(() => filtered.value.slice(0, visibleLimit.value))
 const hasMore = computed(() => visibleLimit.value < filtered.value.length)
 
@@ -179,7 +191,8 @@ onMounted(load)
       </div>
     </div>
 
-    <div class="content">
+    <div class="content content--split">
+      <aside class="col-a" aria-label="词汇筛选与索引">
       <label class="search">
         <UIcon name="i-ph-magnifying-glass" />
         <input
@@ -200,7 +213,7 @@ onMounted(load)
           :class="{ 'is-on': bucket === b[0] }"
           @click="bucket = b[0]"
         >
-          {{ b[1] }}
+          {{ b[1] }} · {{ bucketCounts[b[0]] }}
         </button>
       </div>
 
@@ -224,7 +237,9 @@ onMounted(load)
           {{ l }}
         </button>
       </div>
+      </aside>
 
+      <div class="col-b">
       <div v-if="loading" class="stack" role="status" aria-live="polite" aria-busy="true">
         <div v-for="i in 4" :key="i" class="skeleton" />
         <p class="meta">正在读取词汇…</p>
@@ -270,8 +285,10 @@ onMounted(load)
             </span>
             <span class="vlist__meta">
               <span class="list__sub">{{ v.zh }}</span>
-              <span class="chip" :class="BUCKET_CHIP[v.bucket]">{{ BUCKET_LABEL[v.bucket] }}</span>
             </span>
+            <!-- D-150：状态 chip 原先与释义一起塞在 .vlist__meta 内纵排，把该列顶到
+                 52px、整行 69px。拆成独立列后行高降到 60px，释义列反而变宽。 -->
+            <span class="chip" :class="BUCKET_CHIP[v.bucket]">{{ BUCKET_LABEL[v.bucket] }}</span>
             <button
               class="iconbtn vlist__fav"
               type="button"
@@ -295,30 +312,48 @@ onMounted(load)
         </button>
         <p class="meta center">共 {{ filtered.length }} 词</p>
       </template>
+      </div>
+
+      <!-- D-167：横屏专用词汇概览区；竖屏与手机隐藏，不参与主列表滚动 -->
+      <aside class="col-b--detail" aria-label="横屏词汇概览">
+        <section class="card card--tint">
+          <p class="section-title">词汇概览</p>
+          <p class="card__title">{{ items.length }} 词</p>
+          <p class="meta">已掌握 {{ masteredCount }} · {{ sourceName }}</p>
+        </section>
+
+        <section class="card">
+          <p class="section-title">筛选提示</p>
+          <p class="meta">按状态或首字母缩小范围；点击词条查看详情。</p>
+        </section>
+      </aside>
     </div>
 
     <!-- 词汇详情（D-111）：概览 → 例句与搭配 → 学习状态 → 操作 -->
     <SheetShell v-model:open="sheetOpen" :title="expandedItem ? expandedItem.w : '单词详情'">
       <div v-if="expandedItem" class="stack">
-        <div class="row row--between">
-          <span class="stack stack--sm">
-            <b class="stem__word">{{ expandedItem.w }}</b>
-            <span v-if="expandedItem.ph" class="stem__ph">{{ expandedItem.ph }}</span>
-          </span>
-          <button
-            class="chip chip--outline"
-            type="button"
-            :disabled="busy === expandedItem.eid"
-            @click="toggleFav(expandedItem)"
-          >
-            {{ expandedItem.fav ? '取消收藏' : '收藏' }}
-          </button>
-        </div>
+        <!-- D-157：把原来平铺的「一堆 p 标签」重做成四段式层次。
+             词头卡（大字+音标+释义+孩子话）→ 例句卡（引用式）→ 状态 KPI 小卡 → 折叠的原始数据。 -->
+        <section class="card word-detail__head">
+          <div class="row row--between">
+            <span class="stack stack--sm">
+              <b class="stem__word">{{ expandedItem.w }}</b>
+              <span v-if="expandedItem.ph" class="stem__ph">{{ expandedItem.ph }}</span>
+            </span>
+            <button
+              class="chip chip--outline"
+              type="button"
+              :disabled="busy === expandedItem.eid"
+              @click="toggleFav(expandedItem)"
+            >
+              {{ expandedItem.fav ? '取消收藏' : '收藏' }}
+            </button>
+          </div>
+          <p class="stem__zh">{{ expandedItem.zh }}</p>
+          <p v-if="expandedItem.kidZh" class="muted">{{ expandedItem.kidZh }}</p>
+        </section>
 
-        <p class="stem__zh">{{ expandedItem.zh }}</p>
-        <p v-if="expandedItem.kidZh" class="meta">{{ expandedItem.kidZh }}</p>
-
-        <section class="stack stack--sm">
+        <section v-if="primaryExample || expandedItem.kidColl || expandedItem.kidScene" class="card word-detail__quote">
           <p class="section-title">例句与搭配</p>
           <template v-if="primaryExample">
             <p class="ex__en">{{ primaryExample.en }}</p>
@@ -328,13 +363,21 @@ onMounted(load)
           <p v-if="expandedItem.kidScene" class="meta">什么时候用：{{ expandedItem.kidScene }}</p>
         </section>
 
+        <!-- 状态改成两个 KPI 小卡：数值比一行「错 2 次 · 复习 5 次」更易读 -->
+        <div class="stats word-detail__stats">
+          <div class="card card--stat card--amber">
+            <div class="stat__value">{{ expandedItem.wrongCount }}</div>
+            <div class="stat__label">错误次数</div>
+          </div>
+          <div class="card card--stat card--sky">
+            <div class="stat__value">{{ Number(expandedItem.card?.reps ?? 0) }}</div>
+            <div class="stat__label">复习次数</div>
+          </div>
+        </div>
+
         <section class="stack stack--sm">
-          <p class="section-title">学习状态</p>
           <p class="meta">
             来源：{{ sourceName }} · {{ BUCKET_LABEL[expandedItem.bucket] }}
-            <template v-if="expandedItem.wrongCount > 0">
-              · 错 {{ expandedItem.wrongCount }} 次
-            </template>
           </p>
           <p class="meta">
             最近复习：{{ fmtDate(expandedItem.card?.last_review) }} · 下次复习：

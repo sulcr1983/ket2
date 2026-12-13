@@ -441,3 +441,16 @@ export function backupFileName(now = Date.now()): string {
   const time = new Date(now).toTimeString().slice(0, 8).replace(/:/g, '')
   return `xiaos3-backup-${day}-${time}.json`
 }
+
+/** D-170：记录最近一次成功导出，用于「我的」备份卡提醒。 */
+const LAST_EXPORT_META_KEY = 'backup:lastExportAt'
+
+export async function markBackupExported(db: IDBDatabase, now = Date.now()): Promise<void> {
+  await put(db, 'meta', { k: LAST_EXPORT_META_KEY, at: now })
+}
+
+export async function getLastBackupAt(db: IDBDatabase): Promise<number | null> {
+  const record = await get<{ at?: number }>(db, 'meta', LAST_EXPORT_META_KEY)
+  const at = Number(record?.at)
+  return Number.isFinite(at) && at > 0 ? at : null
+}

@@ -367,7 +367,8 @@ onMounted(load)
       </div>
     </div>
 
-    <div v-else class="content content--float content--stats stats-page">
+    <!-- D-122：去掉自造类 stats-page（原只设 gap，覆盖了 .content--stats 的 16px 行间距） -->
+    <div v-else class="content content--float content--stats">
       <div class="card card--float stats-control" data-reveal style="--i: 0">
         <div class="stats-modules" role="tablist" aria-label="学习模块">
           <button
@@ -410,37 +411,38 @@ onMounted(load)
         </div>
 
         <template v-else>
-          <div class="stats-today">
-            <span><b>{{ today.newLearned }}</b> 今日新学</span>
-            <span><b>{{ today.reviewed }}</b> 今日复习</span>
-            <span><b>{{ accuracyText(today.accuracy) }}</b> 今日正确率</span>
-            <span class="stats-streak">
-              <UIcon name="i-ph-lightning-fill" />
-              连续 {{ dashboard?.dayStreak ?? 0 }} 天
-            </span>
-          </div>
-
-          <div class="stats">
-            <div v-for="card in kpiCards" :key="card.key" class="card" :class="`card--${card.tone}`">
-              <div class="stats-kpi__head">
-                <span class="stats-kpi__icon"><UIcon :name="card.icon" /></span>
-                <span class="stats-kpi__hint">{{ card.hint }}</span>
-              </div>
-              <div class="stat__value">{{ card.value }}</div>
-              <div class="stat__label">{{ card.label }}</div>
+          <div class="stats-main">
+            <div class="stats-today">
+              <span><b>{{ today.newLearned }}</b> 今日新学</span>
+              <span><b>{{ today.reviewed }}</b> 今日复习</span>
+              <span><b>{{ accuracyText(today.accuracy) }}</b> 今日正确率</span>
+              <span class="stats-streak">
+                <UIcon name="i-ph-lightning-fill" />
+                连续 {{ dashboard?.dayStreak ?? 0 }} 天
+              </span>
             </div>
-          </div>
 
-          <div v-if="summary.total === 0" class="banner">
-            <UIcon name="i-ph-info" />
-            <span>这段时间还没有学习记录。学完一轮，统计就会长出来。</span>
-            <button class="btn btn--ghost" type="button" @click="router.push({ name: 'words' })">
-              去背单词
-            </button>
-          </div>
+            <div class="stats stats-kpis">
+              <div v-for="card in kpiCards" :key="card.key" class="card" :class="['card--stat', `card--${card.tone}`]">
+                <div class="stats-kpi__head">
+                  <span class="stats-kpi__icon"><UIcon :name="card.icon" /></span>
+                  <span class="stats-kpi__hint">{{ card.hint }}</span>
+                </div>
+                <div class="stat__value">{{ card.value }}</div>
+                <div class="stat__label">{{ card.label }}</div>
+              </div>
+            </div>
 
-          <div class="stats-insights">
-            <section class="card">
+            <div v-if="summary.total === 0" class="banner">
+              <UIcon name="i-ph-info" />
+              <span>这段时间还没有学习记录。学完一轮，统计就会长出来。</span>
+              <button class="btn btn--ghost" type="button" @click="router.push({ name: 'words' })">
+                去背单词
+              </button>
+            </div>
+
+            <div class="stats-insights">
+              <section class="card">
               <div class="stats-card__head">
                 <div>
                   <div class="card__title">学习趋势</div>
@@ -512,7 +514,9 @@ onMounted(load)
               </div>
             </section>
           </div>
+          </div>
 
+          <div class="stats-side">
           <section v-if="words?.mastery" class="card card--tint stats-mastery">
             <div class="stats-card__head">
               <div>
@@ -567,7 +571,7 @@ onMounted(load)
             type="button"
             @click="goVocab('all')"
           >
-            <span class="tileicon tileicon--sky"><UIcon name="i-ph-book-open" /></span>
+            <span class="tileicon tileicon--sky"><UIcon name="i-ph-book-open-fill" /></span>
             <span class="grow">
               <span class="entry__name">词汇表</span>
               <span class="entry__sub">{{ words?.mastery?.total ?? 0 }} 词 · {{ words?.mastery?.mastered ?? 0 }} 已掌握</span>
@@ -593,6 +597,7 @@ onMounted(load)
             统计只算正常学习与复习，刷题和浏览不计入。薄弱词＝错题中错误≥2次；易忘词＝FSRS
             遗忘≥2次；拼写错误按所选范围统计。用时缺失不估算。统计截至 {{ generatedTime }}，数据仅存本机。
           </p>
+          </div>
         </template>
       </template>
 
@@ -610,6 +615,8 @@ onMounted(load)
     </div>
 
     <SheetShell v-model:open="sheetOpen" :title="sheetTitle">
+      <!-- D-160：Sheet 可见标题统一用 .card__title（SheetShell 的 title 只作 aria-label） -->
+      <p class="card__title">{{ sheetTitle }}</p>
       <p class="meta">{{ sheetSub }}</p>
       <div v-if="sheetItems.length" class="stats-sheet">
         <div v-for="item in sheetItems" :key="item.eid" class="stats-sheet__row">

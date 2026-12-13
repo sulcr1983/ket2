@@ -88,6 +88,16 @@ const expanded = ref<Record<string, boolean>>(
 )
 const showAll = ref<Record<string, boolean>>({})
 
+/** D-170：首次使用没有已装词库时，把适合起步的三个包置顶并标注「推荐」。 */
+const RECOMMENDED_IDS = new Set(['ket-core-parts', 'ket-1500', 'ket-topic-all'])
+const showFirstUseHint = computed(
+  () =>
+    packs.value.length > 0 &&
+    !packs.value.some((p) => p.state !== 'available') &&
+    !keyword.value.trim() &&
+    tab.value === 'all',
+)
+
 const currentId = computed(() => app.currentPackId.value)
 const currentRow = computed(() => packs.value.find((p) => p.packId === currentId.value))
 const currentProgress = computed(() => {
@@ -129,6 +139,11 @@ function compareRows(a: AvailablePack, b: AvailablePack): number {
   const aInstalled = a.state !== 'available' ? 0 : 1
   const bInstalled = b.state !== 'available' ? 0 : 1
   if (aInstalled !== bInstalled) return aInstalled - bInstalled
+  if (showFirstUseHint.value) {
+    const aRec = RECOMMENDED_IDS.has(a.packId) ? 0 : 1
+    const bRec = RECOMMENDED_IDS.has(b.packId) ? 0 : 1
+    if (aRec !== bRec) return aRec - bRec
+  }
   if (sort.value === 'recent') return (b.installedAt ?? 0) - (a.installedAt ?? 0)
   return a.name.localeCompare(b.name, 'zh-Hans-CN')
 }
@@ -199,11 +214,15 @@ function toggleShowAll(id: string): void {
  * 让用户为「版本号变了」做决策是多余的心智负担；旧版本在下次打开背单词时会自动升级。
  */
 function stateChips(p: AvailablePack): Array<{ text: string; tone: string }> {
-  if (p.packId === currentId.value) return [{ text: '正在使用', tone: 'mint' }]
+  const recommended =
+    showFirstUseHint.value && RECOMMENDED_IDS.has(p.packId)
+      ? [{ text: '推荐', tone: 'mint' }]
+      : []
+  if (p.packId === currentId.value) return [...recommended, { text: '正在使用', tone: 'mint' }]
   if (p.state === 'installed' || p.state === 'needsUpdate') {
-    return [{ text: '已下载', tone: 'outline' }]
+    return [...recommended, { text: '已下载', tone: 'outline' }]
   }
-  return [{ text: '未下载', tone: 'outline' }]
+  return [...recommended, { text: '未下载', tone: 'outline' }]
 }
 
 async function load() {
@@ -368,6 +387,13 @@ onMounted(load)
           <UIcon name="i-ph-info" />
           <span>{{ notice }}</span>
         </div>
+
+        <p v-if="showFirstUseHint" class="banner banner--ok">
+          <UIcon name="i-ph-sparkle-fill" />
+          <span>
+            第一次使用？推荐先装「必背核心词 · 多 Part」（82 词）或「KET 官方词库」（1711 词）。
+          </span>
+        </p>
 
         <div v-if="loading" class="packs" role="status" aria-live="polite" aria-busy="true">
           <div v-for="i in 5" :key="i" class="skeleton" />

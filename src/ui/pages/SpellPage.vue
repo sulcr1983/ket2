@@ -15,7 +15,7 @@
  * - 跳过：无确认，立即下一个，入错词本
  * - 拼写完全不碰 FSRS 字段
  */
-import { computed, onMounted, ref, watch } from 'vue'
+import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { eidsFromQuery, modulesFromSkip } from '@/ui/composables/useGateQuery'
 import { emptyActionRoute, emptySessionCopy } from '@/ui/composables/sessionEmpty'
@@ -24,8 +24,8 @@ import { useApp } from '@/ui/composables/useApp'
 import { useLearningSession, setLastOutcome } from '@/ui/composables/useLearningSession'
 import { submitSpelling } from '@/services/learning/spelling'
 import { buildSpellingTiles } from '@/core/spelling-tiles'
-import { spellTarget } from '@/core/spelling'
-import { getLearningSettings, getGateConfig } from '@/services/settings'
+import { spellTarget, normalizeSpelling } from '@/core/spelling'
+import { getLearningSettings, getGateConfig, updateLearningSettings } from '@/services/settings'
 import type { ResolvedGateConfig } from '@/core/gates'
 import { useWordAudioPlayer } from '@/ui/composables/useWordAudioPlayer'
 
@@ -60,10 +60,22 @@ const answerLength = computed(() => spellTarget(String(entry.value?.w ?? '')).le
  * D-114：词组、含点/括号的词、超长词用字母块很难拼。
  * 规范 §3.5 允许“空格/连字符作为块或提示改用键盘”，这里默认切键盘（仍可手动切回）。
  */
+/**
+ * 超长单词提示（2026-12-11 收窄）。
+ *
+ * 原来是「含空格/标点 或 >12 字母」一律判为难拼 → 强制键盘。
+ * 但输入槽现在已按词段分组（`a / lot / of` 之间留间隙），
+ * 词组用字母块完全可拼，再强制键盘就是**覆盖用户的明确选择**，
+ * 正是「改了之后下次继续这样」的根因之一。
+ *
+ * 现在只保留真正难拼的场景：**不含空格**的超长单词（>12 字母）。
+ * 词组一律交给用户设置决定。
+ */
 const isTrickyWord = computed(() => {
   const w = String(entry.value?.w ?? '')
   if (!w) return false
-  return /[\s.（）()]/.test(w) || spellTarget(w).length > 12
+  const hasSpace = /\s/.test(w)
+  return !hasSpace && spellTarget(w).length > 12
 })
 
 /**
@@ -90,6 +102,79 @@ const tiles = computed(() => {
 
 /** 已用掉的字母块下标（tiles 模式防重复使用） */
 const usedTiles = ref<number[]>([])
+
+/**
+ * 词组按空格分段（2026-12-11）。
+ *
+ * 背景：`spellTarget()` 会删掉空格用于校验（`a lot of` → `alotof`），
+ * 但**显示**不该这样——1454 个词组（占词库 6%）在输入槽里连成一串，
+ * 孩子看不出词边界，也不知道该在哪断词。
+ *
+ * 这里只做显示分组：把原词按空格切开、逐段取 `spellTarget` 长度。
+ * 校验仍用扁平字符串，`core` 层不动。
+ */
+const segments = computed(() => {
+  const w = String(entry.value?.w ?? '')
+  if (!w) return []
+  return normalizeSpelling(w)
+    .split(' ')
+    .map((part) => spellTarget(part))
+    .filter((part) => part.length > 0)
+    .map((part) => part.length)
+})
+
+/**
+ * 字母块列数（2026-12-11）。
+ *
+ * 原来字母块用 flex 自动折行：8 个字母在 297px 里得到 5+3，
+ * 第二行居中、与第一行不对齐，视觉参差。
+ * 这里按数量算出「两行尽量等分」的列数，交给 CSS grid 定列：
+ *   6 → 3 列（3+3）· 7 → 4 列（4+3）· 8 → 4 列（4+4）· 9 → 5 列（5+4）
+ * 单词不超过 5 个字母时单行排布。
+ */
+const tileCols = computed(() => {
+  const n = tiles.value.length
+  if (n === 0) return 1
+  if (n <= 5) return n
+  return Math.ceil(n / 2)
+})
+
+/**
+ * 槽位模型：按「词段」分组（2026-12-11，D-165）。
+ *
+ * 之前是扁平数组 + `groupStart` 标记，配合 flex-wrap 排列——
+ * 问题是**换行会发生在任意字母之间**：`a glass of water` 可能被拆成
+ * `a gla / ss of / water`，一个词被劈成两半，孩子看不出词边界。
+ *
+ * 现在改成「组」结构：每个词段是一个不可分割的组，只允许**组与组之间**换行。
+ *   a glass of water → [a] [glass] [of] [water]，每组内部绝不拆开。
+ */
+const slotGroups = computed(() => {
+  const typedLen = typedWord.value.length
+  const value = typedWord.value
+  const groups: Array<{
+    key: number
+    slots: Array<{ index: number; ch: string; filled: boolean }>
+  }> = []
+  let index = 0
+  for (let si = 0; si < segments.value.length; si += 1) {
+    const len = segments.value[si]
+    const slots: Array<{ index: number; ch: string; filled: boolean }> = []
+    for (let k = 0; k < len; k += 1) {
+      slots.push({
+        index,
+        ch: value[index] ?? '',
+        filled: index < typedLen,
+      })
+      index += 1
+    }
+    groups.push({ key: si, slots })
+  }
+  return groups
+})
+
+/** 是否词组（多段）：决定用「紧凑组」还是「等分铺满」 */
+const isPhrase = computed(() => slotGroups.value.length > 1)
 
 const typedWord = computed(() =>
   effectiveMode.value === 'tiles' ? typed.value.join('') : keyboardValue.value,
@@ -137,9 +222,21 @@ async function advanceGate() {
     await router.replace({ name: 'result' })
     return
   }
+  /**
+   * D-155：packId 为空时不能拿空字符串当路由参数。
+   * `packId = String(route.params.packId ?? '')`，坏 URL 或跳转丢参时得到 `''`，
+   * 而 `/learn/:packId/*` 的 packId 是必填，Vue Router 会抛
+   * `Missing required param "packId"` 并中断整个关卡推进（实测浏览器报错）。
+   * 这里兜底回首页，而不是把异常抛到用户面前。
+   */
+  const pid = packId.value
+  if (!pid) {
+    await router.replace({ name: 'home' })
+    return
+  }
   await router.replace({
     name: step.step.route,
-    params: { packId: packId.value },
+    params: { packId: pid },
     query: {
       ...(route.query.kind ? { kind: String(route.query.kind) } : {}),
       ...(route.query.part ? { part: String(route.query.part) } : {}),
@@ -156,6 +253,8 @@ function resetPerWord() {
   revealed.value = false
   revealText.value = ''
   feedback.value = ''
+  // D-165：换词必须清掉 peek 定时器，否则上一词的定时器会把新词的 peeked 关掉
+  clearPeekTimer()
   peeked.value = false
   audioHint.value = ''
   submitError.value = ''
@@ -200,10 +299,32 @@ function unfill(index: number): void {
   }
 }
 
-/** 看一眼：显示完整拼写，不计错次（契约 §3.3） */
+/** 看一眼：短暂显示完整拼写，到点自动隐藏（契约 §3.3） */
+const PEEK_MS = 2500
+let peekTimer: number | null = null
+
+function clearPeekTimer() {
+  if (peekTimer !== null) {
+    window.clearTimeout(peekTimer)
+    peekTimer = null
+  }
+}
+
+/**
+ * 看一眼（2026-12-11 修正语义）。
+ *
+ * 原实现点一次就 `peeked = true` 直到下一词——那是「看一直」，不是「看一眼」。
+ * 现在只在 `PEEK_MS` 内显示完整拼写，到点自动回到隐藏态，按钮恢复可点。
+ * 不计错次、不评 FSRS（规范 §3.3）。
+ */
 function peek() {
   if (revealed.value || peeked.value) return
   peeked.value = true
+  clearPeekTimer()
+  peekTimer = window.setTimeout(() => {
+    peeked.value = false
+    peekTimer = null
+  }, PEEK_MS)
 }
 
 async function submit() {
@@ -313,15 +434,49 @@ function playAudio(): void {
   })
 }
 
-/** 拼写方式临时切换（当前词生效，下一词恢复默认） */
-function toggleMode() {
-  modeOverride.value = effectiveMode.value === 'tiles' ? 'keyboard' : 'tiles'
+/**
+ * 拼写方式切换。
+ *
+ * 2026-12-11 修复：原来只设 `modeOverride`（仅当前词生效），**从不写回设置**，
+ * 于是用户切成"字母块"后，下一词 `resetPerWord()` 清空 override，
+ * 词组又被 `isTrickyWord` 判成键盘——用户感受就是「改了之后下次继续这样」。
+ *
+ * 现在的契约：
+ * - 用户手动切换 = 明确的偏好表达 → 写回设置（`spellMode`），以后一直是它。
+ * - `modeOverride` 仍保留，只用于「本词立刻生效」，避免等待异步写库。
+ * - 词组（`isTrickyWord`）仅在**用户没有明确偏好时**才默认键盘。
+ */
+/**
+ * 拼写方式切换（D-165，2026-12-11）。
+ *
+ * 从「toggleMode 盲切」改为「setMode 明确目标」：参考图把模式做成显式双按钮
+ * （字母块 / 键盘输入），用户点哪个就是哪个，不再需要猜当前状态。
+ *
+ * 契约：
+ * - 用户手动选择 = 明确偏好 → 写回设置（`spellMode`），以后一直是它。
+ * - `modeOverride` 用于「本词立刻生效」，避免等待异步写库。
+ * - 切换时清空已输入内容，避免字母块与键盘的残留混在一起。
+ */
+async function setMode(next: Mode) {
+  if (effectiveMode.value === next) return
+  modeOverride.value = next
   typed.value = []
   usedTiles.value = []
   keyboardValue.value = ''
+  const db = app.db.value
+  if (!db) return
+  try {
+    await updateLearningSettings(db, { spellMode: next })
+    defaultMode.value = next
+  } catch {
+    // 写库失败不阻断学习：本词仍按 override 生效，下次进页面再读设置
+  }
 }
 
 onMounted(load)
+
+// D-165：peek 定时器必须在卸载时清掉，否则离开页面后仍会触发 setState
+onBeforeUnmount(clearPeekTimer)
 </script>
 
 <template>
@@ -388,87 +543,116 @@ onMounted(load)
       right-label="切换拼写方式"
       @exit="exit"
       @primary="onPrimary"
-      @right="toggleMode"
+      @right="setMode(effectiveMode === 'tiles' ? 'keyboard' : 'tiles')"
     >
       <section class="card card--stem card--stem-photo stack">
+        <!-- ① 题干卡：词义 + 音标 + 发音（参考图的独立成块） -->
         <div class="stack stack--sm center">
-          <span class="chip">拼写 · {{ effectiveMode === 'tiles' ? '字母块' : '键盘' }}</span>
           <p v-if="entry?.zh" class="stem__zh">{{ entry.zh }}</p>
           <p v-if="entry?.ph" class="stem__ph">{{ entry.ph }}</p>
-          <div class="row">
-            <button class="audio" type="button" aria-label="播放发音" @click="playAudio">
-              <UIcon name="i-ph-speaker-high" />
-            </button>
-            <button v-if="!peeked && !revealed" class="link" type="button" @click="peek">
-              <UIcon name="i-ph-eye" />
-              看一眼（不计错）
-            </button>
-            <button
-              v-if="!revealed"
-              class="link"
-              type="button"
-              aria-describedby="spell-skip-hint"
-              @click="skip"
-            >
-              跳过（入错题本）
-            </button>
-          </div>
-          <span id="spell-skip-hint" class="sr-only">
-            跳过会把这个词放进错题本，不计错次；不影响本次进度。
-          </span>
+          <button
+            class="audio audio--label"
+            type="button"
+            aria-label="听单词发音"
+            @click="playAudio"
+          >
+            <UIcon name="i-ph-speaker-high" />
+            听发音
+          </button>
         </div>
 
         <!-- 提示：只显示首字母与长度；看一眼后显示完整拼写 -->
         <p class="meta center">{{ peeked ? entry?.w : answerPreview }}</p>
 
-        <!-- 输入槽（原型 slot-row / slot.is-filled）；D-115：点已填字母直接退回 -->
-        <div class="slot-row">
-          <button
-            v-for="(ch, i) in typedWord.split('')"
-            :key="i"
-            type="button"
-            class="slot is-filled"
-            :aria-label="`退回到第 ${i + 1} 个字母`"
-            @click="unfill(i)"
+        <!-- ② 作答区 -->
+        <div class="spell-input">
+          <!-- 输入槽：每个词段自成一组，组内绝不拆开，只在组间换行（D-165） -->
+          <div
+            class="slot-row slot-row--slots"
+            :class="{ 'slot-row--single': !isPhrase, 'slot-row--phrase': isPhrase }"
           >
-            {{ ch }}
-          </button>
-          <span
-            v-for="n in Math.max(0, answerLength - typedWord.length)"
-            :key="'e' + n"
-            class="slot"
+            <span v-for="g in slotGroups" :key="g.key" class="slot-group">
+              <template v-for="s in g.slots" :key="s.index">
+                <button
+                  v-if="s.filled"
+                  type="button"
+                  class="slot is-filled"
+                  :aria-label="`退回到第 ${s.index + 1} 个字母`"
+                  @click="unfill(s.index)"
+                >
+                  {{ s.ch }}
+                </button>
+                <span v-else class="slot" />
+              </template>
+            </span>
+          </div>
+
+          <!-- 字母块（按数量等分，避免 5+3 参差） -->
+          <div
+            v-if="effectiveMode === 'tiles'"
+            class="slot-row slot-row--tiles"
+            :style="{ '--tile-cols': tileCols }"
+          >
+            <button
+              v-for="(t, i) in tiles"
+              :key="t.id"
+              type="button"
+              class="tile"
+              :class="{ 'is-used': usedTiles.includes(i) }"
+              :disabled="usedTiles.includes(i) || revealed"
+              @click="tapTile(t, i)"
+            >
+              {{ t.ch }}
+            </button>
+          </div>
+
+          <!-- 键盘模式（原型 input--lg） -->
+          <input
+            v-else
+            v-model="keyboardValue"
+            class="input input--lg"
+            type="text"
+            :disabled="revealed"
+            autocomplete="off"
+            autocapitalize="off"
+            autocorrect="off"
+            spellcheck="false"
+            placeholder="在这里输入单词"
+            @keyup.enter="submit"
           />
         </div>
 
-        <!-- 字母块（原型 slot-row / tile.is-used） -->
-        <div v-if="effectiveMode === 'tiles'" class="slot-row">
+        <!-- ④ 看一眼 / 跳过：白底描边按钮（D-165）。
+             `.btn--ghost` 是透明底，实测看起来像纯文本、不像按钮，且长标签在 375 档折行。
+             改用 `.btn--secondary`（白底 + 描边），标签缩短到 4 字以内，
+             完整含义由 aria-label 承载。
+             「看一眼」常驻不消失：显示期间只禁用，避免按钮消失导致「跳过」变全宽、布局跳动。 -->
+        <div v-if="!revealed" class="row">
           <button
-            v-for="(t, i) in tiles"
-            :key="t.id"
+            class="btn btn--secondary btn--sm grow"
             type="button"
-            class="tile"
-            :class="{ 'is-used': usedTiles.includes(i) }"
-            :disabled="usedTiles.includes(i) || revealed"
-            @click="tapTile(t, i)"
+            aria-label="看一眼提示，不计错次"
+            :disabled="peeked"
+            @click="peek"
           >
-            {{ t.ch }}
+            看一眼
+          </button>
+          <button
+            class="btn btn--secondary btn--sm grow"
+            type="button"
+            aria-label="跳过这个词，把它放进错题本"
+            aria-describedby="spell-skip-hint"
+            @click="skip"
+          >
+            跳过
           </button>
         </div>
+        <span id="spell-skip-hint" class="sr-only">
+          跳过会把这个词放进错题本，不计错次；不影响本次进度。
+        </span>
 
-        <!-- 键盘模式（原型 input--lg） -->
-        <input
-          v-else
-          v-model="keyboardValue"
-          class="input input--lg"
-          type="text"
-          :disabled="revealed"
-          autocomplete="off"
-          autocapitalize="off"
-          autocorrect="off"
-          spellcheck="false"
-          placeholder="在这里输入单词"
-          @keyup.enter="submit"
-        />
+        <!-- ⑤ 操作提示：说清隐藏交互（点已填字母可退回） -->
+        <p class="meta center">按顺序点字母拼出来 · 点已填的字母可退回</p>
 
         <p class="meta">连续答错 {{ sessionErrors }} 次</p>
 

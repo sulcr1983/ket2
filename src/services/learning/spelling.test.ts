@@ -102,7 +102,7 @@ describe('spelling service', () => {
     expect(rejected.card).toMatchObject({ wrong: false, wrongCount: 1 })
   })
 
-  it('enters the wrong book at 5 errors, reveals on the 4th, and exits after 2 correct', async () => {
+  it('enters the wrong book at 3 errors, reveals on the 4th, and exits after 2 correct', async () => {
     let last
     for (let index = 0; index < 5; index += 1) {
       last = await submitSpelling(
@@ -110,9 +110,11 @@ describe('spelling service', () => {
         input({ answer: 'wrong', opId: `op_dev_011${index}_dddddd`, sessionErrors: index }),
       )
       expect(last.revealAnswer).toBe(index >= 3)
+      // D-170：第 3 次拼错时入本（只在跨入的那一次标记 changed）
+      expect(last.wrongBookChanged).toBe(index === 2)
     }
     expect(last?.card).toMatchObject({ wrong: true, wrongCount: 5, wrongStreak: 0 })
-    expect(last?.wrongBookChanged).toBe(true)
+    expect(last?.wrongBookChanged).toBe(false)
 
     const first = await submitSpelling(
       db,
@@ -148,8 +150,8 @@ describe('spelling service', () => {
     expect(fourth.answerText).toBe('apple')
     expect(fourth.sessionErrors).toBe(4)
     expect(fourth.correct).toBe(false)
-    // 该词算错（已计入 wrongCount），但 5 入之前不进错题本，也没写 review
-    expect(fourth.card).toMatchObject({ wrong: false, wrongCount: 4 })
+    // 该词算错（已计入 wrongCount）；D-170 后第 3 次已入本，第 4 次不再标记 changed
+    expect(fourth.card).toMatchObject({ wrong: true, wrongCount: 4 })
     expect(fourth.wrongBookChanged).toBe(false)
     expect(await count(db, 'reviews')).toBe(0)
 
@@ -183,8 +185,8 @@ describe('spelling service', () => {
     expect(fixed.sessionErrors).toBe(0)
   })
 
-  it('never enters the wrong book solely by hitting the reveal threshold', async () => {
-    // 只在会话里连错 4 次（揭晓阈值），卡片的 wrongCount 也只到 4；错题本应为 5 入，此时不能进本。
+  it('enters the wrong book at the third error, independent of the reveal threshold', async () => {
+    // D-170：入本阈值 3 低于揭晓阈值 4；第 3 次入本，第 4 次揭晓不再重复标记 changed。
     let card: Record<string, unknown> | undefined
     for (let index = 0; index < 4; index += 1) {
       const result = await submitSpelling(
@@ -193,14 +195,14 @@ describe('spelling service', () => {
       )
       card = result.card
       expect(result.revealAnswer).toBe(index === 3)
-      expect(result.wrongBookChanged).toBe(false)
-      expect(card.wrong).toBe(false)
+      expect(result.wrongBookChanged).toBe(index === 2)
+      expect(card.wrong).toBe(index >= 2)
     }
-    expect(card).toMatchObject({ wrong: false, wrongCount: 4, wrongStreak: 0 })
-    // 错题本视图不含该词
+    expect(card).toMatchObject({ wrong: true, wrongCount: 4, wrongStreak: 0 })
+    // 错题本视图包含该词
     const wrongBook = await listWrongBook(db, { packId: 'spelling-test' })
-    expect(wrongBook).toHaveLength(0)
-    // 也没产生 review
+    expect(wrongBook).toHaveLength(1)
+    // 拼写仍不产生 review
     expect(await count(db, 'reviews')).toBe(0)
   })
 

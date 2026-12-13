@@ -1,0 +1,371 @@
+/* ============================================================
+   样张外壳（design/preview/2026-12-10/preview.css）
+   只服务审阅页：画框、工具栏、标签、hero 相对路径、图标尺寸。
+   不迁移到生产；生产差异只在 after.css。
+   ============================================================ */
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: #0f1714;
+  color: #e9f2ec;
+  padding-bottom: 80px;
+}
+
+/* ---------- 顶部工具栏 ---------- */
+.pv-bar {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  flex-wrap: wrap;
+  padding: 14px 24px;
+  background: rgba(10, 20, 16, 0.92);
+  border-bottom: 1px solid rgba(167, 227, 198, 0.18);
+  backdrop-filter: blur(12px);
+}
+
+.pv-bar__title {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.pv-bar__title b {
+  font-size: 15px;
+  letter-spacing: 0.01em;
+}
+
+.pv-bar__title span {
+  font-size: 12px;
+  color: rgba(233, 242, 236, 0.55);
+}
+
+.pv-bar__actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.pv-btn {
+  min-height: 34px;
+  padding: 0 12px;
+  border: 1px solid rgba(167, 227, 198, 0.22);
+  border-radius: 999px;
+  background: transparent;
+  color: rgba(233, 242, 236, 0.72);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.pv-btn:hover {
+  border-color: rgba(167, 227, 198, 0.5);
+  color: #e9f2ec;
+}
+
+.pv-btn.is-on {
+  background: #a7e3c6;
+  border-color: #a7e3c6;
+  color: #08291f;
+}
+
+.pv-sep {
+  width: 1px;
+  height: 20px;
+  margin: 0 4px;
+  background: rgba(167, 227, 198, 0.2);
+}
+
+/* ---------- 页面导航 ---------- */
+.pv-nav {
+  display: flex;
+  gap: 4px;
+  overflow-x: auto;
+  padding: 10px 24px;
+  border-bottom: 1px solid rgba(167, 227, 198, 0.1);
+  scrollbar-width: none;
+}
+
+.pv-nav::-webkit-scrollbar {
+  display: none;
+}
+
+.pv-nav a {
+  flex: 0 0 auto;
+  padding: 7px 11px;
+  border-radius: 999px;
+  color: rgba(233, 242, 236, 0.62);
+  font-size: 13px;
+  text-decoration: none;
+}
+
+.pv-nav a:hover {
+  background: rgba(167, 227, 198, 0.1);
+  color: #a7e3c6;
+}
+
+/* ---------- 正文与分组 ---------- */
+.pv-main {
+  width: min(100%, 900px);
+  margin: 0 auto;
+  padding: 26px 24px 80px;
+}
+
+.pv-intro {
+  padding: 16px 18px;
+  border: 1px solid rgba(167, 227, 198, 0.16);
+  border-radius: 14px;
+  background: rgba(167, 227, 198, 0.05);
+  font-size: 13px;
+  line-height: 1.65;
+  color: rgba(233, 242, 236, 0.8);
+}
+
+.pv-intro p {
+  margin: 0;
+}
+
+.pv-intro p + p {
+  margin-top: 6px;
+}
+
+.pv-intro b {
+  color: #a7e3c6;
+}
+
+.pv-group {
+  margin-top: 54px;
+  scroll-margin-top: 110px;
+}
+
+.pv-head h2 {
+  margin: 0;
+  font-size: 19px;
+  letter-spacing: 0.01em;
+}
+
+.pv-head p {
+  margin: 6px 0 0;
+  font-size: 13px;
+  line-height: 1.6;
+  color: rgba(233, 242, 236, 0.58);
+}
+
+.pv-pair {
+  display: flex;
+  justify-content: center;
+  gap: 48px;
+  padding-top: 30px;
+}
+
+body.pv-only-after .pv-frame.before {
+  display: none;
+}
+
+body.pv-only-after .pv-pair {
+  justify-content: center;
+}
+
+/* ---------- 手机画框 ---------- */
+.pv-frame {
+  position: relative;
+  flex: 0 0 375px;
+  width: 375px;
+  height: 812px;
+  border: 1px solid rgba(167, 227, 198, 0.18);
+  border-radius: 24px;
+  overflow: hidden;
+  background: var(--color-bg);
+  box-shadow: 0 24px 60px -24px rgba(0, 0, 0, 0.75);
+}
+
+.pv-frame.after {
+  border-color: rgba(167, 227, 198, 0.5);
+}
+
+.pv-frame > .app {
+  width: 100%;
+  height: 100%;
+  border-radius: 24px;
+}
+
+.pv-tag {
+  position: absolute;
+  top: -27px;
+  left: 2px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  color: rgba(233, 242, 236, 0.5);
+}
+
+.pv-frame.after .pv-tag {
+  color: #a7e3c6;
+}
+
+.pv-frame img {
+  max-width: 100%;
+}
+
+.pv-frame .content {
+  scroll-behavior: auto;
+}
+
+/* ---------- 图标 ---------- */
+.pv-ico {
+  width: 22px;
+  height: 22px;
+  flex: 0 0 auto;
+  display: inline-block;
+  vertical-align: -0.15em;
+}
+
+.pv-ico--sm {
+  width: 16px;
+  height: 16px;
+}
+
+.rotate-180 {
+  transform: rotate(180deg);
+}
+
+/* ---------- 文案对照（同一模板，改前/改后各显示一份） ---------- */
+.app.before .pv-a {
+  display: none;
+}
+
+.app.after .pv-b {
+  display: none;
+}
+
+/* ---------- hero 整图：生产 CSS 用绝对路径 /assets，预览改相对路径 ---------- */
+.pv-frame .hero--home {
+  background-image:
+    linear-gradient(
+      180deg,
+      var(--color-overlay-strong) 0%,
+      var(--color-overlay-subtle) 52%,
+      var(--color-overlay-medium) 100%
+    ),
+    url('../../../public/assets/generated/hero-home-m@2x.webp');
+}
+
+.pv-frame .hero--words {
+  background-image:
+    linear-gradient(
+      90deg,
+      var(--color-overlay-strong) 0%,
+      var(--color-overlay-medium) 45%,
+      var(--color-overlay-subtle) 100%
+    ),
+    url('../../../public/assets/generated/words@2x.webp');
+}
+
+.pv-frame .hero--store {
+  background-image:
+    linear-gradient(
+      90deg,
+      var(--color-overlay-strong) 0%,
+      var(--color-overlay-medium) 45%,
+      var(--color-overlay-subtle) 100%
+    ),
+    url('../../../public/assets/generated/store@2x.webp');
+}
+
+.pv-frame .hero--stats {
+  background-image:
+    linear-gradient(
+      90deg,
+      var(--color-overlay-strong) 0%,
+      var(--color-overlay-medium) 45%,
+      var(--color-overlay-subtle) 100%
+    ),
+    url('../../../public/assets/generated/stats@2x.webp');
+}
+
+/* ---------- 改动清单 ---------- */
+.pv-changes {
+  margin-top: 72px;
+  padding-top: 26px;
+  border-top: 1px solid rgba(167, 227, 198, 0.2);
+  scroll-margin-top: 110px;
+}
+
+.pv-changes h2 {
+  margin: 0 0 14px;
+  font-size: 19px;
+}
+
+.pv-changes table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+
+.pv-changes th,
+.pv-changes td {
+  padding: 9px 10px;
+  border-bottom: 1px solid rgba(167, 227, 198, 0.12);
+  text-align: left;
+  vertical-align: top;
+  line-height: 1.55;
+}
+
+.pv-changes th {
+  color: #a7e3c6;
+  font-weight: 600;
+}
+
+.pv-changes td {
+  color: rgba(233, 242, 236, 0.78);
+}
+
+.pv-changes code {
+  padding: 1px 5px;
+  border-radius: 5px;
+  background: rgba(167, 227, 198, 0.1);
+  color: #d3f1e2;
+  font-size: 12px;
+}
+
+.pv-changes .pv-note {
+  margin-top: 14px;
+  padding: 12px 14px;
+  border: 1px solid rgba(224, 165, 38, 0.35);
+  border-radius: 10px;
+  background: rgba(224, 165, 38, 0.08);
+  font-size: 13px;
+  line-height: 1.6;
+  color: #f7e2bc;
+}
+
+@media (max-width: 860px) {
+  .pv-pair {
+    gap: 30px;
+    transform-origin: top left;
+  }
+
+  .pv-frame {
+    transform: scale(0.82);
+    transform-origin: top center;
+    margin-bottom: -146px;
+  }
+}
+
+@media (max-width: 620px) {
+  .pv-pair {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .pv-main {
+    padding-left: 12px;
+    padding-right: 12px;
+  }
+}

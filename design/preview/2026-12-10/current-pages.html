@@ -1,0 +1,1027 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>现网页面原型 · 真实样式与真实数据</title>
+<link rel="stylesheet" href="preflight.css" />
+<link rel="stylesheet" href="../../../src/ui/tokens.css" />
+<link rel="stylesheet" href="../../../src/ui/base.css" />
+<link rel="stylesheet" href="../../../src/ui/components.css" />
+<link rel="stylesheet" href="../../../src/ui/patterns.css" />
+<style>
+/* 审阅页外壳：只负责画框与说明，不覆盖任何生产样式 */
+body { margin: 0; background: #eef2ef; color: #131d19; font-family: "Inter","PingFang SC","Microsoft YaHei",system-ui,sans-serif; padding: 28px 24px 72px; }
+.rev-head { max-width: 1240px; margin: 0 auto 26px; }
+.rev-head h1 { margin: 0 0 8px; font-size: 22px; font-weight: 700; }
+.rev-head p { margin: 0; max-width: 80ch; font-size: 14px; line-height: 1.75; color: #4d5c55; }
+.rev-head code { background: #e3efe9; padding: 1px 5px; border-radius: 5px; font-size: 12px; }
+.rev-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.rev-tags span { font-size: 12px; font-weight: 600; padding: 5px 10px; border-radius: 999px; background: #fff; border: 1px solid #d4ddd7; color: #4d5c55; }
+.rev-stage { max-width: 1240px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 30px; align-items: flex-start; }
+.rev-block { display: flex; flex-direction: column; gap: 9px; }
+.rev-block > h2 { margin: 0; font-size: 14px; font-weight: 700; }
+.rev-frame { width: 375px; height: 812px; border-radius: 26px; overflow: hidden; background: #f2f5f3; box-shadow: 0 26px 60px -36px rgba(9,22,18,.5), 0 0 0 1px rgba(19,29,25,.08); }
+.rev-frame > .app { height: 100%; }
+.ic { width: 1em; height: 1em; display: inline-block; vertical-align: middle; fill: currentColor; }
+.rotate-180 { transform: rotate(180deg); }
+
+/* ---- 仅审阅页：把生产里的绝对路径 /assets/... 改写为相对路径 ----
+   生产构建从站点根提供服务，file:// 打开时 /assets 解析不到。
+   渐变与层叠顺序完全照抄 components.css，只改 URL 前缀。 */
+.hero--home { background-image:
+  linear-gradient(180deg, var(--color-overlay-strong) 0%, var(--color-overlay-subtle) 52%, var(--color-overlay-medium) 100%),
+  url("../../../public/assets/generated/hero-home-m@2x.webp"); }
+.hero--words { background-image:
+  linear-gradient(90deg, var(--color-overlay-strong) 0%, var(--color-overlay-medium) 45%, var(--color-overlay-subtle) 100%),
+  url("../../../public/assets/generated/words@2x.webp"); }
+.hero--store { background-image:
+  linear-gradient(90deg, var(--color-overlay-strong) 0%, var(--color-overlay-medium) 45%, var(--color-overlay-subtle) 100%),
+  url("../../../public/assets/generated/store@2x.webp"); }
+.hero--stats { background-image:
+  linear-gradient(90deg, var(--color-overlay-strong) 0%, var(--color-overlay-medium) 45%, var(--color-overlay-subtle) 100%),
+  url("../../../public/assets/generated/stats@2x.webp"); }
+.hero--settings { background-image:
+  linear-gradient(90deg, var(--color-overlay-strong) 0%, var(--color-overlay-medium) 45%, var(--color-overlay-subtle) 100%),
+  url("../../../public/assets/generated/settings@2x.webp"); }
+</style>
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true"><defs><symbol id="i-ph-gear-six" viewBox="0 0 256 256"><path fill="currentColor" d="M128 80a48 48 0 1 0 48 48a48.05 48.05 0 0 0-48-48m0 80a32 32 0 1 1 32-32a32 32 0 0 1-32 32m109.94-52.79a8 8 0 0 0-3.89-5.4l-29.83-17l-.12-33.62a8 8 0 0 0-2.83-6.08a111.9 111.9 0 0 0-36.72-20.67a8 8 0 0 0-6.46.59L128 41.85L97.88 25a8 8 0 0 0-6.47-.6a112.1 112.1 0 0 0-36.68 20.75a8 8 0 0 0-2.83 6.07l-.15 33.65l-29.83 17a8 8 0 0 0-3.89 5.4a106.5 106.5 0 0 0 0 41.56a8 8 0 0 0 3.89 5.4l29.83 17l.12 33.62a8 8 0 0 0 2.83 6.08a111.9 111.9 0 0 0 36.72 20.67a8 8 0 0 0 6.46-.59L128 214.15L158.12 231a7.9 7.9 0 0 0 3.9 1a8.1 8.1 0 0 0 2.57-.42a112.1 112.1 0 0 0 36.68-20.73a8 8 0 0 0 2.83-6.07l.15-33.65l29.83-17a8 8 0 0 0 3.89-5.4a106.5 106.5 0 0 0-.03-41.52m-15 34.91l-28.57 16.25a8 8 0 0 0-3 3c-.58 1-1.19 2.06-1.81 3.06a7.94 7.94 0 0 0-1.22 4.21l-.15 32.25a95.9 95.9 0 0 1-25.37 14.3L134 199.13a8 8 0 0 0-3.91-1h-3.83a8.1 8.1 0 0 0-4.1 1l-28.84 16.1A96 96 0 0 1 67.88 201l-.11-32.2a8 8 0 0 0-1.22-4.22c-.62-1-1.23-2-1.8-3.06a8.1 8.1 0 0 0-3-3.06l-28.6-16.29a90.5 90.5 0 0 1 0-28.26l28.52-16.28a8 8 0 0 0 3-3c.58-1 1.19-2.06 1.81-3.06a7.94 7.94 0 0 0 1.22-4.21l.15-32.25a95.9 95.9 0 0 1 25.37-14.3L122 56.87a8 8 0 0 0 4.1 1h3.64a8.1 8.1 0 0 0 4.1-1l28.84-16.1A96 96 0 0 1 188.12 55l.11 32.2a8 8 0 0 0 1.22 4.22c.62 1 1.23 2 1.8 3.06a8.1 8.1 0 0 0 3 3.06l28.6 16.29a90.5 90.5 0 0 1 .05 28.29Z"/></symbol><symbol id="i-ph-caret-right" viewBox="0 0 256 256"><path fill="currentColor" d="m181.66 133.66l-80 80a8 8 0 0 1-11.32-11.32L164.69 128L90.34 53.66a8 8 0 0 1 11.32-11.32l80 80a8 8 0 0 1 0 11.32"/></symbol><symbol id="i-ph-sliders-horizontal" viewBox="0 0 256 256"><path fill="currentColor" d="M40 88h33a32 32 0 0 0 62 0h81a8 8 0 0 0 0-16h-81a32 32 0 0 0-62 0H40a8 8 0 0 0 0 16m64-24a16 16 0 1 1-16 16a16 16 0 0 1 16-16m112 104h-17a32 32 0 0 0-62 0H40a8 8 0 0 0 0 16h97a32 32 0 0 0 62 0h17a8 8 0 0 0 0-16m-48 24a16 16 0 1 1 16-16a16 16 0 0 1-16 16"/></symbol><symbol id="i-ph-speaker-high" viewBox="0 0 256 256"><path fill="currentColor" d="M155.51 24.81a8 8 0 0 0-8.42.88L77.25 80H32a16 16 0 0 0-16 16v64a16 16 0 0 0 16 16h45.25l69.84 54.31A8 8 0 0 0 160 224V32a8 8 0 0 0-4.49-7.19M32 96h40v64H32Zm112 111.64l-56-43.55V91.91l56-43.55Zm54-106.08a40 40 0 0 1 0 52.88a8 8 0 0 1-12-10.58a24 24 0 0 0 0-31.72a8 8 0 0 1 12-10.58M248 128a79.9 79.9 0 0 1-20.37 53.34a8 8 0 0 1-11.92-10.67a64 64 0 0 0 0-85.33a8 8 0 1 1 11.92-10.67A79.83 79.83 0 0 1 248 128"/></symbol><symbol id="i-ph-lock-simple" viewBox="0 0 256 256"><path fill="currentColor" d="M208 80h-32V56a48 48 0 0 0-96 0v24H48a16 16 0 0 0-16 16v112a16 16 0 0 0 16 16h160a16 16 0 0 0 16-16V96a16 16 0 0 0-16-16M96 56a32 32 0 0 1 64 0v24H96Zm112 152H48V96h160z"/></symbol><symbol id="i-ph-lightning-fill" viewBox="0 0 256 256"><path fill="currentColor" d="m213.85 125.46l-112 120a8 8 0 0 1-13.69-7l14.66-73.33l-57.63-21.64a8 8 0 0 1-3-13l112-120a8 8 0 0 1 13.69 7l-14.7 73.41l57.63 21.61a8 8 0 0 1 3 12.95Z"/></symbol><symbol id="i-ph-target-fill" viewBox="0 0 256 256"><path fill="currentColor" d="M221.87 83.16A104.1 104.1 0 1 1 195.67 49l22.67-22.68a8 8 0 0 1 11.32 11.32L167.6 99.71l-37.71 37.71l-23.95 23.95a40 40 0 0 0 62-35.67a8 8 0 1 1 16-.9a56 56 0 0 1-95.5 42.79a56 56 0 0 1 73.13-84.43l22.73-22.77a87.88 87.88 0 1 0 23.13 29.67a8 8 0 0 1 14.44-6.9"/></symbol><symbol id="i-ph-graduation-cap-fill" viewBox="0 0 256 256"><path fill="currentColor" d="M176 207.24a119 119 0 0 0 16-7.73V240a8 8 0 0 1-16 0Zm11.76-88.43l-56-29.87a8 8 0 0 0-7.52 14.12L171 128l17-9.06Zm64-29.87l-120-64a8 8 0 0 0-7.52 0l-120 64a8 8 0 0 0 0 14.12L32 117.87v48.42a15.9 15.9 0 0 0 4.06 10.65C49.16 191.53 78.51 216 128 216a130 130 0 0 0 48-8.76v-76.57l-5-2.67l-43 22.93L43.83 106L25 96l103-54.93L231 96l-18.78 10h-.06L188 118.94a8 8 0 0 1 4 6.93v73.64a115.6 115.6 0 0 0 27.94-22.57a15.9 15.9 0 0 0 4.06-10.65v-48.42l27.76-14.81a8 8 0 0 0 0-14.12"/></symbol><symbol id="i-ph-exam-fill" viewBox="0 0 256 256"><path fill="currentColor" d="M96 113.89L107.06 136H84.94ZM232 56v160a8 8 0 0 1-11.58 7.16L192 208.94l-28.42 14.22a8 8 0 0 1-7.16 0L128 208.94l-28.42 14.22a8 8 0 0 1-7.16 0L64 208.94l-28.42 14.22A8 8 0 0 1 24 216V56a16 16 0 0 1 16-16h176a16 16 0 0 1 16 16m-96.84 100.42l-32-64a8 8 0 0 0-14.32 0l-32 64a8 8 0 0 0 14.32 7.16L76.94 152h38.12l5.78 11.58a8 8 0 1 0 14.32-7.16M208 128a8 8 0 0 0-8-8h-16v-16a8 8 0 0 0-16 0v16h-16a8 8 0 0 0 0 16h16v16a8 8 0 0 0 16 0v-16h16a8 8 0 0 0 8-8"/></symbol><symbol id="i-ph-airplane-fill" viewBox="0 0 256 256"><path fill="currentColor" d="M240 136v32a8 8 0 0 1-8 8a7.6 7.6 0 0 1-1.57-.16L156 161v23.73l17.66 17.65A8 8 0 0 1 176 208v24a8 8 0 0 1-11 7.43l-37-14.81l-37 14.81A8 8 0 0 1 80 232v-24a8 8 0 0 1 2.34-5.66L100 184.69V161l-74.43 14.84A7.6 7.6 0 0 1 24 176a8 8 0 0 1-8-8v-32a8 8 0 0 1 4.42-7.16L100 89.06V44a28 28 0 0 1 56 0v45.06l79.58 39.78A8 8 0 0 1 240 136"/></symbol><symbol id="i-ph-plant-fill" viewBox="0 0 256 256"><path fill="currentColor" d="M205.41 159.07a60.9 60.9 0 0 1-31.83 8.86a71.7 71.7 0 0 1-27.36-5.66A55.55 55.55 0 0 0 136 194.51V224a8 8 0 0 1-8.53 8a8.18 8.18 0 0 1-7.47-8.25v-12.44l-38.62-38.62A52.5 52.5 0 0 1 63.44 176a45.8 45.8 0 0 1-23.92-6.67C17.73 156.09 6 125.62 8.27 87.79a8 8 0 0 1 7.52-7.52c37.83-2.23 68.3 9.46 81.5 31.25a46 46 0 0 1 6.45 28.48a4 4 0 0 1-6.89 2.43l-19.2-20.1a8 8 0 0 0-11.31 11.31l53.88 55.25c.06-.78.13-1.56.21-2.33a68.56 68.56 0 0 1 18.64-39.46l50.59-53.46a8 8 0 0 0-11.31-11.32l-49 51.82a4 4 0 0 1-6.78-1.74c-4.74-17.48-2.65-34.88 6.4-49.82c17.86-29.48 59.42-45.26 111.18-42.22a8 8 0 0 1 7.52 7.52c3 51.77-12.78 93.33-42.26 111.19"/></symbol><symbol id="i-ph-books-fill" viewBox="0 0 256 256"><path fill="currentColor" d="m231.65 194.55l-33.19-157.8a16 16 0 0 0-19-12.39l-46.81 10.06a16.08 16.08 0 0 0-12.3 19l33.19 157.8A16 16 0 0 0 169.16 224a16.3 16.3 0 0 0 3.38-.36l46.81-10.06a16.09 16.09 0 0 0 12.3-19.03M136 50.15v-.09l46.8-10l3.33 15.87L139.33 66Zm10 47.38l-3.35-15.9l46.82-10.06l3.34 15.9Zm70 100.41l-46.8 10l-3.33-15.87l46.8-10.07l3.33 15.85zM104 32H56a16 16 0 0 0-16 16v160a16 16 0 0 0 16 16h48a16 16 0 0 0 16-16V48a16 16 0 0 0-16-16M56 48h48v16H56Zm48 160H56v-16h48z"/></symbol><symbol id="i-ph-magnifying-glass" viewBox="0 0 256 256"><path fill="currentColor" d="m229.66 218.34l-50.07-50.06a88.11 88.11 0 1 0-11.31 11.31l50.06 50.07a8 8 0 0 0 11.32-11.32M40 112a72 72 0 1 1 72 72a72.08 72.08 0 0 1-72-72"/></symbol><symbol id="i-ph-star" viewBox="0 0 256 256"><path fill="currentColor" d="M239.18 97.26A16.38 16.38 0 0 0 224.92 86l-59-4.76l-22.78-55.09a16.36 16.36 0 0 0-30.27 0L90.11 81.23L31.08 86a16.46 16.46 0 0 0-9.37 28.86l45 38.83L53 211.75a16.38 16.38 0 0 0 24.5 17.82l50.5-31.08l50.53 31.08A16.4 16.4 0 0 0 203 211.75l-13.76-58.07l45-38.83a16.43 16.43 0 0 0 4.94-17.59m-15.34 5.47l-48.7 42a8 8 0 0 0-2.56 7.91l14.88 62.8a.37.37 0 0 1-.17.48c-.18.14-.23.11-.38 0l-54.72-33.65a8 8 0 0 0-8.38 0l-54.72 33.67c-.15.09-.19.12-.38 0a.37.37 0 0 1-.17-.48l14.88-62.8a8 8 0 0 0-2.56-7.91l-48.7-42c-.12-.1-.23-.19-.13-.5s.18-.27.33-.29l63.92-5.16a8 8 0 0 0 6.72-4.94l24.62-59.61c.08-.17.11-.25.35-.25s.27.08.35.25L153 91.86a8 8 0 0 0 6.75 4.92l63.92 5.16c.15 0 .24 0 .33.29s0 .4-.16.5"/></symbol><symbol id="i-ph-star-fill" viewBox="0 0 256 256"><path fill="currentColor" d="m234.29 114.85l-45 38.83L203 211.75a16.4 16.4 0 0 1-24.5 17.82L128 198.49l-50.53 31.08A16.4 16.4 0 0 1 53 211.75l13.76-58.07l-45-38.83A16.46 16.46 0 0 1 31.08 86l59-4.76l22.76-55.08a16.36 16.36 0 0 1 30.27 0l22.75 55.08l59 4.76a16.46 16.46 0 0 1 9.37 28.86Z"/></symbol><symbol id="i-ph-package-fill" viewBox="0 0 256 256"><path fill="currentColor" d="m223.68 66.15l-88-48.15a15.88 15.88 0 0 0-15.36 0l-88 48.17a16 16 0 0 0-8.32 14v95.64a16 16 0 0 0 8.32 14l88 48.17a15.88 15.88 0 0 0 15.36 0l88-48.17a16 16 0 0 0 8.32-14V80.18a16 16 0 0 0-8.32-14.03M128 32l80.35 44l-29.78 16.29l-80.35-44Zm0 88L47.65 76l33.91-18.57l80.35 44Zm88 55.85l-80 43.79v-85.81l32-17.51V152a8 8 0 0 0 16 0v-44.44l32-17.51v85.76Z"/></symbol><symbol id="i-ph-book-open-fill" viewBox="0 0 256 256"><path fill="currentColor" d="M240 56v144a8 8 0 0 1-8 8h-72a24 24 0 0 0-24 23.94a7.9 7.9 0 0 1-5.12 7.55A8 8 0 0 1 120 232a24 24 0 0 0-24-24H24a8 8 0 0 1-8-8V56a8 8 0 0 1 8-8h64a32 32 0 0 1 32 32v87.73a8.17 8.17 0 0 0 7.47 8.25a8 8 0 0 0 8.53-8V80a32 32 0 0 1 32-32h64a8 8 0 0 1 8 8"/></symbol><symbol id="i-ph-warning-circle-fill" viewBox="0 0 256 256"><path fill="currentColor" d="M128 24a104 104 0 1 0 104 104A104.11 104.11 0 0 0 128 24m-8 56a8 8 0 0 1 16 0v56a8 8 0 0 1-16 0Zm8 104a12 12 0 1 1 12-12a12 12 0 0 1-12 12"/></symbol><symbol id="i-ph-chart-bar" viewBox="0 0 256 256"><path fill="currentColor" d="M224 200h-8V40a8 8 0 0 0-8-8h-56a8 8 0 0 0-8 8v40H96a8 8 0 0 0-8 8v40H48a8 8 0 0 0-8 8v64h-8a8 8 0 0 0 0 16h192a8 8 0 0 0 0-16M160 48h40v152h-40Zm-56 48h40v104h-40Zm-48 48h32v56H56Z"/></symbol><symbol id="i-ph-house" viewBox="0 0 256 256"><path fill="currentColor" d="m219.31 108.68l-80-80a16 16 0 0 0-22.62 0l-80 80A15.87 15.87 0 0 0 32 120v96a8 8 0 0 0 8 8h64a8 8 0 0 0 8-8v-56h32v56a8 8 0 0 0 8 8h64a8 8 0 0 0 8-8v-96a15.87 15.87 0 0 0-4.69-11.32M208 208h-48v-56a8 8 0 0 0-8-8h-48a8 8 0 0 0-8 8v56H48v-88l80-80l80 80Z"/></symbol><symbol id="i-ph-books" viewBox="0 0 256 256"><path fill="currentColor" d="m231.65 194.55l-33.19-157.8a16 16 0 0 0-19-12.39l-46.81 10.06a16.08 16.08 0 0 0-12.3 19l33.19 157.8A16 16 0 0 0 169.16 224a16.3 16.3 0 0 0 3.38-.36l46.81-10.06a16.09 16.09 0 0 0 12.3-19.03M136 50.15v-.09l46.8-10l3.33 15.87L139.33 66Zm6.62 31.47l46.82-10.05l3.34 15.9L146 97.53Zm6.64 31.57l46.82-10.06l13.3 63.24l-46.82 10.06ZM216 197.94l-46.8 10l-3.33-15.87l46.8-10.07l3.33 15.85zM104 32H56a16 16 0 0 0-16 16v160a16 16 0 0 0 16 16h48a16 16 0 0 0 16-16V48a16 16 0 0 0-16-16M56 48h48v16H56Zm0 32h48v96H56Zm48 128H56v-16h48z"/></symbol><symbol id="i-ph-chart-bar-fill" viewBox="0 0 256 256"><path fill="currentColor" d="M232 208a8 8 0 0 1-8 8H32a8 8 0 0 1 0-16h8v-64a8 8 0 0 1 8-8h24a8 8 0 0 1 8 8v64h16V88a8 8 0 0 1 8-8h32a8 8 0 0 1 8 8v112h16V40a8 8 0 0 1 8-8h40a8 8 0 0 1 8 8v160h8a8 8 0 0 1 8 8"/></symbol><symbol id="i-ph-house-fill" viewBox="0 0 256 256"><path fill="currentColor" d="M224 120v96a8 8 0 0 1-8 8h-56a8 8 0 0 1-8-8v-52a4 4 0 0 0-4-4h-40a4 4 0 0 0-4 4v52a8 8 0 0 1-8 8H40a8 8 0 0 1-8-8v-96a16 16 0 0 1 4.69-11.31l80-80a16 16 0 0 1 22.62 0l80 80A16 16 0 0 1 224 120"/></symbol><symbol id="i-ph-check" viewBox="0 0 256 256"><path fill="currentColor" d="m229.66 77.66l-128 128a8 8 0 0 1-11.32 0l-56-56a8 8 0 0 1 11.32-11.32L96 188.69L218.34 66.34a8 8 0 0 1 11.32 11.32"/></symbol><symbol id="i-ph-x" viewBox="0 0 256 256"><path fill="currentColor" d="M205.66 194.34a8 8 0 0 1-11.32 11.32L128 139.31l-66.34 66.35a8 8 0 0 1-11.32-11.32L116.69 128L50.34 61.66a8 8 0 0 1 11.32-11.32L128 116.69l66.34-66.35a8 8 0 0 1 11.32 11.32L139.31 128Z"/></symbol><symbol id="i-ph-arrows-clockwise" viewBox="0 0 256 256"><path fill="currentColor" d="M224 48v48a8 8 0 0 1-8 8h-48a8 8 0 0 1 0-16h28.69l-14.63-14.63a79.56 79.56 0 0 0-56.13-23.43h-.45a79.52 79.52 0 0 0-55.89 22.77a8 8 0 0 1-11.18-11.44a96 96 0 0 1 135 .79L208 76.69V48a8 8 0 0 1 16 0m-37.59 135.29a80 80 0 0 1-112.47-.66L59.31 168H88a8 8 0 0 0 0-16H40a8 8 0 0 0-8 8v48a8 8 0 0 0 16 0v-28.69l14.63 14.63A95.43 95.43 0 0 0 130 222.06h.53a95.36 95.36 0 0 0 67.07-27.33a8 8 0 0 0-11.18-11.44Z"/></symbol><symbol id="i-ph-calendar" viewBox="0 0 256 256"><path fill="currentColor" d="M208 32h-24v-8a8 8 0 0 0-16 0v8H88v-8a8 8 0 0 0-16 0v8H48a16 16 0 0 0-16 16v160a16 16 0 0 0 16 16h160a16 16 0 0 0 16-16V48a16 16 0 0 0-16-16M72 48v8a8 8 0 0 0 16 0v-8h80v8a8 8 0 0 0 16 0v-8h24v32H48V48Zm136 160H48V96h160zm-96-88v64a8 8 0 0 1-16 0v-51.06l-4.42 2.22a8 8 0 0 1-7.16-14.32l16-8A8 8 0 0 1 112 120m59.16 30.45L152 176h16a8 8 0 0 1 0 16h-32a8 8 0 0 1-6.4-12.8l28.78-38.37a8 8 0 1 0-13.31-8.83a8 8 0 1 1-13.85-8A24 24 0 0 1 176 136a23.76 23.76 0 0 1-4.84 14.45"/></symbol><symbol id="i-ph-info" viewBox="0 0 256 256"><path fill="currentColor" d="M128 24a104 104 0 1 0 104 104A104.11 104.11 0 0 0 128 24m0 192a88 88 0 1 1 88-88a88.1 88.1 0 0 1-88 88m16-40a8 8 0 0 1-8 8a16 16 0 0 1-16-16v-40a8 8 0 0 1 0-16a16 16 0 0 1 16 16v40a8 8 0 0 1 8 8m-32-92a12 12 0 1 1 12 12a12 12 0 0 1-12-12"/></symbol><symbol id="i-ph-trash" viewBox="0 0 256 256"><path fill="currentColor" d="M216 48h-40v-8a24 24 0 0 0-24-24h-48a24 24 0 0 0-24 24v8H40a8 8 0 0 0 0 16h8v144a16 16 0 0 0 16 16h128a16 16 0 0 0 16-16V64h8a8 8 0 0 0 0-16M96 40a8 8 0 0 1 8-8h48a8 8 0 0 1 8 8v8H96Zm96 168H64V64h128Zm-80-104v64a8 8 0 0 1-16 0v-64a8 8 0 0 1 16 0m48 0v64a8 8 0 0 1-16 0v-64a8 8 0 0 1 16 0"/></symbol><symbol id="i-ph-eye" viewBox="0 0 256 256"><path fill="currentColor" d="M247.31 124.76c-.35-.79-8.82-19.58-27.65-38.41C194.57 61.26 162.88 48 128 48S61.43 61.26 36.34 86.35C17.51 105.18 9 124 8.69 124.76a8 8 0 0 0 0 6.5c.35.79 8.82 19.57 27.65 38.4C61.43 194.74 93.12 208 128 208s66.57-13.26 91.66-38.34c18.83-18.83 27.3-37.61 27.65-38.4a8 8 0 0 0 0-6.5M128 192c-30.78 0-57.67-11.19-79.93-33.25A133.5 133.5 0 0 1 25 128a133.3 133.3 0 0 1 23.07-30.75C70.33 75.19 97.22 64 128 64s57.67 11.19 79.93 33.25A133.5 133.5 0 0 1 231.05 128c-7.21 13.46-38.62 64-103.05 64m0-112a48 48 0 1 0 48 48a48.05 48.05 0 0 0-48-48m0 80a32 32 0 1 1 32-32a32 32 0 0 1-32 32"/></symbol><symbol id="i-ph-note-pencil" viewBox="0 0 256 256"><path fill="currentColor" d="m229.66 58.34l-32-32a8 8 0 0 0-11.32 0l-96 96A8 8 0 0 0 88 128v32a8 8 0 0 0 8 8h32a8 8 0 0 0 5.66-2.34l96-96a8 8 0 0 0 0-11.32M124.69 152H104v-20.69l64-64L188.69 88ZM200 76.69L179.31 56L192 43.31L212.69 64ZM224 128v80a16 16 0 0 1-16 16H48a16 16 0 0 1-16-16V48a16 16 0 0 1 16-16h80a8 8 0 0 1 0 16H48v160h160v-80a8 8 0 0 1 16 0"/></symbol><symbol id="i-ph-clock" viewBox="0 0 256 256"><path fill="currentColor" d="M128 24a104 104 0 1 0 104 104A104.11 104.11 0 0 0 128 24m0 192a88 88 0 1 1 88-88a88.1 88.1 0 0 1-88 88m64-88a8 8 0 0 1-8 8h-56a8 8 0 0 1-8-8V72a8 8 0 0 1 16 0v48h48a8 8 0 0 1 8 8"/></symbol><symbol id="i-ph-trend-up" viewBox="0 0 256 256"><path fill="currentColor" d="M240 56v64a8 8 0 0 1-16 0V75.31l-82.34 82.35a8 8 0 0 1-11.32 0L96 123.31l-66.34 66.35a8 8 0 0 1-11.32-11.32l72-72a8 8 0 0 1 11.32 0L136 140.69L212.69 64H168a8 8 0 0 1 0-16h64a8 8 0 0 1 8 8"/></symbol><symbol id="i-ph-fire" viewBox="0 0 256 256"><path fill="currentColor" d="M183.89 153.34a57.6 57.6 0 0 1-46.56 46.55a9 9 0 0 1-1.33.11a8 8 0 0 1-1.32-15.89c16.57-2.79 30.63-16.85 33.44-33.45a8 8 0 0 1 15.78 2.68ZM216 144a88 88 0 0 1-176 0c0-27.92 11-56.47 32.66-84.85a8 8 0 0 1 11.93-.89l24.12 23.41l22-60.41a8 8 0 0 1 12.63-3.41C165.21 36 216 84.55 216 144m-16 0c0-46.09-35.79-85.92-58.21-106.33l-22.27 61.07a8 8 0 0 1-13.09 3L80.06 76.16C64.09 99.21 56 122 56 144a72 72 0 0 0 144 0"/></symbol><symbol id="i-ph-flame" viewBox="0 0 256 256"><path fill="currentColor" d="M173.79 51.48a221.3 221.3 0 0 0-41.67-34.34a8 8 0 0 0-8.24 0a221.3 221.3 0 0 0-41.67 34.34C54.59 80.48 40 112.47 40 144a88 88 0 0 0 176 0c0-31.53-14.59-63.52-42.21-92.52M96 184c0-27.67 22.53-47.28 32-54.3c9.48 7 32 26.63 32 54.3a32 32 0 0 1-64 0m77.27 15.93A47.8 47.8 0 0 0 176 184c0-44-42.09-69.79-43.88-70.86a8 8 0 0 0-8.24 0C122.09 114.21 80 140 80 184a47.8 47.8 0 0 0 2.73 15.93A71.88 71.88 0 0 1 56 144c0-34.41 20.4-63.15 37.52-81.19A216.2 216.2 0 0 1 128 33.54a215.8 215.8 0 0 1 34.48 29.27C193.49 95.5 200 125 200 144a71.88 71.88 0 0 1-26.73 55.93"/></symbol><symbol id="i-ph-medal" viewBox="0 0 256 256"><path fill="currentColor" d="M216 96a88 88 0 1 0-144 67.83V240a8 8 0 0 0 11.58 7.16L128 225l44.43 22.21a8.1 8.1 0 0 0 3.57.79a8 8 0 0 0 8-8v-76.17A87.85 87.85 0 0 0 216 96M56 96a72 72 0 1 1 72 72a72.08 72.08 0 0 1-72-72m112 131.06l-36.43-18.21a8 8 0 0 0-7.16 0L88 227.06v-52.69a87.89 87.89 0 0 0 80 0ZM128 152a56 56 0 1 0-56-56a56.06 56.06 0 0 0 56 56m0-96a40 40 0 1 1-40 40a40 40 0 0 1 40-40"/></symbol><symbol id="i-ph-storefront-fill" viewBox="0 0 256 256"><path fill="currentColor" d="M231.69 93.81L217.35 43.6A16.07 16.07 0 0 0 202 32H54a16.07 16.07 0 0 0-15.35 11.6L24.31 93.81A8 8 0 0 0 24 96v16a40 40 0 0 0 16 32v72a8 8 0 0 0 8 8h160a8 8 0 0 0 8-8v-72a40 40 0 0 0 16-32V96a8 8 0 0 0-.31-2.19M88 112a24 24 0 0 1-35.12 21.26a8 8 0 0 0-1.82-1.06A24 24 0 0 1 40 112v-8h48Zm64 0a24 24 0 0 1-48 0v-8h48Zm64 0a24 24 0 0 1-11.07 20.2a8 8 0 0 0-1.8 1.05A24 24 0 0 1 168 112v-8h48Z"/></symbol><symbol id="i-ph-stack" viewBox="0 0 256 256"><path fill="currentColor" d="M230.91 172a8 8 0 0 1-2.91 10.91l-96 56a8 8 0 0 1-8.06 0l-96-56A8 8 0 0 1 36 169.09l92 53.65l92-53.65a8 8 0 0 1 10.91 2.91M220 121.09l-92 53.65l-92-53.65a8 8 0 0 0-8 13.82l96 56a8 8 0 0 0 8.06 0l96-56a8 8 0 1 0-8.06-13.82M24 80a8 8 0 0 1 4-6.91l96-56a8 8 0 0 1 8.06 0l96 56a8 8 0 0 1 0 13.82l-96 56a8 8 0 0 1-8.06 0l-96-56A8 8 0 0 1 24 80m23.88 0L128 126.74L208.12 80L128 33.26Z"/></symbol><symbol id="i-ph-student" viewBox="0 0 256 256"><path fill="currentColor" d="m226.53 56.41l-96-32a8 8 0 0 0-5.06 0l-96 32A8 8 0 0 0 24 64v80a8 8 0 0 0 16 0V75.1l33.59 11.19a64 64 0 0 0 20.65 88.05c-18 7.06-33.56 19.83-44.94 37.29a8 8 0 1 0 13.4 8.74C77.77 197.25 101.57 184 128 184s50.23 13.25 65.3 36.37a8 8 0 0 0 13.4-8.74c-11.38-17.46-27-30.23-44.94-37.29a64 64 0 0 0 20.65-88l44.12-14.7a8 8 0 0 0 0-15.18ZM176 120a48 48 0 1 1-86.65-28.45l36.12 12a8 8 0 0 0 5.06 0l36.12-12A47.9 47.9 0 0 1 176 120m-48-32.43L57.3 64L128 40.43L198.7 64Z"/></symbol><symbol id="i-ph-chalkboard" viewBox="0 0 256 256"><path fill="currentColor" d="M240 192h-8V56a16 16 0 0 0-16-16H40a16 16 0 0 0-16 16v136h-8a8 8 0 0 0 0 16h224a8 8 0 0 0 0-16M40 56h176v136h-16v-24a8 8 0 0 0-8-8h-72a8 8 0 0 0-8 8v24H72V88h112v48a8 8 0 0 0 16 0V80a8 8 0 0 0-8-8H64a8 8 0 0 0-8 8v112H40Zm144 136h-56v-16h56Z"/></symbol><symbol id="i-ph-target" viewBox="0 0 256 256"><path fill="currentColor" d="M221.87 83.16A104.1 104.1 0 1 1 195.67 49l22.67-22.68a8 8 0 0 1 11.32 11.32l-96 96a8 8 0 0 1-11.32-11.32l27.72-27.72a40 40 0 1 0 17.87 31.09a8 8 0 1 1 16-.9a56 56 0 1 1-22.38-41.65l22.75-22.75a87.88 87.88 0 1 0 23.13 29.67a8 8 0 0 1 14.44-6.9"/></symbol><symbol id="i-ph-exam" viewBox="0 0 256 256"><path fill="currentColor" d="M216 40H40a16 16 0 0 0-16 16v160a8 8 0 0 0 11.58 7.16L64 208.94l28.42 14.22a8 8 0 0 0 7.16 0L128 208.94l28.42 14.22a8 8 0 0 0 7.16 0L192 208.94l28.42 14.22A8 8 0 0 0 232 216V56a16 16 0 0 0-16-16m0 163.06l-20.42-10.22a8 8 0 0 0-7.16 0L160 207.06l-28.42-14.22a8 8 0 0 0-7.16 0L96 207.06l-28.42-14.22a8 8 0 0 0-7.16 0L40 203.06V56h176Zm-155.58-35.9a8 8 0 0 0 10.74-3.58L76.94 152h38.12l5.78 11.58a8 8 0 1 0 14.32-7.16l-32-64a8 8 0 0 0-14.32 0l-32 64a8 8 0 0 0 3.58 10.74M96 113.89L107.06 136H84.94ZM136 128a8 8 0 0 1 8-8h16v-16a8 8 0 0 1 16 0v16h16a8 8 0 0 1 0 16h-16v16a8 8 0 0 1-16 0v-16h-16a8 8 0 0 1-8-8"/></symbol><symbol id="i-ph-book-open" viewBox="0 0 256 256"><path fill="currentColor" d="M232 48h-72a40 40 0 0 0-32 16a40 40 0 0 0-32-16H24a8 8 0 0 0-8 8v144a8 8 0 0 0 8 8h72a24 24 0 0 1 24 24a8 8 0 0 0 16 0a24 24 0 0 1 24-24h72a8 8 0 0 0 8-8V56a8 8 0 0 0-8-8M96 192H32V64h64a24 24 0 0 1 24 24v112a39.8 39.8 0 0 0-24-8m128 0h-64a39.8 39.8 0 0 0-24 8V88a24 24 0 0 1 24-24h64Z"/></symbol></defs></svg>
+<header class="rev-head">
+  <h1>现网页面原型</h1>
+  <p>直接引用生产四层样式 <code>tokens.css → base.css → components.css → patterns.css</code>，结构与文案取自各页 <code>.vue</code> 模板，数据取自真实词池：<code>ket-core-parts</code> 的 82 个词条、83 个真实包名、5 个真实分组。这就是现网渲染的样子，不是我另画一套。</p>
+  <div class="rev-tags">
+    <span>真实样式</span><span>真实 82 词</span><span>真实 83 包</span><span>真实 5 分组</span><span>真实 43 图标</span>
+  </div>
+</header>
+<main class="rev-stage">
+<section class="rev-block">
+  <h2>首页</h2>
+  <div class="rev-frame"><div class="app"><div class="app__body"><section class="screen">
+    <div class="hero hero--img hero--home">
+      <div class="topbar topbar--brand">
+        <img class="brand__logo" src="../../../public/assets/generated/logo@2x.webp" alt="" />
+        <span class="brand__text">
+          <span class="brand__name">小S英语</span>
+          <span class="brand__slogan">我家的私人英语教练</span>
+        </span>
+        <span class="grow"></span>
+        <button class="iconbtn" type="button" aria-label="我的"><svg class="ic" aria-hidden="true"><use href="#i-ph-gear-six"></use></svg></button>
+      </div>
+    </div>
+    <div class="content content--split content--home">
+      <div class="col-a">
+        <div class="card card--primary mod-main">
+          <div class="mod-main__head">
+            <img class="mod-main__art" src="../../../public/assets/generated/flashcards@2x.webp" alt="" />
+            <span class="grow">
+              <span class="mod-main__name">背单词</span>
+              <span class="mod-main__sub">强化词 · KET Part1 必背核心词 · 多 Part</span>
+            </span>
+          </div>
+          <div class="mod-main__stats">
+            <span class="mod-main__meta">82 词 · 2 个 Part</span>
+            <span class="mod-main__meta">今日新词 5/15</span>
+            <span class="mod-main__meta">复习 6 个到期</span>
+          </div>
+          <div class="progress progress--on-dark"><div class="progress__fill" style="--p:34%"></div></div>
+          <button class="mod-main__cta" type="button">继续上次 <svg class="ic" aria-hidden="true"><use href="#i-ph-caret-right"></use></svg></button>
+        </div>
+        <p class="section-title">即将开放</p>
+        <div class="mods-locked" aria-label="即将开放的模块">
+          
+          <div class="mod--locked" aria-disabled="true">
+            <img src="../../../public/assets/generated/exam-44@2x.webp" alt="" />
+            <b>真题</b>
+            <span class="mod-lock"><svg class="ic" aria-hidden="true"><use href="#i-ph-lock-simple"></use></svg>即将开放</span>
+          </div>
+          <div class="mod--locked" aria-disabled="true">
+            <img src="../../../public/assets/generated/reading-44@2x.webp" alt="" />
+            <b>读课文</b>
+            <span class="mod-lock"><svg class="ic" aria-hidden="true"><use href="#i-ph-lock-simple"></use></svg>即将开放</span>
+          </div>
+          <div class="mod--locked" aria-disabled="true">
+            <img src="../../../public/assets/generated/speaking-44@2x.webp" alt="" />
+            <b>口语</b>
+            <span class="mod-lock"><svg class="ic" aria-hidden="true"><use href="#i-ph-lock-simple"></use></svg>即将开放</span>
+          </div>
+        </div>
+      </div>
+      <div class="col-b">
+        <p class="section-title">词库</p>
+        <div class="card list list--compact">
+          <button class="list__item" type="button">
+            <span class="tileicon tileicon--sky"><svg class="ic" aria-hidden="true"><use href="#i-ph-package-fill"></use></svg></span>
+            <span class="grow"><span class="entry__name">词库商店</span><span class="entry__sub">换一个词库学</span></span>
+            <svg class="ic" aria-hidden="true"><use href="#i-ph-caret-right"></use></svg>
+          </button>
+          <button class="list__item" type="button">
+            <span class="tileicon tileicon--violet"><svg class="ic" aria-hidden="true"><use href="#i-ph-book-open-fill"></use></svg></span>
+            <span class="grow"><span class="entry__name">词汇表</span><span class="entry__sub">82 词 · 2 个 Part</span></span>
+            <svg class="ic" aria-hidden="true"><use href="#i-ph-caret-right"></use></svg>
+          </button>
+          <button class="list__item" type="button">
+            <span class="tileicon tileicon--amber"><svg class="ic" aria-hidden="true"><use href="#i-ph-warning-circle-fill"></use></svg></span>
+            <span class="grow"><span class="entry__name">错题本</span><span class="entry__sub">把错的捡回来</span></span>
+            <svg class="ic" aria-hidden="true"><use href="#i-ph-caret-right"></use></svg>
+          </button>
+        </div>
+        <section class="card card--row pet-card" aria-label="宠物">
+          <img class="pet__img" src="../../../public/assets/generated/lumi-idle@2x.webp" alt="宠物 Lumi" />
+          <span class="grow">
+            <span class="entry__name">Lumi 陪着你</span>
+            <span class="entry__sub">连续 12 天 · 能量 76/100</span>
+            <div class="progress"><div class="progress__fill" style="--p:76%"></div></div>
+          </span>
+          <span class="stars" aria-hidden="true"><svg class="ic" aria-hidden="true"><use href="#i-ph-star-fill"></use></svg><svg class="ic" aria-hidden="true"><use href="#i-ph-star-fill"></use></svg><svg class="ic" aria-hidden="true"><use href="#i-ph-star-fill"></use></svg></span>
+        </section>
+      </div>
+    </div>
+  </section><nav class="tabbar" aria-label="主导航">
+  <button class="tab" type="button" is-active><svg class="ic" aria-hidden="true"><use href="#i-ph-house"></use></svg>首页<span class="tab__dot"></span></button><button class="tab" type="button"><svg class="ic" aria-hidden="true"><use href="#i-ph-books"></use></svg>背单词<span class="tab__dot"></span></button><button class="tab" type="button"><svg class="ic" aria-hidden="true"><use href="#i-ph-chart-bar"></use></svg>统计<span class="tab__dot"></span></button>
+</nav></div></div></div>
+</section>
+<section class="rev-block">
+  <h2>背单词</h2>
+  <div class="rev-frame"><div class="app"><div class="app__body"><section class="screen">
+    <div class="hero hero--img hero--words">
+      <div class="topbar">
+        <div class="topbar__title">背单词 <span class="topbar__sub">强化词 · KET Part1 必背核心词 · 多 Part</span></div>
+        <button class="iconbtn" type="button" aria-label="背词设置"><svg class="ic" aria-hidden="true"><use href="#i-ph-sliders-horizontal"></use></svg></button>
+      </div>
+      <div class="hero__body"><div class="hero__text">
+        <h1 class="hero__headline">还剩 14 个新词</h1>
+        <p class="hero__meta">82 词 · 2 个 Part · Part 1 34%</p>
+      </div></div>
+    </div>
+    <div class="content content--float content--split content--home">
+      <div class="col-a">
+        <section class="card card--float">
+          <div class="card-banner">
+            <span class="card-banner__label">今日新词</span>
+            <img class="card-banner__art" src="../../../public/assets/generated/flashcards@2x.webp" alt="" />
+          </div>
+          <div class="row row--between">
+            <span class="card__title">继续学习</span>
+            <span class="chip chip--mint">多 Part</span>
+          </div>
+          <div class="progress"><div class="progress__fill" style="--p:34%"></div></div>
+          <p class="meta">今日还剩 14 个新词 · Part 1进度 34%</p>
+          <button class="btn btn--primary btn--block" type="button">开始学习新词</button>
+          <button class="btn btn--secondary btn--block" type="button">选择 Part（2）<svg class="ic" aria-hidden="true"><use href="#i-ph-caret-right"></use></svg></button>
+        </section>
+        <section class="card card--tint stack stack--sm">
+          <div class="row row--between">
+            <span class="card__title">本次关卡</span>
+            <button class="link" type="button">调整</button>
+          </div>
+          <div class="row row--wrap">
+            <button class="chip chip--outline is-on is-fixed" type="button" disabled><svg class="ic" aria-hidden="true"><use href="#i-ph-lock-simple"></use></svg>识别</button>
+            <button class="chip chip--outline is-on" type="button">词卡</button>
+            <button class="chip chip--outline is-on" type="button">朗读</button>
+            <button class="chip chip--outline is-on" type="button">拼写</button>
+          </div>
+          <p class="meta">识别关必开；关闭的关卡本次不出现。</p>
+        </section>
+        <button class="btn btn--secondary btn--block" type="button">继续上次学到一半的进度</button>
+      </div>
+      <div class="col-b">
+        <section class="card card--amber stack stack--sm">
+          <div class="row row--between">
+            <span class="card__title">复习</span>
+            <span class="chip chip--amber">6 个到期</span>
+          </div>
+          <p class="meta">先把到期的词过一遍，再学新词更稳。</p>
+          <button class="btn btn--secondary btn--block" type="button">去复习 <svg class="ic" aria-hidden="true"><use href="#i-ph-caret-right"></use></svg></button>
+        </section>
+        <p class="section-title">词库</p>
+        <section class="card card--row card--current">
+          <img class="ill--packcover" src="../../../public/assets/generated/pack-96@2x.webp" alt="" />
+          <span class="grow">
+            <span class="card__title">强化词 · KET Part1 必背核心词 · 多 Part</span>
+            <span class="meta">82 词 · 2 个 Part · 正在使用</span>
+          </span>
+          <button class="link" type="button">切换</button>
+        </section>
+        <div class="stats">
+          <button class="card card--tile" type="button"><span class="entry__name">词汇表</span><span class="entry__sub">82 词</span></button>
+          <button class="card card--tile" type="button"><span class="entry__name">错题本</span><span class="entry__sub">6 个待巩固</span></button>
+        </div>
+      </div>
+    </div>
+  </section><nav class="tabbar" aria-label="主导航">
+  <button class="tab" type="button"><svg class="ic" aria-hidden="true"><use href="#i-ph-house"></use></svg>首页<span class="tab__dot"></span></button><button class="tab" type="button" is-active><svg class="ic" aria-hidden="true"><use href="#i-ph-books"></use></svg>背单词<span class="tab__dot"></span></button><button class="tab" type="button"><svg class="ic" aria-hidden="true"><use href="#i-ph-chart-bar"></use></svg>统计<span class="tab__dot"></span></button>
+</nav></div></div></div>
+</section>
+<section class="rev-block">
+  <h2>词库商店</h2>
+  <div class="rev-frame"><div class="app"><div class="app__body"><section class="screen">
+    <div class="hero hero--img hero--store">
+      <div class="topbar">
+        <button class="iconbtn" type="button" aria-label="返回"><svg class="ic ic rotate-180" aria-hidden="true"><use href="#i-ph-caret-right"></use></svg></button>
+        <div class="topbar__title">词库商店</div>
+      </div>
+      <div class="hero__body"><div class="hero__text"><p class="hero__meta">官方与拓展学习包 · 离线可用</p></div></div>
+    </div>
+    <div class="content content--float content--split">
+      <div class="col-a">
+        <label class="search"><svg class="ic" aria-hidden="true"><use href="#i-ph-magnifying-glass"></use></svg><input class="input" type="search" placeholder="搜索词库 / 分类 / 简介" aria-label="搜索词库" /></label>
+        <div class="segmented segmented--full" role="tablist" aria-label="筛选">
+          <button class="is-on" type="button">全部</button><button type="button">已下载</button><button type="button">可下载</button>
+        </div>
+        <div class="row row--wrap" role="group" aria-label="排序">
+          <button class="chip chip--outline is-on" type="button">默认</button>
+          <button class="chip chip--outline" type="button">名称</button>
+          <button class="chip chip--outline" type="button">最近更新</button>
+        </div>
+        <section class="pack-group">
+          <button class="pack-group__head" type="button" aria-expanded="true">
+            <span class="tileicon tileicon--sky"><svg class="ic" aria-hidden="true"><use href="#i-ph-target-fill"></use></svg></span>
+            <span class="grow"><b>剑桥考级</b><span class="meta">YLE · KET · PET</span></span>
+            <span class="chip chip--mint">已下载 2/10</span>
+            <svg class="ic" aria-hidden="true"><use href="#i-ph-caret-up"></use></svg>
+          </button>
+          <div class="packs">
+            <article class="card pack-card">
+              <div class="row row--between">
+                <img class="ill ill--cover" src="../../../public/assets/generated/pack-64@2x.webp" alt="" />
+                <span class="grow">
+                  <span class="pack__name">PET 官方词库（B1）</span>
+                  <span class="pack__desc">2851 词 · 剑桥考级</span>
+                </span>
+                <span class="stack stack--sm pack-card__chips">
+                  <span class="chip chip--outline">未安装</span>
+                </span>
+              </div>
+              <div class="row row--between pack-card__foot">
+                <span class="meta">2851 词</span>
+                <span class="row pack-card__actions">
+                  <button class="btn btn--list btn--sm" type="button">安装</button>
+                  <button class="btn btn--secondary btn--sm" type="button">详情</button>
+                </span>
+              </div>
+            </article>
+            <article class="card pack-card">
+              <div class="row row--between">
+                <img class="ill ill--cover" src="../../../public/assets/generated/pack-64@2x.webp" alt="" />
+                <span class="grow">
+                  <span class="pack__name">KET 官方词库</span>
+                  <span class="pack__desc">1711 词 · 剑桥考级</span>
+                </span>
+                <span class="stack stack--sm pack-card__chips">
+                  <span class="chip chip--outline">未安装</span>
+                </span>
+              </div>
+              <div class="row row--between pack-card__foot">
+                <span class="meta">1711 词</span>
+                <span class="row pack-card__actions">
+                  <button class="btn btn--list btn--sm" type="button">安装</button>
+                  <button class="btn btn--secondary btn--sm" type="button">详情</button>
+                </span>
+              </div>
+            </article>
+            <article class="card pack-card">
+              <div class="row row--between">
+                <img class="ill ill--cover" src="../../../public/assets/generated/pack-64@2x.webp" alt="" />
+                <span class="grow">
+                  <span class="pack__name">培训机构 KET 听力讲义 · 真题高频词</span>
+                  <span class="pack__desc">904 词 · 27 个 Part · 剑桥考级</span>
+                </span>
+                <span class="stack stack--sm pack-card__chips">
+                  <span class="chip chip--outline">未安装</span>
+                </span>
+              </div>
+              <div class="row row--between pack-card__foot">
+                <span class="meta">904 词 · 27 个 Part</span>
+                <span class="row pack-card__actions">
+                  <button class="btn btn--list btn--sm" type="button">安装</button>
+                  <button class="btn btn--secondary btn--sm" type="button">详情</button>
+                </span>
+              </div>
+            </article>
+            <article class="card pack-card">
+              <div class="row row--between">
+                <img class="ill ill--cover" src="../../../public/assets/generated/pack-64@2x.webp" alt="" />
+                <span class="grow">
+                  <span class="pack__name">培训机构 KET 阅读讲义 · 真题高频词</span>
+                  <span class="pack__desc">646 词 · 25 个 Part · 剑桥考级</span>
+                </span>
+                <span class="stack stack--sm pack-card__chips">
+                  <span class="chip chip--outline">未安装</span>
+                </span>
+              </div>
+              <div class="row row--between pack-card__foot">
+                <span class="meta">646 词 · 25 个 Part</span>
+                <span class="row pack-card__actions">
+                  <button class="btn btn--list btn--sm" type="button">安装</button>
+                  <button class="btn btn--secondary btn--sm" type="button">详情</button>
+                </span>
+              </div>
+            </article></div>
+        </section><section class="pack-group">
+          <button class="pack-group__head" type="button" aria-expanded="false">
+            <span class="tileicon tileicon--violet"><svg class="ic" aria-hidden="true"><use href="#i-ph-graduation-cap-fill"></use></svg></span>
+            <span class="grow"><b>教材同步</b><span class="meta">人教 · 外研社 · 北师大</span></span>
+            <span class="chip chip--mint">已下载 0/40</span>
+            <svg class="ic" aria-hidden="true"><use href="#i-ph-caret-down"></use></svg>
+          </button>
+          
+        </section><section class="pack-group">
+          <button class="pack-group__head" type="button" aria-expanded="false">
+            <span class="tileicon tileicon--amber"><svg class="ic" aria-hidden="true"><use href="#i-ph-exam-fill"></use></svg></span>
+            <span class="grow"><b>国内考试</b><span class="meta">四六级 · 考研 · 专四八</span></span>
+            <span class="chip chip--mint">已下载 0/17</span>
+            <svg class="ic" aria-hidden="true"><use href="#i-ph-caret-down"></use></svg>
+          </button>
+          
+        </section><section class="pack-group">
+          <button class="pack-group__head" type="button" aria-expanded="false">
+            <span class="tileicon tileicon--mint"><svg class="ic" aria-hidden="true"><use href="#i-ph-airplane-fill"></use></svg></span>
+            <span class="grow"><b>出国考试</b><span class="meta">雅思 · 托福 · GRE · BEC</span></span>
+            <span class="chip chip--mint">已下载 0/12</span>
+            <svg class="ic" aria-hidden="true"><use href="#i-ph-caret-down"></use></svg>
+          </button>
+          
+        </section><section class="pack-group">
+          <button class="pack-group__head" type="button" aria-expanded="false">
+            <span class="tileicon tileicon--sky"><svg class="ic" aria-hidden="true"><use href="#i-ph-plant-fill"></use></svg></span>
+            <span class="grow"><b>启蒙与高频</b><span class="meta">Sight Words · 基础词</span></span>
+            <span class="chip chip--mint">已下载 0/4</span>
+            <svg class="ic" aria-hidden="true"><use href="#i-ph-caret-down"></use></svg>
+          </button>
+          
+        </section>
+      </div>
+    </div>
+  </section><nav class="tabbar" aria-label="主导航">
+  <button class="tab" type="button"><svg class="ic" aria-hidden="true"><use href="#i-ph-house"></use></svg>首页<span class="tab__dot"></span></button><button class="tab" type="button" is-active><svg class="ic" aria-hidden="true"><use href="#i-ph-books"></use></svg>背单词<span class="tab__dot"></span></button><button class="tab" type="button"><svg class="ic" aria-hidden="true"><use href="#i-ph-chart-bar"></use></svg>统计<span class="tab__dot"></span></button>
+</nav></div></div></div>
+</section>
+<section class="rev-block">
+  <h2>内容包详情</h2>
+  <div class="rev-frame"><div class="app"><div class="app__body"><section class="screen">
+    <div class="lightbar"><div class="topbar">
+      <button class="iconbtn iconbtn--plain" type="button" aria-label="返回词库商店"><svg class="ic ic rotate-180" aria-hidden="true"><use href="#i-ph-caret-right"></use></svg></button>
+      <div class="topbar__title">内容包</div>
+      <button class="iconbtn iconbtn--plain" type="button" aria-label="卸载"><svg class="ic" aria-hidden="true"><use href="#i-ph-trash"></use></svg></button>
+    </div></div>
+    <div class="content content--split">
+      <div class="col-a">
+        <section class="card card--row">
+          <img class="ill--packcover" src="../../../public/assets/generated/pack@2x.webp" alt="" />
+          <span class="grow">
+            <span class="card__title">强化词 · KET Part1 必背核心词 · 多 Part</span>
+            <span class="row row--wrap">
+              <span class="chip">v2026.12.7.1</span>
+              <span class="chip chip--mint">正在使用</span>
+              <span class="chip chip--outline">剑桥 · 高频词</span>
+            </span>
+            <span class="pack__desc">82 词 · 2 个 Part</span>
+            <span class="pack__intro">按 2 个 Part 组织，每个 Part 含识别、词卡、朗读、拼写四关。</span>
+          </span>
+        </section>
+        <section class="card">
+          <div class="row row--between"><b>整体进度</b><b>34%</b></div>
+          <div class="progress"><div class="progress__fill" style="--p:34%"></div></div>
+          <p class="meta">已学 28 / 82 词</p>
+        </section>
+      </div>
+      <div class="col-b">
+        <div class="row row--between">
+          <p class="section-title">Part 列表</p>
+          <button class="link" type="button">查看全部 <svg class="ic" aria-hidden="true"><use href="#i-ph-caret-right"></use></svg></button>
+        </div>
+        <button class="card card--row card--current" type="button">
+          <span class="grow"><b>Part 1</b><span class="part__theme">ket-core</span></span>
+          <span class="stack stack--sm part__right"><span class="chip chip--mint">进行中</span><span class="part__pct">68%</span></span>
+        </button>
+        <button class="card card--row" type="button">
+          <span class="grow"><b>Part 2</b><span class="part__theme">ket-core</span></span>
+          <span class="stack stack--sm part__right"><span class="chip">未开始</span><span class="part__pct">0%</span></span>
+        </button>
+      </div>
+    </div>
+  </section><nav class="tabbar" aria-label="主导航">
+  <button class="tab" type="button"><svg class="ic" aria-hidden="true"><use href="#i-ph-house"></use></svg>首页<span class="tab__dot"></span></button><button class="tab" type="button" is-active><svg class="ic" aria-hidden="true"><use href="#i-ph-books"></use></svg>背单词<span class="tab__dot"></span></button><button class="tab" type="button"><svg class="ic" aria-hidden="true"><use href="#i-ph-chart-bar"></use></svg>统计<span class="tab__dot"></span></button>
+</nav></div></div></div>
+</section>
+<section class="rev-block">
+  <h2>Part 列表</h2>
+  <div class="rev-frame"><div class="app"><div class="app__body"><section class="screen">
+    <div class="lightbar"><div class="topbar">
+      <button class="iconbtn iconbtn--plain" type="button" aria-label="返回"><svg class="ic ic rotate-180" aria-hidden="true"><use href="#i-ph-caret-right"></use></svg></button>
+      <div class="topbar__title">Part 列表 <span class="topbar__sub">强化词 · KET Part1 必背核心词 · 多 Part</span></div>
+    </div></div>
+    <div class="content content--center">
+      <section class="card card--tint card--row">
+        <img class="ill ill--mini" src="../../../public/assets/generated/calendar@2x.webp" alt="" />
+        <span class="grow">
+          <span class="entry__name">不锁后续 Part</span>
+          <span class="entry__sub">可以先学任意一个；已完成的 Part 也能重学。</span>
+        </span>
+      </section>
+      <div class="parts-grid">
+        <button class="card card--row card--current" type="button">
+          <span class="grow"><b>Part 1</b><span class="part__theme">ket-core</span></span>
+          <span class="stack stack--sm part__right"><span class="chip chip--mint">进行中</span><span class="part__pct">68%</span></span>
+        </button>
+        <button class="card card--row" type="button">
+          <span class="grow"><b>Part 2</b><span class="part__theme">ket-core</span></span>
+          <span class="stack stack--sm part__right"><span class="chip">未开始</span><span class="part__pct">0%</span></span>
+        </button>
+      </div>
+      <p class="meta center">共 2 个 Part</p>
+    </div>
+  </section><nav class="tabbar" aria-label="主导航">
+  <button class="tab" type="button"><svg class="ic" aria-hidden="true"><use href="#i-ph-house"></use></svg>首页<span class="tab__dot"></span></button><button class="tab" type="button" is-active><svg class="ic" aria-hidden="true"><use href="#i-ph-books"></use></svg>背单词<span class="tab__dot"></span></button><button class="tab" type="button"><svg class="ic" aria-hidden="true"><use href="#i-ph-chart-bar"></use></svg>统计<span class="tab__dot"></span></button>
+</nav></div></div></div>
+</section>
+<section class="rev-block">
+  <h2>词汇表 · 真实 82 词</h2>
+  <div class="rev-frame"><div class="app"><div class="app__body"><section class="screen">
+    <div class="lightbar"><div class="topbar">
+      <button class="iconbtn iconbtn--plain" type="button" aria-label="返回"><svg class="ic ic rotate-180" aria-hidden="true"><use href="#i-ph-caret-right"></use></svg></button>
+      <div class="topbar__title">词汇表 <span class="topbar__sub">82 词 · 已掌握 12</span></div>
+    </div></div>
+    <div class="content">
+      <label class="search"><svg class="ic" aria-hidden="true"><use href="#i-ph-magnifying-glass"></use></svg><input class="input" type="search" placeholder="搜索单词或释义" aria-label="搜索单词或释义" /></label>
+      <div class="row" role="group" aria-label="筛选">
+        <button class="chip chip--outline is-on" type="button">全部</button><button class="chip chip--outline" type="button">未掌握</button><button class="chip chip--outline" type="button">学习中</button><button class="chip chip--outline" type="button">已掌握</button>
+      </div>
+      <div class="alpha-bar" role="group" aria-label="按首字母筛选">
+        <button class="chip chip--outline is-on" type="button">全部</button>
+        <button class="chip chip--outline" type="button">A</button><button class="chip chip--outline" type="button">B</button><button class="chip chip--outline" type="button">C</button><button class="chip chip--outline" type="button">D</button><button class="chip chip--outline" type="button">E</button><button class="chip chip--outline" type="button">F</button><button class="chip chip--outline" type="button">G</button><button class="chip chip--outline" type="button">H</button><button class="chip chip--outline" type="button">I</button><button class="chip chip--outline" type="button">L</button><button class="chip chip--outline" type="button">M</button><button class="chip chip--outline" type="button">N</button><button class="chip chip--outline" type="button">O</button><button class="chip chip--outline" type="button">P</button><button class="chip chip--outline" type="button">R</button><button class="chip chip--outline" type="button">S</button><button class="chip chip--outline" type="button">T</button><button class="chip chip--outline" type="button">U</button><button class="chip chip--outline" type="button">V</button><button class="chip chip--outline" type="button">W</button>
+      </div>
+      <div class="vlist vlist--rows">
+        <div class="vlist__row" role="button" tabindex="0">
+          <span class="vlist__word"><b>another</b><span class="vlist__ph">ə'nʌðə</span></span>
+          <span class="vlist__meta"><span class="list__sub">adj. 另一个</span><span class="chip chip--mint">已掌握</span></span>
+          <button class="iconbtn vlist__fav" type="button" aria-label="收藏 another"><svg class="ic" aria-hidden="true"><use href="#i-ph-star"></use></svg></button>
+        </div><div class="vlist__row" role="button" tabindex="0">
+          <span class="vlist__word"><b>appointment</b><span class="vlist__ph">ə'pɒintmənt</span></span>
+          <span class="vlist__meta"><span class="list__sub">n. 预约</span><span class="chip chip--outline">未掌握</span></span>
+          <button class="iconbtn vlist__fav" type="button" aria-label="收藏 appointment"><svg class="ic" aria-hidden="true"><use href="#i-ph-star"></use></svg></button>
+        </div><div class="vlist__row" role="button" tabindex="0">
+          <span class="vlist__word"><b>available</b><span class="vlist__ph">ə'veiləbl</span></span>
+          <span class="vlist__meta"><span class="list__sub">adj. 有空的；可用的</span><span class="chip chip--outline">未掌握</span></span>
+          <button class="iconbtn vlist__fav" type="button" aria-label="收藏 available"><svg class="ic" aria-hidden="true"><use href="#i-ph-star"></use></svg></button>
+        </div><div class="vlist__row" role="button" tabindex="0">
+          <span class="vlist__word"><b>best</b><span class="vlist__ph">best</span></span>
+          <span class="vlist__meta"><span class="list__sub">adj. 最好的</span><span class="chip chip--mint">学习中</span></span>
+          <button class="iconbtn vlist__fav" type="button" aria-label="收藏 best"><svg class="ic" aria-hidden="true"><use href="#i-ph-star"></use></svg></button>
+        </div><div class="vlist__row" role="button" tabindex="0">
+          <span class="vlist__word"><b>book</b><span class="vlist__ph">buk</span></span>
+          <span class="vlist__meta"><span class="list__sub">v. 预订</span><span class="chip chip--outline">未掌握</span></span>
+          <button class="iconbtn vlist__fav" type="button" aria-label="收藏 book"><svg class="ic" aria-hidden="true"><use href="#i-ph-star"></use></svg></button>
+        </div><div class="vlist__row" role="button" tabindex="0">
+          <span class="vlist__word"><b>borrow</b><span class="vlist__ph">'bɒrəu</span></span>
+          <span class="vlist__meta"><span class="list__sub">v. 借入</span><span class="chip chip--outline">未掌握</span></span>
+          <button class="iconbtn vlist__fav" type="button" aria-label="收藏 borrow"><svg class="ic" aria-hidden="true"><use href="#i-ph-star"></use></svg></button>
+        </div><div class="vlist__row" role="button" tabindex="0">
+          <span class="vlist__word"><b>brilliantly</b><span class="vlist__ph">'brijəntli</span></span>
+          <span class="vlist__meta"><span class="list__sub">adv. 出色地</span><span class="chip chip--mint">学习中</span></span>
+          <button class="iconbtn vlist__fav" type="button" aria-label="收藏 brilliantly"><svg class="ic" aria-hidden="true"><use href="#i-ph-star"></use></svg></button>
+        </div><div class="vlist__row" role="button" tabindex="0">
+          <span class="vlist__word"><b>bring</b><span class="vlist__ph">briŋ</span></span>
+          <span class="vlist__meta"><span class="list__sub">v. 带来</span><span class="chip chip--mint">已掌握</span></span>
+          <button class="iconbtn vlist__fav" type="button" aria-label="收藏 bring"><svg class="ic" aria-hidden="true"><use href="#i-ph-star"></use></svg></button>
+        </div><div class="vlist__row" role="button" tabindex="0">
+          <span class="vlist__word"><b>carefully</b><span class="vlist__ph">'kɛəfuli</span></span>
+          <span class="vlist__meta"><span class="list__sub">adv. 仔细地</span><span class="chip chip--outline">未掌握</span></span>
+          <button class="iconbtn vlist__fav" type="button" aria-label="收藏 carefully"><svg class="ic" aria-hidden="true"><use href="#i-ph-star"></use></svg></button>
+        </div><div class="vlist__row" role="button" tabindex="0">
+          <span class="vlist__word"><b>change</b><span class="vlist__ph">tʃeindʒ</span></span>
+          <span class="vlist__meta"><span class="list__sub">v. 改变</span><span class="chip chip--mint">学习中</span></span>
+          <button class="iconbtn vlist__fav" type="button" aria-label="收藏 change"><svg class="ic" aria-hidden="true"><use href="#i-ph-star"></use></svg></button>
+        </div><div class="vlist__row" role="button" tabindex="0">
+          <span class="vlist__word"><b>choose</b><span class="vlist__ph">tʃu:z</span></span>
+          <span class="vlist__meta"><span class="list__sub">v. 选择</span><span class="chip chip--outline">未掌握</span></span>
+          <button class="iconbtn vlist__fav" type="button" aria-label="收藏 choose"><svg class="ic" aria-hidden="true"><use href="#i-ph-star"></use></svg></button>
+        </div><div class="vlist__row" role="button" tabindex="0">
+          <span class="vlist__word"><b>competition</b><span class="vlist__ph">.kɒmpi'tiʃən</span></span>
+          <span class="vlist__meta"><span class="list__sub">n. 比赛</span><span class="chip chip--outline">未掌握</span></span>
+          <button class="iconbtn vlist__fav" type="button" aria-label="收藏 competition"><svg class="ic" aria-hidden="true"><use href="#i-ph-star"></use></svg></button>
+        </div><div class="vlist__row" role="button" tabindex="0">
+          <span class="vlist__word"><b>complete</b><span class="vlist__ph">kəm'pli:t</span></span>
+          <span class="vlist__meta"><span class="list__sub">v. 完成；完整的</span><span class="chip chip--mint">学习中</span></span>
+          <button class="iconbtn vlist__fav" type="button" aria-label="收藏 complete"><svg class="ic" aria-hidden="true"><use href="#i-ph-star"></use></svg></button>
+        </div><div class="vlist__row" role="button" tabindex="0">
+          <span class="vlist__word"><b>concert</b><span class="vlist__ph">'kɒnsət</span></span>
+          <span class="vlist__meta"><span class="list__sub">n. 音乐会</span><span class="chip chip--outline">未掌握</span></span>
+          <button class="iconbtn vlist__fav" type="button" aria-label="收藏 concert"><svg class="ic" aria-hidden="true"><use href="#i-ph-star"></use></svg></button>
+        </div><div class="vlist__row" role="button" tabindex="0">
+          <span class="vlist__word"><b>correctly</b><span class="vlist__ph">kə'rektli</span></span>
+          <span class="vlist__meta"><span class="list__sub">adv. 正确地</span><span class="chip chip--mint">已掌握</span></span>
+          <button class="iconbtn vlist__fav" type="button" aria-label="收藏 correctly"><svg class="ic" aria-hidden="true"><use href="#i-ph-star"></use></svg></button>
+        </div><div class="vlist__row" role="button" tabindex="0">
+          <span class="vlist__word"><b>daily</b><span class="vlist__ph">'deili</span></span>
+          <span class="vlist__meta"><span class="list__sub">adj. 每天的</span><span class="chip chip--mint">学习中</span></span>
+          <button class="iconbtn vlist__fav" type="button" aria-label="收藏 daily"><svg class="ic" aria-hidden="true"><use href="#i-ph-star"></use></svg></button>
+        </div><div class="vlist__row" role="button" tabindex="0">
+          <span class="vlist__word"><b>dangerous</b><span class="vlist__ph">'deindʒərəs</span></span>
+          <span class="vlist__meta"><span class="list__sub">adj. 危险的</span><span class="chip chip--outline">未掌握</span></span>
+          <button class="iconbtn vlist__fav" type="button" aria-label="收藏 dangerous"><svg class="ic" aria-hidden="true"><use href="#i-ph-star"></use></svg></button>
+        </div><div class="vlist__row" role="button" tabindex="0">
+          <span class="vlist__word"><b>delicious</b><span class="vlist__ph">di'liʃəs</span></span>
+          <span class="vlist__meta"><span class="list__sub">adj. 美味的</span><span class="chip chip--outline">未掌握</span></span>
+          <button class="iconbtn vlist__fav" type="button" aria-label="收藏 delicious"><svg class="ic" aria-hidden="true"><use href="#i-ph-star"></use></svg></button>
+        </div><div class="vlist__row" role="button" tabindex="0">
+          <span class="vlist__word"><b>different</b><span class="vlist__ph">'difərənt</span></span>
+          <span class="vlist__meta"><span class="list__sub">adj. 不同的</span><span class="chip chip--mint">学习中</span></span>
+          <button class="iconbtn vlist__fav" type="button" aria-label="收藏 different"><svg class="ic" aria-hidden="true"><use href="#i-ph-star"></use></svg></button>
+        </div><div class="vlist__row" role="button" tabindex="0">
+          <span class="vlist__word"><b>difficult</b><span class="vlist__ph">'difikəlt</span></span>
+          <span class="vlist__meta"><span class="list__sub">adj. 困难的</span><span class="chip chip--outline">未掌握</span></span>
+          <button class="iconbtn vlist__fav" type="button" aria-label="收藏 difficult"><svg class="ic" aria-hidden="true"><use href="#i-ph-star"></use></svg></button>
+        </div><div class="vlist__row" role="button" tabindex="0">
+          <span class="vlist__word"><b>enter</b><span class="vlist__ph">'entə</span></span>
+          <span class="vlist__meta"><span class="list__sub">v. 进入</span><span class="chip chip--outline">未掌握</span></span>
+          <button class="iconbtn vlist__fav" type="button" aria-label="收藏 enter"><svg class="ic" aria-hidden="true"><use href="#i-ph-star"></use></svg></button>
+        </div><div class="vlist__row" role="button" tabindex="0">
+          <span class="vlist__word"><b>entrance</b><span class="vlist__ph">'entrəns</span></span>
+          <span class="vlist__meta"><span class="list__sub">n. 入口</span><span class="chip chip--mint">已掌握</span></span>
+          <button class="iconbtn vlist__fav" type="button" aria-label="收藏 entrance"><svg class="ic" aria-hidden="true"><use href="#i-ph-star"></use></svg></button>
+        </div><div class="vlist__row" role="button" tabindex="0">
+          <span class="vlist__word"><b>equipment</b><span class="vlist__ph">i'kwipmənt</span></span>
+          <span class="vlist__meta"><span class="list__sub">n. 设备</span><span class="chip chip--outline">未掌握</span></span>
+          <button class="iconbtn vlist__fav" type="button" aria-label="收藏 equipment"><svg class="ic" aria-hidden="true"><use href="#i-ph-star"></use></svg></button>
+        </div><div class="vlist__row" role="button" tabindex="0">
+          <span class="vlist__word"><b>especially</b><span class="vlist__ph">i'speʃəli</span></span>
+          <span class="vlist__meta"><span class="list__sub">adv. 尤其</span><span class="chip chip--outline">未掌握</span></span>
+          <button class="iconbtn vlist__fav" type="button" aria-label="收藏 especially"><svg class="ic" aria-hidden="true"><use href="#i-ph-star"></use></svg></button>
+        </div><div class="vlist__row" role="button" tabindex="0">
+          <span class="vlist__word"><b>expensive</b><span class="vlist__ph">ik'spensiv</span></span>
+          <span class="vlist__meta"><span class="list__sub">adj. 昂贵的</span><span class="chip chip--mint">学习中</span></span>
+          <button class="iconbtn vlist__fav" type="button" aria-label="收藏 expensive"><svg class="ic" aria-hidden="true"><use href="#i-ph-star"></use></svg></button>
+        </div><div class="vlist__row" role="button" tabindex="0">
+          <span class="vlist__word"><b>experience</b><span class="vlist__ph">ik'spiəriəns</span></span>
+          <span class="vlist__meta"><span class="list__sub">n. 经历；经验</span><span class="chip chip--outline">未掌握</span></span>
+          <button class="iconbtn vlist__fav" type="button" aria-label="收藏 experience"><svg class="ic" aria-hidden="true"><use href="#i-ph-star"></use></svg></button>
+        </div><div class="vlist__row" role="button" tabindex="0">
+          <span class="vlist__word"><b>fantastic</b><span class="vlist__ph">fæn'tæstik</span></span>
+          <span class="vlist__meta"><span class="list__sub">adj. 极好的</span><span class="chip chip--outline">未掌握</span></span>
+          <button class="iconbtn vlist__fav" type="button" aria-label="收藏 fantastic"><svg class="ic" aria-hidden="true"><use href="#i-ph-star"></use></svg></button>
+        </div><div class="vlist__row" role="button" tabindex="0">
+          <span class="vlist__word"><b>festival</b><span class="vlist__ph">'festəvəl</span></span>
+          <span class="vlist__meta"><span class="list__sub">n. 节日；庆典</span><span class="chip chip--mint">学习中</span></span>
+          <button class="iconbtn vlist__fav" type="button" aria-label="收藏 festival"><svg class="ic" aria-hidden="true"><use href="#i-ph-star"></use></svg></button>
+        </div><div class="vlist__row" role="button" tabindex="0">
+          <span class="vlist__word"><b>finish</b><span class="vlist__ph">'finiʃ</span></span>
+          <span class="vlist__meta"><span class="list__sub">v. 完成</span><span class="chip chip--mint">已掌握</span></span>
+          <button class="iconbtn vlist__fav" type="button" aria-label="收藏 finish"><svg class="ic" aria-hidden="true"><use href="#i-ph-star"></use></svg></button>
+        </div><div class="vlist__row" role="button" tabindex="0">
+          <span class="vlist__word"><b>further</b><span class="vlist__ph">'fə:ðə</span></span>
+          <span class="vlist__meta"><span class="list__sub">adj. 进一步的；更远的</span><span class="chip chip--outline">未掌握</span></span>
+          <button class="iconbtn vlist__fav" type="button" aria-label="收藏 further"><svg class="ic" aria-hidden="true"><use href="#i-ph-star"></use></svg></button>
+        </div><div class="vlist__row" role="button" tabindex="0">
+          <span class="vlist__word"><b>guide</b><span class="vlist__ph">gaid</span></span>
+          <span class="vlist__meta"><span class="list__sub">v. 引导；导游</span><span class="chip chip--mint">学习中</span></span>
+          <button class="iconbtn vlist__fav" type="button" aria-label="收藏 guide"><svg class="ic" aria-hidden="true"><use href="#i-ph-star"></use></svg></button>
+        </div><div class="vlist__row" role="button" tabindex="0">
+          <span class="vlist__word"><b>headteacher</b><span class="vlist__ph">hed'ti:tʃər</span></span>
+          <span class="vlist__meta"><span class="list__sub">n. 校长</span><span class="chip chip--outline">未掌握</span></span>
+          <button class="iconbtn vlist__fav" type="button" aria-label="收藏 headteacher"><svg class="ic" aria-hidden="true"><use href="#i-ph-star"></use></svg></button>
+        </div><div class="vlist__row" role="button" tabindex="0">
+          <span class="vlist__word"><b>helpful</b><span class="vlist__ph">'helpful</span></span>
+          <span class="vlist__meta"><span class="list__sub">adj. 有帮助的</span><span class="chip chip--outline">未掌握</span></span>
+          <button class="iconbtn vlist__fav" type="button" aria-label="收藏 helpful"><svg class="ic" aria-hidden="true"><use href="#i-ph-star"></use></svg></button>
+        </div><div class="vlist__row" role="button" tabindex="0">
+          <span class="vlist__word"><b>history</b><span class="vlist__ph">'histəri</span></span>
+          <span class="vlist__meta"><span class="list__sub">n. 历史</span><span class="chip chip--mint">学习中</span></span>
+          <button class="iconbtn vlist__fav" type="button" aria-label="收藏 history"><svg class="ic" aria-hidden="true"><use href="#i-ph-star"></use></svg></button>
+        </div><div class="vlist__row" role="button" tabindex="0">
+          <span class="vlist__word"><b>immediately</b><span class="vlist__ph">i'mi:diətli</span></span>
+          <span class="vlist__meta"><span class="list__sub">adv. 立即</span><span class="chip chip--outline">未掌握</span></span>
+          <button class="iconbtn vlist__fav" type="button" aria-label="收藏 immediately"><svg class="ic" aria-hidden="true"><use href="#i-ph-star"></use></svg></button>
+        </div><div class="vlist__row" role="button" tabindex="0">
+          <span class="vlist__word"><b>improve</b><span class="vlist__ph">im'pru:v</span></span>
+          <span class="vlist__meta"><span class="list__sub">v. 改善；提高</span><span class="chip chip--mint">已掌握</span></span>
+          <button class="iconbtn vlist__fav" type="button" aria-label="收藏 improve"><svg class="ic" aria-hidden="true"><use href="#i-ph-star"></use></svg></button>
+        </div><div class="vlist__row" role="button" tabindex="0">
+          <span class="vlist__word"><b>information</b><span class="vlist__ph">.infə'meiʃən</span></span>
+          <span class="vlist__meta"><span class="list__sub">n. 信息</span><span class="chip chip--mint">学习中</span></span>
+          <button class="iconbtn vlist__fav" type="button" aria-label="收藏 information"><svg class="ic" aria-hidden="true"><use href="#i-ph-star"></use></svg></button>
+        </div><div class="vlist__row" role="button" tabindex="0">
+          <span class="vlist__word"><b>instrument</b><span class="vlist__ph">'instrumənt</span></span>
+          <span class="vlist__meta"><span class="list__sub">n. 乐器；工具</span><span class="chip chip--outline">未掌握</span></span>
+          <button class="iconbtn vlist__fav" type="button" aria-label="收藏 instrument"><svg class="ic" aria-hidden="true"><use href="#i-ph-star"></use></svg></button>
+        </div><div class="vlist__row" role="button" tabindex="0">
+          <span class="vlist__word"><b>interested</b><span class="vlist__ph">'intristid</span></span>
+          <span class="vlist__meta"><span class="list__sub">adj. 感兴趣的</span><span class="chip chip--outline">未掌握</span></span>
+          <button class="iconbtn vlist__fav" type="button" aria-label="收藏 interested"><svg class="ic" aria-hidden="true"><use href="#i-ph-star"></use></svg></button>
+        </div><div class="vlist__row" role="button" tabindex="0">
+          <span class="vlist__word"><b>less</b><span class="vlist__ph">les</span></span>
+          <span class="vlist__meta"><span class="list__sub">adv. 更少</span><span class="chip chip--mint">学习中</span></span>
+          <button class="iconbtn vlist__fav" type="button" aria-label="收藏 less"><svg class="ic" aria-hidden="true"><use href="#i-ph-star"></use></svg></button>
+        </div><div class="vlist__row" role="button" tabindex="0">
+          <span class="vlist__word"><b>lessons</b><span class="vlist__ph">'lesənz</span></span>
+          <span class="vlist__meta"><span class="list__sub">n. 课程；课</span><span class="chip chip--outline">未掌握</span></span>
+          <button class="iconbtn vlist__fav" type="button" aria-label="收藏 lessons"><svg class="ic" aria-hidden="true"><use href="#i-ph-star"></use></svg></button>
+        </div><div class="vlist__row" role="button" tabindex="0">
+          <span class="vlist__word"><b>matter</b><span class="vlist__ph">'mætə</span></span>
+          <span class="vlist__meta"><span class="list__sub">v. 要紧；有关系</span><span class="chip chip--outline">未掌握</span></span>
+          <button class="iconbtn vlist__fav" type="button" aria-label="收藏 matter"><svg class="ic" aria-hidden="true"><use href="#i-ph-star"></use></svg></button>
+        </div><div class="vlist__row" role="button" tabindex="0">
+          <span class="vlist__word"><b>members</b><span class="vlist__ph">'membəz</span></span>
+          <span class="vlist__meta"><span class="list__sub">n. 成员</span><span class="chip chip--mint">已掌握</span></span>
+          <button class="iconbtn vlist__fav" type="button" aria-label="收藏 members"><svg class="ic" aria-hidden="true"><use href="#i-ph-star"></use></svg></button>
+        </div><div class="vlist__row" role="button" tabindex="0">
+          <span class="vlist__word"><b>newsletter</b><span class="vlist__ph">'nju:z.letə</span></span>
+          <span class="vlist__meta"><span class="list__sub">n. 简讯</span><span class="chip chip--outline">未掌握</span></span>
+          <button class="iconbtn vlist__fav" type="button" aria-label="收藏 newsletter"><svg class="ic" aria-hidden="true"><use href="#i-ph-star"></use></svg></button>
+        </div><div class="vlist__row" role="button" tabindex="0">
+          <span class="vlist__word"><b>offer</b><span class="vlist__ph">'ɒfə</span></span>
+          <span class="vlist__meta"><span class="list__sub">v. 提供；提议</span><span class="chip chip--outline">未掌握</span></span>
+          <button class="iconbtn vlist__fav" type="button" aria-label="收藏 offer"><svg class="ic" aria-hidden="true"><use href="#i-ph-star"></use></svg></button>
+        </div><div class="vlist__row" role="button" tabindex="0">
+          <span class="vlist__word"><b>other</b><span class="vlist__ph">'ʌðə</span></span>
+          <span class="vlist__meta"><span class="list__sub">adj. 其他的</span><span class="chip chip--mint">学习中</span></span>
+          <button class="iconbtn vlist__fav" type="button" aria-label="收藏 other"><svg class="ic" aria-hidden="true"><use href="#i-ph-star"></use></svg></button>
+        </div><div class="vlist__row" role="button" tabindex="0">
+          <span class="vlist__word"><b>otherwise</b><span class="vlist__ph">'ʌðəwaiz</span></span>
+          <span class="vlist__meta"><span class="list__sub">adv. 否则</span><span class="chip chip--outline">未掌握</span></span>
+          <button class="iconbtn vlist__fav" type="button" aria-label="收藏 otherwise"><svg class="ic" aria-hidden="true"><use href="#i-ph-star"></use></svg></button>
+        </div><div class="vlist__row" role="button" tabindex="0">
+          <span class="vlist__word"><b>over</b><span class="vlist__ph">'əuvə</span></span>
+          <span class="vlist__meta"><span class="list__sub">adv. 结束；在上方</span><span class="chip chip--outline">未掌握</span></span>
+          <button class="iconbtn vlist__fav" type="button" aria-label="收藏 over"><svg class="ic" aria-hidden="true"><use href="#i-ph-star"></use></svg></button>
+        </div><div class="vlist__row" role="button" tabindex="0">
+          <span class="vlist__word"><b>per</b><span class="vlist__ph">pə:</span></span>
+          <span class="vlist__meta"><span class="list__sub">prep. 每</span><span class="chip chip--mint">学习中</span></span>
+          <button class="iconbtn vlist__fav" type="button" aria-label="收藏 per"><svg class="ic" aria-hidden="true"><use href="#i-ph-star"></use></svg></button>
+        </div><div class="vlist__row" role="button" tabindex="0">
+          <span class="vlist__word"><b>performance</b><span class="vlist__ph">pə'fɒ:məns</span></span>
+          <span class="vlist__meta"><span class="list__sub">n. 表演；表现</span><span class="chip chip--mint">已掌握</span></span>
+          <button class="iconbtn vlist__fav" type="button" aria-label="收藏 performance"><svg class="ic" aria-hidden="true"><use href="#i-ph-star"></use></svg></button>
+        </div><div class="vlist__row" role="button" tabindex="0">
+          <span class="vlist__word"><b>photography</b><span class="vlist__ph">fə'tɒgrəfi</span></span>
+          <span class="vlist__meta"><span class="list__sub">n. 摄影</span><span class="chip chip--outline">未掌握</span></span>
+          <button class="iconbtn vlist__fav" type="button" aria-label="收藏 photography"><svg class="ic" aria-hidden="true"><use href="#i-ph-star"></use></svg></button>
+        </div><div class="vlist__row" role="button" tabindex="0">
+          <span class="vlist__word"><b>pick</b><span class="vlist__ph">pik</span></span>
+          <span class="vlist__meta"><span class="list__sub">v. 挑选；采摘</span><span class="chip chip--mint">学习中</span></span>
+          <button class="iconbtn vlist__fav" type="button" aria-label="收藏 pick"><svg class="ic" aria-hidden="true"><use href="#i-ph-star"></use></svg></button>
+        </div><div class="vlist__row" role="button" tabindex="0">
+          <span class="vlist__word"><b>picnic</b><span class="vlist__ph">'piknik</span></span>
+          <span class="vlist__meta"><span class="list__sub">n. 野餐</span><span class="chip chip--outline">未掌握</span></span>
+          <button class="iconbtn vlist__fav" type="button" aria-label="收藏 picnic"><svg class="ic" aria-hidden="true"><use href="#i-ph-star"></use></svg></button>
+        </div><div class="vlist__row" role="button" tabindex="0">
+          <span class="vlist__word"><b>possible</b><span class="vlist__ph">'pɒsəbl</span></span>
+          <span class="vlist__meta"><span class="list__sub">adj. 可能的</span><span class="chip chip--outline">未掌握</span></span>
+          <button class="iconbtn vlist__fav" type="button" aria-label="收藏 possible"><svg class="ic" aria-hidden="true"><use href="#i-ph-star"></use></svg></button>
+        </div><div class="vlist__row" role="button" tabindex="0">
+          <span class="vlist__word"><b>practise</b><span class="vlist__ph">'præktis</span></span>
+          <span class="vlist__meta"><span class="list__sub">v. 练习</span><span class="chip chip--mint">学习中</span></span>
+          <button class="iconbtn vlist__fav" type="button" aria-label="收藏 practise"><svg class="ic" aria-hidden="true"><use href="#i-ph-star"></use></svg></button>
+        </div><div class="vlist__row" role="button" tabindex="0">
+          <span class="vlist__word"><b>probably</b><span class="vlist__ph">'prɒbəbli</span></span>
+          <span class="vlist__meta"><span class="list__sub">adv. 可能；大概</span><span class="chip chip--outline">未掌握</span></span>
+          <button class="iconbtn vlist__fav" type="button" aria-label="收藏 probably"><svg class="ic" aria-hidden="true"><use href="#i-ph-star"></use></svg></button>
+        </div><div class="vlist__row" role="button" tabindex="0">
+          <span class="vlist__word"><b>project</b><span class="vlist__ph">'prɒdʒekt</span></span>
+          <span class="vlist__meta"><span class="list__sub">n. 项目；课题</span><span class="chip chip--mint">已掌握</span></span>
+          <button class="iconbtn vlist__fav" type="button" aria-label="收藏 project"><svg class="ic" aria-hidden="true"><use href="#i-ph-star"></use></svg></button>
+        </div><div class="vlist__row" role="button" tabindex="0">
+          <span class="vlist__word"><b>receive</b><span class="vlist__ph">ri'si:v</span></span>
+          <span class="vlist__meta"><span class="list__sub">v. 收到</span><span class="chip chip--mint">学习中</span></span>
+          <button class="iconbtn vlist__fav" type="button" aria-label="收藏 receive"><svg class="ic" aria-hidden="true"><use href="#i-ph-star"></use></svg></button>
+        </div><div class="vlist__row" role="button" tabindex="0">
+          <span class="vlist__word"><b>recently</b><span class="vlist__ph">'ri:sntli</span></span>
+          <span class="vlist__meta"><span class="list__sub">adv. 最近</span><span class="chip chip--outline">未掌握</span></span>
+          <button class="iconbtn vlist__fav" type="button" aria-label="收藏 recently"><svg class="ic" aria-hidden="true"><use href="#i-ph-star"></use></svg></button>
+        </div><div class="vlist__row" role="button" tabindex="0">
+          <span class="vlist__word"><b>reception</b><span class="vlist__ph">ri'sepʃən</span></span>
+          <span class="vlist__meta"><span class="list__sub">n. 接待处</span><span class="chip chip--outline">未掌握</span></span>
+          <button class="iconbtn vlist__fav" type="button" aria-label="收藏 reception"><svg class="ic" aria-hidden="true"><use href="#i-ph-star"></use></svg></button>
+        </div><div class="vlist__row" role="button" tabindex="0">
+          <span class="vlist__word"><b>receptionist</b><span class="vlist__ph">ri'sepʃənist</span></span>
+          <span class="vlist__meta"><span class="list__sub">n. 接待员</span><span class="chip chip--mint">学习中</span></span>
+          <button class="iconbtn vlist__fav" type="button" aria-label="收藏 receptionist"><svg class="ic" aria-hidden="true"><use href="#i-ph-star"></use></svg></button>
+        </div><div class="vlist__row" role="button" tabindex="0">
+          <span class="vlist__word"><b>remember</b><span class="vlist__ph">ri'membə</span></span>
+          <span class="vlist__meta"><span class="list__sub">v. 记得</span><span class="chip chip--outline">未掌握</span></span>
+          <button class="iconbtn vlist__fav" type="button" aria-label="收藏 remember"><svg class="ic" aria-hidden="true"><use href="#i-ph-star"></use></svg></button>
+        </div><div class="vlist__row" role="button" tabindex="0">
+          <span class="vlist__word"><b>repair</b><span class="vlist__ph">ri'pɛə</span></span>
+          <span class="vlist__meta"><span class="list__sub">v. 修理</span><span class="chip chip--outline">未掌握</span></span>
+          <button class="iconbtn vlist__fav" type="button" aria-label="收藏 repair"><svg class="ic" aria-hidden="true"><use href="#i-ph-star"></use></svg></button>
+        </div><div class="vlist__row" role="button" tabindex="0">
+          <span class="vlist__word"><b>restaurant</b><span class="vlist__ph">'restərɒŋ</span></span>
+          <span class="vlist__meta"><span class="list__sub">n. 餐馆</span><span class="chip chip--mint">已掌握</span></span>
+          <button class="iconbtn vlist__fav" type="button" aria-label="收藏 restaurant"><svg class="ic" aria-hidden="true"><use href="#i-ph-star"></use></svg></button>
+        </div><div class="vlist__row" role="button" tabindex="0">
+          <span class="vlist__word"><b>return</b><span class="vlist__ph">ri'tə:n</span></span>
+          <span class="vlist__meta"><span class="list__sub">v. 返回；归还</span><span class="chip chip--outline">未掌握</span></span>
+          <button class="iconbtn vlist__fav" type="button" aria-label="收藏 return"><svg class="ic" aria-hidden="true"><use href="#i-ph-star"></use></svg></button>
+        </div><div class="vlist__row" role="button" tabindex="0">
+          <span class="vlist__word"><b>sale</b><span class="vlist__ph">seil</span></span>
+          <span class="vlist__meta"><span class="list__sub">n. 销售；促销</span><span class="chip chip--outline">未掌握</span></span>
+          <button class="iconbtn vlist__fav" type="button" aria-label="收藏 sale"><svg class="ic" aria-hidden="true"><use href="#i-ph-star"></use></svg></button>
+        </div><div class="vlist__row" role="button" tabindex="0">
+          <span class="vlist__word"><b>science</b><span class="vlist__ph">'saiəns</span></span>
+          <span class="vlist__meta"><span class="list__sub">n. 科学</span><span class="chip chip--mint">学习中</span></span>
+          <button class="iconbtn vlist__fav" type="button" aria-label="收藏 science"><svg class="ic" aria-hidden="true"><use href="#i-ph-star"></use></svg></button>
+        </div><div class="vlist__row" role="button" tabindex="0">
+          <span class="vlist__word"><b>selection</b><span class="vlist__ph">si'lekʃən</span></span>
+          <span class="vlist__meta"><span class="list__sub">n. 选择</span><span class="chip chip--outline">未掌握</span></span>
+          <button class="iconbtn vlist__fav" type="button" aria-label="收藏 selection"><svg class="ic" aria-hidden="true"><use href="#i-ph-star"></use></svg></button>
+        </div><div class="vlist__row" role="button" tabindex="0">
+          <span class="vlist__word"><b>sentence</b><span class="vlist__ph">'sentəns</span></span>
+          <span class="vlist__meta"><span class="list__sub">n. 句子</span><span class="chip chip--outline">未掌握</span></span>
+          <button class="iconbtn vlist__fav" type="button" aria-label="收藏 sentence"><svg class="ic" aria-hidden="true"><use href="#i-ph-star"></use></svg></button>
+        </div><div class="vlist__row" role="button" tabindex="0">
+          <span class="vlist__word"><b>September</b><span class="vlist__ph">sep'tembə</span></span>
+          <span class="vlist__meta"><span class="list__sub">n. 九月</span><span class="chip chip--mint">学习中</span></span>
+          <button class="iconbtn vlist__fav" type="button" aria-label="收藏 September"><svg class="ic" aria-hidden="true"><use href="#i-ph-star"></use></svg></button>
+        </div><div class="vlist__row" role="button" tabindex="0">
+          <span class="vlist__word"><b>serve</b><span class="vlist__ph">sə:v</span></span>
+          <span class="vlist__meta"><span class="list__sub">v. 服务；提供</span><span class="chip chip--mint">已掌握</span></span>
+          <button class="iconbtn vlist__fav" type="button" aria-label="收藏 serve"><svg class="ic" aria-hidden="true"><use href="#i-ph-star"></use></svg></button>
+        </div><div class="vlist__row" role="button" tabindex="0">
+          <span class="vlist__word"><b>several</b><span class="vlist__ph">'sevərəl</span></span>
+          <span class="vlist__meta"><span class="list__sub">adj. 几个</span><span class="chip chip--outline">未掌握</span></span>
+          <button class="iconbtn vlist__fav" type="button" aria-label="收藏 several"><svg class="ic" aria-hidden="true"><use href="#i-ph-star"></use></svg></button>
+        </div><div class="vlist__row" role="button" tabindex="0">
+          <span class="vlist__word"><b>software</b><span class="vlist__ph">'sɒftwɛə</span></span>
+          <span class="vlist__meta"><span class="list__sub">n. 软件</span><span class="chip chip--mint">学习中</span></span>
+          <button class="iconbtn vlist__fav" type="button" aria-label="收藏 software"><svg class="ic" aria-hidden="true"><use href="#i-ph-star"></use></svg></button>
+        </div><div class="vlist__row" role="button" tabindex="0">
+          <span class="vlist__word"><b>special</b><span class="vlist__ph">'speʃəl</span></span>
+          <span class="vlist__meta"><span class="list__sub">adj. 特别的</span><span class="chip chip--outline">未掌握</span></span>
+          <button class="iconbtn vlist__fav" type="button" aria-label="收藏 special"><svg class="ic" aria-hidden="true"><use href="#i-ph-star"></use></svg></button>
+        </div><div class="vlist__row" role="button" tabindex="0">
+          <span class="vlist__word"><b>swimmer</b><span class="vlist__ph">'swimə</span></span>
+          <span class="vlist__meta"><span class="list__sub">n. 游泳者</span><span class="chip chip--outline">未掌握</span></span>
+          <button class="iconbtn vlist__fav" type="button" aria-label="收藏 swimmer"><svg class="ic" aria-hidden="true"><use href="#i-ph-star"></use></svg></button>
+        </div><div class="vlist__row" role="button" tabindex="0">
+          <span class="vlist__word"><b>table</b><span class="vlist__ph">'teibl</span></span>
+          <span class="vlist__meta"><span class="list__sub">n. 桌子；表格</span><span class="chip chip--mint">学习中</span></span>
+          <button class="iconbtn vlist__fav" type="button" aria-label="收藏 table"><svg class="ic" aria-hidden="true"><use href="#i-ph-star"></use></svg></button>
+        </div><div class="vlist__row" role="button" tabindex="0">
+          <span class="vlist__word"><b>textbook</b><span class="vlist__ph">'tekstbuk</span></span>
+          <span class="vlist__meta"><span class="list__sub">n. 教科书</span><span class="chip chip--outline">未掌握</span></span>
+          <button class="iconbtn vlist__fav" type="button" aria-label="收藏 textbook"><svg class="ic" aria-hidden="true"><use href="#i-ph-star"></use></svg></button>
+        </div><div class="vlist__row" role="button" tabindex="0">
+          <span class="vlist__word"><b>timetable</b><span class="vlist__ph">'taimteibl</span></span>
+          <span class="vlist__meta"><span class="list__sub">n. 时间表</span><span class="chip chip--mint">已掌握</span></span>
+          <button class="iconbtn vlist__fav" type="button" aria-label="收藏 timetable"><svg class="ic" aria-hidden="true"><use href="#i-ph-star"></use></svg></button>
+        </div><div class="vlist__row" role="button" tabindex="0">
+          <span class="vlist__word"><b>tourist</b><span class="vlist__ph">'tuərist</span></span>
+          <span class="vlist__meta"><span class="list__sub">n. 游客</span><span class="chip chip--mint">学习中</span></span>
+          <button class="iconbtn vlist__fav" type="button" aria-label="收藏 tourist"><svg class="ic" aria-hidden="true"><use href="#i-ph-star"></use></svg></button>
+        </div><div class="vlist__row" role="button" tabindex="0">
+          <span class="vlist__word"><b>unfortunately</b><span class="vlist__ph">ʌn'fɒ:tjjnətli</span></span>
+          <span class="vlist__meta"><span class="list__sub">adv. 不幸地</span><span class="chip chip--outline">未掌握</span></span>
+          <button class="iconbtn vlist__fav" type="button" aria-label="收藏 unfortunately"><svg class="ic" aria-hidden="true"><use href="#i-ph-star"></use></svg></button>
+        </div><div class="vlist__row" role="button" tabindex="0">
+          <span class="vlist__word"><b>visitor</b><span class="vlist__ph">'vizitə</span></span>
+          <span class="vlist__meta"><span class="list__sub">n. 访客；游客</span><span class="chip chip--outline">未掌握</span></span>
+          <button class="iconbtn vlist__fav" type="button" aria-label="收藏 visitor"><svg class="ic" aria-hidden="true"><use href="#i-ph-star"></use></svg></button>
+        </div><div class="vlist__row" role="button" tabindex="0">
+          <span class="vlist__word"><b>website</b><span class="vlist__ph">'websait</span></span>
+          <span class="vlist__meta"><span class="list__sub">n. 网站</span><span class="chip chip--mint">学习中</span></span>
+          <button class="iconbtn vlist__fav" type="button" aria-label="收藏 website"><svg class="ic" aria-hidden="true"><use href="#i-ph-star"></use></svg></button>
+        </div>
+      </div>
+      <p class="meta center">共 82 词</p>
+    </div>
+  </section><nav class="tabbar" aria-label="主导航">
+  <button class="tab" type="button"><svg class="ic" aria-hidden="true"><use href="#i-ph-house"></use></svg>首页<span class="tab__dot"></span></button><button class="tab" type="button" is-active><svg class="ic" aria-hidden="true"><use href="#i-ph-books"></use></svg>背单词<span class="tab__dot"></span></button><button class="tab" type="button"><svg class="ic" aria-hidden="true"><use href="#i-ph-chart-bar"></use></svg>统计<span class="tab__dot"></span></button>
+</nav></div></div></div>
+</section>
+<section class="rev-block">
+  <h2>错题本</h2>
+  <div class="rev-frame"><div class="app"><div class="app__body"><section class="screen">
+    <div class="lightbar"><div class="topbar">
+      <button class="iconbtn iconbtn--plain" type="button" aria-label="返回"><svg class="ic ic rotate-180" aria-hidden="true"><use href="#i-ph-caret-right"></use></svg></button>
+      <div class="topbar__title">错题本 <span class="topbar__sub">6 词 · 背单词</span></div>
+    </div></div>
+    <div class="content content--vcenter">
+      <section class="card wrong-summary">
+        <div class="wrong-summary__head">
+          <span class="wrong-summary__num">6</span>
+          <span class="grow wrong-summary__copy"><b>个待巩固</b><span class="meta">拼写连对 2 次自动移出；跳过也会进本。</span></span>
+          <img class="wrong-summary__art" src="../../../public/assets/generated/wrongbook@2x.webp" alt="" />
+        </div>
+        <div class="row" role="group" aria-label="排序">
+          <button class="chip chip--outline is-on" type="button">最近错误</button>
+          <button class="chip chip--outline" type="button">错误次数</button>
+        </div>
+        <button class="btn btn--primary btn--block" type="button">全部重刷</button>
+      </section>
+      <p class="section-title">待巩固单词</p>
+      <div class="wrong-list">
+        <button class="wrong-row" type="button">
+          <span class="wrong-row__main"><b>available</b><span class="meta">adj. 有空的；可用的</span></span>
+          <span class="wrong-row__side"><span class="chip chip--amber">错 3 次</span><span class="meta">最近 12-01</span></span>
+          <svg class="ic wrong-row__go" aria-hidden="true"><use href="#i-ph-caret-right"></use></svg>
+        </button><button class="wrong-row" type="button">
+          <span class="wrong-row__main"><b>best</b><span class="meta">adj. 最好的</span></span>
+          <span class="wrong-row__side"><span class="chip chip--amber">错 2 次</span><span class="meta">最近 12-02</span></span>
+          <svg class="ic wrong-row__go" aria-hidden="true"><use href="#i-ph-caret-right"></use></svg>
+        </button><button class="wrong-row" type="button">
+          <span class="wrong-row__main"><b>book</b><span class="meta">v. 预订</span></span>
+          <span class="wrong-row__side"><span class="chip chip--amber">错 2 次</span><span class="meta">最近 12-03</span></span>
+          <svg class="ic wrong-row__go" aria-hidden="true"><use href="#i-ph-caret-right"></use></svg>
+        </button><button class="wrong-row" type="button">
+          <span class="wrong-row__main"><b>borrow</b><span class="meta">v. 借入</span></span>
+          <span class="wrong-row__side"><span class="chip chip--amber">错 1 次</span><span class="meta">最近 12-04</span></span>
+          <svg class="ic wrong-row__go" aria-hidden="true"><use href="#i-ph-caret-right"></use></svg>
+        </button><button class="wrong-row" type="button">
+          <span class="wrong-row__main"><b>brilliantly</b><span class="meta">adv. 出色地</span></span>
+          <span class="wrong-row__side"><span class="chip chip--amber">错 1 次</span><span class="meta">最近 12-05</span></span>
+          <svg class="ic wrong-row__go" aria-hidden="true"><use href="#i-ph-caret-right"></use></svg>
+        </button><button class="wrong-row" type="button">
+          <span class="wrong-row__main"><b>bring</b><span class="meta">v. 带来</span></span>
+          <span class="wrong-row__side"><span class="chip chip--amber">错 1 次</span><span class="meta">最近 12-06</span></span>
+          <svg class="ic wrong-row__go" aria-hidden="true"><use href="#i-ph-caret-right"></use></svg>
+        </button>
+      </div>
+      <p class="meta center">MVP-1 只有背单词模块，不显示其他模块的空分组。</p>
+    </div>
+  </section><nav class="tabbar" aria-label="主导航">
+  <button class="tab" type="button"><svg class="ic" aria-hidden="true"><use href="#i-ph-house"></use></svg>首页<span class="tab__dot"></span></button><button class="tab" type="button" is-active><svg class="ic" aria-hidden="true"><use href="#i-ph-books"></use></svg>背单词<span class="tab__dot"></span></button><button class="tab" type="button"><svg class="ic" aria-hidden="true"><use href="#i-ph-chart-bar"></use></svg>统计<span class="tab__dot"></span></button>
+</nav></div></div></div>
+</section>
+<section class="rev-block">
+  <h2>统计</h2>
+  <div class="rev-frame"><div class="app"><div class="app__body"><section class="screen">
+    <div class="hero hero--img hero--stats">
+      <div class="topbar"><div class="topbar__title">统计</div></div>
+      <div class="hero__body"><div class="hero__text"><p class="hero__meta">强化词 · KET Part1 必背核心词 · 多 Part</p></div></div>
+    </div>
+    <div class="content content--float content--stats">
+      <div class="card card--float stats-control">
+        <div class="stats-modules" role="tablist" aria-label="学习模块">
+          <button class="stats-module is-on" type="button" role="tab" aria-selected="true"><svg class="ic stats-module__icon" aria-hidden="true"><use href="#i-ph-books"></use></svg><span>背单词</span></button>
+          <button class="stats-module is-locked" type="button" role="tab" aria-selected="false"><svg class="ic stats-module__icon" aria-hidden="true"><use href="#i-ph-exam"></use></svg><span>真题</span><svg class="ic stats-module__lock" aria-hidden="true"><use href="#i-ph-lock-simple"></use></svg></button>
+          <button class="stats-module is-locked" type="button" role="tab" aria-selected="false"><svg class="ic stats-module__icon" aria-hidden="true"><use href="#i-ph-book-open"></use></svg><span>读课文</span><svg class="ic stats-module__lock" aria-hidden="true"><use href="#i-ph-lock-simple"></use></svg></button>
+          <button class="stats-module is-locked" type="button" role="tab" aria-selected="false"><svg class="ic stats-module__icon" aria-hidden="true"><use href="#i-ph-speaker-high"></use></svg><span>口语</span><svg class="ic stats-module__lock" aria-hidden="true"><use href="#i-ph-lock-simple"></use></svg></button>
+        </div>
+        <div class="segmented segmented--full stats-range" role="group" aria-label="统计范围">
+          <button type="button">今日</button><button class="is-on" type="button">近 7 天</button><button type="button">近 30 天</button><button type="button">全部</button>
+        </div>
+      </div>
+      <div class="stats-today">
+        <span><b>9</b> 今日新学</span>
+        <span><b>6</b> 今日复习</span>
+        <span><b>86%</b> 今日正确率</span>
+        <span class="stats-streak"><svg class="ic" aria-hidden="true"><use href="#i-ph-lightning-fill"></use></svg>连续 12 天</span>
+      </div>
+      <div class="stats">
+        
+        <div class="card card--stat card--mint">
+          <div class="stats-kpi__head"><span class="stats-kpi__icon"><svg class="ic" aria-hidden="true"><use href="#i-ph-trend-up"></use></svg></span><span class="stats-kpi__hint">近 7 天</span></div>
+          <div class="stat__value">126</div>
+          <div class="stat__label">新学</div>
+        </div>
+        <div class="card card--stat card--sky">
+          <div class="stats-kpi__head"><span class="stats-kpi__icon"><svg class="ic" aria-hidden="true"><use href="#i-ph-trend-up"></use></svg></span><span class="stats-kpi__hint">近 7 天</span></div>
+          <div class="stat__value">248</div>
+          <div class="stat__label">复习</div>
+        </div>
+        <div class="card card--stat card--amber">
+          <div class="stats-kpi__head"><span class="stats-kpi__icon"><svg class="ic" aria-hidden="true"><use href="#i-ph-trend-up"></use></svg></span><span class="stats-kpi__hint">平均</span></div>
+          <div class="stat__value">86</div>
+          <div class="stat__label">正确率 %</div>
+        </div>
+        <div class="card card--stat card--violet">
+          <div class="stats-kpi__head"><span class="stats-kpi__icon"><svg class="ic" aria-hidden="true"><use href="#i-ph-trend-up"></use></svg></span><span class="stats-kpi__hint">连续</span></div>
+          <div class="stat__value">12</div>
+          <div class="stat__label">天</div>
+        </div>
+      </div>
+      <div class="stats-insights">
+        <section class="card">
+          <div class="stats-card__head">
+            <div>
+              <div class="card__title">学习趋势</div>
+              <p class="meta">今日新学 9 · 复习 6</p>
+            </div>
+            <div class="stats-legend" aria-hidden="true">
+              <span><i class="stats-legend__dot stats-legend__dot--new"></i>新学</span>
+              <span><i class="stats-legend__dot stats-legend__dot--review"></i>复习</span>
+            </div>
+          </div>
+          <div class="stats-trend" role="img" aria-label="最近 7 天新学与复习">
+            <div class="stats-trend__group"><span class="stats-trend__bar" style="--h:50%"></span><span class="stats-trend__bar stats-trend__bar--review" style="--h:30%"></span></div><div class="stats-trend__group"><span class="stats-trend__bar" style="--h:80%"></span><span class="stats-trend__bar stats-trend__bar--review" style="--h:60%"></span></div><div class="stats-trend__group"><span class="stats-trend__bar" style="--h:40%"></span><span class="stats-trend__bar stats-trend__bar--review" style="--h:70%"></span></div><div class="stats-trend__group"><span class="stats-trend__bar" style="--h:90%"></span><span class="stats-trend__bar stats-trend__bar--review" style="--h:80%"></span></div><div class="stats-trend__group"><span class="stats-trend__bar" style="--h:60%"></span><span class="stats-trend__bar stats-trend__bar--review" style="--h:50%"></span></div><div class="stats-trend__group"><span class="stats-trend__bar" style="--h:20%"></span><span class="stats-trend__bar stats-trend__bar--review" style="--h:40%"></span></div><div class="stats-trend__group"><span class="stats-trend__bar" style="--h:70%"></span><span class="stats-trend__bar stats-trend__bar--review" style="--h:90%"></span></div>
+          </div>
+          <div class="stats-trend__labels" aria-hidden="true">
+            <span>周一</span><span>周二</span><span>周三</span><span>周四</span><span>周五</span><span>周六</span><span>周日</span>
+          </div>
+          <div class="stats-card__foot">
+            <span>最近 7 天</span>
+            <span>每日 0 点按本地时间重置</span>
+          </div>
+        </section>
+      </div>
+    </div>
+  </section><nav class="tabbar" aria-label="主导航">
+  <button class="tab" type="button"><svg class="ic" aria-hidden="true"><use href="#i-ph-house"></use></svg>首页<span class="tab__dot"></span></button><button class="tab" type="button"><svg class="ic" aria-hidden="true"><use href="#i-ph-books"></use></svg>背单词<span class="tab__dot"></span></button><button class="tab" type="button" is-active><svg class="ic" aria-hidden="true"><use href="#i-ph-chart-bar"></use></svg>统计<span class="tab__dot"></span></button>
+</nav></div></div></div>
+</section>
+<section class="rev-block">
+  <h2>我的</h2>
+  <div class="rev-frame"><div class="app"><div class="app__body"><section class="screen">
+    <div class="hero hero--img hero--settings">
+      <div class="topbar">
+        <button class="iconbtn" type="button" aria-label="返回"><svg class="ic ic rotate-180" aria-hidden="true"><use href="#i-ph-caret-right"></use></svg></button>
+        <div class="topbar__title">我的</div>
+      </div>
+      <div class="hero__body"><div class="hero__text"><p class="hero__meta">学习节奏与数据</p></div></div>
+    </div>
+    <div class="content content--float content--split">
+      <div class="col-a">
+        <section class="card card--tint">
+          <span class="card__title">学习目标</span>
+          <div class="row row--between"><span>每天新词</span></div>
+          <div class="row">
+            <button class="chip chip--outline" type="button">5</button><button class="chip chip--outline" type="button">10</button><button class="chip chip--outline is-on" type="button">15</button><button class="chip chip--outline" type="button">20</button>
+          </div>
+          <div class="row row--between"><span>每次复习上限</span></div>
+          <div class="row">
+            <button class="chip chip--outline" type="button">30 词</button><button class="chip chip--outline is-on" type="button">60 词</button><button class="chip chip--outline" type="button">90 词</button>
+          </div>
+          <p class="meta">改完立即生效，按自己的节奏来。</p>
+        </section>
+        <section class="card">
+          <span class="card__title">存储</span>
+          <p class="meta">已用 12.4 MB · 可用空间充足</p>
+          <div class="row">
+            <button class="btn btn--secondary btn--sm" type="button">自检</button>
+            <button class="btn btn--secondary btn--sm" type="button">持久化</button>
+          </div>
+        </section>
+      </div>
+      <div class="col-b">
+        <section class="card list">
+          <span class="card__title">语音服务</span>
+          <button class="list__item" type="button">
+            <span class="tileicon tileicon--mint"><svg class="ic" aria-hidden="true"><use href="#i-ph-speaker-high"></use></svg></span>
+            <span class="grow"><span class="entry__name">讯飞语音</span><span class="entry__sub">未配置</span></span>
+            <svg class="ic" aria-hidden="true"><use href="#i-ph-caret-right"></use></svg>
+          </button>
+        </section>
+        <section class="card">
+          <div class="row row--between">
+            <span class="card__title">小S英语</span>
+            <span class="chip chip--outline">0.1.18</span>
+          </div>
+          <p class="meta">家庭自用 · 本地优先</p>
+        </section>
+      </div>
+    </div>
+  </section><nav class="tabbar" aria-label="主导航">
+  <button class="tab" type="button"><svg class="ic" aria-hidden="true"><use href="#i-ph-house"></use></svg>首页<span class="tab__dot"></span></button><button class="tab" type="button"><svg class="ic" aria-hidden="true"><use href="#i-ph-books"></use></svg>背单词<span class="tab__dot"></span></button><button class="tab" type="button" is-active><svg class="ic" aria-hidden="true"><use href="#i-ph-chart-bar"></use></svg>统计<span class="tab__dot"></span></button>
+</nav></div></div></div>
+</section>
+<section class="rev-block">
+  <h2>识别关</h2>
+  <div class="rev-frame"><div class="app"><div class="app__body"><section class="screen">
+    <header class="learnbar">
+      <button class="iconbtn iconbtn--plain" type="button" aria-label="退出学习"><svg class="ic" aria-hidden="true"><use href="#i-ph-x"></use></svg></button>
+      <div class="learnbar__mid">
+        <span class="learnbar__count">3 / 82</span>
+        <div class="progress"><span class="progress__fill" style="--p:4%"></span></div>
+      </div>
+      <span class="chip chip--mint" title="当前关卡">识别关</span>
+      <button class="iconbtn iconbtn--plain" type="button" aria-label="重播单词发音"><svg class="ic" aria-hidden="true"><use href="#i-ph-speaker-high"></use></svg></button>
+    </header>
+    <div class="learn-main">
+      <div class="learn-wrap">
+        <aside class="learn-rail card">
+          <span class="card__title">本轮</span>
+          <div class="stat stat--mint"><div class="stat__value">82</div><div class="stat__label">个词</div></div>
+          <div class="stat stat--sky"><div class="stat__value">2</div><div class="stat__label">已完成</div></div>
+          <div class="stat stat--amber"><div class="stat__value">0</div><div class="stat__label">已跳过</div></div>
+        </aside>
+        <div class="learn-col">
+          <section class="card card--stem card--stem-photo">
+            <div class="row row--between">
+              <div class="row row--wrap">
+                <span class="chip">看词选义</span>
+                <button class="chip chip--outline" type="button">切换题型</button>
+                <button class="audio" type="button" aria-label="听单词发音"><svg class="ic" aria-hidden="true"><use href="#i-ph-speaker-high"></use></svg></button>
+              </div>
+            </div>
+            <div class="stem">
+              <p class="stem__word">available</p>
+              <p class="stem__ph">ə'veiləbl</p>
+            </div>
+          </section>
+          <div class="opts">
+            <button class="opt" type="button"><span class="opt__key">A</span>adj. 有空的；可用的</button><button class="opt" type="button"><span class="opt__key">B</span>n. 项目；课题</button><button class="opt" type="button"><span class="opt__key">C</span>n. 信息</button><button class="opt" type="button"><span class="opt__key">D</span>adj. 不同的</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <footer class="learn-foot">
+      <span id="learn-skip-hint" class="sr-only">跳过会把这个词放进错题本，稍后可以重刷；不影响本次进度。</span>
+      <button class="btn btn--primary btn--block" type="button">继续</button>
+    </footer>
+  </section></div></div></div>
+</section>
+</main>
+</body>
+</html>

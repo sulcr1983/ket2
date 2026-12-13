@@ -113,6 +113,19 @@ const session = useLearningSession()
         <div class="learn-col">
           <slot />
         </div>
+
+        <!-- 横屏专用步骤辅助栏：竖屏隐藏；横屏提供本题操作说明，不重复本轮数字 -->
+        <aside class="col-b--detail" aria-label="横屏操作辅助">
+          <section class="card card--tint">
+            <p class="section-title">{{ stage }}关</p>
+            <p class="card__title">按步完成</p>
+            <p class="meta">听发音、看提示、按顺序作答；不确定可以先跳过，稍后进错题本。</p>
+          </section>
+          <section class="card">
+            <p class="section-title">操作提示</p>
+            <p class="meta">点已填字母可退回。切换拼写方式在右上角，属于本词设置。</p>
+          </section>
+        </aside>
       </div>
     </div>
 

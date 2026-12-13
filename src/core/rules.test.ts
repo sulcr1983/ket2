@@ -14,17 +14,17 @@ describe('skip and wrong-book rules', () => {
     expect(next).toMatchObject({ wrong: true, wrongCount: 2, wrongStreak: 0, wrongUpdatedAt: 1000, state: 2, due: 'x' })
   })
 
-  it('spelling errors accumulate and enter the wrong book at 5', () => {
+  it('spelling errors accumulate and enter the wrong book at 3', () => {
     let state: WrongBookState = { wrong: false, wrongCount: 0, wrongStreak: 1, wrongUpdatedAt: 0 }
-    for (let index = 1; index <= 4; index += 1) {
+    for (let index = 1; index <= 2; index += 1) {
       state = spellingErrorState(state, index)
       expect(state.wrong).toBe(false)
       expect(state.wrongCount).toBe(index)
       expect(state.wrongStreak).toBe(0)
     }
-    state = spellingErrorState(state, 5)
+    state = spellingErrorState(state, 3)
     expect(state.wrong).toBe(true)
-    expect(state.wrongCount).toBe(5)
+    expect(state.wrongCount).toBe(3)
   })
 
   it('two correct spellings move a word out of the wrong book', () => {

@@ -28,7 +28,9 @@ import { getAppInfo } from '@/services/system/app-info'
 import {
   backupFileName,
   exportBackup,
+  getLastBackupAt,
   importBackup,
+  markBackupExported,
   parseBackupJson,
   serializeBackup,
   BackupVersionError,
@@ -63,6 +65,26 @@ const logsOpen = ref(false)
 const persisting = ref(false)
 const storageNote = ref('')
 const storageNoteTone = ref<'ok' | 'warn'>('ok')
+/** D-170：备份提醒——只记录最近导出时间，不自动导出、不上传。 */
+const lastBackupAt = ref<number | null>(null)
+/** 按本地自然日计算，和统计/日历口径一致；页面加载时算一次即可。 */
+function localDayDiff(from: number, to: number): number {
+  const a = new Date(from)
+  const b = new Date(to)
+  a.setHours(0, 0, 0, 0)
+  b.setHours(0, 0, 0, 0)
+  return Math.max(0, Math.round((b.getTime() - a.getTime()) / 86_400_000))
+}
+const backupDays = computed(() =>
+  lastBackupAt.value === null ? null : localDayDiff(lastBackupAt.value, Date.now()),
+)
+const backupHint = computed(() => {
+  const days = backupDays.value
+  if (days === null) return '还没有导出过备份。建议每周导出一份，换设备或清理缓存时用。'
+  if (days <= 0) return '今天已导出备份。'
+  return `上次导出：${days} 天前。`
+})
+const backupStale = computed(() => backupDays.value === null || backupDays.value >= 7)
 const latestLog = computed(() => APP_CHANGELOG[0])
 const historyLogs = computed(() => APP_CHANGELOG.slice(1))
 
@@ -109,9 +131,14 @@ async function load() {
     await app.boot()
     const db = app.db.value
     if (!db) return
-    const [s, info] = await Promise.all([getLearningSettings(db), getStorageInfo()])
+    const [s, info, backupAt] = await Promise.all([
+      getLearningSettings(db),
+      getStorageInfo(),
+      getLastBackupAt(db).catch(() => null),
+    ])
     settings.value = s
     storage.value = info
+    lastBackupAt.value = backupAt
     applyFontSize(s.fontSize)
   } finally {
     loading.value = false
@@ -171,6 +198,8 @@ async function doExport() {
   a.download = backupFileName()
   a.click()
   URL.revokeObjectURL(url)
+  await markBackupExported(db).catch(() => undefined)
+  lastBackupAt.value = Date.now()
   message.value = '备份已导出'
   setTimeout(() => (message.value = ''), 2000)
 }
@@ -339,6 +368,17 @@ onMounted(load)
         <section class="card">
           <span class="card__title">备份</span>
           <p class="meta">导出一份本机学习数据，换设备时再导回来。导入前会自动在本机留一份快照。</p>
+          <p v-if="backupStale" class="banner banner--warn">
+            <UIcon name="i-ph-warning-circle-fill" />
+            <span>
+              {{
+                backupDays === null
+                  ? '还没有本机备份，建议现在导出一次。'
+                  : `已经 ${backupDays} 天没有导出备份，建议现在备份。`
+              }}
+            </span>
+          </p>
+          <p v-else class="meta">{{ backupHint }}</p>
           <div class="row">
             <button class="btn btn--primary btn--sm" type="button" @click="doExport">
               导出备份文件
@@ -411,7 +451,7 @@ onMounted(load)
         <section class="card list">
           <span class="card__title">语音服务</span>
           <button class="list__item" type="button" @click="router.push({ name: 'xunfei' })">
-            <span class="tileicon tileicon--violet"><UIcon name="i-ph-speaker-high" /></span>
+            <span class="tileicon tileicon--violet"><UIcon name="i-ph-speaker-high-fill" /></span>
             <span class="grow">讯飞服务</span>
             <UIcon name="i-ph-caret-right" />
           </button>
@@ -441,6 +481,14 @@ onMounted(load)
             </button>
           </div>
           <p class="meta">v{{ version }} · 发现新版本会自动更新，不需要再点按钮。</p>
+        </section>
+
+        <!-- D-168：竖屏右列空洞 330px。更新摘要是已加载但未渲染的真实数据
+             （APP_CHANGELOG / latestLog），只在 Sheet 里出现过，不是编造的填充内容。 -->
+        <section v-if="latestLog" class="card">
+          <p class="section-title">本次更新</p>
+          <p class="card__title">{{ latestLog.title }}</p>
+          <p v-for="item in latestLog.items.slice(0, 4)" :key="item" class="meta">· {{ item }}</p>
         </section>
       </div>
     </div>

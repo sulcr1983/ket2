@@ -23,8 +23,6 @@
   container-name: app;
 }
 
-
-
 .app h1,
 .app h2,
 .app h3,
@@ -127,13 +125,11 @@
 .hero__headline {
   margin-top: 6px;
   font-size: var(--fs-h1);
-  font-weight: 700;
   line-height: 1.25;
   letter-spacing: -0.02em;
 }
 
 .hero__meta {
-  margin-top: 8px;
   font-size: var(--fs-body);
   color: var(--color-on-dark-base);
 }
@@ -152,7 +148,6 @@
 .content--float {
   padding-top: 0;
   /* D-110：上浮 34px 在 768 会把卡片顶部压进 hero 圆角被裁，降到 20px */
-  margin-top: -20px;
   position: relative;
   z-index: var(--z-content);
 }
@@ -172,18 +167,29 @@
   z-index: var(--z-content);
 }
 
+/* D-151：磨砂玻璃底 —— 半透明 + backdrop 模糊让内容从底下透出来，
+   配顶部内高光（模拟玻璃上沿受光）与朝内容的柔和外阴影（把导航从页面抬起）。
+   这里的 rgba 是磨砂玻璃所需的固定 alpha，不是随手硬编码的品牌色。 */
 .tabbar {
   flex: 0 0 auto;
   display: flex;
   height: calc(var(--tabbar-h) + env(safe-area-inset-bottom, 0px));
   padding-bottom: env(safe-area-inset-bottom, 0px);
-  background: var(--color-on-dark-strong);
-  backdrop-filter: blur(10px);
-  border-top: 1px solid var(--color-line);
+  background: rgba(252, 253, 252, 0.82);
+  -webkit-backdrop-filter: blur(20px) saturate(1.8);
+  backdrop-filter: blur(20px) saturate(1.8);
+  border-top: 1px solid rgba(13, 59, 46, 0.06);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.9),
+    0 -10px 28px -18px rgba(13, 59, 46, 0.28);
 }
 
 .tab {
   flex: 1;
+  position: relative;
+  /* isolation 建新堆叠上下文：激活胶囊伪元素用 z-index:-1 时只落在本按钮内，
+     不会穿到 tabbar 背景之后（否则胶囊会整块消失）。 */
+  isolation: isolate;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -192,27 +198,44 @@
   font-size: var(--fs-tab);
   font-weight: 600;
   color: var(--color-text-subtle);
+  transition: color var(--dur-fast) var(--ease-out);
+}
+
+/* D-151：当前页 = 薄荷渐变胶囊底（用伪元素实现，不新增类名） */
+.tab.is-active::before {
+  content: "";
+  position: absolute;
+  inset: 6px 8px;
+  z-index: -1;
+  border-radius: 16px;
+  background: linear-gradient(
+    160deg,
+    var(--color-accent-mint-container) 0%,
+    var(--color-primary-container) 100%
+  );
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.8);
 }
 
 .tab.is-active {
   color: var(--color-primary);
+  font-weight: 700;
 }
 
 .tab svg {
   width: 22px;
   height: 22px;
+  transition: transform var(--dur-fast) var(--ease-out);
 }
 
-.tab.is-active .tab__dot {
-  opacity: 1;
+/* 激活时图标微微抬起并放大，与胶囊底呼应 */
+.tab.is-active svg {
+  transform: translateY(-1px) scale(1.06);
 }
 
+/* D-151：胶囊底已足够指示当前页；原来的 18×3 小横线与之叠加显得廉价，停用。
+   模板中的 .tab__dot 节点保留（不改 DOM），仅不再显示。 */
 .tab__dot {
-  width: 18px;
-  height: 3px;
-  border-radius: 2px;
-  background: var(--color-primary);
-  opacity: 0;
+  display: none;
 }
 
 /* ---------- 卡片 ---------- */
@@ -220,7 +243,11 @@
   background: var(--color-surface);
   border: 1px solid var(--color-line);
   border-radius: var(--radius-card);
-  box-shadow: var(--shadow-card);
+  /* D-152：卡面统一质感 = 外阴影（浮起）+ 上沿内高光（受光）。
+     内高光是「卡片」与「平贴色块」的分界，全站所有 variant 都必须有。 */
+  box-shadow:
+    var(--shadow-card),
+    inset 0 1px 0 rgba(255, 255, 255, 0.7);
   padding: 18px;
   display: flex;
   flex-direction: column;
@@ -228,7 +255,9 @@
 }
 
 .card--float {
-  box-shadow: var(--shadow-float);
+  box-shadow:
+    var(--shadow-float),
+    inset 0 1px 0 rgba(255, 255, 255, 0.7);
 }
 
 /* ---------- 色调卡片：一套参数化，替代 4 个重复变体（S6） ----------
@@ -242,7 +271,9 @@
 .card--coral {
   background: var(--card-tone-bg, var(--color-accent-mint-container));
   border-color: var(--card-tone-border, var(--color-accent-mint-border));
-  box-shadow: var(--shadow-none);
+  /* D-152：彩色卡保留「无外阴影」（外阴影会让色卡显脏），但必须有内高光，
+     否则整块看起来是平贴色块而非卡片。spec14 §3.3「无阴影」已精确化为「无外阴影」。 */
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.65);
 }
 
 .card--tint {
@@ -286,7 +317,7 @@
 }
 
 .section-title {
-  font-size: var(--fs-h3);
+  font-size: var(--fs-meta);
   font-weight: 600;
   color: var(--color-text-muted);
   margin: 4px 2px 0;
@@ -325,7 +356,7 @@
   min-height: var(--tap-btn);
   padding: 0 20px;
   border-radius: var(--radius-ctl);
-  font-size: var(--fs-strong);
+  font-size: var(--fs-body);
   font-weight: 700;
   transition: transform var(--dur-fast) var(--ease-out), background var(--dur-fast) var(--ease-out);
 }
@@ -351,6 +382,15 @@
   border: 1px solid var(--color-line-strong);
 }
 
+/* 列表项强调行动（D-125 / spec 14 §3.1）：浅主色底 + 主色字 + 主色描边。
+   用于列表/卡片内的关键行动（安装、更新），把实底主色让给页面级唯一 .btn--primary。
+   实测原状态同屏 19 个 .btn--primary，焦点完全分散。 */
+.btn--list {
+  background: var(--color-primary-container);
+  color: var(--color-primary);
+  border: 1px solid var(--color-primary);
+}
+
 .btn--ghost {
   background: transparent;
   color: var(--color-text-muted);
@@ -374,10 +414,72 @@
   display: inline-flex;
   align-items: center;
   gap: var(--space-1);
+  /* 2026-12-11：诊断发现「本次关卡 · 调整」按钮宽度 < 40px（只有 32px），
+     窄文字链接的触控面不够。补 min-width 而不是改字号。 */
+  min-width: var(--tap-min);
+  justify-content: center;
   min-height: var(--tap-min);
   font-size: var(--fs-body);
   font-weight: 600;
   color: var(--color-primary);
+}
+
+/* ---------- D-157：词汇详情（Sheet 内）----------
+   原来是一串平铺的 p 标签，没有层次。现在拆成「词头卡 → 例句卡 → KPI 小卡 → 折叠数据」。
+   词头卡用墨玉底反白，让单词本身成为唯一主角；例句卡用左侧竖线做成引用块。 */
+.word-detail__head {
+  background: linear-gradient(150deg, var(--color-primary) 0%, var(--color-primary-deep) 100%);
+  border-color: transparent;
+  color: var(--color-on-primary);
+  gap: var(--space-2);
+}
+
+.word-detail__head .stem__word {
+  color: var(--color-on-primary);
+}
+
+.word-detail__head .stem__ph {
+  color: rgba(255, 255, 255, 0.72);
+}
+
+.word-detail__head .stem__zh {
+  color: var(--color-on-primary);
+  font-size: var(--fs-h2);
+}
+
+.word-detail__head .muted {
+  color: rgba(255, 255, 255, 0.78);
+  font-size: var(--fs-meta);
+}
+
+/* 深底上的收藏 chip 需要反色，否则灰字看不见 */
+.word-detail__head .chip--outline {
+  border-color: rgba(255, 255, 255, 0.4);
+  color: var(--color-on-primary);
+  background: rgba(255, 255, 255, 0.12);
+}
+
+/* 例句卡：左侧竖线做引用块，与其它正文区分开 */
+.word-detail__quote {
+  border-left: 3px solid var(--color-accent-mint-border);
+  border-radius: var(--radius-row);
+  gap: var(--space-2);
+}
+
+.word-detail__quote .ex__en {
+  font-size: var(--fs-h2);
+  line-height: 1.35;
+}
+
+/* 状态 KPI：两个小卡并排，数值突出 */
+.word-detail__stats {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-2);
+}
+
+.word-detail__stats .card--stat {
+  padding: var(--space-3) var(--space-4);
+  gap: 2px;
 }
 
 /* ---------- chip ---------- */
@@ -397,6 +499,10 @@
 /* 状态 chip 是 span，可保持紧凑；可点击的筛选/关卡 chip 必须达到 44px 触控下限 */
 button.chip {
   min-height: var(--tap-min);
+  /* D-126：命中区的**宽度**也必须 ≥44。实测「我的 / 背词设置」的额度与复习上限 chip
+     为 38×44——高度合格、宽度不足，儿童手指容易点到相邻档位。
+     字母条（44×44 / 48×44）与筛选（48×44 / 61×44）本已达标，此条不改变它们的视觉。 */
+  min-width: var(--tap-min);
 }
 
 /* D-110：关卡开关三态——开=实心、关=描边+「· 关」、必开=带锁且不可点 */
@@ -508,6 +614,8 @@ button.chip:disabled {
   font-weight: 700;
   line-height: 1.1;
   letter-spacing: -0.02em;
+  /* spec 14 §3.6.5：数值列等宽，保证上下行数字对齐 */
+  font-variant-numeric: tabular-nums;
 }
 
 .stat__label {
@@ -535,6 +643,62 @@ button.chip:disabled {
 
 .list__item + .list__item {
   border-top: 1px solid var(--color-line);
+}
+
+/* D-154：修「四方框」—— .list__item 自身没有圆角，D-153 给它加的渐变光晕
+   会渲染成直角矩形色块，在 24px 圆角卡片里四角戳出边界，读起来就是「方框」。
+   首行/末行补上与卡片一致的圆角，让色晕贴合卡片轮廓。
+
+   注意：`.card` 与 `.list` 常常是**同一个元素**（实测 `class="card list list--compact"`），
+   所以必须用 `.list > .list__item` 这种父级直接匹配；写成 `.card > .list` 是后代
+   选择器、永远不命中（第一版就踩了这个坑，实测 radius 仍为 0px）。 */
+.list > .list__item:first-child {
+  border-radius: var(--radius-card) var(--radius-card) 0 0;
+}
+
+.list > .list__item:last-child {
+  border-radius: 0 0 var(--radius-card) var(--radius-card);
+}
+
+/* 单行列表（只有一项）四角都要圆 */
+.list > .list__item:only-child {
+  border-radius: var(--radius-card);
+}
+
+/* D-153 色彩层次：列表行按图标语义，从左侧（图标区）向右淡出同色光晕。
+   不用整行平涂——整行染色会让白卡片里出现明显色块、与 1px 分隔线打架；
+   渐变到白色透明既保留层次，又不会在边缘留下脏晕。
+   只匹配「带图标块」的行（:has 守卫），无图标的列表行（如我的页语音服务）保持原样。 */
+.list__item:has(.tileicon--mint) {
+  background-image: linear-gradient(
+    90deg,
+    var(--color-accent-mint-container) 0%,
+    rgba(255, 255, 255, 0) 62%
+  );
+}
+
+.list__item:has(.tileicon--sky) {
+  background-image: linear-gradient(
+    90deg,
+    var(--color-accent-sky-container) 0%,
+    rgba(255, 255, 255, 0) 62%
+  );
+}
+
+.list__item:has(.tileicon--amber) {
+  background-image: linear-gradient(
+    90deg,
+    var(--color-accent-amber-container) 0%,
+    rgba(255, 255, 255, 0) 62%
+  );
+}
+
+.list__item:has(.tileicon--violet) {
+  background-image: linear-gradient(
+    90deg,
+    var(--color-accent-violet-container) 0%,
+    rgba(255, 255, 255, 0) 62%
+  );
 }
 
 .list__sub {
@@ -577,7 +741,7 @@ button.chip:disabled {
 
 .entry__name {
   display: block;
-  font-size: var(--fs-strong);
+  font-size: var(--fs-body);
   font-weight: 700;
 }
 
@@ -591,7 +755,6 @@ button.chip:disabled {
 .pet__img {
   width: 64px;
   height: 64px;
-  object-fit: contain;
   flex: 0 0 auto;
 }
 
@@ -677,10 +840,10 @@ button.chip:disabled {
 
 .stem__ph {
   margin-top: var(--space-2);
-  /* 音标用 --fs-lead(22px)：原 16px 与选项 17px 几乎同大，层级不清，
-     且单词 50px 之后直接跳到 16px 造成字阶断层（S5） */
+  /* 音标用 --fs-h2(20px)：原 16px 与选项同大，层级不清，
+     且单词之后直接跳到 16px 造成字阶断层（S5）。D-143 起 lead 档并入 h2。 */
   font-family: var(--font-ipa);
-  font-size: var(--fs-lead);
+  font-size: var(--fs-h2);
   font-weight: var(--fw-regular);
   color: var(--color-text-subtle);
   letter-spacing: 0.01em;
@@ -708,6 +871,27 @@ button.chip:disabled {
   margin: 0 auto;
 }
 
+/* 音频胶囊（2026-12-11，D-165）。
+   参考图把题干卡里的发音入口做成「🔊 听发音」胶囊：宽度自适应、居中、带文字。
+   原来的 44×44 圆形图标按钮只有图标、且在 375 档靠左孤立，
+   孩子看不出那是"听发音"。
+   只用于题干卡的主发音入口；其他页面的图标式 `.audio` 不变。 */
+.audio--label {
+  width: auto;
+  padding: 0 var(--space-4);
+  gap: var(--space-2);
+  margin: 0 auto;
+  font-size: var(--fs-meta);
+  font-weight: var(--fw-bold);
+  border: var(--border-w) solid var(--color-line);
+  background: var(--color-surface);
+}
+
+.audio--label svg {
+  width: 18px;
+  height: 18px;
+}
+
 .audio.is-playing {
   background: var(--color-primary);
   color: var(--color-on-primary);
@@ -728,7 +912,7 @@ button.chip:disabled {
   border-radius: var(--radius-row);
   background: var(--color-surface);
   border: 1px solid var(--color-line-strong);
-  font-size: var(--fs-strong);
+  font-size: var(--fs-body);
   font-weight: 600;
   text-align: left;
   transition: transform var(--dur-fast) var(--ease-out), border-color var(--dur-fast) var(--ease-out),
@@ -858,12 +1042,10 @@ button.chip:disabled {
 }
 
 .stepper button {
-  width: 36px;
-  height: 36px;
   border-radius: var(--radius-pill);
   background: var(--color-surface);
   border: 1px solid var(--color-line);
-  font-size: 18px;
+  font-size: var(--icon-sm);
   font-weight: 600;
   color: var(--color-primary);
 }
@@ -871,7 +1053,7 @@ button.chip:disabled {
 .stepper b {
   min-width: 34px;
   text-align: center;
-  font-size: var(--fs-strong);
+  font-size: var(--fs-body);
 }
 
 .switch {
@@ -939,19 +1121,16 @@ button.chip:disabled {
 
 /* ---------- 内容包 ---------- */
 .pack__cover {
-  width: 56px;
-  height: 56px;
   border-radius: var(--radius-row);
   display: grid;
   place-items: center;
-  background: var(--color-surface-muted);
   color: var(--color-primary);
   flex: 0 0 auto;
 }
 
 .pack__name {
   display: block;
-  font-size: var(--fs-strong);
+  font-size: var(--fs-body);
   font-weight: 700;
 }
 
@@ -1022,9 +1201,6 @@ button.chip:disabled {
 }
 
 .ill--entry {
-  width: 108px;
-  height: 74px;
-  border-radius: var(--radius-ctl);
   object-fit: cover;
   background: var(--color-accent-mint-container);
 }
@@ -1032,11 +1208,6 @@ button.chip:disabled {
 .ill--cover {
   width: var(--ill-cover);
   height: var(--ill-cover);
-}
-
-.ill--mini {
-  width: 52px;
-  height: 52px;
 }
 
 .ill--banner {
@@ -1048,8 +1219,6 @@ button.chip:disabled {
 }
 
 .ill--result {
-  width: 128px;
-  height: 128px;
   margin: 0 auto;
 }
 
@@ -1071,16 +1240,22 @@ button.chip:disabled {
 }
 
 /* D-113：词卡收紧——词图不再占满首屏，孩子说与释义优先露出 */
+/* 2026-12-11 紧凑化：140 → 112。词图源为 1:1 正方形，112 仍是完整展示（contain），
+   但为 375 档腾出 28px——原总高 731px 超过可用区 626px。 */
 .card--stem .scene {
-  max-width: 140px;
+  max-width: 112px;
 }
 
 /* D-113：词卡“孩子说”气泡，替代低对比灰字 */
 .kid-say {
+  /* 2026-12-11 紧凑化：由「标签独占一行 + 文本」改为内联，省约 35px。
+     375 档词卡原先总高 731px、可用区仅 626px（超 105px），必须逐项瘦身。 */
   display: flex;
-  flex-direction: column;
-  gap: 4px;
-  padding: var(--space-3);
+  flex-direction: row;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 2px 8px;
+  padding: var(--space-2) var(--space-3);
   border-radius: var(--radius-row);
   background: var(--color-accent-amber-container);
   border: var(--border-w) solid var(--color-accent-amber-border);
@@ -1090,21 +1265,29 @@ button.chip:disabled {
   font-size: var(--fs-meta);
   font-weight: var(--fw-bold);
   color: var(--color-accent-amber);
+  white-space: nowrap;
 }
 
 .kid-say__text {
+  flex: 1 1 auto;
+  min-width: 0;
+  margin: 0;
   font-size: var(--fs-body);
   color: var(--color-text);
   line-height: 1.5;
 }
 
 .ill--stem {
-  width: 132px;
-  height: 90px;
   margin: 2px auto 0;
-  border-radius: var(--radius-ctl);
-  object-fit: cover;
+  /* 2026-12-11：词图是 1:1 正方形，容器也改正方形后不再裁切；
+     仍用 contain 兜底，避免将来混入非方形图时被切。 */
+  object-fit: contain;
   background: var(--color-accent-mint-container);
+  /* 从「重做素材」组合选择器移出后，必须自行补齐圆角与描边，
+     否则会退回直角（实测 radius 变 0px 的回归）。 */
+  border-radius: var(--radius-row);
+  /* 用户反馈「没加边框」：用内描边而非 border，不占布局尺寸。 */
+  box-shadow: inset 0 0 0 1px var(--color-accent-mint-border);
 }
 
 .card--tile {
@@ -1118,6 +1301,8 @@ button.chip:disabled {
 .card--tile .ill {
   width: var(--ill-card);
   height: var(--ill-card);
+  /* 2026-12-11：诊断发现 tile 内插画无圆角（IMG_NO_RADIUS ×2），补齐 */
+  border-radius: var(--radius-ctl);
 }
 
 .card--center {
@@ -1126,7 +1311,6 @@ button.chip:disabled {
 }
 
 /* ---------- 色彩扩展：让每块内容有颜色，而不是满屏白 ---------- */
-
 
 .stat--mint {
   background: var(--color-accent-mint-container);
@@ -1160,14 +1344,14 @@ button.chip:disabled {
   color: var(--color-accent-violet);
 }
 
-
-
-
 .card--stem {
   background: linear-gradient(180deg, var(--color-surface) 0%, var(--color-accent-mint-container) 100%);
   border-color: var(--color-accent-mint-border);
 }
 
+/* D-153 色彩层次：图标块由「纯色平涂」升级为「浅→中浅渐变 + 内高光」。
+   参数化写法与 .card--tint 同源，变体只赋 3 个变量，不再各写一块背景。
+   注意 spec14:367 规定图标块「无描边」—— 本条不加 border，只加渐变与内高光。 */
 .tileicon {
   width: 44px;
   height: 44px;
@@ -1175,25 +1359,44 @@ button.chip:disabled {
   display: grid;
   place-items: center;
   flex: 0 0 auto;
+  background: linear-gradient(
+    160deg,
+    var(--tile-from, transparent) 0%,
+    var(--tile-to, transparent) 100%
+  );
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.75);
+}
+
+/* 2026-12-11 T-136 审计修复：图标块内的 SVG 原先**没有尺寸规则**，
+   会继承父级 font-size（移动端 15px），在 44px 容器里占比仅 34%，视觉发空。
+   44px 容器配 22px 图标（50%）是 iOS/Material 的标准比例。
+   实测修前 icon 15px → 修后 22px。 */
+.tileicon svg {
+  width: 22px;
+  height: 22px;
 }
 
 .tileicon--mint {
-  background: var(--color-accent-mint-border);
+  --tile-from: var(--color-accent-mint-container);
+  --tile-to: var(--color-accent-mint-border);
   color: var(--color-primary);
 }
 
 .tileicon--sky {
-  background: var(--color-accent-sky-border);
+  --tile-from: var(--color-accent-sky-container);
+  --tile-to: var(--color-accent-sky-border);
   color: var(--color-accent-sky);
 }
 
 .tileicon--amber {
-  background: var(--color-accent-amber-border);
+  --tile-from: var(--color-accent-amber-container);
+  --tile-to: var(--color-accent-amber-border);
   color: var(--color-accent-amber);
 }
 
 .tileicon--violet {
-  background: var(--color-accent-violet-border);
+  --tile-from: var(--color-accent-violet-container);
+  --tile-to: var(--color-accent-violet-border);
   color: var(--color-accent-violet);
 }
 
@@ -1216,11 +1419,8 @@ button.chip:disabled {
 }
 
 .pack__cover {
-  width: 64px;
-  height: 64px;
   border-radius: var(--radius-row);
   object-fit: cover;
-  background: var(--color-accent-sky-container);
   flex: 0 0 auto;
 }
 
@@ -1236,7 +1436,8 @@ button.chip:disabled {
 .pet-card {
   background: linear-gradient(135deg, var(--color-accent-mint-border) 0%, var(--color-accent-mint-container) 55%, var(--color-surface) 100%);
   border-color: var(--color-accent-mint-border);
-  box-shadow: var(--shadow-none);
+  /* D-152：与其它卡片统一 —— 无外阴影，但有内高光 */
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.65);
 }
 
 /* ---------- 模块入口：锁定态（D-087） ---------- */
@@ -1299,68 +1500,73 @@ button.chip:disabled {
 }
 
 /* ---------- hero 主视觉（渐变底 + 右侧 --ill-hero-w 3D 插画） ----------
-   D-111 / spec 14 §2.9：不得把 3:2 场景图用 cover 压成 96–150px 条。
-   背景只保留渐变；插画由页面用 .hero__art 显式放置，保证主体完整。 */
+   spec 14 §2.9：不得把 3:2 场景图用 cover 压成 96–150px 条。
+   背景只保留渐变；插画由页面用 .hero__art 显式放置，保证主体完整。
+   D-119：首页 `.hero--home` 例外，改整图铺底，见文件后段「首页 hero」。 */
 .hero--img {
   background-size: cover;
   background-position: right center;
   background-repeat: no-repeat;
 }
 
-.hero--home {
-  background-image: linear-gradient(
-    90deg,
-    var(--color-overlay-strong) 0%,
-    var(--color-overlay-medium) 45%,
-    var(--color-overlay-subtle) 100%
-  );
-}
-
-/* 五个高频页面的专属 hero 插画由页面 .hero__art 引用；
-   背景统一用同一套深墨玉 overlay 保证文字对比度。 */
+/* ---------- 五个 hero 变体：整图铺底（D-122 决策 1，对齐原型 v3） ----------
+   素材为专门按横幅比例裁切的整图（assets/generated/*@2x.webp），不属 spec 14 §2.9
+   禁止的「3:2 场景图压成窄条」；高度与内边距在 patterns.css 声明，此处只管背景，
+   避免跨层属性覆盖（npm run check:css 守护）。
+   渐变中点按原型 jade-v3.css:1222-1250 取 45%；size/position 由 .hero--img 提供。 */
 .hero--words {
-  background-image: linear-gradient(
-    90deg,
-    var(--color-overlay-strong) 0%,
-    var(--color-overlay-medium) 48%,
-    var(--color-overlay-subtle) 100%
-  );
+  background-image:
+    linear-gradient(
+      90deg,
+      var(--color-overlay-strong) 0%,
+      var(--color-overlay-medium) 45%,
+      var(--color-overlay-subtle) 100%
+    ),
+    url('/assets/generated/words@2x.webp');
 }
 
 .hero--store {
-  background-image: linear-gradient(
-    90deg,
-    var(--color-overlay-strong) 0%,
-    var(--color-overlay-medium) 48%,
-    var(--color-overlay-subtle) 100%
-  );
+  background-image:
+    linear-gradient(
+      90deg,
+      var(--color-overlay-strong) 0%,
+      var(--color-overlay-medium) 45%,
+      var(--color-overlay-subtle) 100%
+    ),
+    url('/assets/generated/store@2x.webp');
 }
 
 .hero--reward {
-  background-image: linear-gradient(
-    90deg,
-    var(--color-overlay-strong) 0%,
-    var(--color-overlay-medium) 48%,
-    var(--color-overlay-subtle) 100%
-  );
+  background-image:
+    linear-gradient(
+      90deg,
+      var(--color-overlay-strong) 0%,
+      var(--color-overlay-medium) 45%,
+      var(--color-overlay-subtle) 100%
+    ),
+    url('/assets/generated/reward@2x.webp');
 }
 
 .hero--stats {
-  background-image: linear-gradient(
-    90deg,
-    var(--color-overlay-strong) 0%,
-    var(--color-overlay-medium) 48%,
-    var(--color-overlay-subtle) 100%
-  );
+  background-image:
+    linear-gradient(
+      90deg,
+      var(--color-overlay-strong) 0%,
+      var(--color-overlay-medium) 45%,
+      var(--color-overlay-subtle) 100%
+    ),
+    url('/assets/generated/stats@2x.webp');
 }
 
 .hero--settings {
-  background-image: linear-gradient(
-    90deg,
-    var(--color-overlay-strong) 0%,
-    var(--color-overlay-medium) 48%,
-    var(--color-overlay-subtle) 100%
-  );
+  background-image:
+    linear-gradient(
+      90deg,
+      var(--color-overlay-strong) 0%,
+      var(--color-overlay-medium) 45%,
+      var(--color-overlay-subtle) 100%
+    ),
+    url('/assets/generated/settings@2x.webp');
 }
 
 /* 题干卡淡背景（暂无专属素材，用语义令牌渐变） */
@@ -1413,11 +1619,9 @@ button.chip:disabled {
   width: 100%;
   max-width: 200px;
   aspect-ratio: 1;
-  object-fit: contain;
   margin: 0 auto;
   display: block;
   border-radius: var(--radius-row);
-  background: var(--color-surface-muted);
   box-sizing: border-box;
 }
 
@@ -1461,12 +1665,11 @@ button.chip:disabled {
 .empty__art {
   width: 96px;
   height: 96px;
-  object-fit: contain;
 }
 
 .empty__title {
   margin: 0;
-  font-size: var(--fs-strong);
+  font-size: var(--fs-body);
   font-weight: var(--fw-bold);
 }
 
@@ -1552,6 +1755,86 @@ button.chip:disabled {
   gap: var(--space-2);
 }
 
+/* 词组分段：每个词段是一个不可拆分的组（2026-12-11，D-165）。
+   原先用 `.slot-gap` 占位 + flex-wrap，换行会落在任意字母之间——
+   `a glass of water` 可能变成 `a gla / ss of / water`，一个词被劈开。
+   现在每个词段包成 `.slot-group`，组内 `nowrap`，只允许组间换行。 */
+.slot-group {
+  display: inline-flex;
+  gap: var(--space-1);
+  white-space: nowrap;
+}
+
+/* 输入槽容器：组间居中、可换行 */
+.slot-row--slots {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-2);
+}
+
+/* 单词（单段）：槽位等分铺满一行，不留空洞。
+   实测 8 个槽 × 44 + 7×8 = 408px > 可用 297px，
+   等分后每个约 30px，一行放下不折行。 */
+.slot-row--single > .slot-group {
+  flex: 1 1 auto;
+  justify-content: center;
+}
+
+.slot-row--single .slot {
+  flex: 1 1 0;
+  min-width: 26px;
+  max-width: 44px;
+  width: auto;
+}
+
+/* 词组（多段）：每组按内容宽度紧凑排列，组间用较大间隙，
+   整体居中；放不下时整组换到下一行，绝不拆词。
+
+   2026-12-11 实测修正：`.slot-group` 作为 flex item 默认 `flex-shrink: 1`，
+   导致即使总宽只有 160px（`as well`）、远小于容器 287px，
+   组内槽位也被压到最小 22px。必须显式 `flex: 0 0 auto` 保持自然宽度。
+
+   边界：最长词段 `everything`（10 字母）自然宽 376px > 可用 287px，
+   由 `max-width: 100%` 截住，再靠组内槽位收缩（最小 22px）兜底。 */
+.slot-row--phrase {
+  gap: var(--space-3);
+}
+
+.slot-row--phrase > .slot-group {
+  /* 2026-12-11 实测：作为 flex item 时宽度被算成 min-content（2 槽只剩 48px），
+     槽位被压到 min-width 22px——即使总宽远小于容器。必须显式取 max-content。
+     超长词段（everything 10 字母 = 376px）由 max-width:100% 截住，
+     再靠组内槽位收缩到 min-width 22px 兜底。 */
+  flex: 0 0 auto;
+  width: max-content;
+  max-width: 100%;
+}
+
+.slot-row--phrase .slot {
+  /* 2026-12-11 实测：`.slot` 是空 span，内容宽度为 0。
+     用 `flex: 0 1 34px`（flex-basis）时，父组算 max-content 得到的是 0+min-width，
+     导致 2 个槽的组只有 48px、槽被压到 22px。改成真实 `width: 34px` 才成立。 */
+  flex: 0 1 auto;
+  width: 34px;
+  min-width: 22px;
+}
+
+/* 字母块按数量等分两行（2026-12-11）。
+   8 个字母若用 flex 自动折行会得到 5+3，第二行居中参差；
+   改为 grid 定列，--tile-cols 由页面按字母数算出（4 个 → 4+4 对齐）。 */
+.slot-row--tiles {
+  display: grid;
+  grid-template-columns: repeat(var(--tile-cols, 4), minmax(0, 1fr));
+  justify-items: center;
+  gap: var(--space-2);
+}
+
+.slot-row--tiles > .tile {
+  width: 100%;
+  max-width: 56px;
+}
+
 .slot {
   width: 44px;
   height: 52px;
@@ -1561,12 +1844,17 @@ button.chip:disabled {
   font-size: var(--fs-h2);
   font-weight: var(--fw-bold);
   border-radius: var(--radius-ctl);
-  background: var(--color-surface-muted);
+  /* 2026-12-11（D-165）：空槽改虚线描边（参考图做法），
+     与实心字母块形成「空/实」对比，孩子一眼看出还差几个字母。 */
+  background: transparent;
+  border: var(--border-w) dashed var(--color-line-strong);
   color: var(--color-text);
 }
 
 .slot.is-filled {
   background: var(--color-primary-container);
+  border-style: solid;
+  border-color: var(--color-primary-container);
   color: var(--color-on-primary-container);
 }
 
@@ -1603,6 +1891,10 @@ button.slot {
 }
 
 .input--lg {
+  /* 2026-12-11（D-165）：`.input` 基础规则带 `flex: 1`（为横向输入组设计），
+     但拼写卡片是纵向 flex 容器，直接子元素会被拉伸——实测输入框被撑到 282px。
+     这里复位为不伸缩，保持 70px 标准高度。 */
+  flex: 0 0 auto;
   width: 100%;
   min-height: var(--tap-opt);
   padding: 0 16px;
@@ -1629,6 +1921,8 @@ button.slot {
 .part__pct {
   font-weight: var(--fw-bold);
   color: var(--color-text-muted);
+  /* spec 14 §3.6.5：进度数值等宽对齐 */
+  font-variant-numeric: tabular-nums;
 }
 
 .details summary {
@@ -1684,11 +1978,14 @@ button.slot {
   min-width: 0;
 }
 
-/* ---------- 重做素材：统一裁切与圆角 ---------- */
+/* ---------- 重做素材：统一裁切与圆角 ----------
+   2026-12-11：`.ill--stem` 已从本列表移除。
+   识别关词图是 1:1 正方形、容器也改正方形，且需要 `object-fit: contain` 兜底；
+   若留在这里会被本段的 `cover` 覆盖（同特异性、本文档更靠后），
+   导致 132×90 时代「上下裁掉 32%」的问题复发。 */
 .ill--card,
 .ill--mini,
 .ill--entry,
-.ill--stem,
 .ill--result,
 .pack__cover,
 .scene,
@@ -1813,7 +2110,7 @@ button.slot {
 }
 
 .card-banner__label {
-  font-size: var(--fs-strong);
+  font-size: var(--fs-body);
   font-weight: var(--fw-bold);
   color: var(--color-on-primary-container);
 }
@@ -1823,6 +2120,8 @@ button.slot {
   height: 68px;
   object-fit: contain;
   flex: 0 0 auto;
+  /* 2026-12-11：诊断发现该图无圆角（IMG_NO_RADIUS），补齐与卡片一致的圆角 */
+  border-radius: var(--radius-ctl);
 }
 
 /* ---------- 词汇表 / 错题本 ---------- */
@@ -1832,9 +2131,15 @@ button.slot {
   align-items: center;
 }
 
-#detailSheet .sheet__panel {
-  max-height: 82%;
+/* 2026-12-11：弹窗面板必须有高度上限与内部滚动。
+   原规则只发给死代码 `#detailSheet`（全库无此 id），导致**所有** Sheet 内容超高时
+   直接溢出视口且无法滚动——实测 375×667 小屏 + 4 义项词条会顶出屏幕。
+   改为通用规则：面板最高 86dvh、内部滚动，底部留 safe-area。 */
+.sheet__panel {
+  max-height: 86dvh;
   overflow-y: auto;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
 }
 
 /* ---------- Logo（spec 14 §3.13） ---------- */
@@ -1849,7 +2154,10 @@ button.slot {
 
 /* ---------- 欢迎页 ---------- */
 .content--center {
-  justify-content: center;
+  /* 2026-12-11 修复：原为 justify-content: center（垂直居中），
+     实测 Parts 页首块距顶 394px、1024 档 298px，读起来像页面没加载完。
+     用户明确要求「内容在最上面」。改为贴顶；水平居中（align-items/text-align）保留。 */
+  justify-content: flex-start;
   align-items: center;
   text-align: center;
   gap: var(--space-4);
@@ -1921,8 +2229,6 @@ button.slot {
 }
 
 .brand__logo {
-  width: 36px;
-  height: 36px;
   border-radius: var(--radius-ctl);
   object-fit: cover;
   flex: 0 0 auto;
@@ -1949,7 +2255,7 @@ button.slot {
 }
 
 /* ---------- 平板：词汇表 / 错题本列表两列，避免整行拉满 ---------- */
-@container app (min-width: 700px) {
+@container app (min-width: 768px) {
   .list--grid {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -1966,7 +2272,7 @@ button.slot {
 }
 
 /* ---------- 横屏：右列内容避开 hero 底部重叠区 ---------- */
-@container app (min-width: 900px) {
+@container app (min-width: 1024px) {
   .content--split > .col-b {
     padding-top: 34px;
   }
@@ -1985,7 +2291,7 @@ button.slot {
 }
 
 .brand__name {
-  font-size: var(--fs-h3);
+  font-size: var(--fs-body);
   font-weight: var(--fw-bold);
   color: var(--color-on-primary);
   line-height: 1.2;
@@ -2001,10 +2307,8 @@ button.slot {
   text-overflow: ellipsis;
 }
 
-/* ---------- 首页 hero：只做品牌栏，不承载模块专属信息 ---------- */
-.hero--home {
-  padding-bottom: 40px;
-}
+/* D-117 归并：padding-bottom / min-height 由 patterns.css 顶层统一覆盖，
+   此处不再重复声明（删除被覆盖的死声明，视觉零变化）。 */
 
 /* ---------- 表单字段 ---------- */
 .field {
@@ -2033,7 +2337,6 @@ button.slot {
 /* ---------- 规模化列表：虚拟滚动容器 ---------- */
 .vlist {
   position: relative;
-  height: 420px;
   overflow-y: auto;
   border-radius: var(--radius-card);
   background: var(--color-surface);
@@ -2080,15 +2383,18 @@ button.slot {
 .alpha-bar {
   display: flex;
   align-items: center;
-  flex-wrap: nowrap;
+  /* D-126：改为换行而不是单行横滑。原 nowrap + overflow-x:auto 在 412 档只露出前 8 个字母，
+     其余要靠横滑才能看到，且没有任何滚动提示（儿童不会去滑）。flex-wrap 在空间不足时自动
+     换行、空间足够时仍是单行，因此 412/768/1024 三档都无需再写断点。 */
+  flex-wrap: wrap;
+  /* flex-shrink: 0 必须显式给：.content 是 flex column，换行后本条约 3 行高，
+     默认 shrink 会把它压回 min-height 44px，导致按钮溢出容器（实测 outside=21）。 */
+  flex-shrink: 0;
   gap: var(--space-1);
   min-height: var(--tap-min);
   padding: var(--space-1) 0;
-  overflow-x: auto;
-  overscroll-behavior-x: contain;
-  scrollbar-width: none;
-  -webkit-overflow-scrolling: touch;
-  mask-image: linear-gradient(to right, transparent 0, #000 12px, #000 calc(100% - 12px), transparent 100%);
+  /* 换行后不再横滑，故移除 overflow-x / overscroll / mask：
+     边缘渐隐会把首尾字母（「全部」「Z」）淡掉。 */
 }
 
 .alpha-bar::-webkit-scrollbar {
@@ -2108,10 +2414,6 @@ button.slot {
 .alpha-bar button.is-on {
   background: var(--color-primary-container);
   color: var(--color-on-primary-container);
-}
-
-.alpha-bar button:disabled {
-  opacity: 0.3;
 }
 
 /* ---------- 今日任务行（模块中立） ---------- */
@@ -2140,7 +2442,6 @@ button.slot {
 .mod-card {
   display: flex;
   flex-direction: column;
-  align-items: center;
   gap: var(--space-2);
   padding: var(--space-4) var(--space-3);
   border-radius: var(--radius-card);
@@ -2150,14 +2451,12 @@ button.slot {
 }
 
 .mod-card img {
-  width: 72px;
-  height: 72px;
   border-radius: var(--radius-row);
   object-fit: cover;
 }
 
 .mod-card b {
-  font-size: var(--fs-strong);
+  font-size: var(--fs-body);
   font-weight: var(--fw-bold);
 }
 
@@ -2284,27 +2583,34 @@ button.slot {
   display: flex;
 }
 
-/* ---------- 首页 hero：按设备分别使用独立素材，不裁切同一张 ---------- */
+/* ---------- 首页 hero：整图铺底（D-119，对齐原型 v3） ----------
+   素材为专门按横幅比例裁切的两档（手机 hero-home-m / 平板 hero-home-t），
+   不属 spec 14 §2.9 禁止的「3:2 场景图压成窄条」；但高度必须手机 ≥196px、
+   平板 ≥260px，由 patterns.css 统一声明，不得回落到 96–150px 区间。
+   顶部压暗渐变保证 logo/slogan 对比度；不叠加 .hero__art 单体插画。 */
 .hero--home {
-  min-height: 196px;
-  padding-bottom: var(--space-6);
-  background-image: linear-gradient(
-    180deg,
-    var(--color-overlay-medium) 0%,
-    var(--color-overlay-subtle) 46%,
-    var(--color-overlay-subtle) 100%
-  );
+  background-image:
+    linear-gradient(
+      180deg,
+      var(--color-overlay-strong) 0%,
+      var(--color-overlay-subtle) 52%,
+      var(--color-overlay-medium) 100%
+    ),
+    url('/assets/generated/hero-home-m@2x.webp');
+  background-size: cover;
+  background-position: center;
 }
 
-@container app (min-width: 700px) {
+@container app (min-width: 768px) {
   .hero--home {
-    min-height: 260px;
-    background-image: linear-gradient(
-      180deg,
-      var(--color-overlay-medium) 0%,
-      var(--color-overlay-subtle) 46%,
-      var(--color-overlay-subtle) 100%
-    );
+    background-image:
+      linear-gradient(
+        180deg,
+        var(--color-overlay-strong) 0%,
+        var(--color-overlay-subtle) 52%,
+        var(--color-overlay-medium) 100%
+      ),
+      url('/assets/generated/hero-home-t@2x.webp');
   }
 }
 
@@ -2312,14 +2618,14 @@ button.slot {
 .card--primary {
   background: linear-gradient(150deg, var(--color-primary) 0%, var(--color-primary-deep) 100%);
   border-color: transparent;
-  box-shadow: var(--shadow-float);
+  /* D-152：深墨玉底用更弱的内高光（.18），避免过曝；外阴影仍用 float 档。 */
+  box-shadow:
+    var(--shadow-float),
+    inset 0 1px 0 rgba(255, 255, 255, 0.18);
   color: var(--color-on-primary);
 }
 
 .mod-main {
-  flex-direction: row;
-  align-items: center;
-  gap: var(--space-4);
   text-align: left;
   width: 100%;
 }
@@ -2353,14 +2659,8 @@ button.slot {
 }
 
 .mod-main__cta {
-  display: inline-flex;
   align-items: center;
-  gap: 2px;
   padding: 6px 12px;
-  border-radius: var(--radius-pill);
-  background: var(--color-on-dark-faint);
-  font-size: var(--fs-meta);
-  font-weight: var(--fw-semibold);
   flex: 0 0 auto;
 }
 
@@ -2411,23 +2711,20 @@ button.slot {
   border-radius: var(--radius-ctl);
   background: var(--color-surface);
   color: var(--color-primary);
-  font-size: var(--fs-strong);
+  font-size: var(--fs-body);
   font-weight: var(--fw-bold);
 }
 
 /* ---------- 组件状态 ---------- */
 .btn:disabled {
-  opacity: 0.45;
   pointer-events: none;
 }
 
 .btn.is-loading {
   pointer-events: none;
-  opacity: 0.75;
 }
 
 .opt:disabled {
-  opacity: 0.5;
   pointer-events: none;
 }
 
@@ -2503,7 +2800,7 @@ button.slot {
 }
 
 .mod-card__name {
-  font-size: var(--fs-strong);
+  font-size: var(--fs-body);
   font-weight: var(--fw-bold);
 }
 
@@ -2523,7 +2820,7 @@ button.slot {
 }
 
 /* ---------- 模块卡插画：平板下按比例收敛，避免裁切变形 ---------- */
-@container app (min-width: 700px) {
+@container app (min-width: 768px) {
   .mod-card img {
     height: 132px;
     object-position: center 42%;
@@ -2645,19 +2942,12 @@ button.slot {
   height: 100%;
 }
 
-/* ---------- 首页：一屏放完，不滚动 ---------- */
-.hero--home {
-  min-height: 148px;
-  padding-bottom: var(--space-4);
-}
-
-.content--home {
-  gap: var(--space-3);
-}
-
-.content--home .mod-main {
-  gap: var(--space-2);
-}
+/* ---------- 首页：一屏放完，不滚动 ----------
+   D-117 归并：.hero--home 的 min-height / padding-bottom 与 .content--home 的 gap
+   已由 patterns.css 顶层统一声明（后加载、同特异度必胜），此处删除被覆盖的死声明，
+   视觉零变化。
+   D-122 同文件清理后，.content--home .mod-main 的 gap 也由 patterns.css 声明
+   （patterns.css:422 = var(--space-3)），此处整块删除。 */
 
 .content--home .mod-main__art {
   width: var(--ill-card);
@@ -2675,22 +2965,12 @@ button.slot {
   height: var(--ill-lock);
 }
 
-.content--home .mod--locked {
-  padding: var(--space-2) var(--space-2) var(--space-2);
-  gap: var(--space-1);
-}
-
-.content--home .list--compact .list__item {
-  min-height: 50px;
-}
+/* D-117 归并：以下三块的 padding / gap / min-height 均由 patterns.css 顶层覆盖
+   （后加载、同特异度必胜），删除死声明，视觉零变化。 */
 
 .content--home .pet-card .pet__img {
   width: var(--ill-card);
   height: var(--ill-card);
-}
-
-.content--home .pet-card {
-  padding: var(--space-3);
 }
 
 /* ---------- 词汇表：多列摆放，不留空 ---------- */
@@ -2710,26 +2990,23 @@ button.slot {
   gap: 0 var(--space-4);
 }
 
-@container app (min-width: 700px) {
+@container app (min-width: 768px) {
   .vlist-grid {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }
 
-@container app (min-width: 900px) {
+@container app (min-width: 1024px) {
   .vlist-grid {
     grid-template-columns: repeat(4, minmax(0, 1fr));
   }
 }
 
-/* ---------- 统计页：填满可视区，不留大片空白 ---------- */
+/* ---------- 统计页：填满可视区，不留大片空白 ----------
+   D-117 归并：justify-content / padding / min-height 已由 patterns.css 顶层覆盖
+   （后加载、同特异度必胜），删除死声明，视觉零变化。 */
 .content--stats {
-  justify-content: flex-start;
   gap: var(--space-4);
-}
-
-.content--stats .stats .card {
-  padding: var(--space-5);
 }
 
 .content--stats .stat__value {
@@ -2737,24 +3014,25 @@ button.slot {
 }
 
 .content--stats .card--tint {
-  flex: 1;
   display: flex;
   align-items: center;
   justify-content: center;
   text-align: center;
-  min-height: 120px;
+  /* D-117 归并：min-height 由 patterns.css 顶层覆盖（140px），此处删除死声明；
+     D-122 同文件清理后 flex 也由 patterns.css:417（1 1 auto）覆盖，一并删除。 */
 }
 
 /* 横屏：外壳自身切 row。
    注意：`.app` 是容器查询锚点（container-type: size），CSS 规范下元素**不能查询自身**，
    所以外壳这一层必须用 @media；`.app` 内部的组件继续用 @container app（见下方各段）。 */
-@media (min-width: 900px) and (orientation: landscape) {
+@media (min-width: 1024px) and (orientation: landscape) {
   .app {
     flex-direction: row;
   }
 }
 
-@container app (min-width: 900px) {
+@container app (min-width: 1024px) {
+  /* D-151：与底部 tabbar 同一套磨砂玻璃语言（半透明 + backdrop 模糊 + 内高光 + 外阴影） */
   .rail {
     display: flex;
     flex-direction: column;
@@ -2763,8 +3041,13 @@ button.slot {
     width: var(--rail-w);
     flex: 0 0 var(--rail-w);
     padding: var(--space-4) 0;
-    background: var(--color-surface);
-    border-right: var(--border-w) solid var(--color-line);
+    background: rgba(252, 253, 252, 0.82);
+    -webkit-backdrop-filter: blur(20px) saturate(1.8);
+    backdrop-filter: blur(20px) saturate(1.8);
+    border-right: 1px solid rgba(13, 59, 46, 0.06);
+    box-shadow:
+      inset -1px 0 0 rgba(255, 255, 255, 0.9),
+      10px 0 28px -20px rgba(13, 59, 46, 0.28);
   }
 
   .rail__item {
@@ -2777,12 +3060,31 @@ button.slot {
     border-radius: var(--radius-ctl);
     font-size: var(--fs-meta);
     color: var(--color-text-subtle);
+    transition:
+      color var(--dur-fast) var(--ease-out),
+      background var(--dur-fast) var(--ease-out);
   }
 
+  .rail__item svg {
+    width: 22px;
+    height: 22px;
+    transition: transform var(--dur-fast) var(--ease-out);
+  }
+
+  /* D-151：当前页 = 薄荷渐变块 + 内高光，与底部胶囊同一语言 */
   .rail__item.is-on {
-    background: var(--color-primary-container);
-    color: var(--color-on-primary-container);
-    font-weight: var(--fw-semibold);
+    background: linear-gradient(
+      160deg,
+      var(--color-accent-mint-container) 0%,
+      var(--color-primary-container) 100%
+    );
+    color: var(--color-primary);
+    font-weight: var(--fw-bold);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.8);
+  }
+
+  .rail__item.is-on svg {
+    transform: translateY(-1px) scale(1.06);
   }
 
   /* 学习会话中 rail 保留但降权，避免抢题干焦点（D-117 决策 4-B） */
@@ -2811,20 +3113,14 @@ button.slot {
 }
 
 /* ---------- 容器查询挂在外层，.app 才能被容器查询样式化 ---------- */
-/* 词汇表网格：长词不截断 */
-.vlist-grid .vlist__row {
-  align-items: flex-start;
-  gap: var(--space-2);
-}
-
-.vlist-grid .vlist__row b {
-  font-size: var(--fs-body);
-  overflow-wrap: anywhere;
-}
+/* 词汇表网格：长词不截断
+   D-117 归并：.vlist__row 的 align-items / gap，以及 b 与 .list__sub 的 overflow-wrap
+   已由 patterns.css 顶层覆盖（后加载、同特异度必胜），删除死声明，视觉零变化。
+   D-122 同文件清理后，b 的 font-size 也由 patterns.css 覆盖，
+   此处整块删除；.list__sub 的 font-size 两侧同值（--fs-meta），不属覆盖，保留。 */
 
 .vlist-grid .vlist__row .list__sub {
   font-size: var(--fs-meta);
-  overflow-wrap: anywhere;
 }
 
 .vlist-grid .vlist__row .chip {
@@ -2836,9 +3132,9 @@ button.slot {
    全部引用语义令牌；不引入图表库。
    ============================================================ */
 
-.stats-page {
-  gap: var(--space-3);
-}
+/* D-122：原 `.stats-page { gap: var(--space-3) }` 是生产自造类（原型无此 class），
+   后加载覆盖了 `.content--stats { gap: var(--space-4) }`（16px），使统计页行间距
+   变成 12px，与原型 jade-v3.css:2546-2549 不符。删除该覆盖，行间距回到原型值。 */
 
 .stats-control {
   padding: 10px;
@@ -2868,11 +3164,13 @@ button.slot {
   font-weight: var(--fw-semibold);
 }
 
+/* D-123：20px 不在已登记令牌内（档位有 20 但无令牌），归到最近的 --icon-md 22px，
+   容器与 svg 同步，避免图标与容器不匹配。 */
 .stats-module__icon,
 .stats-module svg {
-  width: 20px;
-  height: 20px;
-  font-size: 20px;
+  width: var(--icon-md);
+  height: var(--icon-md);
+  font-size: var(--icon-md);
 }
 
 .stats-module.is-on {
@@ -2891,15 +3189,15 @@ button.slot {
   position: absolute;
   top: 5px;
   right: 5px;
-  width: 14px;
-  height: 14px;
-  font-size: 14px;
+  width: var(--icon-xs);
+  height: var(--icon-xs);
+  font-size: var(--icon-xs);
   opacity: 0.55;
 }
 
 .stats-module__lock svg {
-  width: 14px;
-  height: 14px;
+  width: var(--icon-xs);
+  height: var(--icon-xs);
 }
 
 .stats-range {
@@ -2962,19 +3260,28 @@ button.slot {
   place-items: center;
   background: var(--color-surface);
   color: var(--color-primary);
-  font-size: 18px;
+  font-size: var(--icon-sm);
 }
 
 .stats-kpi__icon svg {
-  width: 18px;
-  height: 18px;
+  width: var(--icon-sm);
+  height: var(--icon-sm);
 }
 
+/* 辅助说明（D-125 / spec 14 §3.3）：必须是常规字重、无色距、弱色。
+   原为 --fw-bold + letter-spacing .08em，视觉重量接近 34px 数值，抢了主数值的位置。 */
 .stats-kpi__hint {
   font-size: var(--fs-meta);
-  font-weight: var(--fw-bold);
-  letter-spacing: 0.08em;
+  font-weight: var(--fw-regular);
   color: var(--color-text-subtle);
+}
+
+/* 数值卡（D-125 / spec 14 §3.3）：图标（顶，唯一装饰）→ 数值（卡内最大字号，独占一行）→ 标签。
+   只声明结构，不改既有着色与间距，避免影响 .card--sky / --violet / --amber 的现有效果。 */
+.card--stat {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
 }
 
 /* 趋势 / 热力 */
@@ -3169,6 +3476,7 @@ button.slot {
   line-height: 1;
   color: var(--color-primary);
   letter-spacing: -0.03em;
+  font-variant-numeric: tabular-nums;
 }
 
 .stats-meters {
@@ -3235,18 +3543,20 @@ button.slot {
   place-items: center;
   background: var(--color-surface);
   color: var(--color-primary);
-  font-size: 17px;
+  /* D-123 决策 3：17px 不在 spec 14 §2.8 登记档位内，归到最近的 --icon-sm 18px */
+  font-size: var(--icon-sm);
 }
 
 .stats-attention__icon svg {
-  width: 17px;
-  height: 17px;
+  width: var(--icon-sm);
+  height: var(--icon-sm);
 }
 
 .stats-attention__value {
   font-size: var(--fs-num);
   line-height: 1;
   letter-spacing: -0.03em;
+  font-variant-numeric: tabular-nums;
 }
 
 .stats-attention__label {
@@ -3281,12 +3591,12 @@ button.slot {
   place-items: center;
   background: var(--color-accent-amber-container);
   color: var(--color-accent-amber);
-  font-size: 28px;
+  font-size: var(--icon-lg);
 }
 
 .stats-locked__icon svg {
-  width: 28px;
-  height: 28px;
+  width: var(--icon-lg);
+  height: var(--icon-lg);
 }
 
 .stats-locked__kicker {
@@ -3340,7 +3650,7 @@ button.slot {
   line-height: 1.6;
 }
 
-@container app (min-width: 700px) {
+@container app (min-width: 768px) {
   .stats-insights {
     grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
     align-items: start;
@@ -3356,7 +3666,11 @@ button.slot {
  */
 .vlist__row {
   content-visibility: auto;
-  contain-intrinsic-size: 64px;
+  /* D-150：原为 64px，会把 grid 行轨道固定成 64px，最终行高 = 64 + padding 16 + border 1
+     = 81px，与内容实际高度（收藏按钮 44px）无关。实测 82 行里 29 行因此被撑高。
+     改为 44px（本行最高的实体 = 收藏按钮的触控下限），行高回到 44+16+1 = 61px。
+     保留 content-visibility 是为 82 行的长列表省渲染，只修正它的估算值。 */
+  contain-intrinsic-size: 44px;
 }
 
 .wrong-summary {
@@ -3378,6 +3692,7 @@ button.slot {
   font-weight: 700;
   line-height: 1;
   color: var(--color-primary-deep);
+  font-variant-numeric: tabular-nums;
 }
 
 .wrong-summary__copy {
@@ -3395,6 +3710,8 @@ button.slot {
   width: 56px;
   height: 56px;
   object-fit: contain;
+  /* 2026-12-11：诊断发现该图无圆角，补齐 */
+  border-radius: var(--radius-ctl);
 }
 
 .wrong-list {
@@ -3408,7 +3725,8 @@ button.slot {
   align-items: center;
   gap: var(--space-2);
   width: 100%;
-  min-height: 64px;
+  /* spec 14 §3.6.3：错题本走 regular 档 56px（原 64px 不在三档内） */
+  min-height: 56px;
   padding: var(--space-3);
   text-align: left;
   background: var(--color-surface);
@@ -3452,7 +3770,6 @@ button.slot {
   color: var(--color-text-subtle);
 }
 
-
 /* 词汇表单列：长单词/长释义不再被两列宽度截断 */
 .vlist--rows {
   display: flex;
@@ -3464,8 +3781,14 @@ button.slot {
 
 .vlist--rows .vlist__row {
   display: grid;
-  grid-template-columns: minmax(120px, 1.35fr) minmax(0, 1.45fr) auto;
-  gap: var(--space-2);
+  /* D-150：四列 = 单词 / 释义 / 状态 / 收藏。
+     原为三列，状态 chip 与释义一起塞在 .vlist__meta 里纵排，把 meta 顶到 52px、
+     整行 69px（spec14 §3.6.3 要求 regular 56px）。
+     375 真实可用宽 = 375 − content padding 40 − row padding 32 = **303px**，
+     四样都要放必须收紧：单词 100 + 释义 89 + 状态 58 + 收藏 44 + gaps 4×3 = 303。
+     因此本行 gap 用 --space-1(4px) 而非 --space-2(8px)，状态 chip 内边距单独收紧。 */
+  grid-template-columns: minmax(100px, 1.1fr) minmax(0, 1.3fr) auto auto;
+  gap: var(--space-1);
   align-items: center;
 }
 
@@ -3478,9 +3801,13 @@ button.slot {
 
 .vlist--rows .vlist__row b {
   min-width: 0;
-  /* D-111：长单词不得在中间断词；仅在单词本身超过列宽时按整词换行 */
-  overflow-wrap: break-word;
-  word-break: normal;
+  /* D-150：spec14 §3.6.4 要求「① 主标识单行省略、不折行」。
+     原先写的是 overflow-wrap: break-word（允许折行），实测字号降到 15px 后
+     "appointment" 在 88px 列里折成 3 行，把行高从 61px 顶到 81px。
+     改为单行 + 省略号：长单词宁可省略尾巴，也不折行破坏列表密度。 */
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .vlist__ph {
@@ -3491,11 +3818,16 @@ button.slot {
 }
 
 .vlist--rows .vlist__meta {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 2px;
+  /* D-150：只承载释义，单行。状态 chip 已拆为独立列（见 .vlist__row 四列注释），
+     不再与释义纵排堆叠——那会把本列顶到 52px、整行顶到 69px。 */
+  display: block;
   min-width: 0;
+}
+
+/* D-150：本行状态 chip 收紧左右内边距，为释义列腾出约 8px。
+   只作用于 .vlist--rows 行内，不改全局 .chip（§3.4 的 chip 规格不受影响）。 */
+.vlist--rows .vlist__row > .chip {
+  padding-inline: var(--space-1);
 }
 
 .vlist--rows .vlist__meta .list__sub {
@@ -3529,7 +3861,7 @@ button.slot {
 
 .pack-group__head > .grow > b {
   display: block;
-  font-size: var(--fs-strong);
+  font-size: var(--fs-body);
 }
 
 .pack-group__head > .grow > .meta {
@@ -3541,22 +3873,80 @@ button.slot {
   flex: 0 0 auto;
 }
 
+/* D-156：词库商店单行式紧凑卡片。
+   原为 card 默认的 `flex-direction: column` + 头部/footer 两行，实测 190px/张、
+   20 张共 7.8 屏，翻不动。改为单行：封面 + 名称/描述 + 状态 chip + 一个操作按钮。
+   目标高度约 64px（封面 44 + padding 10×2），一屏可见 9–10 个。 */
 .pack-card {
-  gap: var(--space-2);
-  padding: var(--space-4);
+  flex-direction: row;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-2) var(--space-3);
+}
+
+.pack-card__cover {
+  width: 44px;
+  height: 44px;
+  flex: 0 0 auto;
+  border-radius: var(--radius-ctl);
+}
+
+/* 名称 + 描述的可点区域（点它进详情，替代原来的「详情」按钮） */
+.pack-card__main {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  text-align: left;
+  background: transparent;
+  border: 0;
+  padding: 0;
+}
+
+.pack-card__main .pack__name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.pack-card__main .pack__desc {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .pack-card__chips {
-  align-items: flex-end;
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
   flex: 0 0 auto;
 }
 
-.pack-card__foot {
-  gap: var(--space-2);
-  flex-wrap: wrap;
-  padding-top: var(--space-2);
-  border-top: var(--border-w) dashed var(--color-line);
+/* D-156：窄屏不隐藏状态 chip（否则「未下载/已下载」的信息丢失），
+   改为压小内边距与间距。字号必须 ≥ --fs-meta(13px)，断点用标准 639。
+   注意：pack-card__chips 在 375 下实测宽度为 0（被 flex 压没），
+   这里同时给它 flex:0 0 auto + 允许换行，保证 chip 真的可见。 */
+@container app (max-width: 639px) {
+  .pack-card__chips {
+    gap: 0;
+    flex: 0 0 auto;
+  }
+
+  .pack-card__chips .chip {
+    padding: 2px 6px;
+    font-size: var(--fs-meta);
+  }
 }
+
+.pack-card__actions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  flex: 0 0 auto;
+}
+
+/* 窄屏状态 chip 的处理见上方 639px 规则（不隐藏，只压小内边距） */
 
 .pack-card__actions {
   flex-wrap: wrap;
@@ -3568,14 +3958,10 @@ button.slot {
   min-height: var(--tap-min);
 }
 
-@container app (max-width: 699px) {
-  .pack-card__foot {
-    align-items: flex-start;
-  }
-
+@container app (max-width: 767px) {
+  /* D-156：`.pack-card__foot` 已随单行式重构删除，此处仅保留 actions 的窄屏对齐 */
   .pack-card__actions {
-    width: 100%;
-    justify-content: flex-start;
+    flex: 0 0 auto;
   }
 }
 /**

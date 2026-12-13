@@ -50,7 +50,8 @@ const degradeText = ref('')
 
 let recording: RecordingSession | undefined
 const gates = ref<ResolvedGateConfig>()
-let keys: IseKeys | null = null
+/** D-170：无密钥时在未评分卡片给家长一个直达配置入口 */
+const keys = ref<IseKeys | null>(null)
 
 const packId = computed(() => String(route.params.packId ?? ''))
 const item = computed(() => session.current.value)
@@ -60,7 +61,7 @@ onMounted(async () => {
   await app.boot()
   const db = app.db.value
   if (!db) return
-  keys = await getIseKeys(db).catch(() => null)
+  keys.value = await getIseKeys(db).catch(() => null)
   const kind = (route.query.kind as 'new' | 'review' | 'drill') || 'new'
   const eids = kind === 'drill' ? eidsFromQuery(route.query.eids) : undefined
   await session.open(db, {
@@ -144,7 +145,7 @@ async function stopAndEvaluate(): Promise<void> {
     iseOutcome = { ok: false, reason: outcome.reason === 'decode' ? 'invalid-audio' : 'invalid-audio' }
     degradeText.value = reasonText(outcome.reason)
   } else {
-    iseOutcome = await evaluateWord({ refText: e.w, pcm: outcome.pcm }, { keys })
+    iseOutcome = await evaluateWord({ refText: e.w, pcm: outcome.pcm }, { keys: keys.value })
   }
 
   if (iseOutcome.ok) {
@@ -336,6 +337,14 @@ onBeforeUnmount(() => {
           <span class="chip chip--outline">未评分</span>
         </div>
         <p class="muted">{{ degradeText }}</p>
+        <button
+          v-if="!keys"
+          class="btn btn--secondary btn--sm"
+          type="button"
+          @click="router.push({ name: 'xunfei' })"
+        >
+          去配置讯飞服务
+        </button>
       </div>
 
       <div v-if="audioHint" class="banner banner--warn">

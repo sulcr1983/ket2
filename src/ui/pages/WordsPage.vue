@@ -151,6 +151,17 @@ const currentPartPct = computed(() =>
   currentPart.value ? Math.round(currentPart.value.ratio * 100) : overallPct.value,
 )
 
+/**
+ * D-168（2026-12-11）：竖屏右列实测空洞 378px（内容止于 581，tabbar 在 960）。
+ * 填充用真实增量信息——Part 进度：主卡只有当前 Part 一条进度，这里列出未完成
+ * 的前几个，既不重复数字（D-148），也是选段学习的真实决策信息。
+ */
+const partRows = computed(() => {
+  const parts = packDetail.value?.parts ?? []
+  const undone = parts.filter((p) => !p.done)
+  return (undone.length ? undone : parts).slice(0, 6)
+})
+
 const quotaText = computed(() => {
   if (remaining.value === null) return '额度未知'
   if (remaining.value <= 0) return '今日新词已完成'
@@ -469,7 +480,63 @@ onMounted(load)
             <span class="entry__sub">把错的捡回来</span>
           </button>
         </div>
+
+        <!-- D-168：竖屏右列空洞 378px。主卡只有当前 Part 一条进度，这里列出未完成
+             的 Part，是选段学习的真实决策信息，不与主卡重复数字（D-148）。 -->
+        <section v-if="partRows.length" class="card list list--compact">
+          <p class="section-title">Part 进度</p>
+          <button
+            v-for="p in partRows"
+            :key="p.partId"
+            class="list__item"
+            type="button"
+            :aria-label="`${p.name}，已学 ${p.seen} / ${p.total} 词`"
+            @click="router.push({ name: 'parts', params: { packId: current.packId } })"
+          >
+            <span class="tileicon tileicon--mint"><UIcon name="i-ph-book-open-fill" /></span>
+            <span class="grow">
+              <span class="entry__name">{{ p.name }}</span>
+              <span class="entry__sub">{{ p.seen }}/{{ p.total }} 词</span>
+            </span>
+            <span class="chip chip--outline">{{ Math.round(p.ratio * 100) }}%</span>
+          </button>
+        </section>
+
+        <!-- D-168：竖屏右列仍剩 198px 空洞，根因是一个真实可用性缺陷——
+             「背词设置」入口只写在 .col-b--detail（横屏专用，竖屏隐藏），
+             于是平板竖屏没有任何入口改额度/拼写方式/自动发音。
+             补回入口既修可用性，也填掉空洞；不重复主卡数字（D-148）。 -->
+        <section class="card list list--compact">
+          <p class="section-title">本关设置</p>
+          <button class="list__item" type="button" @click="router.push({ name: 'wordSettings' })">
+            <span class="tileicon tileicon--amber"><UIcon name="i-ph-sliders-horizontal" /></span>
+            <span class="grow">
+              <span class="entry__name">背词设置</span>
+              <span class="entry__sub">拼写方式 · 自动发音 · 每日额度</span>
+            </span>
+            <UIcon name="i-ph-caret-right" />
+          </button>
+        </section>
       </div>
+
+      <!-- 横屏专用右侧工具区：竖屏隐藏，不占用移动端注意力 -->
+      <aside class="col-b--detail" aria-label="横屏词库工具">
+        <section class="card card--tint">
+          <p class="section-title">当前词库</p>
+          <p class="card__title">{{ current?.meta.name || '尚未选择词库' }}</p>
+          <p class="meta">{{ metaLine || '选一个词库后开始学习' }}</p>
+        </section>
+
+        <!-- D-168：原「本关设置」块已并入 col-b（三端都可见，见上方 Part 进度后的
+             入口卡）。此处保留会与新卡跨列重复「本关设置 / 背词设置」，违反 D-148；
+             且其文案「今日额度：82 词库内可选」取的是 packMeta.wordCount（词库总词数），
+             并非每日额度，属语义错误，一并移除。 -->
+        <section class="card">
+          <p class="section-title">快捷入口</p>
+          <button class="btn btn--secondary btn--block" type="button" @click="openLibPicker">切换词库</button>
+          <button class="btn btn--secondary btn--block" type="button" @click="router.push({ name: 'packs' })">词库商店</button>
+        </section>
+      </aside>
     </div>
 
     <!-- 续练询问（PRODUCT §3.4）：继续上次，或明确丢掉旧会话重新开始 -->

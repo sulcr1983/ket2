@@ -16,6 +16,7 @@ import { useRoute, useRouter } from 'vue-router'
 import { eidsFromQuery, modulesFromSkip } from '@/ui/composables/useGateQuery'
 import { emptyActionRoute, emptySessionCopy } from '@/ui/composables/sessionEmpty'
 import LearnShell from '@/ui/components/LearnShell.vue'
+import SheetShell from '@/ui/components/SheetShell.vue'
 import { useApp } from '@/ui/composables/useApp'
 import { useLearningSession, setLastOutcome } from '@/ui/composables/useLearningSession'
 import { getGateConfig } from '@/services/settings'
@@ -108,6 +109,13 @@ const exampleAudioTrusted = computed(() => {
 
 const moreSenses = computed(() =>  senses.value.filter((s) => s.zh && s.zh !== entry.value?.zh),
 )
+
+/**
+ * 2026-12-11：更多义项由 `<details>` 折叠改为弹窗。
+ * 原因：折叠行本身占 44px，而 375 档词卡已超可用区 105px；且义项是低频深层信息，
+ * 不该占主屏空间。改成右上角图标按钮 + SheetShell，主屏省 44px。
+ */
+const sensesOpen = ref(false)
 
 async function load() {
   await app.boot()
@@ -269,9 +277,21 @@ onMounted(load)
       <section class="card card--stem card--stem-photo stack">
         <div class="row row--between">
           <span class="chip">词卡</span>
-          <button class="audio" type="button" aria-label="听单词发音" @click="playAudio">
-            <UIcon name="i-ph-speaker-high" />
-          </button>
+          <div class="row">
+            <!-- 2026-12-11：更多义项改为弹窗入口（原 details 折叠行占 44px） -->
+            <button
+              v-if="moreSenses.length"
+              class="iconbtn"
+              type="button"
+              aria-label="更多义项"
+              @click="sensesOpen = true"
+            >
+              <UIcon name="i-ph-list-dashes" />
+            </button>
+            <button class="audio" type="button" aria-label="听单词发音" @click="playAudio">
+              <UIcon name="i-ph-speaker-high" />
+            </button>
+          </div>
         </div>
 
         <div class="stem">
@@ -311,9 +331,23 @@ onMounted(load)
           <p v-if="detail.kidScene" class="meta">场景 · {{ detail.kidScene }}</p>
         </div>
 
-        <details v-if="moreSenses.length" class="details">
-          <summary>更多义项</summary>
-          <div v-for="(sense, index) in moreSenses" :key="index" class="stack stack--sm">
+        <!-- 2026-12-11：原 `<details>` 折叠块已移除，改为右上角图标按钮 + SheetShell 弹窗。
+             理由：折叠行本身占 44px，而 375 档词卡已超可用区 105px；义项属低频深层信息。 -->
+
+        <div v-if="audioHint" class="banner banner--warn">
+          <UIcon name="i-ph-info" />
+          <span>{{ audioHint }}</span>
+        </div>
+      </section>
+
+      <!-- 更多义项弹窗 -->
+      <SheetShell v-model:open="sensesOpen" title="更多义项">
+        <div class="stack">
+          <!-- 弹窗内标题统一用 .card__title（与 WrongbookPage / PackPage / WordsPage 一致）。
+               SheetShell 的 title 只作 aria-label，不渲染可见标题。 -->
+          <p class="card__title">更多义项</p>
+          <p class="meta">「{{ entry?.w }}」的其他义项</p>
+          <div v-for="(sense, index) in moreSenses" :key="index" class="card stack stack--sm">
             <p class="meta">
               {{ sense.pos || '释义' }}
               <template v-if="sense.kid"> · {{ sense.kid }}</template>
@@ -322,12 +356,7 @@ onMounted(load)
             <p v-if="sense.example" class="ex__en">{{ sense.example }}</p>
             <p v-if="sense.exampleZh" class="muted">{{ sense.exampleZh }}</p>
           </div>
-        </details>
-
-        <div v-if="audioHint" class="banner banner--warn">
-          <UIcon name="i-ph-info" />
-          <span>{{ audioHint }}</span>
         </div>
-      </section>
+      </SheetShell>
     </LearnShell>
 </template>

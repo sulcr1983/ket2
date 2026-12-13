@@ -3,7 +3,16 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-    <meta name="theme-color" content="#1f4d3f" />
+    <!-- 应用身份（D-124 / spec 14 §2.12）：theme-color 取 --color-primary（#0d3b2e，即 --c-brand-700）。
+         改令牌时此处与 manifest 的 theme_color 必须同步，否则 Android 状态栏会出现与画布不同的色带。 -->
+    <meta name="theme-color" content="#0d3b2e" />
+    <!-- iOS 添加到主屏幕后的形态（D-124 决策 3）：缺这些 meta 时 iOS 会退化为书签、并截取页面快照当图标。
+         status-bar-style 用 default 而非 black-translucent，避免内容压进状态栏。 -->
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <meta name="apple-mobile-web-app-title" content="小S英语" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/icons/icon-180.png" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <title>小S英语 V3</title>
     <script>

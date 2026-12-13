@@ -1,0 +1,768 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>全站页面规范化 · 统一设计语言</title>
+<style>
+/* ============================================================
+   全站页面规范化样张
+   ------------------------------------------------------------
+   以已确认的「词汇表」为基准，把同一套语言套到其余页面。
+   统一的是 6 条规则，不是把页面做成一样：
+
+   1. 外壳三类：hero 整图 / lightbar 白底 / learnbar 学习壳
+   2. 视觉锚点：每页一个墨玉卡（3D 插画 + 数字 + 分布条）
+   3. 数据行四区：主标识 → 辅助 → 状态 → 操作（spec14 §3.6）
+   4. 状态徽标：彩色渐变 + 圆点，永不截断
+   5. 磨砂只给导航与浮层，内容卡用实底 + 内高光
+   6. 间距 8 的倍数；行高 52 / 卡圆角 20 / 控件 14
+   ============================================================ */
+
+:root {
+  --bg: #f2f5f3;
+  --surface: #ffffff;
+  --line: rgba(13, 59, 46, 0.08);
+  --line-strong: #d4ddd7;
+  --text: #131d19;
+  --text-muted: #4d5c55;
+  --text-subtle: #58645f;
+  --primary: #0d3b2e;
+  --primary-2: #2c5e4e;
+  --primary-container: #e3efe9;
+  --on-primary: #ffffff;
+  --mint: #34c78f;
+  --amber: #a66314;
+  --sky: #409cff;
+  --violet: #8c6eff;
+  --coral: #e5533d;
+  --font: "Inter", "PingFang SC", "HarmonyOS Sans SC", "Microsoft YaHei", system-ui, sans-serif;
+}
+
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body {
+  font-family: var(--font);
+  background:
+    radial-gradient(70% 40% at 6% 0%, rgba(52, 199, 143, 0.12) 0%, transparent 60%),
+    radial-gradient(52% 36% at 98% 4%, rgba(64, 156, 255, 0.1) 0%, transparent 62%),
+    #eef2ef;
+  color: var(--text);
+  -webkit-font-smoothing: antialiased;
+  padding: 30px 28px 80px;
+}
+
+/* ---------- 审阅页外壳 ---------- */
+.head { max-width: 1180px; margin: 0 auto 28px; }
+.head h1 { margin: 0 0 8px; font-size: 22px; font-weight: 700; letter-spacing: -0.01em; }
+.head p { margin: 0; max-width: 78ch; font-size: 14px; line-height: 1.75; color: var(--text-muted); }
+.head strong { color: var(--text); }
+.head table { margin-top: 14px; border-collapse: collapse; font-size: 13px; }
+.head table th, .head table td { text-align: left; padding: 7px 16px 7px 0; border-bottom: 1px solid var(--line-strong); color: var(--text-muted); }
+.head table th { font-weight: 600; color: var(--text-subtle); font-size: 12px; letter-spacing: .04em; }
+.head table td:first-child { font-weight: 600; color: var(--text); white-space: nowrap; }
+
+.stage { max-width: 1180px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 34px; align-items: flex-start; }
+.block { display: flex; flex-direction: column; gap: 10px; }
+.block > header { display: flex; align-items: baseline; gap: 10px; }
+.block > header h2 { margin: 0; font-size: 15px; font-weight: 700; }
+.block > header .dim { font-size: 12px; color: var(--text-subtle); }
+
+/* 画框：真实尺寸，无缩放 */
+.frame {
+  position: relative; background: var(--bg); border-radius: 26px; overflow: hidden;
+  display: flex; flex-direction: column;
+  box-shadow: 0 26px 60px -36px rgba(9, 22, 18, .5), 0 0 0 1px rgba(19, 29, 25, .08);
+}
+.frame--phone { width: 375px; height: 812px; }
+.frame--tablet { width: 768px; height: 1024px; }
+
+/* ---------- 通用：壁纸 + 外壳 ---------- */
+.screen { flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column; }
+
+.hero {
+  flex: 0 0 auto; position: relative; overflow: hidden;
+  padding: 12px 20px 20px; border-radius: 0 0 28px 28px;
+  color: var(--on-primary);
+  /* 必须建层叠上下文：art/scrim 用 z-index:-1/-2，
+     没有 isolation 时会被画到 .frame 背景之后 → hero 变成浅底白字读不出来 */
+  isolation: isolate;
+  min-height: 132px;
+}
+.hero__art { position: absolute; inset: 0; z-index: -2; background-size: cover; background-position: center; }
+/* hero 遮罩：分深浅两档。
+   stats / settings 等浅色插画必须用 --strong，否则白色标题读不出来。 */
+.hero__scrim {
+  position: absolute; inset: 0; z-index: -1;
+  background:
+    linear-gradient(180deg, rgba(8,41,31,.58) 0%, rgba(8,41,31,.34) 42%, rgba(8,41,31,.72) 100%),
+    radial-gradient(90% 60% at 88% 0%, rgba(167,227,198,.22) 0%, transparent 62%);
+}
+.hero__scrim--strong {
+  background:
+    linear-gradient(180deg, rgba(8,41,31,.86) 0%, rgba(8,41,31,.62) 46%, rgba(8,41,31,.82) 100%),
+    radial-gradient(90% 60% at 88% 0%, rgba(167,227,198,.16) 0%, transparent 62%);
+}
+.topbar { position: relative; display: flex; align-items: center; gap: 10px; }
+.topbar__title { display: flex; align-items: baseline; gap: 8px; font-size: 20px; font-weight: 700; letter-spacing: -0.01em; }
+.topbar__sub { font-size: 13px; font-weight: 400; opacity: .8; }
+.iconbtn {
+  width: 44px; height: 44px; border-radius: 999px; flex: 0 0 auto;
+  border: 1px solid rgba(255,255,255,.34);
+  background: rgba(255,255,255,.2); color: currentColor;
+  display: grid; place-items: center; cursor: pointer;
+  -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+}
+.iconbtn svg { width: 20px; height: 20px; }
+.iconbtn--plain { border-color: var(--line-strong); background: #fff; color: var(--text); }
+
+.lightbar {
+  flex: 0 0 auto; padding: 10px 20px 12px;
+  background: rgba(255,255,255,.74);
+  border-bottom: 1px solid var(--line);
+  -webkit-backdrop-filter: blur(18px) saturate(1.5);
+  backdrop-filter: blur(18px) saturate(1.5);
+}
+.lightbar .topbar__title { color: var(--text); }
+.lightbar .topbar__sub { color: var(--text-muted); opacity: 1; }
+
+.learnbar {
+  flex: 0 0 auto; display: flex; align-items: center; gap: 12px;
+  padding: 10px 16px 12px;
+  background: rgba(255,255,255,.78);
+  border-bottom: 1px solid var(--line);
+  -webkit-backdrop-filter: blur(18px) saturate(1.5);
+  backdrop-filter: blur(18px) saturate(1.5);
+}
+.learnbar__mid { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 5px; }
+.learnbar__count { font-size: 13px; font-weight: 600; color: var(--text-muted); font-variant-numeric: tabular-nums; }
+
+.progress { height: 8px; border-radius: 999px; background: var(--primary-container); overflow: hidden; }
+.progress i { display: block; height: 100%; border-radius: 999px; background: linear-gradient(90deg, var(--primary) 0%, var(--mint) 100%); }
+
+.content { flex: 1 1 auto; min-height: 0; overflow-y: auto; padding: 16px 20px 22px; display: flex; flex-direction: column; gap: 14px; }
+.content > * { flex: 0 0 auto; }
+
+.tabbar {
+  flex: 0 0 auto; display: grid; grid-template-columns: repeat(3, 1fr);
+  background: rgba(255,255,255,.84); border-top: 1px solid var(--line);
+  -webkit-backdrop-filter: blur(18px) saturate(1.5);
+  backdrop-filter: blur(18px) saturate(1.5);
+  padding: 6px 0 max(6px, env(safe-area-inset-bottom));
+}
+.tab { display: flex; flex-direction: column; align-items: center; gap: 2px; border: 0; background: transparent; font: inherit; font-size: 12px; color: var(--text-subtle); padding: 4px 0; cursor: pointer; }
+.tab.is-on { color: var(--primary); font-weight: 600; }
+.tab svg { width: 22px; height: 22px; }
+
+/* ---------- 墨玉概览卡（全站统一锚点） ---------- */
+.hero-card {
+  position: relative; overflow: hidden; border-radius: 22px; padding: 16px 18px;
+  color: var(--on-primary); isolation: isolate;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.24), 0 20px 38px -26px rgba(8,41,31,.8);
+}
+.hero-card__art { position: absolute; inset: 0; z-index: -2; background: url("../../../public/assets/generated/words@2x.webp") right center / cover no-repeat; }
+.hero-card__scrim {
+  position: absolute; inset: 0; z-index: -1;
+  background:
+    linear-gradient(100deg, rgba(8,41,31,.94) 0%, rgba(8,41,31,.82) 38%, rgba(8,41,31,.34) 68%, rgba(8,41,31,.08) 100%),
+    radial-gradient(120% 90% at 96% 0%, rgba(167,227,198,.24) 0%, transparent 62%);
+}
+.hero-card__row { position: relative; display: flex; align-items: center; gap: 14px; }
+.hero-card__label { font-size: 12px; font-weight: 600; letter-spacing: .06em; opacity: .78; text-transform: uppercase; margin: 0; }
+.hero-card__num { display: flex; align-items: baseline; gap: 6px; margin-top: 3px; }
+.hero-card__num b { font-size: 32px; font-weight: 700; line-height: 1; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
+.hero-card__num span { font-size: 13px; opacity: .84; }
+.hero-card__meta { position: relative; display: flex; gap: 14px; margin-top: 12px; font-size: 12px; opacity: .9; }
+.hero-card__meta b { font-weight: 700; font-size: 15px; font-variant-numeric: tabular-nums; }
+.hero-card__ring {
+  margin-left: auto; flex: 0 0 auto; width: 62px; height: 62px; border-radius: 50%;
+  display: grid; place-items: center;
+  background: conic-gradient(rgba(255,255,255,.96) calc(var(--p) * 1%), rgba(255,255,255,.22) 0);
+  box-shadow: 0 0 0 1px rgba(255,255,255,.18), 0 8px 20px -10px rgba(0,0,0,.6);
+}
+.hero-card__ring i { width: 46px; height: 46px; border-radius: 50%; background: #124336; display: grid; place-items: center; font-style: normal; font-size: 13px; font-weight: 700; }
+.hero-card__bar { position: relative; display: flex; gap: 3px; margin-top: 12px; height: 7px; border-radius: 999px; overflow: hidden; background: rgba(255,255,255,.16); }
+.hero-card__bar i { height: 100%; border-radius: 999px; }
+.hero-card__bar .b-mastered { background: linear-gradient(90deg, #8ee9bd 0%, #d9f7e8 100%); }
+.hero-card__bar .b-learning { background: linear-gradient(90deg, #7fc4ff 0%, #b8dcff 100%); }
+.hero-card__bar .b-new { background: rgba(255,255,255,.34); }
+.hero-card__bar .b-amber { background: linear-gradient(90deg, #ffcf7a 0%, #ffe7bd 100%); }
+
+/* ---------- 卡片 / 分区 ---------- */
+.card {
+  background: var(--surface); border: 1px solid var(--line); border-radius: 20px;
+  padding: 16px 18px; display: flex; flex-direction: column; gap: 12px;
+  box-shadow: 0 12px 30px -28px rgba(13,59,46,.55);
+}
+.card__title { font-size: 16px; font-weight: 700; color: var(--text); margin: 0; }
+.section-title { font-size: 12px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--text-subtle); margin: 0 2px; }
+.meta { font-size: 13px; line-height: 1.5; color: var(--text-muted); margin: 0; }
+
+/* ---------- 数据行四区（spec14 §3.6） ---------- */
+.list { background: var(--surface); border: 1px solid var(--line); border-radius: 20px; overflow: hidden; box-shadow: 0 12px 30px -28px rgba(13,59,46,.55); }
+.row {
+  display: grid; grid-template-columns: minmax(0,1fr) auto auto; gap: 10px;
+  align-items: center; padding: 10px 16px; min-height: 56px;
+  border-bottom: 1px solid rgba(13,59,46,.06); cursor: pointer;
+  transition: background 140ms ease;
+}
+.row:hover { background: rgba(227,239,233,.4); }
+.row:last-child { border-bottom: 0; }
+.row__main { min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.row__name { font-size: 15px; font-weight: 700; color: var(--text); line-height: 1.3; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.row__sub { font-size: 12px; color: var(--text-subtle); line-height: 1.35; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.row__chev { width: 18px; height: 18px; color: var(--text-subtle); flex: 0 0 auto; }
+
+/* ---------- 状态徽标 ---------- */
+.badge {
+  display: inline-flex; align-items: center; gap: 5px; padding: 3px 10px;
+  border-radius: 999px; font-size: 12px; font-weight: 600; white-space: nowrap;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.8);
+}
+.badge::before { content: ""; width: 6px; height: 6px; border-radius: 999px; background: currentColor; opacity: .9; }
+.badge--new { color: #5b6b64; background: linear-gradient(150deg, #f3f6f4, #e6ece8); }
+.badge--learning { color: #1e4e79; background: linear-gradient(150deg, #eaf4fe, #d7e8fb); }
+.badge--mastered { color: #0d3b2e; background: linear-gradient(150deg, #e9f8f0, #d2f0e2); }
+.badge--amber { color: #8a5210; background: linear-gradient(150deg, #fff4e0, #fbe6c2); }
+
+/* ---------- 芯片 / 按钮 ---------- */
+.chips { display: flex; gap: 8px; flex-wrap: wrap; }
+.chip {
+  border-radius: 999px; border: 1px solid rgba(255,255,255,.85);
+  background: rgba(255,255,255,.72); font: inherit; font-size: 13px; font-weight: 600;
+  color: var(--text-muted); cursor: pointer; white-space: nowrap; padding: 7px 14px;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.9), 0 6px 14px -14px rgba(13,59,46,.5);
+}
+.chip.is-on { background: linear-gradient(155deg, var(--primary) 0%, var(--primary-2) 100%); border-color: rgba(255,255,255,.3); color: var(--on-primary); }
+.chip b { font-weight: 700; opacity: .75; margin-left: 4px; }
+
+.btn {
+  height: 48px; border-radius: 14px; border: 1px solid var(--line-strong);
+  background: var(--surface); color: var(--text); font: inherit; font-size: 15px; font-weight: 600;
+  cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+}
+.btn--primary {
+  background: linear-gradient(155deg, var(--primary) 0%, var(--primary-2) 100%);
+  border-color: rgba(255,255,255,.24); color: var(--on-primary);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.22), 0 12px 24px -16px rgba(13,59,46,.8);
+}
+.btn--block { width: 100%; }
+.btn svg { width: 18px; height: 18px; }
+
+.search {
+  display: flex; align-items: center; gap: 10px; height: 48px; padding: 0 14px;
+  background: rgba(255,255,255,.72); border: 1px solid rgba(255,255,255,.85);
+  border-radius: 16px; color: var(--text-subtle);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.9), 0 8px 20px -18px rgba(13,59,46,.5);
+}
+.search svg { width: 20px; height: 20px; color: var(--primary); opacity: .7; flex: 0 0 auto; }
+.search input { flex: 1; border: 0; outline: 0; background: transparent; font: inherit; font-size: 15px; color: var(--text); min-width: 0; }
+
+/* ============================================================
+   页 1 · 错题本（lightbar + 墨玉摘要 + 数据行）
+   ============================================================ */
+.wrong-head { display: flex; align-items: center; gap: 14px; }
+.wrong-head__num { font-size: 34px; font-weight: 700; line-height: 1; font-variant-numeric: tabular-nums; }
+.wrong-head__copy { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+.wrong-head__copy b { font-size: 15px; font-weight: 700; }
+.wrong-head__copy span { font-size: 12px; opacity: .82; }
+
+/* ============================================================
+   页 2 · Part 列表（lightbar + 进度行）
+   ============================================================ */
+.part-progress { width: 64px; height: 6px; border-radius: 999px; background: var(--primary-container); overflow: hidden; flex: 0 0 auto; }
+.part-progress i { display: block; height: 100%; border-radius: 999px; background: linear-gradient(90deg, var(--primary) 0%, var(--mint) 100%); }
+
+/* ============================================================
+   页 3 · 内容包详情（lightbar + 封面 + Part 行）
+   ============================================================ */
+.pack-hero { display: flex; align-items: center; gap: 14px; }
+.pack-hero__cover {
+  width: 64px; height: 64px; border-radius: 16px; flex: 0 0 auto;
+  background: linear-gradient(150deg, #eaf7f0, #d3efdf);
+  display: grid; place-items: center;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.9);
+}
+.pack-hero__cover img { width: 52px; height: 52px; object-fit: contain; }
+.pack-hero__meta { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.pack-hero__meta b { font-size: 17px; font-weight: 700; line-height: 1.3; }
+.pack-hero__meta span { font-size: 12px; color: var(--text-muted); }
+
+/* ============================================================
+   页 4 · 统计（hero + 彩色 KPI + 趋势）
+   ============================================================ */
+.kpi-grid { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 10px; }
+.kpi {
+  border-radius: 18px; padding: 13px 14px; display: flex; flex-direction: column; gap: 6px;
+  border: 1px solid var(--kpi-line, var(--line));
+  background: linear-gradient(155deg, var(--kpi-from, #fff) 0%, var(--kpi-to, #f4f7f5) 100%);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.8);
+}
+.kpi--mint { --kpi-from: #eefaf4; --kpi-to: #d7f2e5; --kpi-line: #b4e0ca; }
+.kpi--sky { --kpi-from: #eff6ff; --kpi-to: #d8e9fb; --kpi-line: #b3d1f2; }
+.kpi--amber { --kpi-from: #fff8ec; --kpi-to: #fbe7c6; --kpi-line: #f0cf96; }
+.kpi--violet { --kpi-from: #f5f2ff; --kpi-to: #e3dbfb; --kpi-line: #c8bbf2; }
+.kpi__head { display: flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 600; color: var(--text-subtle); }
+.kpi__icon { width: 24px; height: 24px; border-radius: 8px; background: rgba(255,255,255,.72); display: grid; place-items: center; flex: 0 0 auto; }
+.kpi__icon svg { width: 14px; height: 14px; color: var(--primary); }
+.kpi__num { font-size: 28px; font-weight: 700; line-height: 1; font-variant-numeric: tabular-nums; color: var(--text); }
+.kpi__label { font-size: 12px; color: var(--text-muted); }
+
+.trend { display: flex; align-items: flex-end; gap: 6px; height: 120px; padding: 8px 2px 0; border-radius: 12px; background: repeating-linear-gradient(to top, transparent 0 29px, rgba(13,59,46,.06) 29px 30px); }
+.trend__group { flex: 1 1 0; display: flex; align-items: flex-end; justify-content: center; gap: 3px; height: 100%; }
+.trend__bar { width: 9px; border-radius: 5px 5px 2px 2px; height: var(--h, 8%); }
+.trend__bar--learn { background: linear-gradient(180deg, #4fd39b 0%, #2c5e4e 100%); }
+.trend__bar--review { background: linear-gradient(180deg, #8fc3ee 0%, #5a9fd8 100%); }
+.trend__labels { display: flex; justify-content: space-between; font-size: 11px; color: var(--text-subtle); font-variant-numeric: tabular-nums; margin-top: 6px; }
+
+/* ============================================================
+   页 5 · 我的（hero + 分组卡）
+   ============================================================ */
+.me-goal { display: flex; align-items: center; gap: 14px; }
+.me-goal__ring {
+  width: 62px; height: 62px; border-radius: 50%; flex: 0 0 auto; display: grid; place-items: center;
+  background: conic-gradient(var(--primary) calc(var(--p) * 1%), var(--primary-container) 0);
+}
+.me-goal__ring i { width: 46px; height: 46px; border-radius: 50%; background: #fff; display: grid; place-items: center; font-style: normal; font-size: 12px; font-weight: 700; color: var(--primary); }
+.me-goal__copy { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+.me-goal__copy b { font-size: 15px; font-weight: 700; }
+.me-goal__copy span { font-size: 12px; color: var(--text-muted); }
+
+.setting-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 11px 0; border-bottom: 1px solid rgba(13,59,46,.06); }
+.setting-row:last-child { border-bottom: 0; }
+.setting-row__name { font-size: 14px; font-weight: 600; color: var(--text); }
+.setting-row__sub { font-size: 12px; color: var(--text-subtle); margin-top: 2px; }
+.setting-row__value { font-size: 13px; color: var(--text-muted); flex: 0 0 auto; }
+
+/* ============================================================
+   页 6 · 识别关（learnbar + 题干卡 + 选项）
+   ============================================================ */
+.learn-main { flex: 1 1 auto; min-height: 0; overflow-y: auto; padding: 18px 20px; display: flex; flex-direction: column; gap: 14px; }
+.stem { position: relative; border-radius: 24px; padding: 26px 20px; overflow: hidden; text-align: center;
+  background: linear-gradient(155deg, #eaf7f0 0%, #d9f0e4 100%);
+  border: 1px solid #b4e0ca;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.9), 0 18px 36px -28px rgba(13,59,46,.6);
+}
+.stem__word { font-size: 44px; font-weight: 700; letter-spacing: -0.02em; line-height: 1.1; color: var(--primary); margin: 0; }
+.stem__ph { font-size: 17px; color: var(--text-muted); margin: 6px 0 0; }
+/* 插画：素材自带浅薄荷底，直接贴在渐变题干卡上会像贴纸。
+   给它一个明确的「徽章」容器（白底 + 圆角 + 阴影），让边界成为刻意的设计。 */
+.stem__art {
+  width: 88px; height: 88px; object-fit: contain;
+  margin: 14px auto 0; display: block;
+  padding: 8px; border-radius: 22px;
+  background: rgba(255,255,255,.86);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.9), 0 12px 24px -18px rgba(13,59,46,.6);
+}
+.stem__audio {
+  margin: 14px auto 0; width: 56px; height: 56px; border-radius: 999px; border: 1px solid rgba(255,255,255,.9);
+  background: #fff; color: var(--primary); display: grid; place-items: center; cursor: pointer;
+  box-shadow: 0 10px 22px -16px rgba(13,59,46,.7);
+}
+.stem__audio svg { width: 24px; height: 24px; }
+
+.opts { display: flex; flex-direction: column; gap: 10px; }
+.opt {
+  display: grid; grid-template-columns: 26px minmax(0,1fr); gap: 12px; align-items: center;
+  min-height: 58px; padding: 12px 16px; border-radius: 16px;
+  border: 1px solid var(--line-strong); background: var(--surface); color: var(--text);
+  font: inherit; font-size: 15px; font-weight: 600; text-align: left; cursor: pointer;
+  box-shadow: 0 8px 20px -18px rgba(13,59,46,.4);
+}
+.opt__key { width: 26px; height: 26px; border-radius: 8px; background: linear-gradient(150deg, #f2fbf6, #d5f0e3); color: var(--primary); display: grid; place-items: center; font-size: 13px; font-weight: 700; }
+.opt.is-wrong { border-color: #f0b6ab; background: #fff2ef; }
+.opt.is-correct { border-color: #7de0b4; background: #eefaf4; }
+
+.learn-foot { flex: 0 0 auto; display: flex; gap: 10px; padding: 12px 20px max(12px, env(safe-area-inset-bottom)); border-top: 1px solid var(--line); background: rgba(255,255,255,.8); }
+.learn-foot .btn { flex: 1 1 auto; }
+
+/* ---------- 说明 ---------- */
+.notes { max-width: 1180px; margin: 44px auto 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; }
+.note { background: rgba(255,255,255,.86); border: 1px solid var(--line-strong); border-radius: 18px; padding: 16px 18px; }
+.note h3 { margin: 0 0 8px; font-size: 14px; font-weight: 700; }
+.note ul { margin: 0; padding-left: 18px; font-size: 13px; line-height: 1.8; color: var(--text-muted); }
+.note code { font-size: 12px; background: #eef2f0; padding: 1px 5px; border-radius: 5px; }
+</style>
+</head>
+<body>
+
+<header class="head">
+  <h1>全站页面规范化</h1>
+  <p>以已确认的<strong>词汇表</strong>为基准，把同一套语言套到其余页面。统一的是 6 条规则，不是把页面做成一样。</p>
+  <table>
+    <tr><th>规则</th><th>做法</th><th>覆盖页面</th></tr>
+    <tr><td>外壳三类</td><td>hero 整图 / lightbar 白底 / learnbar 学习壳</td><td>17 页</td></tr>
+    <tr><td>视觉锚点</td><td>每页一个墨玉卡：3D 插画 + 数字 + 分布条</td><td>错题本 · 统计 · 我的 · 详情</td></tr>
+    <tr><td>数据行四区</td><td>主标识 → 辅助 → 状态 → 操作</td><td>错题本 · Part · 词汇表 · 商店</td></tr>
+    <tr><td>状态徽标</td><td>彩色渐变 + 圆点，永不截断</td><td>全站</td></tr>
+    <tr><td>磨砂边界</td><td>只给导航与浮层，内容卡用实底 + 内高光</td><td>全站</td></tr>
+    <tr><td>间距节奏</td><td>8 的倍数；行高 52/56；卡圆角 20；控件 14</td><td>全站</td></tr>
+  </table>
+</header>
+
+<main class="stage">
+  <section class="block">
+    <header><h2>1 · 错题本</h2><span class="dim">lightbar + 墨玉摘要 + 数据行</span></header>
+    <div class="frame frame--phone" id="p-wrong"></div>
+  </section>
+
+  <section class="block">
+    <header><h2>2 · Part 列表</h2><span class="dim">lightbar + 进度行</span></header>
+    <div class="frame frame--phone" id="p-parts"></div>
+  </section>
+
+  <section class="block">
+    <header><h2>3 · 内容包详情</h2><span class="dim">lightbar + 封面 + Part 行</span></header>
+    <div class="frame frame--phone" id="p-pack"></div>
+  </section>
+
+  <section class="block">
+    <header><h2>4 · 统计</h2><span class="dim">hero + 彩色 KPI + 趋势</span></header>
+    <div class="frame frame--phone" id="p-stats"></div>
+  </section>
+
+  <section class="block">
+    <header><h2>5 · 我的</h2><span class="dim">hero + 目标环 + 设置行</span></header>
+    <div class="frame frame--phone" id="p-me"></div>
+  </section>
+
+  <section class="block">
+    <header><h2>6 · 识别关</h2><span class="dim">learnbar + 题干卡 + 选项</span></header>
+    <div class="frame frame--phone" id="p-quiz"></div>
+  </section>
+</main>
+
+<section class="notes">
+  <article class="note">
+    <h3>为什么这样统而不死</h3>
+    <ul>
+      <li>统一 <b>骨架与密度</b>，不统一内容布局</li>
+      <li>列表页走四区行，学习页走题干 + 选项，各用各的型</li>
+      <li>墨玉卡是全站唯一深色锚点，每页最多一个</li>
+      <li>3D 插画只出现在锚点位，不撒满全屏</li>
+    </ul>
+  </article>
+  <article class="note">
+    <h3>与词汇表一致的细节</h3>
+    <ul>
+      <li>行高 56，卡圆角 20，控件 14</li>
+      <li>状态徽标三色 + 圆点</li>
+      <li>主按钮墨玉渐变 + 内高光</li>
+      <li>数字全部 <code>tabular-nums</code></li>
+    </ul>
+  </article>
+  <article class="note">
+    <h3>落地顺序建议</h3>
+    <ul>
+      <li>先 <b>错题本 · Part · 内容包</b>（列表类，同构词汇表）</li>
+      <li>再 <b>统计 · 我的</b>（仪表盘类）</li>
+      <li>最后 <b>学习四关</b>（共享 LearnShell，最后统一）</li>
+      <li>每批过 <code>npm run check</code> 再进下一批</li>
+    </ul>
+  </article>
+</section>
+
+<script>
+const I = {
+  back: '<svg viewBox="0 0 256 256" fill="none" stroke="currentColor" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"><path d="M160 48 80 128l80 80"/></svg>',
+  chev: '<svg viewBox="0 0 256 256" fill="none" stroke="currentColor" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"><path d="m96 48 80 80-80 80"/></svg>',
+  search: '<svg viewBox="0 0 256 256" fill="none" stroke="currentColor" stroke-width="18" stroke-linecap="round"><circle cx="112" cy="112" r="72"/><path d="m168 168 48 48"/></svg>',
+  close: '<svg viewBox="0 0 256 256" fill="none" stroke="currentColor" stroke-width="18" stroke-linecap="round"><path d="M208 56 56 208M56 56l152 152"/></svg>',
+  speaker: '<svg viewBox="0 0 256 256" fill="none" stroke="currentColor" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"><path d="M88 176H40a8 8 0 0 1-8-8V88a8 8 0 0 1 8-8h48l64-52v192Z"/><path d="M184 96a40 40 0 0 1 0 64"/></svg>',
+  home: '<svg viewBox="0 0 256 256" fill="none" stroke="currentColor" stroke-width="16" stroke-linejoin="round"><path d="m32 120 96-88 96 88v104a8 8 0 0 1-8 8H40a8 8 0 0 1-8-8Z"/></svg>',
+  books: '<svg viewBox="0 0 256 256" fill="none" stroke="currentColor" stroke-width="16" stroke-linejoin="round"><path d="M48 32h144a8 8 0 0 1 8 8v176H56a8 8 0 0 1-8-8Z"/><path d="M80 96h80M80 136h80"/></svg>',
+  chart: '<svg viewBox="0 0 256 256" fill="none" stroke="currentColor" stroke-width="16" stroke-linecap="round"><path d="M40 216h176M72 176V96M128 176V56M184 176v-56"/></svg>',
+  plus: '<svg viewBox="0 0 256 256" fill="none" stroke="currentColor" stroke-width="18" stroke-linecap="round"><path d="M40 128h176M128 40v176"/></svg>',
+  arrows: '<svg viewBox="0 0 256 256" fill="none" stroke="currentColor" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"><path d="M80 120h96M144 88l32 32-32 32M176 200H80M112 168l-32 32 32 32"/></svg>',
+  target: '<svg viewBox="0 0 256 256" fill="none" stroke="currentColor" stroke-width="16"><circle cx="128" cy="128" r="88"/><circle cx="128" cy="128" r="48"/><circle cx="128" cy="128" r="8" fill="currentColor"/></svg>',
+  fire: '<svg viewBox="0 0 256 256" fill="none" stroke="currentColor" stroke-width="16" stroke-linejoin="round"><path d="M128 232a80 80 0 0 1-80-80c0-56 48-72 48-112 0 0 48 24 48 72 0 0 24-16 24-40 0 0 40 32 40 80a80 80 0 0 1-80 80Z"/></svg>',
+};
+
+const tabbar = `<nav class="tabbar" aria-label="主导航">
+  <button class="tab">${I.home}<span>首页</span></button>
+  <button class="tab is-on">${I.books}<span>背单词</span></button>
+  <button class="tab">${I.chart}<span>统计</span></button>
+</nav>`;
+
+const art = (name) => `../../../public/assets/generated/${name}`;
+
+const heroCard = (opts) => `
+  <div class="hero-card">
+    <div class="hero-card__art" style="background-image:url('${art(opts.img || 'words@2x.webp')}')"></div>
+    <div class="hero-card__scrim"></div>
+    <div class="hero-card__row">
+      <div>
+        <p class="hero-card__label">${opts.label}</p>
+        <div class="hero-card__num"><b>${opts.num}</b><span>${opts.unit}</span></div>
+      </div>
+      ${opts.pct ? `<div class="hero-card__ring" style="--p:${opts.pct}"><i>${opts.pct}%</i></div>` : ''}
+    </div>
+    ${opts.bar ? `<div class="hero-card__bar" aria-hidden="true">${opts.bar}</div>` : ''}
+    ${opts.meta ? `<div class="hero-card__meta">${opts.meta}</div>` : ''}
+  </div>`;
+
+/* ---------- 1. 错题本 ---------- */
+const WRONG = [
+  ['borrow', "'bɒrəu", 'v. 借入', 3],
+  ['carefully', "'kɛəfuli", 'adv. 仔细地', 2],
+  ['competition', ".kɒmpi'tiʃən", 'n. 比赛', 2],
+  ['dangerous', "'deindʒərəs", 'adj. 危险的', 2],
+  ['delicious', "di'liʃəs", 'adj. 美味的', 1],
+  ['different', "'difərənt", 'adj. 不同的', 1],
+  ['difficult', "'difikəlt", 'adj. 困难的', 1],
+  ['entrance', "'entrəns", 'n. 入口', 1],
+];
+function wrongbook() {
+  return `<div class="screen">
+    <div class="lightbar"><div class="topbar">
+      <button class="iconbtn iconbtn--plain" aria-label="返回">${I.back}</button>
+      <div class="topbar__title">错题本 <span class="topbar__sub">8 词 · 背单词</span></div>
+    </div></div>
+    <div class="content">
+      <div class="hero-card">
+        <div class="hero-card__art" style="background-image:url('${art('wrongbook@2x.webp')}')"></div>
+        <div class="hero-card__scrim"></div>
+        <div class="wrong-head">
+          <div>
+            <p class="hero-card__label">待巩固</p>
+            <div class="hero-card__num"><b>8</b><span>词</span></div>
+          </div>
+        </div>
+        <div class="hero-card__meta">
+          <span>拼写连对 2 次自动移出</span>
+        </div>
+      </div>
+      <div class="chips" role="group" aria-label="排序">
+        <button class="chip is-on">最近错误</button>
+        <button class="chip">错误次数</button>
+      </div>
+      <button class="btn btn--primary btn--block">${I.arrows}全部重刷（8 词）</button>
+      <div class="list">
+        ${WRONG.map(([w, ph, zh, n]) => `<div class="row">
+          <div class="row__main"><span class="row__name">${w}</span><span class="row__sub">${ph} · ${zh}</span></div>
+          <span class="badge badge--amber">错 ${n} 次</span>
+          <svg class="row__chev" viewBox="0 0 256 256" fill="none" stroke="currentColor" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"><path d="m96 48 80 80-80 80"/></svg>
+        </div>`).join('')}
+      </div>
+    </div>
+    ${tabbar}
+  </div>`;
+}
+
+/* ---------- 2. Part 列表 ---------- */
+const PARTS = [
+  ['Part 1', '日常与学校', 100, '已掌握'],
+  ['Part 2', '家庭与朋友', 82, '学习中'],
+  ['Part 3', '食物与饮料', 64, '学习中'],
+  ['Part 4', '旅行与交通', 40, '学习中'],
+  ['Part 5', '健康与身体', 18, '未掌握'],
+  ['Part 6', '工作与职业', 0, '未掌握'],
+];
+function parts() {
+  return `<div class="screen">
+    <div class="lightbar"><div class="topbar">
+      <button class="iconbtn iconbtn--plain" aria-label="返回">${I.back}</button>
+      <div class="topbar__title">Part 列表 <span class="topbar__sub">KET 核心词汇</span></div>
+    </div></div>
+    <div class="content">
+      <div class="hero-card">
+        <div class="hero-card__art" style="background-image:url('${art('pack@2x.webp')}')"></div>
+        <div class="hero-card__scrim"></div>
+        <div class="hero-card__row">
+          <div>
+            <p class="hero-card__label">整体进度</p>
+            <div class="hero-card__num"><b>52</b><span>%</span></div>
+          </div>
+          <div class="hero-card__ring" style="--p:52"><i>52%</i></div>
+        </div>
+        <div class="hero-card__bar" aria-hidden="true">
+          <i class="b-mastered" style="width:52%"></i>
+          <i class="b-new" style="width:48%"></i>
+        </div>
+        <div class="hero-card__meta"><span>已学 <b>6</b> / 12 Part</span></div>
+      </div>
+      <div class="list">
+        ${PARTS.map(([p, t, pct, st]) => `<div class="row">
+          <div class="row__main"><span class="row__name">${p} · ${t}</span><span class="row__sub">${pct}% 完成</span></div>
+          <div class="part-progress"><i style="width:${pct}%"></i></div>
+          <span class="badge badge--${st === '已掌握' ? 'mastered' : st === '学习中' ? 'learning' : 'new'}">${st}</span>
+        </div>`).join('')}
+      </div>
+    </div>
+    ${tabbar}
+  </div>`;
+}
+
+/* ---------- 3. 内容包详情 ---------- */
+function pack() {
+  return `<div class="screen">
+    <div class="lightbar"><div class="topbar">
+      <button class="iconbtn iconbtn--plain" aria-label="返回">${I.back}</button>
+      <div class="topbar__title">内容包详情</div>
+    </div></div>
+    <div class="content">
+      <div class="card">
+        <div class="pack-hero">
+          <div class="pack-hero__cover"><img src="${art('pack-96@2x.webp')}" alt="" /></div>
+          <div class="pack-hero__meta">
+            <b>KET 核心词汇 1500</b>
+            <span>A2 · 官方词表 · 高频</span>
+            <div class="chips" style="margin-top:4px">
+              <span class="badge badge--mastered">正在使用</span>
+              <span class="badge badge--new">v2.1</span>
+            </div>
+          </div>
+        </div>
+        <p class="meta">覆盖 KET 考试高频 1500 词，按 12 个 Part 组织，每个 Part 含识别、词卡、朗读、拼写四关。</p>
+        <div class="progress"><i style="width:52%"></i></div>
+        <div class="hero-card__meta" style="color:var(--text-muted);opacity:1">
+          <span>整体进度 <b style="color:var(--text)">52%</b></span>
+          <span>已学 <b style="color:var(--text)">6</b> / 12 Part</span>
+        </div>
+      </div>
+      <p class="section-title">Part 列表</p>
+      <div class="list">
+        ${PARTS.slice(0, 5).map(([p, t, pct]) => `<div class="row">
+          <div class="row__main"><span class="row__name">${p} · ${t}</span><span class="row__sub">${pct}% 完成</span></div>
+          <div class="part-progress"><i style="width:${pct}%"></i></div>
+          <svg class="row__chev" viewBox="0 0 256 256" fill="none" stroke="currentColor" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"><path d="m96 48 80 80-80 80"/></svg>
+        </div>`).join('')}
+      </div>
+    </div>
+    ${tabbar}
+  </div>`;
+}
+
+/* ---------- 4. 统计 ---------- */
+const KPI = [
+  ['mint', 'plus', '近 7 天', '126', '新学'],
+  ['sky', 'arrows', '近 7 天', '248', '复习'],
+  ['amber', 'target', '平均', '86', '正确率 %'],
+  ['violet', 'fire', '连续', '12', '天'],
+];
+const TREND = [[32,52],[44,61],[38,55],[58,72],[49,64],[26,41],[34,48]];
+function stats() {
+  return `<div class="screen">
+    <div class="hero">
+      <div class="hero__art" style="background-image:url('${art('stats@2x.webp')}')"></div>
+      <div class="hero__scrim hero__scrim--strong"></div>
+      <div class="topbar">
+        <div class="topbar__title">统计 <span class="topbar__sub">近 7 天</span></div>
+      </div>
+    </div>
+    <div class="content">
+      ${heroCard({
+        label: '本周学习',
+        num: '42', unit: '词 · 连续 12 天',
+        pct: 68,
+        bar: `<i class="b-mastered" style="width:68%"></i><i class="b-new" style="width:32%"></i>`,
+        meta: `<span>新学 <b>42</b></span><span>复习 <b>86</b></span><span>正确率 <b>86%</b></span>`
+      })}
+      <div class="kpi-grid">
+        ${KPI.map(([tone, ic, hint, num, label]) => `<div class="kpi kpi--${tone}">
+          <div class="kpi__head"><span class="kpi__icon">${I[ic]}</span>${hint}</div>
+          <div class="kpi__num">${num}</div>
+          <div class="kpi__label">${label}</div>
+        </div>`).join('')}
+      </div>
+      <div class="card">
+        <p class="card__title">学习趋势</p>
+        <div class="trend">
+          ${TREND.map(([a, b]) => `<div class="trend__group">
+            <i class="trend__bar trend__bar--learn" style="--h:${a}%"></i>
+            <i class="trend__bar trend__bar--review" style="--h:${b}%"></i>
+          </div>`).join('')}
+        </div>
+        <div class="trend__labels"><span>周一</span><span>周二</span><span>周三</span><span>周四</span><span>周五</span><span>周六</span><span>周日</span></div>
+      </div>
+    </div>
+    ${tabbar}
+  </div>`;
+}
+
+/* ---------- 5. 我的 ---------- */
+const SETTINGS = [
+  ['每日新词', '15 词', ''],
+  ['复习上限', '60 词', ''],
+  ['字体大小', '标准', ''],
+  ['音效', '开启', ''],
+  ['震动反馈', '开启', ''],
+];
+function me() {
+  return `<div class="screen">
+    <div class="hero">
+      <div class="hero__art" style="background-image:url('${art('settings@2x.webp')}')"></div>
+      <div class="hero__scrim hero__scrim--strong"></div>
+      <div class="topbar">
+        <div class="topbar__title">我的</div>
+      </div>
+    </div>
+    <div class="content">
+      <div class="hero-card">
+        <div class="hero-card__art" style="background-image:url('${art('lumi-idle@2x.webp')}')"></div>
+        <div class="hero-card__scrim"></div>
+        <div class="me-goal">
+          <div class="me-goal__ring" style="--p:76"><i>76</i></div>
+          <div class="me-goal__copy" style="color:#fff">
+            <b style="color:#fff">今日已完成 15 / 20 词</b>
+            <span style="color:rgba(255,255,255,.8)">连续 12 天 · Lumi 能量 76</span>
+          </div>
+        </div>
+      </div>
+      <div class="card">
+        <p class="card__title">学习设置</p>
+        ${SETTINGS.map(([n, v]) => `<div class="setting-row">
+          <span class="setting-row__name">${n}</span>
+          <span class="setting-row__value">${v}</span>
+        </div>`).join('')}
+      </div>
+      <div class="card">
+        <p class="card__title">关于</p>
+        <div class="setting-row"><span class="setting-row__name">版本</span><span class="setting-row__value">0.1.18</span></div>
+        <div class="setting-row"><span class="setting-row__name">检查更新</span><span class="setting-row__value">已是最新</span></div>
+      </div>
+    </div>
+    ${tabbar}
+  </div>`;
+}
+
+/* ---------- 6. 识别关 ---------- */
+function quiz() {
+  return `<div class="screen">
+    <div class="learnbar">
+      <button class="iconbtn iconbtn--plain" aria-label="退出">${I.close}</button>
+      <div class="learnbar__mid">
+        <span class="learnbar__count">3 / 20</span>
+        <div class="progress"><i style="width:15%"></i></div>
+      </div>
+      <span class="badge badge--learning">识别关</span>
+    </div>
+    <div class="learn-main">
+      <div class="stem">
+        <p class="stem__word">available</p>
+        <p class="stem__ph">ə'veiləbl</p>
+        <img class="stem__art" src="${art('vocab-64@2x.webp')}" alt="" />
+        <button class="stem__audio" aria-label="播放发音">${I.speaker}</button>
+      </div>
+      <div class="opts">
+        <button class="opt"><span class="opt__key">A</span>adj. 有空的；可用的</button>
+        <button class="opt"><span class="opt__key">B</span>adj. 昂贵的</button>
+        <button class="opt"><span class="opt__key">C</span>n. 入口</button>
+        <button class="opt"><span class="opt__key">D</span>v. 借入</button>
+      </div>
+    </div>
+    <div class="learn-foot">
+      <button class="btn btn--primary btn--block">继续</button>
+    </div>
+  </div>`;
+}
+
+document.getElementById('p-wrong').innerHTML = wrongbook();
+document.getElementById('p-parts').innerHTML = parts();
+document.getElementById('p-pack').innerHTML = pack();
+document.getElementById('p-stats').innerHTML = stats();
+document.getElementById('p-me').innerHTML = me();
+document.getElementById('p-quiz').innerHTML = quiz();
+</script>
+</body>
+</html>

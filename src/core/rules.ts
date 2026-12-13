@@ -1,4 +1,5 @@
-export const WRONG_BOOK_ENTER_COUNT = 5
+/** D-170：儿童反复拼错 2–3 次即可在错题本看到，阈值由 5 降为 3。 */
+export const WRONG_BOOK_ENTER_COUNT = 3
 export const WRONG_BOOK_EXIT_STREAK = 2
 export const SPELLING_REVEAL_AFTER = 4
 

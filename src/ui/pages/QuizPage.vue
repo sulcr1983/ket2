@@ -90,8 +90,8 @@ const variant = computed<RecognitionVariant>(() => {
   const sys = systemRecognitionVariant({
     kind: session.plan.value?.kind === 'review' ? 'review' : session.plan.value?.kind === 'drill' ? 'drill' : 'new',
     index: session.index.value,
-    // SessionCard 是队列精简视图，不含 FSRS 的 reps；
-    // 变体对 review 会按 index 奇偶轮转，够用。
+    // D-170：复习变体按真实 reps 奇偶切换；此前未传 reps，zh2en 实际从未生效。
+    reps: item.value?.card?.reps,
   })
   const chosen = variantForItem(sys, overrides.value, it.key)
   const fallback = applyListeningFallback(chosen, audioAvailable.value)
@@ -452,7 +452,7 @@ onMounted(load)
             'is-correct': pickedCorrect && opt === answerText,
             'is-wrong': wrongPicks.includes(opt),
           }"
-          :disabled="pickedCorrect"
+          :disabled="pickedCorrect || wrongPicks.includes(opt)"
           @click="pick(opt)"
         >
           <span class="opt__key">{{ 'ABCD'[i] }}</span>

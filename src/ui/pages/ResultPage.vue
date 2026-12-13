@@ -176,7 +176,7 @@ function backToWords(): void {
       </div>
     </div>
 
-    <div class="content content--split">
+    <div class="content content--split content--vcenter">
       <div v-if="loading" class="col-a">
         <section class="card card--center">
           <p class="muted">正在汇总…</p>
@@ -195,6 +195,8 @@ function backToWords(): void {
 
       <div v-else-if="!outcome" class="col-a">
         <section class="card card--center">
+          <!-- 空态必须有插画（D-125 / spec 14 §9）：与错题本、背单词空态同用 emptyshelf 档 -->
+          <img class="empty__art" src="/assets/generated/emptyshelf-96@2x.webp" alt="" />
           <h2 class="card__title">没有找到本次结果</h2>
           <p class="muted">结果只在学习结束时显示，关闭后不提供重看入口。</p>
           <button class="btn btn--primary btn--block" type="button" @click="backToWords">

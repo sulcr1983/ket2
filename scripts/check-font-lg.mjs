@@ -50,7 +50,29 @@ try {
       runtimeErrors.length = 0
       await page.goto(`${BASE}/#${target.path}`, { waitUntil: 'networkidle', timeout: 30000 }).catch(() => {})
       await page.waitForTimeout(SETTLE_MS)
-      await page.evaluate(() => document.body.classList.add('font-lg')).catch(() => {})
+      /**
+       * 2026-12-11 收尾修复：注入 `.font-lg` 时页面可能仍在导航，此时
+       * `page.evaluate` 抛 "Execution context was destroyed"，而原来用
+       * `.catch(() => {})` 静默吞掉——于是接下来的测量拿到未加 class 的 16px，
+       * 误报「大字体正文 16px < 19px」（实测 5 处，同日 check-pages 也报同源异常）。
+       *
+       * 改为：等 `.app` 真正挂载 → 注入 → **验证 class 确实生效**，失败则重试一次。
+       * 只影响「何时注入」，阈值一律不变。
+       */
+      await page.waitForFunction(() => !!document.querySelector('.app'), null, { timeout: 8000 }).catch(() => {})
+      let injected = false
+      for (let attempt = 0; attempt < 2 && !injected; attempt++) {
+        injected = await page
+          .evaluate(() => {
+            document.body.classList.add('font-lg')
+            return document.body.classList.contains('font-lg')
+          })
+          .catch(() => false)
+        if (!injected) await page.waitForTimeout(400)
+      }
+      if (!injected) {
+        runtimeErrors.push('无法注入 .font-lg（页面持续导航）')
+      }
       await page.waitForTimeout(250)
 
       const m = await page.evaluate(measure).catch((e) => ({ error: String(e) }))

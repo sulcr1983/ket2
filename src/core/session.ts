@@ -11,6 +11,8 @@ export interface SessionCard {
   due?: string | number
   state?: number
   seen?: number | boolean
+  /** FSRS 复习次数；识别变体按奇偶在 en2zh/zh2en 间切换（D-170） */
+  reps?: number
 }
 
 export interface NewQueueOptions {

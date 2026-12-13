@@ -1,0 +1,1335 @@
+/* ============================================================
+   小S英语 · 视觉升级 v5（2026-12-10 样张专用）
+   ------------------------------------------------------------
+   方向：墨玉 + 极光玻璃，但**密度优先、content-driven 响应式**
+   ------------------------------------------------------------
+   本版针对 6 张截图反馈的四个问题：
+     1) hero 玻璃条太抢 → 降级为一行轻量信息 chip，不再占大块
+     2) 词库包卡一个占大半页（80+ 个词库）→ 改紧凑行，一屏 6–8 个
+     3) 词汇表不够紧凑 → 行高 44–48，单行信息
+     4) 横屏大面积留白 → 去掉固定 max-width 居中，改 auto-fit 网格
+   ------------------------------------------------------------
+   响应式理念（不再是硬编码三档）：
+     - **内容驱动断点**：列数由可用宽度与最小列宽决定
+       `repeat(auto-fit, minmax(<min>, 1fr))`，不写死 2/3/4 列
+     - **容器查询**：所有断点基于 .app 容器宽度，不看视口
+     - **流式间距**：`clamp()` 让间距随宽度连续变化
+     - **密度阶梯**：compact / regular / comfortable 三档，由内容决定
+   ------------------------------------------------------------
+   迁移：第 1 节 → tokens.css；第 2–10 节 → components.css；
+         第 11 节 → patterns.css。本文件不进生产构建。
+   ============================================================ */
+
+/* ---------- 1. 令牌 ---------- */
+.app.after {
+  --fs-tab: 12px;
+  --fs-meta: 13px;
+  --fs-body: 15px;
+  --fs-strong: 16px;
+  --fs-h3: 16px;
+  --fs-h2: 20px;
+  --fs-lead: 19px;
+  --fs-h1: 24px;
+  --fs-num: 30px;
+  --fs-word: 46px;
+  --fs-word-compact: 46px;
+
+  /* 流式间距：随容器宽度连续变化，不写死 */
+  --v5-gap: clamp(12px, 2.2vw, 20px);
+  --v5-gap-sm: clamp(8px, 1.4vw, 12px);
+  --v5-pad: clamp(14px, 2.4vw, 20px);
+
+  /* 密度阶梯：compact 用于 80+ 项的列表 */
+  --v5-row-h: 48px;
+  --v5-row-pad: 8px 12px;
+  --v5-thumb: 40px;
+
+  --v5-glass-bg: rgba(255, 255, 255, 0.62);
+  --v5-glass-hairline: rgba(13, 59, 46, 0.1);
+  --v5-glass-border: rgba(255, 255, 255, 0.66);
+  --v5-glass-blur: 16px;
+
+  --v5-glow-mint: rgba(52, 199, 143, 0.24);
+  --v5-glow-sky: rgba(64, 156, 255, 0.2);
+  --v5-glow-violet: rgba(140, 110, 255, 0.18);
+
+  --v5-mint-from: #e9f8f0;
+  --v5-mint-to: #d2f0e2;
+  --v5-mint-line: #a8dcc2;
+  --v5-mint-ink: #0d3b2e;
+
+  --v5-sky-from: #eaf3fe;
+  --v5-sky-to: #d3e6fb;
+  --v5-sky-line: #a9cdf3;
+  --v5-sky-ink: #1e4e79;
+
+  --v5-violet-from: #f2eeff;
+  --v5-violet-to: #e1d9fb;
+  --v5-violet-line: #c3b5f2;
+  --v5-violet-ink: #4a3f86;
+
+  --v5-amber-from: #fff4e0;
+  --v5-amber-to: #fbe6c2;
+  --v5-amber-line: #efc98a;
+  --v5-amber-ink: #8a5210;
+
+  --v5-coral-from: #ffece8;
+  --v5-coral-to: #fbd8d1;
+  --v5-coral-line: #f2b4a8;
+  --v5-coral-ink: #7a1f14;
+
+  line-height: 1.6;
+  background:
+    radial-gradient(120% 60% at 8% 0%, var(--v5-glow-mint) 0%, transparent 58%),
+    radial-gradient(100% 50% at 96% 6%, var(--v5-glow-sky) 0%, transparent 60%),
+    radial-gradient(90% 46% at 50% 100%, var(--v5-glow-violet) 0%, transparent 62%),
+    var(--color-bg);
+}
+
+body.font-lg .app.after {
+  --fs-tab: 12px;
+  --fs-meta: 15px;
+  --fs-body: 19px;
+  --fs-strong: 20px;
+  --fs-h3: 20px;
+  --fs-h2: 24px;
+  --fs-lead: 24px;
+  --fs-h1: 30px;
+  --fs-num: 34px;
+  --fs-word: 52px;
+  --fs-word-compact: 46px;
+  --v5-row-h: 56px;
+  --v5-thumb: 48px;
+}
+
+/* ---------- 2. 装饰规则：SVG 只在「有语义」时出现 ----------
+   已删除：左下角半透明波浪（无意义、像渲染错误）。
+   保留 SVG 的位置只有两类：
+     1) 有语义的图标（Phosphor 线性图标，统一 20px/1.5 描边）
+     2) 空态插画（emptyshelf 等真实素材）
+   纯装饰 SVG 一律不用——装饰交给底色光晕与彩色卡，不交给无意义图形。 */
+.app.after .screen {
+  position: relative;
+}
+
+/* ---------- 3. 玻璃表面：只给导航与浮层，不给内容卡 ---------- */
+.app.after .tabbar,
+.app.after .rail,
+.app.after .segmented,
+.app.after .search,
+.app.after .lightbar,
+.app.after .learnbar,
+.app.after .pack-group__head {
+  background: var(--v5-glass-bg);
+  border-color: var(--v5-glass-hairline);
+  -webkit-backdrop-filter: blur(var(--v5-glass-blur)) saturate(1.5);
+  backdrop-filter: blur(var(--v5-glass-blur)) saturate(1.5);
+}
+
+.app.after .tabbar {
+  border-top: 1px solid var(--v5-glass-hairline);
+}
+
+/* ---------- 4. hero：整图 + 标题 + 一行 meta，不加大块玻璃 ---------- */
+.app.after .hero {
+  padding: 12px var(--page-pad) 20px;
+}
+
+.app.after .hero__headline {
+  font-size: var(--fs-h1);
+  line-height: 1.24;
+  letter-spacing: -0.01em;
+}
+
+.app.after .hero__meta {
+  margin-top: 4px;
+  font-size: var(--fs-meta);
+  line-height: 1.5;
+  opacity: 0.92;
+}
+
+.app.after .hero .iconbtn {
+  background: rgba(255, 255, 255, 0.2);
+  border: 1px solid rgba(255, 255, 255, 0.34);
+  color: var(--color-on-primary);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+}
+
+.app.after .topbar__title {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  flex-wrap: nowrap;
+  font-size: var(--fs-h2);
+  line-height: 1.3;
+}
+
+.app.after .topbar__sub {
+  font-size: var(--fs-meta);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.app.after .brand__name {
+  font-size: var(--fs-h3);
+}
+
+.app.after .brand__slogan {
+  font-size: var(--fs-meta);
+}
+
+/* 原来占满宽的玻璃条 → 降级为一行轻量 chip（不抢 hero 大图） */
+.app.after .hero__glass {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 10px;
+  padding: 5px 12px;
+  border-radius: var(--radius-pill);
+  border: 1px solid rgba(255, 255, 255, 0.32);
+  background: rgba(8, 41, 31, 0.28);
+  color: var(--color-on-primary);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+}
+
+.app.after .hero__glass b {
+  font-size: var(--fs-meta);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.app.after .hero__glass span {
+  font-size: var(--fs-meta);
+  opacity: 0.88;
+}
+
+/* ---------- 5. 卡片：紧凑内边距 ---------- */
+.app.after .card {
+  padding: var(--v5-pad);
+  gap: var(--v5-gap-sm);
+  border-radius: var(--radius-card);
+  box-shadow: 0 1px 2px rgba(15, 23, 20, 0.04), 0 12px 26px -22px rgba(13, 59, 46, 0.3);
+}
+
+.app.after .card__title {
+  font-size: var(--fs-h2);
+  line-height: 1.3;
+}
+
+.app.after .section-title {
+  font-size: var(--fs-meta);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: var(--color-text-muted);
+  margin: 0 2px;
+}
+
+.app.after .meta {
+  font-size: var(--fs-meta);
+  line-height: 1.5;
+}
+
+.app.after .entry__name {
+  font-size: var(--fs-strong);
+}
+
+.app.after .list__item {
+  font-size: var(--fs-body);
+  min-height: var(--v5-row-h);
+  padding: var(--v5-row-pad);
+}
+
+.app.after .card--tint,
+.app.after .card--mint,
+.app.after .card--sky,
+.app.after .card--violet,
+.app.after .card--amber,
+.app.after .card--coral {
+  background: linear-gradient(
+    155deg,
+    var(--tone-from, var(--color-surface)) 0%,
+    var(--tone-to, var(--color-surface)) 100%
+  );
+  border-color: var(--tone-line, var(--color-line));
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.7),
+    0 10px 24px -22px var(--tone-line, rgba(13, 59, 46, 0.3));
+  color: var(--tone-ink, var(--color-text));
+}
+
+.app.after .card--tint,
+.app.after .card--mint {
+  --tone-from: var(--v5-mint-from);
+  --tone-to: var(--v5-mint-to);
+  --tone-line: var(--v5-mint-line);
+  --tone-ink: var(--v5-mint-ink);
+}
+
+.app.after .card--sky {
+  --tone-from: var(--v5-sky-from);
+  --tone-to: var(--v5-sky-to);
+  --tone-line: var(--v5-sky-line);
+  --tone-ink: var(--v5-sky-ink);
+}
+
+.app.after .card--violet {
+  --tone-from: var(--v5-violet-from);
+  --tone-to: var(--v5-violet-to);
+  --tone-line: var(--v5-violet-line);
+  --tone-ink: var(--v5-violet-ink);
+}
+
+.app.after .card--amber {
+  --tone-from: var(--v5-amber-from);
+  --tone-to: var(--v5-amber-to);
+  --tone-line: var(--v5-amber-line);
+  --tone-ink: var(--v5-amber-ink);
+}
+
+.app.after .card--coral {
+  --tone-from: var(--v5-coral-from);
+  --tone-to: var(--v5-coral-to);
+  --tone-line: var(--v5-coral-line);
+  --tone-ink: var(--v5-coral-ink);
+}
+
+.app.after .card--tint .meta,
+.app.after .card--mint .meta,
+.app.after .card--sky .meta,
+.app.after .card--violet .meta,
+.app.after .card--amber .meta,
+.app.after .card--coral .meta,
+.app.after .card--tint .entry__sub,
+.app.after .card--mint .entry__sub,
+.app.after .card--sky .entry__sub,
+.app.after .card--violet .entry__sub,
+.app.after .card--amber .entry__sub,
+.app.after .card--coral .entry__sub {
+  color: inherit;
+  opacity: 0.74;
+}
+
+.app.after .card--tint .card__title,
+.app.after .card--mint .card__title,
+.app.after .card--sky .card__title,
+.app.after .card--violet .card__title,
+.app.after .card--amber .card__title,
+.app.after .card--coral .card__title {
+  color: inherit;
+}
+
+.app.after .card--primary {
+  background:
+    radial-gradient(120% 90% at 92% 0%, rgba(167, 227, 198, 0.3) 0%, rgba(167, 227, 198, 0) 60%),
+    linear-gradient(158deg, var(--color-primary) 0%, var(--c-brand-500) 100%);
+  border-color: rgba(255, 255, 255, 0.16);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.18),
+    0 16px 30px -22px rgba(8, 41, 31, 0.7);
+}
+
+.app.after .card__foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding-top: 10px;
+  border-top: 1px solid var(--color-line);
+}
+
+.app.after .card__foot .meta {
+  margin: 0;
+}
+
+.app.after .card--primary .card__foot {
+  border-top-color: rgba(255, 255, 255, 0.18);
+}
+
+.app.after .card--primary .card__foot .meta {
+  color: var(--color-on-dark-base);
+}
+
+.app.after .card--primary .card__foot .link {
+  color: var(--color-on-dark-highlight);
+}
+
+/* ---------- 6. 图标块 ---------- */
+.app.after .tileicon {
+  width: var(--v5-thumb);
+  height: var(--v5-thumb);
+  border-radius: 12px;
+  border: 1px solid var(--tile-line, rgba(13, 59, 46, 0.12));
+  background: linear-gradient(150deg, var(--tile-from, #ffffff) 0%, var(--tile-to, #e6f4ec) 100%);
+  color: var(--tile-ink, var(--color-primary));
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.8);
+}
+
+.app.after .tileicon--mint {
+  --tile-from: #f2fbf6;
+  --tile-to: #d5f0e3;
+  --tile-line: #b4e0ca;
+  --tile-ink: #0d3b2e;
+}
+
+.app.after .tileicon--sky {
+  --tile-from: #f1f7ff;
+  --tile-to: #d6e8fb;
+  --tile-line: #b3d1f2;
+  --tile-ink: #1e4e79;
+}
+
+.app.after .tileicon--violet {
+  --tile-from: #f6f3ff;
+  --tile-to: #e3dbfb;
+  --tile-line: #c8bbf2;
+  --tile-ink: #4a3f86;
+}
+
+.app.after .tileicon--amber {
+  --tile-from: #fff8ec;
+  --tile-to: #fbe7c6;
+  --tile-line: #f0cf96;
+  --tile-ink: #8a5210;
+}
+
+.app.after .tileicon--coral {
+  --tile-from: #fff1ee;
+  --tile-to: #fbdbd4;
+  --tile-line: #f2b9ad;
+  --tile-ink: #7a1f14;
+}
+
+.app.after .tileicon svg {
+  width: 20px;
+  height: 20px;
+}
+
+/* ---------- 7. 按钮 / chip / 控件 ---------- */
+.app.after .btn {
+  font-size: var(--fs-body);
+  min-height: 46px;
+  border-radius: 14px;
+}
+
+.app.after .btn--sm {
+  font-size: var(--fs-meta);
+  min-height: 36px;
+  padding: 0 12px;
+  border-radius: 10px;
+}
+
+.app.after .mod-main__cta {
+  font-size: var(--fs-body);
+  background: linear-gradient(180deg, #eaf7ee 0%, #d3efdf 100%);
+  color: var(--color-on-primary-container);
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.8);
+}
+
+.app.after .link {
+  font-size: var(--fs-meta);
+  border: 0;
+  background: transparent;
+}
+
+.app.after .chip {
+  font-size: var(--fs-meta);
+  border: 1px solid transparent;
+  padding: 3px 9px;
+}
+
+.app.after .chip--mint {
+  background: linear-gradient(150deg, var(--v5-mint-from), var(--v5-mint-to));
+  border-color: var(--v5-mint-line);
+  color: var(--v5-mint-ink);
+}
+
+.app.after .chip--sky {
+  background: linear-gradient(150deg, var(--v5-sky-from), var(--v5-sky-to));
+  border-color: var(--v5-sky-line);
+  color: var(--v5-sky-ink);
+}
+
+.app.after .chip--violet {
+  background: linear-gradient(150deg, var(--v5-violet-from), var(--v5-violet-to));
+  border-color: var(--v5-violet-line);
+  color: var(--v5-violet-ink);
+}
+
+.app.after .chip--amber {
+  background: linear-gradient(150deg, var(--v5-amber-from), var(--v5-amber-to));
+  border-color: var(--v5-amber-line);
+  color: var(--v5-amber-ink);
+}
+
+.app.after .chip--coral {
+  background: linear-gradient(150deg, var(--v5-coral-from), var(--v5-coral-to));
+  border-color: var(--v5-coral-line);
+  color: var(--v5-coral-ink);
+}
+
+.app.after .segmented {
+  padding: 3px;
+  border-radius: 14px;
+}
+
+.app.after .segmented button {
+  font-size: var(--fs-meta);
+  min-height: 38px;
+  border-radius: 10px;
+}
+
+.app.after .segmented button.is-on {
+  background: linear-gradient(150deg, var(--color-primary), var(--c-brand-500));
+  color: var(--color-on-primary);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22);
+}
+
+.app.after .search {
+  min-height: 44px;
+  border-radius: 14px;
+  border: 1px solid var(--v5-glass-hairline);
+}
+
+.app.after .input {
+  font-size: 14px;
+}
+
+.app.after .opt {
+  font-size: var(--fs-body);
+  border-radius: 14px;
+  box-shadow: 0 8px 20px -18px rgba(13, 59, 46, 0.4);
+}
+
+.app.after .opt__key {
+  font-size: var(--fs-meta);
+  background: linear-gradient(150deg, #f2fbf6, #d5f0e3);
+  color: var(--color-primary);
+}
+
+/* ---------- 8. 首页主卡 / 锁定模块 ---------- */
+.app.after .content--home {
+  gap: var(--v5-gap);
+}
+
+.app.after .content--home > .col-a,
+.app.after .content--home > .col-b {
+  gap: var(--v5-gap);
+}
+
+.app.after .mod-main {
+  padding: var(--v5-pad);
+  gap: var(--v5-gap-sm);
+  display: grid;
+  grid-template-columns: 48px minmax(0, 1fr);
+  grid-template-areas:
+    "art head"
+    "figure figure"
+    "meta meta"
+    "bar bar"
+    "cta cta";
+  column-gap: 12px;
+  row-gap: var(--v5-gap-sm);
+  align-items: center;
+}
+
+.app.after .mod-main__art {
+  grid-area: art;
+  width: 48px;
+  height: 48px;
+  border-radius: 14px;
+  object-fit: cover;
+}
+
+.app.after .mod-main__head {
+  grid-area: head;
+  min-width: 0;
+}
+
+.app.after .mod-main__figure {
+  grid-area: figure;
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+}
+
+.app.after .mod-main__stats {
+  grid-area: meta;
+}
+
+.app.after .mod-main .progress {
+  grid-area: bar;
+}
+
+.app.after .mod-main__cta {
+  grid-area: cta;
+}
+
+.app.after .mod-main__name {
+  font-size: var(--fs-h2);
+}
+
+.app.after .mod-main__sub,
+.app.after .mod-main__meta {
+  font-size: var(--fs-meta);
+}
+
+.app.after .mod-main__figure b {
+  font-size: 34px;
+  line-height: 1;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+}
+
+.app.after .mod-main__figure span {
+  font-size: var(--fs-meta);
+  opacity: 0.82;
+}
+
+.app.after .mods-locked {
+  gap: 8px;
+}
+
+.app.after .mod--locked {
+  padding: 10px 6px;
+  gap: 4px;
+  border-radius: 14px;
+  border: 1px solid var(--lock-line, var(--color-line));
+  background: linear-gradient(155deg, var(--lock-from, #ffffff) 0%, var(--lock-to, #f2f5f3) 100%);
+}
+
+.app.after .mods-locked .mod--locked:nth-child(1) {
+  --lock-from: var(--v5-sky-from);
+  --lock-to: var(--v5-sky-to);
+  --lock-line: var(--v5-sky-line);
+}
+
+.app.after .mods-locked .mod--locked:nth-child(2) {
+  --lock-from: var(--v5-violet-from);
+  --lock-to: var(--v5-violet-to);
+  --lock-line: var(--v5-violet-line);
+}
+
+.app.after .mods-locked .mod--locked:nth-child(3) {
+  --lock-from: var(--v5-amber-from);
+  --lock-to: var(--v5-amber-to);
+  --lock-line: var(--v5-amber-line);
+}
+
+.app.after .mod--locked img {
+  width: 32px;
+  height: 32px;
+  opacity: 1;
+}
+
+.app.after .mod--locked b {
+  font-size: var(--fs-meta);
+  color: var(--color-text);
+}
+
+.app.after .mod-lock {
+  font-size: 11px;
+  color: var(--color-text-subtle);
+}
+
+.app.after .mod-lock svg {
+  width: 11px;
+  height: 11px;
+}
+
+.app.after .pet-card {
+  background: linear-gradient(155deg, var(--v5-mint-from) 0%, var(--v5-mint-to) 100%);
+  border-color: var(--v5-mint-line);
+}
+
+.app.after .pet-card .pet__img {
+  width: 44px;
+  height: 44px;
+}
+
+/* 词库商店容器：列数由数据列表规范统一决定（见 9.1 / 9.2） */
+.app.after .packs {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--v5-list-min)), 1fr));
+  gap: 8px var(--v5-list-gap);
+}
+
+/* ============================================================
+   9. 数据列表规范（全站统一）
+   ------------------------------------------------------------
+   适用：词汇表 .vlist--rows / 错题本 / 商店包卡 .pack-card
+   规则：
+     1) 行结构固定四区，顺序与对齐全站一致：
+        主标识 → 辅助 → 状态 → 操作
+        （主标识=单词/包名；辅助=音标/描述；状态=chip；操作=按钮/星标）
+     2) 列数由内容决定，不写死：
+        repeat(auto-fit, minmax(min(100%, <最小行宽>), 1fr))
+     3) 行高三档，按列表规模选：compact 44 / regular 48 / comfortable 56
+     4) 截断：主标识单行省略；辅助最多两行；状态与操作永不截断
+     5) 分隔：行间发丝线；最后一行的线去掉
+     6) 触控：行内可点区域 ≥44px；操作按钮 ≥32px 但命中区补到 44px
+   ============================================================ */
+.app.after {
+  --v5-list-min: 240px;
+  --v5-list-gap: 16px;
+  --v5-list-line: var(--color-line);
+  --v5-list-pad: 8px 12px;
+  --v5-list-name: var(--fs-body);
+  --v5-list-sub: 12px;
+  --v5-list-chip: 11px;
+}
+
+/* ---- 9.1 词汇表 / 错题本：词条行 ---- */
+.app.after .vlist--rows {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--v5-list-min)), 1fr));
+  gap: 0 var(--v5-list-gap);
+  align-items: start;
+}
+
+.app.after .vlist--rows .vlist__row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-areas: "word meta";
+  align-items: center;
+  column-gap: 10px;
+  padding: var(--v5-list-pad);
+  min-height: var(--v5-row-h);
+  border-bottom: 1px solid var(--v5-list-line);
+}
+
+.app.after .vlist--rows .vlist__word {
+  grid-area: word;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  min-width: 0;
+}
+
+.app.after .vlist--rows .vlist__row b {
+  font-size: var(--v5-list-name);
+  font-weight: 700;
+  line-height: 1.3;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.app.after .vlist__ph {
+  font-family: var(--font-ipa);
+  font-size: var(--v5-list-sub);
+  line-height: 1.3;
+  color: var(--color-text-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.app.after .vlist--rows .vlist__meta {
+  grid-area: meta;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 2px;
+  min-width: 0;
+}
+
+.app.after .vlist--rows .vlist__meta .list__sub {
+  font-size: var(--fs-meta);
+  line-height: 1.35;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 100%;
+  text-align: right;
+}
+
+.app.after .vlist--rows .vlist__row .chip {
+  border: 0;
+  padding: 2px 8px;
+  font-size: var(--v5-list-chip);
+}
+
+/* 收藏星：行内不占位，避免窄列被压；详情弹层里提供收藏操作 */
+.app.after .vlist__fav {
+  display: none;
+}
+
+/* ---- 9.2 商店包卡：同一套四区结构 ---- */
+.app.after .pack-card {
+  display: grid;
+  grid-template-columns: var(--v5-thumb) minmax(0, 1fr) auto;
+  grid-template-areas: "cover body chips";
+  align-items: center;
+  column-gap: 10px;
+  row-gap: 4px;
+  padding: var(--v5-list-pad);
+  border-radius: 14px;
+}
+
+/* 只把「封面 + 名称 + 状态」这一行拆成网格项；footer 必须保持整行 */
+.app.after .pack-card > .row--between:not(.pack-card__foot) {
+  display: contents;
+}
+
+.app.after .pack-card .ill--cover {
+  grid-area: cover;
+  width: var(--v5-thumb);
+  height: var(--v5-thumb);
+  border-radius: 10px;
+}
+
+.app.after .pack-card > .row--between > .grow {
+  grid-area: body;
+  min-width: 0;
+}
+
+.app.after .pack-card .pack__name {
+  font-size: var(--v5-list-name);
+  font-weight: 700;
+  line-height: 1.3;
+  display: -webkit-box;
+  -webkit-line-clamp: 1;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.app.after .pack-card .pack__desc {
+  font-size: var(--v5-list-sub);
+  line-height: 1.35;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.app.after .pack-card__chips {
+  grid-area: chips;
+  flex: 0 0 auto;
+  flex-direction: row;
+  margin: 0;
+}
+
+.app.after .pack-card__chips .chip {
+  border: 0;
+  padding: 2px 8px;
+  font-size: var(--v5-list-chip);
+}
+
+.app.after .pack-card__foot {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  flex-wrap: nowrap;
+  gap: 8px;
+  padding-top: 0;
+  border-top: 0;
+}
+
+.app.after .pack-card__actions {
+  width: auto;
+  flex: 0 0 auto;
+  display: flex;
+  flex-direction: row;
+  flex-wrap: nowrap;
+  justify-content: flex-end;
+  gap: 6px;
+}
+
+.app.after .pack-card__actions .btn {
+  flex: 0 0 auto;
+  min-height: 32px;
+  padding: 0 12px;
+  font-size: var(--v5-list-sub);
+  border-radius: 8px;
+  white-space: nowrap;
+}
+
+.app.after .pack-group__head {
+  padding: 10px 12px;
+  border-radius: 14px;
+  border: 1px solid var(--v5-glass-hairline);
+}
+
+.app.after .pack-group__head > .grow > b {
+  font-size: var(--fs-body);
+}
+
+.app.after .pack-group__head > .grow > .meta {
+  font-size: var(--v5-list-sub);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.app.after .pack__name {
+  font-size: var(--fs-strong);
+  line-height: 1.4;
+}
+
+.app.after .pack__desc {
+  font-size: var(--fs-meta);
+  line-height: 1.45;
+}
+
+/* 内容包详情：封面缩小，标题不被挤成三行 */
+.app.after .card--row .ill--packcover {
+  width: 48px;
+  height: 48px;
+  border-radius: 14px;
+}
+
+.app.after .card--row .card__title {
+  font-size: var(--fs-strong);
+  line-height: 1.35;
+}
+
+/* 字母索引条：与列表同一套密度 */
+.app.after .alpha-bar {
+  gap: 4px;
+}
+
+.app.after .alpha-bar button {
+  font-size: var(--v5-list-sub);
+  min-width: 36px;
+  height: 36px;
+  padding: 0 6px;
+}
+
+/* ---------- 9c. 统计 ---------- */
+.app.after .stats-module {
+  font-size: var(--fs-meta);
+  min-height: 52px;
+}
+
+.app.after .stats-kpi__hint {
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0;
+}
+
+.app.after .stats-kpi__icon {
+  width: 28px;
+  height: 28px;
+  border-radius: 9px;
+  background: rgba(255, 255, 255, 0.66);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.8);
+}
+
+.app.after .stat__value {
+  font-size: var(--fs-num);
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+}
+
+.app.after .stat__label {
+  font-size: var(--fs-meta);
+}
+
+.app.after .stats-today {
+  font-size: var(--fs-meta);
+}
+
+.app.after .stats-today b {
+  font-size: var(--fs-h2);
+}
+
+.app.after .stats-trend {
+  height: 150px;
+  padding: 8px 4px 0;
+  border-radius: 12px;
+  background: repeating-linear-gradient(
+    to top,
+    transparent 0 36px,
+    rgba(13, 59, 46, 0.07) 36px 37px
+  );
+}
+
+.app.after .stats-trend__bar {
+  height: var(--h, 8%);
+  border-radius: 5px 5px 2px 2px;
+}
+
+.app.after .stats-trend__bar--review {
+  background: linear-gradient(180deg, #8fc3ee 0%, #5a9fd8 100%);
+}
+
+.app.after .stats-trend__labels span {
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------- 10. 学习页 ---------- */
+.app.after .learnbar__count {
+  font-size: var(--fs-meta);
+}
+
+.app.after .card--stem {
+  border-radius: 22px;
+  box-shadow: 0 16px 32px -26px rgba(13, 59, 46, 0.5);
+}
+
+.app.after .stem__word {
+  font-size: var(--fs-word);
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+
+.app.after .stem__word.is-long {
+  font-size: 38px;
+}
+
+body.font-lg .app.after .stem__word {
+  font-size: 52px;
+}
+
+body.font-lg .app.after .stem__word.is-long {
+  font-size: 42px;
+}
+
+.app.after .stem__ph {
+  font-size: var(--fs-lead);
+}
+
+.app.after .stem__zh {
+  font-size: var(--fs-h1);
+  line-height: 1.3;
+}
+
+.app.after .ill--stem {
+  width: 84px;
+  height: 84px;
+  opacity: 1;
+}
+
+.app.after .opts {
+  grid-template-columns: 1fr;
+  gap: 8px;
+}
+
+.app.after .opt {
+  min-height: 54px;
+}
+
+.app.after .learn-foot .btn--ghost {
+  flex: 0 0 auto;
+  white-space: nowrap;
+}
+
+.app.after .learn-foot .btn--primary {
+  flex: 1 1 auto;
+  width: auto;
+  min-width: 0;
+}
+
+/* ---------- 11. 内容驱动响应式 ----------
+   不再写死「手机/竖屏/横屏」三套列数，改为：
+     - 列数 = auto-fit + minmax(最小可用宽度)，由容器宽度决定
+     - 分栏 = 仅当页面确实有两组内容（col-b）时才分栏
+     - 设置/统计等单列页：宽度用满，不居中留白 */
+@container app (max-width: 699px) {
+  .app.after .content--split > .col-b--wide {
+    display: none;
+  }
+}
+
+/* 上浮内容：不再负外边距压进 hero，避免遮挡 hero 文案。
+   生产是 margin-top:-34px（content--float），padding 会被 content 的 padding:0 覆盖，
+   所以这里必须直接覆盖 margin。 */
+.app.after .content--float {
+  margin-top: 0;
+  padding-top: var(--v5-gap);
+}
+.app.after .content,
+.app.after .learn-main,
+.app.after .learn-foot {
+  width: 100%;
+  max-width: none;
+  margin-inline: 0;
+  padding-left: var(--page-pad);
+  padding-right: var(--page-pad);
+}
+
+.app.after .hero {
+  padding-left: var(--page-pad);
+  padding-right: var(--page-pad);
+}
+
+/* 单列页（商店/设置/统计等只有 col-a）：
+   生产 patterns.css 的横屏 `.content--split:not(.content--stats)` 两栏规则
+   会把这类页面也分成两列，内容只占左半边 → 右侧大片留白。
+   必须显式改回单列，并让内容列用满宽度。 */
+.app.after .content--split:not(:has(> .col-b)) {
+  display: flex;
+  flex-direction: column;
+  gap: var(--v5-gap);
+  /* 生产横屏规则带 align-items:start；改 flex 后它作用于交叉轴（宽度），
+     会让 col-a 收缩成 188px → 必须显式 stretch，否则右侧大片留白 */
+  align-items: stretch;
+}
+
+/* 商店：col-a 里是分组，自身保持单列通栏，多列交给 .packs */
+.app.after .content--split:not(:has(> .col-b)) > .col-a:has(> .pack-group) {
+  display: flex;
+  flex-direction: column;
+  gap: var(--v5-gap);
+  width: 100%;
+}
+
+/* 设置等卡片列表：卡片按 auto-fit 铺满，窄屏 1 列、宽屏 2 列 */
+.app.after .content--split:not(:has(> .col-b)) > .col-a:not(:has(> .pack-group)) {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+  gap: var(--v5-gap);
+  align-items: start;
+  width: 100%;
+}
+
+.app.after .content--split:not(:has(> .col-b)) > .col-a > * {
+  min-width: 0;
+}
+
+@container app (min-width: 700px) {
+  .app.after .content--split:has(> .col-b) {
+    display: grid;
+    grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+    gap: var(--v5-gap);
+    align-items: start;
+  }
+
+  .app.after .content--split > .col-a,
+  .app.after .content--split > .col-b {
+    display: flex;
+    flex-direction: column;
+    gap: var(--v5-gap);
+    min-width: 0;
+  }
+
+  .app.after .stats {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 150px), 1fr));
+  }
+
+  .app.after .content--home:not(.content--float) {
+    align-content: center;
+  }
+
+  .app.after .learn-col {
+    width: 100%;
+    max-width: 640px;
+    margin-inline: auto;
+  }
+}
+
+@container app (min-width: 900px) and (orientation: landscape) {
+  /* 外壳方向（.app 自身）不能被 @container app 命中——容器查询只作用于后代。
+     生产对应 `@media (min-width: 900px) and (orientation: landscape) { .app { flex-direction: row } }`；
+     预览里由 preview.css 按 data-device 驱动。 */
+
+  /* 首页三栏：主区跨两行，右栏依次排「词库入口」与「辅助栏」。
+     用比例列而非 minmax(300px,…)：容器只有 524px 时硬下限会被压缩成 174px。 */
+  .app.after .content--split:has(> .col-b--wide) {
+    grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
+    gap: 20px;
+    align-content: start;
+    align-items: start;
+  }
+
+  .app.after .content--split:has(> .col-b--wide) > .col-a {
+    grid-column: 1;
+    grid-row: 1 / span 2;
+  }
+
+  .app.after .content--split:has(> .col-b--wide) > .col-b {
+    grid-column: 2;
+    grid-row: 1;
+  }
+
+  .app.after .content--split:has(> .col-b--wide) > .col-b--wide {
+    grid-column: 2;
+    grid-row: 2;
+  }
+
+  .app.after .content--home {
+    align-content: start;
+    padding-top: 20px;
+  }
+
+  .app.after .content--float {
+    padding-top: 22px;
+  }
+
+  /* 横屏：商店等单列页的内容列用满宽度 */
+  .app.after .content--split:not(:has(> .col-b)) > .col-a {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 360px), 1fr));
+  }
+
+  /* 主卡横向化：插画在左，数字与 CTA 在右 */
+  .app.after .content--home .mod-main {
+    grid-template-columns: 96px minmax(0, 1fr);
+    grid-template-areas:
+      "art head"
+      "art figure"
+      "art meta"
+      "art bar"
+      "cta cta";
+    column-gap: 20px;
+    row-gap: 8px;
+  }
+
+  .app.after .content--home .mod-main__art {
+    width: 96px;
+    height: 96px;
+    border-radius: 18px;
+    align-self: center;
+  }
+
+  /* 背单词页主卡（card-banner 卡）横向化 */
+  .app.after .content--home .card--float {
+    display: grid;
+    grid-template-columns: 160px minmax(0, 1fr);
+    grid-template-areas:
+      "banner title"
+      "banner bar"
+      "banner meta"
+      "banner cta"
+      "foot foot";
+    column-gap: 20px;
+    row-gap: 8px;
+    align-items: center;
+  }
+
+  .app.after .content--home .card--float .card-banner {
+    grid-area: banner;
+    align-self: stretch;
+    height: auto;
+    min-height: 108px;
+  }
+
+  .app.after .content--home .card--float > .row--between {
+    grid-area: title;
+  }
+
+  .app.after .content--home .card--float > .progress {
+    grid-area: bar;
+  }
+
+  .app.after .content--home .card--float > .meta {
+    grid-area: meta;
+  }
+
+  .app.after .content--home .card--float > .btn {
+    grid-area: cta;
+  }
+
+  .app.after .content--home .card--float > .card__foot {
+    grid-area: foot;
+  }
+
+  /* 入口卡在横屏：右栏有 300px+，按内容宽度自适应（2 列），图标左置 */
+  .app.after .content--home .stats {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 140px), 1fr));
+    gap: 10px;
+  }
+
+  .app.after .card--tile {
+    display: grid;
+    grid-template-columns: 40px minmax(0, 1fr);
+    grid-template-areas:
+      "ill name"
+      "ill sub";
+    column-gap: 10px;
+    row-gap: 2px;
+    align-items: center;
+    min-height: 0;
+    padding: 10px 12px;
+    text-align: left;
+  }
+
+  .app.after .card--tile .ill {
+    grid-area: ill;
+    width: 40px;
+    height: 40px;
+  }
+
+  .app.after .card--tile .entry__name {
+    grid-area: name;
+    font-size: var(--fs-body);
+  }
+
+  .app.after .card--tile .entry__sub {
+    grid-area: sub;
+  }
+
+  .app.after .content--home .mods-locked {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  /* 学习页：本轮栏 + 题干横向 + 两列选项 */
+  .app.after .learn-main > .learn-wrap {
+    display: grid;
+    grid-template-columns: 176px minmax(0, 1fr);
+    gap: 20px;
+    align-items: start;
+  }
+
+  .app.after .learn-rail {
+    display: flex;
+    gap: 12px;
+  }
+
+  .app.after .learn-col {
+    max-width: none;
+    min-width: 0;
+  }
+
+  .app.after .card--stem {
+    padding: 24px;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 120px;
+    grid-template-areas:
+      "head art"
+      "stem art";
+    column-gap: 20px;
+    row-gap: 6px;
+    align-items: center;
+  }
+
+  .app.after .card--stem > .row--between {
+    grid-area: head;
+  }
+
+  .app.after .card--stem > .stem {
+    grid-area: stem;
+    text-align: left;
+  }
+
+  .app.after .card--stem > .ill--stem {
+    grid-area: art;
+    width: 120px;
+    height: 120px;
+  }
+
+  .app.after .opts {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .app.after .stem__word {
+    font-size: 48px;
+  }
+
+  .app.after .stem__word.is-long {
+    font-size: 40px;
+  }
+
+  .app.after .stats-trend {
+    height: 180px;
+  }
+}

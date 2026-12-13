@@ -73,6 +73,17 @@ const overallPct = computed(() => {
   return typeof ratio === 'number' ? Math.round(ratio * 100) : 0
 })
 
+/**
+ * D-168（2026-12-11）：竖屏右列空洞 288px。填充用真实的 Part 进度——主卡只有
+ * 整体进度一条，这里列出未完成的分段，是「接下来学哪段」的真实决策信息，
+ * 不与主卡重复数字（D-148），也不是编造的装饰内容。数据来自已加载的 packDetail。
+ */
+const partRows = computed(() => {
+  const parts = packDetail.value?.parts ?? []
+  const undone = parts.filter((p) => !p.done)
+  return (undone.length ? undone : parts).slice(0, 4)
+})
+
 const metaLine = computed(() => {
   const m = packMeta.value
   if (!m) return ''
@@ -124,8 +135,7 @@ function goLearning() {
           <UIcon name="i-ph-gear-six" />
         </button>
       </div>
-      <!-- D-111 / spec 14 §2.9：hero 用 148px 3D 插画，不把 3:2 场景 cover 成横条 -->
-      <img class="hero__art hero__art--float" src="/assets/generated/home@2x.webp" alt="" />
+      <!-- D-119：首页 hero 整图铺底（hero-home-m/t），不再叠加 .hero__art 单体插画 -->
     </div>
 
     <div class="content content--split content--home">
@@ -240,7 +250,7 @@ function goLearning() {
         <p class="section-title">词库</p>
         <div class="card list list--compact">
           <button class="list__item" type="button" @click="router.push({ name: 'packs' })">
-            <span class="tileicon tileicon--sky"><UIcon name="i-ph-package" /></span>
+            <span class="tileicon tileicon--sky"><UIcon name="i-ph-package-fill" /></span>
             <span class="grow">
               <span class="entry__name">词库商店</span>
               <span class="entry__sub">换一个词库学</span>
@@ -248,7 +258,7 @@ function goLearning() {
             <UIcon name="i-ph-caret-right" />
           </button>
           <button class="list__item" type="button" @click="router.push({ name: 'vocab' })">
-            <span class="tileicon tileicon--violet"><UIcon name="i-ph-book-open" /></span>
+            <span class="tileicon tileicon--violet"><UIcon name="i-ph-book-open-fill" /></span>
             <span class="grow">
               <span class="entry__name">词汇表</span>
               <span class="entry__sub">{{ metaLine || '查看已学单词' }}</span>
@@ -256,7 +266,7 @@ function goLearning() {
             <UIcon name="i-ph-caret-right" />
           </button>
           <button class="list__item" type="button" @click="router.push({ name: 'wrongbook' })">
-            <span class="tileicon tileicon--amber"><UIcon name="i-ph-warning-circle" /></span>
+            <span class="tileicon tileicon--amber"><UIcon name="i-ph-warning-circle-fill" /></span>
             <span class="grow">
               <span class="entry__name">错题本</span>
               <span class="entry__sub">把错的捡回来</span>
@@ -280,7 +290,50 @@ function goLearning() {
             <UIcon v-for="n in 3" :key="n" name="i-ph-star-fill" />
           </span>
         </section>
+
+        <!-- D-168：竖屏右列空洞 288px，用真实 Part 进度填充（主卡只有整体进度）。
+             横屏该列变窄，此卡同样成立，不需另写断点。 -->
+        <section v-if="partRows.length" class="card list list--compact">
+          <p class="section-title">Part 进度</p>
+          <button
+            v-for="p in partRows"
+            :key="p.partId"
+            class="list__item"
+            type="button"
+            :aria-label="`${p.name}，已学 ${p.seen} / ${p.total} 词`"
+            @click="current && router.push({ name: 'parts', params: { packId: current.packId } })"
+          >
+            <span class="tileicon tileicon--mint"><UIcon name="i-ph-book-open-fill" /></span>
+            <span class="grow">
+              <span class="entry__name">{{ p.name }}</span>
+              <span class="entry__sub">{{ p.seen }}/{{ p.total }} 词</span>
+            </span>
+            <span class="chip chip--outline">{{ Math.round(p.ratio * 100) }}%</span>
+          </button>
+        </section>
       </div>
+
+      <aside class="col-b--detail" aria-label="横屏学习概览">
+        <section class="card card--tint">
+          <p class="section-title">本轮概览</p>
+          <p class="card__title">{{ current?.meta.name || '尚未选择词库' }}</p>
+          <p class="meta">{{ metaLine || '选一个词库后开始学习' }}</p>
+          <div class="progress">
+            <div class="progress__fill" :style="{ '--p': overallPct + '%' }" />
+          </div>
+          <p class="meta">整体进度 {{ overallPct }}%</p>
+        </section>
+
+        <section class="card">
+          <p class="section-title">今日安排</p>
+          <p class="meta">
+            新词剩余 {{ typeof remaining === 'number' ? Math.max(0, remaining) : '—' }}
+          </p>
+          <p class="meta">
+            复习到期 {{ reviewDue === null ? '—' : reviewDue }}
+          </p>
+        </section>
+      </aside>
     </div>
   </section>
 </template>

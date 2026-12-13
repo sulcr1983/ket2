@@ -6,8 +6,8 @@
  * pet__img--lg / stars / chip / progress / row--between），页面无 scoped 样式。
  *
  * 硬规则：不播放动画、不自动跳转、关闭后不提供重看入口（离开即清空单例）。
- * hero 背景图：原型 `.hero--reward` 指向 assets/gen/reward.png，生产无此素材，
- * 故用纯色 `.hero`（深墨玉渐变），不引用不存在的图。
+ * hero 背景图：`.hero--reward` 用 `assets/generated/reward@2x.webp` 整图铺底
+ * + 顶部压暗渐变（D-122 决策 1）；素材早已存在，此前「生产无此素材」的注释已过时。
  */
 import { computed, onBeforeUnmount, ref } from 'vue'
 import { useRouter } from 'vue-router'
@@ -105,7 +105,7 @@ function backToPack(): void {
       </div>
     </div>
 
-    <div class="content content--float content--split">
+    <div class="content content--float content--split content--vcenter">
       <div v-if="!reward" class="col-a">
         <section class="card card--center">
           <h2 class="card__title">没有可以领取的奖励</h2>

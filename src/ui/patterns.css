@@ -21,16 +21,31 @@
   gap: var(--space-3);
 }
 
-/* 学习列（四关）：有空间时整体居中；内容超高时顶部对齐并可滚动。
-   之前用 justify-content:center，超高卡片上下同时溢出，手机端主词被裁到视口外且无法滚回（FE-001）。 */
-.learn-col {
-  justify-content: flex-start;
-}
-.learn-col > :first-child {
+/* 拼写页作答区贴底（2026-12-11，D-165）。
+   实测 375×812：卡片 406px、可用区 626px，作答区停在 y≈486（屏幕中部），拇指够不到。
+   参考 Duolingo / Quizlet：题干在上、输入区贴近底部拇指区。
+
+   做法：**卡片按内容高度整体贴底**（margin-top:auto），而不是把卡片撑满
+   再把作答区推到底——后者实测在卡片中间留下 276px 死白，比原来的居中更难看。
+   贴底后卡片是一块完整的「作答卡」，留白落在页面背景上，视觉成立。 */
+.learn-col > .card--stem:has(.spell-input) {
   margin-top: auto;
 }
-.learn-col > :last-child {
-  margin-bottom: auto;
+
+.spell-input {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+/* 学习列（四关）：顶部对齐，内容超高时可滚动。
+   之前用 justify-content:center，超高卡片上下同时溢出，手机端主词被裁到视口外且无法滚回（FE-001）。
+   2026-12-11（D-165）：删除 `> :first-child { margin-top: auto }` 与
+   `> :last-child { margin-bottom: auto }`——这两条等价于垂直居中，
+   实测让拼写页卡片顶部空出 110px、输入区悬在屏幕中部（拇指够不到）。
+   与 D-159「内容一律贴顶」一致：学习页也从顶部开始排。 */
+.learn-col {
+  justify-content: flex-start;
 }
 
 .learn-main > .learn-wrap {
@@ -45,29 +60,20 @@
   min-height: 0;
 }
 
-/* 2) 短内容页：整体垂直居中 */
-.content--center {
-  justify-content: center;
-}
+/* 2) 短内容页：2026-12-11 移除垂直居中
+   原为 `justify-content: center`，会覆盖 components.css 里刚改的贴顶规则
+   （同特异性、patterns.css 后加载），导致 Parts 页首块距顶仍有 288/394px。
+   贴顶口径统一在 components.css 的 .content--center 里声明。 */
 
-/* 3) 首页 / 四模块态 / 背单词：压缩到一屏 */
-.content--home {
-  gap: var(--space-2);
-}
+/* 3) 首页 / 四模块态 / 背单词：压缩到一屏
+   D-117 归并：gap 已由下方「二次压缩」段统一声明，此处删除被覆盖的死声明，视觉零变化。 */
 
 .content--home .hero__headline {
   font-size: var(--fs-h2);
 }
 
-.hero--home,
-.hero--words {
-  min-height: 120px;
-  padding-bottom: var(--space-3);
-}
-
 .content--home .mod-main {
   padding: var(--space-3);
-  gap: var(--space-2);
 }
 
 .content--home .mod-main__art {
@@ -75,14 +81,10 @@
   height: var(--ill-card);
 }
 
-.content--home .mod-main__name {
-  font-size: var(--fs-strong);
-}
-
-.content--home .mod--locked {
-  padding: var(--space-2);
-  gap: 2px;
-}
+/* D-149：此处原有一条 `.content--home .mod-main__name { font-size: var(--fs-body) }`，
+   以更高特异度把 components.css 的 `--fs-h2`(20px) 覆盖成 16px —— 首页主行动卡
+   （全 app 最重要的卡）的标题因此与正文同级，全页最大字号只有 16px，没有视觉锚点。
+   删除后基础 h2 生效，与 .card__title 的标题语义（spec14 §3.3）重新一致。 */
 
 .content--home .mod--locked img {
   width: var(--ill-lock);
@@ -93,37 +95,12 @@
   font-size: var(--fs-meta);
 }
 
-.content--home .list--compact .list__item {
-  min-height: 46px;
-  padding: var(--space-1) 0;
-}
-
-.content--home .tileicon {
-  width: 36px;
-  height: 36px;
-}
-
-.content--home .pet-card {
-  padding: var(--space-2) var(--space-3);
-}
+/* D-128 决策 5：.tileicon 尺寸一律 44×44（原型与 spec 14 §2.11 均为 44），
+   原此处 `.content--home .tileicon { width:36px; height:36px }` 属自造覆盖，已删除。 */
 
 .content--home .pet-card .pet__img {
   width: var(--ill-card);
   height: var(--ill-card);
-}
-
-.content--home .section-title {
-  margin: 0 2px;
-}
-
-/* 4) 统计：数字卡放大，留位卡撑满 */
-.content--stats .stats .card {
-  padding: var(--space-6) var(--space-5);
-}
-
-.content--stats .card--tint {
-  flex: 1;
-  min-height: 140px;
 }
 
 /* 5) 滚动页：底部留白，避免被底栏压住 */
@@ -131,16 +108,15 @@
   padding-bottom: var(--space-6);
 }
 
-/* ============ 二次压缩：首页 / 四模块态 / 背单词 必须一屏 ============ */
-.hero--home,
+/* ============ 二次压缩：首页 / 四模块态 / 背单词 必须一屏 ============
+   D-119：.hero--home 整图高度已拆出单独声明（见下方「首页 hero 整图高度」），
+   不再参与 96px 压缩；此处仅保留 .hero--words。 */
 .hero--words {
   min-height: 96px;
-  padding-bottom: var(--space-2);
 }
 
 .content--home {
   gap: var(--space-2);
-  padding-bottom: var(--space-3);
 }
 
 .content--home .mod-main {
@@ -152,10 +128,6 @@
   height: var(--ill-card);
 }
 
-.content--home .mod-main__head {
-  gap: var(--space-3);
-}
-
 .content--home .mod-main__stats {
   gap: var(--space-3);
 }
@@ -163,18 +135,6 @@
 .content--home .mod--locked img {
   width: var(--ill-lock);
   height: var(--ill-lock);
-}
-
-.content--home .mod--locked {
-  padding: 6px 4px;
-}
-
-.content--home .list--compact .list__item {
-  min-height: 44px;
-}
-
-.content--home .pet-card {
-  padding: var(--space-2);
 }
 
 .content--home .pet-card .pet__img {
@@ -196,9 +156,8 @@
   height: 56px;
 }
 
-.content--home .mod-card__name {
-  font-size: var(--fs-body);
-}
+/* D-149：原 `.content--home .mod-card__name { font-size: var(--fs-body) }` 与
+   components.css 的基础值相同，属冗余覆盖，删除（D-142 只减不增）。 */
 
 .content--home .mod-card__meta {
   font-size: var(--fs-meta);
@@ -214,20 +173,11 @@
   flex: 1;
 }
 
-.content--stats .stats {
-  flex: 1;
-}
-
 .content--stats .stats .card {
   display: flex;
   flex-direction: column;
   justify-content: center;
   padding: var(--space-6);
-}
-
-.content--stats .card--tint {
-  flex: 1;
-  min-height: 120px;
 }
 
 /* ============ 三次压缩：按实测量削减 111px ============ */
@@ -238,10 +188,6 @@
 .content--home .mod-main__art {
   width: var(--ill-card);
   height: var(--ill-card);
-}
-
-.content--home .mod-main .progress {
-  display: none;
 }
 
 .content--home .mod-main__meta {
@@ -274,7 +220,6 @@
 }
 
 .content--home .list--compact .list__item {
-  min-height: 40px;
   padding: 0;
 }
 
@@ -292,7 +237,8 @@
 }
 
 .content--home .section-title {
-  font-size: var(--fs-meta);
+  /* D-149：font-size 原为 --fs-meta，与 components.css 基础值相同，属冗余覆盖，已删。
+     保留 margin: 0（基础为 4px 2px 0，此处需要贴边）。 */
   margin: 0;
 }
 
@@ -319,18 +265,11 @@
   min-height: 0;
 }
 
-.content--stats .stats {
-  flex: 1 1 auto;
-}
-
 .content--stats .stats .card {
-  flex: 1 1 auto;
   justify-content: center;
-  min-height: 140px;
 }
 
 .content--stats .card--tint {
-  flex: 1 1 auto;
   min-height: 140px;
 }
 
@@ -346,7 +285,6 @@
 }
 .content--home .mod-main {
   flex: 1 1 auto;
-  justify-content: space-between;
 }
 .content--home .mods-grid {
   flex: 1 1 auto;
@@ -374,14 +312,11 @@
   padding: var(--space-2) var(--space-4);
 }
 .vlist-grid .vlist__head {
-  display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: var(--space-2);
   min-width: 0;
 }
 .vlist-grid .vlist__row b {
-  font-size: var(--fs-body);
   overflow-wrap: normal;
   word-break: normal;
   white-space: nowrap;
@@ -403,13 +338,25 @@
   min-height: 46px;
 }
 
-/* 10) 首页 hero：渐变底由 components.css 统一提供（D-111），这里不再铺整图。
-   规范 §2.9 禁止把 3:2 场景图 cover 成 96–150px 条。 */
-@container app (min-width: 700px) {
+/* 10) 平板竖屏：首页内容区垂直居中。
+   D-119：首页 hero 改为整图铺底，背景声明在 components.css「首页 hero：整图铺底」，
+   高度声明在本文「首页 hero 整图高度」；此处不再涉及 hero 背景。 */
+@container app (min-width: 768px) {
   .content--home {
     align-items: stretch;
-    /* 平板竖屏内容少，剩余空间上下均分，避免中间/底部大片空白 */
-    justify-content: center;
+    /* 平板竖屏内容少，剩余空间上下均分，避免中间/底部大片空白。
+       D-130：必须排除上浮页——.content--float 靠负 margin 压在 hero 上，
+       垂直居中会在内容溢出时向上溢出，顶部被 overflow-y:auto 永久裁掉
+       （实测 768 档首卡顶边超出滚动容器 28px）。safe center 再兜一层：
+       溢出时自动退化为 start。 */
+  }
+  .content--home:not(.content--float) {
+    /* 2026-12-11 修复：原为 justify-content/align-content: safe center（垂直居中），
+       目的是「平板竖屏内容少时上下均分留白」。但用户明确反馈「打开页面内容出现在
+       中间、不是在最上面」——实测 768 档首卡上留白 185px，读起来像页面没加载完。
+       内容一律贴顶：留白交给卡片自身间距，不用容器居中。 */
+    justify-content: flex-start;
+    align-content: start;
   }
   .content--home .mods-grid {
     grid-auto-rows: 1fr;
@@ -433,15 +380,16 @@
 /* 11b) 横屏两栏：卡片按内容高度，不被等高拉伸（S5）
    原来 align-items: stretch 让矮内容卡片被拉到与对面栏同高，
    实测主卡 449px 内容仅 170px、宠物卡 332px 内容仅 66px，底部大片空。 */
-@container app (min-width: 900px) and (orientation: landscape) {
-  .content--home {
-    justify-content: center;
+@container app (min-width: 1024px) and (orientation: landscape) {
+  /* 2026-12-11 修复：横屏首页原先也做垂直居中（safe center），
+     与竖屏同一个问题——内容不贴顶。统一改为贴顶，留白交给卡片间距。 */
+  .content--home:not(.content--float) {
+    justify-content: flex-start;
   }
 
-  /* D-113：grid 行高按内容，整行垂直居中，避免内容只占上半屏 */
-  .content--split.content--home {
+  .content--split.content--home:not(.content--float) {
     align-items: start;
-    align-content: center;
+    align-content: start;
     grid-template-rows: auto;
   }
 
@@ -462,10 +410,6 @@
   flex: 1 1 auto;
 }
 
-/* 13) 审计修复二：词汇表词条独占一行，状态挪到释义行 */
-.vlist-grid .vlist__head {
-  display: none;
-}
 .vlist-grid .vlist__row b {
   white-space: nowrap;
   overflow: hidden;
@@ -473,7 +417,6 @@
 }
 .vlist-grid .vlist__meta {
   display: flex;
-  align-items: center;
   justify-content: space-between;
   gap: var(--space-2);
   min-width: 0;
@@ -497,8 +440,13 @@
   flex: 0 0 auto;
   min-height: 132px;
 }
+/* 2026-12-11 修复：原为 `flex: 1 1 auto`，让 .card--tint（如 .stats-mastery）在
+   .content 这个 flex column 里被压缩到 min-height 140px，而它内部实际需要 242px
+   （head 50 + meters 136 + meta 40 + gaps）；容器 overflow: visible，于是内容
+   直接溢出压到上方的热力图卡上——用户截图里「词汇掌握 0%」压在热力图即此故。
+   改为 0 0 auto：按内容高度、不伸不缩。短内容页的居中由 .stats-future 吸收剩余高度保证。 */
 .content--stats .card--tint {
-  flex: 1 1 auto;
+  flex: 0 0 auto;
 }
 
 /* 17) 首页主卡：拉伸后在卡内垂直居中，避免元素被拉开成散点 */
@@ -511,7 +459,7 @@
 .content--home .mods-grid {
   grid-auto-rows: auto;
 }
-@container app (max-width: 699px) {
+@container app (max-width: 767px) {
   .content--home .mod-card {
     padding: var(--space-3);
     gap: 6px;
@@ -520,12 +468,12 @@
     height: 84px;
   }
 }
-@container app (min-width: 700px) {
+@container app (min-width: 768px) {
   .content--home .mod-card {
     min-height: 140px;
   }
 }
-@container app (min-width: 900px) and (orientation: landscape) {
+@container app (min-width: 1024px) and (orientation: landscape) {
   .content--home .mods-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
@@ -551,10 +499,12 @@
 .parts-grid > .card {
   width: 100%;
 }
-@container app (min-width: 700px) {
+@container app (min-width: 768px) {
   .parts-grid {
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    /* spec 14 §3.6.4：列数由容器宽度算出，不写死。
+       768 内容宽约 728 → floor(728/260)=2 列；1024 横屏约 896 → floor(896/260)=3 列。 */
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
     gap: var(--space-3);
   }
   .parts-grid > .card {
@@ -573,14 +523,14 @@
   flex: 1 1 auto;
   min-height: 0;
 }
-@container app (min-width: 900px) and (orientation: landscape) {
+@container app (min-width: 1024px) and (orientation: landscape) {
   .learn-main > .learn-wrap {
     display: grid;
   }
 }
 
 /* 22) 四模块态：卡片内容垂直居中，等高的空壳卡片不再头重脚轻 */
-@container app (max-width: 699px) {
+@container app (max-width: 767px) {
   .content--home .mod-card {
     justify-content: center;
   }
@@ -598,12 +548,12 @@
   flex-direction: column;
   justify-content: center;
 }
-@container app (max-width: 699px) {
+@container app (max-width: 767px) {
   .content--stats > .col-b {
     flex: 0 0 auto;
   }
 }
-@container app (min-width: 900px) and (orientation: landscape) {
+@container app (min-width: 1024px) and (orientation: landscape) {
   .content--stats > .col-b {
     flex: 1 1 auto;
   }
@@ -621,7 +571,7 @@
   min-width: 0;
 }
 .vlist-grid .vlist__row b {
-  font-size: var(--fs-h3);
+  font-size: var(--fs-body);
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -629,7 +579,6 @@
 }
 .vlist-grid .vlist__row .chip {
   font-size: var(--fs-meta);
-  padding: 2px var(--space-1);
   flex: 0 0 auto;
 }
 .vlist-grid .vlist__row .list__sub {
@@ -637,21 +586,27 @@
   line-height: 1.35;
 }
 
-/* 26) 短信息页：内容垂直居中，避免大片底部留白
-   用 margin-block:auto 而不是 justify-content:center：后者在内容超出视口时
-   （如错题本有数据后首块高于可视区）会把首块顶到吸顶栏下方裁掉，且无法滚回顶部。
-   P0-2 修复。 */
+/* 26) 短信息页：2026-12-11 改为贴顶
+   原为 `> :first-child { margin-block-start: auto }` + `> :last-child { margin-block-end: auto }`，
+   即垂直居中。实测 Result 页首块距顶 334px、Reward 367px，用户明确反馈
+   「内容出现在中间，不是在最上面」。改为贴顶：留白交给卡片自身间距。
+   保留水平居中（.content--center 的 align-items）不受影响。 */
 .content--vcenter > :first-child {
-  margin-block-start: auto;
+  margin-block-start: 0;
 }
 
 .content--vcenter > :last-child {
-  margin-block-end: auto;
+  margin-block-end: 0;
 }
 
 /* 27) 统计：数字卡保持适中高度，扩展位卡片承担剩余空间 */
 .content--stats .stats {
   flex: 0 0 auto;
+  /* spec 14 §3.6.4：KPI 卡最小行宽 150px，列数由容器算出。
+     375 内容宽 335→2 列；768 内容宽 728→4 列；1024 横屏 936→4 列。
+     不用 auto-fit 150px 直接改 .stats：WordsPage 也用 .stats 放 2 张入口 tile，
+     其容器 col-b 在 768 只有 293px 宽，会被挤成单列。 */
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 150px), 1fr));
 }
 .stats-future {
   display: flex;
@@ -668,10 +623,33 @@
   border-radius: var(--radius-row);
 }
 
-/* 28) 手机首页：hero 回补高度，保留主视觉氛围（内容区仍一屏放完） */
-@container app (max-width: 699px) {
+/* ---------- 首页 hero 整图高度（D-119，对齐原型 v3） ----------
+   素材为专门按横幅比例裁切的两档，不属 spec 14 §2.9 禁止的「压成 96–150px 窄条」；
+   但高度必须手机 ≥196px、平板 ≥260px，不得回落到 96–150px 区间。
+   整图背景声明在 components.css；此处只管高度与内边距，避免跨层属性覆盖。 */
+.hero--home {
+  min-height: 196px;
+  padding-bottom: var(--space-6);
+}
+
+@container app (min-width: 768px) {
   .hero--home {
-    min-height: 128px;
+    min-height: 260px;
+  }
+}
+
+/* D-168：其余四个整图 hero 在平板竖屏同样加高。
+   D-119 只提升了 .hero--home，导致 words/stats/settings/store 在 768 仍是 96px 窄条，
+   竖屏多出的高度无处承接——实测 words 最大空白带 216px、me 180px，
+   而两列内容分别止于 744/480 与 780/540，属「放大版移动端」而非三端设计。
+   素材本身是按横幅比例裁切的整图（components.css 五个 hero 变体），加高不失真；
+   横屏高度只有 768px，故只在竖屏区间提升，横屏维持原高度。 */
+@container app (min-width: 768px) and (max-width: 1023px) {
+  .hero--words,
+  .hero--stats,
+  .hero--settings,
+  .hero--store {
+    min-height: 240px;
   }
 }
 
@@ -720,7 +698,7 @@
   color: var(--color-text-subtle);
 }
 
-@container app (min-width: 700px) {
+@container app (min-width: 768px) {
   .packs--master {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -739,40 +717,13 @@
   padding: 1px var(--space-1);
 }
 
-/* 32) 词汇表：状态徽章右上角浮动，词与释义各占整行宽度 */
-.vlist-grid .vlist__row {
-  position: relative;
-}
-.vlist-grid .vlist__row b {
-  padding-right: 56px;
-}
-.vlist-grid .vlist__row .chip {
-  position: absolute;
-  top: 8px;
-  right: var(--space-4);
-}
+/* 33) 横屏统计：历史遗留规则已删除（D-146）
+   原规则选择器 .content--split.content--stats 从未命中（StatsPage 的 content 类名
+   是 `content content--float content--stats`，且页面无 col-a/col-b）。
+   试图改为 .content--stats 也会被后段通用规则 `.content { max-width: var(--content-max-wide) }`
+   以同特异性覆盖，且 760px 与 D-117 的横屏 980px 内容宽相冲突。
+   横屏留白问题的真正解法是让 KPI 网格按容器自适应列数，见下方 .stats。 */
 
-/* 33) 横屏统计：不做列表/详情分栏，改为居中单列，右侧不再悬空 */
-@container app (min-width: 900px) and (orientation: landscape) {
-  .content--split.content--stats {
-    display: flex;
-    flex-direction: column;
-    max-width: 760px;
-    margin-inline: auto;
-  }
-  .content--split.content--stats > .col-a,
-  .content--split.content--stats > .col-b {
-    flex: 0 0 auto;
-  }
-  .content--split.content--stats .stats-future {
-    flex: 1 1 auto;
-  }
-}
-
-/* 34) 词汇表最终版：词独占一行；释义行右侧放状态，长词不截断 */
-.vlist-grid .vlist__row {
-  position: static;
-}
 .vlist-grid .vlist__row b {
   padding-right: 0;
   white-space: nowrap;
@@ -796,21 +747,21 @@
 }
 
 /* 35) 横屏统计单列：撑满 760 上限再居中（auto margin 会阻止拉伸） */
-@container app (min-width: 900px) and (orientation: landscape) {
+@container app (min-width: 1024px) and (orientation: landscape) {
   .content--split.content--stats {
     width: 100%;
   }
 }
 
 /* 36) 横屏统计单列：子块横向拉满 */
-@container app (min-width: 900px) and (orientation: landscape) {
+@container app (min-width: 1024px) and (orientation: landscape) {
   .content--split.content--stats {
     align-items: stretch;
   }
 }
 
 /* 37) 横屏侧栏宽度对齐 spec 14 §5 的 88px */
-@container app (min-width: 900px) and (orientation: landscape) {
+@container app (min-width: 1024px) and (orientation: landscape) {
   .rail {
     width: 88px;
     flex: 0 0 88px;
@@ -820,9 +771,11 @@
   }
 }
 
-/* 38) 横屏学习页：左侧本轮信息栏 + 右侧题干与选项（spec 14 §6）
-   原型 learn-rail 只写了默认隐藏，未写横屏显示；这里按规范补齐。 */
-@container app (min-width: 900px) and (orientation: landscape) {
+/* 38) 学习页：竖屏起两栏（spec 14 §2.6.1 三端铁律）
+   原型 learn-rail 只写了默认隐藏，未写竖屏显示，导致 768 与 375 结构完全相同、
+   只是选项被放大到 347px——正是铁律判定为「未实现」的平铺。
+   竖屏与横屏都必须出现移动端没有的「本轮信息侧栏」。 */
+@container app (min-width: 768px) {
   .learn-main > .learn-wrap {
     display: grid;
     grid-template-columns: 168px minmax(0, 1fr);
@@ -837,13 +790,159 @@
   }
 }
 
-/* 39) 横屏分栏页（首页 / 内容包详情等）：主区两栏（spec 14 §6）
-   原型 content--split 只写了 col-b 的 padding，未定义两栏；这里按规范补齐。
-   统计页有自己的单列规则（.content--split.content--stats），排除。 */
-@container app (min-width: 900px) and (orientation: landscape) {
-  .content--split:not(.content--stats) {
+/* 39) 分栏页（首页 / 背单词 / 我的 / 内容包详情）：主区 + 侧栏
+   spec 14 §2.6.1 铁律：竖屏与横屏都必须有移动端没有的两栏结构。
+   必须加 :has(> .col-b) 守卫——商店页只有 col-a，否则会被压成左半屏。 */
+/* D-168：隐藏的 `.col-b--detail` 只在横屏显示，竖屏不得参与两栏判断。
+   原规则 `:has(> .col-b)` 会把只有横向辅助栏的页面也算成两栏，
+   导致词库页左半宽列表 + 右半屏空白（实测右侧空白 337px）。 */
+@container app (min-width: 768px) and (max-width: 1023px) {
+  .content--split:not(.content--stats):has(> .col-b:not(.col-b--detail)) {
+    display: grid;
+    grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+    grid-template-rows: minmax(0, 1fr);
+    align-content: stretch;
+    gap: var(--space-4);
+    align-items: stretch;
+  }
+
+  /* D-168：词库商店竖屏不得退回手机单列。
+     该页只有横屏才出现的 .col-b--detail，上面的两栏规则（要求真实 col-b）不匹配它，
+     实测 768 与 375 同为 flex 单列——83 个包要翻 8 屏，属「放大版移动端」。
+     这里按 .pack-group 识别商店页：整页转 grid、col-a 跨行、每个分组的卡片排两列。 */
+  .content--split:not(.content--stats):has(.pack-group) {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: minmax(0, 1fr);
+    gap: var(--space-4);
+    align-content: stretch;
+    align-items: stretch;
+  }
+
+  .content--split:has(.pack-group) > .col-a {
+    grid-column: 1 / -1;
+    height: auto;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+  }
+
+  .content--split:has(.pack-group) .packs {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-2);
+  }
+
+  /**
+   * D-168 修订（用户复核截图后）：竖屏不得靠「拉长卡片」填白。
+   *
+   * 上一版给首卡加 `flex: 1 0 auto`、给栏加 `height: 100%`，实测 home 主卡被撑到
+   * 460px 而内容只有 230px——空白没消失，只是从卡片外挪进卡片内；而按「可见块并集
+   * 底部」算留白的度量把拉长的卡片外框当内容，于是量出 8px 却画面不合格。
+   * 现在改为：栏按内容自然高度排列，剩余空间交给**真实信息**填充。
+   */
+  .content--split:not(.content--stats) > .col-a,
+  .content--split:not(.content--stats) > .col-b:not(.col-b--detail),
+  .content--stats > .stats-main,
+  .content--stats > .stats-side {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+    align-content: start;
+  }
+
+  /* 竖屏不显示横屏专用辅助栏（D-167 语义），也不靠复制主卡数字填白（D-148）。
+     右列空白由「不重复的真实信息卡」填充（Part 进度 / 更新摘要）。 */
+
+  /* D-168：词汇表左筛选栏在竖屏空洞 606px（右列是 5000px 长列表）。
+     这是正常 master-detail，不该塞内容凑绿；但必须 sticky——否则列表一滚，
+     搜索和字母索引就离开视野，等于没有筛选。 */
+  .content--split > .col-a:has(> .alpha-bar) {
+    position: sticky;
+    top: 0;
+    align-self: start;
+  }
+
+  /* 首页：锁定模块竖屏改横向行（插画 + 名称 + 状态），三行自然吃掉左列高度 */
+  .content--home .mods-locked {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+  }
+
+  .content--home .mods-locked .mod--locked {
+    flex-direction: row;
+    align-items: center;
+    gap: var(--space-3);
+    min-height: 76px;
+    padding: var(--space-3);
+    text-align: left;
+  }
+
+  .content--home .mods-locked .mod--locked img {
+    width: var(--ill-card);
+    height: var(--ill-card);
+  }
+
+  .content--home .mods-locked .mod-lock {
+    margin-inline-start: auto;
+  }
+
+  .content--home .mod-main {
+    min-height: 260px;
+  }
+
+  .content--home .list--compact .list__item {
+    min-height: 60px;
+  }
+
+  .content--home .pet-card {
+    min-height: 150px;
+  }
+
+  .content--home .pet-card .pet__img {
+    width: var(--ill-entry-w);
+    height: var(--ill-entry-w);
+  }
+
+  /* 背单词：入口 tile 用更大插画与更高卡片承载信息，不靠拉伸 */
+  .content--home .stats .card--tile {
+    min-height: 150px;
+  }
+
+  .content--stats > .stats-control {
+    grid-column: 1 / -1;
+  }
+
+  .content--stats .stats-insights {
+    flex: 1 0 auto;
+  }
+
+  .content--stats .stats-trend {
+    min-height: 220px;
+  }
+
+  .content--stats .stats-heat {
+    min-height: 220px;
+  }
+
+  .content--stats .stats-mastery {
+    min-height: 260px;
+  }
+}
+
+@container app (min-width: 1024px) and (orientation: landscape) {
+  .content--split:not(.content--stats):has(> .col-b):not(:has(> .col-b--detail)) {
     display: grid;
     grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+    gap: var(--space-4);
+    align-items: start;
+  }
+
+  /* D-167：横屏不是「竖屏两栏变宽」，而是主区 + 侧栏 + 右侧辅助区三分区 */
+  .content--split:not(.content--stats):has(> .col-b):has(> .col-b--detail) {
+    display: grid;
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.85fr) minmax(220px, 0.7fr);
     gap: var(--space-4);
     align-items: start;
   }
@@ -853,6 +952,115 @@
     display: flex;
     flex-direction: column;
     gap: var(--space-3);
+    position: sticky;
+    top: 0;
+  }
+}
+
+/* D-167：学习页横屏三分区——本轮栏 + 作答区 + 操作辅助栏。
+   竖屏仍是两栏；横屏不是把 168px 拉宽，而是多一个页面内辅助区。 */
+@container app (min-width: 1024px) and (orientation: landscape) {
+  .learn-main > .learn-wrap:has(> .col-b--detail) {
+    grid-template-columns: 160px minmax(0, 1fr) minmax(200px, 240px);
+  }
+
+  .learn-main .col-b--detail {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+    position: sticky;
+    top: 0;
+  }
+}
+
+/* D-167：统计页三端骨架。
+   手机：所有块顺序排列；竖屏：控制跨行 + 主/辅两栏；横屏：控制 / 主 / 辅三栏。 */
+.stats-kpis {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 150px), 1fr));
+}
+
+.stats-main,
+.stats-side {
+  display: contents;
+}
+
+@container app (min-width: 768px) and (max-width: 1023px) {
+  .content--stats {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(220px, 0.6fr);
+    gap: var(--space-4);
+    align-items: start;
+  }
+
+  .content--stats > .stats-control {
+    grid-column: 1 / -1;
+  }
+
+  .stats-main {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+    grid-column: 1;
+  }
+
+  .stats-side {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+    grid-column: 2;
+  }
+}
+
+@container app (min-width: 1024px) and (orientation: landscape) {
+  .content--stats {
+    display: grid;
+    grid-template-columns: minmax(190px, 220px) minmax(0, 1fr) minmax(220px, 260px);
+    gap: var(--space-4);
+    align-items: start;
+  }
+
+  .content--stats > .stats-control {
+    grid-column: 1;
+    grid-row: 1 / span 2;
+  }
+
+  .stats-main {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+    grid-column: 2;
+  }
+
+  .stats-side {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+    grid-column: 3;
+  }
+
+  .stats-side .stats-mastery {
+    order: -1;
+  }
+}
+
+/* D-167：词汇表横屏右侧详情辅助区。
+   手机/竖屏保持单列；横屏让列表区与筛选概览并排，不靠单纯加宽。 */
+@container app (min-width: 1024px) and (orientation: landscape) {
+  .content:has(> .col-b--detail) > :not(.col-b--detail) {
+    grid-column: 1;
+  }
+
+  .content:has(> .col-b--detail) {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(220px, 260px);
+    grid-auto-rows: min-content;
+    align-items: start;
+    gap: var(--space-3) var(--space-4);
+  }
+
+  .content > .col-b--detail {
+    grid-column: 2;
+    grid-row: 1 / span 6;
     position: sticky;
     top: 0;
   }
@@ -891,7 +1099,7 @@
 }
 
 /* ---------- 内容列宽度（D-117）：平板竖屏 760，横屏/桌面 980 ---------- */
-@container app (min-width: 700px) {
+@container app (min-width: 768px) {
   .content,
   .learn-main,
   .learn-foot {
@@ -908,7 +1116,7 @@
   }
 }
 
-@container app (min-width: 900px) and (orientation: landscape) {
+@container app (min-width: 1024px) and (orientation: landscape) {
   .content,
   .learn-main,
   .learn-foot {

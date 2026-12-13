@@ -1,0 +1,409 @@
+/* ============================================================
+   样张外壳 v2（design/preview/2026-12-10/preview.css）
+   只服务审阅页：三态画框、工具栏、标签、hero 相对路径、图标。
+   不迁移到生产；生产差异只在 after.css。
+   ============================================================ */
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  --pv-w: 375px;
+  --pv-h: 812px;
+  --pv-scale: 1;
+  background: #121512;
+  color: #ece7dc;
+  padding-bottom: 80px;
+}
+
+body[data-device='tablet'] {
+  --pv-w: 768px;
+  --pv-h: 1024px;
+  --pv-scale: 0.72;
+}
+
+body[data-device='landscape'] {
+  --pv-w: 1024px;
+  --pv-h: 768px;
+  --pv-scale: 0.56;
+}
+
+/* ---------- 顶部工具栏 ---------- */
+.pv-bar {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  padding: 12px 22px;
+  background: rgba(14, 18, 15, 0.94);
+  border-bottom: 1px solid rgba(215, 234, 217, 0.14);
+  backdrop-filter: blur(12px);
+}
+
+.pv-bar__title {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.pv-bar__title b {
+  font-size: 15px;
+  letter-spacing: 0.01em;
+}
+
+.pv-bar__title span {
+  font-size: 12px;
+  color: rgba(236, 231, 220, 0.52);
+}
+
+.pv-bar__actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.pv-btn {
+  min-height: 34px;
+  padding: 0 12px;
+  border: 1px solid rgba(215, 234, 217, 0.2);
+  border-radius: 999px;
+  background: transparent;
+  color: rgba(236, 231, 220, 0.72);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.pv-btn:hover {
+  border-color: rgba(215, 234, 217, 0.46);
+  color: #ece7dc;
+}
+
+.pv-btn.is-on {
+  background: #d7ead9;
+  border-color: #d7ead9;
+  color: #08291f;
+}
+
+.pv-sep {
+  width: 1px;
+  height: 20px;
+  margin: 0 4px;
+  background: rgba(215, 234, 217, 0.18);
+}
+
+/* ---------- 页面导航 ---------- */
+.pv-nav {
+  display: flex;
+  gap: 4px;
+  overflow-x: auto;
+  padding: 9px 22px;
+  border-bottom: 1px solid rgba(215, 234, 217, 0.08);
+  scrollbar-width: none;
+}
+
+.pv-nav::-webkit-scrollbar {
+  display: none;
+}
+
+.pv-nav a {
+  flex: 0 0 auto;
+  padding: 7px 11px;
+  border-radius: 999px;
+  color: rgba(236, 231, 220, 0.6);
+  font-size: 13px;
+  text-decoration: none;
+}
+
+.pv-nav a:hover {
+  background: rgba(215, 234, 217, 0.08);
+  color: #d7ead9;
+}
+
+/* ---------- 正文与分组 ---------- */
+.pv-main {
+  width: min(100%, 1260px);
+  margin: 0 auto;
+  padding: 24px 22px 80px;
+}
+
+.pv-intro {
+  padding: 14px 16px;
+  border: 1px solid rgba(215, 234, 217, 0.14);
+  border-radius: 12px;
+  background: rgba(215, 234, 217, 0.04);
+  font-size: 13px;
+  line-height: 1.65;
+  color: rgba(236, 231, 220, 0.78);
+}
+
+.pv-intro p {
+  margin: 0;
+}
+
+.pv-intro p + p {
+  margin-top: 6px;
+}
+
+.pv-intro b {
+  color: #d7ead9;
+}
+
+.pv-group {
+  margin-top: 48px;
+  scroll-margin-top: 104px;
+}
+
+.pv-head h2 {
+  margin: 0;
+  font-size: 19px;
+  letter-spacing: 0.01em;
+}
+
+.pv-head p {
+  margin: 5px 0 0;
+  font-size: 13px;
+  line-height: 1.6;
+  color: rgba(236, 231, 220, 0.56);
+}
+
+.pv-pair {
+  display: flex;
+  justify-content: center;
+  gap: 40px;
+  padding-top: 28px;
+}
+
+body.pv-only-after .pv-frame.before {
+  display: none;
+}
+
+body.pv-only-after .pv-pair {
+  justify-content: center;
+}
+
+/* ---------- 三态画框 ---------- */
+.pv-frame {
+  position: relative;
+  flex: 0 0 auto;
+  width: calc(var(--pv-w) * var(--pv-scale));
+  height: calc(var(--pv-h) * var(--pv-scale));
+  border: 1px solid rgba(215, 234, 217, 0.16);
+  border-radius: 22px;
+  overflow: hidden;
+  background: #f4f0e8;
+  box-shadow: 0 24px 60px -28px rgba(0, 0, 0, 0.8);
+}
+
+.pv-frame.after {
+  border-color: rgba(215, 234, 217, 0.52);
+}
+
+.pv-frame > .app {
+  width: var(--pv-w);
+  /* .app 生产用 height:100dvh；画框内必须锁死为画框高度，
+     否则 dvh 取到浏览器窗口高度，内容会被顶出画框外。 */
+  height: var(--pv-h);
+  min-height: var(--pv-h);
+  max-height: var(--pv-h);
+  flex: 0 0 auto;
+  transform: scale(var(--pv-scale));
+  transform-origin: top left;
+  border-radius: 0;
+}
+
+/* 外壳方向：容器查询不能作用于 .app 自身，预览按设备开关驱动。
+   生产对应 `@media (min-width:900px) and (orientation:landscape){ .app{flex-direction:row} }`。 */
+body[data-device='landscape'] .pv-frame > .app {
+  flex-direction: row;
+}
+
+body[data-device='landscape'] .pv-frame > .app > .rail {
+  flex: 0 0 var(--rail-w);
+  align-self: stretch;
+  height: auto;
+}
+
+body[data-device='landscape'] .pv-frame > .app > .app__body {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.pv-tag {
+  position: absolute;
+  top: -26px;
+  left: 2px;
+  z-index: 2;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  color: rgba(236, 231, 220, 0.46);
+}
+
+.pv-frame.after .pv-tag {
+  color: #d7ead9;
+}
+
+.pv-frame img {
+  max-width: 100%;
+}
+
+/* ---------- 图标 ---------- */
+.pv-ico {
+  width: 20px;
+  height: 20px;
+  flex: 0 0 auto;
+  display: inline-block;
+  vertical-align: -0.15em;
+}
+
+.pv-ico--sm {
+  width: 16px;
+  height: 16px;
+}
+
+.rotate-180 {
+  transform: rotate(180deg);
+}
+
+/* ---------- 文案对照 ---------- */
+.app.before .pv-a {
+  display: none;
+}
+
+.app.after .pv-b {
+  display: none;
+}
+
+/* ---------- before 画框仍需生产 hero 整图（after 已在 after.css 去掉） ---------- */
+.pv-frame .hero--home {
+  background-image:
+    linear-gradient(
+      180deg,
+      var(--color-overlay-strong) 0%,
+      var(--color-overlay-subtle) 52%,
+      var(--color-overlay-medium) 100%
+    ),
+    url('../../../public/assets/generated/hero-home-m@2x.webp');
+}
+
+.pv-frame .hero--words {
+  background-image:
+    linear-gradient(
+      90deg,
+      var(--color-overlay-strong) 0%,
+      var(--color-overlay-medium) 45%,
+      var(--color-overlay-subtle) 100%
+    ),
+    url('../../../public/assets/generated/words@2x.webp');
+}
+
+.pv-frame .hero--store {
+  background-image:
+    linear-gradient(
+      90deg,
+      var(--color-overlay-strong) 0%,
+      var(--color-overlay-medium) 45%,
+      var(--color-overlay-subtle) 100%
+    ),
+    url('../../../public/assets/generated/store@2x.webp');
+}
+
+.pv-frame .hero--stats {
+  background-image:
+    linear-gradient(
+      90deg,
+      var(--color-overlay-strong) 0%,
+      var(--color-overlay-medium) 45%,
+      var(--color-overlay-subtle) 100%
+    ),
+    url('../../../public/assets/generated/stats@2x.webp');
+}
+
+/* ---------- 改动清单 ---------- */
+.pv-changes {
+  margin-top: 64px;
+  padding-top: 24px;
+  border-top: 1px solid rgba(215, 234, 217, 0.18);
+  scroll-margin-top: 104px;
+}
+
+.pv-changes h2 {
+  margin: 0 0 12px;
+  font-size: 19px;
+}
+
+.pv-changes h3 {
+  margin: 24px 0 8px;
+  font-size: 15px;
+  color: #d7ead9;
+}
+
+.pv-changes table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+
+.pv-changes th,
+.pv-changes td {
+  padding: 8px 9px;
+  border-bottom: 1px solid rgba(215, 234, 217, 0.1);
+  text-align: left;
+  vertical-align: top;
+  line-height: 1.55;
+}
+
+.pv-changes th {
+  color: #d7ead9;
+  font-weight: 600;
+}
+
+.pv-changes td {
+  color: rgba(236, 231, 220, 0.76);
+}
+
+.pv-changes code {
+  padding: 1px 5px;
+  border-radius: 5px;
+  background: rgba(215, 234, 217, 0.08);
+  color: #d3f1e2;
+  font-size: 12px;
+}
+
+.pv-note {
+  margin-top: 14px;
+  padding: 12px 14px;
+  border: 1px solid rgba(224, 165, 38, 0.32);
+  border-radius: 10px;
+  background: rgba(224, 165, 38, 0.06);
+  font-size: 13px;
+  line-height: 1.6;
+  color: #f7e2bc;
+}
+
+@media (max-width: 1180px) {
+  .pv-pair {
+    flex-direction: column;
+    align-items: center;
+    gap: 34px;
+  }
+}
+
+@media (max-width: 620px) {
+  .pv-main {
+    padding-left: 12px;
+    padding-right: 12px;
+  }
+
+  .pv-bar {
+    padding-left: 12px;
+    padding-right: 12px;
+  }
+}
