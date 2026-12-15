@@ -14,7 +14,7 @@
     <img alt="no account" src="https://img.shields.io/badge/account-无需注册-6b7f8f?style=flat-square" />
   </p>
 
-  <p><strong>83</strong> 个词库包 · <strong>211</strong> 道真题 · <strong>348</strong> 篇双语课文 · <strong>51</strong> 个口语场景 · 全部装进设备，断网也能学</p>
+  <p><strong>83</strong> 个词库包 · <strong>211</strong> 道真题 · <strong>348</strong> 篇双语课文 · <strong>51</strong> 个口语场景 · 装好即离线，断网也能学</p>
 </div>
 
 <img src="docs/assets/readme/tablet-home.webp" width="1000" alt="小S英语平板横屏首页" />
@@ -124,7 +124,7 @@
 
 词库商店有 **83 个词库包**：剑桥 KET / PET / 少儿英语，40 个教材同步包，以及四六级、考研、雅思、托福等考试词库。装哪个练哪个，学习进度按词库独立，不会互相覆盖。
 
-学习记录、错词、阅读进度与设置全部保存在设备本地。换设备时用导出 / 导入迁移；云同步仍在开发中，当前不宣称已经可用。
+学习记录、错词、阅读进度与设置全部保存在设备本地。换设备时用导出 / 导入迁移；云同步正在开发中，完成后会作为可选功能提供。
 
 - **离线可用**：装好的词库、课文与音频留在本机，飞机上也能背、也能读。
 - **不需要账号**：没有注册、登录、订阅和内购；打开就能用。
