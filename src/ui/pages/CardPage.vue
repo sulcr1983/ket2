@@ -123,11 +123,13 @@ async function load() {
   if (!db) return
   const kind = (route.query.kind as 'new' | 'review' | 'drill') || 'new'
   const eids = kind === 'drill' ? eidsFromQuery(route.query.eids) : undefined
+  const resume = route.query.resume === '1' || route.query.resume === 'true'
   await session.open(db, {
     packId: packId.value,
     kind,
     ...(route.query.part ? { partId: String(route.query.part) } : {}),
     ...(eids ? { eids } : {}),
+    ...(resume ? { resume: true } : {}),
   })
   gates.value = await getGateConfig(db, packId.value, modulesFromSkip(route.query.skip))
   media.value = entry.value
@@ -155,6 +157,8 @@ async function advanceGate() {
       ...(route.query.kind ? { kind: String(route.query.kind) } : {}),
       ...(route.query.part ? { part: String(route.query.part) } : {}),
       ...(route.query.skip ? { skip: String(route.query.skip) } : {}),
+      ...(route.query.eids ? { eids: String(route.query.eids) } : {}),
+      ...(route.query.resume ? { resume: String(route.query.resume) } : {}),
     },
   })
 }
@@ -236,7 +240,7 @@ onMounted(load)
     :can-skip="false"
     @exit="exit"
   >
-    <div class="empty">
+    <div class="empty" role="alert">
       <p class="empty__title">这一轮没能加载</p>
       <p class="meta">{{ session.error.value }}</p>
       <button class="btn btn--primary" type="button" @click="exit">返回</button>
@@ -252,7 +256,7 @@ onMounted(load)
     @exit="exit"
   >
     <div class="empty">
-      <img class="empty__art" src="/assets/generated/emptyshelf-96@2x.webp" alt="" />
+      <img class="empty__art" src="/assets/generated/emptyshelf-96@2x.webp" alt="" width="96" height="96" loading="lazy" decoding="async" />
       <p class="empty__title">{{ emptyCopy.title }}</p>
       <p class="meta">{{ emptyCopy.hint }}</p>
       <button class="btn btn--primary" type="button" @click="emptyAction">
@@ -300,7 +304,7 @@ onMounted(load)
         </div>
 
         <!-- 词图完整展示（contain），不再用 cover 裁切 -->
-        <img v-if="media?.image" class="scene" :src="media.image" :alt="entry?.w" />
+        <img v-if="media?.image" class="scene" :src="media.image" :alt="entry?.w" loading="lazy" decoding="async" />
         <div v-else class="scene scene--empty" aria-hidden="true" />
 
         <p v-if="entry?.zh" class="stem__zh">{{ entry.zh }}</p>
@@ -334,7 +338,7 @@ onMounted(load)
         <!-- 2026-12-11：原 `<details>` 折叠块已移除，改为右上角图标按钮 + SheetShell 弹窗。
              理由：折叠行本身占 44px，而 375 档词卡已超可用区 105px；义项属低频深层信息。 -->
 
-        <div v-if="audioHint" class="banner banner--warn">
+        <div v-if="audioHint" class="banner banner--warn" role="status">
           <UIcon name="i-ph-info" />
           <span>{{ audioHint }}</span>
         </div>

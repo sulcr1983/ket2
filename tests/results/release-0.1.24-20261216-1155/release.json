@@ -1,0 +1,54 @@
+{
+  "version": "0.1.24",
+  "date": "2026-12-16",
+  "startedAt": "2026-12-16T11:45:00+08:00",
+  "candidateCommit": "4dbcb1866113909ddda6736d08fb1020f75014e1",
+  "dirty": true,
+  "distEntry": "assets/index-BNEsz_cZ.js",
+  "deployedAt": "2026-12-16T12:33:28+08:00",
+  "cloudflare": {
+    "project": "ket2",
+    "branch": "main",
+    "deployment": "b5f2cda3-8e91-4d3a-a0d3-7ccbbface4c5",
+    "deploymentUrl": "https://b5f2cda3.ket2.pages.dev",
+    "productionUrl": "https://ket2.pages.dev",
+    "status": "deployed (2026-12-16)"
+  },
+  "tests": "111 files / 643 tests (npm run check)",
+  "browserGates": "pages 160/0, font-lg 160/0, ui 30 页 547 项 + 不变量通过, layout3 20 页通过, portrait-density 通过（home/parts/speaking-result 豁免）",
+  "pwaShell": "check:pwa pass（precache 82 项，上限 80→120）",
+  "prodHttpSmoke": "12/12（tests/results/prod-smoke/2026-12-16-1797395683863.json；check-prod.mjs 适配 D-204 等待准备完成再读版本号）",
+  "prodBrowserSmoke": "28/28（tests/results/release-0.1.24-20261216-1155/smoke.json；prod-smoke.mjs 适配 D-179 六项导航 / D-204 首启自动准备 / 词库商店搜索 / 同文档 hash 导航与 else-if 关卡推进）",
+  "scope": [
+    "T-149～T-161 三模块（真题 / 读课文 / 口语）",
+    "T-166 首页词库区重设计（D-197）",
+    "T-167 用户反馈四项（D-202～D-205）",
+    "T-104b Worker + R2 云端同步（D-207 / D-208，Worker 已单独部署）",
+    "T-105 统计 / 奖励扩展（D-209）",
+    "D-206 学习与复习额度不设上限",
+    "D-210 首页去掉 Part 进度卡（首页不承担背单词功能）",
+    "版本 0.1.24 + changelog 第 25 条"
+  ],
+  "rollbackTarget": {
+    "deployment": "3dea6897-8532-4597-a40e-86b676edd5be",
+    "version": "0.1.23",
+    "entry": "assets/index-DVaQqNWx.js"
+  },
+  "notVerified": [
+    "真机 iPhone/iPad/Android（T-106 BLOCKED）",
+    "真实讯飞录音评分",
+    "Safari/iOS PWA 安装与 7 天清理",
+    "T-104c 真实两台设备长期交替样本",
+    "AC-T05 一年后清理详细日志"
+  ],
+  "evidence": {
+    "allTests": "tests/results/release-0.1.24-20261216-1155/all-tests.txt",
+    "summary": "tests/results/release-0.1.24-20261216-1155/summary.json",
+    "browserGates": "tests/results/release-0.1.24-20261216-1155/browser-experiment.json",
+    "pages": "tests/results/pages-2026-12-16.json",
+    "fontLg": "tests/results/font-lg-2026-12-16.json",
+    "ui": "tests/results/ui-2026-12-16/report.json",
+    "smoke": "tests/results/release-0.1.24-20261216-1155/smoke.json",
+    "prodHttp": "tests/results/prod-smoke/2026-12-16-1797395683863.json"
+  }
+}

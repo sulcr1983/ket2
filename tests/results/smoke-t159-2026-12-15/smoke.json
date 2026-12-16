@@ -1,0 +1,179 @@
+{
+  "date": "2026-12-15",
+  "task": "T-159",
+  "passed": 16,
+  "total": 16,
+  "steps": [
+    {
+      "name": "db version 4",
+      "ok": true,
+      "detail": 4
+    },
+    {
+      "name": "speaking stores exist",
+      "ok": true,
+      "detail": [
+        "speakingResults",
+        "speakingScenes",
+        "speakingSessions"
+      ]
+    },
+    {
+      "name": "installed shipped pack",
+      "ok": true,
+      "detail": {
+        "installed": true,
+        "duplicate": false,
+        "packId": "ket-speaking-2026",
+        "version": "2026.12.15.1",
+        "scenes": 51
+      }
+    },
+    {
+      "name": "scenes 51 / part2 has image",
+      "ok": true,
+      "detail": {
+        "scenes": 51,
+        "part2": "sp-p2-01",
+        "img": "img/p2-01.jpg"
+      }
+    },
+    {
+      "name": "part2 image loads",
+      "ok": true,
+      "detail": 800
+    },
+    {
+      "name": "session started",
+      "ok": true,
+      "detail": {
+        "sessionId": "sp_smoke_speaking_start",
+        "turnIds": [
+          "sp-p2-01-t1",
+          "sp-p2-01-t2"
+        ]
+      }
+    },
+    {
+      "name": "resumes the active session",
+      "ok": true,
+      "detail": {
+        "resumed": true
+      }
+    },
+    {
+      "name": "spoken turn scored",
+      "ok": true,
+      "detail": {
+        "status": "scored",
+        "score": 84,
+        "weakWords": [
+          {
+            "word": "present",
+            "score": 45
+          }
+        ]
+      }
+    },
+    {
+      "name": "playback blob url plays",
+      "ok": true,
+      "detail": {
+        "duration": 0.2,
+        "type": "audio/wav"
+      }
+    },
+    {
+      "name": "mic denied degrades",
+      "ok": true,
+      "detail": {
+        "status": "unscored",
+        "reason": "mic-denied"
+      }
+    },
+    {
+      "name": "denied turn not answered",
+      "ok": true,
+      "detail": {
+        "turnIndex": 1
+      }
+    },
+    {
+      "name": "completed with average of scored rounds",
+      "ok": true,
+      "detail": {
+        "score": 84,
+        "unscored": [
+          "sp-p2-01-t2"
+        ],
+        "rounds": [
+          {
+            "turnId": "sp-p2-01-t1",
+            "kind": "speech",
+            "scored": true
+          },
+          {
+            "turnId": "sp-p2-01-t2",
+            "kind": "text",
+            "scored": false
+          }
+        ]
+      }
+    },
+    {
+      "name": "complete is idempotent",
+      "ok": true,
+      "detail": true
+    },
+    {
+      "name": "stats speaking adapter",
+      "ok": true,
+      "detail": [
+        {
+          "key": "sessions",
+          "label": "完成对话",
+          "value": 1,
+          "unit": "次"
+        },
+        {
+          "key": "accuracy",
+          "label": "平均评分",
+          "value": 0.84,
+          "unit": "%"
+        },
+        {
+          "key": "degrade",
+          "label": "降级次数",
+          "value": 1,
+          "unit": "次",
+          "hint": "录音或评测没走通"
+        }
+      ]
+    },
+    {
+      "name": "no cards / reviews written",
+      "ok": true,
+      "detail": {
+        "cards": 0,
+        "reviews": 0
+      }
+    },
+    {
+      "name": "uninstall keeps results",
+      "ok": true,
+      "detail": {
+        "removed": {
+          "uninstalled": true,
+          "packId": "ket-speaking-2026",
+          "scenes": 51,
+          "sessions": 1
+        },
+        "results": 1
+      }
+    }
+  ],
+  "runtimeErrors": [],
+  "externalRequests": [
+    "http://localhost:5173/node_modules/@iconify/vue/dist/iconify.mjs?v=d253379c"
+  ]
+}

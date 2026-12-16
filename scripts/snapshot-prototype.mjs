@@ -6,6 +6,9 @@
  * 切到手机档（phone），逐屏点击 `[data-screen-btn]`，抓取关键元素的
  * `getComputedStyle`，写入 `design/baseline-412.json`。
  *
+ * 真题五屏与阅读四屏另从三模块原型 `design/preview/2026-12-14-modules/index.html` 的
+ * 手机画框取值（T-153 / T-157 / T-165；jade-v3 没有真题与阅读屏）。
+ *
  * 为什么取原型而不是生产：baseline 的用途是回答「生产像不像原型」。
  * 取生产自己的值只能防回归（自己跟自己比），无法发现与原型的差异。
  *
@@ -147,7 +150,14 @@ for (const [prod, proto] of PAIRS) {
     const out = {}
     for (const p of probes) {
       // global 探针（如 .app）在 .screen 之外，需全文档取值；其余限定在当前屏内
-      const el = p.global ? document.querySelector(p.selector) : on.querySelector(p.selector)
+      // 优先取真正画出来的元素（与 check-ui 同口径）：状态稿常驻 DOM 的隐藏块会顶掉真实控件
+      const scope = p.global ? document : on
+      const found = scope ? [...scope.querySelectorAll(p.selector)] : []
+      const el =
+        found.find((item) => {
+          const r = item.getBoundingClientRect()
+          return r.width > 0 && r.height > 0
+        }) ?? found[0] ?? null
       if (!el) {
         out[p.key] = null
         continue
@@ -179,17 +189,96 @@ for (const [prod, proto] of PAIRS) {
   screens[prod] = { protoScreen: proto, probes: data }
 }
 
+/**
+ * 第二来源：三模块原型（design/preview/2026-12-14-modules）。
+ *
+ * 真题页面按这份原型落地（T-152），jade-v3 里没有对应屏。画框取手机 375 档：
+ * 与生产 412 同属 `<768` 移动端字号档，基线只承诺与宽度无关的属性。
+ * 探针在**该画框的 `.app` 内**取值（global 的 `.app` 取画框自身）。
+ */
+const MODULES = resolve(root, 'design', 'preview', '2026-12-14-modules', 'index.html')
+/** [生产页 id, 画框选择器] */
+const MODULE_PAIRS = [
+  ['exam', '.app[data-template="exam-home"]'],
+  ['exam-pack', '.app[data-template="exam-pack"]'],
+  ['exam-practice', '.app[data-template="exam-practice"][data-variant="mc3"]'],
+  ['exam-mock', '.app[data-template="exam-mock"]'],
+  ['exam-report', '.app[data-template="exam-report"]'],
+  // 阅读三屏（T-157）+ 完成反馈（T-165）：模块首页 / 阅读器（有音频）/ 阅读器（音频缺失）/ 完成反馈
+  ['reading', '.app[data-template="reading-home"]'],
+  ['reading-passage', '.app[data-template="reader"][data-variant="plain"]'],
+  ['reading-noaudio', '.app[data-template="reader"][data-variant="noaudio"]'],
+  ['reading-done', '.app[data-template="reading-done"]'],
+  // 口语四屏（T-161）：模块首页 / 场景说明 / 对话轮次（空闲态）/ 统一反馈
+  ['speaking', '.app[data-template="speaking-home"]'],
+  ['speaking-scene', '.app[data-template="speaking-brief"]'],
+  ['speaking-session', '.app[data-template="speaking-turn"][data-variant="idle"]'],
+  ['speaking-result', '.app[data-template="speaking-result"]'],
+]
+
+const modulePage = await browser.newPage({ viewport: { width: 1500, height: 1250 }, deviceScaleFactor: 1 })
+await modulePage.goto(`file:///${MODULES.replace(/\\/g, '/')}`, { waitUntil: 'load' })
+await modulePage.waitForFunction(() => !!document.querySelector('.app[data-template="exam-home"] .hero'), null, {
+  timeout: 10000,
+}).catch(() => {})
+await modulePage.evaluate(() => document.querySelector('.pv-btn[data-device="phone"]')?.click())
+await modulePage.waitForTimeout(800)
+
+for (const [prod, frameSelector] of MODULE_PAIRS) {
+  const data = await modulePage.evaluate(
+    ({ probes, selector }) => {
+      const frame = document.querySelector(selector)
+      if (!frame) return { error: `no frame ${selector}` }
+      const out = {}
+      for (const p of probes) {
+        // global 探针（.app）取画框自身，其余在画框内找；优先取真正画出来的元素（与 check-ui 同口径）
+        const found = p.global ? [frame] : [...frame.querySelectorAll(p.selector)]
+        const el =
+          found.find((item) => {
+            const r = item.getBoundingClientRect()
+            return r.width > 0 && r.height > 0
+          }) ?? found[0] ?? null
+        if (!el) {
+          out[p.key] = null
+          continue
+        }
+        const cs = getComputedStyle(el)
+        const rec = {}
+        for (const prop of p.props) rec[prop] = cs[prop]
+        rec._hasImage = /url\(/.test(cs.backgroundImage || '')
+        const r = el.getBoundingClientRect()
+        rec._boxHeight = Math.round(r.height)
+        rec._visible = r.width > 0 && r.height > 0
+        rec._disabled = el.disabled === true || el.getAttribute('aria-disabled') === 'true'
+        rec._className = String(el.className || '')
+        out[p.key] = rec
+      }
+      return out
+    },
+    { probes: PROBES, selector: frameSelector },
+  )
+
+  if (data.error) {
+    missing.push(`${prod} → ${data.error}`)
+    continue
+  }
+  screens[prod] = { protoScreen: `modules:${frameSelector}`, probes: data }
+}
+
 await browser.close()
 
 const baseline = {
   $schema: 'design/baseline-412.json · 生产 vs 原型视觉基线',
   generatedBy: 'scripts/snapshot-prototype.mjs',
   source: 'delivery/ai-20261207/proposals/jade-v3.html（只读原型，未进生产构建）',
+  moduleSource: 'design/preview/2026-12-14-modules/index.html（真题 / 阅读 / 口语原型；真题五屏、阅读四屏与口语四屏在此取值）',
   device,
   note: [
     '原型 .device 有 10px padding，手机档屏幕实为 392×895，与生产 412×915 视口差 20px。',
     '因此本基线只承诺「颜色/字号/圆角/高度/背景类型」可比；依赖视口宽度的属性（maxWidth 等）仅供参考。',
     '_hasImage 表示 backgroundImage 是否含 url()，用于区分「整图铺底」与「纯渐变」。',
+    '真题五屏、阅读四屏与口语四屏取自三模块原型的手机 375 画框（`moduleSource`），protoScreen 记为 `modules:<画框选择器>`。',
+    '探针取值口径与 check-ui 一致：优先取**真正画出来**的元素，都不可见时退回第一个（状态稿常驻 DOM 的隐藏块不会顶掉真实控件）。',
   ],
   // global 必须随探针一起导出：check-ui 靠它决定「全文档取值」还是「当前屏内取值」。
   // 漏掉会让 .app 走错分支（document.querySelector('.app') 之后再在 .app 内找 .app，必然找不到）。
@@ -208,8 +297,9 @@ mkdirSync(dirname(OUT), { recursive: true })
 writeFileSync(OUT, `${JSON.stringify(baseline, null, 2)}\n`)
 
 console.log(`[snapshot] 原型 ${PROTOTYPE.replace(root + '/', '').replace(/\\/g, '/')}`)
+console.log(`[snapshot] 模块原型 ${MODULES.replace(root + '/', '').replace(/\\/g, '/')}`)
 console.log(`[snapshot] 设备 ${device.kind} · 屏幕 ${device.screenWidth}×${device.screenHeight}`)
-console.log(`[snapshot] 屏数 ${Object.keys(screens).length}/${PAIRS.length}`)
+console.log(`[snapshot] 屏数 ${Object.keys(screens).length}/${PAIRS.length + MODULE_PAIRS.length}`)
 if (missing.length) {
   console.log('\n缺失：')
   missing.forEach((m) => console.log(`  - ${m}`))

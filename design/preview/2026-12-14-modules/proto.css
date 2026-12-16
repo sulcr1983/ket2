@@ -1,0 +1,451 @@
+/* ============================================================
+   三模块原型 · 提案层（design/preview/2026-12-14-modules/proto.css）
+   性质：**待签核**，不是生产样式。签核后按 docs/spec/14 §8.1 先在 §3 登记，
+   再迁入 src/ui/components.css（组件外观）与 patterns.css（布局/响应式）。
+   约束：只引用语义令牌；不写十六进制；不新增设计令牌；不裸写字号/圆角/阴影/间距/时长。
+   本层只补「生产组件层没有、但三模块必须有的」类；其余一律复用已登记类。
+   ============================================================ */
+
+/* ---------- 真题：题目卡 ----------
+   .qcard 只负责题目排版；卡片外观（底/描边/圆角/阴影/内高光）全部来自 .card。 */
+.qcard {
+  text-align: left;
+  gap: var(--space-3);
+}
+
+.qcard__lead {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.qcard__text {
+  margin: 0;
+  font-size: var(--fs-body);
+  line-height: 1.65;
+}
+
+/* 题目配图：告示类题目图是 500×500 正方形，.ill--stem（112px）读不清告示文字；
+   用户 2026-12-14 拍板要更大尺寸。档位是提案值，签核后登记进 tokens.css §2.8。 */
+.app {
+  --ill-question: 200px;
+}
+
+.qcard__img {
+  width: var(--ill-question);
+  max-width: 100%;
+  aspect-ratio: 1;
+  object-fit: contain;
+  margin: 0 auto;
+  border-radius: var(--radius-row);
+  background: var(--color-accent-mint-container);
+  box-shadow: inset 0 0 0 var(--border-w) var(--color-accent-mint-border);
+}
+
+/* 匹配题 / 长文题：共用文本块 */
+.qcard__blocks {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.qcard__block {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  padding: var(--space-3);
+  border-radius: var(--radius-row);
+  background: var(--color-surface-sunken);
+  border: var(--border-w) solid var(--color-line);
+}
+
+.qcard__block > b {
+  font-size: var(--fs-meta);
+  font-weight: var(--fw-bold);
+  color: var(--color-primary);
+}
+
+.qcard__block > p {
+  margin: 0;
+  font-size: var(--fs-meta);
+  line-height: 1.6;
+  color: var(--color-text-muted);
+}
+
+/* 完形填空空位：行内输入（用户 2026-12-14 拍板：直接在空位里打字，不另设输入框） */
+.qcard__gap {
+  display: inline-block;
+  width: 7ch;
+  min-height: var(--space-6);
+  margin: 0 var(--space-1);
+  padding: 0 var(--space-2);
+  border: 0;
+  border-bottom: calc(var(--border-w) * 2) solid var(--color-line-strong);
+  border-radius: var(--radius-ctl) var(--radius-ctl) 0 0;
+  background: var(--color-surface);
+  color: var(--color-text);
+  font-weight: var(--fw-bold);
+  text-align: center;
+  vertical-align: -2px;
+}
+
+.qcard__gap.is-filled {
+  border-bottom-color: var(--color-primary);
+  color: var(--color-primary-deep);
+}
+
+.qcard__gap.is-current {
+  border-bottom-color: var(--color-primary);
+  background: var(--color-accent-mint-container);
+}
+
+.qcard__gap:focus-visible {
+  outline: var(--focus-ring);
+  outline-offset: 0;
+}
+
+/* ---------- 真题：长选项 ----------
+   手机单列（长选项不拆行），平板起两列；轨道数变化属于三端结构差异。 */
+.opts--single {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+@container app (min-width: 768px) {
+  .opts--single {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* ---------- 真题：模拟考计时（按钮，点它暂停/继续） ---------- */
+.timer {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  flex: 0 0 auto;
+  min-height: var(--tap-min);
+  padding: 0 var(--space-3);
+  border-radius: var(--radius-pill);
+  background: var(--color-surface-muted);
+  color: var(--color-text);
+  font-size: var(--fs-h2);
+  font-weight: var(--fw-bold);
+  font-variant-numeric: tabular-nums;
+}
+
+.timer.is-warn {
+  background: var(--color-accent-amber-container);
+  color: var(--color-accent-amber);
+}
+
+.timer.is-paused {
+  background: var(--color-surface-muted);
+  color: var(--color-text-subtle);
+}
+
+/* ---------- 真题：答题卡题号网格 ---------- */
+.asheet {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(var(--tap-min), 1fr));
+  gap: var(--space-2);
+}
+
+.asheet__no {
+  min-width: var(--tap-min);
+  min-height: var(--tap-min);
+  border-radius: var(--radius-ctl);
+  background: var(--color-surface);
+  border: var(--border-w) solid var(--color-line-strong);
+  color: var(--color-text-muted);
+  font-size: var(--fs-meta);
+  font-weight: var(--fw-semibold);
+  font-variant-numeric: tabular-nums;
+  /* 题号必须居中：button 在 preflight / Tailwind 下是 text-align: inherit，
+     不显式声明就会继承 .app 的左对齐（实测数字贴左边）。 */
+  text-align: center;
+}
+
+.asheet__no.is-done {
+  background: var(--color-primary-container);
+  border-color: var(--color-primary-container);
+  color: var(--color-on-primary-container);
+}
+
+.asheet__no.is-flag {
+  background: var(--color-accent-amber-container);
+  border-color: var(--color-accent-amber-border);
+  color: var(--color-accent-amber);
+}
+
+.asheet__no.is-current {
+  border-color: var(--color-primary);
+  box-shadow: inset 0 0 0 var(--border-w) var(--color-primary);
+  color: var(--color-primary);
+  font-weight: var(--fw-bold);
+}
+
+.asheet__legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-3);
+  font-size: var(--fs-meta);
+  color: var(--color-text-muted);
+}
+
+.asheet__legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+}
+
+.asheet__legend i {
+  width: var(--space-3);
+  height: var(--space-3);
+  border-radius: var(--radius-ctl);
+  background: var(--color-surface);
+  border: var(--border-w) solid var(--color-line-strong);
+}
+
+.asheet__legend i.is-done {
+  background: var(--color-primary-container);
+  border-color: var(--color-primary-container);
+}
+
+.asheet__legend i.is-flag {
+  background: var(--color-accent-amber-container);
+  border-color: var(--color-accent-amber-border);
+}
+
+/* ---------- 真题：解析块（正确答案 + 解析 + 词汇） ---------- */
+.explain {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius-row);
+  background: var(--color-surface-sunken);
+  border-left: calc(var(--border-w) * 3) solid var(--color-accent-mint-border);
+}
+
+.explain > b {
+  font-size: var(--fs-body);
+  color: var(--color-primary-deep);
+}
+
+.explain > p {
+  margin: 0;
+  font-size: var(--fs-meta);
+  line-height: 1.65;
+  color: var(--color-text-muted);
+}
+
+/* ---------- 真题：题型得分行（名称 / 进度 / 数值） ---------- */
+.score-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr) auto;
+  align-items: center;
+  gap: var(--space-3);
+  min-height: var(--tap-min);
+  font-size: var(--fs-meta);
+}
+
+.score-row + .score-row {
+  border-top: var(--border-w) solid var(--color-line);
+}
+
+.score-row > b {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------- 阅读：杂志式正文 ---------- */
+.passage {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.passage__title {
+  margin: 0;
+  font-size: var(--fs-h1);
+  font-weight: var(--fw-bold);
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+}
+
+.passage__meta {
+  margin: 0;
+  font-size: var(--fs-meta);
+  color: var(--color-text-subtle);
+}
+
+.passage__para {
+  margin: 0;
+  font-size: var(--fs-body);
+  line-height: 1.8;
+}
+
+.sent {
+  border-radius: var(--radius-ctl);
+  transition: background var(--dur-fast) var(--ease-out);
+}
+
+.sent.is-current {
+  background: var(--color-accent-amber-container);
+  box-shadow: 0 0 0 calc(var(--border-w) * 2) var(--color-accent-amber-border);
+}
+
+.sent.is-read {
+  color: var(--color-text-muted);
+}
+
+/* 译文默认关闭；打开后句子变块级，逐句显示译文 */
+.sent__zh {
+  display: none;
+}
+
+.passage--zh .sent {
+  display: block;
+  padding: var(--space-2) var(--space-3);
+  margin-bottom: var(--space-2);
+  border-radius: var(--radius-row);
+  background: var(--color-surface-sunken);
+}
+
+.passage--zh .sent.is-current {
+  background: var(--color-accent-amber-container);
+  box-shadow: none;
+}
+
+.passage--zh .sent__zh {
+  display: block;
+  margin-top: var(--space-1);
+  font-size: var(--fs-meta);
+  line-height: 1.6;
+  color: var(--color-text-muted);
+}
+
+/* 重点词：虚线底 + 主色字，不靠背景色单独表达 */
+.kw {
+  font-weight: var(--fw-semibold);
+  color: var(--color-primary);
+  border-bottom: var(--border-w) dashed var(--color-primary-container);
+}
+
+/* ---------- 阅读：播放条（容器 + 状态；按钮用既有 .btn / .iconbtn） ---------- */
+.reader-bar {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-3) var(--page-pad);
+  background: var(--color-surface);
+  border-top: var(--border-w) solid var(--color-line);
+}
+
+.reader-bar__status {
+  flex: 1;
+  min-width: 0;
+  text-align: right;
+  font-size: var(--fs-meta);
+  color: var(--color-text-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+@container app (min-width: 768px) {
+  .reader-bar {
+    width: 100%;
+    max-width: var(--content-max);
+    margin-inline: auto;
+    padding-left: 28px;
+    padding-right: 28px;
+  }
+}
+
+@container app (min-width: 1024px) and (orientation: landscape) {
+  .reader-bar {
+    max-width: var(--content-max-wide);
+    padding-left: 32px;
+    padding-right: 32px;
+  }
+}
+
+/* ---------- 口语：对话气泡 ---------- */
+.bubble {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  max-width: 86%;
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius-card);
+  background: var(--color-surface);
+  border: var(--border-w) solid var(--color-line);
+  box-shadow: var(--shadow-card), inset 0 1px 0 rgba(255, 255, 255, 0.7);
+}
+
+.bubble--peer {
+  align-self: flex-start;
+  border-bottom-left-radius: var(--radius-ctl);
+}
+
+.bubble--me {
+  align-self: flex-end;
+  border-bottom-right-radius: var(--radius-ctl);
+  background: var(--color-primary-container);
+  border-color: var(--color-primary-container);
+  color: var(--color-on-primary-container);
+}
+
+.bubble__role {
+  font-size: var(--fs-meta);
+  font-weight: var(--fw-semibold);
+  color: var(--color-text-subtle);
+}
+
+.bubble--me .bubble__role {
+  color: var(--color-primary);
+}
+
+.bubble__text {
+  margin: 0;
+  font-size: var(--fs-body);
+  line-height: 1.6;
+}
+
+.bubble__row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+/* ---------- 口语：回应区（贴底，拇指区） ---------- */
+.respond {
+  align-items: center;
+  text-align: center;
+  gap: var(--space-3);
+  margin-top: auto;
+}
+
+/* ---------- 学习页底栏：多按钮口径 ----------
+   次要按钮不被压缩、不折行；主按钮用既有 .grow 吸收剩余宽度（不叠 .btn--block）。 */
+.learn-foot > .btn {
+  flex: 0 0 auto;
+  white-space: nowrap;
+}
+
+.learn-foot > .btn.grow {
+  flex: 1 1 auto;
+}
+
+/* ---------- 状态块在分栏页里跨满所有列 ----------
+   生产 `.app[data-state] .content > *:not(.state-view){display:none}` 会隐藏 col-a / col-b / col-b--detail，
+   只剩状态块；此时分栏网格仍在，状态块若只占第 1 列，768 / 1024 会留下右侧空白。 */
+.app[data-state] .content--split > .state-view {
+  grid-column: 1 / -1;
+}
+
+/* ---------- 横屏三列对齐：已由生产修正（D-181 / T-163，2026-12-14） ----------
+   1) 三列顶对齐：`src/ui/components.css` 的 34px 顶距已限定为
+      `.content--float.content--split > .col-b, .col-b--detail`（只有压在 hero 上的上浮页才避让）；
+   2) 三列落位：`src/ui/patterns.css` 已按 `.col-a / .col-b / .col-b--detail` 显式落位。
+   原型曾在本层覆盖这两条，生产修好后覆盖已删除（本层现在只剩新组件）。 */

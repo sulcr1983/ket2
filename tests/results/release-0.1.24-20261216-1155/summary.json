@@ -1,0 +1,47 @@
+{
+  "version": "0.1.24",
+  "date": "2026-12-16",
+  "check": {
+    "command": "npm run check",
+    "exitCode": 0,
+    "files": 111,
+    "tests": 643,
+    "passed": 643,
+    "failed": 0,
+    "skipped": 0,
+    "gates": {
+      "check:version": "v0.1.24（changelog 25 条，最新在前）",
+      "check:layout": "4432 paths OK",
+      "check:classes": "37 个 Vue，363 类名，未定义 0",
+      "check:inline": "37 个 .vue，违规 0",
+      "check:css": "通过（声明块 881，裸 px 字号 0，!important 0，跨层覆盖 0，非标准断点 0）",
+      "typecheck": "vue-tsc --noEmit 通过"
+    },
+    "log": "tests/results/release-0.1.24-20261216-1155/all-tests.txt"
+  },
+  "browserGates": {
+    "command": "npm run check:browser",
+    "result": "五项全绿（2026-12-16 复跑；细分见 browser-experiment.json）"
+  },
+  "build": {
+    "command": "NODE_OPTIONS= npm run build",
+    "ok": true,
+    "distEntry": "assets/index-BNEsz_cZ.js",
+    "precacheEntries": 82
+  },
+  "pwaShell": {
+    "command": "npm run check:pwa",
+    "ok": true,
+    "entries": 82,
+    "forbiddenHits": [],
+    "generatedEntries": []
+  },
+  "prod": {
+    "deployed": true,
+    "deployedAt": "2026-12-16T12:33:28+08:00",
+    "deployment": "b5f2cda3-8e91-4d3a-a0d3-7ccbbface4c5",
+    "entry": "assets/index-BNEsz_cZ.js",
+    "checkProd": "12/12（2026-12-16-1797395683863.json）",
+    "browserSmoke": "28/28（smoke.json）"
+  }
+}

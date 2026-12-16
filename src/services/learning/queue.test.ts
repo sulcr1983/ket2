@@ -94,6 +94,12 @@ describe('learning queue service', () => {
     expect(plan.items.map((item) => item.word.eid)).toEqual(['e_aaaaaaab'])
   })
 
+  it('excludes deprecated entries from new-word queue', async () => {
+    await put(db, 'entries', { ...pool.entries[0], deprecated: true })
+    const plan = await buildNewSessionPlan(db, 'queue-test', { partId: 'p1', now })
+    expect(plan.items.map((item) => item.word.eid)).toEqual(['e_aaaaaaab'])
+  })
+
   it('builds due review, drill and browse plans', async () => {
     await put(db, 'cards', {
       key: 'w:queue-test:e_aaaaaaac',

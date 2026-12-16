@@ -16,6 +16,7 @@ import { useLastOutcome, setLastReward, type SessionOutcome } from '@/ui/composa
 import { settleSession } from '@/services/pet/settle'
 import { getEntry } from '@/services/content/read'
 import { resultNextHint } from '@/ui/composables/resultNextHint'
+import { userText } from '@/ui/composables/errorText'
 
 const app = useApp()
 const router = useRouter()
@@ -64,7 +65,7 @@ onMounted(async () => {
     )
     selected.value = new Set(weakWords.value.map((w) => w.eid))
   } catch (e) {
-    error.value = e instanceof Error ? e.message : String(e)
+    error.value = userText(e)
   } finally {
     loading.value = false
   }
@@ -72,6 +73,14 @@ onMounted(async () => {
 
 const stars = computed(() => Math.max(0, Math.min(3, settle.value?.stars ?? 0)))
 const isNewKind = computed(() => outcome.value?.kind === 'new')
+const isReviewKind = computed(() => outcome.value?.kind === 'review')
+const wrongAnswerCount = computed(() =>
+  Math.max(0, (outcome.value?.summary.completed ?? 0) - (outcome.value?.summary.correct ?? 0)),
+)
+/** 宠物关闭时仍显示结算结果（不写 pet；spec 01 §8.4）。 */
+const hasReward = computed(
+  () => settle.value?.settled === true || settle.value?.reason === 'disabled',
+)
 
 const accuracyText = computed(() => {
   const s = outcome.value?.summary
@@ -97,8 +106,8 @@ const titleText = computed(() => {
 const subText = computed(() =>
   resultNextHint({
     weakCount: weakWords.value.length,
-    // 只有结算成功才会渲染「查看收获」按钮，提示必须与按钮一致
-    settled: Boolean(settle.value?.settled),
+    // 只有结算成功（或宠物关闭但结算结果可用）才渲染「查看收获」按钮，提示必须与按钮一致
+    settled: hasReward.value,
   }),
 )
 
@@ -114,7 +123,7 @@ function toggle(eid: string): void {
 function goReward(): void {
   const s = settle.value
   const o = outcome.value
-  if (!s?.settled || !o) return
+  if (!s || !hasReward.value || !o) return
   setLastReward({
     kind: o.kind,
     stars: s.stars,
@@ -151,6 +160,16 @@ function drillWeak(): void {
   })
 }
 
+function drillReviewWrong(): void {
+  const o = outcome.value
+  if (!o || weakWords.value.length === 0) return
+  router.replace({
+    name: 'quiz',
+    params: { packId: o.packId },
+    query: { kind: 'drill', eids: weakWords.value.map((word) => word.eid).join(',') },
+  })
+}
+
 function backToPack(): void {
   const o = outcome.value
   if (!o) {
@@ -176,7 +195,7 @@ function backToWords(): void {
       </div>
     </div>
 
-    <div class="content content--split content--vcenter">
+    <div class="content content--split content--vcenter content--col-b-plain content--col-b">
       <div v-if="loading" class="col-a">
         <section class="card card--center">
           <p class="muted">正在汇总…</p>
@@ -184,7 +203,7 @@ function backToWords(): void {
       </div>
 
       <div v-else-if="error" class="col-a">
-        <section class="card card--center">
+        <section class="card card--center" role="alert">
           <h2 class="card__title">结果暂时打不开</h2>
           <p class="muted">{{ error }}</p>
           <button class="btn btn--primary btn--block" type="button" @click="backToWords">
@@ -196,7 +215,7 @@ function backToWords(): void {
       <div v-else-if="!outcome" class="col-a">
         <section class="card card--center">
           <!-- 空态必须有插画（D-125 / spec 14 §9）：与错题本、背单词空态同用 emptyshelf 档 -->
-          <img class="empty__art" src="/assets/generated/emptyshelf-96@2x.webp" alt="" />
+          <img class="empty__art" src="/assets/generated/emptyshelf-96@2x.webp" alt="" width="96" height="96" loading="lazy" decoding="async" />
           <h2 class="card__title">没有找到本次结果</h2>
           <p class="muted">结果只在学习结束时显示，关闭后不提供重看入口。</p>
           <button class="btn btn--primary btn--block" type="button" @click="backToWords">
@@ -208,7 +227,7 @@ function backToWords(): void {
       <template v-else>
         <div class="col-a">
           <section class="card card--center">
-            <img class="ill ill--result" src="/assets/generated/medal@2x.webp" alt="" />
+            <img class="ill ill--result" src="/assets/generated/medal@2x.webp" alt="" width="128" height="128" loading="lazy" decoding="async" />
             <div v-if="stars > 0" class="stars" aria-hidden="true">
               <UIcon v-for="n in stars" :key="n" name="i-ph-star-fill" />
             </div>
@@ -220,18 +239,34 @@ function backToWords(): void {
                 <div class="stat__value">{{ outcome.summary.completed }}</div>
                 <div class="stat__label">完成</div>
               </div>
-              <div class="stat stat--sky">
-                <div class="stat__value">{{ accuracyText }}</div>
-                <div class="stat__label">正确率</div>
-              </div>
-              <div class="stat stat--amber">
-                <div class="stat__value">{{ outcome.summary.skipped }}</div>
-                <div class="stat__label">跳过</div>
-              </div>
-              <div class="stat stat--violet">
-                <div class="stat__value">{{ durationText }}</div>
-                <div class="stat__label">用时</div>
-              </div>
+              <template v-if="isReviewKind">
+                <div class="stat stat--sky">
+                  <div class="stat__value">{{ outcome.summary.correct }}</div>
+                  <div class="stat__label">答对</div>
+                </div>
+                <div class="stat stat--amber">
+                  <div class="stat__value">{{ wrongAnswerCount }}</div>
+                  <div class="stat__label">答错</div>
+                </div>
+                <div class="stat stat--violet">
+                  <div class="stat__value">{{ durationText }}</div>
+                  <div class="stat__label">用时</div>
+                </div>
+              </template>
+              <template v-else>
+                <div class="stat stat--sky">
+                  <div class="stat__value">{{ accuracyText }}</div>
+                  <div class="stat__label">正确率</div>
+                </div>
+                <div class="stat stat--amber">
+                  <div class="stat__value">{{ outcome.summary.skipped }}</div>
+                  <div class="stat__label">跳过</div>
+                </div>
+                <div class="stat stat--violet">
+                  <div class="stat__value">{{ durationText }}</div>
+                  <div class="stat__label">用时</div>
+                </div>
+              </template>
             </div>
           </section>
         </div>
@@ -261,14 +296,27 @@ function backToWords(): void {
           </template>
 
           <button
-            v-if="settle?.settled"
+            v-if="hasReward"
             class="btn btn--primary btn--block"
             type="button"
             @click="goReward"
           >
             查看收获
           </button>
-          <button class="btn btn--secondary btn--block" type="button" @click="drillAll">
+          <button
+            v-if="isReviewKind && weakWords.length > 0"
+            class="btn btn--secondary btn--block"
+            type="button"
+            @click="drillReviewWrong"
+          >
+            重练答错词（{{ weakWords.length }}）
+          </button>
+          <button
+            v-if="!isReviewKind"
+            class="btn btn--secondary btn--block"
+            type="button"
+            @click="drillAll"
+          >
             重新练习本次全部单词
           </button>
           <button

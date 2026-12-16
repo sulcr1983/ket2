@@ -1,0 +1,42 @@
+{
+  "$schema": "design/portrait-density-exemptions.json · check:portrait-density 豁免登记",
+  "usage": [
+    "本文件是 check:portrait-density 唯一的豁免来源；脚本禁止行内硬编码豁免。",
+    "每条豁免必须写全 page / rule / reason / decision / measured 五项，缺一即视为无效（脚本会报错退出）。",
+    "只豁免写明的那一条规则；同一页的 skeleton / 横屏辅助栏 / 右侧空白带仍然照常判定。",
+    "豁免不是「让它变绿」的手段：只登记有决策依据的形态差异；真实空洞必须修页面。"
+  ],
+  "rules": {
+    "column-hole": "不可滚动页的栏轨空洞 > 160px"
+  },
+  "exemptions": [
+    {
+      "page": "home",
+      "rule": "column-hole",
+      "reason": "用户 2026-12-16 明确要求首页去掉「Part 进度」卡、首页不承担背单词任务（D-210）。去掉后右栏只剩词库工具箱与宠物卡，短于左栏（背单词主行动卡 + 更多模块）；首页已没有可补的真实增量信息，按 D-168 不为填白新增模块专属内容或编造数据。",
+      "decision": "D-210 第 4 条",
+      "measured": "2026-12-16 实测 768×1024：col-b 空洞 336px、scroll=0；右侧空白带 30px、横屏辅助栏已隐藏、skeleton 0"
+    },
+    {
+      "page": "reading-passage",
+      "rule": "column-hole",
+      "reason": "阅读器的正文长度由课文决定，正文之下的留白是阅读页的正常形态；D-168 的修法是「用真实信息填充」，而竖屏阅读器没有可补的真实信息（查词走 Sheet、`.col-b--detail` 按设计隐藏、重点词在已发布包里 0 条确认），塞内容等于编造信息。",
+      "decision": "D-192 第 5 条",
+      "measured": "2026-12-15 实测 768×1024 · 6 句课文：col-a 空洞 468px、col-b 162px、scroll=0；右侧空白带 30px、横屏辅助栏已隐藏、skeleton 0"
+    },
+    {
+      "page": "speaking-result",
+      "rule": "column-hole",
+      "reason": "口语结果页的内容量由轮次数决定（Part 2 两轮时整页不足一屏），右列（逐轮 + 评分口径 + 操作）短于左列（评分卡 + 问题位置 / 正确表达 / 改进建议 + 回听）属正常形态；D-168 的修法是「用真实信息填充」，而这一页没有可补的真实信息——奖励卡不结算（D-199 第 7 条）、原始录音离开结果页即删除、评分口径已在右列、逐轮明细已在右列，再加内容只能重复或编造。",
+      "decision": "D-200 第 2 条",
+      "measured": "2026-12-15 实测 768×1024 · Part 2 两轮（1 轮已评分、1 轮文字）：col-b 空洞 432px、scroll=0；右侧空白带 30px、横屏辅助栏已隐藏、skeleton 0"
+    },
+    {
+      "page": "parts",
+      "rule": "column-hole",
+      "reason": "Part 列表的栏内容量由 Part 数决定：示例包 ket-core-parts 只有 2 个 Part，两栏内容都在 700px 左右收尾，底部约 250px 空白。D-168 的修法是「用真实信息填充」，而这一页没有可补的真实信息——整体进度、每个 Part 的已学 / 未学、当前 Part 的前 8 个词、今日额度都已在页面上；再塞内容只能重复数字（D-148）或编造。Part 数多的包（如 px-ket-listen 27 个 Part）列表会自然滚动填满。",
+      "decision": "D-205 第 5 条",
+      "measured": "2026-12-15 实测 768×1024 · 2 个 Part：col-a 空洞 270px、col-b 空洞 234px、scroll=0；右侧空白带 30px、横屏辅助栏已隐藏、skeleton 0"
+    }
+  ]
+}

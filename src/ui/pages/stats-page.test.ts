@@ -21,13 +21,15 @@ describe('stats page module tabs', () => {
     expect(labelPositions).toEqual([...labelPositions].sort((a, b) => a - b))
   })
 
-  it('marks locked modules and shows planned metrics instead of zeros', () => {
+  it('opens all four module tabs with real data and no locked placeholder (D-209)', () => {
     expect(page).toContain('role="tablist"')
     expect(page).toContain('stats-module')
-    expect(page).toContain('is-locked')
-    expect(page).toContain('plannedMetrics')
-    expect(page).toContain('统计即将开放')
-    expect(page).toContain('现在不显示 0 或假数据')
+    expect(page).not.toContain('统计即将开放')
+    expect(page).not.toContain('stats-locked')
+    expect(page).toContain('moduleKpis')
+    expect(page).toContain('各题型得分')
+    // 没有记录时如实说明，不放空图表、不造零值以外的东西
+    expect(page).toContain('这段时间还没有')
   })
 
   it('keeps the stats page free of scoped styles', () => {
@@ -67,15 +69,18 @@ describe('stats page module tabs', () => {
     expect(page).toContain('数据仅存本机')
   })
 
-  it('keeps future modules out of the bottom nav and router', () => {
+  it('keeps the six-item nav clickable now that all four modules are online (D-179)', () => {
     expect(tabbar).toContain("name: 'home'")
     expect(tabbar).toContain("name: 'words'")
+    expect(tabbar).toContain("name: 'exam'")
+    expect(tabbar).toContain("name: 'reading'")
+    expect(tabbar).toContain("name: 'speaking'")
     expect(tabbar).toContain("name: 'stats'")
-    expect(tabbar).not.toContain("name: 'exam'")
-    expect(tabbar).not.toContain("name: 'reading'")
-    expect(tabbar).not.toContain("name: 'speaking'")
-    expect(router).not.toContain("name: 'exam'")
+    // 读课文（T-156）与口语（T-160）都已上线：导航不再有锁定占位，路由都已登记
+    expect(tabbar).not.toContain('locked: true')
+    expect(router).toContain("name: 'exam'")
+    expect(router).toContain("name: 'reading'")
+    expect(router).toContain("name: 'speaking'")
     expect(router).not.toContain("name: 'passage'")
-    expect(router).not.toContain("name: 'speaking'")
   })
 })

@@ -36,27 +36,38 @@ const TAB_ROUTES = new Set([
   'vocab',
   'wrongbook',
   'wordSettings',
+  // D-179：真题模块首页与套题详情显示底栏；练习 / 模拟考（学习壳）与成绩报告隐藏
+  'exam',
+  'examPack',
+  // T-156：读课文模块首页显示底栏；阅读器是沉浸页，隐藏
+  'reading',
+  // T-160：口语模块首页与场景说明显示底栏；对话轮次与统一反馈是沉浸页，隐藏
+  'speaking',
+  'speakingScene',
 ])
 
 const route = useRoute()
 const router = useRouter()
 const showTabbar = computed(() => TAB_ROUTES.has(String(route.name ?? '')))
 
-/** 横屏左侧图标栏（原型 .rail）：首页 / 背单词 / 统计 + 我的 */
-const RAIL_ITEMS = [
+/** 横屏左侧图标栏（原型 .rail）：六项导航 + 我的（D-179） */
+const RAIL_ITEMS: Array<{ name: string; label: string; icon: string }> = [
   { name: 'home', label: '首页', icon: 'i-ph-house' },
   { name: 'words', label: '背单词', icon: 'i-ph-books' },
+  { name: 'exam', label: '真题', icon: 'i-ph-exam' },
+  { name: 'reading', label: '读课文', icon: 'i-ph-book-open' },
+  { name: 'speaking', label: '口语', icon: 'i-ph-microphone' },
   { name: 'stats', label: '统计', icon: 'i-ph-chart-bar' },
   { name: 'me', label: '我的', icon: 'i-ph-gear' },
 ]
 
 const activeName = computed(() => String(route.name ?? ''))
 
-/** 学习四关内不弹更新提示，避免答题/录音被打断（D-083）。 */
-const LEARNING_ROUTES = new Set(['quiz', 'card', 'read', 'spell'])
+/** 学习会话中不弹更新提示，避免答题/录音被打断（D-083）。 */
+const LEARNING_ROUTES = new Set(['quiz', 'card', 'read', 'spell', 'examPractice', 'examMock'])
 const isLearningRoute = computed(() => LEARNING_ROUTES.has(activeName.value))
 
-/** rail 归属：学习四关与词库子页都归「背单词」 */
+/** rail 归属：学习四关与词库子页都归「背单词」；真题子页归「真题」 */
 const RAIL_WORDS_ROUTES = new Set([
   'quiz',
   'card',
@@ -69,8 +80,21 @@ const RAIL_WORDS_ROUTES = new Set([
   'wrongbook',
   'wordSettings',
 ])
+const RAIL_EXAM_ROUTES = new Set(['examPack', 'examPractice', 'examMock', 'examReport'])
+/** 阅读器归属「读课文」（T-156） */
+const RAIL_READING_ROUTES = new Set(['readingPassage'])
+/** 口语子页归属「口语」（T-160） */
+const RAIL_SPEAKING_ROUTES = new Set(['speakingScene', 'speakingSession', 'speakingResult'])
 const railActive = computed(() =>
-  RAIL_WORDS_ROUTES.has(activeName.value) ? 'words' : activeName.value,
+  RAIL_WORDS_ROUTES.has(activeName.value)
+    ? 'words'
+    : RAIL_EXAM_ROUTES.has(activeName.value)
+      ? 'exam'
+      : RAIL_READING_ROUTES.has(activeName.value)
+        ? 'reading'
+        : RAIL_SPEAKING_ROUTES.has(activeName.value)
+          ? 'speaking'
+          : activeName.value,
 )
 
 /** 学习会话中离开需要确认；当前项不跳转（D-117 决策 4-B） */
@@ -110,7 +134,7 @@ function syncOnlineState(): void {
 }
 
 /** 自动应用更新只在顶层 tab 与页面可见时进行（D-083 安全时机；D-103 去掉手动按钮） */
-const AUTO_APPLY_ROUTES = new Set(['home', 'words', 'stats'])
+const AUTO_APPLY_ROUTES = new Set(['home', 'words', 'stats', 'exam'])
 const AUTO_APPLY_MS = 1200
 
 const app = useApp()
@@ -140,7 +164,21 @@ const disposeScrollRestoration = installScrollRestoration(router)
  * 入场动效（spec 14 §2.7.1）：只用于浏览型页面。
  * 学习四关的题干/选项/按钮禁止入场位移（§1 原则 6），笔试/朗读同理。
  */
-const REVEAL_ROUTES = new Set(['home', 'packs', 'pack', 'parts', 'stats', 'me', 'vocab', 'wrongbook'])
+const REVEAL_ROUTES = new Set([
+  'home',
+  'packs',
+  'pack',
+  'parts',
+  'stats',
+  'me',
+  'vocab',
+  'wrongbook',
+  'exam',
+  'examPack',
+  'reading',
+  'speaking',
+  'speakingScene',
+])
 let disposeReveals: (() => void) | null = null
 
 function syncReveals(): void {
@@ -154,6 +192,18 @@ function syncReveals(): void {
 }
 
 watch(activeName, syncReveals, { flush: 'post' })
+
+/**
+ * 跳过导航直达主内容（D-214）：hash 路由下 href="#main" 默认跳转会污染路由，
+ * 因此拦截默认行为，聚焦 main 并把当前滚动容器回到顶部。
+ */
+function skipToMain(): void {
+  const main = document.getElementById('main')
+  if (!main) return
+  const scroller = main.querySelector<HTMLElement>('.content, .learn-main')
+  if (scroller) scroller.scrollTop = 0
+  main.focus({ preventScroll: true })
+}
 
 onUnmounted(() => {
   disposeUpdate()
@@ -211,13 +261,15 @@ onMounted(async () => {
 
 <template>
   <div class="app">
-    <nav class="rail" :class="{ 'rail--learning': isLearningRoute }" aria-label="主导航">
+    <a class="skip-link" href="#main" @click.prevent="skipToMain">跳到主要内容</a>
+    <nav class="rail" :class="{ 'rail--learning': isLearningRoute }" aria-label="侧边主导航">
       <button
         v-for="item in RAIL_ITEMS"
         :key="item.name"
         class="rail__item"
         :class="{ 'is-on': railActive === item.name }"
         type="button"
+        :aria-current="railActive === item.name ? 'page' : undefined"
         @click="railGo(item.name)"
       >
         <UIcon :name="item.icon" />
@@ -230,9 +282,11 @@ onMounted(async () => {
         <UIcon name="i-ph-wifi-slash" />
         <span>现在离线，已下载的内容可以继续学。</span>
       </div>
-      <RouterView v-slot="{ Component }">
-        <component :is="Component" />
-      </RouterView>
+      <main id="main" class="app__main" tabindex="-1">
+        <RouterView v-slot="{ Component }">
+          <component :is="Component" />
+        </RouterView>
+      </main>
       <AppTabbar v-if="showTabbar" />
     </div>
     <UpdateNotice />

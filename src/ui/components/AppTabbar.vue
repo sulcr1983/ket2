@@ -2,7 +2,8 @@
 /**
  * 底部导航（原型 jade-v3.html `.tabbar > .tab`）
  *
- * - 3 tab：首页 / 背单词 / 统计（spec 12 §3.1）
+ * - 六项：首页 / 背单词 / 真题 / 读课文 / 口语 / 统计（D-179）；「我的」在首页右上角与横屏 `.rail`
+ * - 读课文（T-156）与口语（T-160）都已上线：可点；对话轮次与统一反馈是沉浸页，不显示底栏
  * - 图标 Phosphor（spec 14 §7）；结构/类名来自原型，样式来自 `src/ui/components.css`
  * - 本组件不写 scoped（spec 14 §8.2 第 9 条）
  */
@@ -19,9 +20,20 @@ interface Tab {
 const TABS: Tab[] = [
   { name: 'home', label: '首页', icon: 'i-ph-house', iconOn: 'i-ph-house-fill' },
   { name: 'words', label: '背单词', icon: 'i-ph-books', iconOn: 'i-ph-books-fill' },
+  { name: 'exam', label: '真题', icon: 'i-ph-exam', iconOn: 'i-ph-exam-fill' },
+  {
+    name: 'reading',
+    label: '读课文',
+    icon: 'i-ph-book-open',
+    iconOn: 'i-ph-book-open-fill',
+  },
+  {
+    name: 'speaking',
+    label: '口语',
+    icon: 'i-ph-microphone',
+    iconOn: 'i-ph-microphone-fill',
+  },
   { name: 'stats', label: '统计', icon: 'i-ph-chart-bar', iconOn: 'i-ph-chart-bar-fill' },
-  // 2026-12-11 修复：「我的」缺 tab 导致该页无任何全局导航、返回失效即死锁。
-  { name: 'me', label: '我的', icon: 'i-ph-user', iconOn: 'i-ph-user-fill' },
 ]
 
 /** 这些子页面归属「背单词」tab 高亮 */
@@ -39,21 +51,29 @@ const WORDS_SUBPAGES = new Set([
   'wrongbook',
 ])
 
-/** 归属「我的」tab 高亮 */
-const ME_SUBPAGES = new Set(['xunfei'])
+/** 这些子页面归属「真题」tab 高亮 */
+const EXAM_SUBPAGES = new Set(['examPack', 'examPractice', 'examMock', 'examReport'])
+
+/** 这些子页面归属「读课文」tab 高亮（T-156） */
+const READING_SUBPAGES = new Set(['readingPassage'])
+
+/** 这些子页面归属「口语」tab 高亮（T-160） */
+const SPEAKING_SUBPAGES = new Set(['speakingScene'])
 
 const route = useRoute()
 const router = useRouter()
 const current = computed(() => {
   const name = String(route.name ?? '')
   if (WORDS_SUBPAGES.has(name)) return 'words'
-  if (ME_SUBPAGES.has(name)) return 'me'
+  if (EXAM_SUBPAGES.has(name)) return 'exam'
+  if (READING_SUBPAGES.has(name)) return 'reading'
+  if (SPEAKING_SUBPAGES.has(name)) return 'speaking'
   return name
 })
 </script>
 
 <template>
-  <nav class="tabbar" aria-label="主导航">
+  <nav class="tabbar tabbar--six" aria-label="底部主导航">
     <button
       v-for="tab in TABS"
       :key="tab.name"

@@ -14,6 +14,7 @@ import { useRouter } from 'vue-router'
 import { useApp } from '@/ui/composables/useApp'
 import { useLastReward } from '@/ui/composables/useLearningSession'
 import { getPetView, type PetView } from '@/services/pet/read'
+import { getPackDetail } from '@/services/content/catalog'
 
 const app = useApp()
 const router = useRouter()
@@ -21,6 +22,7 @@ const last = useLastReward()
 
 const reward = ref(last.reward.value)
 const pet = ref<PetView>()
+const nextPartId = ref<string>()
 
 const stars = computed(() => Math.max(0, Math.min(3, reward.value?.stars ?? 0)))
 
@@ -56,13 +58,24 @@ const heroMeta = computed(() => {
   return r.partCompleted ? `Part 完成 · ${r.completed} 个词全部走完` : `本次学习 · ${r.completed} 个词`
 })
 
-async function loadPet(): Promise<void> {
+async function loadRewardData(): Promise<void> {
+  await app.boot().catch(() => undefined)
   const db = app.db.value
   if (!db) return
   pet.value = await getPetView(db).catch(() => undefined)
+  const r = reward.value
+  if (!r?.partCompleted) return
+  const detail = await getPackDetail(db, r.packId).catch(() => undefined)
+  if (!detail) return
+  const ordered = [...detail.parts].sort((a, b) => a.order - b.order)
+  const current = ordered.find((part) => part.partId === r.partId)
+  const next =
+    (current ? ordered.find((part) => part.order > current.order) : undefined) ??
+    ordered.find((part) => !part.done)
+  nextPartId.value = next?.partId
 }
 
-void loadPet()
+void loadRewardData()
 
 /** 离开即清空，保证「关闭后不提供重看入口」 */
 onBeforeUnmount(() => {
@@ -73,6 +86,14 @@ function goNext(): void {
   const r = reward.value
   if (!r) return
   if (r.partCompleted) {
+    if (nextPartId.value) {
+      router.replace({
+        name: 'quiz',
+        params: { packId: r.packId },
+        query: { kind: 'new', part: nextPartId.value },
+      })
+      return
+    }
     router.replace({ name: 'parts', params: { packId: r.packId } })
     return
   }
@@ -105,7 +126,7 @@ function backToPack(): void {
       </div>
     </div>
 
-    <div class="content content--float content--split content--vcenter">
+    <div class="content content--float content--split content--vcenter content--col-b-plain content--col-b">
       <div v-if="!reward" class="col-a">
         <section class="card card--center">
           <h2 class="card__title">没有可以领取的奖励</h2>
@@ -119,7 +140,7 @@ function backToPack(): void {
       <template v-else>
         <div class="col-a">
           <section class="card card--center">
-            <img class="pet__img pet__img--lg" src="/assets/generated/lumi-win@2x.webp" alt="宠物 Lumi" />
+            <img class="pet__img pet__img--lg" src="/assets/generated/lumi-win@2x.webp" alt="宠物 Lumi" width="120" height="120" loading="lazy" decoding="async" />
             <div v-if="stars > 0" class="stars" aria-hidden="true">
               <UIcon v-for="n in stars" :key="n" name="i-ph-star-fill" />
             </div>

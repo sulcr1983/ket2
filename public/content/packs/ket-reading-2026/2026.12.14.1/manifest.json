@@ -1,0 +1,12 @@
+{
+  "packId": "ket-reading-2026",
+  "version": "2026.12.14.1",
+  "schemaVersion": 1,
+  "name": "KET 阅读 Part 1–5",
+  "count": 214,
+  "sha256": "c0481688e0ae19cd1ddccdbe38f8396af9f66f24c8ef270eadcaa32853070bee",
+  "rawBytes": 239246,
+  "path": "pack.json",
+  "source": "content/source/data/questions.json",
+  "generatedAt": "2026-12-14T17:13:49.360Z"
+}

@@ -212,14 +212,14 @@ ES="C:/Users/Administrator/AppData/Local/Microsoft/WindowsApps/es.exe"
 |---|---|
 | Pages | `ket2`（**已部署** 2026-12-08：https://ket2.pages.dev） |
 | R2 内容 | `ket2-cloud-packs`（已建，未使用） |
-| R2 备份 | `ket2-cloud-backup`（已建，未使用） |
-| Worker | `ket2-cloud`（计划，L7/S5；未创建/部署） |
-| 域名 | Worker 计划 `ket2-cloud.tizifree.ccwu.cc` |
+| R2 备份 | `ket2-cloud-backup`（T-104b 起存同步日志与云端备份） |
+| Worker | `ket2-cloud`（**已部署** 2026-12-15：https://ket2-cloud.tizifree.ccwu.cc） |
+| 域名 | Worker 自定义域 `ket2-cloud.tizifree.ccwu.cc`（D-208） |
 
 - 池发布：不可变版本 + manifest + SHA；客户端先验整文件 SHA 再解析；单当前池 + 快照回滚。
 - 内容版本不可原地改；改内容升版本。
 - 不触碰 V1 `ket`/`ket-cloud` 资源；V1 `.env` 不打印/不导出。
-- 应用 Pages 已部署（`ket2`，2026-12-08）；Worker 未部署，不创建空部署。
+- 应用 Pages 已部署（`ket2`，2026-12-08）；Worker `ket2-cloud` 已按 T-104b 授权部署（2026-12-15），不创建空部署。
 - 发布/回滚细则见 `docs/spec/11-工程运行规范.md` §4。
 
 ---
@@ -330,7 +330,7 @@ ES="C:/Users/Administrator/AppData/Local/Microsoft/WindowsApps/es.exe"
 ## 20. 朗读评测（S3-4G，已完成）
 
 - **参考**：V1 已跑通的 `ket/speech.js`（本地 HMAC 签名、`wss://ise-api.xfyun.cn/v2/open-ise`、1280B 分片推流、48195 处理）与讯飞 ISE 官方 WebAPI 文档；不自造协议。
-- **解析**：`src/core/ise.ts`：read_* 总分/准确度/流畅度/完整度/标准度 → 百分制；跳过 sil/fil 伪词；无 total_score 返回 null。
+- **解析**：`src/platform/ise.ts`（原 `core/ise.ts` 已合并，platform 不 import core）：read_* 总分/准确度/流畅度/完整度/标准度 → 百分制；跳过 sil/fil 伪词；无 total_score 返回 null。
 - **评测**：`src/platform/ise.ts`：本地签名直连、WebSocket 推流、超时/断网/48195/无密钥/短音频均返回明确降级原因，不假造分数。
 - **落库**：`services/learning/reading.ts`：仅写 `events(words/read)`；不写 cards/reviews/FSRS，不落原始录音；opId 幂等。
 - **测试**：解析/协议 mock/服务 10 项；生产测试总计 109/109；真实讯飞 smoke 未跑（无本机密钥/录音），标未验证。

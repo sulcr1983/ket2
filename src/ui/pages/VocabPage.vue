@@ -9,26 +9,40 @@
  * 数据只走 listVocabulary（契约 §7），不直接读 cards 表。
  * 口径：未掌握 = 无卡或 state=New 且未首答；学习中 = 有卡未达掌握；已掌握 = state=Review 且达阈值。
  */
-import { computed, onMounted, ref, watch } from 'vue'
+import { computed, nextTick, onMounted, onUpdated, ref, shallowRef, watch } from 'vue'
+import { useRouter } from 'vue-router'
+import { useVirtualizer, type VirtualItem } from '@tanstack/vue-virtual'
 import { useApp } from '@/ui/composables/useApp'
 import { useBackNav } from '@/ui/composables/useBackNav'
 import SheetShell from '@/ui/components/SheetShell.vue'
 import { resetVocabFilters, useVocabFilters } from '@/ui/composables/vocabFilters'
 import { listVocabulary, setFavorite, type VocabularyItem } from '@/services/learning/library'
+import {
+  canUseVocabWorker,
+  listVocabularyInWorker,
+} from '@/services/learning/vocab-worker-client'
+import { userText } from '@/ui/composables/errorText'
 
 const app = useApp()
+const router = useRouter()
 const backNav = useBackNav()
 
 const loading = ref(true)
 const error = ref('')
-const items = ref<VocabularyItem[]>([])
+/** D-217：收藏等操作失败只做页内提示，不再用错误空态顶掉整张列表 */
+const actionError = ref('')
+// D-211：词汇条目只整体替换（load 后整体赋值），用 shallowRef 避免 1711 项被深度代理
+const items = shallowRef<VocabularyItem[]>([])
 // 筛选放模块级单例：返回本页时筛选与滚动位置保持一致，不会出现"换了内容却停在中间"
 const { keyword, bucket, letter, expanded } = useVocabFilters()
 const busy = ref('')
 /** D-111：详情统一走底部 Sheet，不再行内展开整页 */
 const sheetOpen = ref(false)
-const PAGE_SIZE = 120
-const visibleLimit = ref(PAGE_SIZE)
+/** D-212：虚拟滚动以页面 .content 为滚动容器，listRef/filterRef 用于测列表偏移 */
+const contentRef = ref<HTMLElement | null>(null)
+const listRef = ref<HTMLElement | null>(null)
+const filterRef = ref<HTMLElement | null>(null)
+const scrollMargin = ref(0)
 
 const BUCKETS = [
   ['all', '全部'],
@@ -80,21 +94,76 @@ const bucketCounts = computed(() => {
   return counts
 })
 
-const visibleItems = computed(() => filtered.value.slice(0, visibleLimit.value))
-const hasMore = computed(() => visibleLimit.value < filtered.value.length)
+/** D-212：列表在 .content 内的起点偏移；虚拟坐标 = 滚动容器内容坐标 */
+function measureScrollMargin(): void {
+  const list = listRef.value
+  const scroller = contentRef.value
+  if (!list || !scroller) return
+  const offset =
+    list.getBoundingClientRect().top - scroller.getBoundingClientRect().top + scroller.scrollTop
+  const next = Math.max(0, Math.round(offset))
+  if (next !== scrollMargin.value) scrollMargin.value = next
+}
 
-/** 筛选变化时收起详情并回到首批，避免详情显示已被筛掉的词。 */
-watch([keyword, bucket, letter], () => {
-  expanded.value = null
-  visibleLimit.value = PAGE_SIZE
+/**
+ * D-212：@tanstack/vue-virtual 虚拟滚动（只渲染可见行 + overscan）。
+ * estimateSize 用生产标准档实测行高 61px；大字体档（66.4px）等由 measureElement
+ * 的 ResizeObserver 动态测高修正，不写死行高。
+ */
+const virtualizer = useVirtualizer(
+  computed(() => ({
+    count: filtered.value.length,
+    getScrollElement: () => contentRef.value,
+    estimateSize: () => 61,
+    overscan: 5,
+    scrollMargin: scrollMargin.value,
+    getItemKey: (index: number) => filtered.value[index]?.eid ?? index,
+  })),
+)
+
+const virtualRows = computed(() =>
+  virtualizer.value
+    .getVirtualItems()
+    .map((virtualRow) => ({ virtualRow, item: filtered.value[virtualRow.index] }))
+    .filter((row): row is { virtualRow: VirtualItem; item: VocabularyItem } => Boolean(row.item)),
+)
+const totalSize = computed(() => virtualizer.value.getTotalSize())
+
+/**
+ * 动态行高测量按官方 dynamic 示例：模板用 v-for 数组 ref 收集行元素，
+ * 在 DOM 更新完成后统一 measureElement（一次布局），不在每行挂载的瞬间读
+ * getBoundingClientRect——否则新行插入会逐行触发强制同步布局，滚动时
+ * 整帧卡死（本机 4× CPU 实测 13fps → 批量测量后恢复）。
+ */
+const virtualItemEls = shallowRef<HTMLElement[]>([])
+function measureRows(): void {
+  virtualizer.value.measureElement(null)
+  for (const el of virtualItemEls.value) {
+    if (el) virtualizer.value.measureElement(el)
+  }
+}
+onMounted(measureRows)
+onUpdated(measureRows)
+
+watch(listRef, (el, _previous, onCleanup) => {
+  if (!el) return
+  measureScrollMargin()
+  const observer = new ResizeObserver(() => measureScrollMargin())
+  if (contentRef.value) observer.observe(contentRef.value)
+  if (filterRef.value) observer.observe(filterRef.value)
+  onCleanup(() => observer.disconnect())
 })
 
-watch(
-  () => items.value.length,
-  () => {
-    visibleLimit.value = PAGE_SIZE
-  },
-)
+/** 筛选变化时收起详情并回到列表开头，避免详情显示已被筛掉的词。 */
+watch([keyword, bucket, letter], async () => {
+  expanded.value = null
+  await nextTick()
+  measureScrollMargin()
+  const scroller = contentRef.value
+  if (scroller && scroller.scrollTop > scrollMargin.value) {
+    scroller.scrollTo({ top: scrollMargin.value })
+  }
+})
 
 const masteredCount = computed(() => items.value.filter((i) => i.bucket === 'mastered').length)
 const expandedItem = computed(() => items.value.find((i) => i.eid === expanded.value))
@@ -118,16 +187,32 @@ function fmtDate(value: unknown): string {
   return `${String(date.getMonth() + 1).padStart(2, '0')}-${String(date.getDate()).padStart(2, '0')}`
 }
 
+/** D-217：虚拟行是 role=button，聚合可读标签（词 + 释义 + 状态 + 收藏） */
+function rowLabel(item: VocabularyItem): string {
+  return `${item.w}，${item.zh}，${BUCKET_LABEL[item.bucket] ?? ''}${item.fav ? '，已收藏' : ''}`
+}
+
 async function load(): Promise<void> {
-  loading.value = true
+  // D-212：已有数据时刷新（如收藏）不清空列表/滚动位置，只在首次或空列表时显示骨架
+  if (!items.value.length) loading.value = true
   error.value = ''
+  actionError.value = ''
   try {
     await app.boot()
     const db = app.db.value
     if (!db) return
-    items.value = await listVocabulary(db)
+    if (canUseVocabWorker()) {
+      try {
+        items.value = await listVocabularyInWorker()
+      } catch {
+        // Worker 不可用/异常时回退主线程，功能不受影响
+        items.value = await listVocabulary(db)
+      }
+    } else {
+      items.value = await listVocabulary(db)
+    }
   } catch (e) {
-    error.value = e instanceof Error ? e.message : String(e)
+    error.value = userText(e)
   } finally {
     loading.value = false
   }
@@ -154,6 +239,13 @@ const primaryExample = computed(() => {
   return null
 })
 
+function drillWord(v: VocabularyItem): void {
+  const packId = app.currentPackId.value ?? v.packId
+  if (!packId) return
+  sheetOpen.value = false
+  router.push({ name: 'quiz', params: { packId }, query: { kind: 'drill', eids: v.eid } })
+}
+
 async function toggleFav(v: VocabularyItem): Promise<void> {
   const db = app.db.value
   const packId = String((v.card as { packId?: string } | undefined)?.packId ?? app.currentPackId.value ?? '')
@@ -163,7 +255,7 @@ async function toggleFav(v: VocabularyItem): Promise<void> {
     await setFavorite(db, { packId, eid: v.eid, fav: !v.fav })
     await load()
   } catch (e) {
-    error.value = e instanceof Error ? e.message : String(e)
+    actionError.value = userText(e)
   } finally {
     busy.value = ''
   }
@@ -191,8 +283,11 @@ onMounted(load)
       </div>
     </div>
 
-    <div class="content content--split">
-      <aside class="col-a" aria-label="词汇筛选与索引">
+    <div
+      ref="contentRef"
+      class="content content--split content--col-b-plain content--col-b content--detail"
+    >
+      <aside ref="filterRef" class="col-a col-a--alpha" aria-label="词汇筛选与索引">
       <label class="search">
         <UIcon name="i-ph-magnifying-glass" />
         <input
@@ -211,6 +306,7 @@ onMounted(load)
           type="button"
           class="chip chip--outline"
           :class="{ 'is-on': bucket === b[0] }"
+          :aria-pressed="bucket === b[0]"
           @click="bucket = b[0]"
         >
           {{ b[1] }} · {{ bucketCounts[b[0]] }}
@@ -222,6 +318,7 @@ onMounted(load)
           type="button"
           class="chip chip--outline"
           :class="{ 'is-on': letter === '' }"
+          :aria-pressed="letter === ''"
           @click="letter = ''"
         >
           全部
@@ -232,6 +329,7 @@ onMounted(load)
           type="button"
           class="chip chip--outline"
           :class="{ 'is-on': letter === l }"
+          :aria-pressed="letter === l"
           @click="letter = l"
         >
           {{ l }}
@@ -245,14 +343,14 @@ onMounted(load)
         <p class="meta">正在读取词汇…</p>
       </div>
 
-      <div v-else-if="error" class="empty">
+      <div v-else-if="error" class="empty" role="alert">
         <p class="empty__title">词汇表没能加载</p>
         <p class="meta">{{ error }}</p>
         <button class="btn btn--primary" type="button" @click="load">重试</button>
       </div>
 
       <div v-else-if="!filtered.length" class="empty" data-reveal style="--i: 0">
-        <img class="empty__art" src="/assets/generated/emptyshelf-96@2x.webp" alt="" />
+        <img class="empty__art" src="/assets/generated/emptyshelf-96@2x.webp" alt="" width="96" height="96" loading="lazy" decoding="async" />
         <p class="empty__title">{{ hasFilters ? '没有匹配的单词' : '这个词库还没有单词' }}</p>
         <p class="meta">{{ hasFilters ? '换个筛选或关键词试试。' : '先学一轮，词汇表就会有内容。' }}</p>
         <button
@@ -267,50 +365,79 @@ onMounted(load)
 
       <template v-else>
 
-        <div class="vlist vlist--rows" data-reveal style="--i: 0">
-          <div
-            v-for="v in visibleItems"
-            :key="v.eid"
-            class="vlist__row"
-            :class="{ 'is-on': expanded === v.eid }"
-            role="button"
-            tabindex="0"
-            @click="openDetail(v.eid)"
-            @keydown.enter.prevent="openDetail(v.eid)"
-            @keydown.space.prevent="openDetail(v.eid)"
+        <!-- D-217：列表摘要条（spec 14 §3.6.8），替代底部重复计数 -->
+        <div class="list-summary">
+          <p class="meta" role="status" aria-live="polite">
+            {{
+              hasFilters
+                ? `筛选后 ${filtered.length} / 共 ${items.length} 词`
+                : `共 ${items.length} 词`
+            }}
+          </p>
+          <button
+            v-if="hasFilters"
+            class="link"
+            type="button"
+            @click="resetVocabFilters()"
           >
-            <span class="vlist__word">
-              <b>{{ v.w }}</b>
-              <span v-if="v.ph" class="vlist__ph">{{ v.ph }}</span>
-            </span>
-            <span class="vlist__meta">
-              <span class="list__sub">{{ v.zh }}</span>
-            </span>
-            <!-- D-150：状态 chip 原先与释义一起塞在 .vlist__meta 内纵排，把该列顶到
-                 52px、整行 69px。拆成独立列后行高降到 60px，释义列反而变宽。 -->
-            <span class="chip" :class="BUCKET_CHIP[v.bucket]">{{ BUCKET_LABEL[v.bucket] }}</span>
-            <button
-              class="iconbtn vlist__fav"
-              type="button"
-              :aria-label="v.fav ? `取消收藏 ${v.w}` : `收藏 ${v.w}`"
-              :aria-pressed="v.fav"
-              :disabled="busy === v.eid"
-              @click.stop="toggleFav(v)"
-            >
-              <UIcon :name="v.fav ? 'i-ph-star-fill' : 'i-ph-star'" />
-            </button>
-          </div>
+            清空筛选
+          </button>
         </div>
 
-        <button
-          v-if="hasMore"
-          class="btn btn--secondary btn--block"
-          type="button"
-          @click="visibleLimit += PAGE_SIZE"
-        >
-          显示更多（剩余 {{ filtered.length - visibleLimit }} 词）
-        </button>
-        <p class="meta center">共 {{ filtered.length }} 词</p>
+        <p v-if="actionError && !sheetOpen" class="banner banner--error" role="alert">
+          <UIcon name="i-ph-warning-circle-fill" />
+          <span>{{ actionError }}</span>
+        </p>
+
+        <!-- D-212：虚拟滚动列表（@tanstack/vue-virtual）；外层 .vlist 仅作边框容器，
+             行绝对定位在 .vlist__spacer 内，随 .content 页面滚动 -->
+        <div ref="listRef" class="vlist vlist--rows" data-reveal style="--i: 0">
+          <div class="vlist__spacer" :style="{ '--vlist-total': `${totalSize}px` }">
+            <div
+              v-for="row in virtualRows"
+              :key="row.item.eid"
+              ref="virtualItemEls"
+              :data-index="row.virtualRow.index"
+              class="vlist__row"
+              :class="{
+                'is-on': expanded === row.item.eid,
+                'vlist__row--last': row.virtualRow.index === filtered.length - 1,
+              }"
+              :style="{ '--vlist-y': `${row.virtualRow.start - scrollMargin}px` }"
+              role="button"
+              tabindex="0"
+              :aria-label="rowLabel(row.item)"
+              :aria-posinset="row.virtualRow.index + 1"
+              :aria-setsize="filtered.length"
+              @click="openDetail(row.item.eid)"
+              @keydown.enter.prevent="openDetail(row.item.eid)"
+              @keydown.space.prevent="openDetail(row.item.eid)"
+            >
+              <span class="vlist__word">
+                <b>{{ row.item.w }}</b>
+                <span v-if="row.item.ph" class="vlist__ph">{{ row.item.ph }}</span>
+              </span>
+              <span class="vlist__meta">
+                <span class="list__sub">{{ row.item.zh }}</span>
+              </span>
+              <!-- D-150：状态 chip 原先与释义一起塞在 .vlist__meta 内纵排，把该列顶到
+                   52px、整行 69px。拆成独立列后行高降到 60px，释义列反而变宽。 -->
+              <span class="chip" :class="BUCKET_CHIP[row.item.bucket]">
+                {{ BUCKET_LABEL[row.item.bucket] }}
+              </span>
+              <button
+                class="iconbtn vlist__fav"
+                type="button"
+                :aria-label="row.item.fav ? `取消收藏 ${row.item.w}` : `收藏 ${row.item.w}`"
+                :aria-pressed="row.item.fav"
+                :disabled="busy === row.item.eid"
+                @click.stop="toggleFav(row.item)"
+              >
+                <UIcon :name="row.item.fav ? 'i-ph-star-fill' : 'i-ph-star'" />
+              </button>
+            </div>
+          </div>
+        </div>
       </template>
       </div>
 
@@ -332,6 +459,10 @@ onMounted(load)
     <!-- 词汇详情（D-111）：概览 → 例句与搭配 → 学习状态 → 操作 -->
     <SheetShell v-model:open="sheetOpen" :title="expandedItem ? expandedItem.w : '单词详情'">
       <div v-if="expandedItem" class="stack">
+        <p v-if="actionError" class="banner banner--error" role="alert">
+          <UIcon name="i-ph-warning-circle-fill" />
+          <span>{{ actionError }}</span>
+        </p>
         <!-- D-157：把原来平铺的「一堆 p 标签」重做成四段式层次。
              词头卡（大字+音标+释义+孩子话）→ 例句卡（引用式）→ 状态 KPI 小卡 → 折叠的原始数据。 -->
         <section class="card word-detail__head">
@@ -398,6 +529,15 @@ onMounted(load)
             </p>
           </details>
         </section>
+        <div class="row">
+          <button
+            class="btn btn--primary btn--sm grow"
+            type="button"
+            @click="drillWord(expandedItem)"
+          >
+            加入复习
+          </button>
+        </div>
       </div>
     </SheetShell>
   </section>

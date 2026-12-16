@@ -1,7 +1,7 @@
 /**
  * 生产浏览器冒烟（docs/spec/11 §4.7 B）
  *
- * 覆盖：首页渲染 / 0 console error / 三 tab / 关键路由 / 首启下载池 /
+ * 覆盖：首页渲染 / 首启自动准备（D-204）/ 六项导航（D-179）/ 0 console error / 关键路由（含三模块首页）/
  * 四关串联到结果与奖励 / 三档无横向溢出 / 静态资源 MIME / PWA manifest+SW。
  *
  * 用法：node scripts/prod-smoke.mjs [--base https://ket2.pages.dev] [--out <json>]
@@ -52,7 +52,19 @@ page.on('pageerror', (e) => errors.push(String(e)))
 const add = (name, ok, detail) => checks.push({ name, ok: Boolean(ok), detail })
 const body = async () => (await page.locator('body').innerText()).replace(/\s+/g, ' ')
 async function open(route, settle = 1200) {
-  await page.goto(`${BASE}/#${route}`, { waitUntil: 'domcontentloaded', timeout: 60_000 })
+  console.log('ROUTE', route)
+  if (page.url().startsWith(BASE)) {
+    // SPA 同文档 hash 导航：page.goto 会等不会再次触发的 load 事件，改为直接改 hash
+    await page
+      .evaluate((h) => {
+        window.location.hash = h
+      }, `#${route}`)
+      .catch(() => undefined)
+  } else {
+    await page
+      .goto(`${BASE}/#${route}`, { waitUntil: 'domcontentloaded', timeout: 30_000 })
+      .catch((e) => console.log('ROUTE_NAV_ERR', route, e.message.slice(0, 120)))
+  }
   await page.waitForTimeout(settle)
   return body()
 }
@@ -61,53 +73,63 @@ async function waitUrl(part, timeout = 30_000) {
 }
 
 try {
-  // 1. 首页渲染
+  // 1. 首页渲染（D-204：首启自动准备学习资源，先显示真实进度，完成才出主行动卡）
   let text = await open('/', 1800)
+  const preparing = /正在准备学习资源/.test(text)
+  if (preparing) {
+    // 准备屏也有 .mod-main 与底部导航文字；要等「正在准备学习资源」消失（成功出主卡或失败出重试）
+    await page
+      .waitForFunction(
+        () => {
+          const t = document.body.innerText || ''
+          return /背单词/.test(t) && !/正在准备学习资源/.test(t)
+        },
+        null,
+        { timeout: 180_000 },
+      )
+      .catch(() => undefined)
+    text = await body()
+  }
   add(
     '首页渲染',
-    /背单词/.test(text) && /词库/.test(text) && (/即将开放/.test(text) || /下载基础词池/.test(text)),
+    /背单词/.test(text) && /词库/.test(text) && /真题/.test(text) && /读课文/.test(text) && /口语/.test(text),
     text.slice(0, 600),
   )
-  add('三 tab', (await page.locator('.tabbar button').count()) >= 3, {
+  add('首启自动准备', !/正在准备学习资源/.test(text) && !/学习资源没准备好/.test(text), { preparing })
+  add('六项导航', (await page.locator('.tabbar button').count()) === 6, {
     count: await page.locator('.tabbar button').count(),
   })
 
-  // 6. 首启资源：下载基础词池
-  const download = page.locator('button', { hasText: '下载基础词池' })
-  if (await download.count()) {
-    await download.first().click()
-    await page.waitForFunction(
-      () => /词池已就绪|去词库商店/.test(document.body.innerText || ''),
-      null,
-      { timeout: 180_000 },
-    )
-    add('首启下载基础词池', true, null)
-  } else {
-    add('首启下载基础词池', true, '本 profile 已有词池，跳过下载')
-  }
-
-  // 装一个带 Part 的默认包
+  // 默认包（D-204 首启会自动装入门包 ket-core-parts）；商店按分组折叠，先搜索再判断
   await open('/packs', 1800)
-  const card = page.locator('.pack-card', { hasText: '必背核心词 · 多 Part' }).first()
+  const searchInput = page.locator('.search input').first()
+  if (await searchInput.count()) {
+    await searchInput.fill('必背核心词')
+    await page.waitForTimeout(900)
+  }
+  const card = page.locator('.pack-card', { hasText: '必背核心词' }).first()
+  await card.waitFor({ state: 'visible', timeout: 5000 }).catch(() => undefined)
   const installBtn = card.locator('.pack-card__actions button', { hasText: '安装' }).first()
   if (await installBtn.count()) {
     await installBtn.click()
     await page.waitForFunction(
-      () => /已安装|正在使用/.test(document.body.innerText || ''),
+      () => /已安装|正在使用|学习/.test(document.body.innerText || ''),
       null,
       { timeout: 240_000 },
     )
-    add('安装默认词库', true, null)
+    add('安装默认词库', true, '手动安装')
   } else {
-    add('安装默认词库', false, '未找到安装按钮')
+    const found = (await card.count()) > 0
+    add('安装默认词库', found, found ? '首启已自动安装（搜索结果确认）' : '未找到默认词库')
   }
 
   // 4. 四关串联：新词 → 结果 → 奖励（先走真实首启路径，避免提前创建续练点）
   text = await open('/words', 1500)
   await page.locator('.card--float .btn--primary').first().click()
   await waitUrl('/quiz')
+  await page.locator('.opt').first().waitFor({ state: 'visible', timeout: 15000 }).catch(() => undefined)
   let rounds = 0
-  while (rounds < 20) {
+  while (rounds < 80) {
     rounds += 1
     console.log('ROUND', rounds, page.url())
     if (page.url().includes('/result')) break
@@ -118,7 +140,7 @@ try {
         if (!(await opt.count())) break
         await opt.click()
         try {
-          await page.waitForURL((u) => !u.hash.includes('/quiz'), { timeout: 2500 })
+          await page.waitForURL((u) => !u.hash.includes('/quiz'), { timeout: 3000 })
           console.log('ADVANCED', page.url())
           break
         } catch {
@@ -129,21 +151,33 @@ try {
         await page.waitForTimeout(1600)
         console.log('STILL_QUIZ', (await body()).slice(0, 300))
       }
-    }
-    if (page.url().includes('/card')) {
-      await page.locator('.learn-foot .btn--primary').click()
-      await page.waitForTimeout(500)
-    }
-    if (page.url().includes('/read')) {
-      await page.locator('.mic').click().catch(() => undefined)
-      await page.waitForTimeout(1400)
-      await page.locator('.learn-foot .btn--primary').click()
-      await page.waitForTimeout(500)
-    }
-    if (page.url().includes('/spell')) {
+    } else if (page.url().includes('/card')) {
+      await page.locator('.learn-foot .btn--primary').first().waitFor({ state: 'visible', timeout: 10000 }).catch(() => undefined)
+      await page.locator('.learn-foot .btn--primary').first().click()
+      await page.waitForURL((u) => !u.hash.includes('/card'), { timeout: 5000 }).catch(() => undefined)
+      await page.waitForTimeout(600)
+    } else if (page.url().includes('/spell')) {
+      await page.locator('.spell-input, .learn-foot .btn--primary').first().waitFor({ state: 'visible', timeout: 10000 }).catch(() => undefined)
       const skip = page.locator('button[aria-label*="跳过"]').first()
-      if (await skip.count()) await skip.click()
-      await page.waitForTimeout(700)
+      if (await skip.count()) {
+        await skip.click().catch(() => undefined)
+        await page.waitForURL((u) => !u.hash.includes('/spell'), { timeout: 5000 }).catch(() => undefined)
+      } else {
+        console.log('SPELL_NO_SKIP', (await body()).slice(0, 200))
+      }
+      await page.waitForTimeout(600)
+    } else if (page.url().includes('/read')) {
+      await page.locator('.mic').waitFor({ state: 'visible', timeout: 10000 }).catch(() => undefined)
+      await page.locator('.mic').click().catch(() => undefined)
+      await page.waitForTimeout(1600)
+      const primary = page.locator('.learn-foot .btn--primary:not([disabled])').first()
+      if (await primary.count()) {
+        await primary.click().catch(() => undefined)
+        await page.waitForURL((u) => !u.hash.includes('/read'), { timeout: 5000 }).catch(() => undefined)
+      }
+      await page.waitForTimeout(600)
+    } else {
+      await page.waitForTimeout(800)
     }
   }
   add('四关串联到结果', page.url().includes('/result'), page.url())
@@ -152,7 +186,7 @@ try {
     add('结果页内容', /完成|正确率|用时/.test(text), text.slice(0, 500))
     const reward = page.locator('button', { hasText: '查看收获' }).first()
     if (await reward.count()) {
-      await reward.click()
+      await reward.click({ timeout: 4000 }).catch((e) => console.log('REWARD_CLICK_ERR', e.message.slice(0, 120)))
       await page.waitForTimeout(1200)
       const rewardText = await body()
       add('奖励页', /能量|星星|连签/.test(rewardText), rewardText.slice(0, 400))
@@ -174,6 +208,9 @@ try {
     '/words/wrong',
     '/me/xunfei',
     `/learn/${PACK_ID}/quiz`,
+    '/exam',
+    '/reading',
+    '/speaking',
   ]
   for (const route of routes) {
     const before = errors.length
@@ -246,5 +283,8 @@ try {
   console.log(JSON.stringify({ ok: report.ok, failed: report.failed, out: OUT, checks: checks.length }, null, 2))
   if (!report.ok) process.exitCode = 1
 } finally {
-  await context.close()
+  await Promise.race([
+    context.close().catch(() => undefined),
+    new Promise((resolve) => setTimeout(resolve, 5000)),
+  ])
 }

@@ -5,6 +5,7 @@ import {
   systemRecognitionVariant,
   variantForItem,
   withVariantOverride,
+  wordAudioPolicy,
 } from './recognition'
 
 describe('recognition variant policy', () => {
@@ -55,5 +56,12 @@ describe('recognition variant policy', () => {
     })
     expect(isRecognitionVariant('listening')).toBe(true)
     expect(isRecognitionVariant('audio')).toBe(false)
+  })
+
+  it('hides word audio before answering zh2en and reinforces after (D-203)', () => {
+    expect(wordAudioPolicy('zh2en', false)).toBe('hidden')
+    expect(wordAudioPolicy('zh2en', true)).toBe('reinforce')
+    expect(wordAudioPolicy('en2zh', false)).toBe('prompt')
+    expect(wordAudioPolicy('listening', false)).toBe('prompt')
   })
 })

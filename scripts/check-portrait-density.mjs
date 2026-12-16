@@ -10,8 +10,18 @@
  *
  * 用法：npm run dev 后 `node scripts/check-portrait-density.mjs`
  */
-import { findChrome, loadChromium, SETTLE_MS } from './lib/page-audit.mjs'
-import { seed } from './lib/fixture-seed.mjs'
+import { readFileSync } from 'node:fs'
+import { resolve } from 'node:path'
+import { findChrome, loadChromium, root, SETTLE_MS, visibleSkeletonCount } from './lib/page-audit.mjs'
+import {
+  QUIZ_SESSIONS,
+  READING,
+  READING_PASSAGES,
+  SPEAKING,
+  SPEAKING_SCENES,
+  SPEAKING_SESSIONS,
+  seed,
+} from './lib/fixture-seed.mjs'
 
 const BASE = process.env.PAGE_BASE || 'http://localhost:5173'
 const BLANK_BELOW_LIMIT = 160
@@ -23,6 +33,27 @@ const BLANK_RIGHT_LIMIT = 96
  */
 const AUX_STICKY_BAND = 480
 
+/**
+ * 豁免登记（T-165）：只豁免写明的那一条规则，其余判定照常。
+ * 缺字段即报错退出——豁免不是「让它变绿」的手段。
+ */
+function loadExemptions() {
+  const file = resolve(root, 'design', 'portrait-density-exemptions.json')
+  const raw = JSON.parse(readFileSync(file, 'utf8'))
+  const list = Array.isArray(raw.exemptions) ? raw.exemptions : []
+  const REQUIRED = ['page', 'rule', 'reason', 'decision', 'measured']
+  const bad = list.filter((ex) => REQUIRED.some((f) => !ex?.[f] || String(ex[f]).trim() === ''))
+  if (bad.length) {
+    console.error('[fail] design/portrait-density-exemptions.json 有无效豁免（缺 reason/decision/measured 等不得放行）：')
+    bad.forEach((ex) => console.error(`  - ${ex?.page ?? '(无 page)'} / ${ex?.rule ?? '(无 rule)'}`))
+    process.exit(1)
+  }
+  return new Set(list.map((ex) => `${ex.page}::${ex.rule}`))
+}
+
+const exemptionSet = loadExemptions()
+const exempted = (pageId, rule) => exemptionSet.has(`${pageId}::${rule}`)
+
 const PAGES = [
   { id: 'home', path: '/', selector: '.hero--home', title: '小S英语' },
   { id: 'words', path: '/words', selector: '.hero--words', title: '背单词' },
@@ -30,6 +61,34 @@ const PAGES = [
   { id: 'stats', path: '/stats', selector: '.hero--stats', title: '统计' },
   { id: 'vocab', path: '/words/list', selector: '.content', title: '词汇表' },
   { id: 'me', path: '/me', selector: '.content', title: '我的' },
+  // ---- 背词 Part 列表（D-205 重设计后登记）----
+  { id: 'parts', path: '/pack/ket-core-parts/parts', selector: '.parts-grid', title: 'Part 列表' },
+  // ---- 真题模块（T-153）；练习 / 模拟考走学习壳（无 .content），与既有 learn 页一样不在本门禁范围 ----
+  { id: 'exam', path: '/exam', selector: '.hero--exam', title: '真题' },
+  { id: 'exam-pack', path: '/exam/pack/ket-reading-2026', selector: '.parts-grid', title: 'Part 列表' },
+  { id: 'exam-report', path: `/exam/report/${QUIZ_SESSIONS.report}`, selector: '.stats', title: '成绩报告' },
+  // ---- 阅读模块（T-157 / T-165）：模块首页 + 阅读器（阅读器的栏轨空洞按 D-192 第 5 条登记豁免）----
+  { id: 'reading', path: '/reading', selector: '.hero--reading', title: '读课文' },
+  {
+    id: 'reading-passage',
+    path: `/reading/passage/${READING.packId}/${READING_PASSAGES.audio}`,
+    selector: '.passage',
+    title: '句子',
+  },
+  // ---- 口语模块（T-161）：模块首页 / 场景说明 / 统一反馈；对话轮次走学习壳（无 .content），与真题练习一样不在本门禁范围 ----
+  { id: 'speaking', path: '/speaking', selector: '.hero--speaking', title: '口语' },
+  {
+    id: 'speaking-scene',
+    path: `/speaking/scene/${SPEAKING.packId}/${SPEAKING_SCENES.part2}`,
+    selector: '.scene-img',
+    title: '场景说明',
+  },
+  {
+    id: 'speaking-result',
+    path: `/speaking/result/${SPEAKING_SESSIONS.done}`,
+    selector: '.card--center',
+    title: '对话完成',
+  },
 ]
 
 const chromium = loadChromium()
@@ -80,6 +139,8 @@ try {
 
 const rows = []
 const failures = []
+/** 命中已登记豁免的项：不计失败，但仍列出供人工复核。 */
+const exemptedRows = []
 for (const target of PAGES) {
   // 每个页面都从 about:blank 完整加载，避免 hash-only 导航继承上一页状态或残留 skeleton
   await page.goto('about:blank').catch(() => null)
@@ -95,11 +156,11 @@ for (const target of PAGES) {
     { timeout: 12000 },
   ).catch(() => null)
 
-  // 等真实内容态：skeleton 连续 3 次为 0 才算稳定；这是等待真实加载，不是放宽阈值
+  // 等真实内容态：可见 skeleton 连续 3 次为 0 才算稳定；这是等待真实加载，不是放宽阈值
   let stable = 0
   for (let i = 0; i < 100 && stable < 3; i += 1) {
     await page.waitForTimeout(300)
-    const count = await page.evaluate(() => document.querySelectorAll('.skeleton').length)
+    const count = await page.evaluate(visibleSkeletonCount)
     stable = count === 0 ? stable + 1 : 0
   }
   await page.waitForTimeout(600)
@@ -203,10 +264,16 @@ for (const target of PAGES) {
 
     const scrollable = content ? content.scrollHeight > content.clientHeight + 2 : false
     const detailVisible = visible(document.querySelector('.col-b--detail'))
+    // 只数真正画出来的骨架屏：状态稿骨架常驻 DOM 但 display:none（spec 14 §3.14）
+    const skeletonShown = [...document.querySelectorAll('.skeleton')].some((el) => {
+      const cs = getComputedStyle(el)
+      return cs.display !== 'none' && cs.visibility !== 'hidden' && el.getBoundingClientRect().height > 0
+    })
 
     return {
       compileError,
-      skeleton: !!document.querySelector('.skeleton'),
+      skeleton: skeletonShown,
+      hasContent: !!content,
       scrollable,
       maxBand,
       maxRightBand: Math.round(maxRightBand),
@@ -222,6 +289,17 @@ for (const target of PAGES) {
 
   if (measured.compileError || measured.skeleton) {
     failures.push(`${target.id}: 页面未就绪（compileError=${measured.compileError}, skeleton=${measured.skeleton}）`)
+    continue
+  }
+  /**
+   * 防假通过（T-165）：缺 `.content` 或一个可见块都没量到时，maxBand / maxRightBand 都是 0，
+   * 旧判定会直接「通过」——那不是通过，是没量到。登记的页面都必须有 `.content`。
+   */
+  if (!measured.hasContent || measured.visibleBlocks === 0) {
+    failures.push(
+      `${target.id}: 没量到内容（hasContent=${measured.hasContent}, blocks=${measured.visibleBlocks}）——` +
+        '页面缺 .content 或内容未渲染，不能算通过',
+    )
     continue
   }
   if (measured.detailVisible) {
@@ -252,10 +330,12 @@ for (const target of PAGES) {
   } else {
     const holes = tracks.filter((t) => t.band !== null && t.band > BLANK_BELOW_LIMIT)
     if (holes.length) {
-      failures.push(
-        `${target.id}: 栏轨空洞超过 ${BLANK_BELOW_LIMIT}px：` +
-          holes.map((t) => `${t.cls}=${t.band}px`).join(', '),
-      )
+      const detail = holes.map((t) => `${t.cls}=${t.band}px`).join(', ')
+      if (exempted(target.id, 'column-hole')) {
+        exemptedRows.push(`${target.id}: 栏轨空洞 ${detail}（已登记豁免：design/portrait-density-exemptions.json）`)
+      } else {
+        failures.push(`${target.id}: 栏轨空洞超过 ${BLANK_BELOW_LIMIT}px：${detail}`)
+      }
     }
   }
   if (measured.maxRightBand > BLANK_RIGHT_LIMIT) {
@@ -274,6 +354,11 @@ for (const row of rows) {
     `scroll=${row.scrollable ? 1 : 0} detail=${row.detailVisible ? 1 : 0} ` +
     `display=${row.contentDisplay} blocks=${row.visibleBlocks}`,
   )
+}
+
+if (exemptedRows.length) {
+  console.log('\n已登记豁免（design/portrait-density-exemptions.json，不计失败但需人工复核）：')
+  for (const line of exemptedRows) console.log(`  - ${line}`)
 }
 
 if (failures.length) {

@@ -1,0 +1,201 @@
+{
+  "generatedAt": "2026-12-14T15:43:57.588Z",
+  "questionSource": "content/source/data/questions.json",
+  "packSource": "content/source/packs-v1/p/ket-builtin-original/2026.11.17/pack.json",
+  "packSourceQuestionUnits": 226,
+  "jsonQuestionObjects": 221,
+  "delta": 5,
+  "contentDifferences": 0,
+  "deltaExplanation": [
+    "题库包按「题」计数：完形填空按空拆成多题（r5 6 题、l2 5 题），文本块不作为题目对象。",
+    "questions.json 按「对象」计数：set-stem 文本块各占 1 个对象，完形填空整篇占 1 个对象。",
+    "因此 226 − 221 = 5。",
+    "逐题比对（选项 / 答案 / 图片 / 空位 accept / 文本块）无差异，差异只来自计数口径。"
+  ],
+  "mapping": [
+    {
+      "packPartId": "r1",
+      "packNo": 1,
+      "partNo": 1,
+      "derivedBy": "section+no",
+      "packKind": "mc",
+      "packQuestions": 192,
+      "jsonObjects": 192,
+      "jsonUnits": 192,
+      "stemId": null,
+      "stemType": null,
+      "stemTextMatch": null,
+      "problems": []
+    },
+    {
+      "packPartId": "r2",
+      "packNo": 2,
+      "partNo": 2,
+      "derivedBy": "section+no",
+      "packKind": "match",
+      "packQuestions": 7,
+      "jsonObjects": 8,
+      "jsonUnits": 7,
+      "stemId": "r2s1",
+      "stemType": "set-stem",
+      "stemTextMatch": true,
+      "problems": []
+    },
+    {
+      "packPartId": "r3",
+      "packNo": 3,
+      "partNo": 3,
+      "derivedBy": "section+no",
+      "packKind": "mc",
+      "packQuestions": 5,
+      "jsonObjects": 6,
+      "jsonUnits": 5,
+      "stemId": "r3s1",
+      "stemType": "set-stem",
+      "stemTextMatch": true,
+      "problems": []
+    },
+    {
+      "packPartId": "r4",
+      "packNo": 4,
+      "partNo": 4,
+      "derivedBy": "section+no",
+      "packKind": "cloze-mc",
+      "packQuestions": 6,
+      "jsonObjects": 7,
+      "jsonUnits": 6,
+      "stemId": "r4s1",
+      "stemType": "set-stem",
+      "stemTextMatch": true,
+      "problems": []
+    },
+    {
+      "packPartId": "r5",
+      "packNo": 5,
+      "partNo": 5,
+      "derivedBy": "section+no",
+      "packKind": "cloze-open",
+      "packQuestions": 6,
+      "jsonObjects": 1,
+      "jsonUnits": 6,
+      "stemId": "r5s1",
+      "stemType": "cloze",
+      "stemTextMatch": true,
+      "problems": []
+    },
+    {
+      "packPartId": "l1",
+      "packNo": 10,
+      "partNo": 10,
+      "derivedBy": "audio:aud_l3s1",
+      "packKind": "mc",
+      "packQuestions": 5,
+      "jsonObjects": 6,
+      "jsonUnits": 5,
+      "stemId": "l3s1",
+      "stemType": "set-stem",
+      "stemTextMatch": null,
+      "problems": []
+    },
+    {
+      "packPartId": "l2",
+      "packNo": 2,
+      "partNo": 11,
+      "derivedBy": "audio:aud_l4s1",
+      "packKind": "gap",
+      "packQuestions": 5,
+      "jsonObjects": 1,
+      "jsonUnits": 5,
+      "stemId": "l4s1",
+      "stemType": "cloze",
+      "stemTextMatch": true,
+      "problems": []
+    }
+  ],
+  "packOnly": [],
+  "jsonOnly": [],
+  "unmapped": [],
+  "sourceAnomalies": [
+    {
+      "packPartId": "l2",
+      "packNo": 2,
+      "derivedPartNo": 11,
+      "derivedBy": "audio:aud_l4s1",
+      "reason": "V1 包 Part 号与 questions.json 的 part 不一致，按 audio 推导"
+    }
+  ],
+  "packQuestionsWithoutStemFields": 226,
+  "missingStem": [
+    {
+      "id": "l3s1",
+      "part": 10,
+      "type": "set-stem"
+    }
+  ],
+  "missingStemInScope": [],
+  "excludedForMissingStem": 0,
+  "deferredListening": [
+    {
+      "id": "l3s1",
+      "part": 10,
+      "type": "set-stem",
+      "kind": "listen",
+      "setId": null,
+      "audio": "assets/audio/q/l3s1.mp3"
+    },
+    {
+      "id": "l3s1q1",
+      "part": 10,
+      "type": "mc3",
+      "kind": "listen",
+      "setId": "l3s1",
+      "audio": null
+    },
+    {
+      "id": "l3s1q2",
+      "part": 10,
+      "type": "mc3",
+      "kind": "listen",
+      "setId": "l3s1",
+      "audio": null
+    },
+    {
+      "id": "l3s1q3",
+      "part": 10,
+      "type": "mc3",
+      "kind": "listen",
+      "setId": "l3s1",
+      "audio": null
+    },
+    {
+      "id": "l3s1q4",
+      "part": 10,
+      "type": "mc3",
+      "kind": "listen",
+      "setId": "l3s1",
+      "audio": null
+    },
+    {
+      "id": "l3s1q5",
+      "part": 10,
+      "type": "mc3",
+      "kind": "listen",
+      "setId": "l3s1",
+      "audio": null
+    },
+    {
+      "id": "l4s1",
+      "part": 11,
+      "type": "cloze",
+      "kind": "listen-cloze",
+      "setId": null,
+      "audio": "assets/audio/q/l4s1.mp3"
+    }
+  ],
+  "deferredListeningCount": 7,
+  "notes": [
+    "题库包内题目对象只有 no/opts/answer/img/accept/vocab，没有题干、id、解析；题干与解析全部来自 questions.json。",
+    "本轮入库 214 题（part 1–2–3–4–5），因缺题干剔除 0 题。",
+    "听力等后置对象共 7 个（D-176 第 2 条）；其中 set-stem 的 blocks 为空、题干在 script 里。"
+  ]
+}

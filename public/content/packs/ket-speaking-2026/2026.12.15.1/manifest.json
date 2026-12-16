@@ -1,0 +1,12 @@
+{
+  "packId": "ket-speaking-2026",
+  "version": "2026.12.15.1",
+  "schemaVersion": 1,
+  "name": "KET 口语演练 Part 1–2",
+  "count": 51,
+  "sha256": "f3fdef87a16ca14f309967b640e58869ef0eba6687fb9907ad8a855b2e42c671",
+  "rawBytes": 47204,
+  "path": "pack.json",
+  "source": "content/source/data/wordpacks/speaking-ket-part1-part2.json",
+  "generatedAt": "2026-12-15T07:32:43.898Z"
+}

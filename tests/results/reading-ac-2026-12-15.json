@@ -1,0 +1,222 @@
+{
+  "base": "http://localhost:5173",
+  "date": "2026-12-15",
+  "ac": {
+    "AC-R01": {
+      "sentences": 6,
+      "currentIndex": 2,
+      "readCount": 2,
+      "zhBefore": 0,
+      "zhAfterOn": 6,
+      "zhAfterOff": 0,
+      "statusBefore": "第 3 / 6 句 · 已暂停",
+      "statusPlaying": "第 3 / 6 句 · 播放中",
+      "statusAfterPlay": "第 5 / 6 句 · 播放中",
+      "audioHint": [],
+      "kwHighlight": 0,
+      "playEvents": 0,
+      "scan": {
+        "tokens": 76,
+        "foundWord": "Hard",
+        "missingWord": "Sombat"
+      },
+      "lookup": {
+        "sheetOpen": true,
+        "word": "hard",
+        "phonetic": "hɑ:d",
+        "zh": "a. 坚硬的、硬的、难的、艰苦的、困难的、坚固的、猛烈的、艰难的、结实的、确实的",
+        "example": "The stone is hard.",
+        "source": "来源与原始数据词池 2026.12.5.1 · slug: hard · 查词不写学习数据",
+        "primaryCount": 1
+      }
+    },
+    "AC-R03": {
+      "cardsBefore": 23,
+      "reviewsBefore": 20,
+      "speakMessage": null,
+      "sheetClosed": true,
+      "missing": {
+        "sheetOpen": true,
+        "title": "暂无释义",
+        "text": "暂无释义词池里没有找到 “Sombat”。收藏到生词本收藏自建词库还没开放，查不到的词暂时不能收藏。知道了",
+        "passageStillThere": true
+      },
+      "cardsAfter": 23,
+      "reviewsAfter": 20
+    },
+    "AC-R04": {
+      "target": {
+        "index": 20,
+        "word": "tables",
+        "eid": "e_een7exxp",
+        "packId": "ket-core-parts"
+      },
+      "addFirst": "已加入 1 个词",
+      "cardsAfterFirst": 24,
+      "addSecond": "1 个词已经在背词里",
+      "cardsAfterSecond": 24,
+      "favButton": "取消收藏",
+      "favMessage": "已收藏到当前词库。",
+      "cards": {
+        "total": 24,
+        "cardKey": "w:ket-core-parts:e_een7exxp",
+        "cardHasFsrsState": false,
+        "cardFav": true,
+        "reviews": 20
+      },
+      "cardsBeforeAdd": 23
+    },
+    "AC-R06": {
+      "noaudioBanner": [
+        "这篇课文暂时没有音频，可以先读文本；读完同样算完成。"
+      ],
+      "playDisabled": true,
+      "statusStart": "第 1 / 6 句 · 暂无音频",
+      "statusAfterNext": "第 2 / 6 句 · 暂无音频",
+      "statusAfterReload": "第 2 / 6 句 · 暂无音频",
+      "currentIndexAfterReload": 1,
+      "offline": {
+        "passageRendered": true,
+        "sentences": 6,
+        "offlineBar": "现在离线，已下载的内容可以继续学。"
+      },
+      "offlineStatus": "第 6 / 6 句 · 已暂停",
+      "offlineHint": [
+        "这一句的音频放不出来，可以先读文本。"
+      ],
+      "playFailEvents": 1
+    },
+    "AC-R02": {
+      "doneView": {
+        "title": "读完啦 Hard Work",
+        "cardTitle": "这篇读完了",
+        "stars": 2,
+        "energyChip": "能量 +6",
+        "rewardMeta": [
+          "能量 6 / 100 · 连续 1 天"
+        ],
+        "readAloudCard": true,
+        "buttons": [
+          "继续下一篇",
+          "回课文列表",
+          "重试",
+          "退出并前往",
+          "继续学习"
+        ],
+        "keyWords": "重点词复习本篇还没有确认的重点词。",
+        "overflow": 0,
+        "primaryVisible": 1
+      },
+      "countsBefore": {
+        "cards": 24,
+        "reviews": 20
+      },
+      "countsAfter": {
+        "cards": 24,
+        "reviews": 20
+      },
+      "passageEvents": {
+        "passage/start": 7,
+        "passage/lookup": 3,
+        "passage/addToWords": 2,
+        "passage/play-fail": 1,
+        "passage/complete": 2,
+        "pet/settlement": 1,
+        "quiz/start": 5,
+        "quiz/answer": 16,
+        "quiz/flag": 2,
+        "quiz/skip": 1,
+        "quiz/submit": 1,
+        "words/skip": 3
+      },
+      "reread": {
+        "stars": 0,
+        "energyChip": null,
+        "meta": [
+          "这篇之前已经读完，重读不重复结算。"
+        ]
+      },
+      "completeEvents": 2
+    },
+    "AC-R05": {
+      "hint": "点我开始跟读",
+      "hintDetail": [
+        "这篇之前已经读完，重读不重复结算。",
+        "这台设备暂时无法录音，本次未评分。"
+      ],
+      "scoreChip": "未评分",
+      "countsBefore": {
+        "cards": 24,
+        "reviews": 20
+      },
+      "countsAfter": {
+        "cards": 24,
+        "reviews": 20
+      },
+      "readAloudEvents": 0,
+      "stores": [
+        "backups",
+        "cards",
+        "entries",
+        "events",
+        "meta",
+        "packs",
+        "pet",
+        "quizQuestions",
+        "quizResults",
+        "quizSessions",
+        "readingPassages",
+        "readingProgress",
+        "reviews",
+        "secrets",
+        "settings"
+      ],
+      "pcmInEvents": false
+    },
+    "AC-R07": {
+      "passageId": "cefr-a2-10-s1",
+      "complete": {
+        "first": {
+          "duplicate": false,
+          "alreadyCompleted": false
+        },
+        "second": {
+          "duplicate": true,
+          "alreadyCompleted": true
+        }
+      },
+      "add": {
+        "first": {
+          "duplicate": false,
+          "created": [],
+          "existing": [],
+          "notInPack": [
+            "work"
+          ],
+          "notFound": []
+        },
+        "second": {
+          "duplicate": true,
+          "created": [],
+          "existing": [],
+          "notInPack": [
+            "work"
+          ],
+          "notFound": []
+        }
+      }
+    }
+  },
+  "errors": [
+    "CONSOLE Failed to load resource: net::ERR_INTERNET_DISCONNECTED",
+    "CONSOLE Failed to load resource: net::ERR_INTERNET_DISCONNECTED"
+  ],
+  "extra": {
+    "wide": {
+      "detailVisible": true,
+      "overflow": 0,
+      "primaryVisible": 1,
+      "minTap": 44
+    }
+  }
+}

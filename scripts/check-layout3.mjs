@@ -17,8 +17,16 @@
  *
  * 失败：任一页三端结构同构，或页面未正常加载，退出码 1。
  */
-import { findChrome, loadChromium, root, SETTLE_MS } from './lib/page-audit.mjs'
-import { seed } from './lib/fixture-seed.mjs'
+import { findChrome, loadChromium, root, runPrepare, SETTLE_MS, visibleSkeletonCount } from './lib/page-audit.mjs'
+import {
+  QUIZ_SESSIONS,
+  READING,
+  READING_PASSAGES,
+  SPEAKING,
+  SPEAKING_SCENES,
+  SPEAKING_SESSIONS,
+  seed,
+} from './lib/fixture-seed.mjs'
 
 const BASE = process.env.PAGE_BASE || 'http://localhost:5173'
 
@@ -30,7 +38,55 @@ const PAGES = [
   { id: 'packs', path: '/packs', selector: '.content', text: '词库' },
   { id: 'stats', path: '/stats', selector: '.hero--stats', text: '统计' },
   { id: 'vocab', path: '/words/list', selector: '.content', text: '词汇表' },
+  // ---- 背词 Part 列表（D-205 重设计后登记）----
+  { id: 'parts', path: '/pack/ket-core-parts/parts', selector: '.parts-grid', text: 'Part 列表' },
   { id: 'learn', path: '/learn/ket-core-parts/spell?kind=new', selector: '.learnbar', text: '拼写关' },
+  // ---- 真题模块（T-153）----
+  { id: 'exam', path: '/exam', selector: '.hero--exam', text: '真题' },
+  { id: 'exam-pack', path: '/exam/pack/ket-reading-2026', selector: '.parts-grid', text: 'Part 列表' },
+  { id: 'exam-practice', path: `/exam/practice/${QUIZ_SESSIONS.practice}`, selector: '.qcard', text: '练习' },
+  { id: 'exam-mock', path: `/exam/mock/${QUIZ_SESSIONS.mock}`, selector: '.qcard', text: '题' },
+  { id: 'exam-report', path: `/exam/report/${QUIZ_SESSIONS.report}`, selector: '.stats', text: '成绩报告' },
+  // ---- 阅读模块（T-157；完成反馈是页内视图、无独立路由，不单列）----
+  { id: 'reading', path: '/reading', selector: '.hero--reading', text: '读课文' },
+  {
+    id: 'reading-passage',
+    path: `/reading/passage/${READING.packId}/${READING_PASSAGES.audio}`,
+    selector: '.passage',
+    text: '句子',
+  },
+  // 完成反馈是页内视图（T-165 登记）：先等阅读器就绪，再点「完成」进视图
+  {
+    id: 'reading-done',
+    path: `/reading/passage/${READING.packId}/${READING_PASSAGES.fresh}`,
+    selector: '.passage',
+    text: '句子',
+    prepare: {
+      click: '.btn--secondary:has-text("读完了，完成这一篇")',
+      waitFor: '.card--center',
+      text: '这篇读完了',
+    },
+  },
+  // ---- 口语模块（T-161）----
+  { id: 'speaking', path: '/speaking', selector: '.hero--speaking', text: '口语' },
+  {
+    id: 'speaking-scene',
+    path: `/speaking/scene/${SPEAKING.packId}/${SPEAKING_SCENES.part2}`,
+    selector: '.scene-img',
+    text: '场景说明',
+  },
+  {
+    id: 'speaking-session',
+    path: `/speaking/session/${SPEAKING_SESSIONS.active}`,
+    selector: '.bubble--peer',
+    text: '轮',
+  },
+  {
+    id: 'speaking-result',
+    path: `/speaking/result/${SPEAKING_SESSIONS.done}`,
+    selector: '.card--center',
+    text: '对话完成',
+  },
 ]
 
 const DEVICES = [
@@ -99,13 +155,32 @@ for (const device of DEVICES) {
 
     await page.waitForTimeout(SETTLE_MS)
 
-    // 等真实内容态：与 check:portrait-density 一致，必须连续确认 skeleton 消失，
+    // 等真实内容态：与 check:portrait-density 一致，必须连续确认可见 skeleton 消失，
     // 否则会把空态/加载态当成三端骨架，做出“结构相同”的误判。
     let stable = 0
     for (let i = 0; i < 100 && stable < 3; i += 1) {
       await page.waitForTimeout(300)
-      const count = await page.evaluate(() => document.querySelectorAll('.skeleton').length)
+      const count = await page.evaluate(visibleSkeletonCount)
       stable = count === 0 ? stable + 1 : 0
+    }
+
+    // 页内视图（完成反馈，T-165）：点一下再等目标元素，之后的哨兵换成视图自己的
+    const readyCfg = { selector: target.selector, text: target.text, expectedHash }
+    if (target.prepare) {
+      await runPrepare(page, target.prepare)
+      readyCfg.selector = target.prepare.waitFor
+      readyCfg.text = target.prepare.text ?? ''
+      await page
+        .waitForFunction(
+          (cfg) =>
+            location.hash.startsWith(cfg.expectedHash) &&
+            !!document.querySelector(cfg.selector) &&
+            (cfg.text === '' || (document.body?.innerText || '').includes(cfg.text)),
+          readyCfg,
+          { timeout: 12000 },
+        )
+        .catch(() => null)
+      await page.waitForTimeout(600)
     }
 
     const measured = await page.evaluate((cfg) => {
@@ -160,7 +235,7 @@ for (const device of DEVICES) {
           learnWrap: displayOf('.learn-wrap'),
         },
       }
-    }, { selector: target.selector, text: target.text, expectedHash })
+    }, readyCfg)
 
     if (!measured || measured.compileError || !measured.ready) {
       const snippet = measured?.errorSnippet ? `：${measured.errorSnippet.replace(/\s+/g, ' ').slice(0, 120)}` : ''

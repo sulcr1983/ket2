@@ -1,9 +1,16 @@
 import { replayPetSettlements, type SettlementEventRecord } from '@/core/pet-replay'
+import {
+  isTerminalSession,
+  mergeImmutable,
+  mergeReadingProgress,
+  type SyncKind,
+} from '@/core/sync-merge'
 import { localDayKey } from '@/kernel/day'
 import { getAll, get, idbRequest, put, txDone } from '@/platform/idb'
 
 export const BACKUP_FORMAT = 'xiaos3-backup'
-export const BACKUP_VERSION = 1
+/** version 2（D-201）：新增三模块结果 / 进度分区；version 1 仍可导入。 */
+export const BACKUP_VERSION = 2
 
 type RecordValue = Record<string, unknown>
 
@@ -22,6 +29,14 @@ export interface BackupDocument {
   settings: RecordValue[]
   wordDay: RecordValue[]
   partProgress: RecordValue[]
+  /** version 2 起（D-201）：阅读进度；version 1 备份没有该分区。 */
+  readingProgress?: RecordValue[]
+  /** 只含已提交会话（草稿是本机状态）。 */
+  quizSessions?: RecordValue[]
+  quizResults?: RecordValue[]
+  /** 只含已完成会话。 */
+  speakingSessions?: RecordValue[]
+  speakingResults?: RecordValue[]
 }
 
 export interface ImportOptions {
@@ -38,6 +53,11 @@ export interface ImportResult {
   settings: number
   wordDay: number
   partProgress: number
+  readingProgress: number
+  quizSessions: number
+  quizResults: number
+  speakingSessions: number
+  speakingResults: number
 }
 
 export class BackupVersionError extends Error {}
@@ -61,6 +81,16 @@ const BACKUP_SECTIONS: readonly BackupSection[] = [
   'partProgress',
 ]
 
+type OptionalSection = 'readingProgress' | 'quizSessions' | 'quizResults' | 'speakingSessions' | 'speakingResults'
+
+const OPTIONAL_SECTIONS: readonly OptionalSection[] = [
+  'readingProgress',
+  'quizSessions',
+  'quizResults',
+  'speakingSessions',
+  'speakingResults',
+]
+
 function isNonEmptyString(value: unknown): value is string {
   return typeof value === 'string' && value.trim().length > 0
 }
@@ -75,7 +105,7 @@ function isDateLike(value: unknown): boolean {
 }
 
 function assertRecordField(
-  section: BackupSection,
+  section: BackupSection | OptionalSection,
   index: number,
   record: RecordValue,
   field: string,
@@ -195,6 +225,28 @@ const SECTION_VALIDATORS: Record<
   },
 }
 
+const OPTIONAL_VALIDATORS: Record<OptionalSection, (record: RecordValue, index: number) => void> = {
+  readingProgress: (record, index) => {
+    assertRecordField('readingProgress', index, record, 'key', isNonEmptyString, 'non-empty string', true)
+    assertRecordField('readingProgress', index, record, 'passageId', isNonEmptyString, 'non-empty string')
+    assertRecordField('readingProgress', index, record, 'sentenceIndex', isFiniteNumber, 'finite number')
+  },
+  quizSessions: (record, index) => {
+    assertRecordField('quizSessions', index, record, 'sessionId', isNonEmptyString, 'non-empty string', true)
+    assertRecordField('quizSessions', index, record, 'status', isNonEmptyString, 'non-empty string')
+  },
+  quizResults: (record, index) => {
+    assertRecordField('quizResults', index, record, 'sessionId', isNonEmptyString, 'non-empty string', true)
+  },
+  speakingSessions: (record, index) => {
+    assertRecordField('speakingSessions', index, record, 'sessionId', isNonEmptyString, 'non-empty string', true)
+    assertRecordField('speakingSessions', index, record, 'status', isNonEmptyString, 'non-empty string')
+  },
+  speakingResults: (record, index) => {
+    assertRecordField('speakingResults', index, record, 'sessionId', isNonEmptyString, 'non-empty string', true)
+  },
+}
+
 export function assertBackupDocument(value: unknown): asserts value is BackupDocument {
   if (!isObject(value) || value.format !== BACKUP_FORMAT) {
     throw new Error('unsupported backup format')
@@ -206,6 +258,12 @@ export function assertBackupDocument(value: unknown): asserts value is BackupDoc
     const records = value[section]
     if (!isStringArray(records)) throw new Error(`invalid backup section: ${section}`)
     records.forEach((record, index) => SECTION_VALIDATORS[section](record, index))
+  }
+  for (const section of OPTIONAL_SECTIONS) {
+    const records = value[section]
+    if (records === undefined || records === null) continue
+    if (!isStringArray(records)) throw new Error(`invalid backup section: ${section}`)
+    records.forEach((record, index) => OPTIONAL_VALIDATORS[section](record, index))
   }
   if (value.pet !== null && !isObject(value.pet)) throw new Error('invalid backup section: pet')
 }
@@ -226,13 +284,31 @@ export function parseBackupJson(text: string): BackupDocument {
   return value
 }
 
-export async function exportBackup(db: IDBDatabase, now = Date.now()): Promise<BackupDocument> {  const [cards, reviews, events, settings, metaRecords, pet] = await Promise.all([
+export async function exportBackup(db: IDBDatabase, now = Date.now()): Promise<BackupDocument> {
+  const [
+    cards,
+    reviews,
+    events,
+    settings,
+    metaRecords,
+    pet,
+    readingProgress,
+    quizSessions,
+    quizResults,
+    speakingSessions,
+    speakingResults,
+  ] = await Promise.all([
     getAll<RecordValue>(db, 'cards'),
     getAll<RecordValue>(db, 'reviews'),
     getAll<RecordValue>(db, 'events'),
     getAll<RecordValue>(db, 'settings'),
     getAll<RecordValue>(db, 'meta'),
     get<RecordValue>(db, 'pet', 'state'),
+    getAll<RecordValue>(db, 'readingProgress'),
+    getAll<RecordValue>(db, 'quizSessions'),
+    getAll<RecordValue>(db, 'quizResults'),
+    getAll<RecordValue>(db, 'speakingSessions'),
+    getAll<RecordValue>(db, 'speakingResults'),
   ])
   const meta = await get<RecordValue>(db, 'meta', 'pool')
   const metaByKey = new Map(metaRecords.map((record) => [String(record.k), record]))
@@ -256,6 +332,12 @@ export async function exportBackup(db: IDBDatabase, now = Date.now()): Promise<B
     settings,
     wordDay,
     partProgress,
+    readingProgress,
+    // 草稿 / 进行中会话是本机状态，不进备份（D-201）。
+    quizSessions: quizSessions.filter((record) => isTerminalSession('quizSession', record)),
+    quizResults,
+    speakingSessions: speakingSessions.filter((record) => isTerminalSession('speakingSession', record)),
+    speakingResults,
   }
 }
 
@@ -319,7 +401,19 @@ export async function importBackup(
   const snapshotKey = await snapshotBeforeImport(db, now)
 
   const tx = db.transaction(
-    ['cards', 'reviews', 'events', 'pet', 'settings', 'meta'],
+    [
+      'cards',
+      'reviews',
+      'events',
+      'pet',
+      'settings',
+      'meta',
+      'readingProgress',
+      'quizSessions',
+      'quizResults',
+      'speakingSessions',
+      'speakingResults',
+    ],
     'readwrite',
   )
   const done = txDone(tx)
@@ -329,6 +423,11 @@ export async function importBackup(
   const petStore = tx.objectStore('pet')
   const settings = tx.objectStore('settings')
   const meta = tx.objectStore('meta')
+  const readingStore = tx.objectStore('readingProgress')
+  const quizSessionsStore = tx.objectStore('quizSessions')
+  const quizResultsStore = tx.objectStore('quizResults')
+  const speakingSessionsStore = tx.objectStore('speakingSessions')
+  const speakingResultsStore = tx.objectStore('speakingResults')
 
   try {
     const localCards = (await idbRequest(cards.getAll())) as RecordValue[]
@@ -382,7 +481,12 @@ export async function importBackup(
               [...localEvents, ...document.events].map((record) => [String(record.opId), record]),
             ).values(),
           ]
-    const pet = mergePet(localPet ?? null, document.pet, unionEvents)
+    const pet =
+      mode === 'replace'
+        ? document.pet
+          ? { ...document.pet, k: 'state' }
+          : null
+        : mergePet(localPet ?? null, document.pet, unionEvents)
     if (pet) await idbRequest(petStore.put(pet))
     else if (mode === 'replace') await idbRequest(petStore.clear())
 
@@ -414,6 +518,65 @@ export async function importBackup(
       }
     }
 
+    // version 2 分区（D-201）：阅读进度取较新位置 + 较早完成时间；成绩与终态会话不可变。
+    const incomingReading = document.readingProgress ?? []
+    let writtenReading = 0
+    if (mode === 'replace') {
+      await idbRequest(readingStore.clear())
+      await putAll(readingStore, incomingReading)
+      writtenReading = incomingReading.length
+    } else {
+      for (const record of incomingReading) {
+        const key = String(record.key ?? '')
+        if (!key) continue
+        const local = (await idbRequest(readingStore.get(key))) as RecordValue | undefined
+        const merged = mergeReadingProgress(local, record)
+        if (merged) {
+          await idbRequest(readingStore.put(merged))
+          writtenReading += 1
+        }
+      }
+    }
+
+    const applyImmutable = async (
+      kind: SyncKind,
+      store: IDBObjectStore,
+      incoming: RecordValue[],
+    ): Promise<number> => {
+      const isSession = kind === 'quizSession' || kind === 'speakingSession'
+      const rows = isSession ? incoming.filter((record) => isTerminalSession(kind, record)) : incoming
+      if (mode === 'replace') {
+        await idbRequest(store.clear())
+        await putAll(store, rows)
+        return rows.length
+      }
+      let written = 0
+      for (const record of rows) {
+        const id = String(record.sessionId ?? '')
+        if (!id) continue
+        const local = (await idbRequest(store.get(id))) as RecordValue | undefined
+        const merged = mergeImmutable(kind, id, local, record)
+        if (merged.record !== local) {
+          await idbRequest(store.put(merged.record))
+          written += 1
+        }
+      }
+      return written
+    }
+
+    const writtenQuizSessions = await applyImmutable('quizSession', quizSessionsStore, document.quizSessions ?? [])
+    const writtenQuizResults = await applyImmutable('quizResult', quizResultsStore, document.quizResults ?? [])
+    const writtenSpeakingSessions = await applyImmutable(
+      'speakingSession',
+      speakingSessionsStore,
+      document.speakingSessions ?? [],
+    )
+    const writtenSpeakingResults = await applyImmutable(
+      'speakingResult',
+      speakingResultsStore,
+      document.speakingResults ?? [],
+    )
+
     await done
     return {
       mode,
@@ -424,6 +587,11 @@ export async function importBackup(
       settings: document.settings.length,
       wordDay: document.wordDay.length,
       partProgress: document.partProgress.length,
+      readingProgress: writtenReading,
+      quizSessions: writtenQuizSessions,
+      quizResults: writtenQuizResults,
+      speakingSessions: writtenSpeakingSessions,
+      speakingResults: writtenSpeakingResults,
     }
   } catch (error) {
     try {

@@ -20,7 +20,8 @@ export interface StoredCard {
   [key: string]: unknown
 }
 
-const CARD_KEYS = Object.keys(createEmptyCard(new Date(0)))
+/** ts-fsrs 卡字段全集；同步合并按它区分 FSRS 字段与业务字段（D-201）。 */
+export const CARD_KEYS = Object.keys(createEmptyCard(new Date(0)))
 const CARD_DATE_KEYS = new Set(['due', 'last_review'])
 const CARD_NUM_KEYS = CARD_KEYS.filter(
   (key) => !CARD_DATE_KEYS.has(key) && key !== 'state',

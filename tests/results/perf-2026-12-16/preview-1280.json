@@ -1,0 +1,577 @@
+{
+  "base": "http://localhost:4173",
+  "viewport": "1280x800",
+  "startedAt": "2026-12-16T05:01:12.793Z",
+  "profile": "C:\\Users\\ADMINI~1\\AppData\\Local\\Temp\\ket2-perf-4wF5A1\\profile",
+  "firstRun": {
+    "preparingScreenShown": false,
+    "readyMs": 6463,
+    "url": "http://localhost:4173/#/",
+    "text": "首页 背单词 真题 读课文 口语 统计 我的 小S英语 我家的私人英语教练 背单词 强化词 · KET Part1 必背核心词 · 多 Part 82 词 · 2 个 Part 今日新词 0/15 复习已清空 开始学习 更多模块 真题 去练习 读课文 去阅读 口语 去练习 词库 词库商店 换词书 词汇表 已学 0 词 错题本 没有错词 Lumi 陪着你 连续 0 天 · 能量 0/100 宠物小屋",
+    "taskMs": 3368,
+    "scriptMs": 1237,
+    "layoutMs": 274,
+    "recalcMs": 182,
+    "longTasks": [
+      146,
+      80,
+      503,
+      81,
+      84,
+      91,
+      101,
+      103,
+      102,
+      99,
+      99,
+      88,
+      99,
+      98
+    ],
+    "nav": {
+      "dcl": 308,
+      "load": 341,
+      "fcp": 564
+    }
+  },
+  "warmReload": {
+    "readyMs": 299,
+    "nav": {
+      "dcl": 106,
+      "load": 122,
+      "fcp": 140
+    },
+    "lcp": [],
+    "cls": 0.0017,
+    "longTasks": [],
+    "controller": true
+  },
+  "seeded": false,
+  "routes": [
+    {
+      "route": "/",
+      "finalHash": "#/",
+      "settled": true,
+      "settleMs": 452,
+      "taskMs": 7,
+      "scriptMs": 0,
+      "layoutMs": 0,
+      "recalcMs": 1,
+      "layoutCount": 0,
+      "recalcCount": 4,
+      "nodes": 229,
+      "textLen": 291,
+      "longTasks": [],
+      "heapMB": 34
+    },
+    {
+      "route": "/packs",
+      "finalHash": "#/packs",
+      "settled": true,
+      "settleMs": 574,
+      "taskMs": 145,
+      "scriptMs": 4,
+      "layoutMs": 58,
+      "recalcMs": 17,
+      "layoutCount": 4,
+      "recalcCount": 14,
+      "nodes": 385,
+      "textLen": 923,
+      "longTasks": [
+        59
+      ],
+      "heapMB": 34.8
+    },
+    {
+      "route": "/pack/ket-core-parts",
+      "finalHash": "#/pack/ket-core-parts",
+      "settled": true,
+      "settleMs": 463,
+      "taskMs": 43,
+      "scriptMs": 1,
+      "layoutMs": 12,
+      "recalcMs": 4,
+      "layoutCount": 3,
+      "recalcCount": 4,
+      "nodes": 169,
+      "textLen": 244,
+      "longTasks": [],
+      "heapMB": 35.1
+    },
+    {
+      "route": "/pack/ket-core-parts/parts",
+      "finalHash": "#/pack/ket-core-parts/parts",
+      "settled": true,
+      "settleMs": 481,
+      "taskMs": 47,
+      "scriptMs": 2,
+      "layoutMs": 15,
+      "recalcMs": 5,
+      "layoutCount": 4,
+      "recalcCount": 5,
+      "nodes": 181,
+      "textLen": 405,
+      "longTasks": [],
+      "heapMB": 35.4
+    },
+    {
+      "route": "/words",
+      "finalHash": "#/words",
+      "settled": true,
+      "settleMs": 518,
+      "taskMs": 93,
+      "scriptMs": 4,
+      "layoutMs": 21,
+      "recalcMs": 7,
+      "layoutCount": 3,
+      "recalcCount": 4,
+      "nodes": 223,
+      "textLen": 492,
+      "longTasks": [],
+      "heapMB": 35.8
+    },
+    {
+      "route": "/words/settings",
+      "finalHash": "#/words/settings",
+      "settled": true,
+      "settleMs": 504,
+      "taskMs": 57,
+      "scriptMs": 1,
+      "layoutMs": 21,
+      "recalcMs": 4,
+      "layoutCount": 2,
+      "recalcCount": 4,
+      "nodes": 270,
+      "textLen": 530,
+      "longTasks": [],
+      "heapMB": 36.3
+    },
+    {
+      "route": "/words/list",
+      "finalHash": "#/words/list",
+      "settled": true,
+      "settleMs": 557,
+      "taskMs": 133,
+      "scriptMs": 5,
+      "layoutMs": 36,
+      "recalcMs": 11,
+      "layoutCount": 3,
+      "recalcCount": 7,
+      "nodes": 988,
+      "textLen": 1159,
+      "longTasks": [],
+      "heapMB": 38.5
+    },
+    {
+      "route": "/words/wrong",
+      "finalHash": "#/words/wrong",
+      "settled": true,
+      "settleMs": 477,
+      "taskMs": 28,
+      "scriptMs": 1,
+      "layoutMs": 3,
+      "recalcMs": 3,
+      "layoutCount": 3,
+      "recalcCount": 5,
+      "nodes": 131,
+      "textLen": 70,
+      "longTasks": [],
+      "heapMB": 38.9
+    },
+    {
+      "route": "/stats",
+      "finalHash": "#/stats",
+      "settled": true,
+      "settleMs": 609,
+      "taskMs": 149,
+      "scriptMs": 5,
+      "layoutMs": 34,
+      "recalcMs": 24,
+      "layoutCount": 4,
+      "recalcCount": 14,
+      "nodes": 477,
+      "textLen": 775,
+      "longTasks": [
+        51
+      ],
+      "heapMB": 40
+    },
+    {
+      "route": "/me",
+      "finalHash": "#/me",
+      "settled": true,
+      "settleMs": 519,
+      "taskMs": 126,
+      "scriptMs": 2,
+      "layoutMs": 30,
+      "recalcMs": 20,
+      "layoutCount": 3,
+      "recalcCount": 20,
+      "nodes": 335,
+      "textLen": 686,
+      "longTasks": [],
+      "heapMB": 40.6
+    },
+    {
+      "route": "/me/xunfei",
+      "finalHash": "#/me/xunfei",
+      "settled": true,
+      "settleMs": 629,
+      "taskMs": 33,
+      "scriptMs": 1,
+      "layoutMs": 12,
+      "recalcMs": 3,
+      "layoutCount": 2,
+      "recalcCount": 6,
+      "nodes": 147,
+      "textLen": 174,
+      "longTasks": [],
+      "heapMB": 40.8
+    },
+    {
+      "route": "/exam",
+      "finalHash": "#/exam",
+      "settled": false,
+      "settleMs": 40480,
+      "taskMs": 1548,
+      "scriptMs": 526,
+      "layoutMs": 5,
+      "recalcMs": 20,
+      "layoutCount": 2,
+      "recalcCount": 15,
+      "nodes": 236,
+      "textLen": 83,
+      "longTasks": [],
+      "heapMB": 5.6
+    },
+    {
+      "route": "/reading",
+      "finalHash": "#/reading",
+      "settled": false,
+      "settleMs": 40464,
+      "taskMs": 1345,
+      "scriptMs": 447,
+      "layoutMs": 8,
+      "recalcMs": 14,
+      "layoutCount": 3,
+      "recalcCount": 13,
+      "nodes": 175,
+      "textLen": 90,
+      "longTasks": [],
+      "heapMB": 5.9
+    },
+    {
+      "route": "/speaking",
+      "finalHash": "#/speaking",
+      "settled": false,
+      "settleMs": 40461,
+      "taskMs": 1936,
+      "scriptMs": 787,
+      "layoutMs": 10,
+      "recalcMs": 17,
+      "layoutCount": 3,
+      "recalcCount": 14,
+      "nodes": 187,
+      "textLen": 111,
+      "longTasks": [],
+      "heapMB": 6.2
+    }
+  ],
+  "scrolls": [
+    {
+      "label": "/",
+      "scrollable": false,
+      "route": "/"
+    },
+    {
+      "label": "/packs",
+      "scrollable": true,
+      "cls": "content content--float content--split",
+      "maxScroll": 1711,
+      "frames": 98,
+      "fps": 60,
+      "avgFrameMs": 16.7,
+      "p95FrameMs": 16.8,
+      "maxFrameMs": 16.9,
+      "jankOver33": 0,
+      "jankOver50": 0,
+      "route": "/packs"
+    },
+    {
+      "label": "/pack/ket-core-parts",
+      "scrollable": false,
+      "route": "/pack/ket-core-parts"
+    },
+    {
+      "label": "/pack/ket-core-parts/parts",
+      "scrollable": false,
+      "route": "/pack/ket-core-parts/parts"
+    },
+    {
+      "label": "/words",
+      "scrollable": false,
+      "route": "/words"
+    },
+    {
+      "label": "/words/settings",
+      "scrollable": true,
+      "cls": "content content--split",
+      "maxScroll": 1052,
+      "frames": 98,
+      "fps": 60,
+      "avgFrameMs": 16.7,
+      "p95FrameMs": 16.8,
+      "maxFrameMs": 16.8,
+      "jankOver33": 0,
+      "jankOver50": 0,
+      "route": "/words/settings"
+    },
+    {
+      "label": "/words/list",
+      "scrollable": true,
+      "cls": "content content--split",
+      "maxScroll": 4425,
+      "frames": 98,
+      "fps": 60,
+      "avgFrameMs": 16.7,
+      "p95FrameMs": 16.8,
+      "maxFrameMs": 16.8,
+      "jankOver33": 0,
+      "jankOver50": 0,
+      "route": "/words/list"
+    },
+    {
+      "label": "/words/wrong",
+      "scrollable": false,
+      "route": "/words/wrong"
+    },
+    {
+      "label": "/stats",
+      "scrollable": true,
+      "cls": "content content--float content--stats",
+      "maxScroll": 1264,
+      "frames": 92,
+      "fps": 56.9,
+      "avgFrameMs": 17.6,
+      "p95FrameMs": 16.8,
+      "maxFrameMs": 66.6,
+      "jankOver33": 2,
+      "jankOver50": 1,
+      "route": "/stats"
+    },
+    {
+      "label": "/me",
+      "scrollable": true,
+      "cls": "content content--float content--split",
+      "maxScroll": 602,
+      "frames": 97,
+      "fps": 60,
+      "avgFrameMs": 16.7,
+      "p95FrameMs": 16.8,
+      "maxFrameMs": 19,
+      "jankOver33": 0,
+      "jankOver50": 0,
+      "route": "/me"
+    },
+    {
+      "label": "/me/xunfei",
+      "scrollable": false,
+      "route": "/me/xunfei"
+    },
+    {
+      "label": "/exam",
+      "scrollable": false,
+      "route": "/exam"
+    },
+    {
+      "label": "/reading",
+      "scrollable": false,
+      "route": "/reading"
+    },
+    {
+      "label": "/speaking",
+      "scrollable": false,
+      "route": "/speaking"
+    }
+  ],
+  "clicks": [
+    {
+      "label": "tabbar 统计",
+      "totalMs": 38589,
+      "url": "http://localhost:4173/#/",
+      "longTasks": [],
+      "eventEntries": []
+    }
+  ],
+  "profiles": [
+    {
+      "route": "/stats",
+      "totalMs": 2772,
+      "top": [
+        {
+          "fn": "(idle) @ :-1",
+          "ms": 2556.5,
+          "pct": 92.2
+        },
+        {
+          "fn": "(program) @ :-1",
+          "ms": 210.5,
+          "pct": 7.6
+        },
+        {
+          "fn": "(garbage collector) @ :-1",
+          "ms": 3,
+          "pct": 0.1
+        },
+        {
+          "fn": "e.onsuccess @ index-BNEsz_cZ.js:16",
+          "ms": 1.1,
+          "pct": 0
+        },
+        {
+          "fn": "E @ index-BNEsz_cZ.js:1",
+          "ms": 1,
+          "pct": 0
+        }
+      ]
+    },
+    {
+      "route": "/words/list",
+      "totalMs": 2661,
+      "top": [
+        {
+          "fn": "(idle) @ :-1",
+          "ms": 2499.8,
+          "pct": 93.9
+        },
+        {
+          "fn": "(program) @ :-1",
+          "ms": 89.8,
+          "pct": 3.4
+        },
+        {
+          "fn": "(garbage collector) @ :-1",
+          "ms": 18.5,
+          "pct": 0.7
+        },
+        {
+          "fn": "get @ :-1",
+          "ms": 5.9,
+          "pct": 0.2
+        },
+        {
+          "fn": "PerformanceObserver.observe.type @ :17",
+          "ms": 5.8,
+          "pct": 0.2
+        },
+        {
+          "fn": "w @ index-BNEsz_cZ.js:1",
+          "ms": 5.5,
+          "pct": 0.2
+        },
+        {
+          "fn": "ii @ index-BNEsz_cZ.js:1",
+          "ms": 5.2,
+          "pct": 0.2
+        },
+        {
+          "fn": "e.onsuccess @ index-BNEsz_cZ.js:16",
+          "ms": 5.1,
+          "pct": 0.2
+        },
+        {
+          "fn": "ss @ index-BNEsz_cZ.js:1",
+          "ms": 3.1,
+          "pct": 0.1
+        },
+        {
+          "fn": "te @ index-BNEsz_cZ.js:1",
+          "ms": 2.8,
+          "pct": 0.1
+        },
+        {
+          "fn": "Yi @ index-BNEsz_cZ.js:1",
+          "ms": 2.7,
+          "pct": 0.1
+        },
+        {
+          "fn": "Cc @ index-BNEsz_cZ.js:2",
+          "ms": 2.6,
+          "pct": 0.1
+        },
+        {
+          "fn": "cs @ index-BNEsz_cZ.js:1",
+          "ms": 2.3,
+          "pct": 0.1
+        },
+        {
+          "fn": "(anonymous) @ index-BNEsz_cZ.js:2",
+          "ms": 2,
+          "pct": 0.1
+        },
+        {
+          "fn": "insertBefore @ :-1",
+          "ms": 1.5,
+          "pct": 0.1
+        }
+      ]
+    },
+    {
+      "route": "/words",
+      "totalMs": 2650,
+      "top": [
+        {
+          "fn": "(idle) @ :-1",
+          "ms": 2596.1,
+          "pct": 98
+        },
+        {
+          "fn": "(program) @ :-1",
+          "ms": 54.1,
+          "pct": 2
+        }
+      ]
+    },
+    {
+      "route": "/",
+      "totalMs": 2658,
+      "top": [
+        {
+          "fn": "(idle) @ :-1",
+          "ms": 2546.3,
+          "pct": 95.8
+        },
+        {
+          "fn": "(program) @ :-1",
+          "ms": 109.3,
+          "pct": 4.1
+        },
+        {
+          "fn": "Xn @ index-BNEsz_cZ.js:1",
+          "ms": 1.6,
+          "pct": 0.1
+        },
+        {
+          "fn": "track @ index-BNEsz_cZ.js:1",
+          "ms": 1,
+          "pct": 0
+        }
+      ]
+    }
+  ],
+  "sw": {
+    "controller": true,
+    "active": true,
+    "installing": false,
+    "waiting": false,
+    "cacheKeys": 1
+  },
+  "consoleErrors": [
+    "TypeError: Cannot read properties of undefined (reading 'length')",
+    "TypeError: Cannot read properties of undefined (reading 'length')",
+    "TypeError: Cannot read properties of undefined (reading 'length')",
+    "TypeError: Cannot read properties of undefined (reading 'length')",
+    "TypeError: Cannot read properties of undefined (reading 'length')"
+  ],
+  "finishedAt": "2026-12-16T05:04:30.934Z"
+}

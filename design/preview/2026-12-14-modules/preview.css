@@ -1,0 +1,408 @@
+/* ============================================================
+   三模块原型 · 审阅外壳（design/preview/2026-12-14-modules/preview.css）
+   只服务审阅页：工具栏、导航、三端画框、图标尺寸、手机档字号模拟、hero 相对路径。
+   不进生产；提案样式在 proto.css。
+   ============================================================ */
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  --pv-w: 375px;
+  --pv-h: 812px;
+  --pv-scale: 1;
+  background: #121512;
+  color: #ece7dc;
+  padding-bottom: 80px;
+}
+
+body[data-device='tablet'] {
+  --pv-w: 768px;
+  --pv-h: 1024px;
+  --pv-scale: 0.72;
+}
+
+body[data-device='landscape'] {
+  --pv-w: 1024px;
+  --pv-h: 768px;
+  --pv-scale: 0.56;
+}
+
+/* ---------- 顶部工具栏 ---------- */
+.pv-bar {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  padding: 12px 22px;
+  background: rgba(14, 18, 15, 0.94);
+  border-bottom: 1px solid rgba(215, 234, 217, 0.14);
+  backdrop-filter: blur(12px);
+}
+
+.pv-bar__title {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.pv-bar__title b {
+  font-size: 15px;
+  letter-spacing: 0.01em;
+}
+
+.pv-bar__title span {
+  font-size: 12px;
+  color: rgba(236, 231, 220, 0.52);
+}
+
+.pv-bar__actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.pv-btn {
+  min-height: 34px;
+  padding: 0 12px;
+  border: 1px solid rgba(215, 234, 217, 0.2);
+  border-radius: 999px;
+  background: transparent;
+  color: rgba(236, 231, 220, 0.72);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.pv-btn:hover {
+  border-color: rgba(215, 234, 217, 0.46);
+  color: #ece7dc;
+}
+
+.pv-btn.is-on {
+  background: #d7ead9;
+  border-color: #d7ead9;
+  color: #08291f;
+}
+
+.pv-sep {
+  width: 1px;
+  height: 20px;
+  margin: 0 4px;
+  background: rgba(215, 234, 217, 0.18);
+}
+
+/* ---------- 页面导航 ---------- */
+.pv-nav {
+  display: flex;
+  gap: 4px;
+  overflow-x: auto;
+  padding: 9px 22px;
+  border-bottom: 1px solid rgba(215, 234, 217, 0.08);
+  scrollbar-width: none;
+}
+
+.pv-nav::-webkit-scrollbar {
+  display: none;
+}
+
+.pv-nav a {
+  flex: 0 0 auto;
+  padding: 7px 11px;
+  border-radius: 999px;
+  color: rgba(236, 231, 220, 0.6);
+  font-size: 13px;
+  text-decoration: none;
+}
+
+.pv-nav a:hover {
+  background: rgba(215, 234, 217, 0.08);
+  color: #d7ead9;
+}
+
+/* ---------- 正文与分组 ---------- */
+.pv-main {
+  width: min(100%, 1260px);
+  margin: 0 auto;
+  padding: 24px 22px 80px;
+}
+
+.pv-intro {
+  padding: 14px 16px;
+  border: 1px solid rgba(215, 234, 217, 0.14);
+  border-radius: 12px;
+  background: rgba(215, 234, 217, 0.04);
+  font-size: 13px;
+  line-height: 1.65;
+  color: rgba(236, 231, 220, 0.78);
+}
+
+.pv-intro p {
+  margin: 0;
+}
+
+.pv-intro p + p {
+  margin-top: 6px;
+}
+
+.pv-intro b {
+  color: #d7ead9;
+}
+
+.pv-group {
+  margin-top: 48px;
+  scroll-margin-top: 104px;
+}
+
+.pv-head h2 {
+  margin: 0;
+  font-size: 19px;
+  letter-spacing: 0.01em;
+}
+
+.pv-head p {
+  margin: 5px 0 0;
+  font-size: 13px;
+  line-height: 1.6;
+  color: rgba(236, 231, 220, 0.56);
+}
+
+.pv-pair {
+  display: flex;
+  justify-content: center;
+  gap: 40px;
+  padding-top: 28px;
+}
+
+/* 状态稿 / 多题型：一屏多帧，2 列排布 */
+.pv-pair--quad {
+  display: grid;
+  grid-template-columns: repeat(2, max-content);
+  justify-content: center;
+  gap: 44px 40px;
+  padding-top: 28px;
+}
+
+/* ---------- 三态画框 ---------- */
+.pv-frame {
+  position: relative;
+  flex: 0 0 auto;
+  width: calc(var(--pv-w) * var(--pv-scale));
+  height: calc(var(--pv-h) * var(--pv-scale));
+  border: 1px solid rgba(215, 234, 217, 0.16);
+  border-radius: 22px;
+  overflow: hidden;
+  background: var(--color-bg);
+  box-shadow: 0 24px 60px -28px rgba(0, 0, 0, 0.8);
+}
+
+.pv-frame > .app {
+  width: var(--pv-w);
+  /* .app 生产用 height:100dvh；画框内必须锁死为画框高度，
+     否则 dvh 取到浏览器窗口高度，内容会被顶出画框外。 */
+  height: var(--pv-h);
+  min-height: var(--pv-h);
+  max-height: var(--pv-h);
+  flex: 0 0 auto;
+  transform: scale(var(--pv-scale));
+  transform-origin: top left;
+  border-radius: 0;
+  /* 外壳方向：容器查询不能作用于 .app 自身，生产用 @media 驱动；
+     预览按设备开关驱动，手机/竖屏强制列方向（否则视口是横屏时三档都会变 row）。 */
+  flex-direction: column;
+}
+
+body[data-device='landscape'] .pv-frame > .app {
+  flex-direction: row;
+}
+
+body[data-device='landscape'] .pv-frame > .app > .rail {
+  flex: 0 0 var(--rail-w);
+  align-self: stretch;
+  height: auto;
+}
+
+body[data-device='landscape'] .pv-frame > .app > .app__body {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+/* ---------- 手机档字号模拟 ----------
+   生产在 `src/ui/tokens.css` 用 `@media (max-width: 767px)` 覆盖 :root；
+   媒体查询看的是**视口**，画框里的 .app 宽度是 375 却拿不到这一档，
+   所以在画框上重放同一组值（数值与 tokens.css 一致，不另造档位）。 */
+body[data-device='phone'] .pv-frame > .app {
+  --fs-body: 15px;
+  --fs-h2: 19px;
+  --fs-h1: 24px;
+  --fs-num: 30px;
+  --fs-word: 38px;
+}
+
+/* 大字体档（body.font-lg）在手机档下必须仍然压过上一条 */
+body.font-lg[data-device='phone'] .pv-frame > .app {
+  --fs-body: 19px;
+  --fs-h2: 24px;
+  --fs-h1: 30px;
+  --fs-num: 40px;
+  --fs-word: 52px;
+  --tap-btn: 58px;
+  --tap-opt: 70px;
+}
+
+.pv-tag {
+  position: absolute;
+  top: -26px;
+  left: 2px;
+  z-index: 2;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  color: rgba(236, 231, 220, 0.46);
+}
+
+.pv-frame img {
+  max-width: 100%;
+}
+
+/* ---------- 图标 ---------- */
+.pv-ico {
+  width: 20px;
+  height: 20px;
+  flex: 0 0 auto;
+  display: inline-block;
+  vertical-align: -0.15em;
+}
+
+.pv-ico--sm {
+  width: 16px;
+  height: 16px;
+}
+
+.rotate-180 {
+  transform: rotate(180deg);
+}
+
+/* ---------- Sheet 高度：生产用 86dvh（相对视口），画框内 dvh 取到浏览器窗口高度会超过画框，
+   改为相对 .sheet（= 画框内 .app 的高度）的 86%，与生产语义一致。 ---------- */
+.pv-frame .sheet__panel {
+  max-height: 86%;
+}
+
+/* ---------- 生产 hero 整图：生产用绝对路径 /assets/...，画框内改相对路径 ---------- */
+.pv-frame .hero--home {
+  background-image:
+    linear-gradient(
+      180deg,
+      var(--color-overlay-strong) 0%,
+      var(--color-overlay-subtle) 52%,
+      var(--color-overlay-medium) 100%
+    ),
+    url('../../../public/assets/generated/hero-home-m@2x.webp');
+}
+
+@container app (min-width: 768px) {
+  .pv-frame .hero--home {
+    background-image:
+      linear-gradient(
+        180deg,
+        var(--color-overlay-strong) 0%,
+        var(--color-overlay-subtle) 52%,
+        var(--color-overlay-medium) 100%
+      ),
+      url('../../../public/assets/generated/hero-home-t@2x.webp');
+  }
+}
+
+/* ---------- 说明与清单 ---------- */
+.pv-changes {
+  margin-top: 64px;
+  padding-top: 24px;
+  border-top: 1px solid rgba(215, 234, 217, 0.18);
+  scroll-margin-top: 104px;
+}
+
+.pv-changes h2 {
+  margin: 0 0 12px;
+  font-size: 19px;
+}
+
+.pv-changes h3 {
+  margin: 24px 0 8px;
+  font-size: 15px;
+  color: #d7ead9;
+}
+
+.pv-changes table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+
+.pv-changes th,
+.pv-changes td {
+  padding: 8px 9px;
+  border-bottom: 1px solid rgba(215, 234, 217, 0.1);
+  text-align: left;
+  vertical-align: top;
+  line-height: 1.55;
+}
+
+.pv-changes th {
+  color: #d7ead9;
+  font-weight: 600;
+}
+
+.pv-changes td {
+  color: rgba(236, 231, 220, 0.76);
+}
+
+.pv-changes code {
+  padding: 1px 5px;
+  border-radius: 5px;
+  background: rgba(215, 234, 217, 0.08);
+  color: #d3f1e2;
+  font-size: 12px;
+}
+
+.pv-note {
+  margin-top: 14px;
+  padding: 12px 14px;
+  border: 1px solid rgba(224, 165, 38, 0.32);
+  border-radius: 10px;
+  background: rgba(224, 165, 38, 0.06);
+  font-size: 13px;
+  line-height: 1.6;
+  color: #f7e2bc;
+}
+
+@media (max-width: 1180px) {
+  .pv-pair,
+  .pv-pair--quad {
+    flex-direction: column;
+    align-items: center;
+    gap: 34px;
+  }
+
+  .pv-pair--quad {
+    display: flex;
+  }
+}
+
+@media (max-width: 620px) {
+  .pv-main {
+    padding-left: 12px;
+    padding-right: 12px;
+  }
+
+  .pv-bar {
+    padding-left: 12px;
+    padding-right: 12px;
+  }
+}

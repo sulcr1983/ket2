@@ -1,0 +1,1403 @@
+{
+  "base": "https://ket2.pages.dev",
+  "viewport": "412x915",
+  "startedAt": "2026-12-16T06:04:22.982Z",
+  "profile": "C:\\Users\\ADMINI~1\\AppData\\Local\\Temp\\ket2-perf-a0WESN\\profile",
+  "firstRun": {
+    "preparingScreenShown": false,
+    "readyMs": 8186,
+    "url": "https://ket2.pages.dev/#/",
+    "text": "小S英语 我家的私人英语教练 背单词 强化词 · KET Part1 必背核心词 · 多 Part 82 词 · 2 个 Part 今日新词 0/15 复习已清空 开始学习 更多模块 真题 去练习 读课文 去阅读 口语 去练习 词库 词库商店 换词书 词汇表 已学 0 词 错题本 没有错词 Lumi 陪着你 连续 0 天 · 能量 0/100 宠物小屋 首页 背单词 真题 读课文 口语 统计",
+    "taskMs": 2841,
+    "scriptMs": 1175,
+    "layoutMs": 246,
+    "recalcMs": 163,
+    "longTasks": [
+      65,
+      72,
+      309
+    ],
+    "nav": {
+      "dcl": 1576,
+      "load": 1580,
+      "fcp": 2288
+    }
+  },
+  "warmReload": {
+    "readyMs": 215,
+    "nav": {
+      "dcl": 84,
+      "load": 87,
+      "fcp": 180
+    },
+    "lcp": [
+      {
+        "start": 180,
+        "size": 2023,
+        "tag": "SPAN",
+        "cls": "brand__slogan"
+      },
+      {
+        "start": 316,
+        "size": 3944,
+        "tag": "SPAN",
+        "cls": "mod-main__sub"
+      },
+      {
+        "start": 416,
+        "size": 80752,
+        "tag": "DIV",
+        "cls": "hero hero--img hero--home"
+      }
+    ],
+    "cls": 0,
+    "longTasks": [],
+    "controller": true
+  },
+  "seeded": {
+    "ok": true,
+    "pack": "ket-1500",
+    "eids": 1711,
+    "reviews": 3000
+  },
+  "bigPack": {
+    "hadInstall": true,
+    "hadUse": true,
+    "text": "小S英语 我家的私人英语教练 背单词 KET 官方词库 1711 词 今日新词 0/15 复习已清空 开始学习 更多模块 真题 去练习 读课文 去阅读 口语 去练习 词库 词库商店 换词书 词汇表 已学 0 词 错题本 没有错词 Lumi 陪着你 连续 0 天 · 能量 0/100 宠物小屋 首页 背单词 真题 读课文 口语 统计"
+  },
+  "routes": [
+    {
+      "route": "/",
+      "finalHash": "#/",
+      "switched": true,
+      "switchMs": 85,
+      "settled": true,
+      "settleMs": 472,
+      "taskMs": 344,
+      "scriptMs": 26,
+      "layoutMs": 14,
+      "recalcMs": 58,
+      "layoutCount": 4,
+      "recalcCount": 27,
+      "nodes": 235,
+      "textLen": 175,
+      "resCount": 0,
+      "resSW": 0,
+      "resSlow": [],
+      "longTasks": [
+        60
+      ],
+      "heapMB": 8
+    },
+    {
+      "route": "/packs",
+      "finalHash": "#/packs",
+      "switched": true,
+      "switchMs": 129,
+      "settled": true,
+      "settleMs": 316,
+      "taskMs": 238,
+      "scriptMs": 10,
+      "layoutMs": 30,
+      "recalcMs": 34,
+      "layoutCount": 4,
+      "recalcCount": 16,
+      "nodes": 387,
+      "textLen": 820,
+      "resCount": 1,
+      "resSW": 1,
+      "resSlow": [
+        {
+          "name": "pack-64@2x-D78JBLiY.webp",
+          "dur": 177,
+          "sw": true
+        }
+      ],
+      "longTasks": [
+        58
+      ],
+      "heapMB": 6.8
+    },
+    {
+      "route": "/pack/ket-core-parts",
+      "finalHash": "#/pack/ket-core-parts",
+      "switched": true,
+      "switchMs": 65,
+      "settled": true,
+      "settleMs": 287,
+      "taskMs": 187,
+      "scriptMs": 9,
+      "layoutMs": 53,
+      "recalcMs": 18,
+      "layoutCount": 4,
+      "recalcCount": 5,
+      "nodes": 171,
+      "textLen": 242,
+      "resCount": 4,
+      "resSW": 4,
+      "resSlow": [
+        {
+          "name": "pack@2x-JhiG1hxu.webp",
+          "dur": 357,
+          "sw": true
+        }
+      ],
+      "longTasks": [
+        61
+      ],
+      "heapMB": 7.4
+    },
+    {
+      "route": "/pack/ket-core-parts/parts",
+      "finalHash": "#/pack/ket-core-parts/parts",
+      "switched": true,
+      "switchMs": 64,
+      "settled": true,
+      "settleMs": 291,
+      "taskMs": 173,
+      "scriptMs": 9,
+      "layoutMs": 58,
+      "recalcMs": 15,
+      "layoutCount": 4,
+      "recalcCount": 5,
+      "nodes": 183,
+      "textLen": 402,
+      "resCount": 2,
+      "resSW": 2,
+      "resSlow": [
+        {
+          "name": "calendar@2x-DdRzes6q.webp",
+          "dur": 360,
+          "sw": true
+        }
+      ],
+      "longTasks": [],
+      "heapMB": 7.7
+    },
+    {
+      "route": "/words",
+      "finalHash": "#/words",
+      "switched": true,
+      "switchMs": 58,
+      "settled": true,
+      "settleMs": 298,
+      "taskMs": 225,
+      "scriptMs": 18,
+      "layoutMs": 46,
+      "recalcMs": 9,
+      "layoutCount": 4,
+      "recalcCount": 4,
+      "nodes": 202,
+      "textLen": 237,
+      "resCount": 8,
+      "resSW": 8,
+      "resSlow": [
+        {
+          "name": "words@2x.webp",
+          "dur": 365,
+          "sw": true
+        },
+        {
+          "name": "flashcards@2x-BufOTn66.webp",
+          "dur": 182,
+          "sw": true
+        },
+        {
+          "name": "pack-64@2x-D78JBLiY.webp",
+          "dur": 179,
+          "sw": true
+        },
+        {
+          "name": "vocab@2x-BMqdHWcu.webp",
+          "dur": 349,
+          "sw": true
+        },
+        {
+          "name": "wrongbook@2x-BTMaPWb5.webp",
+          "dur": 353,
+          "sw": true
+        }
+      ],
+      "longTasks": [],
+      "heapMB": 6.5
+    },
+    {
+      "route": "/words/settings",
+      "finalHash": "#/words/settings",
+      "switched": true,
+      "switchMs": 66,
+      "settled": true,
+      "settleMs": 398,
+      "taskMs": 306,
+      "scriptMs": 5,
+      "layoutMs": 98,
+      "recalcMs": 40,
+      "layoutCount": 3,
+      "recalcCount": 9,
+      "nodes": 271,
+      "textLen": 506,
+      "resCount": 1,
+      "resSW": 1,
+      "resSlow": [],
+      "longTasks": [
+        52
+      ],
+      "heapMB": 6.7
+    },
+    {
+      "route": "/words/list",
+      "finalHash": "#/words/list",
+      "switched": true,
+      "switchMs": 111,
+      "settled": true,
+      "settleMs": 1242,
+      "taskMs": 1251,
+      "scriptMs": 220,
+      "layoutMs": 262,
+      "recalcMs": 60,
+      "layoutCount": 6,
+      "recalcCount": 20,
+      "nodes": 575,
+      "textLen": 1178,
+      "resCount": 2,
+      "resSW": 2,
+      "resSlow": [],
+      "longTasks": [
+        64,
+        143,
+        109
+      ],
+      "heapMB": 8.3
+    },
+    {
+      "route": "/words/wrong",
+      "finalHash": "#/words/wrong",
+      "switched": true,
+      "switchMs": 47,
+      "settled": true,
+      "settleMs": 424,
+      "taskMs": 393,
+      "scriptMs": 15,
+      "layoutMs": 109,
+      "recalcMs": 37,
+      "layoutCount": 3,
+      "recalcCount": 18,
+      "nodes": 402,
+      "textLen": 964,
+      "resCount": 2,
+      "resSW": 2,
+      "resSlow": [
+        {
+          "name": "wrongbook@2x-BTMaPWb5.webp",
+          "dur": 184,
+          "sw": true
+        }
+      ],
+      "longTasks": [
+        87
+      ],
+      "heapMB": 8.4
+    },
+    {
+      "route": "/stats",
+      "finalHash": "#/stats",
+      "switched": true,
+      "switchMs": 125,
+      "settled": true,
+      "settleMs": 819,
+      "taskMs": 694,
+      "scriptMs": 27,
+      "layoutMs": 124,
+      "recalcMs": 90,
+      "layoutCount": 4,
+      "recalcCount": 26,
+      "nodes": 573,
+      "textLen": 748,
+      "resCount": 4,
+      "resSW": 4,
+      "resSlow": [
+        {
+          "name": "lumi-idle@2x.webp",
+          "dur": 180,
+          "sw": true
+        },
+        {
+          "name": "stats@2x.webp",
+          "dur": 545,
+          "sw": true
+        },
+        {
+          "name": "lumi-idle@2x-DPwFRhJc.webp",
+          "dur": 185,
+          "sw": true
+        }
+      ],
+      "longTasks": [
+        73,
+        124
+      ],
+      "heapMB": 11.3
+    },
+    {
+      "route": "/me",
+      "finalHash": "#/me",
+      "switched": true,
+      "switchMs": 75,
+      "settled": true,
+      "settleMs": 203,
+      "taskMs": 216,
+      "scriptMs": 1,
+      "layoutMs": 11,
+      "recalcMs": 40,
+      "layoutCount": 4,
+      "recalcCount": 25,
+      "nodes": 332,
+      "textLen": 597,
+      "resCount": 1,
+      "resSW": 1,
+      "resSlow": [
+        {
+          "name": "logo@2x-BQDq0Zn8.webp",
+          "dur": 181,
+          "sw": true
+        }
+      ],
+      "longTasks": [],
+      "heapMB": 6.7
+    },
+    {
+      "route": "/me/xunfei",
+      "finalHash": "#/me/xunfei",
+      "switched": true,
+      "switchMs": 102,
+      "settled": true,
+      "settleMs": 218,
+      "taskMs": 113,
+      "scriptMs": 3,
+      "layoutMs": 35,
+      "recalcMs": 12,
+      "layoutCount": 1,
+      "recalcCount": 4,
+      "nodes": 147,
+      "textLen": 171,
+      "resCount": 2,
+      "resSW": 2,
+      "resSlow": [],
+      "longTasks": [
+        66
+      ],
+      "heapMB": 7
+    },
+    {
+      "route": "/exam",
+      "finalHash": "#/exam",
+      "switched": true,
+      "switchMs": 191,
+      "settled": true,
+      "settleMs": 438,
+      "taskMs": 331,
+      "scriptMs": 16,
+      "layoutMs": 29,
+      "recalcMs": 86,
+      "layoutCount": 3,
+      "recalcCount": 15,
+      "nodes": 236,
+      "textLen": 80,
+      "resCount": 10,
+      "resSW": 10,
+      "resSlow": [
+        {
+          "name": "exam@2x-b6PTDiE3.webp",
+          "dur": 183,
+          "sw": true
+        },
+        {
+          "name": "emptyshelf-96@2x-C0ZDAL4P.webp",
+          "dur": 210,
+          "sw": true
+        },
+        {
+          "name": "hero-exam-m@2x.webp",
+          "dur": 194,
+          "sw": true
+        },
+        {
+          "name": "pack-64@2x-D78JBLiY.webp",
+          "dur": 178,
+          "sw": true
+        }
+      ],
+      "longTasks": [
+        143
+      ],
+      "heapMB": 7.6
+    },
+    {
+      "route": "/reading",
+      "finalHash": "#/reading",
+      "switched": true,
+      "switchMs": 101,
+      "settled": true,
+      "settleMs": 235,
+      "taskMs": 185,
+      "scriptMs": 12,
+      "layoutMs": 25,
+      "recalcMs": 44,
+      "layoutCount": 3,
+      "recalcCount": 14,
+      "nodes": 175,
+      "textLen": 87,
+      "resCount": 3,
+      "resSW": 3,
+      "resSlow": [
+        {
+          "name": "hero-reading-m@2x.webp",
+          "dur": 183,
+          "sw": true
+        }
+      ],
+      "longTasks": [
+        56
+      ],
+      "heapMB": 7.6
+    },
+    {
+      "route": "/speaking",
+      "finalHash": "#/speaking",
+      "switched": true,
+      "switchMs": 114,
+      "settled": true,
+      "settleMs": 353,
+      "taskMs": 239,
+      "scriptMs": 10,
+      "layoutMs": 38,
+      "recalcMs": 70,
+      "layoutCount": 3,
+      "recalcCount": 15,
+      "nodes": 187,
+      "textLen": 108,
+      "resCount": 4,
+      "resSW": 4,
+      "resSlow": [
+        {
+          "name": "hero-speaking-m@2x.webp",
+          "dur": 183,
+          "sw": true
+        }
+      ],
+      "longTasks": [
+        78
+      ],
+      "heapMB": 7.6
+    }
+  ],
+  "routesWarm": [
+    {
+      "route": "/packs",
+      "finalHash": "#/packs",
+      "switched": true,
+      "switchMs": 93,
+      "settled": true,
+      "settleMs": 261,
+      "taskMs": 247,
+      "scriptMs": 6,
+      "layoutMs": 14,
+      "recalcMs": 51,
+      "layoutCount": 2,
+      "recalcCount": 18,
+      "nodes": 412,
+      "textLen": 820,
+      "resCount": 0,
+      "resSW": 0,
+      "resSlow": [],
+      "longTasks": [],
+      "heapMB": 7.1
+    },
+    {
+      "route": "/pack/ket-core-parts",
+      "finalHash": "#/pack/ket-core-parts",
+      "switched": true,
+      "switchMs": 41,
+      "settled": true,
+      "settleMs": 274,
+      "taskMs": 117,
+      "scriptMs": 10,
+      "layoutMs": 6,
+      "recalcMs": 15,
+      "layoutCount": 4,
+      "recalcCount": 6,
+      "nodes": 193,
+      "textLen": 242,
+      "resCount": 1,
+      "resSW": 1,
+      "resSlow": [
+        {
+          "name": "pack@2x-JhiG1hxu.webp",
+          "dur": 181,
+          "sw": true
+        }
+      ],
+      "longTasks": [],
+      "heapMB": 7.5
+    },
+    {
+      "route": "/pack/ket-core-parts/parts",
+      "finalHash": "#/pack/ket-core-parts/parts",
+      "switched": true,
+      "switchMs": 32,
+      "settled": true,
+      "settleMs": 260,
+      "taskMs": 102,
+      "scriptMs": 6,
+      "layoutMs": 8,
+      "recalcMs": 12,
+      "layoutCount": 4,
+      "recalcCount": 4,
+      "nodes": 204,
+      "textLen": 402,
+      "resCount": 1,
+      "resSW": 1,
+      "resSlow": [
+        {
+          "name": "calendar@2x-DdRzes6q.webp",
+          "dur": 178,
+          "sw": true
+        }
+      ],
+      "longTasks": [],
+      "heapMB": 7.8
+    },
+    {
+      "route": "/words",
+      "finalHash": "#/words",
+      "switched": true,
+      "switchMs": 39,
+      "settled": true,
+      "settleMs": 264,
+      "taskMs": 155,
+      "scriptMs": 16,
+      "layoutMs": 14,
+      "recalcMs": 22,
+      "layoutCount": 4,
+      "recalcCount": 3,
+      "nodes": 220,
+      "textLen": 237,
+      "resCount": 4,
+      "resSW": 4,
+      "resSlow": [
+        {
+          "name": "words@2x.webp",
+          "dur": 181,
+          "sw": true
+        },
+        {
+          "name": "flashcards@2x-BufOTn66.webp",
+          "dur": 180,
+          "sw": true
+        },
+        {
+          "name": "vocab@2x-BMqdHWcu.webp",
+          "dur": 177,
+          "sw": true
+        },
+        {
+          "name": "wrongbook@2x-BTMaPWb5.webp",
+          "dur": 189,
+          "sw": true
+        }
+      ],
+      "longTasks": [],
+      "heapMB": 7.8
+    },
+    {
+      "route": "/words/settings",
+      "finalHash": "#/words/settings",
+      "switched": true,
+      "switchMs": 34,
+      "settled": true,
+      "settleMs": 218,
+      "taskMs": 163,
+      "scriptMs": 3,
+      "layoutMs": 13,
+      "recalcMs": 39,
+      "layoutCount": 3,
+      "recalcCount": 11,
+      "nodes": 288,
+      "textLen": 506,
+      "resCount": 0,
+      "resSW": 0,
+      "resSlow": [],
+      "longTasks": [],
+      "heapMB": 8.3
+    },
+    {
+      "route": "/words/list",
+      "finalHash": "#/words/list",
+      "switched": true,
+      "switchMs": 60,
+      "settled": true,
+      "settleMs": 1191,
+      "taskMs": 1163,
+      "scriptMs": 267,
+      "layoutMs": 78,
+      "recalcMs": 52,
+      "layoutCount": 6,
+      "recalcCount": 22,
+      "nodes": 590,
+      "textLen": 1178,
+      "resCount": 0,
+      "resSW": 0,
+      "resSlow": [],
+      "longTasks": [
+        111,
+        198
+      ],
+      "heapMB": 11.5
+    },
+    {
+      "route": "/words/wrong",
+      "finalHash": "#/words/wrong",
+      "switched": true,
+      "switchMs": 39,
+      "settled": true,
+      "settleMs": 301,
+      "taskMs": 237,
+      "scriptMs": 16,
+      "layoutMs": 23,
+      "recalcMs": 29,
+      "layoutCount": 3,
+      "recalcCount": 14,
+      "nodes": 416,
+      "textLen": 964,
+      "resCount": 1,
+      "resSW": 1,
+      "resSlow": [
+        {
+          "name": "wrongbook@2x-BTMaPWb5.webp",
+          "dur": 176,
+          "sw": true
+        }
+      ],
+      "longTasks": [
+        66
+      ],
+      "heapMB": 12.8
+    },
+    {
+      "route": "/stats",
+      "finalHash": "#/stats",
+      "switched": true,
+      "switchMs": 59,
+      "settled": true,
+      "settleMs": 508,
+      "taskMs": 381,
+      "scriptMs": 16,
+      "layoutMs": 31,
+      "recalcMs": 83,
+      "layoutCount": 4,
+      "recalcCount": 26,
+      "nodes": 586,
+      "textLen": 748,
+      "resCount": 3,
+      "resSW": 3,
+      "resSlow": [
+        {
+          "name": "lumi-idle@2x.webp",
+          "dur": 185,
+          "sw": true
+        },
+        {
+          "name": "stats@2x.webp",
+          "dur": 181,
+          "sw": true
+        },
+        {
+          "name": "lumi-idle@2x-DPwFRhJc.webp",
+          "dur": 396,
+          "sw": true
+        }
+      ],
+      "longTasks": [
+        51
+      ],
+      "heapMB": 15.3
+    },
+    {
+      "route": "/me",
+      "finalHash": "#/me",
+      "switched": true,
+      "switchMs": 49,
+      "settled": true,
+      "settleMs": 235,
+      "taskMs": 277,
+      "scriptMs": 3,
+      "layoutMs": 30,
+      "recalcMs": 59,
+      "layoutCount": 3,
+      "recalcCount": 29,
+      "nodes": 345,
+      "textLen": 597,
+      "resCount": 0,
+      "resSW": 0,
+      "resSlow": [],
+      "longTasks": [],
+      "heapMB": 15.7
+    },
+    {
+      "route": "/me/xunfei",
+      "finalHash": "#/me/xunfei",
+      "switched": true,
+      "switchMs": 39,
+      "settled": true,
+      "settleMs": 150,
+      "taskMs": 52,
+      "scriptMs": 3,
+      "layoutMs": 3,
+      "recalcMs": 6,
+      "layoutCount": 1,
+      "recalcCount": 3,
+      "nodes": 158,
+      "textLen": 171,
+      "resCount": 0,
+      "resSW": 0,
+      "resSlow": [],
+      "longTasks": [],
+      "heapMB": 15.8
+    },
+    {
+      "route": "/exam",
+      "finalHash": "#/exam",
+      "switched": true,
+      "switchMs": 47,
+      "settled": true,
+      "settleMs": 182,
+      "taskMs": 155,
+      "scriptMs": 6,
+      "layoutMs": 4,
+      "recalcMs": 44,
+      "layoutCount": 3,
+      "recalcCount": 14,
+      "nodes": 241,
+      "textLen": 80,
+      "resCount": 4,
+      "resSW": 4,
+      "resSlow": [
+        {
+          "name": "exam@2x-b6PTDiE3.webp",
+          "dur": 183,
+          "sw": true
+        },
+        {
+          "name": "emptyshelf-96@2x-C0ZDAL4P.webp",
+          "dur": 360,
+          "sw": true
+        },
+        {
+          "name": "hero-exam-m@2x.webp",
+          "dur": 239,
+          "sw": true
+        },
+        {
+          "name": "pack-64@2x-D78JBLiY.webp",
+          "dur": 183,
+          "sw": true
+        }
+      ],
+      "longTasks": [],
+      "heapMB": 16.3
+    },
+    {
+      "route": "/reading",
+      "finalHash": "#/reading",
+      "switched": true,
+      "switchMs": 83,
+      "settled": true,
+      "settleMs": 219,
+      "taskMs": 215,
+      "scriptMs": 19,
+      "layoutMs": 6,
+      "recalcMs": 56,
+      "layoutCount": 3,
+      "recalcCount": 12,
+      "nodes": 178,
+      "textLen": 87,
+      "resCount": 1,
+      "resSW": 1,
+      "resSlow": [
+        {
+          "name": "hero-reading-m@2x.webp",
+          "dur": 182,
+          "sw": true
+        }
+      ],
+      "longTasks": [],
+      "heapMB": 7
+    },
+    {
+      "route": "/speaking",
+      "finalHash": "#/speaking",
+      "switched": true,
+      "switchMs": 63,
+      "settled": true,
+      "settleMs": 206,
+      "taskMs": 146,
+      "scriptMs": 9,
+      "layoutMs": 5,
+      "recalcMs": 52,
+      "layoutCount": 3,
+      "recalcCount": 13,
+      "nodes": 187,
+      "textLen": 108,
+      "resCount": 0,
+      "resSW": 0,
+      "resSlow": [],
+      "longTasks": [],
+      "heapMB": 7.4
+    }
+  ],
+  "scrolls": [
+    {
+      "label": "/",
+      "scrollable": true,
+      "cls": "content content--split content--home",
+      "maxScroll": 81,
+      "frames": 96,
+      "fps": 59.4,
+      "avgFrameMs": 16.8,
+      "p95FrameMs": 16.8,
+      "maxFrameMs": 33.4,
+      "jankOver33": 0,
+      "jankOver50": 0,
+      "longTasks": [],
+      "route": "/"
+    },
+    {
+      "label": "/packs",
+      "scrollable": true,
+      "cls": "content content--float content--split",
+      "maxScroll": 1539,
+      "frames": 98,
+      "fps": 60,
+      "avgFrameMs": 16.7,
+      "p95FrameMs": 16.8,
+      "maxFrameMs": 16.9,
+      "jankOver33": 0,
+      "jankOver50": 0,
+      "longTasks": [],
+      "route": "/packs"
+    },
+    {
+      "label": "/pack/ket-core-parts",
+      "scrollable": true,
+      "cls": "content content--split",
+      "maxScroll": 159,
+      "frames": 97,
+      "fps": 59.4,
+      "avgFrameMs": 16.8,
+      "p95FrameMs": 16.8,
+      "maxFrameMs": 33.5,
+      "jankOver33": 1,
+      "jankOver50": 0,
+      "longTasks": [],
+      "route": "/pack/ket-core-parts"
+    },
+    {
+      "label": "/pack/ket-core-parts/parts",
+      "scrollable": true,
+      "cls": "content content--split",
+      "maxScroll": 464,
+      "frames": 96,
+      "fps": 58.8,
+      "avgFrameMs": 17,
+      "p95FrameMs": 16.8,
+      "maxFrameMs": 50,
+      "jankOver33": 1,
+      "jankOver50": 0,
+      "longTasks": [],
+      "route": "/pack/ket-core-parts/parts"
+    },
+    {
+      "label": "/words",
+      "scrollable": true,
+      "cls": "content content--float content--split content--home",
+      "maxScroll": 145,
+      "frames": 93,
+      "fps": 56.9,
+      "avgFrameMs": 17.6,
+      "p95FrameMs": 16.8,
+      "maxFrameMs": 99.9,
+      "jankOver33": 1,
+      "jankOver50": 1,
+      "longTasks": [],
+      "route": "/words"
+    },
+    {
+      "label": "/words/settings",
+      "scrollable": true,
+      "cls": "content content--split",
+      "maxScroll": 1446,
+      "frames": 96,
+      "fps": 58.8,
+      "avgFrameMs": 17,
+      "p95FrameMs": 16.8,
+      "maxFrameMs": 50,
+      "jankOver33": 1,
+      "jankOver50": 0,
+      "longTasks": [],
+      "route": "/words/settings"
+    },
+    {
+      "label": "/words/list",
+      "scrollable": true,
+      "cls": "content content--split",
+      "maxScroll": 2341,
+      "frames": 87,
+      "fps": 53.3,
+      "avgFrameMs": 18.8,
+      "p95FrameMs": 33.4,
+      "maxFrameMs": 50,
+      "jankOver33": 1,
+      "jankOver50": 0,
+      "longTasks": [],
+      "route": "/words/list"
+    },
+    {
+      "label": "/words/wrong",
+      "scrollable": true,
+      "cls": "content content--vcenter",
+      "maxScroll": 1990,
+      "frames": 94,
+      "fps": 58.1,
+      "avgFrameMs": 17.2,
+      "p95FrameMs": 16.8,
+      "maxFrameMs": 50.1,
+      "jankOver33": 2,
+      "jankOver50": 1,
+      "longTasks": [],
+      "route": "/words/wrong"
+    },
+    {
+      "label": "/stats",
+      "scrollable": true,
+      "cls": "content content--float content--stats",
+      "maxScroll": 1876,
+      "frames": 95,
+      "fps": 58.8,
+      "avgFrameMs": 17,
+      "p95FrameMs": 16.8,
+      "maxFrameMs": 33.3,
+      "jankOver33": 0,
+      "jankOver50": 0,
+      "longTasks": [],
+      "route": "/stats"
+    },
+    {
+      "label": "/me",
+      "scrollable": true,
+      "cls": "content content--float content--split",
+      "maxScroll": 1257,
+      "frames": 97,
+      "fps": 60,
+      "avgFrameMs": 16.7,
+      "p95FrameMs": 16.8,
+      "maxFrameMs": 17,
+      "jankOver33": 0,
+      "jankOver50": 0,
+      "longTasks": [],
+      "route": "/me"
+    },
+    {
+      "label": "/me/xunfei",
+      "scrollable": false,
+      "route": "/me/xunfei"
+    },
+    {
+      "label": "/exam",
+      "scrollable": false,
+      "route": "/exam"
+    },
+    {
+      "label": "/reading",
+      "scrollable": false,
+      "route": "/reading"
+    },
+    {
+      "label": "/speaking",
+      "scrollable": false,
+      "route": "/speaking"
+    }
+  ],
+  "clicks": [
+    {
+      "label": "可见导航-统计",
+      "totalMs": 1301,
+      "eventMs": 72,
+      "url": "https://ket2.pages.dev/#/stats",
+      "longTasks": [
+        54
+      ],
+      "eventEntries": [
+        {
+          "name": "pointerdown",
+          "start": 46309,
+          "duration": 72,
+          "inputDelay": 2,
+          "processing": 4,
+          "presentation": 67
+        },
+        {
+          "name": "pointerup",
+          "start": 46309,
+          "duration": 72,
+          "inputDelay": 9,
+          "processing": 0,
+          "presentation": 62
+        },
+        {
+          "name": "click",
+          "start": 46309,
+          "duration": 72,
+          "inputDelay": 10,
+          "processing": 35,
+          "presentation": 28
+        }
+      ]
+    }
+  ],
+  "profiles": [
+    {
+      "route": "/stats",
+      "totalMs": 4380,
+      "top": [
+        {
+          "fn": "(idle) @ :-1",
+          "ms": 2920.4,
+          "pct": 66.7
+        },
+        {
+          "fn": "(program) @ :-1",
+          "ms": 1244.1,
+          "pct": 28.4
+        },
+        {
+          "fn": "(garbage collector) @ :-1",
+          "ms": 32.1,
+          "pct": 0.7
+        },
+        {
+          "fn": "e.onsuccess @ index-1EDy-SaM.js:16",
+          "ms": 21.7,
+          "pct": 0.5
+        },
+        {
+          "fn": "scrollTo @ :-1",
+          "ms": 11.2,
+          "pct": 0.3
+        },
+        {
+          "fn": "cs @ index-1EDy-SaM.js:1",
+          "ms": 9.7,
+          "pct": 0.2
+        },
+        {
+          "fn": "(anonymous) @ :0",
+          "ms": 8.2,
+          "pct": 0.2
+        },
+        {
+          "fn": "(anonymous) @ index-1EDy-SaM.js:2",
+          "ms": 6.5,
+          "pct": 0.1
+        },
+        {
+          "fn": "Kt @ index-1EDy-SaM.js:1",
+          "ms": 6.1,
+          "pct": 0.1
+        },
+        {
+          "fn": "Jo @ index-1EDy-SaM.js:1",
+          "ms": 6,
+          "pct": 0.1
+        },
+        {
+          "fn": "createHTML @ :-1",
+          "ms": 5.8,
+          "pct": 0.1
+        },
+        {
+          "fn": "W @ StatsPage-B50tnXG7.js:0",
+          "ms": 5.7,
+          "pct": 0.1
+        },
+        {
+          "fn": "s @ index-1EDy-SaM.js:1",
+          "ms": 4.8,
+          "pct": 0.1
+        },
+        {
+          "fn": "get @ index-1EDy-SaM.js:1",
+          "ms": 4.1,
+          "pct": 0.1
+        },
+        {
+          "fn": "(anonymous) @ StatsPage-B50tnXG7.js:0",
+          "ms": 4.1,
+          "pct": 0.1
+        }
+      ]
+    },
+    {
+      "route": "/words/list",
+      "totalMs": 4085,
+      "top": [
+        {
+          "fn": "(idle) @ :-1",
+          "ms": 2790.7,
+          "pct": 68.3
+        },
+        {
+          "fn": "(program) @ :-1",
+          "ms": 731.6,
+          "pct": 17.9
+        },
+        {
+          "fn": "e.onsuccess @ index-1EDy-SaM.js:16",
+          "ms": 234.1,
+          "pct": 5.7
+        },
+        {
+          "fn": "get @ :-1",
+          "ms": 130.1,
+          "pct": 3.2
+        },
+        {
+          "fn": "(garbage collector) @ :-1",
+          "ms": 28.3,
+          "pct": 0.7
+        },
+        {
+          "fn": "(anonymous) @ index-1EDy-SaM.js:16",
+          "ms": 22.8,
+          "pct": 0.6
+        },
+        {
+          "fn": "scrollTo @ :-1",
+          "ms": 18,
+          "pct": 0.4
+        },
+        {
+          "fn": "cs @ index-1EDy-SaM.js:1",
+          "ms": 12.9,
+          "pct": 0.3
+        },
+        {
+          "fn": "(anonymous) @ :0",
+          "ms": 8.8,
+          "pct": 0.2
+        },
+        {
+          "fn": "(anonymous) @ index-1EDy-SaM.js:2",
+          "ms": 6.9,
+          "pct": 0.2
+        },
+        {
+          "fn": "createHTML @ :-1",
+          "ms": 5.2,
+          "pct": 0.1
+        },
+        {
+          "fn": "insertBefore @ :-1",
+          "ms": 4.9,
+          "pct": 0.1
+        },
+        {
+          "fn": "co @ index-1EDy-SaM.js:1",
+          "ms": 4.8,
+          "pct": 0.1
+        },
+        {
+          "fn": "u @ library-CKIQnou-.js:0",
+          "ms": 4.4,
+          "pct": 0.1
+        },
+        {
+          "fn": "removeChild @ :-1",
+          "ms": 4,
+          "pct": 0.1
+        }
+      ]
+    },
+    {
+      "route": "/words",
+      "totalMs": 3323,
+      "top": [
+        {
+          "fn": "(idle) @ :-1",
+          "ms": 2878.2,
+          "pct": 86.6
+        },
+        {
+          "fn": "(program) @ :-1",
+          "ms": 360.2,
+          "pct": 10.8
+        },
+        {
+          "fn": "e.onsuccess @ index-1EDy-SaM.js:16",
+          "ms": 13.3,
+          "pct": 0.4
+        },
+        {
+          "fn": "(anonymous) @ :0",
+          "ms": 12.8,
+          "pct": 0.4
+        },
+        {
+          "fn": "scrollTo @ :-1",
+          "ms": 12,
+          "pct": 0.4
+        },
+        {
+          "fn": "insertBefore @ :-1",
+          "ms": 3.1,
+          "pct": 0.1
+        },
+        {
+          "fn": "transaction @ :-1",
+          "ms": 3,
+          "pct": 0.1
+        },
+        {
+          "fn": "(anonymous) @ :-1",
+          "ms": 3,
+          "pct": 0.1
+        },
+        {
+          "fn": "a @ index-1EDy-SaM.js:2",
+          "ms": 2,
+          "pct": 0.1
+        },
+        {
+          "fn": "setAttribute @ :-1",
+          "ms": 2,
+          "pct": 0.1
+        },
+        {
+          "fn": "h @ queue-DJDO6nmm.js:0",
+          "ms": 2,
+          "pct": 0.1
+        },
+        {
+          "fn": "querySelectorAll @ :-1",
+          "ms": 1.9,
+          "pct": 0.1
+        },
+        {
+          "fn": "removeChild @ :-1",
+          "ms": 1.9,
+          "pct": 0.1
+        },
+        {
+          "fn": "cs @ index-1EDy-SaM.js:1",
+          "ms": 1.9,
+          "pct": 0.1
+        },
+        {
+          "fn": "(anonymous) @ index-1EDy-SaM.js:16",
+          "ms": 1.8,
+          "pct": 0.1
+        }
+      ]
+    },
+    {
+      "route": "/",
+      "totalMs": 3563,
+      "top": [
+        {
+          "fn": "(idle) @ :-1",
+          "ms": 2946.4,
+          "pct": 82.7
+        },
+        {
+          "fn": "(program) @ :-1",
+          "ms": 466.9,
+          "pct": 13.1
+        },
+        {
+          "fn": "e.onsuccess @ index-1EDy-SaM.js:16",
+          "ms": 27.3,
+          "pct": 0.8
+        },
+        {
+          "fn": "scrollTo @ :-1",
+          "ms": 16.1,
+          "pct": 0.5
+        },
+        {
+          "fn": "cs @ index-1EDy-SaM.js:1",
+          "ms": 14.7,
+          "pct": 0.4
+        },
+        {
+          "fn": "(anonymous) @ :0",
+          "ms": 12.4,
+          "pct": 0.3
+        },
+        {
+          "fn": "me @ index-1EDy-SaM.js:1",
+          "ms": 8.6,
+          "pct": 0.2
+        },
+        {
+          "fn": "bf @ index-1EDy-SaM.js:2",
+          "ms": 8.1,
+          "pct": 0.2
+        },
+        {
+          "fn": "querySelectorAll @ :-1",
+          "ms": 4.4,
+          "pct": 0.1
+        },
+        {
+          "fn": "transaction @ :-1",
+          "ms": 4.2,
+          "pct": 0.1
+        },
+        {
+          "fn": "removeChild @ :-1",
+          "ms": 3.6,
+          "pct": 0.1
+        },
+        {
+          "fn": "setAttribute @ :-1",
+          "ms": 3,
+          "pct": 0.1
+        },
+        {
+          "fn": "xs @ index-1EDy-SaM.js:1",
+          "ms": 3,
+          "pct": 0.1
+        },
+        {
+          "fn": "createHTML @ :-1",
+          "ms": 2.4,
+          "pct": 0.1
+        },
+        {
+          "fn": "(anonymous) @ index-1EDy-SaM.js:16",
+          "ms": 2.1,
+          "pct": 0.1
+        }
+      ]
+    }
+  ],
+  "sw": {
+    "controller": true,
+    "active": true,
+    "installing": false,
+    "waiting": false,
+    "cacheKeys": 1
+  },
+  "consoleErrors": [],
+  "cpuThrottle": 4,
+  "finishedAt": "2026-12-16T06:05:53.984Z"
+}

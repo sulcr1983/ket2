@@ -1,0 +1,1341 @@
+{
+  "viewports": {
+    "375": {
+      "errors": [],
+      "pages": {
+        "home": {
+          "mainCount": 1,
+          "mainId": "main",
+          "mainClass": "app__main",
+          "navs": [
+            "底部主导航"
+          ],
+          "railVisible": false,
+          "tabVisible": true,
+          "activeRail": 1,
+          "activeTab": 1,
+          "skipText": "跳到主要内容",
+          "skipHref": "#main",
+          "logo": {
+            "loading": null,
+            "decoding": "async",
+            "w": "44",
+            "h": "44"
+          },
+          "imgs": [
+            {
+              "cls": "brand__logo",
+              "loading": null,
+              "decoding": "async",
+              "w": "44",
+              "h": "44"
+            },
+            {
+              "cls": "mod-main__art",
+              "loading": null,
+              "decoding": "async",
+              "w": "64",
+              "h": "64"
+            },
+            {
+              "cls": "",
+              "loading": "lazy",
+              "decoding": "async",
+              "w": null,
+              "h": null
+            },
+            {
+              "cls": "",
+              "loading": "lazy",
+              "decoding": "async",
+              "w": null,
+              "h": null
+            },
+            {
+              "cls": "",
+              "loading": "lazy",
+              "decoding": "async",
+              "w": null,
+              "h": null
+            },
+            {
+              "cls": "pet__img",
+              "loading": "lazy",
+              "decoding": "async",
+              "w": "64",
+              "h": "64"
+            },
+            {
+              "cls": "pet__img pet__img--lg",
+              "loading": "lazy",
+              "decoding": "async",
+              "w": "120",
+              "h": "120"
+            }
+          ],
+          "scrollW": 375,
+          "innerW": 375,
+          "skipFocused": {
+            "cls": "skip-link",
+            "top": 8,
+            "bottom": 44
+          },
+          "skipAfter": {
+            "hash": "#/",
+            "activeId": "main"
+          }
+        },
+        "stats": {
+          "heroMeta": "当前词库：强化词 · KET Part1 必背核心词 · 多 Part",
+          "activeCellCount": 1,
+          "legends": [
+            {
+              "cls": "stats-heat__legend",
+              "role": "img",
+              "label": "图例：格子颜色越深，当天学习动作越多",
+              "hidden": null
+            },
+            {
+              "cls": "stats-cal__legend",
+              "role": "img",
+              "label": "图例：格子颜色越深，当天学习动作越多",
+              "hidden": null
+            }
+          ],
+          "ariaBusy": "false"
+        },
+        "vocab": {
+          "rows": 8,
+          "imgs": [],
+          "title": "词汇表 82 词 · 已掌握 16",
+          "scrollW": 375,
+          "innerW": 375,
+          "mainCount": 1
+        },
+        "packs": {
+          "imgs": [
+            {
+              "cls": "ill ill--cover pack-card__cover",
+              "loading": "lazy",
+              "decoding": "async",
+              "w": "44",
+              "h": "44"
+            },
+            {
+              "cls": "ill ill--cover pack-card__cover",
+              "loading": "lazy",
+              "decoding": "async",
+              "w": "44",
+              "h": "44"
+            },
+            {
+              "cls": "ill ill--cover pack-card__cover",
+              "loading": "lazy",
+              "decoding": "async",
+              "w": "44",
+              "h": "44"
+            },
+            {
+              "cls": "ill ill--cover pack-card__cover",
+              "loading": "lazy",
+              "decoding": "async",
+              "w": "44",
+              "h": "44"
+            },
+            {
+              "cls": "ill ill--cover pack-card__cover",
+              "loading": "lazy",
+              "decoding": "async",
+              "w": "44",
+              "h": "44"
+            },
+            {
+              "cls": "ill ill--cover pack-card__cover",
+              "loading": "lazy",
+              "decoding": "async",
+              "w": "44",
+              "h": "44"
+            },
+            {
+              "cls": "ill ill--cover pack-card__cover",
+              "loading": "lazy",
+              "decoding": "async",
+              "w": "44",
+              "h": "44"
+            },
+            {
+              "cls": "ill ill--cover pack-card__cover",
+              "loading": "lazy",
+              "decoding": "async",
+              "w": "44",
+              "h": "44"
+            },
+            {
+              "cls": "ill ill--cover pack-card__cover",
+              "loading": "lazy",
+              "decoding": "async",
+              "w": "44",
+              "h": "44"
+            },
+            {
+              "cls": "ill ill--cover pack-card__cover",
+              "loading": "lazy",
+              "decoding": "async",
+              "w": "44",
+              "h": "44"
+            },
+            {
+              "cls": "ill ill--cover pack-card__cover",
+              "loading": "lazy",
+              "decoding": "async",
+              "w": "44",
+              "h": "44"
+            },
+            {
+              "cls": "ill ill--cover pack-card__cover",
+              "loading": "lazy",
+              "decoding": "async",
+              "w": "44",
+              "h": "44"
+            },
+            {
+              "cls": "ill ill--cover pack-card__cover",
+              "loading": "lazy",
+              "decoding": "async",
+              "w": "44",
+              "h": "44"
+            },
+            {
+              "cls": "ill ill--cover pack-card__cover",
+              "loading": "lazy",
+              "decoding": "async",
+              "w": "44",
+              "h": "44"
+            },
+            {
+              "cls": "ill ill--cover pack-card__cover",
+              "loading": "lazy",
+              "decoding": "async",
+              "w": "44",
+              "h": "44"
+            },
+            {
+              "cls": "ill ill--cover pack-card__cover",
+              "loading": "lazy",
+              "decoding": "async",
+              "w": "44",
+              "h": "44"
+            },
+            {
+              "cls": "ill ill--cover pack-card__cover",
+              "loading": "lazy",
+              "decoding": "async",
+              "w": "44",
+              "h": "44"
+            },
+            {
+              "cls": "ill ill--cover pack-card__cover",
+              "loading": "lazy",
+              "decoding": "async",
+              "w": "44",
+              "h": "44"
+            },
+            {
+              "cls": "ill ill--cover pack-card__cover",
+              "loading": "lazy",
+              "decoding": "async",
+              "w": "44",
+              "h": "44"
+            },
+            {
+              "cls": "ill ill--cover pack-card__cover",
+              "loading": "lazy",
+              "decoding": "async",
+              "w": "44",
+              "h": "44"
+            }
+          ],
+          "mainCount": 1
+        }
+      },
+      "manifestStatus": 200,
+      "manifestError": "SyntaxError: Unexpected token '<', \"<!doctype \"... is not valid JSON"
+    },
+    "412": {
+      "errors": [],
+      "pages": {
+        "home": {
+          "mainCount": 1,
+          "mainId": "main",
+          "mainClass": "app__main",
+          "navs": [
+            "底部主导航"
+          ],
+          "railVisible": false,
+          "tabVisible": true,
+          "activeRail": 1,
+          "activeTab": 1,
+          "skipText": "跳到主要内容",
+          "skipHref": "#main",
+          "logo": {
+            "loading": null,
+            "decoding": "async",
+            "w": "44",
+            "h": "44"
+          },
+          "imgs": [
+            {
+              "cls": "brand__logo",
+              "loading": null,
+              "decoding": "async",
+              "w": "44",
+              "h": "44"
+            },
+            {
+              "cls": "mod-main__art",
+              "loading": null,
+              "decoding": "async",
+              "w": "64",
+              "h": "64"
+            },
+            {
+              "cls": "",
+              "loading": "lazy",
+              "decoding": "async",
+              "w": null,
+              "h": null
+            },
+            {
+              "cls": "",
+              "loading": "lazy",
+              "decoding": "async",
+              "w": null,
+              "h": null
+            },
+            {
+              "cls": "",
+              "loading": "lazy",
+              "decoding": "async",
+              "w": null,
+              "h": null
+            },
+            {
+              "cls": "pet__img",
+              "loading": "lazy",
+              "decoding": "async",
+              "w": "64",
+              "h": "64"
+            },
+            {
+              "cls": "pet__img pet__img--lg",
+              "loading": "lazy",
+              "decoding": "async",
+              "w": "120",
+              "h": "120"
+            }
+          ],
+          "scrollW": 412,
+          "innerW": 412,
+          "skipFocused": {
+            "cls": "skip-link",
+            "top": 8,
+            "bottom": 44
+          },
+          "skipAfter": {
+            "hash": "#/",
+            "activeId": "main"
+          }
+        },
+        "stats": {
+          "heroMeta": "当前词库：强化词 · KET Part1 必背核心词 · 多 Part",
+          "activeCellCount": 1,
+          "legends": [
+            {
+              "cls": "stats-heat__legend",
+              "role": "img",
+              "label": "图例：格子颜色越深，当天学习动作越多",
+              "hidden": null
+            },
+            {
+              "cls": "stats-cal__legend",
+              "role": "img",
+              "label": "图例：格子颜色越深，当天学习动作越多",
+              "hidden": null
+            }
+          ],
+          "ariaBusy": "false"
+        },
+        "vocab": {
+          "rows": 13,
+          "imgs": [],
+          "title": "词汇表 82 词 · 已掌握 16",
+          "scrollW": 412,
+          "innerW": 412,
+          "mainCount": 1
+        },
+        "packs": {
+          "imgs": [
+            {
+              "cls": "ill ill--cover pack-card__cover",
+              "loading": "lazy",
+              "decoding": "async",
+              "w": "44",
+              "h": "44"
+            },
+            {
+              "cls": "ill ill--cover pack-card__cover",
+              "loading": "lazy",
+              "decoding": "async",
+              "w": "44",
+              "h": "44"
+            },
+            {
+              "cls": "ill ill--cover pack-card__cover",
+              "loading": "lazy",
+              "decoding": "async",
+              "w": "44",
+              "h": "44"
+            },
+            {
+              "cls": "ill ill--cover pack-card__cover",
+              "loading": "lazy",
+              "decoding": "async",
+              "w": "44",
+              "h": "44"
+            },
+            {
+              "cls": "ill ill--cover pack-card__cover",
+              "loading": "lazy",
+              "decoding": "async",
+              "w": "44",
+              "h": "44"
+            },
+            {
+              "cls": "ill ill--cover pack-card__cover",
+              "loading": "lazy",
+              "decoding": "async",
+              "w": "44",
+              "h": "44"
+            },
+            {
+              "cls": "ill ill--cover pack-card__cover",
+              "loading": "lazy",
+              "decoding": "async",
+              "w": "44",
+              "h": "44"
+            },
+            {
+              "cls": "ill ill--cover pack-card__cover",
+              "loading": "lazy",
+              "decoding": "async",
+              "w": "44",
+              "h": "44"
+            },
+            {
+              "cls": "ill ill--cover pack-card__cover",
+              "loading": "lazy",
+              "decoding": "async",
+              "w": "44",
+              "h": "44"
+            },
+            {
+              "cls": "ill ill--cover pack-card__cover",
+              "loading": "lazy",
+              "decoding": "async",
+              "w": "44",
+              "h": "44"
+            },
+            {
+              "cls": "ill ill--cover pack-card__cover",
+              "loading": "lazy",
+              "decoding": "async",
+              "w": "44",
+              "h": "44"
+            },
+            {
+              "cls": "ill ill--cover pack-card__cover",
+              "loading": "lazy",
+              "decoding": "async",
+              "w": "44",
+              "h": "44"
+            },
+            {
+              "cls": "ill ill--cover pack-card__cover",
+              "loading": "lazy",
+              "decoding": "async",
+              "w": "44",
+              "h": "44"
+            },
+            {
+              "cls": "ill ill--cover pack-card__cover",
+              "loading": "lazy",
+              "decoding": "async",
+              "w": "44",
+              "h": "44"
+            },
+            {
+              "cls": "ill ill--cover pack-card__cover",
+              "loading": "lazy",
+              "decoding": "async",
+              "w": "44",
+              "h": "44"
+            },
+            {
+              "cls": "ill ill--cover pack-card__cover",
+              "loading": "lazy",
+              "decoding": "async",
+              "w": "44",
+              "h": "44"
+            },
+            {
+              "cls": "ill ill--cover pack-card__cover",
+              "loading": "lazy",
+              "decoding": "async",
+              "w": "44",
+              "h": "44"
+            },
+            {
+              "cls": "ill ill--cover pack-card__cover",
+              "loading": "lazy",
+              "decoding": "async",
+              "w": "44",
+              "h": "44"
+            },
+            {
+              "cls": "ill ill--cover pack-card__cover",
+              "loading": "lazy",
+              "decoding": "async",
+              "w": "44",
+              "h": "44"
+            },
+            {
+              "cls": "ill ill--cover pack-card__cover",
+              "loading": "lazy",
+              "decoding": "async",
+              "w": "44",
+              "h": "44"
+            }
+          ],
+          "mainCount": 1
+        }
+      },
+      "manifestStatus": 200,
+      "manifestError": "SyntaxError: Unexpected token '<', \"<!doctype \"... is not valid JSON"
+    },
+    "768": {
+      "errors": [],
+      "pages": {
+        "home": {
+          "mainCount": 1,
+          "mainId": "main",
+          "mainClass": "app__main",
+          "navs": [
+            "底部主导航"
+          ],
+          "railVisible": false,
+          "tabVisible": true,
+          "activeRail": 1,
+          "activeTab": 1,
+          "skipText": "跳到主要内容",
+          "skipHref": "#main",
+          "logo": {
+            "loading": null,
+            "decoding": "async",
+            "w": "44",
+            "h": "44"
+          },
+          "imgs": [
+            {
+              "cls": "brand__logo",
+              "loading": null,
+              "decoding": "async",
+              "w": "44",
+              "h": "44"
+            },
+            {
+              "cls": "mod-main__art",
+              "loading": null,
+              "decoding": "async",
+              "w": "64",
+              "h": "64"
+            },
+            {
+              "cls": "",
+              "loading": "lazy",
+              "decoding": "async",
+              "w": null,
+              "h": null
+            },
+            {
+              "cls": "",
+              "loading": "lazy",
+              "decoding": "async",
+              "w": null,
+              "h": null
+            },
+            {
+              "cls": "",
+              "loading": "lazy",
+              "decoding": "async",
+              "w": null,
+              "h": null
+            },
+            {
+              "cls": "pet__img",
+              "loading": "lazy",
+              "decoding": "async",
+              "w": "64",
+              "h": "64"
+            },
+            {
+              "cls": "pet__img pet__img--lg",
+              "loading": "lazy",
+              "decoding": "async",
+              "w": "120",
+              "h": "120"
+            }
+          ],
+          "scrollW": 768,
+          "innerW": 768,
+          "skipFocused": {
+            "cls": "skip-link",
+            "top": 8,
+            "bottom": 44
+          },
+          "skipAfter": {
+            "hash": "#/",
+            "activeId": "main"
+          }
+        },
+        "stats": {
+          "heroMeta": "当前词库：强化词 · KET Part1 必背核心词 · 多 Part",
+          "activeCellCount": 1,
+          "legends": [
+            {
+              "cls": "stats-heat__legend",
+              "role": "img",
+              "label": "图例：格子颜色越深，当天学习动作越多",
+              "hidden": null
+            },
+            {
+              "cls": "stats-cal__legend",
+              "role": "img",
+              "label": "图例：格子颜色越深，当天学习动作越多",
+              "hidden": null
+            }
+          ],
+          "ariaBusy": "false"
+        },
+        "vocab": {
+          "rows": 20,
+          "imgs": [],
+          "title": "词汇表 82 词 · 已掌握 16",
+          "scrollW": 768,
+          "innerW": 768,
+          "mainCount": 1
+        },
+        "packs": {
+          "imgs": [
+            {
+              "cls": "ill ill--cover pack-card__cover",
+              "loading": "lazy",
+              "decoding": "async",
+              "w": "44",
+              "h": "44"
+            },
+            {
+              "cls": "ill ill--cover pack-card__cover",
+              "loading": "lazy",
+              "decoding": "async",
+              "w": "44",
+              "h": "44"
+            },
+            {
+              "cls": "ill ill--cover pack-card__cover",
+              "loading": "lazy",
+              "decoding": "async",
+              "w": "44",
+              "h": "44"
+            },
+            {
+              "cls": "ill ill--cover pack-card__cover",
+              "loading": "lazy",
+              "decoding": "async",
+              "w": "44",
+              "h": "44"
+            },
+            {
+              "cls": "ill ill--cover pack-card__cover",
+              "loading": "lazy",
+              "decoding": "async",
+              "w": "44",
+              "h": "44"
+            },
+            {
+              "cls": "ill ill--cover pack-card__cover",
+              "loading": "lazy",
+              "decoding": "async",
+              "w": "44",
+              "h": "44"
+            },
+            {
+              "cls": "ill ill--cover pack-card__cover",
+              "loading": "lazy",
+              "decoding": "async",
+              "w": "44",
+              "h": "44"
+            },
+            {
+              "cls": "ill ill--cover pack-card__cover",
+              "loading": "lazy",
+              "decoding": "async",
+              "w": "44",
+              "h": "44"
+            },
+            {
+              "cls": "ill ill--cover pack-card__cover",
+              "loading": "lazy",
+              "decoding": "async",
+              "w": "44",
+              "h": "44"
+            },
+            {
+              "cls": "ill ill--cover pack-card__cover",
+              "loading": "lazy",
+              "decoding": "async",
+              "w": "44",
+              "h": "44"
+            },
+            {
+              "cls": "ill ill--cover pack-card__cover",
+              "loading": "lazy",
+              "decoding": "async",
+              "w": "44",
+              "h": "44"
+            },
+            {
+              "cls": "ill ill--cover pack-card__cover",
+              "loading": "lazy",
+              "decoding": "async",
+              "w": "44",
+              "h": "44"
+            },
+            {
+              "cls": "ill ill--cover pack-card__cover",
+              "loading": "lazy",
+              "decoding": "async",
+              "w": "44",
+              "h": "44"
+            },
+            {
+              "cls": "ill ill--cover pack-card__cover",
+              "loading": "lazy",
+              "decoding": "async",
+              "w": "44",
+              "h": "44"
+            },
+            {
+              "cls": "ill ill--cover pack-card__cover",
+              "loading": "lazy",
+              "decoding": "async",
+              "w": "44",
+              "h": "44"
+            },
+            {
+              "cls": "ill ill--cover pack-card__cover",
+              "loading": "lazy",
+              "decoding": "async",
+              "w": "44",
+              "h": "44"
+            },
+            {
+              "cls": "ill ill--cover pack-card__cover",
+              "loading": "lazy",
+              "decoding": "async",
+              "w": "44",
+              "h": "44"
+            },
+            {
+              "cls": "ill ill--cover pack-card__cover",
+              "loading": "lazy",
+              "decoding": "async",
+              "w": "44",
+              "h": "44"
+            },
+            {
+              "cls": "ill ill--cover pack-card__cover",
+              "loading": "lazy",
+              "decoding": "async",
+              "w": "44",
+              "h": "44"
+            },
+            {
+              "cls": "ill ill--cover pack-card__cover",
+              "loading": "lazy",
+              "decoding": "async",
+              "w": "44",
+              "h": "44"
+            }
+          ],
+          "mainCount": 1
+        }
+      },
+      "manifestStatus": 200,
+      "manifestError": "SyntaxError: Unexpected token '<', \"<!doctype \"... is not valid JSON"
+    },
+    "1024": {
+      "errors": [],
+      "pages": {
+        "home": {
+          "mainCount": 1,
+          "mainId": "main",
+          "mainClass": "app__main",
+          "navs": [
+            "侧边主导航"
+          ],
+          "railVisible": true,
+          "tabVisible": false,
+          "activeRail": 1,
+          "activeTab": 1,
+          "skipText": "跳到主要内容",
+          "skipHref": "#main",
+          "logo": {
+            "loading": null,
+            "decoding": "async",
+            "w": "44",
+            "h": "44"
+          },
+          "imgs": [
+            {
+              "cls": "brand__logo",
+              "loading": null,
+              "decoding": "async",
+              "w": "44",
+              "h": "44"
+            },
+            {
+              "cls": "mod-main__art",
+              "loading": null,
+              "decoding": "async",
+              "w": "64",
+              "h": "64"
+            },
+            {
+              "cls": "",
+              "loading": "lazy",
+              "decoding": "async",
+              "w": null,
+              "h": null
+            },
+            {
+              "cls": "",
+              "loading": "lazy",
+              "decoding": "async",
+              "w": null,
+              "h": null
+            },
+            {
+              "cls": "",
+              "loading": "lazy",
+              "decoding": "async",
+              "w": null,
+              "h": null
+            },
+            {
+              "cls": "pet__img",
+              "loading": "lazy",
+              "decoding": "async",
+              "w": "64",
+              "h": "64"
+            },
+            {
+              "cls": "pet__img pet__img--lg",
+              "loading": "lazy",
+              "decoding": "async",
+              "w": "120",
+              "h": "120"
+            }
+          ],
+          "scrollW": 1024,
+          "innerW": 1024,
+          "skipFocused": {
+            "cls": "skip-link",
+            "top": 8,
+            "bottom": 44
+          },
+          "skipAfter": {
+            "hash": "#/",
+            "activeId": "main"
+          }
+        },
+        "stats": {
+          "heroMeta": "当前词库：强化词 · KET Part1 必背核心词 · 多 Part",
+          "activeCellCount": 1,
+          "legends": [
+            {
+              "cls": "stats-heat__legend",
+              "role": "img",
+              "label": "图例：格子颜色越深，当天学习动作越多",
+              "hidden": null
+            },
+            {
+              "cls": "stats-cal__legend",
+              "role": "img",
+              "label": "图例：格子颜色越深，当天学习动作越多",
+              "hidden": null
+            }
+          ],
+          "ariaBusy": "false"
+        },
+        "vocab": {
+          "rows": 16,
+          "imgs": [],
+          "title": "词汇表 82 词 · 已掌握 16",
+          "scrollW": 1024,
+          "innerW": 1024,
+          "mainCount": 1
+        },
+        "packs": {
+          "imgs": [
+            {
+              "cls": "ill ill--cover pack-card__cover",
+              "loading": "lazy",
+              "decoding": "async",
+              "w": "44",
+              "h": "44"
+            },
+            {
+              "cls": "ill ill--cover pack-card__cover",
+              "loading": "lazy",
+              "decoding": "async",
+              "w": "44",
+              "h": "44"
+            },
+            {
+              "cls": "ill ill--cover pack-card__cover",
+              "loading": "lazy",
+              "decoding": "async",
+              "w": "44",
+              "h": "44"
+            },
+            {
+              "cls": "ill ill--cover pack-card__cover",
+              "loading": "lazy",
+              "decoding": "async",
+              "w": "44",
+              "h": "44"
+            },
+            {
+              "cls": "ill ill--cover pack-card__cover",
+              "loading": "lazy",
+              "decoding": "async",
+              "w": "44",
+              "h": "44"
+            },
+            {
+              "cls": "ill ill--cover pack-card__cover",
+              "loading": "lazy",
+              "decoding": "async",
+              "w": "44",
+              "h": "44"
+            },
+            {
+              "cls": "ill ill--cover pack-card__cover",
+              "loading": "lazy",
+              "decoding": "async",
+              "w": "44",
+              "h": "44"
+            },
+            {
+              "cls": "ill ill--cover pack-card__cover",
+              "loading": "lazy",
+              "decoding": "async",
+              "w": "44",
+              "h": "44"
+            },
+            {
+              "cls": "ill ill--cover pack-card__cover",
+              "loading": "lazy",
+              "decoding": "async",
+              "w": "44",
+              "h": "44"
+            },
+            {
+              "cls": "ill ill--cover pack-card__cover",
+              "loading": "lazy",
+              "decoding": "async",
+              "w": "44",
+              "h": "44"
+            },
+            {
+              "cls": "ill ill--cover pack-card__cover",
+              "loading": "lazy",
+              "decoding": "async",
+              "w": "44",
+              "h": "44"
+            },
+            {
+              "cls": "ill ill--cover pack-card__cover",
+              "loading": "lazy",
+              "decoding": "async",
+              "w": "44",
+              "h": "44"
+            },
+            {
+              "cls": "ill ill--cover pack-card__cover",
+              "loading": "lazy",
+              "decoding": "async",
+              "w": "44",
+              "h": "44"
+            },
+            {
+              "cls": "ill ill--cover pack-card__cover",
+              "loading": "lazy",
+              "decoding": "async",
+              "w": "44",
+              "h": "44"
+            },
+            {
+              "cls": "ill ill--cover pack-card__cover",
+              "loading": "lazy",
+              "decoding": "async",
+              "w": "44",
+              "h": "44"
+            },
+            {
+              "cls": "ill ill--cover pack-card__cover",
+              "loading": "lazy",
+              "decoding": "async",
+              "w": "44",
+              "h": "44"
+            },
+            {
+              "cls": "ill ill--cover pack-card__cover",
+              "loading": "lazy",
+              "decoding": "async",
+              "w": "44",
+              "h": "44"
+            },
+            {
+              "cls": "ill ill--cover pack-card__cover",
+              "loading": "lazy",
+              "decoding": "async",
+              "w": "44",
+              "h": "44"
+            },
+            {
+              "cls": "ill ill--cover pack-card__cover",
+              "loading": "lazy",
+              "decoding": "async",
+              "w": "44",
+              "h": "44"
+            },
+            {
+              "cls": "ill ill--cover pack-card__cover",
+              "loading": "lazy",
+              "decoding": "async",
+              "w": "44",
+              "h": "44"
+            }
+          ],
+          "mainCount": 1
+        }
+      },
+      "manifestStatus": 200,
+      "manifestError": "SyntaxError: Unexpected token '<', \"<!doctype \"... is not valid JSON"
+    },
+    "1280": {
+      "errors": [],
+      "pages": {
+        "home": {
+          "mainCount": 1,
+          "mainId": "main",
+          "mainClass": "app__main",
+          "navs": [
+            "侧边主导航"
+          ],
+          "railVisible": true,
+          "tabVisible": false,
+          "activeRail": 1,
+          "activeTab": 1,
+          "skipText": "跳到主要内容",
+          "skipHref": "#main",
+          "logo": {
+            "loading": null,
+            "decoding": "async",
+            "w": "44",
+            "h": "44"
+          },
+          "imgs": [
+            {
+              "cls": "brand__logo",
+              "loading": null,
+              "decoding": "async",
+              "w": "44",
+              "h": "44"
+            },
+            {
+              "cls": "mod-main__art",
+              "loading": null,
+              "decoding": "async",
+              "w": "64",
+              "h": "64"
+            },
+            {
+              "cls": "",
+              "loading": "lazy",
+              "decoding": "async",
+              "w": null,
+              "h": null
+            },
+            {
+              "cls": "",
+              "loading": "lazy",
+              "decoding": "async",
+              "w": null,
+              "h": null
+            },
+            {
+              "cls": "",
+              "loading": "lazy",
+              "decoding": "async",
+              "w": null,
+              "h": null
+            },
+            {
+              "cls": "pet__img",
+              "loading": "lazy",
+              "decoding": "async",
+              "w": "64",
+              "h": "64"
+            },
+            {
+              "cls": "pet__img pet__img--lg",
+              "loading": "lazy",
+              "decoding": "async",
+              "w": "120",
+              "h": "120"
+            }
+          ],
+          "scrollW": 1280,
+          "innerW": 1280,
+          "skipFocused": {
+            "cls": "skip-link",
+            "top": 8,
+            "bottom": 44
+          },
+          "skipAfter": {
+            "hash": "#/",
+            "activeId": "main"
+          }
+        },
+        "stats": {
+          "heroMeta": "当前词库：强化词 · KET Part1 必背核心词 · 多 Part",
+          "activeCellCount": 1,
+          "legends": [
+            {
+              "cls": "stats-heat__legend",
+              "role": "img",
+              "label": "图例：格子颜色越深，当天学习动作越多",
+              "hidden": null
+            },
+            {
+              "cls": "stats-cal__legend",
+              "role": "img",
+              "label": "图例：格子颜色越深，当天学习动作越多",
+              "hidden": null
+            }
+          ],
+          "ariaBusy": "false"
+        },
+        "vocab": {
+          "rows": 17,
+          "imgs": [],
+          "title": "词汇表 82 词 · 已掌握 16",
+          "scrollW": 1280,
+          "innerW": 1280,
+          "mainCount": 1
+        },
+        "packs": {
+          "imgs": [
+            {
+              "cls": "ill ill--cover pack-card__cover",
+              "loading": "lazy",
+              "decoding": "async",
+              "w": "44",
+              "h": "44"
+            },
+            {
+              "cls": "ill ill--cover pack-card__cover",
+              "loading": "lazy",
+              "decoding": "async",
+              "w": "44",
+              "h": "44"
+            },
+            {
+              "cls": "ill ill--cover pack-card__cover",
+              "loading": "lazy",
+              "decoding": "async",
+              "w": "44",
+              "h": "44"
+            },
+            {
+              "cls": "ill ill--cover pack-card__cover",
+              "loading": "lazy",
+              "decoding": "async",
+              "w": "44",
+              "h": "44"
+            },
+            {
+              "cls": "ill ill--cover pack-card__cover",
+              "loading": "lazy",
+              "decoding": "async",
+              "w": "44",
+              "h": "44"
+            },
+            {
+              "cls": "ill ill--cover pack-card__cover",
+              "loading": "lazy",
+              "decoding": "async",
+              "w": "44",
+              "h": "44"
+            },
+            {
+              "cls": "ill ill--cover pack-card__cover",
+              "loading": "lazy",
+              "decoding": "async",
+              "w": "44",
+              "h": "44"
+            },
+            {
+              "cls": "ill ill--cover pack-card__cover",
+              "loading": "lazy",
+              "decoding": "async",
+              "w": "44",
+              "h": "44"
+            },
+            {
+              "cls": "ill ill--cover pack-card__cover",
+              "loading": "lazy",
+              "decoding": "async",
+              "w": "44",
+              "h": "44"
+            },
+            {
+              "cls": "ill ill--cover pack-card__cover",
+              "loading": "lazy",
+              "decoding": "async",
+              "w": "44",
+              "h": "44"
+            },
+            {
+              "cls": "ill ill--cover pack-card__cover",
+              "loading": "lazy",
+              "decoding": "async",
+              "w": "44",
+              "h": "44"
+            },
+            {
+              "cls": "ill ill--cover pack-card__cover",
+              "loading": "lazy",
+              "decoding": "async",
+              "w": "44",
+              "h": "44"
+            },
+            {
+              "cls": "ill ill--cover pack-card__cover",
+              "loading": "lazy",
+              "decoding": "async",
+              "w": "44",
+              "h": "44"
+            },
+            {
+              "cls": "ill ill--cover pack-card__cover",
+              "loading": "lazy",
+              "decoding": "async",
+              "w": "44",
+              "h": "44"
+            },
+            {
+              "cls": "ill ill--cover pack-card__cover",
+              "loading": "lazy",
+              "decoding": "async",
+              "w": "44",
+              "h": "44"
+            },
+            {
+              "cls": "ill ill--cover pack-card__cover",
+              "loading": "lazy",
+              "decoding": "async",
+              "w": "44",
+              "h": "44"
+            },
+            {
+              "cls": "ill ill--cover pack-card__cover",
+              "loading": "lazy",
+              "decoding": "async",
+              "w": "44",
+              "h": "44"
+            },
+            {
+              "cls": "ill ill--cover pack-card__cover",
+              "loading": "lazy",
+              "decoding": "async",
+              "w": "44",
+              "h": "44"
+            },
+            {
+              "cls": "ill ill--cover pack-card__cover",
+              "loading": "lazy",
+              "decoding": "async",
+              "w": "44",
+              "h": "44"
+            },
+            {
+              "cls": "ill ill--cover pack-card__cover",
+              "loading": "lazy",
+              "decoding": "async",
+              "w": "44",
+              "h": "44"
+            }
+          ],
+          "mainCount": 1
+        }
+      },
+      "manifestStatus": 200,
+      "manifestError": "SyntaxError: Unexpected token '<', \"<!doctype \"... is not valid JSON"
+    }
+  },
+  "manifest": {
+    "orientation": "any",
+    "icons": [
+      {
+        "src": "/icons/icon-192.png",
+        "sizes": "192x192",
+        "type": "image/png"
+      },
+      {
+        "src": "/icons/icon-512.png",
+        "sizes": "512x512",
+        "type": "image/png"
+      },
+      {
+        "src": "/icons/icon-maskable-192.png",
+        "sizes": "192x192",
+        "type": "image/png",
+        "purpose": "maskable"
+      },
+      {
+        "src": "/icons/icon-maskable-512.png",
+        "sizes": "512x512",
+        "type": "image/png",
+        "purpose": "maskable"
+      }
+    ]
+  },
+  "files": {
+    "maskable192": "41ffa79ab00f",
+    "maskable512": "539bd4206840"
+  },
+  "failures": []
+}

@@ -59,6 +59,13 @@ describe('learning settings service', () => {
     expect(next.wordPerDay).toBe(10)
   })
 
+  it('accepts manual quota values beyond the presets with no upper bound (D-206)', async () => {
+    const next = await updateLearningSettings(db, { wordPerDay: 137, revLimit: 5000 })
+    expect(next.wordPerDay).toBe(137)
+    expect(next.revLimit).toBe(5000)
+    await expect(getLearningSettings(db)).resolves.toMatchObject({ wordPerDay: 137, revLimit: 5000 })
+  })
+
   it('rejects invalid values', async () => {
     await expect(updateLearningSettings(db, { wordPerDay: 0 })).rejects.toThrow(/wordPerDay/)
     await expect(updateLearningSettings(db, { revLimit: -1 })).rejects.toThrow(/revLimit/)

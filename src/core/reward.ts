@@ -1,5 +1,8 @@
 import type { SessionKind } from './session'
 
+/** 可结算的任务种类：背词 new / review、课文完成（D-190）、真题与口语完成（D-209）。 */
+export type SettleKind = SessionKind | 'passage' | 'quiz' | 'speaking'
+
 export interface RewardResult {
   stars: number
   energyDelta: number
@@ -10,8 +13,24 @@ export interface StreakResult {
   clockRollback: boolean
 }
 
-export function canSettle(kind: SessionKind): boolean {
-  return kind === 'new' || kind === 'review'
+export function canSettle(kind: SettleKind): boolean {
+  return (
+    kind === 'new' ||
+    kind === 'review' ||
+    kind === 'passage' ||
+    kind === 'quiz' ||
+    kind === 'speaking'
+  )
+}
+
+/**
+ * 课文与口语完成没有「正确率」（读完 / 说完即完成，评分不影响星级）：固定 2 星，
+ * 与背词 60–79% 正确率同档；能量仍走统一数值表（D-190 / D-209）。
+ */
+export const COMPLETION_STARS = 2
+
+export function rewardForCompletion(): RewardResult {
+  return { stars: COMPLETION_STARS, energyDelta: energyDeltaForStars(COMPLETION_STARS) }
 }
 
 export function starsForAccuracy(accuracy: number): number {

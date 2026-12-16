@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import type { WordPack } from './pack'
-import { overallProgress, partProgress, partWords } from './part'
+import { overallProgress, partGapReason, partProgress, partWords } from './part'
 
 const pack: WordPack = {
   packId: 'demo-pack',
@@ -24,8 +24,15 @@ describe('part progress', () => {
   it('returns words and partial progress for a part', () => {
     expect(partWords(pack, 'p1').map((word) => word.eid)).toEqual(['e_aaaaaaaa', 'e_aaaaaaab'])
     const progress = partProgress(pack, ['e_aaaaaaaa'])
-    expect(progress[0]).toMatchObject({ partId: 'p1', total: 2, seen: 1, ratio: 0.5, done: false })
-    expect(progress[1]).toMatchObject({ partId: 'p2', total: 2, seen: 0, ratio: 0, done: false })
+    expect(progress[0]).toMatchObject({ partId: 'p1', total: 2, seen: 1, unseen: 1, ratio: 0.5, done: false })
+    expect(progress[1]).toMatchObject({ partId: 'p2', total: 2, seen: 0, unseen: 2, ratio: 0, done: false })
+  })
+
+  it('explains why a part is not at 100% yet (D-202)', () => {
+    expect(partGapReason({ total: 2, seen: 2 }, 0)).toBe('done')
+    expect(partGapReason({ total: 2, seen: 1 }, 0)).toBe('quota')
+    expect(partGapReason({ total: 2, seen: 1 }, 5)).toBe('left')
+    expect(partGapReason({ total: 2, seen: 1 }, null)).toBe('left')
   })
 
   it('marks a part done only when all its words have been seen', () => {

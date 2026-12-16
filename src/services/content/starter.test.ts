@@ -7,7 +7,8 @@ import { closeDatabase, count, deleteDatabase, get, openDatabase } from '@/platf
 import { getPackDetail } from '@/services/content/catalog'
 import { installPackData } from '@/services/content/install'
 import { buildNewSessionPlan } from '@/services/learning/queue'
-import { ensureStarterPack } from './starter'
+import { DEFAULT_STARTER_BASE_URL, ensureStarterPack } from './starter'
+import { DEFAULT_POOL_MANIFEST } from './install'
 
 let name: string
 let db: IDBDatabase
@@ -45,7 +46,7 @@ describe('starter pack bootstrap', () => {
       installed: true,
       skipped: false,
       packId: 'ket-core-parts',
-      version: '2026.12.7.1',
+      version: '2026.12.11.3',
       entries: 24079,
     })
     const pack = await get<Record<string, unknown>>(db, 'packs', 'ket-core-parts')
@@ -90,6 +91,19 @@ describe('starter pack bootstrap', () => {
     expect(await get<Record<string, unknown>>(db, 'packs', 'ket-core')).toMatchObject({
       status: 'installed',
     })
+  })
+
+  it('aligns the first-run pool and starter pack with the current catalog', () => {
+    const manifest = readJson<PoolManifest>(`public${DEFAULT_POOL_MANIFEST}`)
+    const catalog = readJson<{ packs?: Array<{ packId: string; poolVer?: string }> }>(
+      'public/content/pack-catalog.json',
+    )
+    expect(manifest.ver).toBe('2026.12.11.3')
+    expect(catalog.packs?.length).toBeGreaterThan(0)
+    expect(catalog.packs?.every((pack) => pack.poolVer === manifest.ver)).toBe(true)
+    const starterManifest = readJson<PackManifest>(`public${DEFAULT_STARTER_BASE_URL}/manifest.json`)
+    expect(starterManifest.poolRef.ver).toBe(manifest.ver)
+    expect(starterManifest.pool.manifestPath).toBe(DEFAULT_POOL_MANIFEST)
   })
 
   it('builds new-word queues from the requested Part only', async () => {

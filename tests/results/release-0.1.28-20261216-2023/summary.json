@@ -1,0 +1,26 @@
+{
+  "version": "0.1.28",
+  "date": "2026-12-16",
+  "checks": {
+    "npm run check": { "files": 115, "tests": 670, "passed": 670, "failed": 0, "log": "all-tests.txt" },
+    "build": { "ok": true, "entry": "assets/index-BVkd5x6P.js", "css": "assets/index-DcBgE2d4.css", "precache": 88, "log": "build.log" },
+    "check:pwa": { "ok": true, "entries": 88 },
+    "browserGates": {
+      "pages": "5 档 × 32 页 = 160 组合，失败 0",
+      "font-lg": "5 档 × 32 页 = 160 组合，失败 0",
+      "ui": "30 页 0 失败 + 页面级不变量全部通过",
+      "layout3": "20 页三端结构均不同",
+      "portrait-density": "通过（3 项已登记豁免）",
+      "log": "browser-gates.log"
+    },
+    "deploy": { "project": "ket2", "branch": "main", "deployment": "7ba06746-2d81-4561-b19c-184e50feda93", "url": "https://7ba06746.ket2.pages.dev", "log": "deploy.log" },
+    "check:prod": { "passed": 12, "failed": 0, "versionDisplay": "v0.1.28", "file": "check-prod.json" },
+    "prod-smoke": { "passed": 28, "failed": 0, "file": "smoke.json" },
+    "prod-feature-smoke": { "passed": 6, "failed": 0, "consoleErrors": 0, "file": "smoke-t175.json" }
+  },
+  "rollbackTarget": {
+    "deployment": "29419413-5e13-472f-92e1-e05b80a76add",
+    "version": "0.1.27",
+    "entry": "assets/index-AMcoBPy7.js"
+  }
+}

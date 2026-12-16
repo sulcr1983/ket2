@@ -2,6 +2,7 @@
   "$schema": "design/baseline-412.json · 生产 vs 原型视觉基线",
   "generatedBy": "scripts/snapshot-prototype.mjs",
   "source": "delivery/ai-20261207/proposals/jade-v3.html（只读原型，未进生产构建）",
+  "moduleSource": "design/preview/2026-12-14-modules/index.html（真题 / 阅读 / 口语原型；真题五屏、阅读四屏与口语四屏在此取值）",
   "device": {
     "kind": "phone",
     "deviceWidth": 412,
@@ -11,7 +12,9 @@
   "note": [
     "原型 .device 有 10px padding，手机档屏幕实为 392×895，与生产 412×915 视口差 20px。",
     "因此本基线只承诺「颜色/字号/圆角/高度/背景类型」可比；依赖视口宽度的属性（maxWidth 等）仅供参考。",
-    "_hasImage 表示 backgroundImage 是否含 url()，用于区分「整图铺底」与「纯渐变」。"
+    "_hasImage 表示 backgroundImage 是否含 url()，用于区分「整图铺底」与「纯渐变」。",
+    "真题五屏、阅读四屏与口语四屏取自三模块原型的手机 375 画框（`moduleSource`），protoScreen 记为 `modules:<画框选择器>`。",
+    "探针取值口径与 check-ui 一致：优先取**真正画出来**的元素，都不可见时退回第一个（状态稿常驻 DOM 的隐藏块不会顶掉真实控件）。"
   ],
   "probes": [
     {
@@ -599,16 +602,16 @@
           "_className": "btn btn--primary btn--sm"
         },
         "card": {
-          "backgroundColor": "rgb(255, 255, 255)",
+          "backgroundColor": "rgba(0, 0, 0, 0)",
           "borderRadius": "24px",
           "padding": "18px",
-          "borderTopColor": "rgb(226, 232, 228)",
+          "borderTopColor": "rgb(207, 231, 219)",
           "boxShadow": "rgba(15, 23, 20, 0.04) 0px 1px 2px 0px, rgba(15, 23, 20, 0.18) 0px 12px 28px -18px",
-          "_hasImage": false,
-          "_boxHeight": 0,
-          "_visible": false,
+          "_hasImage": true,
+          "_boxHeight": 298,
+          "_visible": true,
           "_disabled": false,
-          "_className": "learn-rail card"
+          "_className": "card card--stem card--stem-photo"
         },
         "tabbar": null,
         "opt": {
@@ -667,27 +670,27 @@
         "btnPrimary": {
           "backgroundColor": "rgb(13, 59, 46)",
           "color": "rgb(255, 255, 255)",
-          "minHeight": "44px",
-          "borderRadius": "12px",
-          "fontSize": "16px",
+          "minHeight": "52px",
+          "borderRadius": "14px",
+          "fontSize": "17px",
           "fontWeight": "700",
           "_hasImage": false,
-          "_boxHeight": 0,
-          "_visible": false,
+          "_boxHeight": 52,
+          "_visible": true,
           "_disabled": false,
-          "_className": "btn btn--primary btn--sm"
+          "_className": "btn btn--primary btn--block"
         },
         "card": {
-          "backgroundColor": "rgb(255, 255, 255)",
+          "backgroundColor": "rgba(0, 0, 0, 0)",
           "borderRadius": "24px",
           "padding": "18px",
-          "borderTopColor": "rgb(226, 232, 228)",
+          "borderTopColor": "rgb(207, 231, 219)",
           "boxShadow": "rgba(15, 23, 20, 0.04) 0px 1px 2px 0px, rgba(15, 23, 20, 0.18) 0px 12px 28px -18px",
-          "_hasImage": false,
-          "_boxHeight": 0,
-          "_visible": false,
+          "_hasImage": true,
+          "_boxHeight": 535,
+          "_visible": true,
           "_disabled": false,
-          "_className": "learn-rail card"
+          "_className": "card card--stem card--stem-photo stack"
         },
         "tabbar": null,
         "opt": null,
@@ -734,27 +737,27 @@
         "btnPrimary": {
           "backgroundColor": "rgb(13, 59, 46)",
           "color": "rgb(255, 255, 255)",
-          "minHeight": "44px",
-          "borderRadius": "12px",
-          "fontSize": "16px",
+          "minHeight": "52px",
+          "borderRadius": "14px",
+          "fontSize": "17px",
           "fontWeight": "700",
           "_hasImage": false,
-          "_boxHeight": 0,
-          "_visible": false,
+          "_boxHeight": 52,
+          "_visible": true,
           "_disabled": false,
-          "_className": "btn btn--primary btn--sm"
+          "_className": "btn btn--primary grow"
         },
         "card": {
-          "backgroundColor": "rgb(255, 255, 255)",
+          "backgroundColor": "rgba(0, 0, 0, 0)",
           "borderRadius": "24px",
           "padding": "18px",
-          "borderTopColor": "rgb(226, 232, 228)",
+          "borderTopColor": "rgb(207, 231, 219)",
           "boxShadow": "rgba(15, 23, 20, 0.04) 0px 1px 2px 0px, rgba(15, 23, 20, 0.18) 0px 12px 28px -18px",
-          "_hasImage": false,
-          "_boxHeight": 0,
-          "_visible": false,
+          "_hasImage": true,
+          "_boxHeight": 418,
+          "_visible": true,
           "_disabled": false,
-          "_className": "learn-rail card"
+          "_className": "card card--stem card--stem-photo stack"
         },
         "tabbar": null,
         "opt": null,
@@ -801,27 +804,27 @@
         "btnPrimary": {
           "backgroundColor": "rgb(13, 59, 46)",
           "color": "rgb(255, 255, 255)",
-          "minHeight": "44px",
-          "borderRadius": "12px",
-          "fontSize": "16px",
+          "minHeight": "52px",
+          "borderRadius": "14px",
+          "fontSize": "17px",
           "fontWeight": "700",
           "_hasImage": false,
-          "_boxHeight": 0,
-          "_visible": false,
+          "_boxHeight": 52,
+          "_visible": true,
           "_disabled": false,
-          "_className": "btn btn--primary btn--sm"
+          "_className": "btn btn--primary grow"
         },
         "card": {
-          "backgroundColor": "rgb(255, 255, 255)",
+          "backgroundColor": "rgba(0, 0, 0, 0)",
           "borderRadius": "24px",
           "padding": "18px",
-          "borderTopColor": "rgb(226, 232, 228)",
+          "borderTopColor": "rgb(207, 231, 219)",
           "boxShadow": "rgba(15, 23, 20, 0.04) 0px 1px 2px 0px, rgba(15, 23, 20, 0.18) 0px 12px 28px -18px",
-          "_hasImage": false,
-          "_boxHeight": 0,
-          "_visible": false,
+          "_hasImage": true,
+          "_boxHeight": 395,
+          "_visible": true,
           "_disabled": false,
-          "_className": "learn-rail card"
+          "_className": "card card--stem card--stem-photo stack"
         },
         "tabbar": null,
         "opt": null,
@@ -1458,6 +1461,1053 @@
         },
         "learnbar": null,
         "chip": null,
+        "modLocked": null
+      }
+    },
+    "exam": {
+      "protoScreen": "modules:.app[data-template=\"exam-home\"]",
+      "probes": {
+        "app": {
+          "backgroundColor": "rgb(242, 245, 243)",
+          "fontSize": "15px",
+          "lineHeight": "23.25px",
+          "_hasImage": false,
+          "_boxHeight": 812,
+          "_visible": true,
+          "_disabled": false,
+          "_className": "app"
+        },
+        "hero": {
+          "backgroundImage": "radial-gradient(120% 90% at 88% 0%, rgba(167, 227, 198, 0.16) 0%, rgba(167, 227, 198, 0) 60%), linear-gradient(158deg, rgb(13, 59, 46) 0%, rgb(44, 94, 78) 100%)",
+          "backgroundSize": "auto, auto",
+          "backgroundPosition": "0% 0%, 0% 0%",
+          "minHeight": "auto",
+          "paddingTop": "14px",
+          "paddingBottom": "56px",
+          "_hasImage": false,
+          "_boxHeight": 274,
+          "_visible": true,
+          "_disabled": false,
+          "_className": "hero"
+        },
+        "cardPrimary": null,
+        "btnPrimary": {
+          "backgroundColor": "rgb(13, 59, 46)",
+          "color": "rgb(255, 255, 255)",
+          "minHeight": "52px",
+          "borderRadius": "14px",
+          "fontSize": "15px",
+          "fontWeight": "700",
+          "_hasImage": false,
+          "_boxHeight": 52,
+          "_visible": true,
+          "_disabled": false,
+          "_className": "btn btn--primary btn--block"
+        },
+        "card": {
+          "backgroundColor": "rgb(255, 255, 255)",
+          "borderRadius": "24px",
+          "padding": "18px",
+          "borderTopColor": "rgb(226, 232, 228)",
+          "boxShadow": "rgba(15, 23, 20, 0.04) 0px 2px 4px 0px, rgba(9, 22, 18, 0.34) 0px 22px 44px -24px, rgba(255, 255, 255, 0.7) 0px 1px 0px 0px inset",
+          "_hasImage": false,
+          "_boxHeight": 362,
+          "_visible": true,
+          "_disabled": false,
+          "_className": "card card--float"
+        },
+        "tabbar": {
+          "minHeight": "auto",
+          "backgroundColor": "rgba(252, 253, 252, 0.82)",
+          "borderTopColor": "rgba(13, 59, 46, 0.06)",
+          "_hasImage": false,
+          "_boxHeight": 64,
+          "_visible": true,
+          "_disabled": false,
+          "_className": "tabbar tabbar--five"
+        },
+        "opt": null,
+        "content": {
+          "maxWidth": "none",
+          "paddingLeft": "20px",
+          "paddingRight": "20px",
+          "rowGap": "14px",
+          "_hasImage": false,
+          "_boxHeight": 508,
+          "_visible": true,
+          "_disabled": false,
+          "_className": "content content--float content--split"
+        },
+        "lightbar": null,
+        "learnbar": null,
+        "chip": {
+          "fontSize": "13px",
+          "fontWeight": "600",
+          "borderRadius": "999px",
+          "padding": "4px 10px",
+          "_hasImage": false,
+          "_boxHeight": 28,
+          "_visible": true,
+          "_disabled": false,
+          "_className": "chip chip--mint"
+        },
+        "modLocked": null
+      }
+    },
+    "exam-pack": {
+      "protoScreen": "modules:.app[data-template=\"exam-pack\"]",
+      "probes": {
+        "app": {
+          "backgroundColor": "rgb(242, 245, 243)",
+          "fontSize": "15px",
+          "lineHeight": "23.25px",
+          "_hasImage": false,
+          "_boxHeight": 812,
+          "_visible": true,
+          "_disabled": false,
+          "_className": "app"
+        },
+        "hero": null,
+        "cardPrimary": null,
+        "btnPrimary": {
+          "backgroundColor": "rgb(13, 59, 46)",
+          "color": "rgb(255, 255, 255)",
+          "minHeight": "52px",
+          "borderRadius": "14px",
+          "fontSize": "15px",
+          "fontWeight": "700",
+          "_hasImage": false,
+          "_boxHeight": 52,
+          "_visible": true,
+          "_disabled": false,
+          "_className": "btn btn--primary btn--block"
+        },
+        "card": {
+          "backgroundColor": "rgb(255, 255, 255)",
+          "borderRadius": "24px",
+          "padding": "14px 16px",
+          "borderTopColor": "rgb(226, 232, 228)",
+          "boxShadow": "rgba(15, 23, 20, 0.04) 0px 1px 2px 0px, rgba(15, 23, 20, 0.18) 0px 12px 28px -18px, rgba(255, 255, 255, 0.7) 0px 1px 0px 0px inset",
+          "_hasImage": false,
+          "_boxHeight": 215,
+          "_visible": true,
+          "_disabled": false,
+          "_className": "card card--row"
+        },
+        "tabbar": {
+          "minHeight": "auto",
+          "backgroundColor": "rgba(252, 253, 252, 0.82)",
+          "borderTopColor": "rgba(13, 59, 46, 0.06)",
+          "_hasImage": false,
+          "_boxHeight": 64,
+          "_visible": true,
+          "_disabled": false,
+          "_className": "tabbar tabbar--five"
+        },
+        "opt": null,
+        "content": {
+          "maxWidth": "none",
+          "paddingLeft": "20px",
+          "paddingRight": "20px",
+          "rowGap": "14px",
+          "_hasImage": false,
+          "_boxHeight": 681,
+          "_visible": true,
+          "_disabled": false,
+          "_className": "content content--split"
+        },
+        "lightbar": {
+          "minHeight": "auto",
+          "backgroundColor": "rgb(255, 255, 255)",
+          "borderBottomColor": "rgb(226, 232, 228)",
+          "_hasImage": false,
+          "_boxHeight": 67,
+          "_visible": true,
+          "_disabled": false,
+          "_className": "lightbar"
+        },
+        "learnbar": null,
+        "chip": {
+          "fontSize": "13px",
+          "fontWeight": "600",
+          "borderRadius": "999px",
+          "padding": "4px 10px",
+          "_hasImage": false,
+          "_boxHeight": 28,
+          "_visible": true,
+          "_disabled": false,
+          "_className": "chip"
+        },
+        "modLocked": null
+      }
+    },
+    "exam-practice": {
+      "protoScreen": "modules:.app[data-template=\"exam-practice\"][data-variant=\"mc3\"]",
+      "probes": {
+        "app": {
+          "backgroundColor": "rgb(242, 245, 243)",
+          "fontSize": "15px",
+          "lineHeight": "23.25px",
+          "_hasImage": false,
+          "_boxHeight": 812,
+          "_visible": true,
+          "_disabled": false,
+          "_className": "app"
+        },
+        "hero": null,
+        "cardPrimary": null,
+        "btnPrimary": {
+          "backgroundColor": "rgb(13, 59, 46)",
+          "color": "rgb(255, 255, 255)",
+          "minHeight": "52px",
+          "borderRadius": "14px",
+          "fontSize": "15px",
+          "fontWeight": "700",
+          "_hasImage": false,
+          "_boxHeight": 52,
+          "_visible": true,
+          "_disabled": false,
+          "_className": "btn btn--primary grow"
+        },
+        "card": {
+          "backgroundColor": "rgb(255, 255, 255)",
+          "borderRadius": "24px",
+          "padding": "18px",
+          "borderTopColor": "rgb(226, 232, 228)",
+          "boxShadow": "rgba(15, 23, 20, 0.04) 0px 1px 2px 0px, rgba(15, 23, 20, 0.18) 0px 12px 28px -18px, rgba(255, 255, 255, 0.7) 0px 1px 0px 0px inset",
+          "_hasImage": false,
+          "_boxHeight": 364,
+          "_visible": true,
+          "_disabled": false,
+          "_className": "card qcard"
+        },
+        "tabbar": null,
+        "opt": {
+          "minHeight": "62px",
+          "borderRadius": "16px",
+          "fontSize": "15px",
+          "fontWeight": "600",
+          "backgroundColor": "rgb(255, 255, 255)",
+          "borderTopColor": "rgb(212, 221, 215)",
+          "_hasImage": false,
+          "_boxHeight": 62,
+          "_visible": true,
+          "_disabled": false,
+          "_className": "opt"
+        },
+        "content": null,
+        "lightbar": null,
+        "learnbar": {
+          "minHeight": "60px",
+          "backgroundColor": "rgb(255, 255, 255)",
+          "_hasImage": false,
+          "_boxHeight": 65,
+          "_visible": true,
+          "_disabled": false,
+          "_className": "learnbar"
+        },
+        "chip": {
+          "fontSize": "13px",
+          "fontWeight": "600",
+          "borderRadius": "999px",
+          "padding": "4px 10px",
+          "_hasImage": false,
+          "_boxHeight": 28,
+          "_visible": true,
+          "_disabled": false,
+          "_className": "chip chip--mint"
+        },
+        "modLocked": null
+      }
+    },
+    "exam-mock": {
+      "protoScreen": "modules:.app[data-template=\"exam-mock\"]",
+      "probes": {
+        "app": {
+          "backgroundColor": "rgb(242, 245, 243)",
+          "fontSize": "15px",
+          "lineHeight": "23.25px",
+          "_hasImage": false,
+          "_boxHeight": 812,
+          "_visible": true,
+          "_disabled": false,
+          "_className": "app"
+        },
+        "hero": null,
+        "cardPrimary": null,
+        "btnPrimary": {
+          "backgroundColor": "rgb(13, 59, 46)",
+          "color": "rgb(255, 255, 255)",
+          "minHeight": "52px",
+          "borderRadius": "14px",
+          "fontSize": "15px",
+          "fontWeight": "700",
+          "_hasImage": false,
+          "_boxHeight": 52,
+          "_visible": true,
+          "_disabled": false,
+          "_className": "btn btn--primary grow"
+        },
+        "card": {
+          "backgroundColor": "rgb(255, 255, 255)",
+          "borderRadius": "24px",
+          "padding": "18px",
+          "borderTopColor": "rgb(226, 232, 228)",
+          "boxShadow": "rgba(15, 23, 20, 0.04) 0px 1px 2px 0px, rgba(15, 23, 20, 0.18) 0px 12px 28px -18px, rgba(255, 255, 255, 0.7) 0px 1px 0px 0px inset",
+          "_hasImage": false,
+          "_boxHeight": 315,
+          "_visible": true,
+          "_disabled": false,
+          "_className": "card qcard"
+        },
+        "tabbar": null,
+        "opt": {
+          "minHeight": "62px",
+          "borderRadius": "16px",
+          "fontSize": "15px",
+          "fontWeight": "600",
+          "backgroundColor": "rgb(255, 255, 255)",
+          "borderTopColor": "rgb(212, 221, 215)",
+          "_hasImage": false,
+          "_boxHeight": 69,
+          "_visible": true,
+          "_disabled": false,
+          "_className": "opt"
+        },
+        "content": null,
+        "lightbar": null,
+        "learnbar": {
+          "minHeight": "60px",
+          "backgroundColor": "rgb(255, 255, 255)",
+          "_hasImage": false,
+          "_boxHeight": 65,
+          "_visible": true,
+          "_disabled": false,
+          "_className": "learnbar"
+        },
+        "chip": {
+          "fontSize": "13px",
+          "fontWeight": "600",
+          "borderRadius": "999px",
+          "padding": "4px 10px",
+          "_hasImage": false,
+          "_boxHeight": 28,
+          "_visible": true,
+          "_disabled": false,
+          "_className": "chip"
+        },
+        "modLocked": null
+      }
+    },
+    "exam-report": {
+      "protoScreen": "modules:.app[data-template=\"exam-report\"]",
+      "probes": {
+        "app": {
+          "backgroundColor": "rgb(242, 245, 243)",
+          "fontSize": "15px",
+          "lineHeight": "23.25px",
+          "_hasImage": false,
+          "_boxHeight": 812,
+          "_visible": true,
+          "_disabled": false,
+          "_className": "app"
+        },
+        "hero": null,
+        "cardPrimary": null,
+        "btnPrimary": null,
+        "card": {
+          "backgroundColor": "rgb(255, 255, 255)",
+          "borderRadius": "24px",
+          "padding": "18px",
+          "borderTopColor": "rgb(226, 232, 228)",
+          "boxShadow": "rgba(15, 23, 20, 0.04) 0px 1px 2px 0px, rgba(15, 23, 20, 0.18) 0px 12px 28px -18px, rgba(255, 255, 255, 0.7) 0px 1px 0px 0px inset",
+          "_hasImage": false,
+          "_boxHeight": 278,
+          "_visible": true,
+          "_disabled": false,
+          "_className": "card card--center"
+        },
+        "tabbar": null,
+        "opt": null,
+        "content": {
+          "maxWidth": "none",
+          "paddingLeft": "20px",
+          "paddingRight": "20px",
+          "rowGap": "14px",
+          "_hasImage": false,
+          "_boxHeight": 745,
+          "_visible": true,
+          "_disabled": false,
+          "_className": "content content--split"
+        },
+        "lightbar": {
+          "minHeight": "auto",
+          "backgroundColor": "rgb(255, 255, 255)",
+          "borderBottomColor": "rgb(226, 232, 228)",
+          "_hasImage": false,
+          "_boxHeight": 67,
+          "_visible": true,
+          "_disabled": false,
+          "_className": "lightbar"
+        },
+        "learnbar": null,
+        "chip": {
+          "fontSize": "13px",
+          "fontWeight": "600",
+          "borderRadius": "999px",
+          "padding": "4px 10px",
+          "_hasImage": false,
+          "_boxHeight": 28,
+          "_visible": true,
+          "_disabled": false,
+          "_className": "chip chip--coral"
+        },
+        "modLocked": null
+      }
+    },
+    "reading": {
+      "protoScreen": "modules:.app[data-template=\"reading-home\"]",
+      "probes": {
+        "app": {
+          "backgroundColor": "rgb(242, 245, 243)",
+          "fontSize": "15px",
+          "lineHeight": "23.25px",
+          "_hasImage": false,
+          "_boxHeight": 812,
+          "_visible": true,
+          "_disabled": false,
+          "_className": "app"
+        },
+        "hero": {
+          "backgroundImage": "radial-gradient(120% 90% at 88% 0%, rgba(167, 227, 198, 0.16) 0%, rgba(167, 227, 198, 0) 60%), linear-gradient(158deg, rgb(13, 59, 46) 0%, rgb(44, 94, 78) 100%)",
+          "backgroundSize": "auto, auto",
+          "backgroundPosition": "0% 0%, 0% 0%",
+          "minHeight": "auto",
+          "paddingTop": "14px",
+          "paddingBottom": "56px",
+          "_hasImage": false,
+          "_boxHeight": 274,
+          "_visible": true,
+          "_disabled": false,
+          "_className": "hero"
+        },
+        "cardPrimary": null,
+        "btnPrimary": {
+          "backgroundColor": "rgb(13, 59, 46)",
+          "color": "rgb(255, 255, 255)",
+          "minHeight": "52px",
+          "borderRadius": "14px",
+          "fontSize": "15px",
+          "fontWeight": "700",
+          "_hasImage": false,
+          "_boxHeight": 52,
+          "_visible": true,
+          "_disabled": false,
+          "_className": "btn btn--primary btn--block"
+        },
+        "card": {
+          "backgroundColor": "rgb(255, 255, 255)",
+          "borderRadius": "24px",
+          "padding": "18px",
+          "borderTopColor": "rgb(226, 232, 228)",
+          "boxShadow": "rgba(15, 23, 20, 0.04) 0px 2px 4px 0px, rgba(9, 22, 18, 0.34) 0px 22px 44px -24px, rgba(255, 255, 255, 0.7) 0px 1px 0px 0px inset",
+          "_hasImage": false,
+          "_boxHeight": 391,
+          "_visible": true,
+          "_disabled": false,
+          "_className": "card card--float"
+        },
+        "tabbar": {
+          "minHeight": "auto",
+          "backgroundColor": "rgba(252, 253, 252, 0.82)",
+          "borderTopColor": "rgba(13, 59, 46, 0.06)",
+          "_hasImage": false,
+          "_boxHeight": 64,
+          "_visible": true,
+          "_disabled": false,
+          "_className": "tabbar tabbar--five"
+        },
+        "opt": null,
+        "content": {
+          "maxWidth": "none",
+          "paddingLeft": "20px",
+          "paddingRight": "20px",
+          "rowGap": "14px",
+          "_hasImage": false,
+          "_boxHeight": 508,
+          "_visible": true,
+          "_disabled": false,
+          "_className": "content content--float content--split"
+        },
+        "lightbar": null,
+        "learnbar": null,
+        "chip": {
+          "fontSize": "13px",
+          "fontWeight": "600",
+          "borderRadius": "999px",
+          "padding": "4px 10px",
+          "_hasImage": false,
+          "_boxHeight": 28,
+          "_visible": true,
+          "_disabled": false,
+          "_className": "chip chip--mint"
+        },
+        "modLocked": null
+      }
+    },
+    "reading-passage": {
+      "protoScreen": "modules:.app[data-template=\"reader\"][data-variant=\"plain\"]",
+      "probes": {
+        "app": {
+          "backgroundColor": "rgb(242, 245, 243)",
+          "fontSize": "15px",
+          "lineHeight": "23.25px",
+          "_hasImage": false,
+          "_boxHeight": 812,
+          "_visible": true,
+          "_disabled": false,
+          "_className": "app"
+        },
+        "hero": null,
+        "cardPrimary": null,
+        "btnPrimary": {
+          "backgroundColor": "rgb(13, 59, 46)",
+          "color": "rgb(255, 255, 255)",
+          "minHeight": "52px",
+          "borderRadius": "14px",
+          "fontSize": "15px",
+          "fontWeight": "700",
+          "_hasImage": false,
+          "_boxHeight": 52,
+          "_visible": true,
+          "_disabled": false,
+          "_className": "btn btn--primary"
+        },
+        "card": {
+          "backgroundColor": "rgb(255, 255, 255)",
+          "borderRadius": "24px",
+          "padding": "18px",
+          "borderTopColor": "rgb(226, 232, 228)",
+          "boxShadow": "rgba(15, 23, 20, 0.04) 0px 1px 2px 0px, rgba(15, 23, 20, 0.18) 0px 12px 28px -18px, rgba(255, 255, 255, 0.7) 0px 1px 0px 0px inset",
+          "_hasImage": false,
+          "_boxHeight": 429,
+          "_visible": true,
+          "_disabled": false,
+          "_className": "card"
+        },
+        "tabbar": null,
+        "opt": null,
+        "content": {
+          "maxWidth": "none",
+          "paddingLeft": "20px",
+          "paddingRight": "20px",
+          "rowGap": "14px",
+          "_hasImage": false,
+          "_boxHeight": 668,
+          "_visible": true,
+          "_disabled": false,
+          "_className": "content content--split"
+        },
+        "lightbar": {
+          "minHeight": "auto",
+          "backgroundColor": "rgb(255, 255, 255)",
+          "borderBottomColor": "rgb(226, 232, 228)",
+          "_hasImage": false,
+          "_boxHeight": 67,
+          "_visible": true,
+          "_disabled": false,
+          "_className": "lightbar"
+        },
+        "learnbar": null,
+        "chip": {
+          "fontSize": "13px",
+          "fontWeight": "600",
+          "borderRadius": "999px",
+          "padding": "4px 10px",
+          "_hasImage": false,
+          "_boxHeight": 28,
+          "_visible": true,
+          "_disabled": false,
+          "_className": "chip chip--amber"
+        },
+        "modLocked": null
+      }
+    },
+    "reading-noaudio": {
+      "protoScreen": "modules:.app[data-template=\"reader\"][data-variant=\"noaudio\"]",
+      "probes": {
+        "app": {
+          "backgroundColor": "rgb(242, 245, 243)",
+          "fontSize": "15px",
+          "lineHeight": "23.25px",
+          "_hasImage": false,
+          "_boxHeight": 812,
+          "_visible": true,
+          "_disabled": false,
+          "_className": "app"
+        },
+        "hero": null,
+        "cardPrimary": null,
+        "btnPrimary": {
+          "backgroundColor": "rgb(227, 239, 233)",
+          "color": "rgb(88, 100, 95)",
+          "minHeight": "52px",
+          "borderRadius": "14px",
+          "fontSize": "15px",
+          "fontWeight": "700",
+          "_hasImage": false,
+          "_boxHeight": 52,
+          "_visible": true,
+          "_disabled": true,
+          "_className": "btn btn--primary"
+        },
+        "card": {
+          "backgroundColor": "rgb(255, 255, 255)",
+          "borderRadius": "24px",
+          "padding": "18px",
+          "borderTopColor": "rgb(226, 232, 228)",
+          "boxShadow": "rgba(15, 23, 20, 0.04) 0px 1px 2px 0px, rgba(15, 23, 20, 0.18) 0px 12px 28px -18px, rgba(255, 255, 255, 0.7) 0px 1px 0px 0px inset",
+          "_hasImage": false,
+          "_boxHeight": 429,
+          "_visible": true,
+          "_disabled": false,
+          "_className": "card"
+        },
+        "tabbar": null,
+        "opt": null,
+        "content": {
+          "maxWidth": "none",
+          "paddingLeft": "20px",
+          "paddingRight": "20px",
+          "rowGap": "14px",
+          "_hasImage": false,
+          "_boxHeight": 668,
+          "_visible": true,
+          "_disabled": false,
+          "_className": "content content--split"
+        },
+        "lightbar": {
+          "minHeight": "auto",
+          "backgroundColor": "rgb(255, 255, 255)",
+          "borderBottomColor": "rgb(226, 232, 228)",
+          "_hasImage": false,
+          "_boxHeight": 67,
+          "_visible": true,
+          "_disabled": false,
+          "_className": "lightbar"
+        },
+        "learnbar": null,
+        "chip": {
+          "fontSize": "13px",
+          "fontWeight": "600",
+          "borderRadius": "999px",
+          "padding": "4px 10px",
+          "_hasImage": false,
+          "_boxHeight": 28,
+          "_visible": true,
+          "_disabled": false,
+          "_className": "chip chip--amber"
+        },
+        "modLocked": null
+      }
+    },
+    "reading-done": {
+      "protoScreen": "modules:.app[data-template=\"reading-done\"]",
+      "probes": {
+        "app": {
+          "backgroundColor": "rgb(242, 245, 243)",
+          "fontSize": "15px",
+          "lineHeight": "23.25px",
+          "_hasImage": false,
+          "_boxHeight": 812,
+          "_visible": true,
+          "_disabled": false,
+          "_className": "app"
+        },
+        "hero": null,
+        "cardPrimary": null,
+        "btnPrimary": {
+          "backgroundColor": "rgb(13, 59, 46)",
+          "color": "rgb(255, 255, 255)",
+          "minHeight": "52px",
+          "borderRadius": "14px",
+          "fontSize": "15px",
+          "fontWeight": "700",
+          "_hasImage": false,
+          "_boxHeight": 52,
+          "_visible": true,
+          "_disabled": false,
+          "_className": "btn btn--primary grow"
+        },
+        "card": {
+          "backgroundColor": "rgb(255, 255, 255)",
+          "borderRadius": "24px",
+          "padding": "18px",
+          "borderTopColor": "rgb(226, 232, 228)",
+          "boxShadow": "rgba(15, 23, 20, 0.04) 0px 1px 2px 0px, rgba(15, 23, 20, 0.18) 0px 12px 28px -18px, rgba(255, 255, 255, 0.7) 0px 1px 0px 0px inset",
+          "_hasImage": false,
+          "_boxHeight": 278,
+          "_visible": true,
+          "_disabled": false,
+          "_className": "card card--center"
+        },
+        "tabbar": null,
+        "opt": null,
+        "content": {
+          "maxWidth": "none",
+          "paddingLeft": "20px",
+          "paddingRight": "20px",
+          "rowGap": "14px",
+          "_hasImage": false,
+          "_boxHeight": 745,
+          "_visible": true,
+          "_disabled": false,
+          "_className": "content content--split"
+        },
+        "lightbar": {
+          "minHeight": "auto",
+          "backgroundColor": "rgb(255, 255, 255)",
+          "borderBottomColor": "rgb(226, 232, 228)",
+          "_hasImage": false,
+          "_boxHeight": 67,
+          "_visible": true,
+          "_disabled": false,
+          "_className": "lightbar"
+        },
+        "learnbar": null,
+        "chip": {
+          "fontSize": "13px",
+          "fontWeight": "600",
+          "borderRadius": "999px",
+          "padding": "4px 10px",
+          "_hasImage": false,
+          "_boxHeight": 28,
+          "_visible": true,
+          "_disabled": false,
+          "_className": "chip chip--mint"
+        },
+        "modLocked": null
+      }
+    },
+    "speaking": {
+      "protoScreen": "modules:.app[data-template=\"speaking-home\"]",
+      "probes": {
+        "app": {
+          "backgroundColor": "rgb(242, 245, 243)",
+          "fontSize": "15px",
+          "lineHeight": "23.25px",
+          "_hasImage": false,
+          "_boxHeight": 812,
+          "_visible": true,
+          "_disabled": false,
+          "_className": "app"
+        },
+        "hero": {
+          "backgroundImage": "radial-gradient(120% 90% at 88% 0%, rgba(167, 227, 198, 0.16) 0%, rgba(167, 227, 198, 0) 60%), linear-gradient(158deg, rgb(13, 59, 46) 0%, rgb(44, 94, 78) 100%)",
+          "backgroundSize": "auto, auto",
+          "backgroundPosition": "0% 0%, 0% 0%",
+          "minHeight": "auto",
+          "paddingTop": "14px",
+          "paddingBottom": "56px",
+          "_hasImage": false,
+          "_boxHeight": 274,
+          "_visible": true,
+          "_disabled": false,
+          "_className": "hero"
+        },
+        "cardPrimary": null,
+        "btnPrimary": {
+          "backgroundColor": "rgb(13, 59, 46)",
+          "color": "rgb(255, 255, 255)",
+          "minHeight": "52px",
+          "borderRadius": "14px",
+          "fontSize": "15px",
+          "fontWeight": "700",
+          "_hasImage": false,
+          "_boxHeight": 52,
+          "_visible": true,
+          "_disabled": false,
+          "_className": "btn btn--primary btn--block"
+        },
+        "card": {
+          "backgroundColor": "rgb(255, 255, 255)",
+          "borderRadius": "24px",
+          "padding": "18px",
+          "borderTopColor": "rgb(226, 232, 228)",
+          "boxShadow": "rgba(15, 23, 20, 0.04) 0px 2px 4px 0px, rgba(9, 22, 18, 0.34) 0px 22px 44px -24px, rgba(255, 255, 255, 0.7) 0px 1px 0px 0px inset",
+          "_hasImage": false,
+          "_boxHeight": 362,
+          "_visible": true,
+          "_disabled": false,
+          "_className": "card card--float"
+        },
+        "tabbar": {
+          "minHeight": "auto",
+          "backgroundColor": "rgba(252, 253, 252, 0.82)",
+          "borderTopColor": "rgba(13, 59, 46, 0.06)",
+          "_hasImage": false,
+          "_boxHeight": 64,
+          "_visible": true,
+          "_disabled": false,
+          "_className": "tabbar tabbar--five"
+        },
+        "opt": null,
+        "content": {
+          "maxWidth": "none",
+          "paddingLeft": "20px",
+          "paddingRight": "20px",
+          "rowGap": "14px",
+          "_hasImage": false,
+          "_boxHeight": 508,
+          "_visible": true,
+          "_disabled": false,
+          "_className": "content content--float content--split"
+        },
+        "lightbar": null,
+        "learnbar": null,
+        "chip": {
+          "fontSize": "13px",
+          "fontWeight": "600",
+          "borderRadius": "999px",
+          "padding": "4px 10px",
+          "_hasImage": false,
+          "_boxHeight": 28,
+          "_visible": true,
+          "_disabled": false,
+          "_className": "chip chip--mint"
+        },
+        "modLocked": null
+      }
+    },
+    "speaking-scene": {
+      "protoScreen": "modules:.app[data-template=\"speaking-brief\"]",
+      "probes": {
+        "app": {
+          "backgroundColor": "rgb(242, 245, 243)",
+          "fontSize": "15px",
+          "lineHeight": "23.25px",
+          "_hasImage": false,
+          "_boxHeight": 812,
+          "_visible": true,
+          "_disabled": false,
+          "_className": "app"
+        },
+        "hero": null,
+        "cardPrimary": null,
+        "btnPrimary": {
+          "backgroundColor": "rgb(13, 59, 46)",
+          "color": "rgb(255, 255, 255)",
+          "minHeight": "52px",
+          "borderRadius": "14px",
+          "fontSize": "15px",
+          "fontWeight": "700",
+          "_hasImage": false,
+          "_boxHeight": 52,
+          "_visible": true,
+          "_disabled": false,
+          "_className": "btn btn--primary btn--block"
+        },
+        "card": {
+          "backgroundColor": "rgb(255, 255, 255)",
+          "borderRadius": "24px",
+          "padding": "18px",
+          "borderTopColor": "rgb(226, 232, 228)",
+          "boxShadow": "rgba(15, 23, 20, 0.04) 0px 1px 2px 0px, rgba(15, 23, 20, 0.18) 0px 12px 28px -18px, rgba(255, 255, 255, 0.7) 0px 1px 0px 0px inset",
+          "_hasImage": false,
+          "_boxHeight": 220,
+          "_visible": true,
+          "_disabled": false,
+          "_className": "card"
+        },
+        "tabbar": {
+          "minHeight": "auto",
+          "backgroundColor": "rgba(252, 253, 252, 0.82)",
+          "borderTopColor": "rgba(13, 59, 46, 0.06)",
+          "_hasImage": false,
+          "_boxHeight": 64,
+          "_visible": true,
+          "_disabled": false,
+          "_className": "tabbar tabbar--five"
+        },
+        "opt": null,
+        "content": {
+          "maxWidth": "none",
+          "paddingLeft": "20px",
+          "paddingRight": "20px",
+          "rowGap": "14px",
+          "_hasImage": false,
+          "_boxHeight": 681,
+          "_visible": true,
+          "_disabled": false,
+          "_className": "content content--split"
+        },
+        "lightbar": {
+          "minHeight": "auto",
+          "backgroundColor": "rgb(255, 255, 255)",
+          "borderBottomColor": "rgb(226, 232, 228)",
+          "_hasImage": false,
+          "_boxHeight": 67,
+          "_visible": true,
+          "_disabled": false,
+          "_className": "lightbar"
+        },
+        "learnbar": null,
+        "chip": {
+          "fontSize": "13px",
+          "fontWeight": "600",
+          "borderRadius": "999px",
+          "padding": "4px 10px",
+          "_hasImage": false,
+          "_boxHeight": 28,
+          "_visible": true,
+          "_disabled": false,
+          "_className": "chip"
+        },
+        "modLocked": null
+      }
+    },
+    "speaking-session": {
+      "protoScreen": "modules:.app[data-template=\"speaking-turn\"][data-variant=\"idle\"]",
+      "probes": {
+        "app": {
+          "backgroundColor": "rgb(242, 245, 243)",
+          "fontSize": "15px",
+          "lineHeight": "23.25px",
+          "_hasImage": false,
+          "_boxHeight": 812,
+          "_visible": true,
+          "_disabled": false,
+          "_className": "app"
+        },
+        "hero": null,
+        "cardPrimary": null,
+        "btnPrimary": {
+          "backgroundColor": "rgb(13, 59, 46)",
+          "color": "rgb(255, 255, 255)",
+          "minHeight": "52px",
+          "borderRadius": "14px",
+          "fontSize": "15px",
+          "fontWeight": "700",
+          "_hasImage": false,
+          "_boxHeight": 52,
+          "_visible": true,
+          "_disabled": false,
+          "_className": "btn btn--primary grow"
+        },
+        "card": {
+          "backgroundColor": "rgb(255, 255, 255)",
+          "borderRadius": "24px",
+          "padding": "18px",
+          "borderTopColor": "rgb(226, 232, 228)",
+          "boxShadow": "rgba(15, 23, 20, 0.04) 0px 1px 2px 0px, rgba(15, 23, 20, 0.18) 0px 12px 28px -18px, rgba(255, 255, 255, 0.7) 0px 1px 0px 0px inset",
+          "_hasImage": false,
+          "_boxHeight": 221,
+          "_visible": true,
+          "_disabled": false,
+          "_className": "card respond"
+        },
+        "tabbar": null,
+        "opt": null,
+        "content": null,
+        "lightbar": null,
+        "learnbar": {
+          "minHeight": "60px",
+          "backgroundColor": "rgb(255, 255, 255)",
+          "_hasImage": false,
+          "_boxHeight": 65,
+          "_visible": true,
+          "_disabled": false,
+          "_className": "learnbar"
+        },
+        "chip": {
+          "fontSize": "13px",
+          "fontWeight": "600",
+          "borderRadius": "999px",
+          "padding": "4px 10px",
+          "_hasImage": false,
+          "_boxHeight": 28,
+          "_visible": true,
+          "_disabled": false,
+          "_className": "chip chip--mint"
+        },
+        "modLocked": null
+      }
+    },
+    "speaking-result": {
+      "protoScreen": "modules:.app[data-template=\"speaking-result\"]",
+      "probes": {
+        "app": {
+          "backgroundColor": "rgb(242, 245, 243)",
+          "fontSize": "15px",
+          "lineHeight": "23.25px",
+          "_hasImage": false,
+          "_boxHeight": 812,
+          "_visible": true,
+          "_disabled": false,
+          "_className": "app"
+        },
+        "hero": null,
+        "cardPrimary": null,
+        "btnPrimary": {
+          "backgroundColor": "rgb(13, 59, 46)",
+          "color": "rgb(255, 255, 255)",
+          "minHeight": "52px",
+          "borderRadius": "14px",
+          "fontSize": "15px",
+          "fontWeight": "700",
+          "_hasImage": false,
+          "_boxHeight": 52,
+          "_visible": true,
+          "_disabled": false,
+          "_className": "btn btn--primary grow"
+        },
+        "card": {
+          "backgroundColor": "rgb(255, 255, 255)",
+          "borderRadius": "24px",
+          "padding": "18px",
+          "borderTopColor": "rgb(226, 232, 228)",
+          "boxShadow": "rgba(15, 23, 20, 0.04) 0px 1px 2px 0px, rgba(15, 23, 20, 0.18) 0px 12px 28px -18px, rgba(255, 255, 255, 0.7) 0px 1px 0px 0px inset",
+          "_hasImage": false,
+          "_boxHeight": 336,
+          "_visible": true,
+          "_disabled": false,
+          "_className": "card card--center"
+        },
+        "tabbar": null,
+        "opt": null,
+        "content": {
+          "maxWidth": "none",
+          "paddingLeft": "20px",
+          "paddingRight": "20px",
+          "rowGap": "14px",
+          "_hasImage": false,
+          "_boxHeight": 745,
+          "_visible": true,
+          "_disabled": false,
+          "_className": "content content--split"
+        },
+        "lightbar": {
+          "minHeight": "auto",
+          "backgroundColor": "rgb(255, 255, 255)",
+          "borderBottomColor": "rgb(226, 232, 228)",
+          "_hasImage": false,
+          "_boxHeight": 67,
+          "_visible": true,
+          "_disabled": false,
+          "_className": "lightbar"
+        },
+        "learnbar": null,
+        "chip": {
+          "fontSize": "13px",
+          "fontWeight": "600",
+          "borderRadius": "999px",
+          "padding": "4px 10px",
+          "_hasImage": false,
+          "_boxHeight": 28,
+          "_visible": true,
+          "_disabled": false,
+          "_className": "chip chip--mint"
+        },
         "modLocked": null
       }
     }

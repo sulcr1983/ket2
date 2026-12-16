@@ -1,7 +1,7 @@
 import 'fake-indexeddb/auto'
 import { afterEach, beforeEach, describe, expect, it } from 'vitest'
 import type { PackManifest, PoolData, PoolManifest, WordPack } from '@/core/pack'
-import { closeDatabase, count, deleteDatabase, get, openDatabase, put } from '@/platform/idb'
+import { closeDatabase, count, deleteDatabase, get, openDatabase, put, remove } from '@/platform/idb'
 import { installPackData } from '@/services/content/install'
 import { submitSpelling } from './spelling'
 import { listFavorites, listVocabulary, listWrongBook, setFavorite } from './library'
@@ -111,6 +111,59 @@ describe('vocabulary and wrong-book views', () => {
         (i) => i.bucket,
       ),
     ).toEqual(['new', 'learning', 'learning'])
+  })
+
+  it('reads only cards belonging to the current pack (prefix range, D-211)', async () => {
+    await put(db, 'cards', {
+      key: 'w:other-pack:e_aaaaaaaa',
+      packId: 'other-pack',
+      eid: 'e_aaaaaaaa',
+      wrong: true,
+      wrongCount: 9,
+      wrongUpdatedAt: 999,
+      state: 2,
+      stability: 30,
+    })
+    await put(db, 'cards', {
+      key: 'w:library-test2:e_aaaaaaaa',
+      packId: 'library-test2',
+      eid: 'e_aaaaaaaa',
+      wrong: true,
+      wrongCount: 9,
+      state: 2,
+      stability: 30,
+    })
+    const all = await listVocabulary(db, { packId: 'library-test' })
+    expect(all.find((item) => item.w === 'apple')?.bucket).toBe('new')
+    expect(all.find((item) => item.w === 'apple')?.wrong).toBe(false)
+    expect((await listWrongBook(db, { packId: 'library-test' })).map((item) => item.w)).toEqual([
+      'banana',
+    ])
+  })
+
+  it('caches entries per database while cards stay live and pool changes invalidate (D-212)', async () => {
+    const first = await listVocabulary(db, { packId: 'library-test' })
+    expect(first.map((item) => item.w)).toEqual(['apple', 'banana', 'cherry'])
+
+    // cards 每次仍按当前包前缀读取：收藏后无需等 entries 缓存失效即可看到
+    await setFavorite(db, { packId: 'library-test', eid: 'e_aaaaaaaa', fav: true, now: 1500 })
+    const withFav = await listVocabulary(db, { packId: 'library-test' })
+    expect(withFav.find((item) => item.w === 'apple')?.fav).toBe(true)
+
+    // 池版本/SHA 不变时 entries 命中缓存：直接删 entries 不影响下次结果
+    await remove(db, 'entries', 'e_aaaaaaaa')
+    expect((await listVocabulary(db, { packId: 'library-test' })).map((item) => item.w)).toEqual([
+      'apple',
+      'banana',
+      'cherry',
+    ])
+
+    // 池版本变化 → 缓存失效并重读 entries（已删的 apple 不再出现）
+    await put(db, 'meta', { k: 'pool', ver: '2026.12.5.1', sha256: 'c'.repeat(64), count: 3 })
+    expect((await listVocabulary(db, { packId: 'library-test' })).map((item) => item.w)).toEqual([
+      'banana',
+      'cherry',
+    ])
   })
 
   it('keeps wrong history after the word leaves the wrong book', async () => {

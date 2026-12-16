@@ -9,7 +9,8 @@ export default defineConfig({
   },
   test: {
     environment: 'node',
-    include: ['src/**/*.test.ts'],
+    // D-207：Worker 源文件在 `cloudflare/worker/`，单测同样并入 `npm run check`。
+    include: ['src/**/*.test.ts', 'cloudflare/worker/src/**/*.test.ts'],
     testTimeout: 15000,
     hookTimeout: 15000,
   },

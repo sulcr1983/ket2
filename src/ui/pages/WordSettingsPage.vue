@@ -11,7 +11,12 @@ import { computed, onMounted, ref } from 'vue'
 import { useRouter } from 'vue-router'
 import { useApp } from '@/ui/composables/useApp'
 import { applyFontSize } from '@/ui/composables/useFontSize'
-import { QUOTA_OPTIONS, REV_OPTIONS } from '@/ui/composables/learningOptions'
+import {
+  QUOTA_OPTIONS,
+  REV_OPTIONS,
+  parsePositiveCount,
+  parseRevLimitInput,
+} from '@/ui/composables/learningOptions'
 import {
   applyGatePreset,
   applyPackGatePreset,
@@ -23,6 +28,7 @@ import {
 } from '@/services/settings'
 import { getPetSettings, updatePetSettings, type PetSettings } from '@/services/pet/settings'
 import type { GatePreset, LearningGate } from '@/core/gates'
+import { userText } from '@/ui/composables/errorText'
 
 type Scope = 'global' | 'pack'
 
@@ -84,7 +90,7 @@ function notify(text: string): void {
 }
 
 function fail(e: unknown): void {
-  error.value = e instanceof Error ? e.message : '保存失败'
+  error.value = userText(e, '保存失败')
   message.value = ''
 }
 
@@ -193,6 +199,30 @@ async function move(index: number, delta: number): Promise<void> {
   await patch({ stepOrder: order })
 }
 
+/** D-206：额度不设最高值，可手动填写任意正整数；失焦或回车提交。 */
+async function commitQuota(event: Event): Promise<void> {
+  const input = event.target as HTMLInputElement
+  const value = parsePositiveCount(input.value)
+  if (value === null) {
+    fail(new Error('wordPerDay must be a positive integer'))
+    input.value = String(settings.value?.wordPerDay ?? '')
+    return
+  }
+  if (value !== settings.value?.wordPerDay) await patch({ wordPerDay: value })
+}
+
+/** D-206：复习上限同样可手动填写；留空 = 不限。 */
+async function commitRevLimit(event: Event): Promise<void> {
+  const input = event.target as HTMLInputElement
+  const value = parseRevLimitInput(input.value)
+  if (value === undefined) {
+    fail(new Error('revLimit must be a positive integer or null'))
+    input.value = settings.value?.revLimit == null ? '' : String(settings.value.revLimit)
+    return
+  }
+  if (value !== (settings.value?.revLimit ?? null)) await patch({ revLimit: value })
+}
+
 async function togglePet(): Promise<void> {
   const db = app.db.value
   if (!db || !pet.value || busy.value) return
@@ -237,7 +267,7 @@ onMounted(load)
     <!-- D-122 决策 2：顶栏改 lightbar 后去掉 content--float（margin-top:-20px 是给 hero
          上浮卡片用的，lightbar 页保留会把首块压进顶栏）；content--split 仅横屏两栏，
          属 §3.3 允许的生产扩展，其余 lightbar 页（PackPage/ResultPage）同样口径。 -->
-    <div v-else class="content content--split">
+    <div v-else class="content content--split content--col-b-plain content--col-b">
       <div class="col-a">
         <!-- D-122：原型 word-settings 首卡为纯 card（jade-v3.html:1239），不用 card--tint -->
         <section class="card">
@@ -247,11 +277,17 @@ onMounted(load)
             <button
               type="button"
               :class="{ 'is-on': scope === 'global' }"
+              :aria-pressed="scope === 'global'"
               @click="scope = 'global'"
             >
               全局
             </button>
-            <button type="button" :class="{ 'is-on': scope === 'pack' }" @click="scope = 'pack'">
+            <button
+              type="button"
+              :class="{ 'is-on': scope === 'pack' }"
+              :aria-pressed="scope === 'pack'"
+              @click="scope = 'pack'"
+            >
               仅当前词库
             </button>
           </div>
@@ -272,7 +308,7 @@ onMounted(load)
               切换词库
             </button>
           </div>
-          <div v-else-if="!packId" class="banner banner--warn">
+          <div v-else-if="!packId" class="banner banner--warn" role="status">
             还没有安装词库，先到词库商店选一个。
           </div>
         </section>
@@ -322,7 +358,7 @@ onMounted(load)
               <button
                 class="iconbtn"
                 type="button"
-                aria-label="上移"
+                :aria-label="`上移 ${GATES.find((item) => item.id === gate)?.label ?? gate}`"
                 :disabled="index === 0 || busy"
                 @click="move(index, -1)"
               >
@@ -331,7 +367,7 @@ onMounted(load)
               <button
                 class="iconbtn"
                 type="button"
-                aria-label="下移"
+                :aria-label="`下移 ${GATES.find((item) => item.id === gate)?.label ?? gate}`"
                 :disabled="index === (settings?.stepOrder.length ?? 0) - 1 || busy"
                 @click="move(index, 1)"
               >
@@ -350,6 +386,7 @@ onMounted(load)
               :key="mode.id"
               type="button"
               :class="{ 'is-on': settings?.spellMode === mode.id }"
+              :aria-pressed="settings?.spellMode === mode.id"
               @click="patch({ spellMode: mode.id })"
             >
               {{ mode.label }}
@@ -378,6 +415,7 @@ onMounted(load)
               :key="size.id"
               type="button"
               :class="{ 'is-on': settings?.fontSize === size.id }"
+              :aria-pressed="settings?.fontSize === size.id"
               @click="patch({ fontSize: size.id })"
             >
               {{ size.label }}
@@ -389,6 +427,18 @@ onMounted(load)
           <span class="card__title">每日额度</span>
           <div class="row row--between">
             <span>每天新词</span>
+            <input
+              class="input--num"
+              type="number"
+              inputmode="numeric"
+              min="1"
+              step="1"
+              :value="settings?.wordPerDay"
+              aria-label="每天新词数量，可手动填写，不限最高"
+              :disabled="busy"
+              @change="commitQuota"
+              @keyup.enter="commitQuota"
+            />
           </div>
           <div class="row">
             <button
@@ -397,6 +447,7 @@ onMounted(load)
               type="button"
               class="chip chip--outline"
               :class="{ 'is-on': settings?.wordPerDay === n }"
+              :aria-pressed="settings?.wordPerDay === n"
               @click="patch({ wordPerDay: n })"
             >
               {{ n }}
@@ -404,6 +455,19 @@ onMounted(load)
           </div>
           <div class="row row--between">
             <span>每次复习上限</span>
+            <input
+              class="input--num"
+              type="number"
+              inputmode="numeric"
+              min="1"
+              step="1"
+              placeholder="不限"
+              :value="settings?.revLimit ?? ''"
+              aria-label="每次复习上限，可手动填写，留空表示不限"
+              :disabled="busy"
+              @change="commitRevLimit"
+              @keyup.enter="commitRevLimit"
+            />
           </div>
           <div class="row">
             <button
@@ -412,11 +476,13 @@ onMounted(load)
               type="button"
               class="chip chip--outline"
               :class="{ 'is-on': settings?.revLimit === option.value }"
+              :aria-pressed="settings?.revLimit === option.value"
               @click="patch({ revLimit: option.value })"
             >
               {{ option.label }}
             </button>
           </div>
+          <p class="meta">预设只是快捷选项，也可以直接填写任意正整数，不限最高；复习上限留空表示不限。</p>
         </section>
 
         <section class="card">
@@ -437,8 +503,14 @@ onMounted(load)
           </div>
         </section>
 
-        <div v-if="message" class="banner banner--ok">{{ message }}</div>
-        <div v-if="error" class="banner banner--error">{{ error }}</div>
+        <div v-if="message" class="banner banner--ok" role="status">
+          <UIcon name="i-ph-check-circle-fill" />
+          <span>{{ message }}</span>
+        </div>
+        <div v-if="error" class="banner banner--error" role="alert">
+          <UIcon name="i-ph-warning-circle-fill" />
+          <span>{{ error }}</span>
+        </div>
       </div>
 
       <div class="col-b">

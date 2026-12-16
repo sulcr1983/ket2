@@ -2,7 +2,7 @@
 
 > **地位**：MVP-1 的唯一执行任务板；不是产品/契约真源。任务范围、验收以 BLUEPRINT、PRODUCT、DECISIONS、docs/spec 为准。
 >
-> **当前**：2026-12-14；**0.1.23 已部署生产**（deployment `3dea6897`，入口 `assets/index-DVaQqNWx.js`，生产浏览器冒烟 **25/25**、HTTP 冒烟 12/12）；生产测试 **68 文件 / 289 项**（`npm run check` 实测）；MVP-1 背单词闭环已完成并收口（T-143：错词 3 次入本、复习中英变体、朗读配置入口、备份提醒、商店推荐；D-173 修复首启自动刷新中断下载；识别关错误选项禁用）；**T-106 真机验收仍 BLOCKED**（需用户在设备上执行）；下一阶段首项 **T-104 同步与备份**（用户确认手机与 iPad 交替使用，D-103）。历史发布记录见各任务证据；状态口径依据 D-092。
+> **当前**：2026-12-16；**0.1.29 已部署生产**（deployment `715611f9-d5f4-4c74-a936-561acf49ed84`，入口 `assets/index-CsqGPFIZ.js` / 样式 `assets/index-Bc-XqvGK.css`，`npm run check:prod` **12/12**、生产浏览器冒烟 **28/28**）；`npm run check` **118 文件 / 683 项全过**、`check:browser` 五项全绿；T-176（D-217）/ T-177（D-218）设计系统快改、T-178（D-219）剩余技术债清理已完成并随 0.1.29 上线；发布快照 `tests/results/release-0.1.29-20261216-2320/`，回滚目标 `7ba06746-2d81-4561-b19c-184e50feda93`（0.1.28，入口 `assets/index-BVkd5x6P.js`）；**T-169 生产性能排查、T-170（D-211）、T-171 性能收口（D-212：虚拟滚动 + 词表/首启/池解析 Worker 化 + entries 缓存）、T-172（D-213：消除 `.content` 上 `:has()` 结构选择器）均已完成并上线**；0.1.26 性能复测见 `tests/results/perf-2026-12-16-0126/`，0.1.27 滚动复测见快照目录；T-149～T-178 改动**已部署**；**T-104b Worker + R2 已部署（D-207 / D-208）**、**T-105（D-209）**、**T-168（D-210）**完成；**T-104c 真实双设备验证与 T-106 真机验收均 BLOCKED**（需真实设备）；**后续：T-104c（需两台设备）、T-106 真机项；4× CPU 下大跨度扫动（8000/20000px）仍受虚拟行创建/重绘限制（13.8–19.2fps），1× 全量扫动 50.2fps、2000px @4× 45.2fps（D-213 已记录）**。历史发布记录见各任务证据；状态口径依据 D-092。
 
 ---
 
@@ -68,17 +68,18 @@
 
 | 状态 | 数量 | 任务 |
 |---|---:|---|
-| 已完成 | 103 | T-001～T-148 中已勾选项（编号唯一化见 D-172） |
+| 已完成 | 138 | T-001～T-148 中已勾选项 + T-149～T-178 中已勾选项 + T-023（编号唯一化见 D-172；T-104a/T-104b、T-105、T-168～T-178 见下；T-101～T-103 主任务已随子任务完成补勾，2026-12-16） |
 | 待办 | 0 | — |
-| 阻塞 | 1 | T-106（真机待执行） |
+| 阻塞 | 2 | T-104（T-104c 真实双设备）、T-106（真机待执行） |
 | 末位验收 | 0 | — |
-| 后置 | 6 | T-023、T-101～T-105 |
+| 后置 | 0 | — |
+| 下一阶段 | 0 | — |
 
-**下一项**：T-106 真机验收（`docs/spec/10` §10，需用户执行）→ T-104 同步与备份（用户确认手机/iPad 交替使用，D-103 下一阶段首项，拆 a/b/c）→ T-101 真题 → T-103 阅读 → T-102 口语 → T-105 统计/宠物。
+**下一项**：**T-104c 真实双设备验证（需两台真实设备）**；T-106 真机验收（`docs/spec/10` §10，需用户执行）；当前无 `DOING`/`TODO`。**0.1.29 已发布生产**（2026-12-16，D-220：T-176/T-177 设计系统快改 + T-178 剩余技术债；deployment `715611f9-d5f4-4c74-a936-561acf49ed84`，入口 `assets/index-CsqGPFIZ.js`，`check:prod` 12/12、生产浏览器冒烟 28/28，快照 `tests/results/release-0.1.29-20261216-2320/`，回滚目标 `7ba06746-2d81-4561-b19c-184e50feda93`）。**T-178 已完成**（2026-12-16，D-219：favicon 品牌色对齐 + AC-T05 一年期明细日志清理；`npm run check` 118 文件 / 683 项全过）。**T-177 已完成**（2026-12-16，D-218：设计系统快改推广到其余页面——错误态 `role="alert"`、动态反馈分色与 `role="status"/"alert"`、切换控件 `aria-pressed` / `aria-expanded`、共享组件反馈语义；`npm run check` 117 文件 / 680 项全过、`check:browser` 五项全绿、headed 冒烟 412/768 两视口通过 0 console error，证据 `tests/results/design-quickfix-pages-20261216/`）。**T-176 已完成**（2026-12-16，D-217：设计系统体检 + 快改样板——列表页 `VocabPage` / 设置页 `MePage` + hover 状态矩阵 / `.list-summary` / `.banner--stack`；`npm run check` 116 文件 / 674 项全过、`check:browser` 五项全绿、headed 冒烟两视口通过 0 console error，快照 `tests/results/design-quickfix-20261216/`；未升级版本号、未部署；其余页面待按样板另开任务推广）。**T-175 已完成并上线**（2026-12-16，D-215：词库商店新增「专项练习」分组，纳入真题 / 读课文 / 口语三个模块内容包；讯飞服务粘贴识别支持多种格式并提供手动填写兜底；`npm run check` 115 文件 / 670 项全过、headed 冒烟 17/17 通过、0 console error；已随 0.1.28 部署生产，`check:prod` 12/12、生产冒烟 28/28、线上功能冒烟 6/6，快照 `tests/results/release-0.1.28-20261216-2023/`）。**T-173 / T-174 已完成**（2026-12-16，D-214：UI/UX/PWA 评审 16 项修复，未部署；`npm run check` 113 文件/662 项、`check:browser` 五项、headed 冒烟 0 失败，证据 `tests/results/ux-review-2026-12-16.json`）。**0.1.27 已发布**（2026-12-16：deployment `29419413-5e13-472f-92e1-e05b80a76add`，生产入口 `assets/index-AMcoBPy7.js`，`check:prod` 12/12、生产浏览器冒烟 28/28，详见 T-023）。**T-105 已完成**（统计/奖励扩展 D-209：四模块 Tab 全开 + 学习日历 + 每日详情 + 宠物门槛式解锁 + 真题/口语结算；`npm run check` 111 文件 643 项、`check:browser` 五项全绿，2026-12-16 复跑）。**T-168 已完成**（2026-12-16 用户要求：首页去掉「Part 进度」卡，首页不承担背单词功能，D-210；`check:browser` 五项全绿）。**T-167 已完成**（用户 2026-12-15 四项反馈：Part 进度解释 D-202 / 中文→英文作答前去音频 D-203 / 首启自动准备 D-204 / 平板横竖屏审计与 Part 列表重设计 D-205）。**T-104a 已完成**（D-201：记录模型 + 游标队列 + 冲突报告 + 三模块进白名单）。**T-104b 已完成**（D-207 / D-208：Worker `ket2-cloud` + R2 条件写部署，自定义域 `ket2-cloud.tizifree.ccwu.cc`）。**T-158～T-161 已完成**（口语内容管线 / 服务层 / 页面 / 门禁，六项导航全部上线）。**T-166 已完成**（首页「词库」区重设计，D-197）。
 
 **时间盒**：D-064 目标 2026-12-20 全量 MVP-1（目标非承诺；未达只调日期不砍功能，改期需用户确认）。
 
-**状态口径**（D-092）：完成数与测试数以实测为准；`npm run check` 当前 **63 文件 / 270 项全过**（含 `check:layout` + `check:classes` + `check:css` + typecheck + test）。
+**状态口径**（D-092）：完成数与测试数以实测为准；`npm run check` 当前 **118 文件 / 683 项全过**（含 `check:layout` + `check:classes` + `check:inline` + `check:css` + typecheck + test；2026-12-16 实测，见 T-178 / T-023 证据）。
 
 ---
 
@@ -982,11 +983,29 @@
   - 未验证：真机 iPhone/iPad/Android；真实讯飞录音评分；Safari/iOS 7 天清理。
   - 关联：D-170、T-106、T-104。
 
+- [x] **T-164 MVP-1 审计缺口修复（D-188）** — DONE 2026-12-15 · P0 · M · L4
+  - 依据：D-188；2026-12-15 MVP-1 盘点推荐顺序；PRODUCT/BLUEPRINT/spec 01/10/15/ENGINEERING。
+  - 交付物：
+    - [x] drill 专项重练四关推进透传 `eids`/`resume`，不再退化为整包
+    - [x] 任务内增减额度 UI（`LearnShell` 仅 new 会话显示 +/-；改大补词、改小移除未练、空队列收尾）
+    - [x] 首启基础池与默认首启包对齐当前目录 `2026.12.11.3`，并加一致性测试
+    - [x] 续练保存剩余词与累计活跃用时（暂停不计），恢复走 `buildResumeSessionPlan`；drill 直接继续
+    - [x] `wordDay` 首次新词首答计数（含收藏/跳过先建卡）；拼写错误/提示进入结果薄弱词；复习结果展示答对/答错并提供重练答错词；宠物关闭仍显示查看收获
+    - [x] 新词队列过滤 deprecated；browse 全链路零写入；drill 写 `words/drill` 事件；听音变体按媒体/播放失败降级；词汇表加入复习；完整替换精确替换宠物；错题本文案 3 次；商店默认目录顺序；pool manifest 校验 gzipBytes；首启池分批写入；奖励页下一 Part 直达
+    - [x] `platform/ise.ts` 合并 ISE 解析并移除 `core/ise.ts` 依赖；D-188 与 PRODUCT/BLUEPRINT/spec 01/10/15/ENGINEERING 同步
+  - 验收：`npm run check` 全绿；新增/更新测试覆盖上述行为与接线。
+  - 证据（2026-12-15 实测）：
+    - `npm run check`：**83 文件 / 423 项全过**（`check:version` v0.1.23、`check:layout` 3756 路径、`check:classes` 26 文件 320 类、`check:inline` 0 违规、`check:css` 0 债、typecheck、vitest）。
+    - 针对性测试：`drill-eids-wiring` 4、`useLearningSession` 7、`answer` 5、`queue` 4、`backup` 9、`catalog-source` 10、`platform/ise` 6、`starter` 4、`pool-manifest` 1、`medium-wiring` 5、`quota-ui-wiring` 1。
+    - `NODE_OPTIONS= npm run build`：通过（233 modules，PWA 预缓存 63 entries / 1666.80 KiB）。
+    - 未运行：`npm run check:browser`（需另起 dev server；本次 UI 改动未跑五档浏览器门禁）；真机/讯飞真实录音仍按 T-106 未验证。
+  - 关联：D-188、D-140、D-162、D-170、D-173；T-143、T-106。
+
 ---
 
 ## 5. 后置任务
 
-- [ ] **T-023 发布与部署** — 部分完成（Pages 已发布）· P0 · M · L10
+- [x] **T-023 发布与部署** — DONE 2026-12-16（0.1.29 已发布生产）· P0 · M · L10
   - 依据：AGENTS §五；D-057/D-064；`docs/spec/11` §4.8
   - 交付物：
     - [x] 发布/回滚检查清单（`docs/spec/11` §4.8，2026-12-09）
@@ -995,7 +1014,14 @@
     - [x] Cloudflare Pages 正式部署 0.1.2（deployment `7d84ffb9-2caa-462c-bf8a-d6fdc32254f5`，2026-12-09）
     - [x] Cloudflare Pages 正式部署 0.1.3（deployment `21a2d196-b8aa-4ee3-a2f3-c0f0e8cc25e6`，2026-12-09）
     - [x] Cloudflare Pages 统计页增量部署（deployment `1daf0dcc-d248-4ea9-b69c-11c5af35c5b5`，commit `df72d5d`，2026-12-09）
-    - [ ] Worker/R2 部署（归入 T-104b，D-103；不创建空部署）
+    - [x] Worker/R2 部署（归入 T-104b，D-103；用户 2026-12-15 授权；Worker `ket2-cloud` + 自定义域 `ket2-cloud.tizifree.ccwu.cc`，证据见 T-104b）
+    - [x] 0.1.24 发布候选准备（2026-12-16）：版本号 0.1.24 + changelog 第 25 条、`npm run check` 111 文件 / 643 项、`NODE_OPTIONS= npm run build`、`npm run check:pwa`（precache 82 项，上限 80→120 反映三模块页面 chunk）、`check:browser` 五项全绿、发布快照 `tests/results/release-0.1.24-20261216-1155/`、回滚目标 `3dea6897-8532-4597-a40e-86b676edd5be`（0.1.23）
+    - [x] 0.1.24 Pages 部署 + `npm run check:prod` + 生产浏览器冒烟（2026-12-16）：deployment `b5f2cda3-8e91-4d3a-a0d3-7ccbbface4c5`，`check:prod` 12/12，生产浏览器冒烟 28/28
+    - [x] 0.1.25 Pages 部署 + `npm run check:prod` + 生产浏览器冒烟（2026-12-16）：deployment `f44b08e9-cfeb-456d-8712-b26f7ec259c2`，入口 `assets/index-1EDy-SaM.js`，`check:prod` 12/12（`tests/results/prod-smoke/2026-12-16-1797400850803.json`），生产浏览器冒烟 28/28（`tests/results/release-0.1.25-20261216-1357/smoke.json`），性能复测 `tests/results/perf-2026-12-16/comparison.json`
+    - [x] 0.1.26 Pages 部署 + `npm run check:prod` + 生产浏览器冒烟（2026-12-16）：deployment `58c22a3e-38ef-476c-be8b-61f44bd51d8b`，入口 `assets/index-CEuM-noJ.js`，`check:prod` 12/12、生产浏览器冒烟 28/28（快照 `tests/results/release-0.1.26-20261216-1500/`，详见 T-171 证据）
+    - [x] 0.1.27 Pages 部署 + `npm run check:prod` + 生产浏览器冒烟（2026-12-16）：deployment `29419413-5e13-472f-92e1-e05b80a76add`，入口 `assets/index-AMcoBPy7.js`，`check:prod` 12/12、生产浏览器冒烟 28/28（快照 `tests/results/release-0.1.27-20261216-1608/`，详见 T-172 证据）
+    - [x] 0.1.28 部署 + 冒烟（2026-12-16）：由 T-175 完成并部署，deployment `7ba06746-2d81-4561-b19c-184e50feda93`，入口 `assets/index-BVkd5x6P.js`，`check:prod` 12/12、生产冒烟 28/28、线上功能冒烟 6/6；快照 `tests/results/release-0.1.28-20261216-2023/`（详见 D-215 / T-175）。
+    - [x] 0.1.29 部署 + 冒烟（2026-12-16，用户授权）：版本 `0.1.29`，入口 `assets/index-CsqGPFIZ.js` / 样式 `assets/index-Bc-XqvGK.css`，precache 88 项；`npm run check` **118 文件 / 683 项全过**、`check:browser` 五项全绿、`check:pwa` 通过；Cloudflare Pages 部署 deployment `715611f9-d5f4-4c74-a936-561acf49ed84`（https://715611f9.ket2.pages.dev，生产 https://ket2.pages.dev）；`npm run check:prod` **12/12**（版本显示 v0.1.29、入口一致）；生产浏览器冒烟 **28/28**；回滚目标 `7ba06746-2d81-4561-b19c-184e50feda93`（0.1.28）；快照 `tests/results/release-0.1.29-20261216-2320/`。
   - 验收：不创建空部署；未授权不部署；发布检查通过。
   - 证据（2026-12-09）：
     - 生产 `https://ket2.pages.dev` 指纹 `assets/index-CzNz_KzM.js`，与本地 dist 一致；生产 `pack-catalog.json` sha256 与本地一致。
@@ -1008,44 +1034,241 @@
     - **0.1.12 发布证据**：`tests/results/release-0.1.12-20261210-1300/`（all-tests、release、smoke、4 张截图）；deployment `a63b1d5d-3c83-43ff-8884-1f2b3cb684e8`；生产指纹 `assets/index-Crxv0g4X.js` 与本地 dist 一致；生产冒烟 **16/16**（首启/首页/hero 整图/3 tab/10 路由/背词设置 lightbar/装包/识别关渲染与作答/三档 0 溢出/静态图 MIME/PWA manifest+SW/0 console error/0 HTTP≥400/0 请求失败）；回滚目标 `24276a1d`（0.1.11，`index-MCpBNRdf.js`）。
     - 0.1.12 未验证项：四关完整一轮（朗读关需麦克风授权，无头自动化无法取得）；L4 细节 17 页人工签核 0/17；真机 T-106 BLOCKED。
     - **0.1.23 发布证据**：deployment `3dea6897-8532-4597-a40e-86b676edd5be`；生产指纹 `assets/index-DVaQqNWx.js`；`npm run check:prod` 12/12、生产浏览器冒烟 **25/25**（含四关→结果→奖励）；发布记录 `tests/results/release-0.1.23-20261214-0012/`；回滚目标 `7ab909b4`（0.1.20～0.1.22 未通过首启冒烟，不纳入）。
+    - **0.1.24 发布证据（2026-12-16）**：deployment `b5f2cda3-8e91-4d3a-a0d3-7ccbbface4c5`；生产入口 `assets/index-BNEsz_cZ.js` 与本地 dist 一致；`npm run check:prod` **12/12**（`tests/results/prod-smoke/2026-12-16-1797395683863.json`）；生产浏览器冒烟 **28/28**（`tests/results/release-0.1.24-20261216-1155/smoke.json`：首启自动准备、六项导航、默认词库、四关→结果→奖励、14 路由 0 console error、三档 0 横向溢出、静态资源 MIME、PWA manifest+SW、全程 0 console error）；快照 `tests/results/release-0.1.24-20261216-1155/`（all-tests.txt / summary.json / browser-experiment.json / release.json / smoke.json）；回滚目标 `3dea6897-8532-4597-a40e-86b676edd5be`（0.1.23，入口 `assets/index-DVaQqNWx.js`）。部署过程：首次因本机 Clash 代理故障 Cloudflare TLS 不可达；Clash 退出后直连恢复（真实 DNS `172.66.47.169` / `172.66.44.87`），`wrangler pages deploy` 成功。门禁脚本适配：`check-prod.mjs` 等 D-204 准备完成再读版本号；`prod-smoke.mjs` 适配六项导航 / 首启自动准备 / 商店分组搜索 / 同文档 hash 导航与 else-if 关卡推进。
+    - **0.1.25 / 0.1.26 / 0.1.27 发布证据**：0.1.25 `f44b08e9-cfeb-456d-8712-b26f7ec259c2`（`assets/index-1EDy-SaM.js`，回滚目标 0.1.24 `b5f2cda3`）；0.1.26 `58c22a3e-38ef-476c-be8b-61f44bd51d8b`（`assets/index-CEuM-noJ.js`，回滚目标 0.1.25 `f44b08e9`）；0.1.27 `29419413-5e13-472f-92e1-e05b80a76add`（`assets/index-AMcoBPy7.js`，回滚目标 0.1.26 `58c22a3e`）。三次均 `check:prod` **12/12**、生产浏览器冒烟 **28/28**；快照分别在 `tests/results/release-0.1.25-20261216-1357/`、`release-0.1.26-20261216-1500/`、`release-0.1.27-20261216-1608/`，详细证据与性能复测见 T-170 / T-171 / T-172。未验证：`wrangler rollback` 未演练；Worker `workers.dev` 备用地址本机不可达。
 
-- [ ] **T-101 真题模块** — DEFERRED · L5
+- [x] **T-101 真题模块** — DONE 2026-12-16 · L5（由子任务 T-150～T-153 完成）
   - 依据：BLUEPRINT §4.1；`02-真题.md`
   - 内容来源（D-107）：V2 `data/questions.json` 221 题（mc3 215 / set-stem 4 / cloze 2，含 options/answer/explain/vocab/image/audio）可直接转换，无需外部题库。
-  - 开工前置：按 D-098 完成五项调研（候选/对比/推荐级别/复用边界/自研理由），附真实链接与可核对维护状态；无法联网核实标「未核实」。
-  - 验收：模块规格 + 验收矩阵通过。
-  - 证据：待补（未开工）。
+  - 开工前置：按 D-098 完成五项调研（候选/对比/推荐级别/复用边界/自研理由），附真实链接与可核对维护状态；无法联网核实标「未核实」。**已满足**：见 `delivery/ai-20261214/前端交互调研-英语学习App与开源实现.md`（T-149）。
+  - 验收：模块规格 + 验收矩阵通过（`AC-Q01`～`AC-Q07`）。**已满足**（逐条留证见 T-153 证据第 5 条）。
+  - 证据（2026-12-16 补勾）：T-150 题库 schema 与内容转换（214 题 / 5 Part / 74 图，`public/content/packs/ket-reading-2026/2026.12.14.1/`）、T-151 包契约 + quiz 服务 / 判分 / 会话 / 错题、T-152 练习 / 模拟考 / 成绩报告页面、T-153 门禁与验收全部 DONE；`npm run check` 112 文件 / 652 项全过，0.1.27 已部署生产。
 
-- [ ] **T-102 口语模块** — DEFERRED · L6
+- [x] **T-102 口语模块** — DONE 2026-12-16 · L6（由子任务 T-158～T-161 完成）
   - 依据：BLUEPRINT §4.2；`03-口语.md`
-  - 内容来源（D-107）：V2 `_tools/_p2speaking` 工具链与口语包素材（数据文件位置待定位）；朗读评分复用现有讯飞 ISE 链路。
-  - 开工前置：按 D-098 完成五项调研（候选/对比/推荐级别/复用边界/自研理由），附真实链接与可核对维护状态；无法联网核实标「未核实」。
-  - 验收：模块规格 + 验收矩阵通过。
-  - 证据：待补（未开工）。
+  - 内容来源（D-107）：V2 `_tools/_p2speaking` 工具链与口语包素材；朗读评分复用现有讯飞 ISE 链路。
+  - 开工前置：按 D-098 完成五项调研。**已满足**（T-149）。
+  - 验收：模块规格 + 验收矩阵通过（`AC-S01`～`AC-S07`）。**已满足**（逐条留证见 T-161 证据第 6 条）。
+  - 证据（2026-12-16 补勾）：T-158 场景 schema 与内容管线（51 场景 / 120 轮次，`ket-speaking-2026@2026.12.15.1`）、T-159 包契约 + speaking 服务（复用 ISE 链路）、T-160 场景 / 轮次 / 反馈页面、T-161 门禁与验收全部 DONE；`npm run check` 112 文件 / 652 项全过，0.1.27 已部署生产。未覆盖：真实麦克风 + 真实讯飞密钥端到端评分归 T-106。
 
-- [ ] **T-103 阅读模块** — DEFERRED · L6
+- [x] **T-103 阅读模块** — DONE 2026-12-16 · L6（由子任务 T-154～T-157 完成）
   - 依据：BLUEPRINT §4.3；`04-阅读.md`
   - 内容来源（D-107）：V2 `data/passages/` 349 篇（`sentences` 逐句结构，含 title/level/topic/words）可直接转为分段 JSON。
-  - 开工前置：按 D-098 完成五项调研（候选/对比/推荐级别/复用边界/自研理由），附真实链接与可核对维护状态；无法联网核实标「未核实」。
-  - 验收：模块规格 + 验收矩阵通过。
-  - 证据：待补（未开工）。
+  - 开工前置：按 D-098 完成五项调研。**已满足**（T-149）。
+  - 验收：模块规格 + 验收矩阵通过（`AC-R01`～`AC-R07`）。**已满足**（逐条留证见 T-157 证据第 5 条）。
+  - 证据（2026-12-16 补勾）：T-154 课文 schema / 内容发布（348 篇 / 1739 句，`ket-passages-2026@2026.12.15.1`）、T-155 包契约 + reading 服务 / 进度 / 查词 / 加入背词、T-156 阅读器与完成反馈页面、T-157 门禁与验收全部 DONE；重点词确认与包 `2026.12.15.2` 由 T-165 完成；`npm run check` 112 文件 / 652 项全过，0.1.27 已部署生产。未覆盖：真实讯飞句子评测与麦克风录音归 T-106。
 
-- [ ] **T-104 同步与备份** — NEXT · L7（D-103 下一阶段首项）
-  - 依据：`08-同步与备份.md`；D-074；D-103
-  - 开工前置：按 D-098 完成五项调研；D-103 已给出初步结论（C 级自研薄同步层，不引入 Dexie/RxDB/PouchDB/TinyBase/Yjs），开工前补协议细节与双设备测试方案。
+- [ ] **T-104 同步与备份** — BLOCKED · L7（a / b 已完成；c 需真实两台设备，当前无设备可测）
+  - 依据：`08-同步与备份.md`；D-074；D-103；D-201；D-207；D-208
+  - 开工前置：按 D-098 完成五项调研；D-103 已给出初步结论（C 级自研薄同步层，不引入 Dexie/RxDB/PouchDB/TinyBase/Yjs），开工前补协议细节与双设备测试方案。**已满足**（2026-12-15）：`delivery/research/2026-12-15-同步层调研.md`（候选 8 项 / 对比 / 推荐级别 C / 复用边界 / 自研理由；TinyBase 许可证与 RxDB 当前版本标「未核实」）；协议细节与双设备测试方案落 D-201。
   - 交付物（按序可独立验证）：
-    - [ ] T-104a 同步协议与本地增量队列（单机/离线可验证，不依赖云端）
-    - [ ] T-104b Worker + R2 条件写部署（需用户逐次授权，不创建空部署）
-    - [ ] T-104c 双设备收敛与冲突重放验证（D-009）
+    - [x] T-104a 同步协议与本地增量队列（单机/离线可验证，不依赖云端）— DONE 2026-12-15
+    - [x] T-104b Worker + R2 条件写部署（用户 2026-12-15 明确授权）— DONE 2026-12-15
+    - [ ] T-104c 双设备收敛与冲突重放验证（D-009；真实两台设备交替）
   - 验收：D-009 合并 + 真实双设备；普通云存储文案诚实。
-  - 证据：待补（未开工）。
+  - 证据（T-104a，2026-12-15）：
+    - 决策 D-201：`DECISIONS.md`（记录模型 / 游标队列 / 冲突报告 / 三模块进白名单 / 单写者 / 双设备测试方案）。
+    - 纯函数 `src/core/sync-merge.ts`（canonical JSON、opId 并集、D-009 重放、业务字段、pet、wordDay/partProgress、设置差异、阅读进度、不可变记录、包报告）+ `sync-merge.test.ts` 23 项。
+    - 存储 `src/platform/idb.ts` DB v5：`sync` 店 + `cards.updatedAt` 索引（v4→v5 升级单测通过）。
+    - 服务 `src/services/sync/{transport,queue,apply,engine}.ts` + `queue.test.ts` 8 项 + `engine.test.ts` 7 项（fake IDB + 内存云端：同卡并发复习收敛、乱序到达、重复同步幂等、断网退避重试、租约锁、草稿不同步、设置不自动合并、包不自动安装、secrets 不出本机）。
+    - 备份 `src/services/backup.ts` 升 `version 2`（新增 readingProgress / quizSessions / quizResults / speakingSessions / speakingResults，只含终态会话；version 1 仍可导入）+ 11 项。
+    - `npm run check` **98 文件 / 558 项全过**；`NODE_OPTIONS= npm run build` 通过（precache 84 项）。
+    - 未运行 / 未覆盖：`npm run check:browser`（本轮无 UI 改动）；真实双设备与 Worker/R2 归 T-104b / T-104c；T-104b 需用户明确授权后才部署。
+  - 证据（T-104b，2026-12-15）：
+    - 决策：D-207（Worker + R2 布局 / 鉴权 / 去重窗口 / 412 / 接口 / 限额 / 部署）+ D-208（自定义域 `ket2-cloud.tizifree.ccwu.cc`；`workers.dev` 在本机网络 DNS 污染不可达）。
+    - Worker：`cloudflare/worker/src/{index,store,canonical}.ts` + `wrangler.toml`；单测 13 项（内存假 R2，含条件写语义）+ 客户端 ↔ Worker 端到端 4 项（`integration.test.ts`），已并入 `npm run check`。
+    - 客户端：`http-transport.ts`（412 / 401 映射）、`family.ts`、`cloud-backup.ts`、`cloud.ts`（先拉后推、有界多轮、自动备份）、引擎 `hasMore` 分页与 `SyncAuthError`、设置页「云同步」卡片（`CloudSyncCard.vue`）、启动与联网后后台同步；单测 16 项 + 接线测试 5 项。
+    - 本地 `wrangler dev` 冒烟 **19/19**；生产 `https://ket2-cloud.tizifree.ccwu.cc` 冒烟 **19/19**（Version `dc4ea3e8-af3d-4dcc-b978-fe6782355b53`）；双浏览器 profile 冒烟 **12/12**（创建 → 绑定 → 互相同步 → 撤销 → 删除云端数据；仅预期的 401 ×2）。
+    - 证据 `tests/results/worker-t104b-2026-12-15/`（生产冒烟输出、双 profile 报告与 5 张截图）。
+    - R2 `ket2-cloud-backup` 冒烟后已清空（0 对象）；Worker 只绑定两个 R2 桶，无明文变量 / 密钥（已查脚本设置）。
+    - 未验证：`workers.dev` 备用地址（本机网络不可达）；真实两台设备长期交替（T-104c）；`wrangler rollback` 未演练。
 
-- [ ] **T-105 统计/奖励扩展** — DEFERRED · L8
-  - 依据：`09-统计与奖励.md`；D-075
-  - 开工前置：按 D-098 完成五项调研（候选/对比/推荐级别/复用边界/自研理由），附真实链接与可核对维护状态；无法联网核实标「未核实」。
-  - 已提前交付（2026-12-09，T-115 / D-105）：统计仪表盘、7/30 日趋势、30 日活跃、四模块 Tab 预留；剩余完整月历/每日详情/宠物装饰与动作解锁。
-  - 验收：仪表盘/日历/宠物解锁；数据诚实。
-  - 证据：部分完成；完整 L8 待补。
+- [x] **T-105 统计/奖励扩展** — DONE 2026-12-15 · L8
+  - 依据：`09-统计与奖励.md`；D-075；D-105；D-209
+  - 开工前置：按 D-098 完成五项调研。**已满足**（2026-12-15）：Anki 统计页的「每天一格、点开看当天」热力日历（[Anki 论坛](https://forums.ankiweb.net/t/check-daily-review-record/47976)）；开源日历热力图 `react-calendar-heatmap`（MIT，仅 React）/ `cal-heatmap` 4.2.5（MIT，2026-12-10）——spec 09 §1.1 已定「不引入图表库」，按 C 级自研 CSS 网格；奖励参考 Duolingo 宝石解锁吉祥物装扮（[Oulu 学位论文](https://oulurepo.oulu.fi/bitstream/handle/10024/54117/nbnfioulu-202502121605.pdf?sequence=1)）。
+  - 已提前交付（2026-12-09，T-115 / D-105）：统计仪表盘、7/30 日趋势、30 日活跃。
+  - 交付物：
+    - [x] 四模块 Tab 全量开放（真题 / 阅读 / 口语 KPI 与各题型得分）
+    - [x] 学习日历（整月网格、12 个月回看）+ 每日详情 Sheet
+    - [x] 宠物门槛式解锁（装饰 4 / 动作 4）+ 装扮 + 首页与统计页入口
+    - [x] 真题 / 口语完成结算（`opId = <sessionId>_settle` 幂等）+ 报告页奖励展示
+  - 验收：仪表盘/日历/宠物解锁；数据诚实。**已满足**。
+  - 证据（2026-12-15）：
+    - 决策 D-209；规格 `docs/spec/09`（§1.1 / §2.4 / §3.1 / §3.3 / §3.4 / §5 / §6 / §7）、`docs/spec/14` §3.16、`docs/spec/15` §17。
+    - 服务：`src/services/calendar.ts`（月历 + 每日详情，15 项单测）、`src/core/pet-unlocks.ts` + `src/services/pet/unlocks.ts`（10 项单测）、`core/reward.ts` / `services/pet/settle.ts`（真题按正确率、口语固定 2 星）、`core/sync-merge.ts`（解锁并集 + 装扮取新，3 项新单测）。
+    - 页面：`StatsCalendar.vue`、`PetHouse.vue`、`StatsPage.vue`（四模块内容 + 日历 + 宠物小屋）、`HomePage.vue`（宠物小屋入口与装扮徽章）、`ExamSessionPage` / `ExamReportPage` / `SpeakingSessionPage` / `SpeakingResultPage`（结算与奖励行）；接线测试 `src/ui/pages/t105-wiring.test.ts` 4 项。
+    - 有头浏览器核对（412 档）：日历格 47.4×44px、无横向溢出、0 console error；每日详情四模块行与「未计时」如实显示；宠物小屋解锁 / 装扮 / 动作表演与首页徽章正常。
+    - `npm run check` **111 文件 / 643 项全过**（含 typecheck）。
+    - 2026-12-16 复跑 `npm run check:browser` 五项全绿：pages 160 组合 0 失败；font-lg 160 组合 0 失败；ui 30 页 547 项属性 + 页面级不变量通过；layout3 20 页三端结构均不同；portrait-density 通过（home/parts/speaking-result 为已登记豁免）。学习日历 `.stats-cal__scroll` 登记为横向滚动容器（`scripts/lib/page-audit.mjs`）——768/1024 侧栏宽 240px，日历 7 列 ≥44px 需卡内横滚（D-126）。
+    - 未验证 / 未覆盖：`AC-T05`（一年后清理详细日志）仍未实现，登记在 spec 09 §7；装饰暂无真插画资产；真机项归 T-106。
+
+- [x] **T-168 用户反馈：首页去掉「Part 进度」卡（首页不承担背单词功能）** — DONE 2026-12-16 · P0 · S
+  - 依赖：T-105、T-167
+  - 依据：用户 2026-12-16 原话「首页的最底部的那个part几去掉，首页不承担背单词功能哦」；D-210
+  - 交付物：
+    - [x] `HomePage.vue` 删除「Part 进度」卡与 `partRows`；背单词页 `WordsPage.vue` 的 Part 进度保留（D-202）
+    - [x] 决策 D-210；`docs/spec/12` §4.1 同步（首页不展示 Part 进度列表）
+    - [x] `design/portrait-density-exemptions.json` 登记 `home::column-hole`（768 竖屏右栏空洞 336px；按 D-168 不填白、不编造）
+  - 验收：`npm run check` 全绿；`npm run check:browser` 五项全绿。**已满足**。
+  - 证据（2026-12-16）：
+    - `npm run check` **111 文件 / 643 项全过**（`src/services/stats.test.ts` 两处 degrade hint 同步为「未评上分」）。
+    - `npm run check:browser` 五项全绿（数据见 T-105 证据；`check:portrait-density` 单项复跑通过）。
+    - 0.1.24 已部署生产（deployment `b5f2cda3`，入口 `assets/index-BNEsz_cZ.js`），`check:prod` 12/12、生产浏览器冒烟 28/28 通过；证据见 T-023。
+
+- [x] **T-169 生产服务器性能排查（2026-12-16 用户反馈本地卡顿）** — DONE 2026-12-16 · P0 · M
+  - 依据：用户原话「做一个全面排查……本地测试感觉很多页面都卡顿……做服务器端的测试，不是本地哦」
+  - 方法（全部指向生产 https://ket2.pages.dev，0.1.24）：Chrome headless + CDP 采集，412×915 与 1280×800 两视口；CPU 1x 与 CDP 4× 降速（近似中端手机）；流程为全新 profile 首启 → 温加载 → 安装 KET 官方词库（1711 词）→ 合成 3000 reviews / 200 cards / 300 events（300 天）→ 14 条路由两遍（冷/热）→ 滚动 rAF 帧采样与长任务 → 点击 Event Timing → CPU Profile。
+  - 结论（数据均在证据 JSON）：
+    - SW/网络不是日常主因：温加载 188–238ms 就绪、FCP 88–260ms、0 长任务；路由资源基本命中 SW。
+    - 最重单页 `/words/list`（词汇表）：1280@1x settle 883ms / task 455ms / 长任务 106ms（第二遍 499/265/50）；412@4x settle 1.0–1.5s、task 1.0–1.5s、长任务 341/247ms；4× CPU 滚动 22–26fps、15 帧 >50ms、6 个滚动期长任务。代码侧：`listVocabulary` 全量取 1711 entries（`getMany` 逐键 get）+ 全量映射 + `localeCompare` 排序；`VocabPage` 一次挂 120 行 `.vlist__row`（1365 DOM 节点、7795px），未虚拟化。
+    - `/stats`（4× task 626/461ms、长任务 102/52ms、recalc 96–102ms）、`/words/settings`（276ms、layout 104ms）、`/words/wrong`（323ms、layout 96ms）、`/`（327ms、长任务 59/52ms）是“很多页都卡”的叠加来源。
+    - 首启（全新 profile）8–14s 就绪、主线程 2.3–3.6s、14 个长任务（最大 343–530ms）；清数据/无痕反复测试会被首启主导，温加载无此问题。
+    - 点击 Event Timing 40ms(1x)/80ms(4x) 属健康；慢在进入页面后的主线程/渲染。
+    - 消融实验（4× CPU，1711 词滚动）：基线 22fps；去 `backdrop-filter` 25.8fps；`content-visibility` 31.8fps → 主因是 120 行列表渲染/布局量，不是单一滤镜。
+  - 证据：`tests/results/perf-2026-12-16/`（`prod-1280-seeded.json`、`prod-412-seeded-cpu4.json`、`wordslist-ablation.json`、`prod-412-seeded.json`、`prod-1280.json`）。
+  - 未验证 / 未做：桌面 headless + SwiftShader 软件合成，无真机 GPU；CPU 4× 仅为近似；未测 `npm run dev`（按要求只做生产）；**尚未改动应用代码、未发布修复**。
+
+- [x] **T-170 性能修复：词汇表/统计/首页查询优化 + 首启分批（D-211）** — DONE 2026-12-16 · P0 · M
+  - 依据：T-169 生产实测结论与推荐顺序；用户授权自主修复（「拍板内容全部按照你的推荐去做……按你的建议顺序执行」）。
+  - 改动（D-211）：
+    - 词汇表：`PAGE_SIZE 120→40`、`items` 改 `shallowRef`；`listVocabulary` 只按 `w:<packId>:` 前缀读当前包 cards、缓存 `Intl.Collator('en')` 排序、候选 bucket 只算一次；错误/收藏排序复用同一比较器。
+    - 行估算：`.vlist__row` 的 `contain-intrinsic-size` 由固定 44px 改 `auto 65px`（实测 412 行高约 65px，避免滚动逐行改高）。
+    - 大快照 `shallowRef`：`VocabPage.items`、`WrongbookPage.items/detail`、`StatsPage.dashboard/pet`、`StatsCalendar.calendar/detail`、`HomePage.pet`。
+    - 查询并发：`getStatsDashboard` reviews/cards(当前包)/events/pet 并行；`attachWords` 改一次 `getMany`；`getMinimalStats` 并行 reviews+pet；`HomePage` 剩余额度与到期队列并行；`WordsPage.load` settings/resume/plan/gate 并行。
+    - 首启：`writeEntriesInBatches` 默认 2000→500（同事务原子）；JSON.parse Worker 化本轮未做（记入 D-211 后续）。
+  - 验证（发布前）：`npm run check` **112 文件 / 649 项全过**（含 `perf-wiring.test.ts` 5 项与 `library.test.ts` 新增前缀读卡测试）；`check:version`（v0.1.25 / changelog 26 条）、`check:pwa` 通过；`NODE_OPTIONS= npm run build` 入口 `assets/index-1EDy-SaM.js`、precache 82 项；`check:browser` 五项全绿（pages 160/0、font-lg 160/0、ui 30 页 0 失败 + 不变量通过、layout3 20 页、portrait-density）。
+  - 发布（2026-12-16）：deployment `f44b08e9-cfeb-456d-8712-b26f7ec259c2`（https://f44b08e9.ket2.pages.dev，`ket2.pages.dev` 入口 `assets/index-1EDy-SaM.js` 与 dist 一致）；`check:prod` **12/12**；生产浏览器冒烟 **28/28**；生产新 profile 验证词汇表首批 40 行 + 「显示更多（剩余 42 词）」点击后 80 行；快照 `tests/results/release-0.1.25-20261216-1357/`（all-tests.txt / summary.json / browser-experiment.json / release.json / smoke.json）；回滚目标 `b5f2cda3-8e91-4d3a-a0d3-7ccbbface4c5`（0.1.24，`assets/index-BNEsz_cZ.js`）。
+  - 生产性能复测（`tests/results/perf-2026-12-16/comparison.json`；`fix-1280-seeded.json` / `fix-412-seeded-cpu4.json`，同 T-169 方法）：
+    - 词汇表 1280@1×（1711 词 + 3000 reviews）：settle **883→403ms**、task **455→237ms**、长任务 **106→0ms**、节点 **1375→575**；第二遍 499→387ms / 265→190ms / 长任务 50→0。
+    - 词汇表滚动 412@4×：**26.2→53.3fps**、p95 **54.1→33.4ms**、>50ms 帧 **15→0**、滚动期长任务 **6→0**。
+    - 首启：长任务 **14→3**（最大 457→347 / 343→309ms）；就绪 8–9s 受网络波动主导，总 task 相近。
+    - 其余：`/stats` 1280 持平（249→261ms settle），4× 第二遍 624→508ms/461→381ms（第一遍波动 ±10%）；首页/设置/错题本在波动范围内；温加载 188→227ms、0 长任务；点击 Event Timing 24–72ms 健康。
+  - 遗留（未完成，后续）：4× CPU 下进入词汇表仍约 1.2s task / 3 个长任务（1711 entries 全量读取 + 页面原生渲染；可评估虚拟列表 / 详情延迟加载 / Worker 缓存）；首启 JSON.parse 仍在主线程（Worker 化未做）；其余页面大多 200–300ms task @4× 未逐页深挖。
+
+- [x] **T-171 性能收口：词汇表虚拟滚动 + 词表/首启/池解析 Worker 化（D-212）** — DONE 2026-12-16 · P0 · M
+  - 依据：T-170 遗留项；用户要求「完成未完成的内容，不要自己造轮子，要搜索成熟的解决方案！……不要保留技术债！」；D-212。
+  - 交付物：
+    - [x] `VocabPage.vue` 用 `@tanstack/vue-virtual@3.14.1` 虚拟滚动（官方 dynamic 模式批量 `measureElement` 动态测高、`scrollMargin` 对齐 `.content`、`contain: layout paint style`、内缩焦点环、移除 40 条上限/显示更多）；CSS 同步
+    - [x] `vocab.worker.ts` + `vocab-worker-client.ts`；`library.ts` entries 缓存（WeakMap 按 DB + 包/池版本失效，cards 每次实时读取）；worker 不可用/异常回退主线程
+    - [x] `content.worker.ts` + `content-worker-client.ts`；`prepareFirstRun` 首启池安装整个 Worker 化（进度节流映射 pool/pool-write）；`platform/http.ts fetchBytes` 支持 AbortSignal
+    - [x] `downloadPack` 非 reusePool 路径 Worker 化（池下载/校验/解析/暂存或安装，取消即时 AbortError）
+    - [x] `perf-wiring.test.ts` / `library.test.ts` 更新；`npm run check` 全过
+    - [x] 0.1.26 构建、`check:pwa`、`check:browser`、部署 Pages、`check:prod`、生产冒烟、生产首启/词汇表性能复测与功能验证
+  - 验证（2026-12-16）：
+    - 门禁：`npm run check` **112 文件 / 651 项全过**；`NODE_OPTIONS= npm run build` 入口 `assets/index-CEuM-noJ.js`，worker chunks `content.worker-D0fjeKeJ.js` / `vocab.worker-CK1YjU4W`；`check:pwa` 84 项通过；`check:browser` 五项全绿（pages 160/0、font-lg 160/0、ui 30 页 0 失败 + 不变量通过、layout3 20 页通过、portrait-density 通过；日志 `tests/results/release-0.1.26-20261216-1500/browser-gates.log`）。
+    - 生产：0.1.26 部署 `58c22a3e-38ef-476c-be8b-61f44bd51d8b`，入口 `assets/index-CEuM-noJ.js`；`check:prod` 12/12、生产浏览器冒烟 28/28；回滚目标 0.1.25 `f44b08e9-cfeb-456d-8712-b26f7ec259c2`（入口 `assets/index-1EDy-SaM.js`）；快照 `tests/results/release-0.1.26-20261216-1500/`。
+    - 性能（同种子 1711 词 ket-1500，`tests/results/perf-2026-12-16-0126/`）：412@4× `/words/list` 第二遍 settle **1191→350ms**、task **1163→296ms**、长任务 **2 个 [111,198]→1 个 [148]**、DOM 节点 590→310；1280@1× 第二遍 **387→236ms / 190→63ms**、节点 590→360。首启 412@4× 长任务 **3 个（最大 309ms）→2 个（最大 118ms）**、task 2841→1143ms；1280 首启 **3 个 [89,62,347]→2 个 [81,72]**、task 3152→854ms。
+    - 功能（生产 1711 词，`vocab-functional.json`）：首屏只渲染 12 行；滚到底精确定位第 1711 行且与 spacer 底部 delta=0；索引 850 附近定位（845..868）；筛选、详情 Sheet 开/Esc 关、收藏切换且滚动位置保持（30→30）；大字体行高 66.4px 且滚到底正常；console error 0；profile 确认 worker `onmessage` 生效。
+    - 已知边界（如实记录）：滚动脚本「1.6s 扫完整个 scrollHeight」在 0.1.25 只有 40 行（≈2.9k px），0.1.26 可滚 104,371px（≈200k px/s），速度量级不可直接比较；同距离测量 412@1× 2000/20000/103997px = 61 / 61 / 51.1fps，412@4× 2000px = 30fps、全量扫动 4.2fps；backend 追踪主因为虚拟行增删触发 `.content` 上 `:has()` 选择器整块样式失效 + headless 软件渲染，改写全站 `:has()` 超出本轮范围未做。`downloadPack` 非 reusePool Worker 成功/取消分支未在真实浏览器换池场景验证（ket-1500 为 reusePool；主线程回退分支有测试覆盖）。
+  - 证据：`tests/results/release-0.1.26-20261216-1500/{summary,release,browser-experiment,smoke,vocab-functional}.json`、`all-tests.txt`、`browser-gates.log`；`tests/results/perf-2026-12-16-0126/`。
+
+- [x] **T-172 消除 `.content` 的 `:has()` 结构选择器（D-213，修复虚拟滚动样式失效）** — DONE 2026-12-16 · P0 · M
+  - 依据：D-212 记录的滚动性能边界；用户 2026-12-16「继续完成任务吧」；D-213。
+  - 交付物：
+    - [x] `patterns.css` 13 条 `.content` 相关 `:has()` 换成状态类选择器（`src/ui` 已无 `.content...:has(`）
+    - [x] 相关页面根/侧栏补 `content--col-b-plain`/`content--col-b`/`content--detail`/`content--packs`/`col-a--alpha`（18 个页面文件、19 个 `.content--split` 根 + VocabPage `.col-a`）
+    - [x] `perf-wiring.test.ts` 增加禁止 `.content` `:has()` 回归断言；版本 0.1.27 + changelog 第 27 条
+    - [x] `npm run check`、build、`check:pwa`、`check:browser`、部署 Pages、`check:prod`、生产冒烟、生产性能复测（412@4× 固定 2000px 滚动 + 1711 词功能）
+  - 验收：无 `.content` 相关 `:has()`；五项浏览器门禁全绿；生产 1711 词滚动 412@4× 2000px 明显提升且功能无回归；无 console error。**已满足**。
+  - 证据（2026-12-16）：
+    - 门禁：`npm run check` **112 文件 / 652 项全过**（`tests/results/release-0.1.27-20261216-1608/all-tests.txt`）；`NODE_OPTIONS= npm run build` 入口 `assets/index-AMcoBPy7.js`、样式 `assets/index-CzosvN5Z.css`，precache 84 项且 `check:pwa` 通过；`check:browser` 五项全绿（pages 160/0、font-lg 160/0、ui 30 页 0 失败 + 不变量通过、layout3 20 页通过、portrait-density 通过；日志 `browser-gates.log`）。
+    - 生产：部署 `29419413-5e13-472f-92e1-e05b80a76add`（生产入口 `assets/index-AMcoBPy7.js`，`v0.1.27`）；`check:prod` **12/12**、生产浏览器冒烟 **28/28**；回滚目标 0.1.26 `58c22a3e-38ef-476c-be8b-61f44bd51d8b`（入口 `assets/index-CEuM-noJ.js`）；快照 `tests/results/release-0.1.27-20261216-1608/`。
+    - 性能（生产 1711 词，412×915，同种子/同脚本/同 profile）：清理旧 Service Worker 缓存并确认加载 0.1.27（样式表 `hasContentHas=false`、状态类 21 处）后，412@4× `/words/list` 2000px **45.2fps**、style recalc **135ms**（0.1.26 同环境 30fps / 586ms；运行时删 `:has()` 实验 50.8fps / 201ms）；8000px **19.2fps**（0.1.26 13.5）、20000px **13.8fps**（0.1.26 11）；412@1× 2000/20000/104000px = **60.7 / 57.4 / 50.2fps**，p95 ≤33.4ms、无 ≥50ms 帧。注：首次复测因 profile 的 SW 仍缓存 0.1.26 得到 28.4fps/612ms，已作废并在清理缓存后复测。日志 `vocab-scroll-cpu4.log` / `vocab-scroll-cpu1.log`。
+    - 功能（生产 1711 词，`vocab-functional.json` ok=true）：首屏 12 行；滚到底第 1711 行且与 spacer 底部 delta=0；索引 850 中间定位；筛选匹配；详情 Sheet 开/Esc 关；收藏切换且滚动保持 30→30；大字体行高 66.4px 且滚到底正常；console error 0。
+    - 边界（如实记录）：4× CPU 下 8000/20000px 大跨度扫动仍为 13.8–19.2fps（虚拟行创建/重绘与 headless 软件绘制限制），不承诺 4× 下全量 60fps。
+  - 证据路径：`tests/results/release-0.1.27-20261216-1608/{summary,release,browser-experiment,smoke,vocab-functional}.json`、`all-tests.txt`、`browser-gates.log`、`vocab-scroll-cpu{1,4}.log`。
+
+- [x] **T-173 UI/UX/PWA 评审修复 P0/P1（D-214）** — DONE 2026-12-16 · P0 · M
+  - 依据：2026-12-16 评审 16 项中的 P0/P1（热力对比度、控件描边、金色、manifest 方向、maskable 图标、landmark/跳转、横屏安全区、性能残留核对）；D-214。
+  - 交付物：
+    - [x] 语义令牌 `--color-heat-0..4`、`--color-control-border`、金色深浅档；热力/日历组件改用语义令牌并加非颜色圆点与可读图例
+    - [x] 交互控件描边切到 `--color-control-border`；星标/收藏金色切到 amber-700
+    - [x] `orientation: 'any'`；重做 maskable 192/512（brand-700 全幅底、主体 66% 居中安全区，字节异于普通图标）
+    - [x] `<main id="main" class="app__main">` + `.skip-link`（`@click.prevent` 聚焦 main、不改 hash 路由）；侧栏 `aria-current="page"`；双导航不同 `aria-label`
+    - [x] 横屏 `env(safe-area-inset-left/bottom/right)` 覆盖 rail / content / learn-main / learn-foot
+    - [x] 性能残留项核对（D-212/D-213 已覆盖，不重复改造）
+    - [x] 回归测试 `src/ui/pages/ux-review-fixes.test.ts`；`npm run check` + `NODE_OPTIONS= npm run build` 通过
+    - [x] maskable 生成脚本归档 `content/scripts/build-maskable-icons.py`（D-216，实跑产物与归档图标哈希一致）
+  - 追加证据（2026-12-16 0.1.28 发布候选）：`npm run check` 115 文件 / 670 项；`NODE_OPTIONS= npm run build` 入口 `assets/index-MNwfG28C.js`；`check:browser` 五项全过；headed 本地冒烟 5 视口 0 失败；快照 `tests/results/release-0.1.28-20261216-2018/`（部署因外网不可达未上线，见 T-023 / D-216）。
+  - 验收：P0/P1 十项全部落地；对比度 ≥ 规范阈值；无布局回归；`npm run check` 通过；本地浏览器冒烟通过（不部署）。
+  - 证据（2026-12-16 实测）：
+    - `npm run check`：**113 文件 / 662 项全过**；`NODE_OPTIONS= npm run build` 通过；`dist/manifest.webmanifest` `orientation: any`，`icon-maskable-192/512` SHA 与普通图标不同。
+    - `npm run check:browser` 五项：`check:pages` 160/0、`check:font-lg` 160/0、`check:ui` 30 页 0 失败（新增 `design/ui-exemptions.json` 3 条 `.opt` borderTopColor 豁免，理由 D-214 控件描边 ≥3:1）、`check:layout3` 20 页通过、`check:portrait-density` 通过（修复行高映射导致的 `reading-passage` 462→486px 越界：课文正文保留 `--lh-prose:1.8`）。
+    - Headed Playwright 冒烟（`headless:false`，375/412/768/1024/1280 × home/stats/vocab/packs）：**0 失败、0 console error**；证据 `tests/results/ux-review-2026-12-16.json`（截图临时目录 `%TEMP%\ket2-smoke\`）。验证了唯一 `main#main`、skip link 聚焦可见/回车不改 hash 且焦点落到 main、双端导航 label/aria-current、日历活跃格对比度≥4.5 且带圆点、图例 `role=img`、词汇表虚拟行渲染、所有非首屏图片 lazy/async/尺寸。
+
+- [x] **T-174 UI/UX/PWA 评审修复 P2（D-214）** — DONE 2026-12-16 · P2 · S
+  - 依据：2026-12-16 评审 16 项中的 P2（Inter 移除、color-scheme、行高令牌、间距文档纠偏、统计 hero 去重、日历加载态、图片 lazy/尺寸、规范漂移）。
+  - 交付物：
+    - [x] `--font-sans` 移除 Inter；`color-scheme: light` meta + `:root`
+    - [x] 行高六令牌（含 `--lh-prose:1.8`）落地并清掉 CSS 裸数值（留 `inherit`）
+    - [x] spec 14 修订：§2.3 令牌表、§2.4 字体/行高、§2.5 间距与 page-pad、§2.12 图标/方向/色彩模式、§3.1/§3.7/§3.8/§3.11、§5、§6
+    - [x] `heroMeta` 去掉范围重复 + `.hero__meta { text-wrap: pretty }`
+    - [x] 日历加载 `aria-busy` + 状态文案 + 换月保留旧网格降透明度
+    - [x] 非首屏 `<img>` 补 `loading="lazy" decoding="async"` 与固定尺寸；首页首屏保持 eager
+    - [x] 回归测试与 `npm run check` 通过
+  - 验收：P2 八项全部落地；无未预期的视觉/布局回归；`npm run check` 通过。
+  - 证据（2026-12-16 实测）：同 T-173；`src/ui/pages/ux-review-fixes.test.ts` 覆盖；`check:pages`/`check:font-lg`/`check:layout3`/`check:portrait-density` 全过；headed 冒烟 0 失败。
+
+- [x] **T-175 词库商店纳入三模块内容包 + 讯飞配置识别修复（D-215）** — DONE 2026-12-16 · P0 · M
+  - 依据：2026-12-16 用户反馈「词库商店只有背单词的，没有真题 / 读课文 / 口语」「讯飞服务填写内容无法识别、按钮不可按」；D-215、spec 12 §4.3、spec 15 §6.3.2/§9.1.2/§11.4/§11.6。
+  - 交付物：
+    - [x] 新增 `src/services/content/store-source.ts`：`listStorePacks` 合并词包与真题 / 读课文 / 口语模块包，返回统一 `StorePack`（保留 `listAvailablePacks` 词包语义）
+    - [x] `PacksPage.vue` 新增「专项练习」分组；模块包支持安装 / 更新（各自 `install*PackFromUrl`）、已装打开跳模块首页；描述由服务层给出题数 / 篇数 / 场景数
+    - [x] 新增 `src/ui/composables/ise-config.ts` 的 `parseIseConfig`：支持 `KEY=VALUE` / `KEY: VALUE` / 全角冒号 / 空白分隔 / JSON / 标签与值分行
+    - [x] `XunfeiPage.vue` 接入新解析；增加「识别不了？手动填写」三个密码输入兜底（手动优先），缺失提示且三项齐全后可保存
+    - [x] 新增单测 `store-source.test.ts`（2 项）、`ise-config.test.ts`（6 项）
+  - 验收：`npm run check` 通过；`NODE_OPTIONS= npm run build` 通过；本地浏览器冒烟验证商店出现三模块且可安装 / 打开，讯飞页粘贴可识别并启用保存按钮、手动填写可用。
+  - 证据（2026-12-16 实测）：
+    - `npm run check`：**115 文件 / 670 项全过**（含 `check:layout`、`check:classes`、`check:inline`、`check:css`、`typecheck`）。
+    - `NODE_OPTIONS= npm run build`（v0.1.28）通过：入口 `assets/index-MNwfG28C.js`、样式 `assets/index-DcBgE2d4.css`，precache 88 项。
+    - Headed Playwright（`headless:false`，412×915，预览 `http://localhost:4173`）**17/17 通过、0 console error**：商店「专项练习」组 3 张卡（KET 阅读 Part 1–5 / A2–B1 阅读课文 / KET 口语场景）均显示「安装」；点击口语包安装成功并切换为「打开」，描述变为「51 个场景 · 120 轮」，点击「打开」跳到 `#/speaking`；讯飞页初始保存禁用，粘贴 `APPID：.../APIKey: .../APISecret：...` 与 JSON 均自动识别并启用保存，未知文本出现「没有识别完整」提示且保存禁用，展开「识别不了？手动填写」填入三项后保存启用且只显示脱敏值。证据 `tests/results/t175-store-xunfei-20261216/report.json` 与三张截图。
+    - 发布前门禁（2026-12-16 复跑）：`npm run check:browser` 五项全绿——`check:pages` 5 档 × 32 页 = 160 组合失败 0；`check:font-lg` 160 组合失败 0；`check:ui` 30 页 0 失败 + 页面级不变量通过；`check:layout3` 20 页通过；`check:portrait-density` 通过（3 项已登记豁免）。日志 `browser-gates.log`，明细 `gate-{pages,font-lg,ui}.json`。
+    - 生产发布（2026-12-16，用户「好的，执行吧」授权）：版本 0.1.28，`npm run check:pwa` 通过（precache 88 项），构建入口 `assets/index-BVkd5x6P.js`；部署 Pages `ket2` / `main`，deployment `7ba06746-2d81-4561-b19c-184e50feda93`（https://7ba06746.ket2.pages.dev，生产 https://ket2.pages.dev）；`npm run check:prod` **12/12**（版本显示 v0.1.28，入口与本地一致）；生产浏览器冒烟 **28/28**（`smoke.json`）；线上功能 headed 冒烟 **6/6**、0 console error（`smoke-t175.json`：线上商店「专项练习」三模块包 + 讯飞冒号格式识别 + 手动填写启用保存）。回滚目标 `29419413-5e13-472f-92e1-e05b80a76add`（0.1.27，入口 `assets/index-AMcoBPy7.js`）；快照 `tests/results/release-0.1.28-20261216-2023/`。
+    - 部署网络记录：本机 Clash Verge TUN / 系统代理节点对 Cloudflare TLS 握手失败，临时停用 TUN 与系统代理走直连完成部署与生产核验，结束后已恢复原代理配置与系统代理开关。
+    - 仍未验证：真机 iPhone/iPad/Android、真实讯飞录音评分、双设备长期同步（T-106 / T-104c）。
+
+- [x] **T-176 设计系统体检 + 快改样板：列表页与设置页（D-217）** — DONE 2026-12-16 · P1 · M
+  - 依据：2026-12-16 用户拍板「按设计系统体检 + 快改清单执行，先拿列表页和设置页做样板」；D-217、spec 14 §3.6.6/§3.6.8/§3.9。
+  - 交付物：
+    - [x] 设计系统层：`components.css` 补 `@media (hover: hover)` 交互矩阵、禁用态 cursor、`.list-summary` 列表摘要条、`.card--tint .banner--ok` 区分、`.banner--stack` 多行提示纵向堆叠
+    - [x] 列表页样板 `VocabPage.vue`：顶部摘要条 + 清空筛选、错误态 `role="alert"`、操作错误不顶掉列表（页内/Sheet 内 banner）、过滤与字母 chip `aria-pressed`、虚拟行聚合 `aria-label`、移除底部重复计数
+    - [x] 设置页样板 `MePage.vue`：保存反馈 banner（ok/error + role + 图标 + 定时器防误清）、存储/导入反馈语义角色、预设与导入模式 chip `aria-pressed`、待确认导入避免双主按钮（`.btn--list` / `.btn--danger`）与溢出修复（`.banner--stack`）
+    - [x] spec 14 登记 `.list-summary`、悬停矩阵、设置页反馈与 `.banner--stack`（§3.6.6/§3.6.8/§3.9）
+    - [x] 新增回归测试 `src/ui/pages/design-quickfix.test.ts`（4 项）
+  - 验收：`npm run check` 通过；`npm run check:browser` 五项通过且 `check:ui` 不新增豁免、不改 baseline；headed 本地冒烟验证列表摘要/清空筛选/保存反馈/单主按钮且 0 console error。
+  - 证据（2026-12-16 实测）：
+    - `npm run check`：**116 文件 / 674 项全过**；`check:layout` 4517 paths OK、`check:classes` 375 类名未定义 0、`check:inline` 违规 0、`check:css` 裸 px 字号 0 / 跨层覆盖 0 / 非标准断点 0、`typecheck` 通过。
+    - `npm run check:browser` 五项全过：`check:pages` 160 组合失败 0、`check:font-lg` 160 组合失败 0、`check:ui` 30 页 553 项 0 失败 + 页面级不变量全过 + **未新增豁免**（仍 61 项既有豁免、baseline 未改）、`check:layout3` 20 页通过、`check:portrait-density` 通过（3 项既有豁免）。
+    - headed Playwright 本地冒烟（`headless:false`，412×915 / 768×1024，dev `http://localhost:5173`）两视口全部通过、**0 console error**（证据 `tests/results/design-quickfix-20261216/smoke.json` 与 10 张截图，脚本 `smoke.mjs`）：词汇表初始 `共 82 词` / 0 个清空按钮 → 点「未掌握」后 `筛选后 62 / 共 82 词` + 清空筛选命中区 60×44（412）/64×44（768）、chip `aria-pressed` 切换 → 点清空恢复 `共 82 词`；行长标签 `another，adj. 另一个，未掌握`；页面 0 个可见 `.btn--primary`。我的页初始 1 个可见 `.btn--primary`、tint 卡内无消息 banner；点预设 chip 后出现 `banner banner--ok[role=status]`「已保存」+ 图标，白底 `rgb(255,255,255)` + 薄荷描边（不与 tint 卡底同色），约 1.5s 自动收起；额度填 0 后出现 `banner banner--error[role=alert]` 且输入恢复；坏备份文件出现 alert「文件不是有效的 JSON」；待确认导入合并/替换按钮分别为 `btn--list` / `btn--danger` 且全页仍只有 1 个可见主按钮，提示块 `.banner--stack` 无横向溢出（修复前截图实测被压成窄列并溢出），取消后恢复。
+    - 人工看截图：412/768 词汇表摘要条与列表对齐、412 我的页保存 banner 与待确认导入块排版正常；`tests/results/screenshots/pages-2026-12-16/` 五档截图通过。
+    - 未验证/未做：未升级版本号、未构建发布、未部署；真机项（T-106）与双设备（T-104c）仍待真实设备；其余页面（错题本、背词设置、词库商店等）未顺手改，待按样板另开任务推广。
+
+- [x] **T-177 设计系统快改推广到其余页面（D-218）** — DONE 2026-12-16 · P1 · M
+  - 依据：2026-12-16 用户要求「继续完成其他页面的设计和修改」；D-218、spec 14 §3.9/§6、D-217 样板规则。
+  - 交付物：
+    - [x] 错误态 `role="alert"` 补齐：Wrongbook / Packs / Parts / Pack / Words / Stats / Result / 三模块首页与报告 / 阅读器 / 口语场景与结果 / 学习页与真题、口语会话页
+    - [x] 动态反馈语义：WordSettings 保存/失败 banner、Xunfei message 与状态条、Packs notice 分色、Stats/ExamReport/SpeakingResult 提示、Quiz/Spell 反馈、三模块首页安装与 Sheet 卸载错误；各页 `.banner--warn` 补 `role="status"`；共享组件 `CloudSyncCard` / `PetHouse` / `StatsCalendar` / `ReadingWordCard` 反馈补语义角色
+    - [x] 切换控件 `aria-pressed` 与 `aria-expanded`：Wrongbook/Packs 排序、WordSettings 分段与额度 chip、WordsPage 关卡展开、Xunfei 手动填写展开
+    - [x] 新增回归测试 `src/ui/pages/design-quickfix-pages.test.ts`（6 项）
+    - [x] spec 14 补全站状态语义口径；更新 D-218 验证与 T-177 证据
+  - 验收：`npm run check` 通过；`npm run check:browser` 五项通过且 `check:ui` 不新增豁免、不改 baseline；headed 冒烟覆盖四页关键状态 0 console error 并留截图。
+  - 证据（2026-12-16 实测）：
+    - `npm run check`：**117 文件 / 680 项全过**；`check:layout` 4532 paths OK、`check:classes` 375 类名未定义 0、`check:inline` 违规 0、`check:css` 0 违规、`typecheck` 通过。
+    - `npm run check:browser` 五项全过：`check:pages` 160 组合失败 0、`check:font-lg` 160 组合失败 0、`check:ui` 30 页 553 项 0 失败 + 页面级不变量全过 + 豁免仍 61 项且未改 baseline、`check:layout3` 20 页通过、`check:portrait-density` 通过（3 项既有豁免）。
+    - headed Playwright 本地冒烟（`headless:false`，412×915 / 768×1024，dev `http://localhost:5173`）两视口全部通过、**0 console error**（证据 `tests/results/design-quickfix-pages-20261216/smoke.json` 与 12 张截图，脚本 `smoke.mjs`）：错题本排序 chip `aria-pressed` 切换正常（3 词夹具）；背词设置 15+ 个 `aria-pressed` 控件、作用范围/拼写/字号/额度 chip 状态正确，点「30」出现 `.banner--ok[role=status]` + 图标「已保存」，额度填 0 出现 `.banner--error[role=alert]` + 图标「每日新词额度要填一个正整数。」；词库商店 3 个排序 chip 状态切换正常、首次使用提示无 fixture 时按条件隐藏；讯飞页顶部状态条 `role=status`，粘贴不完整配置出现 `role=status` 提示，展开手动填写 `aria-expanded=true` 且 3 个密码框出现、填完三项保存按钮启用。
+    - 人工看 412/768 截图：错题本、背词设置（默认/保存成功/错误）、词库商店、讯飞服务排版正常，无溢出或遮挡。
+    - 未验证/未做：未升级版本号、未构建发布、未部署；真机项（T-106）与双设备（T-104c）仍待真实设备。
+
+- [x] **T-178 剩余技术债清理（D-219）** — DONE 2026-12-16 · P1 · S
+  - 依据：用户要求「还有啥未完成的和技术债吗？有就完成他们」；D-219、spec 09 §2.3 / AC-T05、T-128 备注。
+  - 交付物：
+    - [x] `public/favicon.svg` 底色/字形对齐品牌令牌 `#0D3B2E` / `#CFE7DB`
+    - [x] 新增 `src/services/system/retention.ts`：365 天过程明细清理，保留 cards/reviews/汇总事件与宠物结算；启动后台执行、每天最多一次、失败静默
+    - [x] `src/ui/composables/useApp.ts` 启动后触发保留清理
+    - [x] 新增 `src/services/system/retention.test.ts`（2 项）；`ux-review-fixes.test.ts` 增加 favicon 断言
+    - [x] spec 09 §2.3/§6/§7 同步；D-219 记录
+  - 验收：`npm run check` 通过；不破坏同步/备份/统计口径；清理测试覆盖明细删除与汇总保留。
+  - 证据（2026-12-16 实测）：`npm run check` **118 文件 / 683 项全过**（`retention.test.ts` 2 项、favicon 断言通过；`check:layout` 4534 paths、`check:classes` 375 类名、`check:inline`/`check:css` 0 违规、`typecheck` 通过）。
 
 - [ ] **T-106 UI 精修与最终审计** — BLOCKED · L9/L10
   - 依据：BLUEPRINT §11；`10-UI与验收.md`
@@ -1059,6 +1282,455 @@
     - [x] 证据 `tests/results/t106-audit-2026-12-09.json`；真机清单 `docs/spec/10` §10。
   - 待执行：`docs/spec/10` §10 真机清单 10.1～10.9，逐项留证。
   - 验收：三档/真机/离线/多标签全通过；最终审计报告。
+
+### 5.1 下一阶段：三模块（P0 收口后按 D-174 顺序执行）
+
+> 拆分依据：`delivery/ai-20261214/下一阶段调研-剩余工作与分工.md` §4.4（2026-12-14 用户批准写入）。
+> 四条线：**A 内容管线**（`content/`、`public/content/`）/ **B 服务与数据层**（`src/core`、`src/services`、`src/platform`、`src/modules`）/ **C 前端**（`src/ui`、`src/shell`）/ **D 门禁与验收**（`scripts/`、`tests/`、`design/`）。
+> 规则：同一模块内 **契约 → 服务 → 页面 → 门禁** 串行；一次只允许一个 `DOING`；没有验收标准不开工。
+> **执行顺序（本轮）**：T-149 → T-163 → T-150 → T-162 → T-151 → T-152 → T-153 → T-154 → T-155 → T-156 → T-157 → **T-165（技术债与未覆盖项清理，用户 2026-12-15 要求）** → T-158 → **T-166（首页「词库」区重设计，用户 2026-12-15 要求）** → T-159 → T-160 → T-161。
+
+- [x] **T-149 P0 前置：决策 + 规格细化 + 原型 + D-098 调研** — DONE 2026-12-14
+  - 依赖：用户拍板（2026-12-14 已给）
+  - 依据：D-174～D-182；`delivery/ai-20261214/下一阶段调研-剩余工作与分工.md`
+  - 交付物：
+    - [x] 决策入 `DECISIONS.md`（D-174～D-182）
+    - [x] 三模块 HTML 原型（26 屏 × 三端，`design/preview/2026-12-14-modules/`）
+    - [x] 用户按屏反馈的两处修正（横屏三列对齐、答题卡题号居中）与四项拍板（hero 出图 / 配图档位 / 六项导航 / 完形行内输入）落到原型与 D-177～D-181
+    - [x] 规格细化：`docs/spec/02` §10、`03` §10、`04` §10（P0 定稿：题型清单、JSON 最终字段、store 名与字段、错题与统计口径、完成与结算口径）
+    - [x] spec 14 登记：§2.6.1 三端骨架表、§2.8 `--ill-question`、§3.11 六项导航与三个 hero 变体、§3.14 新组件、§4.2 三模块页面、§4.3 导航口径
+    - [x] D-098 调研报告：`delivery/ai-20261214/前端交互调研-英语学习App与开源实现.md`（369 行；结论入 D-182）
+  - 验收：规格可施工（每条任务都有验收标准）；`npm run check` 通过；调研结论带真实链接，查不到标「未核实」。**已满足**。
+  - 证据（2026-12-14）：`npm run check` 68 文件 / 289 项全过；原型三端实测 111 画框 0 错误 0 违规（`%TEMP%\ket2-proto-shots2\report.json`）。
+
+- [x] **T-163 生产 CSS 修正与回归** — DONE 2026-12-14
+  - 依赖：T-149
+  - 依据：D-181；`docs/spec/14` §3.14/§6
+  - 交付物：
+    - [x] 横屏三列顶对齐：`src/ui/components.css` 的 34px 顶距限定为 `.content--float.content--split > .col-b, .col-b--detail`（只有压在 hero 上的上浮页才避让）
+    - [x] 横屏三列落位：`src/ui/patterns.css` 按 `.col-a` / `.col-b` / `.col-b--detail` 显式落位；两列页（主区 + 辅助栏）用 `:not(:has(> .col-b))` 保持原样
+    - [x] `patterns.css` 商店规则 `:has(.pack-group)`：实测商店页只有 `col-a` + `col-b--detail`（无真实 `col-b`），不受影响，**无需改**
+    - [x] 状态块在分栏页跨满所有列 → 真题模块首页已落地（T-152：`patterns.css` 的 `.app[data-state] .content--split > .state-view { grid-column: 1 / -1 }`；768 / 1024 实测跨满）；阅读 / 口语页面落地时沿用
+    - [x] `.learn-foot` 多按钮口径 → 真题练习 / 模拟考已落地（T-152：`patterns.css` 的 `.learn-foot:has(> .btn + .btn + .btn) > .btn`；375 大字体档实测三个按钮不截断）
+    - [x] 768 档首页 `.mod-card` 空壳：**已复核**（T-152 首页真题入口用 `.mod-card`，同栅格不套四模块态最小高度；768 三行等高 76px，1024 三列等高，无空壳）
+  - 验收：1024×768 浏览器实测三列顶对齐；`npm run check` 通过。**已满足**。
+  - 证据（2026-12-14）：
+    - 改前（`%TEMP%\ket2-prod-cols-before.json`）：1024×768 首页 `col-a top 268 / col-b top 526 / col-b--detail top 268` —— 侧栏被压进第 1 列、叠在主区下方，右侧辅助栏落在第 2 列，第 3 列留空。
+    - 改后（`%TEMP%\ket2-prod-cols-after.json`，重新 `npm run build` 后实测）：三列 top 均为 268，顶对齐；768×1024 两列 top 均为 268、辅助栏隐藏。
+    - 原型三端复测 111 画框 0 错误 0 违规，结构签名仍为 1 / 2 / 3 列。
+    - **未覆盖**：实测时 4 条路由都渲染首页（全新 profile 无池无包，应用回到首页），因此「无 hero 的 lightbar 内页」只在原型（同一套生产 CSS）验证，未在生产构建上逐页实测。
+
+- [x] **T-150 真题 a：题库 schema 与内容转换** — DONE 2026-12-14
+  - 依赖：T-149
+  - 依据：D-176（题库真源 / 本轮范围 / 图片 / 弯引号）、D-175（内容落各自 store）、`docs/spec/02` §2/§10
+  - 交付物：
+    - [x] `content/scripts/build-quiz-pack.mjs`：`questions.json` → 题库包（part 1–5，214 题）；ASCII 引号规范化；`image` 裸名 → `media` 键；校验 qid 唯一、answer 合法、`setId` 引用完整、完形 `gaps` 与 `[[n]]` 对应
+    - [x] 题目图片转独立资源（74 张），来源与许可写 `content/source/NOTICE-KET-quiz.md`
+    - [x] 差异报告：包内 226 题与 JSON 221 题的差异、缺题干的题、听力 7 题后置清单
+    - [x] 校验脚本 `content/scripts/check-quiz-pack.mjs` 与报告落 `content/reports/`
+  - 验收：214 题全部通过校验；产物结构可被 `services/content` 安装链路读取；`npm run check` 通过。**已满足**（读取顺序已复核；quiz 契约断言归 T-151，见证据）。
+  - 证据（2026-12-14）：
+    - 构建：`node content/scripts/build-quiz-pack.mjs` → 214 题 / 5 Part（p1 192、p2 8、p3 6、p4 7、p5 1）/ 74 图（1,244,370 B）/ `pack.json` 239,246 B / sha `c0481688e0ae…`；重跑 sha 一致。
+    - 校验：`node content/scripts/check-quiz-pack.mjs` → 51 项检查 0 错误、18 条数据告警（q109–q126 `answerText` 为空，判分以 `answer` 下标为准）。反向用例 6 条全部被拦（answer 越界、`setId` 悬空、完形空位缺失、媒体缺文件、弯引号残留、sha 不符），未改动副本通过。
+    - 与源数据一致性：`pack.questions` 与 `questions.json` part 1–5 规范化后逐字节等价（键序一致）；弯引号替换 ’×30、“×19、”×19（34 个字符串）；`questions.json` sha `1599fc83…` 与 `content/source/README.md` 登记一致。
+    - 安装链路读取顺序：manifest → `manifest.path` → rawBytes / sha256 → pack 身份（bankId / version / schemaVersion / title / count）已复核；`assertPack` / `assertPackManifest` 的 quiz 分支尚未实现，归 T-151。
+    - 差异报告 `content/reports/quiz-pack-source-diff-2026.12.14.1.json`：226（包，按题/按空计）− 221（JSON，按对象计）= 5 只来自计数口径，逐题比对（选项 / 答案 / 图片 / 空位 accept / 文本块）0 差异；因缺题干剔除 0 题；听力 7 个对象（l3s1、l3s1q1–q5、l4s1）后置清单已列。
+    - 报告：`content/reports/quiz-pack-build-2026.12.14.1.json`、`content/reports/quiz-pack-check-2026.12.14.1.json`。
+    - `npm run check`：68 文件 / 289 项全过（`check:layout` 3388 路径 OK、`check:version` v0.1.23 OK）。
+    - **落盘位置说明**：产物落 `public/content/quiz/ket-reading-2026/2026.12.14.1/`，未放 `public/content/packs/`——后者被 `src/services/content/pack-files.test.ts` 全量扫描并要求词包契约（`words` 非空 + `poolRef`），quiz 包放进去会让 `npm run check` 失败；T-151 扩展契约后用 `--out=public/content/packs` 重新发布。（2026-12-15 T-151 已按此发布到 `public/content/packs/ket-reading-2026/2026.12.14.1/`，旧目录保留待拍板，见 T-151 证据第 6 条。）
+    - **未改文档的发现**：`docs/spec/02` §10.1 写 part 2/3/4 有「4 个文本块 + 18 题」，实测本轮范围内是 3 个（r2s1 / r3s1 / r4s1）+ 18 题，第 4 个是听力 l3s1（后置）；未擅自改文档，待用户拍板。
+    - **未核实**：74 张图的逐张上游出处未在源数据中记录（`content/source/NOTICE-KET-quiz.md` 已标「未核实」）；68/74 与 `public/content/images/w/` 逐字节相同，6 张（keys、biscuits、climate_change、emergency_exit、rubbish_bin、nuts）只在 V1 包内。
+    - 源数据异常（仅记录，未改源）：V1 包 `l2` 的 `no=2` 与 `r2` 重复，脚本按 `aud_l4s1` 推导为 part 11。
+
+- [x] **T-162 三模块 hero 素材生产** — DONE 2026-12-14
+  - 依赖：T-149
+  - 依据：D-177（按 hero 渲染尺寸出图；工具最小输出限制与流程）
+  - 交付物：
+    - [x] 6 张 hero 整图：`hero-exam-m/t`、`hero-reading-m/t`、`hero-speaking-m/t`（@2x，手机 750×392、平板 1536×520）
+    - [x] 人眼看图确认：无裁切、主体不被上浮内容压住、左侧留给标题文字
+    - [x] CSS 变体 `.hero--exam` / `.hero--reading` / `.hero--speaking` 登记进 spec 14 §3.11（T-149 已登记；本次落地 CSS）
+  - 验收：图片尺寸与 hero 渲染尺寸一致（@2x）；三端截图人眼确认；`check:pages` 无破图。**已满足**（`check:pages` 未覆盖：页面尚未落地，归 T-152；以三端浏览器实测替代）。
+  - 证据（2026-12-14）：
+    - 素材：`assets/generated/hero-{exam,reading,speaking}-{m,t}@2x.webp` 6 张；手机 750×392（10,088 / 8,150 / 7,622 B），平板 1536×520（15,974 / 15,672 / 16,238 B）。按 hero 宽高比生成（2656×1388 / 3302×1118）后 LANCZOS 缩放，不裁切不拉伸（宽高比误差 < 0.02%）。
+    - 构图实测（深色主体像素包围盒）：主体 x ≥ 57%；底边距 hero 底（1x）手机 138 / 134 / 150px（安全线 140），平板 200 / 186 / 210px（安全线 204）。口语麦克风底座在安全线内 10 / 6px。
+    - 三端浏览器实测（生产 CSS + 真实 `.content--float.content--split` 结构，375×667 / 768×1024 / 1024×768）：9/9 加载成功（手机档 750×392，平板与横屏档 1536×520），主体全部在 hero 内，与上浮内容重叠 0px；横屏按 `cover` 竖向居中裁切，主体顶边距 hero 顶 19–28px。
+    - 人眼看图：三端截图逐格确认标题可读、主体完整在右侧、左侧留白。
+    - CSS：`src/ui/components.css` 三个变体（手机档 + `@container app (min-width: 768px)` 平板档，90deg 压暗渐变），`src/ui/patterns.css` 高度 196 / 260px；`npm run check` 68 文件 / 289 项全过（`check:css` 跨层与断点白名单通过）。
+    - NOTICE：`assets/generated/NOTICE-generated-images.md` 新增「三模块 hero」小节（尺寸、构图实测、prompt 摘要、生成轮次）。
+    - **标识（已解决，2026-12-15）**：生成工具在右下角叠加「AI生成」标识，T-162 出图时原样保留并标「待用户拍板」。2026-12-15 用户明确要求去除（D-185）：六张图全部去除——标识框内用调和（拉普拉斯）插值按周围背景重绘、加匹配噪声并羽化，框外只做同质量重编码；尺寸不变（750×392 / 1536×520），体积 10,088 / 8,150 / 7,622 / 15,974 / 15,672 / 16,238 B → 11,270 / 9,116 / 8,558 / 17,906 / 17,672 / 17,992 B。`assets/generated` 全部 @2x 素材逐张扫过右下角，其余未发现标识。其余素材未改动。
+    - 原始生成图未入库（临时目录）；候选 16 张，最终选用第 3 轮。去除标识前的六张 @2x 备份在临时目录（未入库）。
+
+- [x] **T-151 真题 b：包契约扩展 + quiz 服务 / 判分 / 会话 / 错题** — DONE 2026-12-15
+  - 依赖：T-150
+  - 依据：D-175、D-183、`docs/spec/02` §3/§4/§6/§10
+  - 交付物：
+    - [x] `core/pack.ts` 按 `modules` 分派（`quiz` 分支），不再要求 `words` 非空
+    - [x] `core/quiz.ts`：判分（mc3 / 匹配 / 完形 `accept` 规范化）、会话状态机（`draft → submitting → submitted`）、计时（真实活跃时间、暂停停表、按绝对时间恢复）
+    - [x] `services/quiz/*`：会话保存/恢复、答案自动保存、提交锁定、错题聚合（`module=quiz`）、events（opId 幂等）
+    - [x] 「加入背词」跨模块服务（目标词库建/复用 `w:` 卡，不共享 FSRS）
+    - [x] `services/stats.ts` 扩展 `module='quiz'`（口径见证据第 3 条：走 events 适配器，`isScopedReview` 保持只认 words）
+  - 验收：`AC-Q01`～`AC-Q07`（spec 02 §8）单测覆盖；`npm run check` 通过。**已满足**。
+  - 证据（2026-12-15）：
+    1. **门禁**：`npm run check` **72 文件 / 338 项全过**（`check:version` v0.1.23、`check:layout` 3479 路径、`check:classes` 22 文件 291 类、`check:inline` 0 违规、`check:css` 0 债、typecheck、vitest）；`NODE_OPTIONS= npm run build` 通过，`npm run check:pwa` ok（预缓存 53 项，不含 `content/**`）。新增测试 49 项：`core/quiz` 16、`services/content/quiz` 11、`services/quiz/session` 11、`services/learning/add-words` 4、`core/pack` +5、`platform/idb` +1、`services/stats` +1。
+    2. **AC 对应**：
+       - `AC-Q01`：`services/quiz/session.test.ts`「autosaves answers, flags, skips and position, and restores them after exit」——改答案、标记、跳过（清答案并标注）、位置保存，退出后 `getQuizSession` / `loadQuizSession` 原样恢复；「看解析」是页面行为，题目与解析随 `loadQuizSession` 返回。
+       - `AC-Q02`：「mock exam timing」3 项——暂停停表、恢复保留剩余时间、重进按绝对时间算剩余、提交后拒绝改答案/标记/跳过/暂停。
+       - `AC-Q03`：会话与计时落 `quizSessions`，刷新/关闭后从库恢复；断网不影响本地库（无网络写路径）。
+       - `AC-Q04`：「report and wrong book」2 项——成绩含总分/正确率/用时/已答/未答/各 Part 得分/错题快照；`listQuizWrongs` 按 qid 归并次数、最近时间与最新快照。
+       - `AC-Q05`：「pack update (AC-Q05)」+ `services/content/quiz.test.ts`「keeps the previous version questions…」——旧会话读旧版本题并按旧答案判分，新会话用新版本，已交成绩保留 `packVersion`。
+       - `AC-Q06`：「never writes cards or reviews」（整轮会话后 cards/reviews 均为 0）+ `add-words.test.ts` 4 项（只建空卡、已有卡不动 FSRS、opId 幂等、拒绝真题包）。
+       - `AC-Q07`：「submits … locks the answers」——重复提交返回 `duplicate` 且 `submit` 事件仍 1 条；同 opId 重放不重复写。
+    3. **与任务描述的偏离（已记 D-183）**：`isScopedReview` 保持只认 `words`——D-175 第 3 条规定真题不写 reviews，放宽后没有数据可放；`module='quiz'` 的统计改由 `events(quiz/submit)` 适配器提供（完成套数、正确率、各题型得分、薄弱题型），`getStatsDashboard().modules` 的 `exam` 变为 `available: true`。`docs/spec/02` §10.3 的「`quizQuestions` 键 = qid」改为 `packId@version:qid`（qid 只在题库内唯一 + 旧会话继续旧版本）；会话增加 `packVersion` / `updatedAt` / `runningSince` / `skipped`；完形每空 1 点；完形规范化增加弯引号折 ASCII。
+    4. **题库包发布**：按 T-150 证据里的计划用 `node content/scripts/build-quiz-pack.mjs --out=public/content/packs` 发布到 `public/content/packs/ket-reading-2026/2026.12.14.1/`（214 题 / 74 图 / pack sha `c0481688e0ae…`，与 T-150 产物逐字节一致）；`check-quiz-pack.mjs --dir=…` 51 项 0 错误、18 条数据告警；`pack-files.test.ts` 改为按 `modules` 分派并核对包内图片齐全。报告写到临时目录，**未覆盖** T-150 的 `content/reports/quiz-pack-*.json`。
+    5. **词包侧共存**：`getInstalledPack` / `listPacks` / `getPack` / `listAvailablePacks`（本地独有包）/ `ensureStarterPack` / 统计 `resolvePack` 全部按 `modules` 只认词包，真题包进了同一个 `packs` 店也不会让词库商店、首页或统计崩或串（`services/content/quiz.test.ts`「keeps quiz packs out of the word-side catalog」）。
+    6. **未覆盖 / 待拍板**：
+       - `public/content/quiz/`（T-150 落盘）仍在，与 `packs/` 下副本逐字节相同；未删旧目录，也未改 T-150 脚本默认路径、NOTICE 与报告（属 T-150 内容管线资产）——请用户拍板是否清理。
+       - 真题包的卸载 / 更新暂存 / 回滚未做（`update.ts` 仍是词包专用；T-152 页面清单里没有入口）。
+       - 题目配图离线缓存未做（Workbox 不缓存 `content/**`）；页面按 `quizMediaUrl(baseUrl, path)` 取图，`baseUrl` 存在包记录里。
+       - 「可用题库」来源未做：`pack-catalog.json` 只收词包（`build-pack-catalog.mjs` 会把真题包记为 skipped），T-152 模块首页需决定用常量还是新增真题目录。
+       - IndexedDB 1 → 2 升级只在 fake-indexeddb 验证（`platform/idb.test.ts` 新增升级用例）；浏览器/真机未验证。
+       - 统计页 `src/ui/pages/StatsPage.vue` 未改：真题 Tab 已解锁，但内容区仍按 `isWords` 显示「即将开放」占位——归 T-105 统计页适配。
+       - `docs/spec/15` 契约与错误码表未补（归 T-153）；本任务新增的稳定 `message`：`quiz pack not installed: <packId>`、`quiz part not found: <partId>`、`quiz session not found: <id>`、`quiz session is not editable: <status>`、`quiz session cannot move from <a> to <b>`、`quiz question not in session: <qid>`、`quiz question not found: <qid>`、`quiz question is not answerable: <qid>`、`quiz answer does not match question: <qid>`、`quiz session has no questions`、`mock session requires a positive durationMs`、`quiz result not found: <id>`、`pack is not a word pack: <packId>`。
+
+- [x] **T-152 真题 c：练习 / 模拟考 / 成绩报告页面** — DONE 2026-12-15
+  - 依赖：T-151、T-162、T-163
+  - 依据：`docs/spec/02` §3/§4/§7/§10、`docs/spec/14` §3.2/§3.11/§3.12/§3.14/§4.2、`design/preview/2026-12-14-modules/`、D-179～D-181、D-184
+  - 交付物：
+    - [x] 路由与页面：模块首页 `exam` / 套题详情 `examPack` / 练习 `examPractice` 与模拟考 `examMock`（共用 `ExamSessionPage`）/ 成绩报告 `examReport`；答题卡 Sheet、提交确认 Sheet、模块首页状态稿（加载 / 空 / 错误；离线由 App 的 `.offline-bar` 负责）
+    - [x] 六项导航接入（D-179）：底部 `.tabbar--six` 六项、横屏 `.rail` 六项 + 我的；读课文 / 口语为禁用占位；首页「真题」锁定卡改上线入口
+    - [x] 新组件落 `components.css`（`.qcard` / `__lead` / `__text` / `__img` / `__blocks` / `__block` / `__gap`、`.opts--single`、`.opt.is-picked`、`.timer`、`.asheet` / `__no` / `__legend`、`.explain`、`.score-row`、`.tab:disabled` / `.rail__item:disabled`）；布局落 `patterns.css`（底栏三按钮口径、状态块跨列、首页同栅格上线态）；令牌 `--ill-question: 200px` 落 `tokens.css`
+    - [x] 三端 + 大字体档 + 状态稿截图
+  - 验收：`npm run check` + `npm run check:browser` 五档逐页通过；`AC-Q01`～`Q07` 页面侧可验证。**已满足**。
+  - 证据（2026-12-15）：
+    1. **门禁**：`npm run check` **73 文件 / 348 项全过**（`check:version` v0.1.23、`check:layout` 3660 路径、`check:classes` 26 文件 319 类、`check:inline` 0 违规、`check:css` 0 债、typecheck、vitest）；新增测试 10 项（`core/quiz` 3、`services/quiz/session` 3、`services/content/quiz-source` 4）。`npm run build` 通过（预缓存 63 项 / 1652.33 KiB，不含 `content/**`）。`npm run check:browser` 全绿：`check:pages` 85 组合 0 失败 0 运行时错误、`check:font-lg` 85 组合 0 失败、`check:ui` 17 页 0 不符 / 0 不变量失败 / 0 跳过、`check:layout3` 通过、`check:portrait-density` 通过（home maxBand 102px / words 114px）。
+    2. **真题页面实测**（一次性脚本 `%TEMP%\ket2-t152-audit.mjs`，本机 Chromium + dev server）：5 档（375 / 412 / 768 / 1024 / 1280）× 8 页（模块首页 / 套题详情 / 练习三种题型 / 模拟考 / 成绩报告 / 首页）+ 答题卡 Sheet + 提交确认 Sheet + 3 个状态稿 + 大字体 2 档 = **81 组**：横向溢出 0、越界元素 0、console / page error 0、同屏可见 `.btn--primary` > 1 为 0、触控目标 < 44 为 0、大字体正文 19px；答题卡题号 `text-align: center` 实测。截图在 `%TEMP%\ket2-t152-shots\`（不进仓库）。
+    3. **三端结构**（375 / 768 / 1024）：模块首页、套题详情、成绩报告 = 单列 → 两列 → 三列（+ 右侧辅助栏）；练习 / 模拟考 = 单列 → 加本轮侧栏 → 加右侧答题卡；状态稿在 768 / 1024 跨满所有列。1024 无 hero 的套题详情三列顶对齐，有 hero 的模块首页主卡浮在 hero 上、侧栏与辅助栏一起避开（D-181）。
+    4. **页面侧 AC**：
+       - `AC-Q01`：练习作答 → 刷新 → 答案、位置、解析块一致；点「标记」后按钮变「取消标记」；点「跳过这题」后刷新停在第 2 题（实测 `Part 1 · 第 2 / 192 题`）。
+       - `AC-Q02`：模拟考点倒计时暂停 → 2.2s 内读数不变（`14:50` → `14:50`，class `timer is-paused`），再点继续 → 读数递减（`14:48`）；考试中无解析块。
+       - `AC-Q03`：刷新后答案 / 标记 / 位置仍在，计时按绝对时间恢复（服务层测试 + 上述实测）。
+       - `AC-Q04`：成绩报告含总分 / 正确率 / 用时 / 答对 / 未答 / 各题型得分 / 薄弱题型 / 每道错题的你的答案、正确答案、解析、词汇；错题进错题本由 T-151 服务测试覆盖。
+       - `AC-Q06`：成绩报告「加入背词」可点；目标词库没有这些词时明示「当前词库没有这些词」，无目标词库时按钮禁用。
+       - `AC-Q07`：练习经答题卡提交 → 跳成绩报告（`#/exam/report/…`，`0 / 2`）；重复提交幂等由服务层保证。
+       - `AC-Q05`：题包更新继承规则为服务层测试（T-151），页面只按会话版本读题。
+    5. **拍板（已记 D-184）**：可用题库来源用常量 `QUIZ_PACK_SOURCES`（不改 `pack-catalog.json`）；模拟考 20 题 · 15 分钟、按 Part 轮流抽题（实测一套 20 题 = Part 1×5 / Part 2×5 / Part 3×5 / Part 4×4 / Part 5×1）；题目配图不改 Workbox（D-083），加载失败出明确缺件提示并降级，文案不宣称配图离线可用；新增只读 `listQuizResults`；Sheet 内提交用 `.btn--list`；完形到最后一空后主按钮回到「下一题 / 提交」。实施中发现并修复：练习与模拟考共用组件时 vue-router 复用实例、换会话不重载——改为按 `sessionId` 重新加载并先停表。
+    6. **文档同步**：D-184；`docs/spec/14` §3.2（`.opt.is-picked`）、§3.11（六项导航可见范围）、§3.12（同栅格上线态）、§3.14（状态稿实现口径、底栏三按钮选择器、Sheet 内提交按钮）；`docs/spec/12` §3.1/§3.3/§4.1/组件表与 `PRODUCT.md` §2.2 的导航与模块入口口径（原写「真题锁定」「三项 / 五项导航」）。
+    7. **未覆盖 / 待拍板**：
+       - `PRODUCT.md` §1 仍把「真题」列在 MVP-1 非目标里，与 D-174（真题纳入 MVP-1）不一致——属产品范围表述，未擅自改，请用户拍板。
+       - 真题包的卸载 / 更新暂存 / 回滚仍无入口（`update.ts` 是词包专用）；模块首页只提供「安装 / 更新」。
+       - 题目配图离线不可用（见第 5 条）：离线时题目可做、配图出缺件提示。
+       - 真题错题本没有独立页面（不在本任务页面清单）：模块首页「错题」入口直接开「只练错题」，成绩报告也有「只练错题」。
+       - 页面级门禁（`check:pages` / `check-ui` / `check:layout3` / `check:portrait-density` 的 PAGES）未登记真题页面，归 T-153；本任务用一次性脚本实测替代。
+       - 真机（iPad / 手机）未实测。`check:portrait-density` 在连续跑时曾出现 4 页 `blocks=0`（未量到内容）的空过，单独重跑为真实读数——脚本不因缺 `.content` 失败，属既有门禁缺口，未改脚本。
+       - 未提交、未部署。
+
+- [x] **T-153 真题 d：门禁与验收** — DONE 2026-12-15 · P0 · M · L5 · 线 D
+  - 依赖：T-152
+  - 依据：`ENGINEERING.md` §2；`docs/spec/15`；D-186
+  - 交付物：
+    - [x] `scripts/lib/page-audit.mjs` / `check-ui.mjs` / `check-layout3.mjs` / `check-portrait-density.mjs` 的 PAGES 增加真题页面
+    - [x] `design/baseline-412.json` 与 `design/ui-exemptions.json` 登记
+    - [x] `docs/spec/15` 契约与错误码表补充
+    - [x] `AC-Q01`～`AC-Q07` 逐条留证
+  - 验收：`npm run check` + `npm run check:browser` 全绿；`TASKS.md` 证据齐全。**已满足**。
+  - 证据（2026-12-15）：
+    1. **门禁**：`npm run check` **73 文件 / 348 项全过**；`NODE_OPTIONS= npm run build` 通过（预缓存 63 项，含 `Exam{Home,Pack,Session,Report}Page` 四个分包）；`npm run check:browser` 五项全绿：
+       - `check:pages` 5 档 × 24 页 = **120 组合 0 失败**（新增真题 7 页：模块首页 / 套题详情 / 练习三种题型 / 模拟考 / 成绩报告）；
+       - `check:font-lg` 5 档 × 24 页 = **120 组合 0 失败**；
+       - `check:ui` **22 页 / 344 项属性 0 不符**、页面级不变量 0 失败、0 跳过、0 运行时错误（已登记豁免 45 项，其中 4 项是真题 hero 的 D-177 差异）；
+       - `check:layout3` 11 页三端结构两两不同（真题五页：单列 → 两栏 → 三栏 / 答题卡）；
+       - `check:portrait-density` 9 页通过（exam 30px / exam-pack 72px / exam-report 12px，上限 160px；右侧空白带均 30px）。
+    2. **真题夹具**：`scripts/lib/fixture-seed.mjs` 新增 `seedQuiz`（装 `ket-reading-2026@2026.12.14.1` + 五个固定会话 `qs_fixture_quiz_{p1,p2,p5,mock,report}`；固定 opId → 固定会话 id，模拟考注入后停表）。实测重复注入幂等（会话 id 不变、不新建、不报错）。`check:pages` / `check:font-lg` 只在访问真题页前注入，其余 17 页口径不变。
+    3. **基线**：`snapshot-prototype.mjs` 增加三模块原型第二来源，重生成 `design/baseline-412.json`（`git diff` 404 增 1 删：只新增真题 5 屏与 `moduleSource` / 说明字段，既有 17 屏取值未变）。
+    4. **登记后实测发现并修复**：
+       - 状态稿骨架常驻 DOM（`display:none`）被门禁当成「还在加载」→ 门禁改为只数**可见**骨架屏（阈值不变）；
+       - 首启整页刷新时 `check:pages` / `check:font-lg` 会量到空文档或上一页（假通过 / 误报）→ 量测后确认应用已挂载、路由到位，否则重试，仍不满足判失败；
+       - 768 竖屏留白（D-168 判失败）：模块首页主列 264px、套题详情 234 / 336px → 新增 `.detail-inline`，把只在 1024 辅助栏显示的内容内联到竖屏 / 手机；套题详情的练习 / 模拟考规则移入侧列（全端可见），辅助栏改放成绩口径。复测空白带 12 / 30 / 72 / 12px。
+    5. **AC 逐条留证**（页面侧一次性脚本 `%TEMP%\ket2-t153-ac.mjs`，复用仓库夹具；结果 `%TEMP%\ket2-t153-ac.json`，0 console / page error）：
+       - `AC-Q01`：练习作答 → 刷新 → 选项状态与题号一致、解析块在（`Part 1 · 第 1 / 192 题`）；点「标记」后按钮变「取消标记」；点「跳过这题」→ 刷新后停在 `第 2 / 192 题`，侧栏 `192 题 / 3 已答 / 2 跳过 / 2 标记`。服务层：`services/quiz/session.test.ts`「quiz session lifecycle (AC-Q01 / AC-Q03)」4 项。
+       - `AC-Q02`：模拟考 `14:59` → 暂停后 class `timer is-paused`、2.2s 读数不变 → 继续后读数递减；考试中无解析块。服务层：「mock exam timing (AC-Q02)」3 项。
+       - `AC-Q03`：刷新后题号 / 计时 / 侧栏（20 题 / 3 已答 / 17 未答 / 1 标记）仍在，计时按绝对时间恢复（`14:55`）。
+       - `AC-Q04`：成绩报告 `9 / 12`、正确率 75%、用时、四张数值卡（答对 / 正确率 / 用时 / 未答）、五个题型得分行、薄弱题型（Part 4 · 选词填空 0%）、错题卡含你的答案 / 正确答案 / 解析 / 词汇。服务层：「report and wrong book (AC-Q04 / AC-Q06 / AC-Q07)」2 项。
+       - `AC-Q05`：服务层 `session.test.ts`「pack update (AC-Q05)」+ `services/content/quiz.test.ts`「keeps the previous version questions when a newer version is installed」；页面只按会话版本读题。
+       - `AC-Q06`：「加入背词」可点，点击后显示「当前词库没有这些词」；服务层 `services/learning/add-words.test.ts`「add words to pack (AC-Q06)」。
+       - `AC-Q07`：练习经答题卡提交 → `#/exam/report/…`（`0 / 2`）；同一 opId 重复提交返回 `duplicate: true`；已提交会话再进练习页被重定向到成绩报告。
+    6. **文档同步**：D-186；`docs/spec/14` §2.6.1（模块首页行更新 + 新增套题详情行）与 §3.14（`.detail-inline`）；`docs/spec/15` §6.5（真题题库）、§10（17 条错误码）、§11.6（四行速查）、§12.1（4 个内部函数）、§13（会话 / 成绩 / 错题 / 加入背词 / 调用顺序）。
+    7. **未覆盖 / 待拍板**：
+       - 真题练习 / 模拟考走学习壳（无 `.content`），不在 `check:portrait-density` 范围（与既有 learn 页一致）；该门禁在页面缺 `.content` 时仍会空过，属既有缺口，未改判定。
+       - 4 条真题 hero 豁免只核对了属性值，未单独做视觉对比（375 / 1024 真实渲染已在 T-162 核对）。
+       - `PRODUCT.md` §1 仍把「真题」列在 MVP-1 非目标里（与 D-174 不一致），未擅自改，请用户拍板。
+       - 真机（iPad / 手机）未实测；未提交、未部署。
+
+- [x] **T-154 阅读 a：课文 schema 与内容管线** — DONE 2026-12-15 · P1 · M · L6 · 线 A
+  - 依赖：T-149
+  - 依据：D-176（标题人工维护 / 逐句音频对齐 / 弯引号）、D-187（音频路径 / keyWords 形状 / 包头字段 / 确认入口）、`docs/spec/04` §2/§10
+  - 交付物：
+    - [x] 人工标题清单（348 篇）与 `content/scripts/build-reading-pack.mjs`
+    - [x] 逐句音频对齐报告（句数 ≠ 音频数的篇降级纯文本）
+    - [x] 重点词标记（`keyWords`）来源与生成规则
+    - [x] 校验脚本与报告落 `content/reports/`
+  - 验收：348 篇全部通过校验；降级清单与对齐报告可查；`npm run check` 通过。**已满足**（校验 0 错误；包未发布，见证据第 2 条）。
+  - 证据（2026-12-15）：
+    1. **标题草案**：`node content/scripts/draft-passage-titles.mjs` → `content/source/data/passages-titles.json` 348 条，全部 `review: "pending"`（14 条来自源标题去切段后缀，334 条纯编号标题用首句前 6 词）；脚本只补缺失条目，不覆盖已有（已确认的标题是人工维护结果）。
+    2. **构建与校验**：`node content/scripts/build-reading-pack.mjs` → 348 篇 / 1739 句**全部通过包内规则校验**（0 错误、0 告警）；因 0 条 `confirmed` 标题，**未发布任何包**（退出码 1，`public/content/reading` 与音频副本均未落盘）；报告 `content/reports/reading-pack-build-2026.12.15.1.json`（`published: false`、`publishReason: "no confirmed titles"`）。
+    3. **音频对齐**：312 篇逐句音频齐（1,545 个 mp3 / 52,260,192 B），**36 篇句数 ≠ 音频数降级纯文本**（清单与原因在 `content/reports/reading-audio-alignment-2026.12.15.1.json` 的 `downgraded`）；音频源另有 108 个目录没有对应课文，本轮不入包。348 篇音频目录全部存在、文件名 `0.mp3…` 连续、0 个空文件。
+    4. **重点词候选**：19,790 条（每篇 min 19 / 中位 60 / max 79），全部 `review: "pending"`；歧义词头 13 个不生成候选（命中 100 次）；人工确认入口 `content/source/data/passages-keywords.json`（初始 `{}`）。规则见 D-187 第 4 条。
+    5. **校验脚本与完整链路**：`content/scripts/check-reading-pack.mjs`；用临时副本验证（`%TEMP%\ket2-t154-verify.mjs`，不进仓库）：临时标题副本确认 3 篇 → 构建发布 3 篇 / 18 句 / 12 个音频 → 校验 22 项 0 错误；重跑 `pack.json` 逐字节一致（sha `2400f389ab49…`）；**8 条反向用例全部被拦**（sha 不符、sid 不符、音频路径错、keyWord eid 非法、`en` 弯引号、`none` 篇带音频、manifest 带 `poolRef`、音频文件缺失）。临时产物全在 `%TEMP%`。
+    6. **引号**：源 `en` 与标题无弯引号（0 处替换）；`zh` 有 100 句含中文引号，按 D-187 第 6 条原样保留。
+    7. **门禁**：`npm run check` **73 文件 / 348 项全过**（`check:layout` 3737 路径、`check:classes` 26 文件 320 类、typecheck、vitest）。本任务未改 `src/`、测试与依赖。
+    8. **未覆盖 / 待拍板**：
+       - 标题与发布：见第 9 条（2026-12-15 用户要求确认标题后已全部确认并发布）。
+       - 重点词候选量偏大且以功能词为主（出现句数：the 826 / and 588 / to 577 / a 449 / in 415 …），未加任何过滤（按 §10.4「词池命中且出现在本句」原样生成）；是否加功能词过滤或限定词表需拍板。
+       - 构建依赖本地音频源 `content/source/audio/passage`（D-068 本地保留）：缺它无法判定逐句对齐，脚本直接失败而不是把全部篇降级。
+       - 未改 `docs/spec/04`（口径记在 D-187）；未提交、未部署。
+    9. **标题确认与发布（2026-12-15，用户要求「帮我确认课文包标题」）**：
+       - 逐篇复核首句（必要时看第二句）后定稿：`content/source/data/passages-titles.json` 348 条全部 `review: "confirmed"`——14 条官方样题沿用源标题（去切段后缀），334 条编号标题逐篇改写（草案是「首句前 6 词」，多数截在半句，如 `New books this month The Long` → `New books this month`、`BURGLARS LOVE THE AFTERNOON Most house` → `Burglars love the afternoon`）。校验：无空标题、无切段后缀、无编号标题、无 `No Title` 占位、无弯引号、字段只有 `title` / `review`。
+       - 发布：`node content/scripts/build-reading-pack.mjs --out=public/content/packs` → `public/content/packs/ket-passages-2026/2026.12.15.1/`（348 篇 / 1739 句，`pack.json` 1,500,503 B，sha `a010dbf206197458bd30aab79466b846777e4344322292b7b9534e7267b310a8`）；逐句音频复制到 `public/content/audio/passage/<passageId>/<i>.mp3`（312 目录 / 1,545 文件，本地保留、已 gitignore）。
+       - 校验：`node content/scripts/check-reading-pack.mjs --dir=…` → 22 项 0 错误 0 告警；`pack-files.test.ts` 的课文分支随 `npm run check` 复核包与清单（83 文件 / 425 项全过）。
+       - **后续改标题必须发新版本**（内容版本发布后不可变）：改 `passages-titles.json` 后用 `--version=2026.12.15.2` 重新构建。
+
+- [x] **T-155 阅读 b：包契约 + reading 服务 / 进度 / 查词 / 加入背词** — DONE 2026-12-15 · P1 · L · L6 · 线 B
+  - 依赖：T-154、T-151（包契约）
+  - 依据：D-175、D-187、D-189、D-190；`docs/spec/04` §3/§4/§5/§6/§10
+  - 交付物：
+    - [x] `core/pack.ts` 的 `reading` 分支
+    - [x] `services/reading/*`：进度保存/恢复、逐句播放状态、查词（词池优先、无结果不白屏）、收藏、加入背词（同 eid 不重复建卡）
+    - [x] events（`module=passage`，opId 幂等）与统计适配
+  - 验收：`AC-R01`～`AC-R07`（spec 04 §8）单测覆盖；`npm run check` 通过。**已满足**。
+  - 证据（2026-12-15）：
+    1. **包契约**：`src/core/pack.ts` 新增 `ReadingPack` / `ReadingPackManifest` / `hasReadingModule` / `assertReadingPack` / `assertReadingPackManifest` / `assertReadingPackMatchesManifest`，`assertPack` / `assertPackManifest` / `assertPackMatchesManifest` 按 `modules` 分派；课文契约在 `src/core/reading.ts`（`assertReadingPassage`、`confirmedKeyWords`、`readingProgressKey`）。测试：`core/pack.test.ts` +4 项、`core/reading.test.ts` 8 项。
+    2. **表**：`platform/idb.ts` 升 v3，新增 `readingPassages`（键 `passageId`，索 `packId`）与 `readingProgress`（键 `packId:passageId`，索 `packId`）；`idb.test.ts` 新增 v2 → v3 升级用例（既有记录不动）。
+    3. **安装**：`services/content/reading.ts`——manifest → 字节 → rawBytes / sha256 → 契约 → `packs` + `readingPassages` 同事务；新版本覆盖同 `passageId` 并删掉下架的篇、进度保留；拒绝被别的课文包占用的 `passageId` 与被别的模块占用的 `packId`；`readingAudioUrl` 按音频根拼地址。测试 10 项（含整包回滚、URL 安装的 sha / rawBytes 校验、词库商店不串）。
+    4. **服务**：`services/reading/progress.ts`（开始 / 位置 / 完成 / 播放失败 / 跟读 / 查词事件，opId 幂等）、`lookup.ts`（词池优先、歧义不猜、只读）、`words.ts`（收藏 / 加入背词，按目标词库身份）、`audio.ts`（逐句音频：缓存 / 离线 / 404 / HTML 兜底）。测试 25 项。
+    5. **统计**：`services/stats.ts` 注册 `reading` 适配器（读完篇数按 `complete` 事件、跟读评分取 `read-aloud` 均值；不写 reviews）；`stats.test.ts` 更新「阅读已上线、口语仍预告」并 +1 项。
+    6. **AC 对应**：
+       - `AC-R01` / `AC-R06`：`progress.test.ts`「starts, saves the sentence position and restores it」——开始、存句位、越界夹到末句、重进不丢位置；`audio.test.ts` 离线已缓存可播、未缓存报 `offline`。
+       - `AC-R02` / `AC-R07`：「completes a passage once and never writes cards or reviews」——完成写 1 条 complete、cards / reviews 为 0；重读返回 `alreadyCompleted` 且不写第二条；同 opId 重放幂等。
+       - `AC-R03`：`lookup.test.ts`——词头 / 别名 / 大小写变体命中；屈折词形唯一候选才采用；`using`（use / us）歧义按暂无释义；未知词与纯标点返回 `missing` 不抛错；查词零写入。
+       - `AC-R04`：`words.test.ts`——目标词库建空卡（无 FSRS 字段）、同 eid 换 opId 再加不重复建卡、两个词库各自独立、目标词库未覆盖的词明确报错。
+       - `AC-R05`：「records read-aloud summaries without touching FSRS」——只写事件 + 进度摘要（次数 + 最近评分），cards / reviews 为 0；未评到分保留上次评分；原始录音不进库。
+    7. **查词实测**（一次性脚本 `%TEMP%\ket2-t155-measure.mjs`，用生产 `core/lemma.ts`）：348 篇 / 25,846 个词——精确命中 22,417（86.7%），唯一词形候选 2,163（+8.4%），**覆盖率 95.1%**；歧义 77 处（30 种：using / ones / lives / writes …）按暂无释义；其余 4.6% 为缩写、数字、专有名词与不规则变化。D-098 调研结论（wink-lemmatizer 依赖 12.5MB 词库、lemmatizer 停更、compromise 过重）与链接记在 D-189 第 3 条。
+    8. **门禁**：`npm run check` **83 文件 / 425 项全过**（`check:layout` 3759 路径、`check:classes` 26 文件 320 类、typecheck、vitest；含已发布课文包的 `pack-files` 复核）。本任务新增 7 个测试文件 / 54 项，结算口径另 +2 项；其余为工作区里并行新增的非本任务测试（见第 10 条）。`pack-files.test.ts` 的超时由 60s 调到 180s：整套并行时实测 61–63s 超时、单独跑 29–37s，测试本身的工作量未变。
+    9. **结算口径（2026-12-15，用户要求拍板）**：**D-190——首次读完一篇 = 2 星 +6 能量**（统一数值表中档，与背词 60–79% 同档），重读已完成的篇不结算，跟读评分不影响星级，不按阅读时长估算，宠物关闭时仍展示不写 pet。实现：`core/reward` 增加 `passage` 种类与 `rewardForPassage()`；`services/pet/settle` 的 `settleSession` 接受 `kind: 'passage'`、`accuracy` 可缺省（事件记 `null`）；`docs/spec/09` §3.1/§3.3 同步。测试：`reward.test.ts` + `settle.test.ts` 共 +2 项（固定 2 星 +6、连签、opId 幂等、未完成不结算、不写 cards / reviews）。页面调用口径：`completeReading` 返回 `alreadyCompleted === false` 时结算，结算 opId = 完成 opId + `_settle`。
+    10. **未覆盖 / 待拍板**：
+       - 课文包已发布（T-154 证据第 9 条），但安装链路仍只用内存包验证，没有「从 `public/content/packs` 安装已发布课文包」的集成测试——归 T-156 / T-157 的夹具。
+       - 句子级跟读评测未接：`platform/ise.ts` 只有 `evaluateWord`（`category: read_word`）；`recordReadAloud` 接受页面传入的评分，讯飞句子模式待 T-156 / T-159 核实。
+       - 统计的「重点词复习」没有事件事实，留给 T-105；阅读进度未纳入同步 / 备份白名单（T-104）。
+       - **工作区并行改动（非本任务，未触碰）**：本次会话期间出现 `src/core/pool-manifest.test.ts`、`src/services/learning/drill.ts`、`src/ui/composables/useLearningSession.test.ts`、`src/ui/pages/medium-wiring.test.ts`、`src/ui/pages/quota-ui-wiring.test.ts`，`src/core/pack.ts` 的 `assertPoolManifest` 也被并行加了 `gzipBytes` 校验（一度 typecheck 报错，随后恢复）。并行任务另建了 D-188（MVP-1 审计修复 T-164），本任务的决策因此改号为 **D-189**。`npm run check` 的文件 / 项数含这些文件的测试。
+       - 未提交、未部署。
+
+- [x] **T-156 阅读 c：阅读器与完成反馈页面** — DONE 2026-12-15 · P1 · L · L6 · 线 C
+  - 依赖：T-155、T-162、T-163
+  - 依据：`docs/spec/04` §3/§4、`docs/spec/14` §3；页面层口径 **D-191**
+  - 交付物：
+    - [x] 模块首页 / 阅读器（译文开关、逐句高亮、播放条）/ 查词 Sheet / 音频缺失 / 查词无结果 / 完成反馈 / 状态稿
+    - [x] 新组件落 `components.css`（`.passage` / `.sent` / `.sent__zh` / `.kw` / `.reader-bar`，另加 `.sent__w` 并登记 spec 14 §3.14）
+    - [x] 三端 + 大字体档截图
+  - 验收：`npm run check` + `npm run check:browser` 五档逐页通过；`AC-R01`～`R07` 页面侧可验证。**已满足**（见证据 4、5、6）。
+  - 证据（2026-12-15）：
+    1. **D-098 调研（先调研后编码，真实链接）**：
+       - 同类 App：[Readlang](https://forum.readlang.com/t/guide-to-the-options-in-the-reader-page-aa-tab/1294)（点词即显译文、Sentence Breaks 逐句换行、Read-Aloud 同步高亮）、[扇贝阅读](https://apps.apple.com/dk/app/id598541783)（生词即点即查、重点词系统高亮、中英对照）、[每日英语听力](https://apps.apple.com/be/app/id570118289)（划词搜索、语音高亮跟随）、[剑桥 Read & Improve 教学手册](https://www.cambridgeenglish.org/Images/673784-teaching-tips-for-computer-based-cambridge-english-qualifications.pdf)（点词查释义）。共同点＝查词就地弹出 / 底部释义、译文做成开关 + 中英对照，与本轮「手机与竖屏底部 Sheet、横屏右侧常驻卡、译文开关」一致。
+       - 开源实现：LinguaCafe（GPL-3.0，自托管阅读器，[发布目录](https://winterflow.io/catalog/linguacafe/releases/) 记 1,493 stars）、Lector（AGPL-3.0，[对比页](https://lector.dev/vs/linguacafe/)）——copyleft，只参考交互不取代码；Floating UI（MIT，查词弹层定位）——本轮用既有 `.sheet` + `.col-b--detail`，不需要浮动定位，**未引入**；[unicode-segmenter](https://www.npmjs.com/package/unicode-segmenter)（MIT）——**未引入**（高亮须与内容管线候选生成同口径，D-191 第 3 条）；10ten / Yomitan（AGPL-3.0）——只参考点词弹层交互。
+       - 官方协议：讯飞《[语音评测试题格式及结果说明](https://www.xfyun.cn/doc/voiceservice/ise/ise_protocol.html)》· 英文句子评测＝`read_sentence`、首行 `[content]`、每句 ≤100 词 / ≤1024 字节 / 单词 ≤31 字节（本轮抓取原文核对）。
+       - 推荐级别：查词卡 / 译文 / 播放条 / 完成反馈＝**C 参考实现自研**（沿用既有组件与已签核原型）；句子级评测＝**B 提取适配**（在既有 `platform/ise.ts` 上按官方协议扩展，不引依赖）；分词＝**项目现状优先**（复用内容管线口径）。
+    2. **实现**：
+       - 页面：`src/ui/pages/ReadingHomePage.vue`（模块首页）、`src/ui/pages/ReadingReaderPage.vue`（阅读器 + 完成反馈页内视图）、`src/ui/components/ReadingWordCard.vue`（查词卡，Sheet 与横屏常驻卡共用）。
+       - 纯函数：`core/reading.tokenizeSentence`（点词切词 + 已确认重点词高亮，与内容管线 `matchKey` 同口径）。
+       - 服务：`services/reading/progress.listReadingProgress`（只读）、`services/content/reading-source.ts`（可安装课文包来源 `ket-passages-2026@2026.12.15.1`）。
+       - 平台：`platform/ise.evaluateSentence`（`read_sentence` + `[content]`，超限返回 `invalid-text` 不送评）。
+       - 路由与导航：`/reading`、`/reading/passage/:packId/:passageId`；读课文 tab / 横屏 rail / 首页入口解锁，口语保持锁定。
+       - 样式：`components.css` 阅读组件 + `patterns.css` 播放条响应式；`.sent__w` 登记进 `docs/spec/14` §3.14。
+    3. **决策**：D-191（路由与解锁、译文开关默认关不持久化、点词与高亮口径、无结果收藏禁用、句子级跟读、课文包来源、组件登记、完成触发）。
+    4. **测试**：`npm run check` **85 文件 / 444 项全过**（含 `check:version` / `check:layout` / `check:classes` / `check:inline` / `check:css` / typecheck / vitest）。本任务新增：core 切词 6 项、`listReadingProgress` 1 项、`reading-source` 4 项、`evaluateSentence` 2 项、页面接线 6 项。`stats-page.test.ts` 里「路由不含 `name: 'reading'`」的断言按 T-156 上线事实更新为「含 reading、不含 speaking」（不是放宽：口语仍锁定）。
+    5. **门禁**：`npm run check:browser` 五项全绿（dev server 5173）：`check:pages` 5 档 × 24 页＝120 组合 0 失败、`check:font-lg` 120 组合 0 失败、`check:ui` 22 页 350 项属性全 OK + 页面级不变量全过、`check:layout3` 通过、`check:portrait-density` 通过。
+    6. **新页面截图与量测**（阅读页未登记进门禁清单，归 T-157）：临时脚本（不入库）装已发布课文包后逐档量测，**40 组合 0 失败**；`tests/results/reading-2026-12-15.json`、`tests/results/screenshots/reading-2026-12-15/<档>/`。实测：正文 6 句 / 76 个可点词；译文开关后 6 条译文；375/412/768 点词弹 Sheet、1024/1280 走右侧常驻卡；无音频篇显示提示且播放键禁用；完成反馈显示 2 星 + 能量 +6。首轮发现并修复两处：完成反馈未滚回顶部（375/412 量到「首块被吸顶栏裁切」）、换篇后译文开关未复位。
+    7. **AC 页面侧对应**：`AC-R01` 正文 / 译文 / 逐句播放 / 高亮 / 查词（截图与量测）；`AC-R02` 读完点完成即完成、跟读可选（完成反馈页）；`AC-R03` 点词查释义 / 音标 / 发音，无结果不白屏（Sheet「暂无释义」态）；`AC-R04` 收藏 / 加入背词走 `setPassageWordFavorite` / `addPassageWordsToPack`（服务层测试 + 页面反馈文案）；`AC-R05` 跟读走 `evaluateSentence` → `recordReadAloud`，离开页面 `recording.cancel()`；`AC-R06` 位置保存 / 恢复（`startReading` + `saveReadingPosition`）；`AC-R07` 完成与加入背词 opId 幂等（服务层测试）。
+    8. **未覆盖 / 未验证（如实记录）**：
+       - 真实讯飞**句子**评测未跑（本轮无密钥环境）；链路按官方文档实现，请求形状有单测。
+       - 跟读录音与逐句音频**真实播放**未在无头浏览器验证（无麦克风；音频文件本地保留、已 gitignore）。
+       - 已发布课文包的重点词候选 **19,790 条全部 pending**（确认 0 条），所以真实数据上 `.kw` 高亮与「重点词」列表为空——由 core 单测覆盖高亮规则、页面展示空态；重点词确认入口仍是 `content/source/data/passages-keywords.json`。
+       - 阅读页未登记进 `page-audit` / `check-ui` / `check-layout3` / `check-portrait-density` 页面清单与 baseline、豁免——归 T-157。
+       - 未提交、未部署。
+
+- [x] **T-157 阅读 d：门禁与验收** — DONE 2026-12-15 · P1 · M · L6 · 线 D
+  - 依赖：T-156
+  - 依据：`ENGINEERING.md` §2；`docs/spec/14` §2.6.1；`docs/spec/15` §14；D-192
+  - 交付物：
+    - [x] `scripts/lib/page-audit.mjs` / `check-ui.mjs` / `check-layout3.mjs` / `check-portrait-density.mjs` 的 PAGES 增加阅读页面
+    - [x] `design/baseline-412.json` 与 `design/ui-exemptions.json` 登记
+    - [x] `docs/spec/15` 契约与错误码表补充
+    - [x] `AC-R01`～`AC-R07` 逐条留证
+  - 验收：`npm run check` + `npm run check:browser` 全绿；`TASKS.md` 证据齐全。**已满足**。
+  - 证据（2026-12-15）：
+    1. **门禁**：`npm run check` **85 文件 / 444 项全过**（`check:version` v0.1.23、`check:layout` 3840 路径、`check:classes` 29 文件 332 类、`check:inline` 0 违规、`check:css` 0 债、typecheck、vitest）。`npm run check:browser` 五项全绿：
+       - `check:pages` 5 档 × 27 页 = **135 组合 0 失败**（新增阅读 3 页：模块首页 / 有音频阅读器 / 音频缺失阅读器）；
+       - `check:font-lg` 5 档 × 27 页 = **135 组合 0 失败**；
+       - `check:ui` **25 页 / 403 项属性 0 不符**、页面级不变量 0 失败、0 跳过、0 运行时错误（已登记豁免 49 项，其中阅读 hero 4 项按 D-177）；
+       - `check:layout3` **13 页**三端结构两两不同（阅读 2 页：模块首页与阅读器都是 单列 → 两栏 → 三栏 + 右侧查词卡）；
+       - `check:portrait-density` **10 页**通过（`reading` maxBand 222px / 右侧 30px，页面可滚动，按 D-168 修订二不适用 160px 阈值）。
+    2. **阅读夹具**：`scripts/lib/fixture-seed.mjs` 新增 `seedReading`（装 `ket-passages-2026@2026.12.15.1` + 三篇固定进度：`cefr-a2-1-s2` 读到第 3 句、`cefr-a2-1-s1` 刚打开、`cefr-a2-1-s3` 今天已读完；开始 / 完成用固定 opId，句位每次写回同一值）。实测重复注入幂等（会话数不增、进度不变）。`check:pages` / `check:font-lg` 只在访问 `fixture: 'reading'` 的页面前注入，其余页口径不变。
+    3. **基线**：`snapshot-prototype.mjs` 的第二来源增加阅读三屏（`reading-home` / `reader[plain]` / `reader[noaudio]`），重生成 `design/baseline-412.json`；与旧文件逐屏比对：**新增 3 屏，既有 22 屏取值 0 变化**，`probes` / `device` / `missing`（空）/ `runtimeErrors`（0）一致。
+    4. **登记后实测发现**：
+       - 阅读器页的 `btnPrimary` 探针取到隐藏的 error 状态稿「重试」按钮（DOM 里首个 `.btn--primary`），于是播放条主按钮未参与原型比对（记入 `notCompared`，不计失败）；该按钮的高度与主色仍由 `check:pages` 的 `primaryH ≥ 44` / `primaryBg = 主色令牌` 校验。
+       - `reading.chip` 取到不同变体（原型 `chip--mint` / 生产 `chip--amber`）跳过——状态色按 D-191 口径，不是缺陷。
+       - 阅读器 768 竖屏密度超阈值（`col-a` 空洞 468px、`col-b` 162px、页面不滚动）→ 按 **D-192** 列为 `check:portrait-density` 的例外，只登记模块首页。
+    5. **AC 逐条留证**（一次性脚本 `%TEMP%\ket2-t157-ac.mjs`，复用仓库夹具；结果 `tests/results/reading-ac-2026-12-15.json`、截图 `tests/results/screenshots/reading-ac-2026-12-15/`；console 错误只有 2 条离线 `ERR_INTERNET_DISCONNECTED`，属预期）：
+       - `AC-R01`：6 句课文渲染、当前句高亮（第 3 句、已读 2 句）；译文开关 0 → 6 → 0 句；点播放后状态「第 3 / 6 句 · 播放中」，12s 后自动播到「第 5 / 6 句 · 播放中」（**逐句音频真实播放**、无 `play-fail` 事件）；点词弹出查词 Sheet（`hard` / `hɑ:d` / 释义 / 例句 / 词池来源），同屏可见 primary 仍为 1。`.kw` 重点词高亮 0 处——已发布包的重点词候选全部 pending（见第 7 条）。
+       - `AC-R02`：点「读完了，完成这一篇」→ 完成反馈「这篇读完了」+ 2 星 + 「能量 +6」「能量 6 / 100 · 连续 1 天」+ 跟读（可选）卡；完成前后 `cards` 24 / `reviews` 20 **不变**（不写 FSRS）；重进同一篇再点完成 → 0 星、「这篇之前已经读完，重读不重复结算。」，`passage/complete` 事件数不变（2）。
+       - `AC-R03`：点「听发音」正常播放（`public/content/audio/w/hard.mp3` 存在，无提示）；点查不到的词（`Sombat`）→ Sheet 显示「暂无释义」+「自建词库还没开放」，正文仍在、不白屏；查词前后 `cards` / `reviews` 不变（查词不写学习数据）。
+       - `AC-R04`：对当前词库覆盖且无卡的词（`tables` → `e_een7exxp`）点「加入背词」→「已加入 1 个词」（cards 23 → 24）；再点一次 →「1 个词已经在背词里」（cards 仍 24，**同 eid 不重复建卡**）；点「收藏」→「已收藏到当前词库。」且按钮变「取消收藏」；卡片 `w:ket-core-parts:e_een7exxp` 无 FSRS `state`、`reviews` 不变。跨词库独立与「目标词库没覆盖」由 `services/reading/words.test.ts` 覆盖。
+       - `AC-R05`：点跟读 → 无头环境无麦克风 →「这台设备暂时无法录音，本次未评分。」+「未评分」chip；`cards` / `reviews` 不变，`passage/read-aloud` 事件 0 条；库内 15 个对象仓库没有音频表、事件 payload 无 pcm（录音不落库）。**真实评分未验证**（无麦克风、无讯飞密钥）。
+       - `AC-R06`：无音频篇显示降级提示且播放键禁用；点「下一句」→ 刷新 → 仍停在「第 2 / 6 句」（进度保存 / 恢复）；`setOffline(true)` 后课文照常渲染（6 句、离线条「已下载的内容可以继续学」），已缓存句子可离线播放，未缓存句子出提示并记 1 条 `passage/play-fail`。
+       - `AC-R07`：页面内同 opId 重复调用 `completeReading` → 第二次 `duplicate: true / alreadyCompleted: true`；`addPassageWordsToPack` → 第二次 `duplicate: true`；服务层另见 `services/reading/words.test.ts`「is idempotent per opId」。
+    6. **文档同步**：D-192；`docs/spec/14` §2.6.1（密度门禁例外）；`docs/spec/15` §10（新增 11 条阅读错误码）、§11.6（阅读 2 行）、§12.1（`installReadingPackData` / `readingPackMetaOf`）、§14（课文包 / 进度与事件 / 逐句音频 / 查词与加入背词 / 典型调用顺序）。
+    7. **未覆盖 / 待拍板**：
+       - 完成反馈未登记进页面门禁（页内视图、无独立路由，与真题答题卡 / 提交确认 Sheet 同口径）；一次性脚本补量：412 / 1024 横向溢出 0、可见 primary 1、最小触控 44、1024 辅助栏可见。
+       - 阅读器不纳入 `check:portrait-density`（D-192）：768 留白由课文长度决定；因此「课文变短 / 变长后 768 是否过空」不在门禁内，靠五档截图人工复核。
+       - 真实讯飞句子评测未跑（无密钥）；麦克风录音未验证（无头环境无设备）；重点词候选 19,790 条仍全部 pending，真实数据上 `.kw` 与重点词列表为空（core 单测覆盖高亮规则）。
+       - 本轮发现两处但未改（不在本任务范围，已记入 D-192 第 6 条）：① 离线播放未缓存句子时提示语是「这一句的音频放不出来，可以先读文本。」而非「还没缓存」；② 查词卡收藏失败时页面直接展示服务层 `message`（「没能收藏：eid not covered by pack: …」）。
+       - 内容侧观察（不属本任务）：包内 `cefr-a2-1-s2`（标题 Hard Work）的句子含「Hospital or Cinema?」「Marcie Jacome…」等疑似串篇内容，未改，建议内容侧复核。
+       - 真机（iPad / 手机）未实测；未提交、未部署。
+
+- [x] **T-165 MVP-1 技术债与未覆盖项清理（用户 2026-12-15 要求「不要留下」）** — DONE 2026-12-15 · P0 · L · 线 B/C/D
+  - 依赖：T-152～T-157
+  - 依据：T-152～T-157 证据里的「未覆盖 / 待拍板」条目；`docs/spec/15` §0/§10；D-192 第 6 条；D-098 铁律（先调研再实施）
+  - 调研（2026-12-15）：① 错误文案——成熟做法是「错误码 → message catalog」（[vue-i18n](https://vue-i18n.intlify.dev/guide/advanced/composition) 的 `t()` + 本地 messages；[vue-query-factory](https://www.npmjs.com/package/vue-query-factory) / [@greendrake/vue-api](https://www.npmjs.com/package/@greendrake/vue-api) 用 typed error + code 映射 toast）。本项目是单语言、message 已是稳定英文短句且 `docs/spec/15` §10 就是真源表 → 取「message catalog 模式」做一个纯函数模块，不引入 i18n 依赖。② 离线音频——[howler.js](https://www.npmjs.com/package/howler)（MIT，成熟）把「加载失败 `onloaderror`」与「播放失败 `onplayerror`」分层，并按 MEDIA_ERR_NETWORK / DECODE / SRC_NOT_SUPPORTED 给码；我们的缺口正是把 `offline`（未缓存）当可播放交给 `<audio>`，应回到加载阶段判定。③ 重点词——[stopwords-iso](https://www.jsdelivr.com/package/npm/stopwords-iso)（MIT v1.1.0）与 [NLTK stopwords](https://www.nltk.org/book/ch02.html) 是标准停用词表；关键词抽取的通行做法是「候选 → 停用词过滤 → 阈值筛选」（见 TAKE 论文 §B Stop-List Based Filtering）。
+  - 交付物：
+    - [x] **错误文案映射层**：`src/ui/composables/errorText.ts`（按 `docs/spec/15` §10 整句 / 固定前缀匹配 → 友好文案；未知 message 兜底，中文提示原样返回）+ 4 项单测；25 个页面 / 组件的 `e.message` 展示全部换成 `userText(e)`
+    - [x] **离线音频提示**：`ReadingReaderPage` 只在 `cached` / `fetched` 时交给 `<audio>`，`offline` / `missing` / `failed` 在加载阶段判定并给对应文案；`useWordAudioPlayer` 同口径（+`offlineHint` / `failedHint`，+1 项单测）
+    - [x] **门禁缺口 6 项**：`check:portrait-density` 缺 `.content` 或 0 可见块判失败；`check-ui` / `snapshot-prototype` 探针改为「优先取可见元素」；完成反馈登记进 `check-ui` / `check-layout3` / `check:pages` / `check:font-lg`（`prepare` 进入动作）；阅读器密度例外改成 `design/portrait-density-exemptions.json` 显式豁免（仍查 skeleton / 辅助栏 / 右侧空白）；`check:pages` / `check:font-lg` 增加 `ready` 哨兵（实测 375 档阅读两页曾量到并截到上一页）；`minTap` 按两位小数取整（实测 43.99994px 的浮点噪声，阈值仍是 44px）
+    - [x] **真题包 / 课文包卸载入口**：`uninstallQuizPack` / `uninstallReadingPack`（D-194 口径）+ 各 2 项单测 + 模块首页顶栏入口与 Sheet 二次确认
+    - [x] **图标本地化（D-193）**：`vite.config.ts` 启用 `icon.clientBundle.scan`，`i-ph-*` 构建期打包，运行时 0 个 Iconify 请求
+    - [x] **内容**：重点词按数据规则确认并发布 `ket-passages-2026@2026.12.15.2`（D-195）；新增 `content/scripts/lint-passages.mjs` 体检上游切段问题（串篇 1 / No Title 5 / 句级碎片 63，只报告不改，原因见 D-195 第 3 条）
+    - [x] **`PRODUCT.md` §1 / §2.2**：真题 / 阅读已纳入 MVP-1（D-174 / D-176），导航与首页入口口径对齐
+    - [x] **真浏览器验证**：IndexedDB 1→3 升级（有头 Playwright 造 v1 库后打开）；真题 / 阅读 hero 豁免做视觉对比
+    - [x] **有头冒烟回归**：阅读全流程 + 真题卸载/安装 + 背词关键路径 + 图标零请求，失败即修再跑
+  - 验收：`npm run check` + `npm run check:browser` 全绿；**有头 Playwright 冒烟回归**（阅读全流程 + 真题 + 背词关键路径）0 失败；`TASKS.md` 逐项证据齐全、无遗留「未覆盖」条目（真机 / 讯飞密钥等用户环境项除外）。**已满足**。
+  - 证据（2026-12-15）：
+    1. **门禁**：`npm run check` **86 文件 / 453 项全过**（`check:version` v0.1.23、`check:layout` 3871 路径、`check:classes` 29 文件 332 类、`check:inline` 0 违规、`check:css` 0 债、typecheck、vitest）；`NODE_OPTIONS= npm run build` 通过。`npm run check:browser` 五项全绿：`check:pages` 5 档 × 28 页 = **140 组合 0 失败**、`check:font-lg` **140 组合 0 失败**、`check:ui` **26 页 / 466 项 0 不符**（豁免 54、不变量全过、0 运行时错误）、`check:layout3` **14 页**（含完成反馈）、`check:portrait-density` **11 页**（阅读器 maxBand 462px 命中已登记豁免）。
+    2. **错误文案**：`src/ui/composables/errorText.ts`（§10 表的唯一实现）+ 4 项单测；25 个页面 / 组件不再直接展示 `message`。有头实测：收藏未覆盖词 → 「没能收藏：当前词库没有这个词。」（原先是英文原文）。
+    3. **离线音频**：阅读器与词音播放器都只在 `cached` / `fetched` 时交给 `<audio>`。有头实测：离线播未缓存句子 → 「现在离线，这一句的音频还没缓存，可以先读文本。」（原先退化成「这一句的音频放不出来」）。
+    4. **门禁缺口 6 项**（含本轮实测发现的两处）：① `check:portrait-density` 缺 `.content` / 0 可见块判失败；② 探针「优先取可见元素」（`check-ui` + `snapshot-prototype` 同口径，重生成基线后既有 22 屏中 6 屏取到真实元素，新增 5 条 D-152 / D-143 豁免）；③ 完成反馈登记进四个门禁（`prepare` 进入动作）；④ 阅读器密度例外改成 `design/portrait-density-exemptions.json`；⑤ **`ready` 哨兵**——实测 375 档阅读两页曾量到并截到上一页（成绩报告），修复后截图与读数正确；⑥ `minTap` 两位小数取整（实测 43.99994px 浮点噪声，阈值仍是 44px）。
+    5. **卸载入口**（D-194）：`uninstallQuizPack` / `uninstallReadingPack` + 各 2 项单测 + 模块首页顶栏入口与 Sheet。有头实测：卸载 → 空态 → 重装 → 「已读完」进度仍在。
+    6. **图标本地化**（D-193）：`icon.clientBundle.scan` 把 62 个 `i-ph-*` 打进应用；有头实测 **0 个 Iconify 外网请求**、0 console error、图标正常渲染。
+    7. **内容**（D-195）：重点词按数据规则确认 **1,256 句 / 2,230 个**，发布 `ket-passages-2026@2026.12.15.2`（348 篇 / 1739 句，sha `340c6f18…`，`check-reading-pack` 22 项 0 告警）；有头实测 `.kw` 高亮 8 处、重点词列表 14 行。新增 `content/scripts/lint-passages.mjs` 体检上游切段问题（串篇 1 / No Title 5 / 句级碎片 63，只报告不改——改它们要重配逐句音频且会破坏已发布版本的音频目录）。
+    8. **真浏览器验证**：有头 Chromium 造 v1 库 → 打开应用 → 升级到 v3、15 个店齐全、旧事件记录保留、旧索引补齐、启动期间无 4xx/5xx。hero 视觉对比已做（原型渐变底 + 插画卡 vs 生产整图铺底，D-177 豁免成立，标题对比度正常）。
+    9. **有头冒烟回归**：一次性脚本 `%TEMP%\ket2-t165-smoke.mjs`（`headless: false`）**24/24 通过**——升级 7 项、阅读全流程 10 项（重点词高亮 / 加入背词 / 播放 / 友好文案 / 离线提示 / 完成反馈 / 卸载重装 / 进度保留）、真题卸载安装 3 项、背词 2 项、图标零请求与运行时错误 2 项；结果与截图在 `tests/results/smoke-t165-2026-12-15/`。
+    10. **文档同步**：D-193 / D-194 / D-195；`docs/spec/15` §0（必须用 `userText`）、§10（新增 16 行错误码）、§6.5 / §14.1（卸载）、§11.6；`docs/spec/04` §10.4（重点词确认规则）；`PRODUCT.md` §1 / §2.2。
+    11. **仍需用户环境 / 下一轮内容管线**（如实记录，不算未清项）：真机（iPad / 手机）、讯飞真实句子评测与麦克风录音；上游切段问题（串篇 1 篇、句级碎片 63 处、No Title 5 处）需重新切段并重配逐句音频才能修；机器高负载时 dev server 会明显变慢，门禁建议单独跑。未提交、未部署。
+
+- [x] **T-158 口语 a：场景 schema 与内容管线** — DONE 2026-12-15 · P1 · M · L6 · 线 A
+  - 依赖：T-149
+  - 依据：D-176 第 7 条（口语音频字段先核实）、D-196；`docs/spec/03` §2/§10
+  - 交付物：
+    - [x] 核实 `content/source/audio/s/` 命名规则并补 `audio` / `sampleAudio` 字段（`reply-*.mp3` 7 个语义未核实，不入包）
+    - [x] `content/scripts/build-speaking-pack.mjs`（108 条 → 51 场景 / 120 轮次，Part 1 三条一组、Part 2 一条一场，图片随包）
+    - [x] `content/scripts/check-speaking-pack.mjs` + 报告落 `content/reports/`
+  - 验收：108 条全部通过校验；音频缺失有降级口径；`npm run check` 通过。**已满足**。
+  - 证据（2026-12-15）：
+    1. **音频映射核验**（`content/reports/speaking-audio-verification.json`）：文件数与题目结构一一对应（prompt 108 / sample 108 / followup 12）；「文本长度 vs 音频字节数」皮尔逊相关 prompt 0.931、followup 0.970、sample 0.407（斯皮尔曼 0.941 / 0.967 / 0.396）；逐条核对样本音频均不小于题干音频，sample 相关性偏低来自拼读字母等慢速内容（字节/字符比 392–665）。映射：`prompt → s/<id>.mp3`、`sample → s/<id>-a.mp3`、`Part 2 追问 → s/<id>-f<n>.mp3`。`reply-p1-1..4` / `reply-p2-1..3` 共 7 个在源数据里没有对应文本，**不入包**。
+    2. **构建与发布**：`node content/scripts/build-speaking-pack.mjs` → `public/content/packs/ket-speaking-2026/2026.12.15.1/`（51 场景 = Part 1 39 + Part 2 12；120 轮次 = 96 + 12×2；12 张图随包 `img/`；228 个音频复制到 `public/content/audio/s/`；sha `f3fdef87…`，47,204 B；0 告警）。分组按 §10.1 原样执行，`topic` 命名不一致本轮不合并。
+    3. **校验**：`node content/scripts/check-speaking-pack.mjs --dir=…` → 9 项全过、0 告警（清单 sha256 / rawBytes、场景数与 count、108 条源题全覆盖、轮次编号连续、Part 1 无图 / Part 2 有图、音频齐全）。
+    4. **契约前移**（D-196 第 4 条）：`core/pack.ts` 新增 `SpeakingPack` / `SpeakingPackManifest` / `hasSpeakingModule` / `assertSpeakingPack*` 并接入 `assertPack` / `assertPackMatchesManifest`；`src/core/pack-speaking.test.ts` 4 项；`pack-files.test.ts` 增加口语分支（核对场景图齐全）。不做 skip——已发布包必须能被门禁校验。
+    5. **门禁**：`npm run check` **87 文件 / 457 项全过**（`check:layout` 3891 路径、typecheck、vitest）。
+    6. **文档同步**：D-196；`docs/spec/03` §10.2（`audio` / `sampleAudio` / 包内 `img/`）。
+    7. **未覆盖 / 待确认**：`reply-*.mp3` 的语义（7 个音频未入包）；`topic` 命名合并与否由内容侧确认；未提交、未部署。
+
+- [x] **T-166 首页「词库」区重设计（用户 2026-12-15 需求）** — DONE 2026-12-15 · P1 · S · 线 C
+  - 依赖：T-149（首页）
+  - 依据：用户原话「首页 词库 这块，总觉得很奇怪，不够协调。你是优秀的ui设计师，重新设计一下？」；D-197；D-087（不摆死入口）、D-148（不与主卡重复数字）
+  - 调研（2026-12-15）：同类背单词 App（单词鸭 / 百词斩 / 墨墨背单词）首页功能入口都是**图标宫格**，行列表形态留给「我的 / 设置」；本项目已有的宫格语言是 `.mod-card` / `.mods-locked` → 取「宫格工具箱」，不新造组件。
+  - 交付物：
+    - [x] `.card.vocab-card` + `.tools` 三列 `.tool`：着色图标块 + 名称 + 真实数字（`src/ui/pages/HomePage.vue`、`src/ui/components.css`）
+    - [x] 真实数字：词汇表「已学 N 词」（`packDetail.overall.seen`）、错题本「N 个错词 / 没有错词 / 查看错词」（`listWrongBook`，读失败降级为「查看错词」）
+    - [x] 状态感知：未选词库时只渲染「词库商店」整行（`.tools--single` + `.tool--row` + 右箭头）与一行提示
+    - [x] 窄列适配：≥768 名称降到 `--fs-meta`、横向内边距 `--space-1`、`text-wrap: balance`
+    - [x] 文档：D-197、`docs/spec/14` §3.15；`home-library-visual.test.ts` 旧契约（三行列表）改写为新契约
+  - 验收：`npm run check` + `npm run check:browser` 全绿；三态 × 五档截图人工复核。**已满足**。
+  - 证据（2026-12-15）：
+    1. **门禁**：`npm run check` **87 文件 / 459 项全过**（`check:version` / `check:layout` / `check:classes` / `check:inline` / `check:css` / typecheck / vitest）。`npm run check:browser` 五项全绿：`check:pages` 5 档 × 28 页 = **140 组合 0 失败**、`check:font-lg` **140 组合 0 失败**、`check:ui` **26 页 / 466 项 0 不符**（home 23 项 OK；豁免 54 不变、不变量全过、无需重生成基线或新增豁免）、`check:layout3` **14 页**、`check:portrait-density` **11 页**（home maxBand 156px ≤ 160）。
+    2. **截图人工复核**：`tests/results/home-vocab-2026-12-15/` 三态（未装池 / 池已装未选词库 / 已选词库）× 五档（375 / 412 / 768 / 1024 / 1280）共 15 张。
+    3. **窄列实测**（首版截图暴露问题后的修正）：首版在 768 / 1024 的窄列（col-b ≈276px）里「词库商店」被挤成「词库商 / 店」、表头「词库」被包名挤成两行。修正后实测五档名称与数字均单行（1024 每格内容宽 65.5px、名称 52px；768 内容宽 71.6px），大字体档（19px）768 也不折行、页面无横向溢出。
+    4. **首启态**：未选词库时只出现「词库商店」整行 + 提示，不再摆两个点进去是空页的入口；包名不再与主卡副标题重复。
+    5. **未覆盖 / 待确认**：无。未提交、未部署。
+
+- [x] **T-167 用户反馈四项：Part 进度解释 / 中文→英文去音频 / 平板横竖屏 / 首启自动下载（用户 2026-12-15）** — DONE 2026-12-15 · P0 · M
+  - 依赖：T-149（首页）、T-143（背词闭环）、T-160（识别关）
+  - 依据：用户四条原话；D-202、D-203、D-204、D-205；调研 `delivery/research/2026-12-15-识别关音频与平板布局调研.md`（Anki 卡片音频位置 4 篇、WWDC25 iPad 设计、Material 3 规范布局、Cloudflare Pages 压缩 + 生产实测）
+  - 交付物：
+    - [x] **Part 进度解释（D-202）**：`core/part.ts` 新增 `unseen` + `partGapReason`；背单词主卡 / 首页 Part 行 / Part 列表显示「已学 X/Y · 还差 N 个」与原因（今日额度用完 / 还有词没学）；额度用完且本 Part 未完成时主卡出现「今日加学 N 个」；Part 列表页写明口径。**修订**「Part 卡不显示总词数」（PRODUCT §2.3、spec 01/06/12/14/15 同步）。
+    - [x] **中文→英文作答前去音频（D-203）**：`core/recognition.ts` 新增 `wordAudioPolicy`；识别关题干喇叭、壳层重播、进入 / 换词 / 切题型自动播、首个手势补播在 zh2en 作答前全部关闭（换词 / 切题型 `audio.stop()`）；答对后播一次强化（缺资源静默）；题干补「选出英文后再听发音」。en2zh / 听音选义不变。
+    - [x] **首启自动准备（D-204，取代 D-094 第 2/4 条）**：新增 `services/system/first-run.ts`（无池 → 下载 + 校验 + 写入；无词包 → 装 `ket-core-parts@2026.12.11.3`，复用词池不二次下载）；`useApp` 暴露进度 / 错误 / 重试；首页只显示进度页（阶段 + 真实百分比），失败显示错误 + 重试；下载进度分母改用 manifest `rawBytes`（线上 brotli，`content-length` 是压缩后大小）。
+    - [x] **平板横竖屏（D-205）**：768 / 1024 逐页审计 16 页 × 2 档（`tests/results/tablet-audit-2026-12-15/`）；唯一大片空白是 Part 列表 → 重设计为手机单列 / 竖屏两栏 / 横屏三栏（右侧常驻今日额度）；`parts` 登记进 `check:layout3` 与 `check:portrait-density`（竖屏密度按「内容量由 Part 数决定」登记豁免）。
+    - [x] **顺带修复**：统计页 375 + 大字体趋势日期行撑破卡片（`.stats-insights` 轨道改 `minmax(0, 1fr)` + 日期省略号）——首启自动准备后门禁第一次量到真实数据态才暴露。
+  - 验收：`npm run check` 全绿；`npm run check:browser` 五项全绿。**已满足**。
+  - 证据（2026-12-15）：
+    1. `npm run check`：**99 文件 / 567 项全过**；`NODE_OPTIONS= npm run build` 通过。
+    2. `npm run check:browser` 五项全绿：`check:pages` 160 组合 0 失败、`check:font-lg` 160 组合 0 失败、`check:ui` 30 页 553 项 + 页面级不变量全过、`check:layout3` 19 页三端结构均不同（parts 新登记）、`check:portrait-density` 15 页通过（parts 登记豁免，实测 col-a 270px / col-b 234px）。
+    3. 新增单测：`core/part.test.ts`（`unseen` + `partGapReason`）、`core/recognition.test.ts`（`wordAudioPolicy`）、`services/system/first-run.test.ts`（4 项：空库一次下载装池 + 装包、已就绪不再请求、只有池时不再重复下载、已有词包不装入门包）、`ui/pages/recognition-variant-wiring.test.ts`（zh2en 音频接线）。
+    4. 压缩实测：`curl -H "Accept-Encoding: gzip, br" https://ket2.pages.dev/content/pool/2026.12.11.3.json` → `Content-Encoding: br`，下载 3,740,296 B（原始 13,580,621 B）。
+    5. 未覆盖 / 待确认：真机首启自动下载（iPad / 手机）未实测（归 T-106）；`parts` 竖屏密度为登记豁免，Part 多的包会自然滚动填满；未提交、未部署。
+
+- [x] **T-159 口语 b：包契约 + speaking 服务（复用 ISE 链路）** — DONE 2026-12-15 · P1 · L · L6 · 线 B
+  - 依赖：T-158、T-151（包契约）
+  - 依据：D-175、D-198；`docs/spec/03` §3/§4/§5/§6/§10；`docs/spec/15` §15
+  - 调研（2026-12-15）：录音 → 16k PCM → 讯飞 ISE 的链路**已存在**（`platform/recorder.ts` 源自 V1 线上实现；`platform/ise.ts` 的 `evaluateSentence` 由 T-155 落地），会话 + 事件幂等有真题（`services/quiz/session.ts`）与阅读（`services/reading/progress.ts`）两个成熟实现 → 按「A 直接复用」处理，不引新依赖、不造新轮子。
+  - 交付物：
+    - [x] `core/pack.ts` 的 `speaking` 分支（T-158 已前移，D-196 第 4 条）
+    - [x] `core/speaking.ts`：会话 / 答案契约 / 评分汇总 / 降级原因映射 / 弱词提取（纯函数）
+    - [x] `services/content/speaking.ts` + `speaking-source.ts`：安装 / 卸载 / 场景读取（与课文同构）
+    - [x] `services/speaking/session.ts`：开始 / 续练 / 回答 / 降级 / 完成 + `events(speaking/*)`
+    - [x] `services/speaking/record.ts`：录音 → 自动送评 → 写轮次或降级（平台函数可注入，便于单测）
+    - [x] `services/speaking/playback.ts`：结果页回听 Blob URL，`release()` 即删除
+    - [x] `platform/idb.ts` 库版本 3 → 4（新增 `speakingScenes` / `speakingSessions` / `speakingResults`）、`platform/recorder.ts` 补 `pcm16kToWavBlob`
+    - [x] 统计适配：`services/stats.ts` 注册 `speaking` 适配器（完成对话 / 平均评分 / 降级次数）
+    - [x] 错误文案：`speaking *` 前缀进 `errorText.ts` 与 `docs/spec/15` §10
+  - 验收：`AC-S01`～`AC-S07`（spec 03 §8）单测覆盖；`npm run check` 通过。**已满足**。
+  - 证据（2026-12-15）：
+    1. **门禁**：`npm run check` **92 文件 / 497 项全过**（`check:version` / `check:layout` / `check:classes` / `check:inline` / `check:css` / typecheck / vitest）；`NODE_OPTIONS= npm run build` 通过。
+    2. **单测**（本轮新增 44 项）：`core/speaking` 9 项；`services/content/speaking` 13 项（含「从 `public/content/packs` 安装已发布包」：51 场景 / 120 轮次 / 12 张 Part 2 图在盘）；`services/speaking/session` 7 项、`record` 6 项、`playback` 1 项；`platform/idb` 3→4 升级 1 项；`stats` 口语适配器 2 项（旧「口语预留位」断言按上线事实改写，不是放宽）；`errorText` 3 条口语文案。
+    3. **AC 对应**：AC-S01 会话 / 续练 / 完成 + 已发布包物化；AC-S02 拒权降级 + 重试覆盖 + 跳过；AC-S03 讯飞失败只写 `degrade`、不写轮次、不假造分数；AC-S04 `release()` 吊销一次 + 全店扫描无 Blob / ArrayBuffer / 音频字段；AC-S05 完成后 `cards` / `reviews` 为 0；AC-S06 文字回答算完成、TTS 失败原因进词表；AC-S07 完成幂等 + 事件 `opId` 唯一。
+    4. **有头冒烟**（`tests/results/smoke-t159-2026-12-15/`，`headless: false`）：真实浏览器 + 真实发布包 **16/16 通过**——库版本 4 与三店、装包 51 场景、Part 2 场景图加载（800px）、开始 / 续练、注入录音 + 评测得 84 分并提取问题词 present、Blob URL 回听（0.2s WAV）、麦克风拒绝降级且不写轮次、文字替代后完成（平均分只算已评分轮次、1 轮未评分）、完成幂等、统计适配器、`cards` / `reviews` 为 0、卸载后成绩保留；0 运行时错误。
+    5. **文档同步**：D-198；`docs/spec/15` §15（口语服务契约）与 §10（11 条错误码）。
+    6. **未覆盖 / 待确认**：真实麦克风与讯飞密钥未实测（真机归 T-106）；页面侧（场景列表 / 轮次 / 反馈）归 T-160；统计页展示口语归 T-105；备份只带 `events`（含口语事件，现有校验器已兼容），`speakingSessions` / `speakingResults` 是否进备份归 T-104。未提交、未部署。
+
+- [x] **T-160 口语 c：场景 / 轮次 / 反馈页面** — DONE 2026-12-15 · P1 · L · L6 · 线 C
+  - 依赖：T-159、T-162、T-163
+  - 依据：D-199；`docs/spec/03` §3/§4/§5/§7/§10.4；`docs/spec/14` §3.14/§4.2；`docs/spec/15` §15.3
+  - 调研（2026-12-15）：录音 → 16k PCM → 讯飞 ISE 链路、`.mic` / `.wave` / `.bubble` / `.respond`、「横屏辅助栏 + 竖屏 Sheet」的呈现范式（阅读器查词、真题答题卡）都已存在 → 按「A 直接复用」处理，只补两处服务层能力（两段式录音入口、台词音频取用），不引新依赖、不造新轮子。
+  - 交付物：
+    - [x] 场景列表 / 场景说明 / 对话轮次 / 录音中 / 麦克风拒绝 / 讯飞不可用 / 离线 / 统一反馈 / 状态稿
+    - [x] 新组件落 `components.css`（`.bubbles` / `.bubble*` / `.respond` / `.scene-img`）
+    - [x] 六项导航接入（D-179）；三端 + 大字体档截图
+  - 验收：`npm run check` + `npm run check:browser` 通过；`AC-S01`～`S07` 页面侧可验证。**已满足**。
+  - 证据（2026-12-15）：
+    1. **门禁**：`npm run check` **95 文件 / 516 项全过**（`check:version` / `check:layout` / `check:classes` / `check:inline` / `check:css` / typecheck / vitest）。`npm run check:browser` 五项全绿：`check:pages` 5 档 × 28 页 = **140 组合 0 失败**、`check:font-lg` **140 组合 0 失败**、`check:ui` **26 页 / 460 项 0 不符**（不变量全过；豁免 54 项不变）、`check:layout3` **14 页**、`check:portrait-density` **11 页**。
+    2. **新页面量测与截图**（`tests/results/speaking-2026-12-15/`）：4 页 × 五档（normal）+ 4 页 × 三档（font-lg）共 **32 组合 0 失败**——横向溢出 / 越界元素 / 首块裁切 / 正文字号 / 主按钮高度 / 最小触控 / 底栏高度 / 文字截断 / 运行时错误全部为 0；截图 32 张 + 状态截图 8 张（`variants/`）。
+    3. **状态与 AC**（真实浏览器，`report-variants.json` 8/8）：录音中（假麦克风）→ 停止并提交 → 无密钥降级「还没配置讯飞密钥，这一轮先不评分」且**轮次未写入**（仍在第 2 / 3 轮，AC-S03）；文字替代；离线横幅（AC-S06）；真实拒绝权限「没有拿到麦克风权限。可以先用文字回答，或跳过这一轮。」（AC-S02）；参考表达 Sheet；文字走完剩余两轮 → 「已走完 3 / 3 轮」→ 完成 → 结果页「84 分 · 3 轮完成 · 1 轮已评分 · 2 轮未评分」（平均分只算已评分轮次，AC-S01）；结果页回听（0.2s PCM → Blob URL，播放中）→ 离开后内存录音清空（AC-S04）。
+    4. **单测**（本轮新增 19 项）：`services/speaking/record` 两段式 4 项（录音中不写轮次 / `stop()` 幂等 / `cancel()` 不写事件 / 拒权在开始前返回）；`services/speaking/audio` 5 项（缓存 / 缺失 / 404 与 5xx / HTML 兜底 / 离线）；`ui/composables/speakingRecordings` 2 项；`ui/pages/speaking-pages-wiring` 8 项（路由、导航解锁、首页入口、服务层接线、组件登记、结果页用 `shownId` 释放录音）。
+    5. **修过的两个实测问题**：① 375×667 首版把参考表达卡放在气泡与回应区之间，麦克风被底栏挡住一半 → 改为气泡列表页内滚动（`.bubbles`）+ 回应区固定在拇指区，参考表达竖屏改 Sheet（横屏仍常驻辅助栏）；② 离开结果页没删掉录音——卸载钩子里读了已切走的 `route.params.sessionId`（空串），改用加载时记下的 `shownId`（已写进接线测试，防止回退）。
+    6. **文档同步**：D-199；`docs/spec/14` §3.14（`.bubbles` / `.scene-img` / `.bubble` / `.respond`）与 §4.2 口语模块；`docs/spec/15` §15.3（`beginSpokenTurn` / `getSpeakingTurnAudio`）与 §15.4。
+    7. **未覆盖 / 待确认**：① 真实麦克风 + 真实讯飞密钥的端到端评分未实测（真机归 T-106）；② 口语完成**不结算宠物**（`core/reward.ts` 的 `canSettle` 只有 new / review / passage），结果页无奖励卡——是否结算归后续决策（与 T-105 一并）；③ `check:ui` 新增 1 项未参与比对 `home.modLocked`（六项导航全部上线后首页不再有锁定入口，属预期，需人工确认）；④ 口语页面登记进 `check:pages` / `check:ui` / `check:layout3` / `check:portrait-density` 清单归 T-161（`scripts/lib/fixture-seed.mjs` 已备好 `seedSpeaking`）。未提交、未部署。
+
+- [x] **T-161 口语 d：门禁与验收** — DONE 2026-12-15 · P1 · M · L6 · 线 D
+  - 依赖：T-160
+  - 依据：D-200；`docs/spec/10` §3；`docs/spec/14` §2.6.1/§8.2 第 11 条；D-168 / D-177 / D-192
+  - 交付物：同 T-153（页面清单、baseline、豁免、契约与错误码、`AC-S01`～`S07` 留证）；口语夹具 `seedSpeaking`（`scripts/lib/fixture-seed.mjs`）已在 T-160 备好，本任务只登记页面清单与门禁接线。
+    - [x] 页面清单：四页登记进 `page-audit`（`fixture: 'speaking'`）/ `check-ui` / `check-layout3` / `check-portrait-density`
+    - [x] baseline：`snapshot-prototype` 增加口语四屏并重新生成 `design/baseline-412.json`
+    - [x] 豁免：`ui-exemptions.json` +4（口语 hero，D-177）；`portrait-density-exemptions.json` +1（结果页栏轨空洞）
+    - [x] 契约与错误码：`docs/spec/15` §15.3/§15.4（T-160 同步）；`speaking *` 错误码在 `errorText.ts` 与 §10
+    - [x] `AC-S01`～`S07` 留证
+  - 验收：`npm run check` + `npm run check:browser` 全绿。**已满足**。
+  - 证据（2026-12-15）：
+    1. **门禁**：`npm run check` **95 文件 / 517 项全过**；`npm run build` 通过（precache 83 项）。`npm run check:browser` 五项全绿：`check:pages` 5 档 × 32 页 = **160 组合 0 失败**、`check:font-lg` **160 组合 0 失败**、`check:ui` **30 页 / 547 项 0 不符**（不变量全过；豁免 58 项；未参与比对 24 项）、`check:layout3` **18 页**、`check:portrait-density` **14 页**（1 项已登记豁免）。
+    2. **页面清单**：模块首页 / 场景说明（Part 2 带场景图）/ 对话轮次（进行中会话）/ 统一反馈（已完成成绩）四页进 `scripts/lib/page-audit.mjs` 的 `PAGES`；`check:pages` / `check:font-lg` 访问前单独调 `seedSpeaking(page)`，其余三道门禁通过 `seed()` 统一注入。接线测试锁住「四页 + `fixture: 'speaking'` ×4 + 夹具 + 基线脚本」。
+    3. **baseline**：`snapshot-prototype.mjs` 的 `MODULE_PAIRS` 增加 `speaking-home` / `speaking-brief` / `speaking-turn[idle]` / `speaking-result` 四屏并重新生成；逐屏比对确认**其余 26 屏与探针定义零变化**（只新增四屏）。
+    4. **豁免**：口语 hero 4 项（整图铺底 / cover / right center / 196px，与 exam、reading 同口径 D-177）；结果页 `column-hole`（col-b 432px、scroll=0）——内容量由轮次数决定（Part 2 两轮整页不足一屏），且没有可补的真实信息（奖励卡不结算、原始录音离开即删、评分口径与逐轮明细已在右列）。
+    5. **修页面而不是放宽阈值**：场景说明页右列（录音说明 / 可用词）在 768–1023 竖屏改 `position: sticky`（`.content--brief > .col-b`，同词汇表筛选栏口径）——`check:portrait-density` 由「辅助栏空洞 516px 且未 sticky」转为通过。
+    6. **AC 对应**（页面侧证据在 `tests/results/speaking-2026-12-15/`）：AC-S01 场景 / 轮次按包加载、文字走完 3 轮即完成；AC-S02 真实拒绝权限 → 文字替代 / 跳过；AC-S03 无密钥降级不写轮次、明示未评分；AC-S04 结果页回听 → 离开后内存录音清空（接线测试锁 `shownId`）；AC-S05 页面只调 speaking 服务、不写 cards / reviews；AC-S06 离线横幅 + 文字流程走完；AC-S07 完成幂等与事件 opId 唯一（服务层单测，页面每次操作生成新 opId）。
+    7. **文档同步**：D-200；`design/ui-exemptions.json`、`design/portrait-density-exemptions.json`、`design/baseline-412.json`。
+    8. **未覆盖 / 待确认**：① 真实麦克风 + 真实讯飞密钥的端到端评分未实测（真机归 T-106）；② 口语完成不结算宠物（归 T-105 一并决策）；③ `check:ui` 未参与比对含 `home.modLocked`（六项导航全部上线后首页无锁定入口，预期）与 `speaking.chip`（原型 mint / 生产 amber，与读课文同口径）；④ 口语页面在门禁里只登记「空闲态」轮次页，录音中 / 拒绝 / 降级 / 离线四个状态由 T-160 的状态截图与单测覆盖，不进门禁。未提交、未部署。
 
 - [x] **T-145 字号阶梯重建** — DONE 2026-12-10（spec14 §2.4 重写 + tokens 七档落地；原编号 T-133，D-172 重编）
   - 依据：**D-131 视觉基线升级**（原型是下限而非上限）；用户 2026-12-10 原话「移动端很多字体都很大，三四个字一个格子要分两行，还有很多字体主次不分、大小不分，根本没做过任何设计。难道没有成熟的规范可以参考借鉴吗？」

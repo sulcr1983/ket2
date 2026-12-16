@@ -130,7 +130,9 @@ export async function submitFirstAnswer(
     await idbRequest(cards.put(card))
     await idbRequest(reviews.add(review))
 
-    if (!prev && wordDayKey) {
+    // 首次新词首答计额度：卡片可能已由收藏/历史跳过创建（seen=0 且无 FSRS 状态），
+    // 仍按“该词第一次首答”扣一次，避免每日新词额度漏计（spec 01 §2.2）。
+    if (Number(prev?.seen ?? 0) === 0 && wordDayKey) {
       const key = wordDayKey
       const day = (await idbRequest(meta.get(key))) as { learned?: number } | undefined
       await idbRequest(meta.put({ k: key, learned: Number(day?.learned ?? 0) + 1, updatedAt: now }))

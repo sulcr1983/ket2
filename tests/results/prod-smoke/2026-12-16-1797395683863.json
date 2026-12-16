@@ -1,0 +1,69 @@
+{
+  "base": "https://ket2.pages.dev",
+  "version": "0.1.24",
+  "localEntry": "assets/index-BNEsz_cZ.js",
+  "rows": [
+    {
+      "name": "首页",
+      "ok": true,
+      "detail": "200"
+    },
+    {
+      "name": "入口 JS",
+      "ok": true,
+      "detail": "assets/index-BNEsz_cZ.js 200"
+    },
+    {
+      "name": "入口一致",
+      "ok": true,
+      "detail": "assets/index-BNEsz_cZ.js"
+    },
+    {
+      "name": "content/pack-catalog.json",
+      "ok": true,
+      "detail": "application/json"
+    },
+    {
+      "name": "content/pool/2026.12.11.3.manifest.json",
+      "ok": true,
+      "detail": "application/json"
+    },
+    {
+      "name": "content/packs/px-ket-read/2026.12.11.3/pack.json",
+      "ok": true,
+      "detail": "application/json"
+    },
+    {
+      "name": "content/audio/w/available.mp3",
+      "ok": true,
+      "detail": "audio/mpeg"
+    },
+    {
+      "name": "content/images/w/ball.svg",
+      "ok": true,
+      "detail": "image/svg+xml"
+    },
+    {
+      "name": "content/audio/e2/a_0.mp3",
+      "ok": true,
+      "detail": "audio/mpeg"
+    },
+    {
+      "name": "sw.js",
+      "ok": true,
+      "detail": "application/javascript"
+    },
+    {
+      "name": "缺失资源 404",
+      "ok": true,
+      "detail": "正确"
+    },
+    {
+      "name": "版本显示",
+      "ok": true,
+      "detail": "v0.1.24"
+    }
+  ],
+  "fails": [],
+  "at": "2026-12-16T04:34:43.863Z"
+}

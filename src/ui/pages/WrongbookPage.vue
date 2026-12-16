@@ -6,23 +6,25 @@
  * btn 全部重刷 / section-title / card list list--grid / list__item / chip--amber），
  * 样式全部来自 `src/ui/components.css`，本页不写 scoped（spec 14 §8.2 第 9 条）。
  *
- * 口径（spec 05 §2.3）：拼写错 5 次入本、连对 2 次出本、跳过强制入；不提供手动移出。
+ * 口径（spec 05 §2.3）：拼写错 3 次入本、连对 2 次出本、跳过强制入；不提供手动移出。
  * 数据只走 listWrongBook（契约 §7）。
  */
-import { computed, onMounted, ref } from 'vue'
+import { computed, onMounted, ref, shallowRef } from 'vue'
 import { useRouter } from 'vue-router'
 import { useApp } from '@/ui/composables/useApp'
 import SheetShell from '@/ui/components/SheetShell.vue'
 import { listWrongBook, type VocabularyItem } from '@/services/learning/library'
+import { userText } from '@/ui/composables/errorText'
 
 const router = useRouter()
 const app = useApp()
 
 const loading = ref(true)
 const error = ref('')
-const items = ref<VocabularyItem[]>([])
+// D-211：条目与详情只整体替换，使用 shallowRef 避免深度代理整个错题列表
+const items = shallowRef<VocabularyItem[]>([])
 const sort = ref<'recent' | 'count'>('recent')
-const detail = ref<VocabularyItem>()
+const detail = shallowRef<VocabularyItem>()
 const detailOpen = ref(false)
 const sourceName = computed(
   () => app.current.value?.meta.name ?? detail.value?.packId ?? '当前词库',
@@ -72,7 +74,7 @@ async function load(): Promise<void> {
     if (!db) return
     items.value = await listWrongBook(db)
   } catch (e) {
-    error.value = e instanceof Error ? e.message : String(e)
+    error.value = userText(e)
   } finally {
     loading.value = false
   }
@@ -126,7 +128,7 @@ onMounted(load)
             <b>个待巩固</b>
             <span class="meta">拼写连对 2 次自动移出；跳过也会进本。</span>
           </span>
-          <img class="wrong-summary__art" src="/assets/generated/wrongbook@2x.webp" alt="" />
+          <img class="wrong-summary__art" src="/assets/generated/wrongbook@2x.webp" alt="" width="56" height="56" loading="lazy" decoding="async" />
         </div>
         <div class="row" role="group" aria-label="排序">
           <button
@@ -135,6 +137,7 @@ onMounted(load)
             type="button"
             class="chip chip--outline"
             :class="{ 'is-on': sort === s[0] }"
+            :aria-pressed="sort === s[0]"
             @click="sort = s[0]"
           >
             {{ s[1] }}
@@ -150,16 +153,16 @@ onMounted(load)
         <p class="meta">正在读取错题…</p>
       </div>
 
-      <div v-else-if="error" class="empty">
+      <div v-else-if="error" class="empty" role="alert">
         <p class="empty__title">错题本没能加载</p>
         <p class="meta">{{ error }}</p>
         <button class="btn btn--primary" type="button" @click="load">重试</button>
       </div>
 
       <div v-else-if="!items.length" class="empty" data-reveal style="--i: 0">
-        <img class="empty__art" src="/assets/generated/emptyshelf-96@2x.webp" alt="" />
+        <img class="empty__art" src="/assets/generated/emptyshelf-96@2x.webp" alt="" width="96" height="96" loading="lazy" decoding="async" />
         <p class="empty__title">错题本是空的</p>
-        <p class="meta">拼写错 5 次或跳过单词会自动进来。</p>
+        <p class="meta">拼写错 3 次或跳过单词会自动进来。</p>
         <button class="btn btn--primary" type="button" @click="router.push({ name: 'words' })">
           去背单词
         </button>

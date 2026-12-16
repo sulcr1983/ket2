@@ -1,3 +1,4 @@
+import { normalizeUnlocks, type PetUnlocks } from '@/core/pet-unlocks'
 import { get } from '@/platform/idb'
 import { getPetSettings } from './settings'
 
@@ -10,6 +11,11 @@ export interface PetState {
   totalStars: number
   totalSettlements: number
   name?: string
+  /** D-209：已解锁的装饰与动作（只增不减）。 */
+  unlocked?: PetUnlocks
+  /** D-209：当前装扮的装饰 id。 */
+  equipped?: string | null
+  equippedAt?: number
 }
 
 export interface PetView {
@@ -36,6 +42,16 @@ export function normalizePet(value: unknown): PetState {
     totalStars: Number.isFinite(raw.totalStars) ? Math.max(0, Number(raw.totalStars)) : 0,
     totalSettlements: Number.isFinite(raw.totalSettlements) ? Math.max(0, Number(raw.totalSettlements)) : 0,
     name: typeof raw.name === 'string' && raw.name ? raw.name : undefined,
+    ...(raw.unlocked !== undefined || raw.equipped !== undefined
+      ? {
+          unlocked: normalizeUnlocks(raw.unlocked),
+          equipped:
+            typeof raw.equipped === 'string' && normalizeUnlocks(raw.unlocked).deco.includes(raw.equipped)
+              ? raw.equipped
+              : null,
+          equippedAt: Number.isFinite(raw.equippedAt) ? Number(raw.equippedAt) : undefined,
+        }
+      : {}),
   }
 }
 

@@ -12,6 +12,11 @@ import {
 import { fetchJson, sha256Hex } from '@/platform/http'
 import { get, put } from '@/platform/idb'
 import { getStorageInfo } from '@/services/system/storage'
+import {
+  canUseContentWorker,
+  installPackWithPoolInWorker,
+  isContentWorkerUnavailable,
+} from './content-worker-client'
 import { installPackData, type InstallResult } from './install'
 
 export type NetworkKind = 'wifi' | 'cellular' | 'unknown'
@@ -198,6 +203,32 @@ export async function downloadPack(
   assertPackMatchesManifest(pack, manifest)
 
   let pool: PoolData | undefined
+  if (!reusePool && canUseContentWorker()) {
+    // D-212：池下载/校验/解析 + 暂存或安装整体交给 content worker（主线程只收进度）。
+    // 仅在 Worker 无法创建时回退主线程路径；取消/网络/校验错误原样抛出。
+    try {
+      const result = await installPackWithPoolInWorker({
+        pack,
+        packManifest: manifest,
+        poolManifest,
+        poolPath: manifest.pool.path,
+        deferApply: options.deferApply === true,
+        onProgress: options.onProgress,
+        ...(options.signal ? { signal: options.signal } : {}),
+        ...(options.now !== undefined ? { now: options.now } : {}),
+      })
+      return {
+        installed: result.installed,
+        skipped: false,
+        ...(result.staged ? { staged: true } : {}),
+        packId: result.packId,
+        version: result.version,
+        ...(result.entries !== undefined ? { entries: result.entries } : {}),
+      }
+    } catch (error) {
+      if (!isContentWorkerUnavailable(error)) throw error
+    }
+  }
   if (!reusePool) {
     const poolBytes = await fetchWithProgress(
       manifest.pool.path,

@@ -1,0 +1,377 @@
+{
+  "base": "http://localhost:5173",
+  "date": "2026-12-15",
+  "seeded": {
+    "answers": 20,
+    "skipped": 3,
+    "favorites": 2,
+    "seeded": 24,
+    "totalWords": 82,
+    "deviceId": "dev-0db56ba0",
+    "wordPerDay": 80,
+    "currentPackId": "ket-core-parts",
+    "quiz": {
+      "packId": "ket-reading-2026",
+      "version": "2026.12.14.1",
+      "sessions": {
+        "practice": "qs_fixture_quiz_p1",
+        "matching": "qs_fixture_quiz_p2",
+        "cloze": "qs_fixture_quiz_p5",
+        "mock": "qs_fixture_quiz_mock",
+        "report": "qs_fixture_quiz_report"
+      },
+      "totals": {
+        "p1": 192,
+        "p2": 7,
+        "p5": 1,
+        "mock": 20,
+        "report": 7
+      },
+      "report": {
+        "score": 9,
+        "total": 12,
+        "wrongs": 3
+      }
+    },
+    "reading": {
+      "packId": "ket-passages-2026",
+      "version": "2026.12.15.2",
+      "passages": {
+        "audio": "cefr-a2-1-s2",
+        "noaudio": "cefr-a2-1-s1",
+        "done": "cefr-a2-1-s3",
+        "fresh": "cefr-a2-10-s2"
+      },
+      "passageCount": 348,
+      "audioOkCount": 312,
+      "progress": [
+        {
+          "passageId": "cefr-a2-1-s2",
+          "sentenceIndex": 2,
+          "completed": false
+        },
+        {
+          "passageId": "cefr-a2-1-s3",
+          "sentenceIndex": 0,
+          "completed": true
+        },
+        {
+          "passageId": "cefr-a2-1-s1",
+          "sentenceIndex": 0,
+          "completed": false
+        }
+      ]
+    },
+    "speaking": {
+      "packId": "ket-speaking-2026",
+      "version": "2026.12.15.1",
+      "sessions": {
+        "active": "sp_fixture_speaking_active",
+        "done": "sp_fixture_speaking_done"
+      },
+      "scenes": {
+        "part1": "sp-p1-01",
+        "part2": "sp-p2-01"
+      },
+      "sceneCount": 51,
+      "turnCount": 120,
+      "activeTurns": 3,
+      "result": {
+        "score": 92,
+        "total": 2,
+        "scoredCount": 1
+      }
+    }
+  },
+  "rows": [
+    {
+      "viewport": "768",
+      "page": "home",
+      "contentBottom": 960,
+      "lastChildBottom": 952,
+      "scrollH": 1024,
+      "scrollable": false,
+      "blankBelow": 8
+    },
+    {
+      "viewport": "768",
+      "page": "parts",
+      "contentBottom": 960,
+      "lastChildBottom": 936,
+      "scrollH": 1024,
+      "scrollable": false,
+      "blankBelow": 24
+    },
+    {
+      "viewport": "768",
+      "page": "stats",
+      "contentBottom": 960,
+      "lastChildBottom": 1585,
+      "scrollH": 1024,
+      "scrollable": false,
+      "blankBelow": 0
+    },
+    {
+      "viewport": "768",
+      "page": "vocab",
+      "contentBottom": 960,
+      "lastChildBottom": 936,
+      "scrollH": 1024,
+      "scrollable": false,
+      "blankBelow": 24
+    },
+    {
+      "viewport": "768",
+      "page": "packs",
+      "contentBottom": 960,
+      "lastChildBottom": 936,
+      "scrollH": 1024,
+      "scrollable": false,
+      "blankBelow": 24
+    },
+    {
+      "viewport": "768",
+      "page": "me",
+      "contentBottom": 960,
+      "lastChildBottom": 936,
+      "scrollH": 1024,
+      "scrollable": false,
+      "blankBelow": 24
+    },
+    {
+      "viewport": "768",
+      "page": "exam",
+      "contentBottom": 960,
+      "lastChildBottom": 936,
+      "scrollH": 1024,
+      "scrollable": false,
+      "blankBelow": 24
+    },
+    {
+      "viewport": "768",
+      "page": "exam-pack",
+      "contentBottom": 960,
+      "lastChildBottom": 936,
+      "scrollH": 1024,
+      "scrollable": false,
+      "blankBelow": 24
+    },
+    {
+      "viewport": "768",
+      "page": "exam-report",
+      "contentBottom": 1024,
+      "lastChildBottom": 1000,
+      "scrollH": 1024,
+      "scrollable": false,
+      "blankBelow": 24
+    },
+    {
+      "viewport": "768",
+      "page": "reading",
+      "contentBottom": 960,
+      "lastChildBottom": 936,
+      "scrollH": 1024,
+      "scrollable": false,
+      "blankBelow": 24
+    },
+    {
+      "viewport": "768",
+      "page": "speaking",
+      "contentBottom": 960,
+      "lastChildBottom": 936,
+      "scrollH": 1024,
+      "scrollable": false,
+      "blankBelow": 24
+    },
+    {
+      "viewport": "768",
+      "page": "speaking-scene",
+      "contentBottom": 960,
+      "lastChildBottom": 936,
+      "scrollH": 1024,
+      "scrollable": false,
+      "blankBelow": 24
+    },
+    {
+      "viewport": "768",
+      "page": "speaking-result",
+      "contentBottom": 1024,
+      "lastChildBottom": 1000,
+      "scrollH": 1024,
+      "scrollable": false,
+      "blankBelow": 24
+    },
+    {
+      "viewport": "768",
+      "page": "quiz",
+      "contentBottom": 993,
+      "lastChildBottom": 973,
+      "scrollH": 1024,
+      "scrollable": false,
+      "blankBelow": 20
+    },
+    {
+      "viewport": "768",
+      "page": "spell",
+      "contentBottom": 941,
+      "lastChildBottom": 921,
+      "scrollH": 1024,
+      "scrollable": false,
+      "blankBelow": 20
+    },
+    {
+      "viewport": "768",
+      "page": "words",
+      "contentBottom": 960,
+      "lastChildBottom": 952,
+      "scrollH": 1024,
+      "scrollable": false,
+      "blankBelow": 8
+    },
+    {
+      "viewport": "1024",
+      "page": "home",
+      "contentBottom": 768,
+      "lastChildBottom": 709,
+      "scrollH": 768,
+      "scrollable": false,
+      "blankBelow": 59
+    },
+    {
+      "viewport": "1024",
+      "page": "parts",
+      "contentBottom": 768,
+      "lastChildBottom": 727,
+      "scrollH": 768,
+      "scrollable": false,
+      "blankBelow": 41
+    },
+    {
+      "viewport": "1024",
+      "page": "stats",
+      "contentBottom": 768,
+      "lastChildBottom": 1340,
+      "scrollH": 768,
+      "scrollable": false,
+      "blankBelow": 0
+    },
+    {
+      "viewport": "1024",
+      "page": "vocab",
+      "contentBottom": 768,
+      "lastChildBottom": 5121,
+      "scrollH": 768,
+      "scrollable": false,
+      "blankBelow": 0
+    },
+    {
+      "viewport": "1024",
+      "page": "packs",
+      "contentBottom": 768,
+      "lastChildBottom": 2467,
+      "scrollH": 768,
+      "scrollable": false,
+      "blankBelow": 0
+    },
+    {
+      "viewport": "1024",
+      "page": "me",
+      "contentBottom": 768,
+      "lastChildBottom": 849,
+      "scrollH": 768,
+      "scrollable": false,
+      "blankBelow": 0
+    },
+    {
+      "viewport": "1024",
+      "page": "exam",
+      "contentBottom": 768,
+      "lastChildBottom": 992,
+      "scrollH": 768,
+      "scrollable": false,
+      "blankBelow": 0
+    },
+    {
+      "viewport": "1024",
+      "page": "exam-pack",
+      "contentBottom": 768,
+      "lastChildBottom": 898,
+      "scrollH": 768,
+      "scrollable": false,
+      "blankBelow": 0
+    },
+    {
+      "viewport": "1024",
+      "page": "exam-report",
+      "contentBottom": 768,
+      "lastChildBottom": 1109,
+      "scrollH": 768,
+      "scrollable": false,
+      "blankBelow": 0
+    },
+    {
+      "viewport": "1024",
+      "page": "reading",
+      "contentBottom": 768,
+      "lastChildBottom": 2750,
+      "scrollH": 768,
+      "scrollable": false,
+      "blankBelow": 0
+    },
+    {
+      "viewport": "1024",
+      "page": "speaking",
+      "contentBottom": 768,
+      "lastChildBottom": 2848,
+      "scrollH": 768,
+      "scrollable": false,
+      "blankBelow": 0
+    },
+    {
+      "viewport": "1024",
+      "page": "speaking-scene",
+      "contentBottom": 768,
+      "lastChildBottom": 978,
+      "scrollH": 768,
+      "scrollable": false,
+      "blankBelow": 0
+    },
+    {
+      "viewport": "1024",
+      "page": "speaking-result",
+      "contentBottom": 768,
+      "lastChildBottom": 892,
+      "scrollH": 768,
+      "scrollable": false,
+      "blankBelow": 0
+    },
+    {
+      "viewport": "1024",
+      "page": "quiz",
+      "contentBottom": 737,
+      "lastChildBottom": 717,
+      "scrollH": 768,
+      "scrollable": false,
+      "blankBelow": 20
+    },
+    {
+      "viewport": "1024",
+      "page": "spell",
+      "contentBottom": 685,
+      "lastChildBottom": 665,
+      "scrollH": 768,
+      "scrollable": false,
+      "blankBelow": 20
+    },
+    {
+      "viewport": "1024",
+      "page": "words",
+      "contentBottom": 768,
+      "lastChildBottom": 830,
+      "scrollH": 768,
+      "scrollable": false,
+      "blankBelow": 0
+    }
+  ],
+  "blankOver160": []
+}

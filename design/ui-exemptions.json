@@ -416,6 +416,206 @@
       "reason": "同 home.card：D-152 全部卡面统一加 inset 内高光。",
       "decision": "D-152（卡面统一质感：所有卡片带内高光）",
       "verified": "2026-12-11 实跑 check-ui 确认"
+    },
+    {
+      "page": "exam",
+      "probe": "hero",
+      "property": "backgroundImage",
+      "expected": "radial-gradient + linear-gradient（无 url，渐变底）",
+      "actual": "linear-gradient(90deg, …) + url()（整图铺底）",
+      "reason": "D-177：三模块 hero 各自按 hero 渲染尺寸出图（T-162 已出手机 375×196 / 平板 768×260 两档）。三模块原型早于该决策，hero 仍是「渐变底 + 右侧 .hero__art 插画」，生产改为整图铺底属既定设计，不是漏改。",
+      "decision": "D-177（三模块 hero 各自出图）",
+      "verified": "2026-12-15 实跑 check-ui 确认；375 / 1024 真实页面渲染已核对（T-162）"
+    },
+    {
+      "page": "exam",
+      "probe": "hero",
+      "property": "backgroundSize",
+      "expected": "auto, auto",
+      "actual": "cover, cover",
+      "reason": "同 exam.hero.backgroundImage：D-177 整图铺底后由 .hero--img 统一给 cover，保证素材按 hero 宽高比铺满、不留边。",
+      "decision": "D-177（三模块 hero 各自出图）",
+      "verified": "2026-12-15 实跑 check-ui 确认"
+    },
+    {
+      "page": "exam",
+      "probe": "hero",
+      "property": "backgroundPosition",
+      "expected": "0% 0%, 0% 0%",
+      "actual": "100% 50%, 100% 50%",
+      "reason": "同 exam.hero.backgroundImage：D-177 整图主体在右侧 1/3，左侧压暗给标题留对比度，素材按 hero 尺寸出图后用 right center 对齐。",
+      "decision": "D-177（三模块 hero 各自出图）",
+      "verified": "2026-12-15 实跑 check-ui 确认"
+    },
+    {
+      "page": "exam",
+      "probe": "hero",
+      "property": "minHeight",
+      "expected": "auto",
+      "actual": "196px",
+      "reason": "同 exam.hero.backgroundImage：D-177 要求素材按 hero 渲染尺寸出图，手机档锁 196px（平板 260px），避免回落到 spec 14 §2.9 禁止的 96–150px 窄条；原型 hero 高度由内容撑开（实测 274px），不可直接照搬。",
+      "decision": "D-177（三模块 hero 各自出图）",
+      "verified": "2026-12-15 实跑 check-ui 确认"
+    },
+    {
+      "page": "reading",
+      "probe": "hero",
+      "property": "backgroundImage",
+      "expected": "radial-gradient + linear-gradient（无 url，渐变底）",
+      "actual": "linear-gradient(90deg, …) + url()（整图铺底）",
+      "reason": "同 exam.hero.backgroundImage：D-177 三模块 hero 各自按渲染尺寸出图（T-162 已出手机 375×196 / 平板 768×260 两档），阅读 hero 用 hero-reading-m/t@2x.webp 整图铺底；原型早于该决策，仍是「渐变底 + 右侧 .hero__art 插画」。",
+      "decision": "D-177（三模块 hero 各自出图）",
+      "verified": "2026-12-15 实跑 check-ui 确认（reading 23 项中仅 hero 4 项不符）"
+    },
+    {
+      "page": "reading",
+      "probe": "hero",
+      "property": "backgroundSize",
+      "expected": "auto, auto",
+      "actual": "cover, cover",
+      "reason": "同 reading.hero.backgroundImage：D-177 整图铺底后由 .hero--img 统一给 cover，保证素材按 hero 宽高比铺满、不留边。",
+      "decision": "D-177（三模块 hero 各自出图）",
+      "verified": "2026-12-15 实跑 check-ui 确认"
+    },
+    {
+      "page": "reading",
+      "probe": "hero",
+      "property": "backgroundPosition",
+      "expected": "0% 0%, 0% 0%",
+      "actual": "100% 50%, 100% 50%",
+      "reason": "同 reading.hero.backgroundImage：D-177 整图主体在右侧，左侧压暗给标题留对比度，素材按 hero 尺寸出图后用 right center 对齐。",
+      "decision": "D-177（三模块 hero 各自出图）",
+      "verified": "2026-12-15 实跑 check-ui 确认"
+    },
+    {
+      "page": "reading",
+      "probe": "hero",
+      "property": "minHeight",
+      "expected": "auto",
+      "actual": "196px",
+      "reason": "同 exam.hero.minHeight：D-177 手机档锁 196px（平板 260px），避免回落到 spec 14 §2.9 禁止的 96–150px 窄条；原型 hero 高度由内容撑开，不可直接照搬。",
+      "decision": "D-177（三模块 hero 各自出图）",
+      "verified": "2026-12-15 实跑 check-ui 确认"
+    },
+    {
+      "page": "speaking",
+      "probe": "hero",
+      "property": "backgroundImage",
+      "expected": "radial-gradient + linear-gradient（无 url，渐变底）",
+      "actual": "linear-gradient(90deg, …) + url()（整图铺底）",
+      "reason": "同 exam / reading 的 hero：D-177 三模块 hero 各自按渲染尺寸出图（T-162 已出手机 375×196 / 平板 768×260 两档），口语 hero 用 hero-speaking-m/t@2x.webp 整图铺底；原型早于该决策，仍是「渐变底 + 右侧 .hero__art 插画」。",
+      "decision": "D-177（三模块 hero 各自出图）",
+      "verified": "2026-12-15 实跑 check-ui 确认（speaking 23 项中仅 hero 4 项不符）"
+    },
+    {
+      "page": "speaking",
+      "probe": "hero",
+      "property": "backgroundSize",
+      "expected": "auto, auto",
+      "actual": "cover, cover",
+      "reason": "同 speaking.hero.backgroundImage：D-177 整图铺底后由 .hero--img 统一给 cover，保证素材按 hero 宽高比铺满、不留边。",
+      "decision": "D-177（三模块 hero 各自出图）",
+      "verified": "2026-12-15 实跑 check-ui 确认"
+    },
+    {
+      "page": "speaking",
+      "probe": "hero",
+      "property": "backgroundPosition",
+      "expected": "0% 0%, 0% 0%",
+      "actual": "100% 50%, 100% 50%",
+      "reason": "同 speaking.hero.backgroundImage：D-177 整图主体在右侧，左侧压暗给标题留对比度，素材按 hero 尺寸出图后用 right center 对齐。",
+      "decision": "D-177（三模块 hero 各自出图）",
+      "verified": "2026-12-15 实跑 check-ui 确认"
+    },
+    {
+      "page": "speaking",
+      "probe": "hero",
+      "property": "minHeight",
+      "expected": "auto",
+      "actual": "196px",
+      "reason": "同 exam / reading 的 hero.minHeight：D-177 手机档锁 196px（平板 260px），避免回落到 spec 14 §2.9 禁止的 96–150px 窄条；原型 hero 高度由内容撑开，不可直接照搬。",
+      "decision": "D-177（三模块 hero 各自出图）",
+      "verified": "2026-12-15 实跑 check-ui 确认"
+    },
+    {
+      "page": "quiz",
+      "probe": "card",
+      "property": "boxShadow",
+      "expected": "rgba(15, 23, 20, 0.04) 0px 1px 2px 0px, rgba(15, 23, 20, 0.18) 0px 12px 28px -18px",
+      "actual": "原值 + rgba(255,255,255,0.7) 0 1px 0 0 inset",
+      "reason": "同 home.card：D-152 全部卡面统一加 inset 内高光。该页原先因探针取到隐藏的 `.learn-rail card` 而未参与比对，T-165 把探针改成「优先取可见元素」后才量到真实题干卡——差异是既有的 D-152 口径，不是新回归。",
+      "decision": "D-152（卡面统一质感：所有卡片带内高光）",
+      "verified": "2026-12-15 实跑 check-ui 确认"
+    },
+    {
+      "page": "card",
+      "probe": "card",
+      "property": "boxShadow",
+      "expected": "rgba(15, 23, 20, 0.04) 0px 1px 2px 0px, rgba(15, 23, 20, 0.18) 0px 12px 28px -18px",
+      "actual": "原值 + rgba(255,255,255,0.7) 0 1px 0 0 inset",
+      "reason": "同 quiz.card：D-152 内高光；T-165 探针改为优先取可见元素后才量到真实词卡。",
+      "decision": "D-152（卡面统一质感：所有卡片带内高光）",
+      "verified": "2026-12-15 实跑 check-ui 确认"
+    },
+    {
+      "page": "read",
+      "probe": "card",
+      "property": "boxShadow",
+      "expected": "rgba(15, 23, 20, 0.04) 0px 1px 2px 0px, rgba(15, 23, 20, 0.18) 0px 12px 28px -18px",
+      "actual": "原值 + rgba(255,255,255,0.7) 0 1px 0 0 inset",
+      "reason": "同 quiz.card：D-152 内高光；T-165 探针改为优先取可见元素后才量到真实词卡。",
+      "decision": "D-152（卡面统一质感：所有卡片带内高光）",
+      "verified": "2026-12-15 实跑 check-ui 确认"
+    },
+    {
+      "page": "spell",
+      "probe": "card",
+      "property": "boxShadow",
+      "expected": "rgba(15, 23, 20, 0.04) 0px 1px 2px 0px, rgba(15, 23, 20, 0.18) 0px 12px 28px -18px",
+      "actual": "原值 + rgba(255,255,255,0.7) 0 1px 0 0 inset",
+      "reason": "同 quiz.card：D-152 内高光；T-165 探针改为优先取可见元素后才量到真实词卡。",
+      "decision": "D-152（卡面统一质感：所有卡片带内高光）",
+      "verified": "2026-12-15 实跑 check-ui 确认"
+    },
+    {
+      "page": "card",
+      "probe": "btnPrimary",
+      "property": "fontSize",
+      "expected": "17px",
+      "actual": "15px",
+      "reason": "同 words.btnPrimary：--fs-strong(17px) 已按 D-143 删除，.btn 统一用 --fs-body（移动端 15px）。该页原先因探针取到隐藏的 `.btn--sm` 而未参与比对，T-165 探针改为优先取可见元素后才量到真实主按钮。",
+      "decision": "D-143（删除 --fs-strong 17px 档）",
+      "verified": "2026-12-15 实跑 check-ui 确认"
+    },
+    {
+      "page": "quiz",
+      "probe": "opt",
+      "property": "borderTopColor",
+      "expected": "rgb(212, 221, 215)",
+      "actual": "rgb(135, 148, 141)",
+      "reason": "D-214：交互控件描边改走 --color-control-border（--c-neutral-500 #87948D），对白底 3.16:1，满足 WCAG 2.2 SC 1.4.11 ≥3:1；原 --color-line-strong #D4DDD7 仅 1.39:1。选项按钮属于必须可辨识的交互控件，属有意差异。",
+      "decision": "D-214（控件描边 ≥3:1）",
+      "verified": "2026-12-16 实跑 check-ui 确认（仅该属性差异）"
+    },
+    {
+      "page": "exam-practice",
+      "probe": "opt",
+      "property": "borderTopColor",
+      "expected": "rgb(212, 221, 215)",
+      "actual": "rgb(135, 148, 141)",
+      "reason": "同 quiz.opt.borderTopColor：D-214 把交互选项描边统一到 --color-control-border（#87948D，白底 3.16:1，满足 WCAG 1.4.11 ≥3:1）。",
+      "decision": "D-214（控件描边 ≥3:1）",
+      "verified": "2026-12-16 实跑 check-ui 确认（仅该属性差异）"
+    },
+    {
+      "page": "exam-mock",
+      "probe": "opt",
+      "property": "borderTopColor",
+      "expected": "rgb(212, 221, 215)",
+      "actual": "rgb(135, 148, 141)",
+      "reason": "同 quiz.opt.borderTopColor：D-214 把交互选项描边统一到 --color-control-border（#87948D，白底 3.16:1，满足 WCAG 1.4.11 ≥3:1）。",
+      "decision": "D-214（控件描边 ≥3:1）",
+      "verified": "2026-12-16 实跑 check-ui 确认（仅该属性差异）"
     }
   ]
 }

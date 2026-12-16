@@ -1,0 +1,155 @@
+{
+  "date": "2026-12-16",
+  "base": "http://localhost:5173",
+  "viewports": {
+    "412": {
+      "vocab": {
+        "before": {
+          "summary": "共 82 词",
+          "clearButtons": 0,
+          "rows": 12,
+          "ariaPressed": 25,
+          "rowLabel": "another，adj. 另一个，未掌握",
+          "primary": 0,
+          "overflow": false
+        },
+        "filtered": {
+          "summary": "筛选后 62 / 共 82 词",
+          "clearText": "清空筛选",
+          "clearSize": {
+            "w": 60,
+            "h": 44
+          },
+          "pressedStates": [
+            "false",
+            "true",
+            "false",
+            "false"
+          ]
+        },
+        "reset": {
+          "summary": "共 82 词",
+          "clear": false,
+          "pressedAll": "true"
+        }
+      },
+      "me": {
+        "base": {
+          "primary": 1,
+          "banners": 1,
+          "tintBanners": 0,
+          "quotaPressed": 9,
+          "overflow": false,
+          "role": "hero"
+        },
+        "saved": {
+          "cls": "banner banner--ok",
+          "role": "status",
+          "text": "已保存",
+          "icon": true,
+          "bg": "rgb(255, 255, 255)",
+          "border": "rgb(207, 231, 219)"
+        },
+        "savedGone": true,
+        "error": {
+          "cls": "banner banner--error",
+          "role": "alert",
+          "text": "每日新词额度要填一个正整数。",
+          "bg": "rgb(253, 236, 233)",
+          "inputVal": "10"
+        },
+        "importInvalid": {
+          "role": "alert",
+          "text": "文件不是有效的 JSON"
+        },
+        "pendingMerge": {
+          "confirmCls": "btn btn--sm btn--list",
+          "primary": 1,
+          "stackCls": "banner banner--warn banner--stack",
+          "stackFits": true
+        },
+        "pendingReplace": {
+          "confirmCls": "btn btn--sm btn--danger",
+          "primary": 1
+        },
+        "pendingCanceled": true
+      },
+      "errors": []
+    },
+    "768": {
+      "vocab": {
+        "before": {
+          "summary": "共 82 词",
+          "clearButtons": 0,
+          "rows": 19,
+          "ariaPressed": 25,
+          "rowLabel": "another，adj. 另一个，未掌握",
+          "primary": 0,
+          "overflow": false
+        },
+        "filtered": {
+          "summary": "筛选后 62 / 共 82 词",
+          "clearText": "清空筛选",
+          "clearSize": {
+            "w": 64,
+            "h": 44
+          },
+          "pressedStates": [
+            "false",
+            "true",
+            "false",
+            "false"
+          ]
+        },
+        "reset": {
+          "summary": "共 82 词",
+          "clear": false,
+          "pressedAll": "true"
+        }
+      },
+      "me": {
+        "base": {
+          "primary": 1,
+          "banners": 1,
+          "tintBanners": 0,
+          "quotaPressed": 9,
+          "overflow": false,
+          "role": "hero"
+        },
+        "saved": {
+          "cls": "banner banner--ok",
+          "role": "status",
+          "text": "已保存",
+          "icon": true,
+          "bg": "rgb(255, 255, 255)",
+          "border": "rgb(207, 231, 219)"
+        },
+        "savedGone": true,
+        "error": {
+          "cls": "banner banner--error",
+          "role": "alert",
+          "text": "每日新词额度要填一个正整数。",
+          "bg": "rgb(253, 236, 233)",
+          "inputVal": "10"
+        },
+        "importInvalid": {
+          "role": "alert",
+          "text": "文件不是有效的 JSON"
+        },
+        "pendingMerge": {
+          "confirmCls": "btn btn--sm btn--list",
+          "primary": 1,
+          "stackCls": "banner banner--warn banner--stack",
+          "stackFits": true
+        },
+        "pendingReplace": {
+          "confirmCls": "btn btn--sm btn--danger",
+          "primary": 1
+        },
+        "pendingCanceled": true
+      },
+      "errors": []
+    }
+  },
+  "failures": []
+}

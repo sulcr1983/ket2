@@ -51,6 +51,20 @@ function seedLocal(db: IDBDatabase): Promise<unknown> {
     put(db, 'secrets', { k: 'xunfei', apisecret: 'SECRET' }),
     put(db, 'packs', { packId: 'ket-core', status: 'installed', words: [] }),
     put(db, 'backups', { k: 'old', createdAt: 1 }),
+    put(db, 'readingProgress', {
+      key: 'ket-passages-2026:p1',
+      packId: 'ket-passages-2026',
+      passageId: 'p1',
+      sentenceIndex: 2,
+      completedAt: 900,
+      updatedAt: 900,
+    }),
+    put(db, 'quizSessions', { sessionId: 'qz_draft', packId: 'ket-quiz', status: 'draft', updatedAt: 800 }),
+    put(db, 'quizSessions', { sessionId: 'qz_done', packId: 'ket-quiz', status: 'submitted', updatedAt: 850 }),
+    put(db, 'quizResults', { sessionId: 'qz_done', score: 5, submittedAt: 850 }),
+    put(db, 'speakingSessions', { sessionId: 'sp_active', packId: 'ket-speaking', status: 'active', updatedAt: 700 }),
+    put(db, 'speakingSessions', { sessionId: 'sp_done', packId: 'ket-speaking', status: 'completed', updatedAt: 750 }),
+    put(db, 'speakingResults', { sessionId: 'sp_done', score: 80, completedAt: 750 }),
   ])
 }
 
@@ -81,7 +95,7 @@ describe('backup export/import', () => {
 
     expect(document).toMatchObject({
       format: 'xiaos3-backup',
-      version: 1,
+      version: 2,
       exportedAt: 5000,
       meta: { poolVer: '2026.12.5.1' },
     })
@@ -125,6 +139,16 @@ describe('backup export/import', () => {
     )
     expect(await get<Record<string, unknown>>(db, 'pet', 'state')).toEqual(document.pet)
     expect(await get(db, 'backups', 'preImport')).toBeTruthy()
+  })
+
+  it('replaces pet exactly on full replace, including clearing when imported pet is null', async () => {
+    const document = await exportBackup(db, 5000)
+
+    await importBackup(db, { ...document, pet: null }, { mode: 'replace', now: 6000 })
+    expect(await get(db, 'pet', 'state')).toBeUndefined()
+
+    await importBackup(db, document, { mode: 'replace', now: 7000 })
+    expect(await get(db, 'pet', 'state')).toEqual(document.pet)
   })
 
   it('merges newer cards, unions reviews/events and replays pet events', async () => {
@@ -189,7 +213,7 @@ describe('backup export/import', () => {
     const document = await exportBackup(db, 5000)
 
     await expect(
-      importBackup(db, { ...document, version: 2 }, { now: 6000 }),
+      importBackup(db, { ...document, version: 3 }, { now: 6000 }),
     ).rejects.toBeInstanceOf(BackupVersionError)
     expect(await get(db, 'backups', 'preImport')).toBeUndefined()
   })
@@ -198,7 +222,7 @@ describe('backup export/import', () => {
     const document = await exportBackup(db, 5000)
     expect(parseBackupJson(serializeBackup(document))).toEqual(document)
     expect(() => parseBackupJson('not json')).toThrow(/invalid backup json/)
-    expect(() => parseBackupJson(JSON.stringify({ ...document, version: 2 }))).toThrow(
+    expect(() => parseBackupJson(JSON.stringify({ ...document, version: 3 }))).toThrow(
       BackupVersionError,
     )
   })
@@ -252,5 +276,61 @@ describe('backup export/import', () => {
 
     expect(() => assertBackupDocument(document)).not.toThrow()
     expect(parseBackupJson(JSON.stringify(document))).toEqual(document)
+  })
+
+  it('exports module progress and terminal sessions only (D-201)', async () => {
+    const document = await exportBackup(db, 5000)
+
+    expect(document.readingProgress).toHaveLength(1)
+    expect(document.quizSessions?.map((session) => session.sessionId)).toEqual(['qz_done'])
+    expect(document.quizResults?.map((result) => result.sessionId)).toEqual(['qz_done'])
+    expect(document.speakingSessions?.map((session) => session.sessionId)).toEqual(['sp_done'])
+    expect(document.speakingResults?.map((result) => result.sessionId)).toEqual(['sp_done'])
+  })
+
+  it('merges module records, keeps local results and skips in-progress sessions', async () => {
+    const document: BackupDocument = {
+      format: 'xiaos3-backup',
+      version: 2,
+      exportedAt: 1,
+      meta: {},
+      cards: [],
+      reviews: [],
+      events: [],
+      pet: null,
+      settings: [],
+      wordDay: [],
+      partProgress: [],
+      readingProgress: [
+        {
+          key: 'ket-passages-2026:p1',
+          packId: 'ket-passages-2026',
+          passageId: 'p1',
+          sentenceIndex: 9,
+          completedAt: 500,
+          updatedAt: 2000,
+        },
+      ],
+      quizSessions: [{ sessionId: 'qz_done', packId: 'ket-quiz', status: 'submitted', updatedAt: 900 }],
+      quizResults: [{ sessionId: 'qz_done', score: 9, submittedAt: 900 }],
+      speakingSessions: [{ sessionId: 'sp_active', packId: 'ket-speaking', status: 'active', updatedAt: 900 }],
+      speakingResults: [],
+    }
+
+    const result = await importBackup(db, document, { mode: 'merge', now: 6000 })
+    expect(result).toMatchObject({
+      readingProgress: 1,
+      quizSessions: 0,
+      quizResults: 0,
+      speakingSessions: 0,
+    })
+
+    expect(await get(db, 'readingProgress', 'ket-passages-2026:p1')).toMatchObject({
+      sentenceIndex: 9,
+      completedAt: 500,
+      updatedAt: 2000,
+    })
+    expect(await get(db, 'quizResults', 'qz_done')).toMatchObject({ score: 5 })
+    expect(await get(db, 'speakingSessions', 'sp_active')).toMatchObject({ status: 'active' })
   })
 })

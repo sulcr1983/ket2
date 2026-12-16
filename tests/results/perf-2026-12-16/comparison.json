@@ -1,0 +1,46 @@
+{
+  "date": "2026-12-16",
+  "from": "0.1.24 (deployment b5f2cda3-8e91-4d3a-a0d3-7ccbbface4c5)",
+  "to": "0.1.25 (deployment f44b08e9-cfeb-456d-8712-b26f7ec259c2)",
+  "method": "生产 https://ket2.pages.dev；全新 profile 首启 → 温加载 → 安装 KET 官方词库 1711 词 → 合成 3000 reviews/200 cards/300 events；412×915 CPU 4× 与 1280×800 CPU 1×；文件 prod-*.json / fix-*.json",
+  "highlights": {
+    "wordsList_1280_1x": {
+      "before": { "settleMs": 883, "taskMs": 455, "scriptMs": 79, "layoutMs": 55, "nodes": 1375, "longTasks": [106], "secondPassSettleMs": 499, "secondPassTaskMs": 265, "secondPassLongTasks": [50] },
+      "after": { "settleMs": 403, "taskMs": 237, "scriptMs": 43, "layoutMs": 43, "nodes": 575, "longTasks": [], "secondPassSettleMs": 387, "secondPassTaskMs": 190, "secondPassLongTasks": [] }
+    },
+    "wordsList_scroll_412_4x": {
+      "before": { "fps": 26.2, "p95FrameMs": 54.1, "jankOver50": 15, "scrollLongTasks": [60, 64, 53, 54, 50, 51] },
+      "after": { "fps": 53.3, "p95FrameMs": 33.4, "jankOver50": 0, "scrollLongTasks": [] }
+    },
+    "wordsList_route_412_4x": {
+      "before": { "settleMs": 1539, "taskMs": 1465, "nodes": 1375, "longTasks": [137, 341], "secondPassSettleMs": 1073, "secondPassTaskMs": 1006, "secondPassLongTasks": [125, 247] },
+      "after": { "settleMs": 1242, "taskMs": 1251, "nodes": 575, "longTasks": [64, 143, 109], "secondPassSettleMs": 1191, "secondPassTaskMs": 1163, "secondPassLongTasks": [111, 198] },
+      "note": "节点数 1375→575、滚动大幅改善；4× 降速下进入词汇表仍偏重（全量 1711 entries 读取 + 页面渲染），后续可评估虚拟列表或 Worker/缓存。"
+    },
+    "stats": {
+      "1280_1x": { "before": { "settleMs": 249, "taskMs": 128, "longTasks": [] }, "after": { "settleMs": 261, "taskMs": 127, "longTasks": [] } },
+      "412_4x_pass2": { "before": { "settleMs": 624, "taskMs": 461, "longTasks": [52] }, "after": { "settleMs": 508, "taskMs": 381, "longTasks": [51] } },
+      "note": "第一遍 4× 有波动（626→694ms task），第二遍下降；并行查询改动无可测回归，主要成本仍在渲染/布局。"
+    },
+    "otherRoutes_4x": {
+      "before": { "home": { "settleMs": 464, "taskMs": 327 }, "settings": { "settleMs": 366, "taskMs": 276 }, "wrong": { "settleMs": 409, "taskMs": 323 } },
+      "after": { "home": { "settleMs": 472, "taskMs": 344 }, "settings": { "settleMs": 398, "taskMs": 306 }, "wrong": { "settleMs": 424, "taskMs": 393 } },
+      "note": "与单次波动相当，无显著改善/回归；本轮收益集中在词汇表与首启长任务。"
+    },
+    "firstRun_longTasks": {
+      "before": { "412_4x_run": { "readyMs": 7985, "taskMs": 2329, "longTasksCount": 14, "longTaskMaxMs": 343 }, "1280_run": { "readyMs": 14303, "taskMs": 3624, "longTasksCount": 14, "longTaskMaxMs": 457 } },
+      "after": { "412_4x_run": { "readyMs": 8186, "taskMs": 2841, "longTasksCount": 3, "longTaskMaxMs": 309 }, "1280_run": { "readyMs": 9120, "taskMs": 3152, "longTasksCount": 3, "longTaskMaxMs": 347 } },
+      "note": "批次 2000→500 把首启长任务从 14 个降到 3 个；总主线程工作量与就绪时间相近（受网络波动主导）。剩余 3 个长任务（含 JSON.parse）待 Worker 化处理。"
+    },
+    "warmReload": {
+      "before": { "readyMs": 188, "fcpMs": 88, "longTasks": 0 },
+      "after": { "readyMs": 227, "fcpMs": 108, "longTasks": 0 }
+    }
+  },
+  "browserVerification": {
+    "vocabInitialRows": 40,
+    "showMoreLabel": "显示更多（剩余 42 词）",
+    "afterClickRows": 80,
+    "note": "生产 0.1.25 新 profile 实测（默认 82 词包）"
+  }
+}

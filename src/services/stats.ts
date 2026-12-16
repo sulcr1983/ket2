@@ -1,7 +1,8 @@
 import { masteryBucket } from '@/core/mastery'
+import { hasWordModule } from '@/core/pack'
 import { cardKeyFor } from '@/core/session'
 import { localDayKey } from '@/kernel/day'
-import { get, getAll } from '@/platform/idb'
+import { get, getAll, getMany } from '@/platform/idb'
 
 export interface TodayStats {
   dayKey: string
@@ -61,7 +62,8 @@ export interface StatsSummary {
   accuracy: number | null
 }
 
-export type StatsKpiKey = 'new' | 'review' | 'accuracy' | 'streak'
+/** `degrade`：口语的降级次数（录音或评测没走通，docs/spec/03 §10.4）。 */
+export type StatsKpiKey = 'new' | 'review' | 'accuracy' | 'streak' | 'sessions' | 'degrade'
 
 export interface StatsKpi {
   key: StatsKpiKey
@@ -69,6 +71,14 @@ export interface StatsKpi {
   value: number | null
   unit?: string
   hint?: string
+}
+
+export interface StatsQuizPart {
+  partId: string
+  name: string
+  score: number
+  total: number
+  pct: number
 }
 
 export interface ModuleStats {
@@ -90,6 +100,10 @@ export interface ModuleStats {
   wrongCount?: number
   spellingErrors?: StatsWordItem[]
   spellingErrorCount?: number
+  /** 真题：各题型（Part）得分。 */
+  parts?: StatsQuizPart[]
+  /** 真题：正确率最低的题型。 */
+  weakPart?: StatsQuizPart
 }
 
 /**
@@ -206,6 +220,11 @@ interface EventRecord {
   type?: string
   itemId?: string
   correct?: boolean
+  payload?: {
+    score?: unknown
+    total?: unknown
+    byPart?: unknown
+  }
 }
 
 interface PetRecord {
@@ -342,19 +361,22 @@ async function attachWords(
   items: Array<{ eid: string; count: number; lastAt?: number }>,
 ): Promise<StatsWordItem[]> {
   if (items.length === 0) return []
-  const entries = await Promise.all(
-    items.map(async (item) => {
-      const entry = await get<EntryRecord>(db, 'entries', item.eid)
-      return { item, entry }
-    }),
+  // D-211：同一事务批量 get，避免最多 80 个词各开一次事务
+  const entries = await getMany<EntryRecord>(
+    db,
+    'entries',
+    items.map((item) => item.eid),
   )
-  return entries.map(({ item, entry }) => ({
-    eid: item.eid,
-    w: entry?.w ?? item.eid,
-    zh: entry?.zh ?? entry?.senses?.[0]?.zh ?? '',
-    count: item.count,
-    ...(item.lastAt !== undefined ? { lastAt: item.lastAt } : {}),
-  }))
+  return items.map((item, index) => {
+    const entry = entries[index]
+    return {
+      eid: item.eid,
+      w: entry?.w ?? item.eid,
+      zh: entry?.zh ?? entry?.senses?.[0]?.zh ?? '',
+      count: item.count,
+      ...(item.lastAt !== undefined ? { lastAt: item.lastAt } : {}),
+    }
+  })
 }
 
 function wordItems(
@@ -437,10 +459,11 @@ async function resolvePack(
   }
   if (resolved) {
     const pack = await get<PackRecord>(db, 'packs', resolved)
-    if (pack?.status === 'installed') return { packId: resolved, pack }
+    if (pack?.status === 'installed' && hasWordModule(pack)) return { packId: resolved, pack }
   }
+  // 真题包与词包共用 packs 店（D-175）：统计只归属词包
   const packs = await getAll<PackRecord>(db, 'packs')
-  const installed = packs.find((item) => item.status === 'installed')
+  const installed = packs.find((item) => item.status === 'installed' && hasWordModule(item))
   return { packId: installed?.packId, pack: installed }
 }
 
@@ -503,11 +526,132 @@ async function buildWordsModule(context: StatsModuleContext): Promise<ModuleStat
 }
 
 /**
- * 模块适配器表：未来真题/阅读/口语上线时，只需在这里注册 buildExamModule 等。
+ * 真题适配器：真题不写 reviews（D-175 第 3 条），事实来自 `events(quiz/submit)`。
+ * 按范围累计得分点；`isScopedReview` 仍只认 words，词库统计不被真题影响。
+ */
+async function buildExamModule(context: StatsModuleContext): Promise<ModuleStats> {
+  const byPart = new Map<string, { partId: string; name: string; score: number; total: number }>()
+  let sessions = 0
+  let score = 0
+  let total = 0
+
+  for (const event of context.events) {
+    if (event.module !== 'quiz' || event.type !== 'submit') continue
+    const payload = event.payload
+    if (typeof payload?.score !== 'number' || typeof payload.total !== 'number') continue
+    sessions += 1
+    score += payload.score
+    total += payload.total
+    if (!Array.isArray(payload.byPart)) continue
+    for (const raw of payload.byPart) {
+      const part = raw as { partId?: unknown; name?: unknown; score?: unknown; total?: unknown }
+      if (typeof part.partId !== 'string' || typeof part.score !== 'number' || typeof part.total !== 'number') {
+        continue
+      }
+      const current = byPart.get(part.partId) ?? {
+        partId: part.partId,
+        name: typeof part.name === 'string' ? part.name : part.partId,
+        score: 0,
+        total: 0,
+      }
+      current.score += part.score
+      current.total += part.total
+      byPart.set(part.partId, current)
+    }
+  }
+
+  const parts: StatsQuizPart[] = [...byPart.values()]
+    .map((part) => ({ ...part, pct: part.total > 0 ? Math.round((part.score / part.total) * 100) : 0 }))
+    .sort((a, b) => a.partId.localeCompare(b.partId))
+  const weakPart = parts
+    .filter((part) => part.total > 0 && part.score < part.total)
+    .sort((a, b) => a.pct - b.pct || b.total - a.total)[0]
+  const accuracy = total > 0 ? score / total : null
+
+  return {
+    id: 'exam',
+    label: '真题',
+    available: true,
+    kpis: [
+      { key: 'sessions', label: '完成套数', value: sessions, unit: '套' },
+      { key: 'accuracy', label: '正确率', value: accuracy, unit: '%' },
+    ],
+    summary: { newLearned: 0, reviewed: 0, correct: score, total, accuracy },
+    parts,
+    ...(weakPart ? { weakPart } : {}),
+  }
+}
+
+/**
+ * 阅读适配器：阅读不写 reviews（D-175 第 3 条），事实来自 `events(passage/*)`。
+ * 读完篇数按 `complete` 事件计（已完成的篇不重复计，docs/spec/04 §4）；跟读评分取 `read-aloud` 的平均分。
+ */
+async function buildReadingModule(context: StatsModuleContext): Promise<ModuleStats> {
+  let completed = 0
+  let scored = 0
+  let scoreSum = 0
+
+  for (const event of context.events) {
+    if (event.module !== 'passage') continue
+    if (event.type === 'complete') completed += 1
+    if (event.type === 'read-aloud' && typeof event.payload?.score === 'number') {
+      scored += 1
+      scoreSum += event.payload.score
+    }
+  }
+
+  return {
+    id: 'reading',
+    label: '读课文',
+    available: true,
+    kpis: [
+      { key: 'sessions', label: '读完篇数', value: completed, unit: '篇' },
+      { key: 'accuracy', label: '跟读评分', value: scored > 0 ? scoreSum / scored / 100 : null, unit: '%' },
+    ],
+  }
+}
+
+/**
+ * 口语适配器：口语不写 reviews（D-175 第 3 条），事实来自 `events(speaking/*)`。
+ * 完成对话数按 `complete` 计；平均评分取已评分轮次（`turn` 且有分数）的平均；降级次数按 `degrade` 计。
+ */
+async function buildSpeakingModule(context: StatsModuleContext): Promise<ModuleStats> {
+  let completed = 0
+  let scored = 0
+  let scoreSum = 0
+  let degraded = 0
+
+  for (const event of context.events) {
+    if (event.module !== 'speaking') continue
+    if (event.type === 'complete') completed += 1
+    if (event.type === 'degrade') degraded += 1
+    if (event.type === 'turn' && typeof event.payload?.score === 'number') {
+      scored += 1
+      scoreSum += event.payload.score
+    }
+  }
+
+  return {
+    id: 'speaking',
+    label: '口语',
+    available: true,
+    kpis: [
+      { key: 'sessions', label: '完成对话', value: completed, unit: '次' },
+      { key: 'accuracy', label: '平均评分', value: scored > 0 ? scoreSum / scored / 100 : null, unit: '%' },
+      { key: 'degrade', label: '降级次数', value: degraded, unit: '次', hint: '未评上分' },
+    ],
+  }
+}
+
+/**
+ * 模块适配器表：口语上线时只需在这里注册。
  * 页面只消费 ModuleStats，Tab、卡片布局与 Sheet 不需要改。
  */
 const MODULE_ADAPTERS: Partial<Record<StatsModuleId, ModuleAdapter>> = {
   words: buildWordsModule,
+  exam: buildExamModule,
+  reading: buildReadingModule,
+  speaking: buildSpeakingModule,
 }
 
 export async function getStatsDashboard(
@@ -520,12 +664,31 @@ export async function getStatsDashboard(
   const { packId, pack } = await resolvePack(db, options.packId)
   const words = uniqueWords(pack)
 
-  const reviews = await getAll<ReviewRecord>(
-    db,
-    'reviews',
-    IDBKeyRange.bound(window.from, window.to, false, true),
-    'ts',
-  )
+  // D-211：四个只读查询互不依赖，并行读取；cards 只读当前包前缀
+  const cardsPrefix = packId ? `w:${packId}:` : ''
+  const [reviews, cards, events, pet] = await Promise.all([
+    getAll<ReviewRecord>(
+      db,
+      'reviews',
+      IDBKeyRange.bound(window.from, window.to, false, true),
+      'ts',
+    ),
+    packId
+      ? getAll<CardRecord>(
+          db,
+          'cards',
+          IDBKeyRange.bound(cardsPrefix, `${cardsPrefix}\uffff`),
+        ).then(cardMap)
+      : Promise.resolve(new Map<string, CardRecord>()),
+    getAll<EventRecord>(
+      db,
+      'events',
+      IDBKeyRange.bound(window.from, window.to, false, true),
+      'ts',
+    ),
+    get<PetRecord>(db, 'pet', 'state'),
+  ])
+
   const scoped = reviews.filter((review) => isScopedReview(review, packId))
   const summary = summarise(scoped)
   const todayWindow = rangeWindow('today', now)
@@ -547,16 +710,6 @@ export async function getStatsDashboard(
   const trend = buildSeries(scoped, trendFrom, dayStart(now) + DAY_MS)
   const activity = buildSeries(scoped, dayStart(now) - 29 * DAY_MS, dayStart(now) + DAY_MS)
 
-  const cards = packId
-    ? cardMap(await getAll<CardRecord>(db, 'cards'))
-    : new Map<string, CardRecord>()
-  const events = await getAll<EventRecord>(
-    db,
-    'events',
-    IDBKeyRange.bound(window.from, window.to, false, true),
-    'ts',
-  )
-  const pet = await get<PetRecord>(db, 'pet', 'state')
   const dayStreak = Math.max(0, Number(pet?.dayStreak ?? 0))
 
   const context: StatsModuleContext = {
@@ -606,15 +759,13 @@ export async function getStatsDashboard(
 export async function getMinimalStats(db: IDBDatabase, now = Date.now()): Promise<MinimalStats> {
   const start = dayStart(now)
   const end = start + DAY_MS
-  const reviews = await getAll<ReviewRecord>(
-    db,
-    'reviews',
-    IDBKeyRange.bound(start, end),
-    'ts',
-  )
+  // D-211：review 与 pet 并行读取
+  const [reviews, pet] = await Promise.all([
+    getAll<ReviewRecord>(db, 'reviews', IDBKeyRange.bound(start, end), 'ts'),
+    get<PetRecord>(db, 'pet', 'state'),
+  ])
 
   const summary = summarise(reviews)
-  const pet = await get<PetRecord>(db, 'pet', 'state')
 
   return {
     today: {

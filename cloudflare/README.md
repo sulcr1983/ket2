@@ -1,22 +1,28 @@
-# ket2 Cloudflare 资源命名（2026-12-06）
+# ket2 Cloudflare 资源命名（2026-12-06，2026-12-15 更新）
 
-> 只记录命名与边界；Worker 代码在 S5 前不实现、不复制 V1/V2 代码。
+> 只记录命名与边界；Worker 代码按 V3 契约重写，不复制 V1/V2 代码。
 
-## 已创建（仅新资源，未部署内容）
+## 已创建
 
 | 资源 | 名称 | 地址/说明 |
 |---|---|---|
-| Pages 项目 | `ket2` | `https://ket2.pages.dev`（首次部署后可用） |
-| R2 内容桶 | `ket2-cloud-packs` | 词池/包/媒体公开只读 |
-| R2 备份桶 | `ket2-cloud-backup` | 家庭加密快照 |
-
-## 计划（S5，未创建 Worker）
-
-| 资源 | 名称 | 说明 |
-|---|---|---|
-| Worker | `ket2-cloud` | 内容只读 + 备份条件写 + AI 转写路由（按 V3 契约重写，不抄 V1/V2） |
-| Worker 自定义域 | `ket2-cloud.tizifree.ccwu.cc` | 沿用旧域的区域，仅换 ket2 前缀；待 Worker 首次部署时绑定 |
+| Pages 项目 | `ket2` | `https://ket2.pages.dev` |
+| R2 内容桶 | `ket2-cloud-packs` | 词池/包/媒体公开只读（未发布内容） |
+| R2 备份桶 | `ket2-cloud-backup` | 云同步日志 + 云端备份（T-104b 起使用） |
+| Worker | `ket2-cloud` | `https://ket2-cloud.tizifree.ccwu.cc`（自定义域）；`https://ket2-cloud.sulcr-hotnews.workers.dev` 备用（本机网络不可达） |
 | Pages 自定义域 | 暂不绑定 | 沿用旧 Pages 只使用 pages.dev 的做法 |
+
+## Worker（T-104b，D-207 / D-208）
+
+- 源文件：`cloudflare/worker/src/*.ts`（入口 `index.ts`）+ `cloudflare/worker/wrangler.toml`；绑定 `BACKUP_BUCKET` / `PACKS_BUCKET`。
+- 部署（钉版本；wrangler 不进 `package.json`；**工作目录必须是 `cloudflare/worker`**，避免根目录 `.env` 被读入）：
+
+```bash
+cd cloudflare/worker && npx wrangler@4.173.1 deploy
+```
+
+- 存储布局、接口与鉴权见 `docs/spec/08-同步与备份.md` §6.1。
+- 回滚：`npx wrangler@4.173.1 rollback`（R2 数据不随 Worker 回滚删除）。
 
 ## 环境
 
@@ -26,6 +32,6 @@
 
 ## 约束
 
-- S5 前不部署 Worker/同步。
 - 不复制 V1/V2 Worker 代码；V3 Worker 按契约重写。
-- 工作池/媒体只进 `ket2-cloud-packs`；备份密文只进 `ket2-cloud-backup`。
+- 工作池/媒体只进 `ket2-cloud-packs`；同步日志与备份只进 `ket2-cloud-backup`。
+- 自定义域 `ket2-cloud.tizifree.ccwu.cc` 是独立主机名，不改动 V1 的 `tizifree.ccwu.cc/*` 路由。

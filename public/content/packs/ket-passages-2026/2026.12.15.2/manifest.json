@@ -1,0 +1,12 @@
+{
+  "packId": "ket-passages-2026",
+  "version": "2026.12.15.2",
+  "schemaVersion": 1,
+  "name": "A2–B1 阅读课文",
+  "count": 348,
+  "sha256": "340c6f18029beed2afbd7a6ff9b5144c820eaab01ec75c19d87cdb61e3c55802",
+  "rawBytes": 1504963,
+  "path": "pack.json",
+  "source": "content/source/data/passages",
+  "generatedAt": "2026-12-15T06:06:01.625Z"
+}

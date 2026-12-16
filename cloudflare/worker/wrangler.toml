@@ -1,0 +1,22 @@
+name = "ket2-cloud"
+main = "src/index.ts"
+compatibility_date = "2026-12-01"
+workers_dev = true
+
+# D-208：workers.dev 在用户网络被 DNS 污染不可达，按原计划绑定自定义域。
+# 这是独立主机名的 Custom Domain，不改动 V1 的 tizifree.ccwu.cc/* 路由。
+routes = [{ pattern = "ket2-cloud.tizifree.ccwu.cc", custom_domain = true }]
+
+# D-207：只用 Worker + R2，不引入 D1 / KV / Durable Objects。
+# BACKUP_BUCKET 存同步日志与备份；PACKS_BUCKET 是内容桶的只读绑定（spec 11 §4.4），T-104b 暂不读写。
+[[r2_buckets]]
+binding = "BACKUP_BUCKET"
+bucket_name = "ket2-cloud-backup"
+
+[[r2_buckets]]
+binding = "PACKS_BUCKET"
+bucket_name = "ket2-cloud-packs"
+
+[observability.logs]
+enabled = true
+invocation_logs = true

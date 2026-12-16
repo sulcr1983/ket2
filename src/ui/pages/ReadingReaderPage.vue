@@ -1,0 +1,929 @@
+<script setup lang="ts">
+/**
+ * 阅读器与完成反馈（原型 11–16 屏 / spec 04 §3 §4 / spec 14 §3.14；T-156）
+ *
+ * - 正文：杂志式排版；点词查词（Sheet / 横屏常驻卡）、逐句高亮、译文开关、播放条。
+ * - 音频缺失（`audio.status = none`）：顶部提示 + 播放键禁用，读完同样算完成（§7）。
+ * - 读完点「完成」：首次完成写 `events(passage/complete)` 并按 D-190 结算；重读不重复结算。
+ * - 完成反馈与跟读（可选）在本页内切换，不新增路由：跟读走讯飞句子评测，不写 FSRS。
+ * - 样式全部来自 `src/ui/components.css`，本页不写 scoped（spec 14 §8.2 第 9 条）。
+ */
+import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue'
+import { useRoute, useRouter } from 'vue-router'
+import SheetShell from '@/ui/components/SheetShell.vue'
+import ReadingWordCard from '@/ui/components/ReadingWordCard.vue'
+import { useApp } from '@/ui/composables/useApp'
+import { useBackNav } from '@/ui/composables/useBackNav'
+import { usePageState, type PageState } from '@/ui/composables/usePageState'
+import { useWordAudioPlayer } from '@/ui/composables/useWordAudioPlayer'
+import { createOpId } from '@/kernel/opid'
+import { COMPLETION_STARS } from '@/core/reward'
+import {
+  confirmedKeyWords,
+  tokenizeSentence,
+  type ReadingPassage,
+  type ReadingToken,
+} from '@/core/reading'
+import type { PoolEntry } from '@/core/pack'
+import { getReadingPassage, listReadingPassages } from '@/services/content/reading'
+import {
+  completeReading,
+  recordLookup,
+  recordPlayFailure,
+  recordReadAloud,
+  saveReadingPosition,
+  startReading,
+} from '@/services/reading/progress'
+import { getWordEntries, lookupWord } from '@/services/reading/lookup'
+import { addPassageWordsToPack, setPassageWordFavorite } from '@/services/reading/words'
+import { getPassageSentenceAudio, type PassageAudioStatus } from '@/services/reading/audio'
+import type { AddWordsToPackResult } from '@/services/learning/add-words'
+import { listFavorites } from '@/services/learning/library'
+import { settleSession, type SettleResult } from '@/services/pet/settle'
+import { getPetView, type PetView } from '@/services/pet/read'
+import { getIseKeys } from '@/services/secrets'
+import { evaluateSentence, type IseKeys } from '@/platform/ise'
+import { startRecording, type RecordingSession } from '@/platform/recorder'
+import { userText } from '@/ui/composables/errorText'
+
+type ReadPhase = 'idle' | 'recording' | 'submitting'
+
+const WAVE_HEIGHTS = ['30%', '70%', '45%', '85%', '55%', '35%', '75%', '40%']
+
+const route = useRoute()
+const router = useRouter()
+const app = useApp()
+const backNav = useBackNav()
+const wordAudio = useWordAudioPlayer(() => app.db.value)
+
+const packId = computed(() => String(route.params.packId ?? ''))
+const passageId = computed(() => String(route.params.passageId ?? ''))
+
+const loading = ref(true)
+const error = ref('')
+const passage = ref<ReadingPassage>()
+const current = ref(0)
+const playing = ref(false)
+const showZh = ref(false)
+const audioHint = ref('')
+const actionError = ref('')
+const completing = ref(false)
+const done = ref(false)
+const firstTime = ref(false)
+const settle = ref<SettleResult>()
+const pet = ref<PetView>()
+const nextPassageId = ref('')
+const keyWordRows = ref<Array<{ eid: string; entry: PoolEntry }>>([])
+
+const lookupWordText = ref('')
+const lookupStatus = ref<'found' | 'missing' | ''>('')
+const lookupEntry = ref<PoolEntry>()
+const lookupOpen = ref(false)
+const lookupBusy = ref(false)
+const lookupMessage = ref('')
+const favEids = ref<Set<string>>(new Set())
+
+const readPhase = ref<ReadPhase>('idle')
+const readScore = ref<number | null>(null)
+const readScored = ref(false)
+const readHint = ref('')
+const readCount = ref(0)
+const keys = ref<IseKeys | null>(null)
+let recording: RecordingSession | undefined
+
+/** 横屏（≥1024 且 landscape）：查词卡常驻右侧辅助栏，不弹 Sheet（spec 14 §2.6.1）。 */
+const wide = ref(false)
+let wideQuery: MediaQueryList | undefined
+
+const pageState = computed<PageState>(() => (loading.value ? 'loading' : error.value ? 'error' : ''))
+usePageState(pageState)
+
+const sentences = computed(() => passage.value?.sentences ?? [])
+const lastIndex = computed(() => Math.max(0, sentences.value.length - 1))
+const hasAudio = computed(() => passage.value?.audio.status === 'ok')
+const tokenized = computed(() => sentences.value.map((sentence) => tokenizeSentence(sentence)))
+const passageMeta = computed(() => {
+  const p = passage.value
+  return p ? `${p.level} · ${p.sentences.length} 句 · ${p.words} 词` : ''
+})
+const statusText = computed(() => {
+  const position = `第 ${current.value + 1} / ${sentences.value.length} 句`
+  if (!hasAudio.value) return `${position} · 暂无音频`
+  return `${position} · ${playing.value ? '播放中' : '已暂停'}`
+})
+const readAloudSentence = computed(() => sentences.value[current.value])
+const stars = computed(() => (firstTime.value ? (settle.value?.stars ?? COMPLETION_STARS) : 0))
+const energyDelta = computed(() => (firstTime.value ? (settle.value?.energyDelta ?? 0) : 0))
+const energy = computed(() => pet.value?.state.energy ?? 0)
+const streak = computed(() => pet.value?.state.dayStreak ?? 0)
+const lookupFav = computed(() => (lookupEntry.value ? favEids.value.has(lookupEntry.value.eid) : false))
+const readLabel = computed(() => {
+  if (readPhase.value === 'recording') return '停止并评分'
+  if (readPhase.value === 'submitting') return '评分中…'
+  return readScored.value ? '再读一次' : '点我开始跟读'
+})
+
+let audio: HTMLAudioElement | null = null
+let objectUrl = ''
+let playToken = 0
+
+function newOpId(): string {
+  return createOpId(app.deviceId.value)
+}
+
+function syncWide(): void {
+  wide.value = Boolean(wideQuery?.matches)
+}
+
+function stopAudio(): void {
+  playToken += 1
+  if (audio) {
+    audio.onended = null
+    audio.onerror = null
+    audio.pause()
+    audio = null
+  }
+  if (objectUrl) {
+    URL.revokeObjectURL(objectUrl)
+    objectUrl = ''
+  }
+  playing.value = false
+}
+
+function audioHintOf(status: PassageAudioStatus): string {
+  if (status === 'offline') return '现在离线，这一句的音频还没缓存，可以先读文本。'
+  if (status === 'missing') return '这一句的音频不在本机，可以先读文本。'
+  return '这一句的音频没能取到，可以再试一次。'
+}
+
+function scrollToCurrent(): void {
+  const sentence = readAloudSentence.value
+  if (!sentence || typeof document === 'undefined') return
+  document
+    .querySelector<HTMLElement>(`[data-sid="${sentence.sid}"]`)
+    ?.scrollIntoView({ block: 'nearest' })
+}
+
+/** 切到完成反馈时把内容区滚回顶部：用户是滚到正文末尾才点「完成」的。 */
+function scrollContentToTop(): void {
+  if (typeof document === 'undefined') return
+  const content = document.querySelector<HTMLElement>('.content')
+  if (content) content.scrollTop = 0
+}
+
+async function savePosition(index: number): Promise<void> {
+  const db = app.db.value
+  if (!db) return
+  try {
+    await saveReadingPosition(db, {
+      packId: packId.value,
+      passageId: passageId.value,
+      sentenceIndex: index,
+    })
+  } catch (e) {
+    actionError.value = `阅读位置没能保存：${userText(e)}`
+  }
+}
+
+async function playCurrent(): Promise<void> {
+  const db = app.db.value
+  const sentence = readAloudSentence.value
+  if (!db || !sentence || !hasAudio.value) return
+
+  stopAudio()
+  const token = playToken
+  playing.value = true
+  audioHint.value = ''
+
+  const result = await getPassageSentenceAudio(sentence.audio)
+  if (token !== playToken) return
+  /**
+   * 只有「已缓存 / 刚取到」才交给 `<audio>`：离线未缓存（`offline`）、本机没有（`missing`）、
+   * 取失败（`failed`）都在加载阶段就判定，提示语才准——`offline` 仍带 `url`，
+   * 交给 `<audio>` 会退化成 `onerror` 的「放不出来」，分不清是没缓存还是解码失败。
+   */
+  if (result.status !== 'cached' && result.status !== 'fetched') {
+    playing.value = false
+    audioHint.value = audioHintOf(result.status)
+    void recordPlayFailure(db, {
+      packId: packId.value,
+      passageId: passageId.value,
+      sid: sentence.sid,
+      reason: result.status,
+      opId: newOpId(),
+      deviceId: app.deviceId.value,
+    }).catch(() => undefined)
+    return
+  }
+
+  const url = result.url ?? URL.createObjectURL(result.blob as Blob)
+  objectUrl = result.url ? '' : url
+  const element = new Audio(url)
+  audio = element
+  element.onended = () => {
+    if (audio !== element) return
+    if (current.value < lastIndex.value) goSentence(current.value + 1)
+    else stopAudio()
+  }
+  element.onerror = () => {
+    if (audio !== element) return
+    stopAudio()
+    audioHint.value = '这一句的音频放不出来，可以先读文本。'
+    void recordPlayFailure(db, {
+      packId: packId.value,
+      passageId: passageId.value,
+      sid: sentence.sid,
+      reason: 'decode',
+      opId: newOpId(),
+      deviceId: app.deviceId.value,
+    }).catch(() => undefined)
+  }
+  try {
+    await element.play()
+  } catch {
+    if (token !== playToken) return
+    stopAudio()
+    audioHint.value = '浏览器阻止了播放，点一下播放键再试。'
+  }
+}
+
+function togglePlay(): void {
+  if (playing.value) stopAudio()
+  else void playCurrent()
+}
+
+function goSentence(index: number): void {
+  if (!passage.value) return
+  const next = Math.min(Math.max(0, index), lastIndex.value)
+  const wasPlaying = playing.value
+  current.value = next
+  void savePosition(next)
+  void nextTick(scrollToCurrent)
+  if (wasPlaying) void playCurrent()
+}
+
+async function tapToken(token: ReadingToken, sid: string): Promise<void> {
+  const db = app.db.value
+  if (!token.word || !db) return
+  lookupWordText.value = token.text
+  lookupMessage.value = ''
+  lookupBusy.value = true
+  try {
+    const result = await lookupWord(db, token.text)
+    lookupStatus.value = result.status
+    lookupEntry.value = result.entry
+    void recordLookup(db, {
+      passageId: passageId.value,
+      sid,
+      word: token.text,
+      ...(result.entry ? { eid: result.entry.eid } : {}),
+      opId: newOpId(),
+      deviceId: app.deviceId.value,
+    }).catch(() => undefined)
+  } catch (e) {
+    lookupStatus.value = 'missing'
+    lookupEntry.value = undefined
+    lookupMessage.value = `查词失败：${userText(e)}`
+  } finally {
+    lookupBusy.value = false
+  }
+  if (!wide.value) lookupOpen.value = true
+}
+
+function openKeyWord(row: { eid: string; entry: PoolEntry }): void {
+  lookupWordText.value = row.entry.w
+  lookupStatus.value = 'found'
+  lookupEntry.value = row.entry
+  lookupMessage.value = ''
+  if (!wide.value) lookupOpen.value = true
+}
+
+async function toggleFavorite(): Promise<void> {
+  const db = app.db.value
+  const entry = lookupEntry.value
+  if (!db || !entry || lookupBusy.value) return
+  const next = !favEids.value.has(entry.eid)
+  lookupBusy.value = true
+  lookupMessage.value = ''
+  try {
+    await setPassageWordFavorite(db, { eid: entry.eid, fav: next })
+    const updated = new Set(favEids.value)
+    if (next) updated.add(entry.eid)
+    else updated.delete(entry.eid)
+    favEids.value = updated
+    lookupMessage.value = next ? '已收藏到当前词库。' : '已取消收藏。'
+  } catch (e) {
+    lookupMessage.value = `没能收藏：${userText(e)}`
+  } finally {
+    lookupBusy.value = false
+  }
+}
+
+function addResultText(result: AddWordsToPackResult): string {
+  const parts: string[] = []
+  if (result.created.length) parts.push(`已加入 ${result.created.length} 个词`)
+  if (result.existing.length) parts.push(`${result.existing.length} 个词已经在背词里`)
+  if (result.notInPack.length) parts.push(`${result.notInPack.length} 个词当前词库没有覆盖`)
+  if (result.notFound.length) parts.push(`${result.notFound.length} 个词词池里没有`)
+  return parts.join('；') || '没有可加入的词'
+}
+
+async function addWords(words: string[]): Promise<void> {
+  const db = app.db.value
+  const p = passage.value
+  if (!db || !p || words.length === 0 || lookupBusy.value) return
+  lookupBusy.value = true
+  lookupMessage.value = ''
+  try {
+    const result = await addPassageWordsToPack(db, {
+      passageId: p.passageId,
+      words,
+      opId: newOpId(),
+      deviceId: app.deviceId.value,
+    })
+    lookupMessage.value = addResultText(result)
+  } catch (e) {
+    lookupMessage.value = `没能加入背词：${userText(e)}`
+  } finally {
+    lookupBusy.value = false
+  }
+}
+
+async function speakWord(): Promise<void> {
+  const entry = lookupEntry.value
+  if (!entry) return
+  lookupMessage.value = ''
+  await wordAudio.play(entry.eid, {
+    missingHint: '这个词暂时没有发音。',
+    blockedHint: '浏览器阻止了播放，点一下再试。',
+  })
+  if (wordAudio.hint.value) lookupMessage.value = wordAudio.hint.value
+}
+
+async function loadNext(): Promise<void> {
+  const db = app.db.value
+  const p = passage.value
+  if (!db || !p) return
+  const list = await listReadingPassages(db, packId.value).catch(() => [])
+  const index = list.findIndex((item) => item.passageId === p.passageId)
+  nextPassageId.value = index >= 0 ? (list[index + 1]?.passageId ?? '') : ''
+}
+
+async function complete(): Promise<void> {
+  const db = app.db.value
+  const p = passage.value
+  if (!db || !p || completing.value) return
+  completing.value = true
+  actionError.value = ''
+  stopAudio()
+  try {
+    const opId = newOpId()
+    const result = await completeReading(db, {
+      packId: packId.value,
+      passageId: p.passageId,
+      opId,
+      deviceId: app.deviceId.value,
+    })
+    firstTime.value = !result.alreadyCompleted
+    readCount.value = result.progress.readAloud?.count ?? readCount.value
+    if (!result.alreadyCompleted) {
+      // D-190：结算 opId = 完成 opId + `_settle`，与完成事件不共用 opId
+      settle.value = await settleSession(db, {
+        kind: 'passage',
+        summary: { completed: 1 },
+        opId: `${opId}_settle`,
+        deviceId: app.deviceId.value,
+      })
+    }
+    pet.value = await getPetView(db).catch(() => undefined)
+    await loadNext()
+    done.value = true
+    await nextTick()
+    scrollContentToTop()
+  } catch (e) {
+    actionError.value = `没能记录完成，可以再试一次：${userText(e)}`
+  } finally {
+    completing.value = false
+  }
+}
+
+function reasonText(reason: string): string {
+  switch (reason) {
+    case 'no-key':
+      return '还没配置讯飞密钥，本次未评分。'
+    case 'offline':
+      return '当前离线，本次未评分。'
+    case '48195':
+      return '语音服务暂时不可用，本次未评分。'
+    case 'denied':
+      return '没有麦克风权限，本次未评分。'
+    case 'no-device':
+    case 'unsupported':
+      return '这台设备暂时无法录音，本次未评分。'
+    case 'invalid-text':
+      return '这一句太长，评测服务不收，本次未评分。'
+    case 'invalid-audio':
+    case 'empty':
+    case 'decode':
+      return '没有录到声音，本次未评分，可以再试一次。'
+    default:
+      return '语音服务暂时不可用，本次未评分。'
+  }
+}
+
+async function toggleRead(): Promise<void> {
+  if (readPhase.value === 'recording') {
+    await stopAndEvaluate()
+    return
+  }
+  if (readPhase.value === 'submitting') return
+
+  readHint.value = ''
+  readScore.value = null
+  readScored.value = false
+  const started = await startRecording({
+    onAutoStop: () => {
+      void stopAndEvaluate()
+    },
+  })
+  if (!('stop' in started)) {
+    readHint.value = reasonText(started.reason)
+    return
+  }
+  recording = started
+  readPhase.value = 'recording'
+}
+
+async function stopAndEvaluate(): Promise<void> {
+  const db = app.db.value
+  const p = passage.value
+  const sentence = readAloudSentence.value
+  const session = recording
+  if (!db || !p || !sentence || !session) return
+
+  readPhase.value = 'submitting'
+  const outcome = await session.stop()
+  recording = undefined
+
+  let evaluated: Awaited<ReturnType<typeof evaluateSentence>>
+  if (!outcome.ok) {
+    evaluated = { ok: false, reason: 'invalid-audio' }
+    readHint.value = reasonText(outcome.reason)
+  } else {
+    evaluated = await evaluateSentence({ refText: sentence.en, pcm: outcome.pcm }, { keys: keys.value })
+    if (!evaluated.ok) readHint.value = reasonText(evaluated.reason)
+  }
+
+  if (evaluated.ok) {
+    readScored.value = true
+    readScore.value = evaluated.result.score
+  }
+
+  try {
+    const result = await recordReadAloud(db, {
+      packId: packId.value,
+      passageId: p.passageId,
+      sid: sentence.sid,
+      scored: evaluated.ok,
+      ...(evaluated.ok ? { score: evaluated.result.score } : {}),
+      ...(evaluated.ok ? {} : { reason: evaluated.reason }),
+      opId: newOpId(),
+      deviceId: app.deviceId.value,
+    })
+    readCount.value = result.progress.readAloud?.count ?? readCount.value
+  } catch {
+    // 事件写入失败不阻断完成反馈
+  }
+
+  readPhase.value = 'idle'
+}
+
+function exit(): void {
+  stopAudio()
+  recording?.cancel()
+  recording = undefined
+  backNav.back({ name: 'reading' })
+}
+
+/** 完成反馈里的「回课文列表」：明确回模块首页，不走历史返回（避免回到上一篇阅读器）。 */
+function goList(): void {
+  stopAudio()
+  recording?.cancel()
+  recording = undefined
+  void router.push({ name: 'reading' })
+}
+
+function goNext(): void {
+  if (!nextPassageId.value) return
+  void router.replace({
+    name: 'readingPassage',
+    params: { packId: packId.value, passageId: nextPassageId.value },
+  })
+}
+
+async function load(): Promise<void> {
+  loading.value = true
+  error.value = ''
+  done.value = false
+  firstTime.value = false
+  settle.value = undefined
+  nextPassageId.value = ''
+  showZh.value = false
+  lookupStatus.value = ''
+  lookupEntry.value = undefined
+  lookupOpen.value = false
+  lookupMessage.value = ''
+  audioHint.value = ''
+  actionError.value = ''
+  readHint.value = ''
+  readScore.value = null
+  readScored.value = false
+  stopAudio()
+
+  try {
+    await app.boot()
+    const db = app.db.value
+    if (!db) return
+    const p = await getReadingPassage(db, passageId.value)
+    if (!p) {
+      error.value = '这篇课文已经不在本机了。'
+      return
+    }
+    passage.value = p
+    const started = await startReading(db, {
+      packId: packId.value,
+      passageId: p.passageId,
+      opId: newOpId(),
+      deviceId: app.deviceId.value,
+    })
+    current.value = started.progress.sentenceIndex
+    readCount.value = started.progress.readAloud?.count ?? 0
+    keys.value = await getIseKeys(db).catch(() => null)
+
+    const refs = confirmedKeyWords(p)
+    const entries = await getWordEntries(db, refs.map((ref) => ref.eid))
+    keyWordRows.value = refs
+      .map((ref, index) => ({ eid: ref.eid, entry: entries[index] }))
+      .filter((row): row is { eid: string; entry: PoolEntry } => Boolean(row.entry))
+    favEids.value = new Set((await listFavorites(db).catch(() => [])).map((item) => item.eid))
+
+    await nextTick()
+    scrollToCurrent()
+  } catch (e) {
+    error.value = userText(e)
+  } finally {
+    loading.value = false
+  }
+}
+
+watch([packId, passageId], () => {
+  void load()
+}, { immediate: true })
+
+onMounted(() => {
+  if (typeof window === 'undefined' || !window.matchMedia) return
+  wideQuery = window.matchMedia('(min-width: 1024px) and (orientation: landscape)')
+  syncWide()
+  wideQuery.addEventListener('change', syncWide)
+})
+
+onBeforeUnmount(() => {
+  stopAudio()
+  recording?.cancel()
+  recording = undefined
+  wideQuery?.removeEventListener('change', syncWide)
+})
+</script>
+
+<template>
+  <section class="screen">
+    <div class="lightbar">
+      <div class="topbar">
+        <button class="iconbtn iconbtn--plain" type="button" aria-label="返回" @click="exit">
+          <UIcon name="i-ph-caret-right" class="rotate-180" />
+        </button>
+        <div class="topbar__title">
+          {{ done ? '读完啦' : passage?.title ?? '课文' }}
+          <span class="topbar__sub">{{ done ? passage?.title : passageMeta }}</span>
+        </div>
+        <button
+          v-if="!done"
+          class="iconbtn iconbtn--plain"
+          type="button"
+          :aria-label="showZh ? '关闭译文' : '显示译文'"
+          :aria-pressed="showZh"
+          @click="showZh = !showZh"
+        >
+          <UIcon name="i-ph-translate" />
+        </button>
+      </div>
+    </div>
+
+    <div class="content content--split content--col-b-plain content--col-b content--detail">
+      <!-- 阅读器 -->
+      <template v-if="passage && !done">
+        <div class="col-a">
+          <div v-if="actionError" class="banner banner--error" role="alert">
+            <UIcon name="i-ph-warning-circle-fill" />
+            <span>{{ actionError }}</span>
+          </div>
+
+          <div v-if="!hasAudio" class="banner banner--warn" role="status">
+            <UIcon name="i-ph-speaker-slash" />
+            <span>这篇课文暂时没有音频，可以先读文本；读完同样算完成。</span>
+          </div>
+
+          <div v-if="audioHint" class="banner banner--warn" role="status">
+            <UIcon name="i-ph-info" />
+            <span>{{ audioHint }}</span>
+          </div>
+
+          <article class="card">
+            <div class="passage" :class="{ 'passage--zh': showZh }">
+              <h1 class="passage__title">{{ passage.title }}</h1>
+              <p class="passage__meta">{{ passageMeta }}</p>
+              <p class="passage__para">
+                <template v-for="(sentence, index) in sentences" :key="sentence.sid">
+                  <span
+                    class="sent"
+                    :class="{ 'is-current': index === current, 'is-read': index < current }"
+                    :data-sid="sentence.sid"
+                  >
+                    <template v-for="(token, tokenIndex) in tokenized[index]" :key="tokenIndex">
+                      <button
+                        v-if="token.word"
+                        class="sent__w"
+                        :class="{ kw: Boolean(token.eid) }"
+                        type="button"
+                        @click="tapToken(token, sentence.sid)"
+                      >{{ token.text }}</button>
+                      <template v-else>{{ token.text }}</template>
+                    </template>
+                    <span v-if="showZh" class="sent__zh">{{ sentence.zh }}</span>
+                  </span>
+                  {{ ' ' }}
+                </template>
+              </p>
+            </div>
+            <button
+              class="btn btn--secondary btn--block"
+              type="button"
+              :disabled="completing"
+              @click="complete"
+            >
+              {{ completing ? '正在记录…' : '读完了，完成这一篇' }}
+            </button>
+          </article>
+        </div>
+
+        <div class="col-b">
+          <section class="card">
+            <span class="card__title">句子</span>
+            <div class="list">
+              <button
+                v-for="(sentence, index) in sentences"
+                :key="sentence.sid"
+                class="list__item"
+                type="button"
+                @click="goSentence(index)"
+              >
+                <b class="part__pct">{{ index + 1 }}</b>
+                <span class="grow"><span class="meta">{{ sentence.en }}</span></span>
+                <span v-if="index === current" class="chip chip--amber">
+                  {{ playing ? '播放中' : '当前句' }}
+                </span>
+              </button>
+            </div>
+          </section>
+
+          <section class="card">
+            <span class="card__title">重点词</span>
+            <div v-if="keyWordRows.length" class="list">
+              <button
+                v-for="row in keyWordRows"
+                :key="row.eid"
+                class="list__item"
+                type="button"
+                @click="openKeyWord(row)"
+              >
+                <span class="grow">
+                  <span class="entry__name">{{ row.entry.w }}</span>
+                  <span class="entry__sub">{{ row.entry.zh ?? '' }}</span>
+                </span>
+                <UIcon name="i-ph-caret-right" />
+              </button>
+            </div>
+            <p v-else class="meta">本篇还没有确认的重点词。</p>
+            <button
+              v-if="keyWordRows.length"
+              class="btn btn--secondary btn--block"
+              type="button"
+              :disabled="lookupBusy"
+              @click="addWords(keyWordRows.map((row) => row.entry.w))"
+            >
+              全部加入背词
+            </button>
+            <p v-if="lookupMessage" class="meta">{{ lookupMessage }}</p>
+          </section>
+        </div>
+
+        <aside class="col-b--detail" aria-label="查词">
+          <ReadingWordCard
+            v-if="lookupStatus"
+            :word="lookupWordText"
+            :status="lookupStatus"
+            :entry="lookupEntry"
+            :fav="lookupFav"
+            :busy="lookupBusy"
+            :message="lookupMessage"
+            :pool-ver="app.pool.value?.ver ?? ''"
+            @favorite="toggleFavorite"
+            @add="addWords(lookupEntry ? [lookupEntry.w] : [])"
+            @speak="speakWord"
+            @close="lookupStatus = ''"
+          />
+          <section v-else class="card">
+            <span class="card__title">查词</span>
+            <p class="meta">点正文里的词，这里会显示释义、音标和例句。</p>
+          </section>
+        </aside>
+      </template>
+
+      <!-- 完成反馈（原型 16 屏） -->
+      <template v-else-if="passage && done">
+        <div class="col-a">
+          <section class="card card--center">
+            <img class="ill ill--result" src="/assets/generated/lumi-win@2x.webp" alt="" width="128" height="128" loading="lazy" decoding="async" />
+            <span class="card__title">这篇读完了</span>
+            <p class="meta">{{ passageMeta }}</p>
+            <div v-if="stars > 0" class="stars" aria-hidden="true">
+              <UIcon v-for="n in stars" :key="n" name="i-ph-star-fill" />
+            </div>
+          </section>
+
+          <section class="card">
+            <span class="card__title">重点词复习</span>
+            <div v-if="keyWordRows.length" class="list">
+              <button
+                v-for="row in keyWordRows"
+                :key="row.eid"
+                class="list__item"
+                type="button"
+                @click="openKeyWord(row)"
+              >
+                <span class="grow">
+                  <span class="entry__name">{{ row.entry.w }}</span>
+                  <span class="entry__sub">{{ row.entry.zh ?? '' }}</span>
+                </span>
+                <UIcon name="i-ph-caret-right" />
+              </button>
+            </div>
+            <p v-else class="meta">本篇还没有确认的重点词。</p>
+            <button
+              v-if="keyWordRows.length"
+              class="btn btn--secondary btn--block"
+              type="button"
+              :disabled="lookupBusy"
+              @click="addWords(keyWordRows.map((row) => row.entry.w))"
+            >
+              全部加入背词
+            </button>
+            <p v-if="lookupMessage" class="meta">{{ lookupMessage }}</p>
+          </section>
+        </div>
+
+        <div class="col-b">
+          <section class="card card--tint">
+            <div class="row row--between">
+              <span class="card__title">本次奖励</span>
+              <span v-if="firstTime" class="chip chip--mint">能量 +{{ energyDelta }}</span>
+            </div>
+            <template v-if="firstTime">
+              <div class="progress">
+                <div class="progress__fill" :style="{ '--p': energy + '%' }" />
+              </div>
+              <p class="meta">能量 {{ energy }} / 100 · 连续 {{ streak }} 天</p>
+              <p v-if="pet && !pet.enabled" class="meta">宠物已关闭：只展示结算数值，不写宠物。</p>
+            </template>
+            <p v-else class="meta">这篇之前已经读完，重读不重复结算。</p>
+          </section>
+
+          <section class="card">
+            <span class="card__title">跟读（可选）</span>
+            <p class="meta">跟读不影响完成，也不写 FSRS；已跟读 {{ readCount }} 次。</p>
+            <p v-if="readAloudSentence" class="ex__en">{{ readAloudSentence.en }}</p>
+
+            <div class="stack stack--sm center">
+              <button
+                class="mic"
+                :class="{ 'is-recording': readPhase === 'recording' }"
+                type="button"
+                :disabled="readPhase === 'submitting'"
+                :aria-label="readLabel"
+                @click="toggleRead"
+              >
+                <UIcon name="i-ph-microphone" />
+              </button>
+              <p class="mic__state">{{ readLabel }}</p>
+              <div v-if="readPhase === 'recording'" class="wave" aria-hidden="true">
+                <i v-for="(h, i) in WAVE_HEIGHTS" :key="i" :style="{ '--h': h }" />
+              </div>
+            </div>
+
+            <div v-if="readScored" class="card card--tint stack stack--sm">
+              <div class="row row--between">
+                <b>本次评分</b>
+                <span class="chip chip--mint">{{ readScore }} 分</span>
+              </div>
+            </div>
+            <div v-else-if="readHint" class="card card--tint stack stack--sm">
+              <div class="row row--between">
+                <b>本次评分</b>
+                <span class="chip chip--outline">未评分</span>
+              </div>
+              <p class="muted">{{ readHint }}</p>
+            </div>
+          </section>
+
+          <div class="row">
+            <button
+              v-if="nextPassageId"
+              class="btn btn--primary grow"
+              type="button"
+              @click="goNext"
+            >
+              继续下一篇
+            </button>
+            <button class="btn btn--secondary grow" type="button" @click="goList">
+              回课文列表
+            </button>
+          </div>
+        </div>
+
+        <aside class="col-b--detail" aria-label="结算口径">
+          <section class="card card--sky">
+            <p class="section-title">这次结算了什么</p>
+            <p class="meta">读完一篇 = 完成一次阅读任务，结算星星与能量。</p>
+            <p class="meta">不按阅读时长估算；阅读完成不代表词汇已掌握。</p>
+          </section>
+        </aside>
+      </template>
+
+      <div class="state-view" data-state="loading" role="status" aria-live="polite">
+        <span v-for="i in 4" :key="i" class="skeleton" />
+        <p class="meta">正在读取课文…</p>
+      </div>
+
+      <div class="state-view" data-state="error">
+        <div class="empty" role="alert">
+          <img class="empty__art" src="/assets/generated/emptyshelf-96@2x.webp" alt="" width="96" height="96" loading="lazy" decoding="async" />
+          <p class="empty__title">课文没能加载</p>
+          <p class="meta">{{ error }}</p>
+          <button class="btn btn--primary" type="button" @click="load">重试</button>
+        </div>
+      </div>
+    </div>
+
+    <div v-if="passage && !done" class="reader-bar">
+      <button class="btn btn--primary" type="button" :disabled="!hasAudio" @click="togglePlay">
+        <UIcon :name="playing ? 'i-ph-pause' : 'i-ph-play'" />
+        {{ playing ? '暂停' : '播放' }}
+      </button>
+      <button
+        class="iconbtn iconbtn--plain"
+        type="button"
+        aria-label="上一句"
+        :disabled="current <= 0"
+        @click="goSentence(current - 1)"
+      >
+        <UIcon name="i-ph-caret-left" />
+      </button>
+      <button
+        class="iconbtn iconbtn--plain"
+        type="button"
+        aria-label="下一句"
+        :disabled="current >= lastIndex"
+        @click="goSentence(current + 1)"
+      >
+        <UIcon name="i-ph-caret-right" />
+      </button>
+      <span class="reader-bar__status">{{ statusText }}</span>
+    </div>
+
+    <SheetShell v-model:open="lookupOpen" :title="lookupWordText ? `查词：${lookupWordText}` : '查词'">
+      <ReadingWordCard
+        :word="lookupWordText"
+        :status="lookupStatus"
+        :entry="lookupEntry"
+        :fav="lookupFav"
+        :busy="lookupBusy"
+        :message="lookupMessage"
+        :pool-ver="app.pool.value?.ver ?? ''"
+        @favorite="toggleFavorite"
+        @add="addWords(lookupEntry ? [lookupEntry.w] : [])"
+        @speak="speakWord"
+        @close="lookupOpen = false"
+      />
+    </SheetShell>
+  </section>
+</template>

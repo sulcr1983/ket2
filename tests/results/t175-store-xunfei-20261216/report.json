@@ -1,0 +1,95 @@
+{
+  "startedAt": "2026-12-16T12:15:50.272Z",
+  "scratch": "C:\\Users\\ADMINI~1\\AppData\\Local\\Temp\\ket2-t175-verify-E4IzEd",
+  "checks": [
+    {
+      "name": "store shows 专项练习 group",
+      "pass": true,
+      "detail": "跳到主要内容 词库商店 官方与拓展学习包 · 离线可用 全部 已下载 可下载 默认排序 名称 最近更新 专项练习 真题 · 读课文 · 口语 已下载 0/3 A2–B1 阅读课文 阅读课文 · v2026.12.15.2 未下载 安装 KET 口语场景 口语场景 · v2026.12.15.1 未下载 安装 KET 阅读 Part 1–5 阅读真题 · v2026.12.14.1 未下载 安装 剑桥考级 YLE · KET · PET 已下载 1/10 强化词 · KET Part1 必背核心词 · 多 Part 82 词 · 2 Part · 整体 0% 正在使用 学习 KET 官方词库 1"
+    },
+    {
+      "name": "store module group exists",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "store lists all three module packs",
+      "pass": true,
+      "detail": "专项练习 真题 · 读课文 · 口语 已下载 0/3 A2–B1 阅读课文 阅读课文 · v2026.12.15.2 未下载 安装 KET 口语场景 口语场景 · v2026.12.15.1 未下载 安装 KET 阅读 Part 1–5 阅读真题 · v2026.12.14.1 未下载 安装"
+    },
+    {
+      "name": "store module group has 3 cards",
+      "pass": true,
+      "detail": "cards=3"
+    },
+    {
+      "name": "store module rows show install action",
+      "pass": true,
+      "detail": "installButtons=3"
+    },
+    {
+      "name": "store installs speaking module pack",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "installed module row switches to open action",
+      "pass": true,
+      "detail": "KET 口语场景 51 个场景 · 120 轮 已下载 打开"
+    },
+    {
+      "name": "open action navigates to speaking module",
+      "pass": true,
+      "detail": "http://localhost:4173/#/speaking"
+    },
+    {
+      "name": "xunfei save disabled before input",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "xunfei recognizes colon / full-width colon paste",
+      "pass": true,
+      "detail": "AppID、APIKey、APISecret（支持 KEY=VALUE、APPID: xxx、JSON 等格式）。 AppID 1234****78 APIKey abcd****90 APISecret zyxw****10 识别不了？手动填写 密钥只保存在本机，不会上传、不导出、不进备份。 保存并测试 首页 背单词 真题 读课文 口语 统计"
+    },
+    {
+      "name": "xunfei save enabled after auto parse",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "xunfei recognizes JSON paste",
+      "pass": true,
+      "detail": "AppID、APIKey、APISecret（支持 KEY=VALUE、APPID: xxx、JSON 等格式）。 AppID 8765****21 APIKey keyk****34 APISecret secr****99 识别不了？手动填写 密钥只保存在本机，不会上传、不导出、不进备份。 保存并测试 首页 背单词 真题 读课文 口语 统计"
+    },
+    {
+      "name": "xunfei save enabled after JSON parse",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "xunfei shows incomplete hint for unknown text",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "xunfei save disabled for unknown text",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "xunfei manual inputs enable save",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "xunfei manual values are masked not echoed",
+      "pass": true,
+      "detail": "AppID、APIKey、APISecret（支持 KEY=VALUE、APPID: xxx、JSON 等格式）。 AppID manu****id APIKey manu****ey APISecret manu****et 收起手动填写 AppID APIKey APISecret 密钥只保存在本机，不会上传、不导出、不进备份。 保存并测试 首页 背单词"
+    }
+  ],
+  "errors": [],
+  "screenshots": [],
+  "finishedAt": "2026-12-16T12:16:02.624Z",
+  "ok": true
+}

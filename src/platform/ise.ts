@@ -1,12 +1,85 @@
-import { parseIseXml, type IseResult } from '@/core/ise'
-
 export interface IseKeys {
   appid: string
   apikey: string
   apisecret: string
 }
 
-export type IseFailureReason = 'no-key' | 'offline' | '48195' | 'network' | 'invalid-audio'
+export interface IseWordScore {
+  word: string
+  score: number | null
+  dpMessage: number | null
+}
+
+export interface IseResult {
+  score: number
+  accuracy: number | null
+  fluency: number | null
+  completeness: number | null
+  standard: number | null
+  words: IseWordScore[]
+}
+
+const TO100 = (value: number): number => Math.max(0, Math.min(100, Math.round(value * 20)))
+
+function attrOf(source: string, name: string): string | null {
+  const match = new RegExp(`(?:^|[\\s])${name}="([^"]*)"`).exec(source)
+  return match ? match[1] : null
+}
+
+function numOf(value: string | null): number | null {
+  if (value === null) return null
+  const parsed = Number.parseFloat(value)
+  return Number.isFinite(parsed) ? parsed : null
+}
+
+export function parseIseXml(xml: string): IseResult | null {
+  const source = String(xml ?? '')
+  const scoreTag = /<(read_\w+)\b([^>]*\btotal_score="[^"]*"[^>]*)>/.exec(source)
+  if (!scoreTag) return null
+  const attributes = scoreTag[2]
+  const total = numOf(attrOf(attributes, 'total_score'))
+  if (total === null) return null
+
+  const accuracy = numOf(attrOf(attributes, 'accuracy_score'))
+  const fluency = numOf(attrOf(attributes, 'fluency_score'))
+  const integrity = numOf(attrOf(attributes, 'integrity_score'))
+  const standard = numOf(attrOf(attributes, 'standard_score'))
+
+  const words: IseWordScore[] = []
+  const wordPattern = /<word\b([^>]*)>/g
+  for (;;) {
+    const match = wordPattern.exec(source)
+    if (!match) break
+    const wordAttributes = match[1]
+    const globalIndex = numOf(attrOf(wordAttributes, 'global_index'))
+    const hasScore = /(?:^|[\s])total_score="/.test(wordAttributes)
+    if (globalIndex === null && !hasScore) continue
+    const score = numOf(attrOf(wordAttributes, 'total_score'))
+    words.push({
+      word: attrOf(wordAttributes, 'content') ?? '',
+      score: score === null ? null : TO100(score),
+      dpMessage: numOf(attrOf(wordAttributes, 'dp_message')),
+    })
+  }
+
+  return {
+    score: TO100(total),
+    accuracy: accuracy === null ? TO100(total) : TO100(accuracy),
+    fluency: fluency === null ? null : TO100(fluency),
+    completeness: integrity === null ? null : TO100(integrity),
+    standard: standard === null ? null : TO100(standard),
+    words,
+  }
+}
+
+export type IseFailureReason =
+  | 'no-key'
+  | 'offline'
+  | '48195'
+  | 'network'
+  | 'invalid-audio'
+  /** 句子超出讯飞官方限制（词数 / 字节数 / 单词长度），不送评（不假造分数）。 */
+  | 'invalid-text'
 
 export type IseOutcome =
   | { ok: true; result: IseResult }
@@ -26,6 +99,24 @@ export interface EvaluateWordOptions {
 const ISE_HOST = 'ise-api.xfyun.cn'
 const ISE_PATH = '/v2/open-ise'
 const MIN_PCM_BYTES = 3200
+
+/**
+ * 英文句子评测的官方限制（讯飞「语音评测试题格式及结果说明」· 英文句子评测 · 注意事项）：
+ * 每句单词数 ≤100、每句字节数 ≤1024、每个单词字节数 ≤31。超限不送评。
+ */
+const SENTENCE_MAX_WORDS = 100
+const SENTENCE_MAX_BYTES = 1024
+const WORD_MAX_BYTES = 31
+
+const textEncoder = new TextEncoder()
+
+function sentenceWithinLimits(text: string): boolean {
+  if (!text) return false
+  if (textEncoder.encode(text).length > SENTENCE_MAX_BYTES) return false
+  const words = text.split(/\s+/).filter(Boolean)
+  if (words.length > SENTENCE_MAX_WORDS) return false
+  return words.every((word) => textEncoder.encode(word).length <= WORD_MAX_BYTES)
+}
 
 function toBase64(bytes: Uint8Array): string {
   let binary = ''
@@ -64,6 +155,30 @@ function isOffline(): boolean {
 export async function evaluateWord(
   input: EvaluateWordInput,
   options: EvaluateWordOptions = {},
+): Promise<IseOutcome> {
+  return evaluate(input, options, { category: 'read_word', marker: '[word]' })
+}
+
+/**
+ * 句子级评测（课文跟读，docs/spec/04 §3.2）：题型 `read_sentence`，试卷首行用 `[content]` 标记
+ * （讯飞官方「英文句子评测」格式）。超限直接返回 `invalid-text`，不送评、不假造分数。
+ */
+export async function evaluateSentence(
+  input: EvaluateWordInput,
+  options: EvaluateWordOptions = {},
+): Promise<IseOutcome> {
+  const refText = String(input.refText ?? '').trim()
+  if (!sentenceWithinLimits(refText)) return { ok: false, reason: 'invalid-text' }
+  return evaluate({ refText, pcm: input.pcm }, options, {
+    category: 'read_sentence',
+    marker: '[content]',
+  })
+}
+
+async function evaluate(
+  input: EvaluateWordInput,
+  options: EvaluateWordOptions,
+  paper: { category: 'read_word' | 'read_sentence'; marker: string },
 ): Promise<IseOutcome> {
   if (!options.keys?.appid || !options.keys.apikey || !options.keys.apisecret) {
     return { ok: false, reason: 'no-key' }
@@ -115,14 +230,14 @@ export async function evaluateWord(
         JSON.stringify({
           common: { app_id: options.keys?.appid },
           business: {
-            category: 'read_word',
+            category: paper.category,
             sub: 'ise',
             ent: 'en_vip',
             tte: 'utf-8',
             cmd: 'ssb',
             auf: 'audio/L16;rate=16000',
             aue: 'raw',
-            text: '\uFEFF[word]\n' + input.refText,
+            text: `\uFEFF${paper.marker}\n` + input.refText,
           },
           data: { status: 0, data: '' },
         }),

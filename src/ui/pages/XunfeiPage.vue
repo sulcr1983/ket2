@@ -9,11 +9,13 @@
  * 数据只走 secrets 服务（getIseKeys / saveIseKeys / clearIseKeys），密钥只存本机 IndexedDB，
  * 不上传、不导出、不进备份（D-040 / D-074）。
  */
-import { computed, onMounted, ref } from 'vue'
+import { computed, onMounted, reactive, ref } from 'vue'
 import { useRouter } from 'vue-router'
 import { useApp } from '@/ui/composables/useApp'
 import { getIseKeys, saveIseKeys, clearIseKeys } from '@/services/secrets'
 import { evaluateWord } from '@/platform/ise'
+import { userText } from '@/ui/composables/errorText'
+import { parseIseConfig } from '@/ui/composables/ise-config'
 
 type TestResult = '' | 'ok' | 'fail' | 'invalid'
 
@@ -25,31 +27,22 @@ const configured = ref(false)
 const busy = ref(false)
 const testResult = ref<TestResult>('')
 const message = ref('')
+/** D-218：操作结果反馈区分 ok / warn / error */
+const messageTone = ref<'ok' | 'warn' | 'error'>('ok')
 
-interface Parsed {
-  appid?: string
-  apikey?: string
-  apisecret?: string
-}
+const manual = reactive({ appid: '', apikey: '', apisecret: '' })
+const showManual = ref(false)
 
-/** 从整段粘贴内容里识别三个字段（容忍 KEY=VALUE、引号、多余空白） */
-function parseConfig(text: string): Parsed {
-  const out: Parsed = {}
-  for (const line of text.split(/\r?\n/)) {
-    const m = line.match(/^\s*([A-Za-z_][A-Za-z0-9_]*)\s*=\s*(.*)\s*$/)
-    if (!m) continue
-    const key = m[1].toUpperCase()
-    const value = m[2].trim().replace(/^["']|["']$/g, '')
-    if (!value) continue
-    if (key.includes('APISECRET')) out.apisecret = value
-    else if (key.includes('APIKEY')) out.apikey = value
-    else if (key.includes('APPID')) out.appid = value
-  }
-  return out
-}
-
-const parsed = computed(() => parseConfig(raw.value))
-const canSave = computed(() => Boolean(parsed.value.appid && parsed.value.apikey && parsed.value.apisecret))
+const parsed = computed(() => parseIseConfig(raw.value))
+/** 手动填写优先于自动识别，避免自动识别出错时无法修正。 */
+const effective = computed(() => ({
+  appid: manual.appid.trim() || parsed.value.appid || '',
+  apikey: manual.apikey.trim() || parsed.value.apikey || '',
+  apisecret: manual.apisecret.trim() || parsed.value.apisecret || '',
+}))
+const canSave = computed(() =>
+  Boolean(effective.value.appid && effective.value.apikey && effective.value.apisecret),
+)
 
 function mask(v?: string): string {
   if (!v) return '未识别'
@@ -71,11 +64,12 @@ async function save(): Promise<void> {
   busy.value = true
   testResult.value = ''
   message.value = ''
+  messageTone.value = 'ok'
   try {
     const keys = {
-      appid: parsed.value.appid!,
-      apikey: parsed.value.apikey!,
-      apisecret: parsed.value.apisecret!,
+      appid: effective.value.appid,
+      apikey: effective.value.apikey,
+      apisecret: effective.value.apisecret,
     }
     await saveIseKeys(db, keys)
     configured.value = true
@@ -92,12 +86,14 @@ async function save(): Promise<void> {
     } else if (outcome.reason === 'offline') {
       testResult.value = 'invalid'
       message.value = '当前离线，已保存配置，联网后可在朗读关验证。'
+      messageTone.value = 'warn'
     } else {
       testResult.value = 'fail'
     }
   } catch (e) {
     testResult.value = 'fail'
-    message.value = e instanceof Error ? e.message : String(e)
+    message.value = userText(e)
+    messageTone.value = 'error'
   } finally {
     busy.value = false
   }
@@ -111,10 +107,16 @@ async function clear(): Promise<void> {
     await clearIseKeys(db)
     configured.value = false
     raw.value = ''
+    manual.appid = ''
+    manual.apikey = ''
+    manual.apisecret = ''
+    showManual.value = false
     testResult.value = ''
     message.value = '已清除配置'
+    messageTone.value = 'ok'
   } catch (e) {
-    message.value = e instanceof Error ? e.message : String(e)
+    message.value = userText(e)
+    messageTone.value = 'error'
   } finally {
     busy.value = false
   }
@@ -139,15 +141,15 @@ onMounted(load)
     </div>
 
     <div class="content content--vcenter">
-      <div v-if="configured && testResult === 'ok'" class="banner banner--ok">
+      <div v-if="configured && testResult === 'ok'" class="banner banner--ok" role="status">
         <UIcon name="i-ph-check-circle-fill" />
         <span>已配置，连接正常。朗读关可以使用真实评分。</span>
       </div>
-      <div v-else-if="configured" class="banner">
+      <div v-else-if="configured" class="banner" role="status">
         <UIcon name="i-ph-info" />
         <span>已保存配置。朗读关会用它评分；评分失败会自动降级为「先听一遍」。</span>
       </div>
-      <div v-else class="banner banner--warn">
+      <div v-else class="banner banner--warn" role="status">
         <UIcon name="i-ph-info" />
         <span>未配置。朗读关会降级为「先听一遍」，不影响背词。</span>
       </div>
@@ -155,7 +157,8 @@ onMounted(load)
       <section class="card">
         <span class="card__title">粘贴配置</span>
         <p class="meta">
-          把讯飞控制台给的整段内容粘贴进来，会自动识别出 AppID、APIKey、APISecret。
+          把讯飞控制台给的整段内容粘贴进来，会自动识别出 AppID、APIKey、APISecret（支持
+          <code>KEY=VALUE</code>、<code>APPID: xxx</code>、JSON 等格式）。
         </p>
 
         <textarea
@@ -169,16 +172,57 @@ onMounted(load)
         <div class="card card--tint stack stack--sm">
           <div class="row row--between">
             <span class="meta">AppID</span>
-            <b>{{ mask(parsed.appid) }}</b>
+            <b>{{ mask(effective.appid) }}</b>
           </div>
           <div class="row row--between">
             <span class="meta">APIKey</span>
-            <b>{{ mask(parsed.apikey) }}</b>
+            <b>{{ mask(effective.apikey) }}</b>
           </div>
           <div class="row row--between">
             <span class="meta">APISecret</span>
-            <b>{{ mask(parsed.apisecret) }}</b>
+            <b>{{ mask(effective.apisecret) }}</b>
           </div>
+        </div>
+
+        <p v-if="raw.trim() && !canSave" class="meta" role="status">
+          没有识别完整，请确认三组信息都在；也可以手动填写。
+        </p>
+
+        <button class="link" type="button" :aria-expanded="showManual" @click="showManual = !showManual">
+          {{ showManual ? '收起手动填写' : '识别不了？手动填写' }}
+        </button>
+
+        <div v-if="showManual" class="stack stack--sm">
+          <label class="meta" for="ise-appid">AppID</label>
+          <input
+            id="ise-appid"
+            v-model.trim="manual.appid"
+            class="input"
+            type="password"
+            autocomplete="off"
+            spellcheck="false"
+            placeholder="填写 AppID"
+          />
+          <label class="meta" for="ise-apikey">APIKey</label>
+          <input
+            id="ise-apikey"
+            v-model.trim="manual.apikey"
+            class="input"
+            type="password"
+            autocomplete="off"
+            spellcheck="false"
+            placeholder="填写 APIKey"
+          />
+          <label class="meta" for="ise-apisecret">APISecret</label>
+          <input
+            id="ise-apisecret"
+            v-model.trim="manual.apisecret"
+            class="input"
+            type="password"
+            autocomplete="off"
+            spellcheck="false"
+            placeholder="填写 APISecret"
+          />
         </div>
 
         <p class="meta">密钥只保存在本机，不会上传、不导出、不进备份。</p>
@@ -192,20 +236,42 @@ onMounted(load)
           {{ busy ? '保存并测试中…' : '保存并测试' }}
         </button>
 
-        <div v-if="testResult === 'ok'" class="banner banner--ok">
+        <div v-if="testResult === 'ok'" class="banner banner--ok" role="status">
           <UIcon name="i-ph-check-circle-fill" />
           <span>连接正常，朗读评测已可用。</span>
         </div>
-        <div v-else-if="testResult === 'invalid'" class="banner banner--warn">
+        <div v-else-if="testResult === 'invalid'" class="banner banner--warn" role="status">
           <UIcon name="i-ph-info" />
           <span>配置已保存。测试用的是静音片段，密钥没问题；去朗读关实际读一句就能看到分数。</span>
         </div>
-        <div v-else-if="testResult === 'fail'" class="banner banner--error">
+        <div v-else-if="testResult === 'fail'" class="banner banner--error" role="alert">
           <UIcon name="i-ph-warning-circle-fill" />
           <span>连接失败，请检查粘贴的内容是否完整（三段都要有）。</span>
         </div>
 
-        <p v-if="message" class="meta">{{ message }}</p>
+        <div
+          v-if="message"
+          class="banner"
+          :class="
+            messageTone === 'error'
+              ? 'banner--error'
+              : messageTone === 'warn'
+                ? 'banner--warn'
+                : 'banner--ok'
+          "
+          :role="messageTone === 'error' ? 'alert' : 'status'"
+        >
+          <UIcon
+            :name="
+              messageTone === 'error'
+                ? 'i-ph-warning-circle-fill'
+                : messageTone === 'warn'
+                  ? 'i-ph-info'
+                  : 'i-ph-check-circle-fill'
+            "
+          />
+          <span>{{ message }}</span>
+        </div>
 
         <button
           v-if="configured"

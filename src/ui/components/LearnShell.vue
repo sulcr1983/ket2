@@ -9,8 +9,11 @@
  * 业务按钮统一用 `.btn`（D-117：UButton 不再承载业务按钮）；
  * 尺寸/圆角来自 `components.css`，不再依赖 Nuxt 主题变体。
  */
-import { computed } from 'vue'
-import { useLearningSession } from '@/ui/composables/useLearningSession'
+import { computed, ref } from 'vue'
+import { useRouter } from 'vue-router'
+import { useLearningSession, setLastOutcome } from '@/ui/composables/useLearningSession'
+import { useApp } from '@/ui/composables/useApp'
+import { userText } from '@/ui/composables/errorText'
 
 const props = withDefaults(
   defineProps<{
@@ -59,6 +62,34 @@ const countText = computed(() =>
 
 /** 横屏 learn-rail 的本轮统计（原型 aside.learn-rail） */
 const session = useLearningSession()
+const app = useApp()
+const router = useRouter()
+const adjustingQuota = ref(false)
+const quotaNote = ref('')
+const quotaError = ref('')
+const isNewSession = computed(() => session.plan.value?.kind === 'new')
+
+/** 任务内增减额度（spec 01 §5.2）：只对 new 会话可见。 */
+async function changeQuota(delta: number): Promise<void> {
+  const db = app.db.value
+  const current = session.wordPerDay.value
+  if (!db || typeof current !== 'number' || adjustingQuota.value) return
+  adjustingQuota.value = true
+  quotaNote.value = ''
+  quotaError.value = ''
+  try {
+    const result = await session.adjustQuota(db, app.deviceId.value, current + delta)
+    quotaNote.value = result.note ?? ''
+    if (result.outcome) {
+      setLastOutcome(result.outcome)
+      await router.replace({ name: 'result' })
+    }
+  } catch (e) {
+    quotaError.value = userText(e, '调整额度失败')
+  } finally {
+    adjustingQuota.value = false
+  }
+}
 </script>
 
 <template>
@@ -111,6 +142,34 @@ const session = useLearningSession()
           </div>
         </aside>
         <div class="learn-col">
+          <div v-if="isNewSession && session.plan.value" class="row row--between">
+            <span class="meta">
+              今日新词 剩余 {{ session.remainingQuota.value ?? 0 }} / 目标
+              {{ session.wordPerDay.value ?? 0 }}
+            </span>
+            <span class="row">
+              <button
+                class="btn btn--secondary btn--sm"
+                type="button"
+                aria-label="减少今日新词额度"
+                :disabled="adjustingQuota || (session.wordPerDay.value ?? 0) <= 1"
+                @click="changeQuota(-1)"
+              >
+                减 1
+              </button>
+              <button
+                class="btn btn--secondary btn--sm"
+                type="button"
+                aria-label="增加今日新词额度"
+                :disabled="adjustingQuota"
+                @click="changeQuota(1)"
+              >
+                加 1
+              </button>
+            </span>
+          </div>
+          <p v-if="quotaNote" class="meta" role="status">{{ quotaNote }}</p>
+          <p v-if="quotaError" class="meta" role="alert">{{ quotaError }}</p>
           <slot />
         </div>
 

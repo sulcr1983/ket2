@@ -88,6 +88,26 @@ describe('available pack catalog', () => {
     expect(packs.find((pack) => pack.packId === 'ket-core-parts')?.partCount).toBe(2)
   })
 
+  it('preserves catalog author order and exposes order/updatedAt', async () => {
+    const packs = await listAvailablePacks(db, {
+      loadCatalog: loader([
+        entry({
+          packId: 'z-pack',
+          name: 'Z Pack',
+          generatedAt: '2026-12-11T05:00:00.000Z',
+        }),
+        entry({
+          packId: 'a-pack',
+          name: 'A Pack',
+          generatedAt: '2026-12-12T05:00:00.000Z',
+        }),
+      ]),
+    })
+    expect(packs.map((pack) => pack.packId)).toEqual(['z-pack', 'a-pack'])
+    expect(packs.map((pack) => pack.order)).toEqual([0, 1])
+    expect(packs[0]?.updatedAt).toBe(Date.parse('2026-12-11T05:00:00.000Z'))
+  })
+
   it('carries stage/category/intro from the catalog for store filters and detail', async () => {
     const packs = await listAvailablePacks(db, {
       loadCatalog: loader([

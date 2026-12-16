@@ -83,6 +83,34 @@ async function blobToPcm16k(blob: Blob): Promise<ArrayBuffer> {
   return buf
 }
 
+/**
+ * 16kHz / 16bit / 单声道 PCM → WAV Blob（口语结果页回听，docs/spec/03 §5）。
+ *
+ * 只用于内存里的 Blob URL：离开结果页即 `revokeObjectURL()`，**不落库、不进备份 / 同步**。
+ */
+export function pcm16kToWavBlob(pcm: ArrayBuffer): Blob {
+  const header = new DataView(new ArrayBuffer(44))
+  const ascii = (offset: number, text: string): void => {
+    for (let index = 0; index < text.length; index += 1) {
+      header.setUint8(offset + index, text.charCodeAt(index))
+    }
+  }
+  ascii(0, 'RIFF')
+  header.setUint32(4, 36 + pcm.byteLength, true)
+  ascii(8, 'WAVE')
+  ascii(12, 'fmt ')
+  header.setUint32(16, 16, true)
+  header.setUint16(20, 1, true) // PCM
+  header.setUint16(22, 1, true) // 单声道
+  header.setUint32(24, TARGET_RATE, true)
+  header.setUint32(28, TARGET_RATE * 2, true) // byteRate = rate × channels × 2
+  header.setUint16(32, 2, true) // blockAlign
+  header.setUint16(34, 16, true) // bitsPerSample
+  ascii(36, 'data')
+  header.setUint32(40, pcm.byteLength, true)
+  return new Blob([header.buffer, pcm], { type: 'audio/wav' })
+}
+
 /* ---------- 录音（V1 beginRecording 简化：去掉口试专用分支） ---------- */
 
 export async function startRecording(

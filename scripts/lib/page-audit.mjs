@@ -8,6 +8,7 @@ import { createRequire } from 'node:module'
 import { existsSync } from 'node:fs'
 import { dirname, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
+import { QUIZ_SESSIONS, READING, READING_PASSAGES, SPEAKING, SPEAKING_SCENES, SPEAKING_SESSIONS } from './fixture-seed.mjs'
 
 export const root = resolve(dirname(fileURLToPath(import.meta.url)), '../..')
 
@@ -21,9 +22,16 @@ export const DEVICES = [
 ]
 
 /** 横向滚动容器：内部元素越界属正常，改为验证「滑到底可见可点」 */
-export const SCROLLERS = '.alpha-bar, .row--scroll'
+export const SCROLLERS = '.alpha-bar, .row--scroll, .stats-cal__scroll'
 
-/** 逐页路由（与 src/shell/router.ts 对齐；学习页与结果页只可直达，故按 hash 访问） */
+/**
+ * 逐页路由（与 src/shell/router.ts 对齐；学习页与结果页只可直达，故按 hash 访问）
+ *
+ * `fixture: 'quiz'` 的页面依赖真题题库与会话（会话 id 固定，见 fixture-seed.mjs）：
+ * 消费方在访问这些页面前要调 `seedQuiz(page)`，否则量到的是「还没有题库」空态。
+ * `fixture: 'reading'` 同理，访问前要调 `seedReading(page)`（课文包 + 固定进度）。
+ * `fixture: 'speaking'` 同理，访问前要调 `seedSpeaking(page)`（口语包 + 进行中会话 + 已完成成绩）。
+ */
 export const PAGES = [
   { id: 'home', path: '/' },
   { id: 'words', path: '/words' },
@@ -42,10 +50,119 @@ export const PAGES = [
   { id: 'xunfei', path: '/me/xunfei' },
   { id: 'result', path: '/result' },
   { id: 'reward', path: '/reward' },
+  // ---- 真题模块（T-153；三种题型各登记一页，答题卡 / 提交确认走 Sheet 不单列）----
+  // `ready` 是该页渲染完成的哨兵元素：首档（冷启动）编译慢时，hash 到了但页面还没换，
+  // 不等它就会量到上一页并截到上一页（T-165 实测 375 档阅读两页截到成绩报告）。
+  { id: 'exam', path: '/exam', fixture: 'quiz', ready: '.hero--exam' },
+  { id: 'exam-pack', path: '/exam/pack/ket-reading-2026', fixture: 'quiz', ready: '.parts-grid' },
+  {
+    id: 'exam-practice',
+    path: `/exam/practice/${QUIZ_SESSIONS.practice}`,
+    fixture: 'quiz',
+    ready: '.qcard',
+  },
+  {
+    id: 'exam-practice-matching',
+    path: `/exam/practice/${QUIZ_SESSIONS.matching}`,
+    fixture: 'quiz',
+    ready: '.qcard',
+  },
+  {
+    id: 'exam-practice-cloze',
+    path: `/exam/practice/${QUIZ_SESSIONS.cloze}`,
+    fixture: 'quiz',
+    ready: '.qcard',
+  },
+  { id: 'exam-mock', path: `/exam/mock/${QUIZ_SESSIONS.mock}`, fixture: 'quiz', ready: '.qcard' },
+  { id: 'exam-report', path: `/exam/report/${QUIZ_SESSIONS.report}`, fixture: 'quiz', ready: '.stats' },
+  // ---- 阅读模块（T-157；完成反馈于 T-165 以页内视图登记）----
+  { id: 'reading', path: '/reading', fixture: 'reading', ready: '.hero--reading' },
+  {
+    id: 'reading-passage',
+    path: `/reading/passage/${READING.packId}/${READING_PASSAGES.audio}`,
+    fixture: 'reading',
+    ready: '.passage',
+  },
+  {
+    id: 'reading-noaudio',
+    path: `/reading/passage/${READING.packId}/${READING_PASSAGES.noaudio}`,
+    fixture: 'reading',
+    ready: '.passage',
+  },
+  // 完成反馈是阅读器页内视图（T-165 登记）：同路由点「完成」后进入，用 prepare 描述这个动作。
+  {
+    id: 'reading-done',
+    path: `/reading/passage/${READING.packId}/${READING_PASSAGES.fresh}`,
+    fixture: 'reading',
+    ready: '.passage',
+    prepare: {
+      click: '.btn--secondary:has-text("读完了，完成这一篇")',
+      waitFor: '.card--center',
+      text: '这篇读完了',
+    },
+  },
+  // ---- 口语模块（T-161）：模块首页 / 场景说明（Part 2 带场景图）/ 对话轮次 / 统一反馈 ----
+  { id: 'speaking', path: '/speaking', fixture: 'speaking', ready: '.hero--speaking' },
+  {
+    id: 'speaking-scene',
+    path: `/speaking/scene/${SPEAKING.packId}/${SPEAKING_SCENES.part2}`,
+    fixture: 'speaking',
+    ready: '.scene-img',
+  },
+  {
+    id: 'speaking-session',
+    path: `/speaking/session/${SPEAKING_SESSIONS.active}`,
+    fixture: 'speaking',
+    ready: '.bubble--peer',
+  },
+  {
+    id: 'speaking-result',
+    path: `/speaking/result/${SPEAKING_SESSIONS.done}`,
+    fixture: 'speaking',
+    ready: '.card--center',
+  },
 ]
+
+/**
+ * 进入页内视图（T-165）：点一下按钮、等目标元素出现。
+ * 返回是否真的进到了目标视图——没进到就不能当通过。
+ *
+ * @param {import('playwright-core').Page} page
+ * @param {{ click: string; waitFor: string; text?: string } | undefined} prepare
+ */
+export async function runPrepare(page, prepare) {
+  if (!prepare) return true
+  await page.click(prepare.click, { timeout: 10000 }).catch(() => {})
+  await page.waitForSelector(prepare.waitFor, { timeout: 10000 }).catch(() => {})
+  await page.waitForTimeout(600)
+  return page
+    .evaluate(
+      ({ waitFor, text }) =>
+        !!document.querySelector(waitFor) && (!text || (document.body?.innerText ?? '').includes(text)),
+      prepare,
+    )
+    .catch(() => false)
+}
 
 /** 每页等多久再量测：学习页要等队列装配完，商店要等目录拉完 */
 export const SETTLE_MS = 1800
+
+/**
+ * 页面内**可见**骨架屏数量（函数会被序列化到 page.evaluate / waitForFunction）。
+ *
+ * 状态稿的骨架屏常驻 DOM、靠 `.app[data-state]` 切换显示（spec 14 §3.14），
+ * 按 DOM 数量判断「还在加载」会把隐藏的状态块误判成加载中；只数真正画出来的。
+ */
+export function visibleSkeletonCount() {
+  let count = 0
+  for (const el of document.querySelectorAll('.skeleton')) {
+    const cs = getComputedStyle(el)
+    if (cs.display === 'none' || cs.visibility === 'hidden') continue
+    if (el.getBoundingClientRect().height <= 0) continue
+    count += 1
+  }
+  return count
+}
 
 export function loadChromium() {
   try {
@@ -67,7 +184,7 @@ export function findChrome() {
 /** 在页面内量测：返回该页的五个观测项（函数会被序列化到 page.evaluate） */
 export function measure() {
   const doc = document.documentElement
-  const scrollers = [...document.querySelectorAll('.alpha-bar, .row--scroll')]
+  const scrollers = [...document.querySelectorAll('.alpha-bar, .row--scroll, .stats-cal__scroll')]
   const inScroller = (el) => scrollers.some((s) => s.contains(el))
 
   const overflowEls = []
@@ -92,7 +209,9 @@ export function measure() {
     s.scrollLeft = s.scrollWidth
     const last = s.lastElementChild?.getBoundingClientRect()
     const sb = s.getBoundingClientRect()
-    const ok = !last || (last.right <= sb.right + 1 && last.left >= sb.left - 1)
+    // 末端元素本身宽于滚动容器（如学习日历 7 列网格）时，滑到底只能保证其右端可见
+    const wide = !!last && last.width > sb.width + 1
+    const ok = !last || (last.right <= sb.right + 1 && (wide ? last.right > sb.left + 1 : last.left >= sb.left - 1))
     s.scrollLeft = before
     return { cls: String(s.className).slice(0, 40), scrollable: s.scrollWidth > s.clientWidth, lastVisibleAtEnd: ok }
   })
@@ -139,7 +258,12 @@ export function measure() {
     tabbarH: tabbar ? tabbar.getBoundingClientRect().height : null,
     contentMax: content ? getComputedStyle(content).maxWidth : null,
     optH: opt ? opt.getBoundingClientRect().height : null,
-    minTap: tapHeights.length ? Math.min(...tapHeights) : null,
+    /**
+     * 触控高度按两位小数取整：`getBoundingClientRect()` 带浮点噪声，
+     * 实测出现过 43.99993896484375（视觉上就是 44px），直接比 `< 44` 会假失败。
+     * 阈值本身不变。
+     */
+    minTap: tapHeights.length ? Math.round(Math.min(...tapHeights) * 100) / 100 : null,
     truncated,
   }
 

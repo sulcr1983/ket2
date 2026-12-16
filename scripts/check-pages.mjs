@@ -36,7 +36,9 @@ import {
   loadChromium,
   measure,
   root,
+  runPrepare,
 } from './lib/page-audit.mjs'
+import { seedQuiz, seedReading, seedSpeaking } from './lib/fixture-seed.mjs'
 
 const args = process.argv.slice(2)
 const JSON_OUT = args.includes('--json')
@@ -61,6 +63,27 @@ async function run() {
     return null
   }
 
+  /**
+   * 打开目标页。带夹具的页面（真题 / 阅读）在首启整页刷新时可能丢一次 hash 导航，
+   * 于是量到的是上一页而不是目标页——这里确认路由真的到位，不到就重试。
+   */
+  async function openTarget(page, target) {
+    const url = `${BASE}/#${target.path}`
+    await page.goto(url, { waitUntil: 'networkidle', timeout: 30000 }).catch(() => {})
+    if (!target.fixture) return true
+    for (let attempt = 0; attempt < 3; attempt += 1) {
+      const ok = await page
+        .evaluate((p) => location.hash.startsWith(`#${p}`), target.path)
+        .catch(() => false)
+      if (ok) return true
+      await page.waitForTimeout(800)
+      await page.goto(url, { waitUntil: 'networkidle', timeout: 30000 }).catch(() => {})
+    }
+    return page
+      .evaluate((p) => location.hash.startsWith(`#${p}`), target.path)
+      .catch(() => false)
+  }
+
   const browser = await chromium.launch({ executablePath, headless: !HEADED })
   const report = { base: BASE, date: today, devices: DEVICES.length, pages: PAGES.length, rows: [], failures: [] }
 
@@ -82,10 +105,42 @@ async function run() {
         page.on('pageerror', onErr)
         page.on('console', onConsole)
 
-        await page.goto(`${BASE}/#${target.path}`, { waitUntil: 'networkidle', timeout: 30000 }).catch(() => {})
-        await page.waitForTimeout(SETTLE_MS)
+        // 真题 / 阅读 / 口语页面依赖题库 / 课文包 / 口语包与会话夹具；其余页面保持「不注入夹具」的既有口径不变。
+        if (target.fixture === 'quiz') await seedQuiz(page)
+        else if (target.fixture === 'reading') await seedReading(page)
+        else if (target.fixture === 'speaking') await seedSpeaking(page)
 
-        const m = await page.evaluate(measure).catch((e) => ({ error: String(e) }))
+        const onRoute = await openTarget(page, target)
+        // 等该页真正渲染（哨兵元素）：hash 到了不等于换页完成，首档冷启动时尤其慢
+        let rendered = true
+        if (target.ready) {
+          await page.waitForSelector(target.ready, { timeout: 15000 }).catch(() => {})
+          rendered = await page
+            .evaluate((sel) => !!document.querySelector(sel), target.ready)
+            .catch(() => false)
+        }
+        await page.waitForTimeout(SETTLE_MS)
+        // 页内视图（完成反馈）：点一下再等目标元素；没进到视图就不能量
+        const prepared = await runPrepare(page, target.prepare)
+
+        /**
+         * 量测后确认应用真的挂载着：首启整页刷新（装池 / SW 更新）会让量测落在
+         * 空文档上，而空文档「无溢出、无越界」——那是假通过，不是通过。
+         */
+        let m = null
+        let mounted = false
+        for (let attempt = 0; attempt < 3 && !mounted; attempt += 1) {
+          await page.waitForFunction(() => !!document.querySelector('.app'), null, { timeout: 8000 }).catch(() => {})
+          m = await page.evaluate(measure).catch((e) => ({ error: String(e) }))
+          mounted = await page.evaluate(() => !!document.querySelector('.app')).catch(() => false)
+          if (!mounted) {
+            await page.waitForTimeout(800)
+            await page.goto(`${BASE}/#${target.path}`, { waitUntil: 'networkidle', timeout: 30000 }).catch(() => {})
+            await page.waitForTimeout(SETTLE_MS)
+            // 重新导航会丢掉页内视图，补做一次进入动作
+            await runPrepare(page, target.prepare)
+          }
+        }
         await page.screenshot({ path: resolve(shotsDir, device.id, `${target.id}.png`) }).catch(() => {})
 
         page.off('pageerror', onErr)
@@ -102,6 +157,10 @@ async function run() {
         report.rows.push(row)
 
         const bad = []
+        if (!onRoute) bad.push(`路由未到位（当前 ${await page.evaluate(() => location.hash).catch(() => '?')}）`)
+        if (target.ready && !rendered) bad.push(`页面未渲染（缺 ${target.ready}，量到的可能是上一页）`)
+        if (target.prepare && !prepared) bad.push(`页内视图未进入（${target.prepare.waitFor}）`)
+        if (!mounted) bad.push('应用未挂载（量到的是空文档）')
         if (m.error) bad.push(`量测异常 ${m.error}`)
         if (m.scrollWidth > m.viewportWidth) bad.push(`页面横向溢出 ${m.scrollWidth}>${m.viewportWidth}`)
         if (m.overflowCount > 0) bad.push(`越界元素 ${m.overflowCount}：${m.overflowEls.join(', ')}`)

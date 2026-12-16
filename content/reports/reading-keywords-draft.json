@@ -1,0 +1,354 @@
+{
+  "generatedAt": "2026-12-15T06:05:47.478Z",
+  "inputs": {
+    "pack": "public/content/packs/ket-passages-2026/2026.12.15.1/pack.json",
+    "pool": "content/pool/2026.12.11.3.json",
+    "target": "public/content/packs/ket-1500/2026.12.11.3/pack.json"
+  },
+  "rule": {
+    "inTargetPack": "ket-1500",
+    "minFrq": 500,
+    "maxPerSentence": 3,
+    "maxPerPassage": 8,
+    "note": "frq 来自词池的 ECDICT 词频排名（越小越常见）；规则只认数据，不手写停用词表。"
+  },
+  "stats": {
+    "candidates": 19790,
+    "notInTarget": 4519,
+    "tooCommon": 12323,
+    "unknownFrequency": 135,
+    "kept": 2230,
+    "droppedBySentenceCap": 307,
+    "droppedByPassageCap": 276,
+    "sentencesWithKeywords": 1256,
+    "passagesWithKeywords": 347
+  },
+  "droppedTop": {
+    "notInTarget": [
+      {
+        "word": "is",
+        "count": 276
+      },
+      {
+        "word": "was",
+        "count": 210
+      },
+      {
+        "word": "are",
+        "count": 203
+      },
+      {
+        "word": "had",
+        "count": 90
+      },
+      {
+        "word": "has",
+        "count": 71
+      },
+      {
+        "word": "were",
+        "count": 65
+      },
+      {
+        "word": "years",
+        "count": 59
+      },
+      {
+        "word": "two",
+        "count": 51
+      },
+      {
+        "word": "made",
+        "count": 38
+      },
+      {
+        "word": "it's",
+        "count": 37
+      },
+      {
+        "word": "three",
+        "count": 34
+      },
+      {
+        "word": "children",
+        "count": 33
+      },
+      {
+        "word": "london",
+        "count": 30
+      },
+      {
+        "word": "am",
+        "count": 27
+      },
+      {
+        "word": "friends",
+        "count": 27
+      }
+    ],
+    "tooCommon": [
+      {
+        "word": "the",
+        "count": 826
+      },
+      {
+        "word": "and",
+        "count": 588
+      },
+      {
+        "word": "to",
+        "count": 577
+      },
+      {
+        "word": "a",
+        "count": 449
+      },
+      {
+        "word": "in",
+        "count": 415
+      },
+      {
+        "word": "of",
+        "count": 356
+      },
+      {
+        "word": "I",
+        "count": 273
+      },
+      {
+        "word": "for",
+        "count": 234
+      },
+      {
+        "word": "it",
+        "count": 218
+      },
+      {
+        "word": "you",
+        "count": 188
+      },
+      {
+        "word": "but",
+        "count": 184
+      },
+      {
+        "word": "on",
+        "count": 167
+      },
+      {
+        "word": "that",
+        "count": 157
+      },
+      {
+        "word": "they",
+        "count": 144
+      },
+      {
+        "word": "can",
+        "count": 129
+      }
+    ],
+    "unknownFrequency": [
+      {
+        "word": "have to",
+        "count": 15
+      },
+      {
+        "word": "a few",
+        "count": 14
+      },
+      {
+        "word": "next to",
+        "count": 10
+      },
+      {
+        "word": "as well",
+        "count": 7
+      },
+      {
+        "word": "at all",
+        "count": 6
+      },
+      {
+        "word": "thank you",
+        "count": 5
+      },
+      {
+        "word": "all the time",
+        "count": 5
+      },
+      {
+        "word": "look at",
+        "count": 5
+      },
+      {
+        "word": "out of",
+        "count": 5
+      },
+      {
+        "word": "because of",
+        "count": 5
+      },
+      {
+        "word": "car park",
+        "count": 4
+      },
+      {
+        "word": "come back",
+        "count": 3
+      },
+      {
+        "word": "all kinds of",
+        "count": 3
+      },
+      {
+        "word": "each other",
+        "count": 3
+      },
+      {
+        "word": "city centre",
+        "count": 3
+      }
+    ]
+  },
+  "samples": [
+    {
+      "passageId": "cefr-a2-1-s1",
+      "title": "New books this month",
+      "words": [
+        "ill(2945)",
+        "exciting(2926)",
+        "nurse(1875)",
+        "writer(980)",
+        "hospital(647)",
+        "baby(588)"
+      ]
+    },
+    {
+      "passageId": "cefr-a2-1-s2",
+      "title": "Hard Work",
+      "words": [
+        "dressed(22148)",
+        "cinema(8165)",
+        "shop(1338)",
+        "beautiful(992)",
+        "dream(990)",
+        "hospital(647)",
+        "doctor(570)",
+        "whose(527)"
+      ]
+    },
+    {
+      "passageId": "cefr-a2-1-s3",
+      "title": "What will Tina do?",
+      "words": [
+        "medicine(1473)",
+        "film(593)",
+        "star(538)"
+      ]
+    },
+    {
+      "passageId": "cefr-a2-10-s1",
+      "title": "Burglars love the afternoon",
+      "words": [
+        "unusual(2037)",
+        "afternoon(1191)",
+        "newspaper(1064)",
+        "usually(724)",
+        "window(607)"
+      ]
+    },
+    {
+      "passageId": "cefr-a2-10-s2",
+      "title": "The best time for burglars",
+      "words": [
+        "holiday(1963)",
+        "empty(1644)",
+        "winter(1244)",
+        "easily(1211)",
+        "dark(857)",
+        "street(554)"
+      ]
+    },
+    {
+      "passageId": "cefr-a2-10-s3",
+      "title": "Keeping your house safe",
+      "words": [
+        "strange(1580)",
+        "safe(1058)"
+      ]
+    },
+    {
+      "passageId": "cefr-a2-11-s1",
+      "title": "Madame Tussaud's",
+      "words": [
+        "queen(43081)",
+        "uncle(3345)",
+        "copy(1927)",
+        "museum(1723)",
+        "museum(1723)",
+        "famous(1486)",
+        "famous(1486)",
+        "famous(1486)"
+      ]
+    },
+    {
+      "passageId": "cefr-a2-12-s1",
+      "title": "A memo about holidays",
+      "words": [
+        "holiday(1963)",
+        "holiday(1963)",
+        "brown(1769)",
+        "brown(1769)",
+        "date(1201)",
+        "date(1201)",
+        "please(1167)",
+        "please(1167)"
+      ]
+    },
+    {
+      "passageId": "cefr-a2-12-s2",
+      "title": "A request for holiday dates",
+      "words": [
+        "extra(1543)",
+        "OK(830)"
+      ]
+    },
+    {
+      "passageId": "cefr-a2-13-s1",
+      "title": "Canada geese",
+      "words": [
+        "bill(8026)",
+        "bill(8026)",
+        "bill(8026)",
+        "autumn(5010)",
+        "autumn(5010)",
+        "lost(2675)",
+        "weather(1614)",
+        "farm(1258)"
+      ]
+    },
+    {
+      "passageId": "cefr-a2-13-s2",
+      "title": "Bill teaches the geese to fly",
+      "words": [
+        "bill(8026)",
+        "bill(8026)",
+        "bill(8026)",
+        "bill(8026)",
+        "autumn(5010)",
+        "weather(1614)",
+        "plane(1150)",
+        "spring(901)"
+      ]
+    },
+    {
+      "passageId": "cefr-a2-13-s3",
+      "title": "The geese come home",
+      "words": [
+        "bill(8026)"
+      ]
+    }
+  ],
+  "output": "D:/test/ket2/content/source/data/passages-keywords.json"
+}

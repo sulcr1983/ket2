@@ -16,6 +16,25 @@ describe('drill eids propagation', () => {
     }
   })
 
+  it('every gate forwards eids and resume through advanceGate query', () => {
+    for (const page of pages) {
+      expect(page.source).toContain('...(route.query.eids ? { eids: String(route.query.eids) } : {})')
+      expect(page.source).toContain(
+        '...(route.query.resume ? { resume: String(route.query.resume) } : {})',
+      )
+    }
+  })
+
+  it('every gate reads the resume flag and WordsPage continues directly for drill', () => {
+    for (const page of pages) {
+      expect(page.source).toContain("const resume = route.query.resume === '1' || route.query.resume === 'true'")
+      expect(page.source).toContain('...(resume ? { resume: true } : {})')
+    }
+    const wordsPage = readFileSync(resolve(root, 'src/ui/pages/WordsPage.vue'), 'utf8')
+    expect(wordsPage).toContain("resume: '1'")
+    expect(wordsPage).toContain("resume.value.session?.kind !== 'drill'")
+  })
+
   it('does not reuse a drill plan with a different word list', () => {
     const source = readFileSync(
       resolve(root, 'src/ui/composables/useLearningSession.ts'),

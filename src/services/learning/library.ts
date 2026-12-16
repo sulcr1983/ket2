@@ -41,7 +41,9 @@ export interface VocabularyItem {
 
 interface PackRecord {
   packId: string
+  version?: string
   status?: string
+  poolRef?: { ver?: string; sha256?: string }
   words?: Array<{ eid: string; task?: string }>
 }
 
@@ -70,6 +72,48 @@ interface CardRecord extends Record<string, unknown> {
   favUpdatedAt?: number
 }
 
+/** D-211：缓存排序器，避免 1711 词排序时每次比较都新建 locale 比较开销。 */
+const WORD_COLLATOR = new Intl.Collator('en')
+
+function compareWord(a: { w: string; eid: string }, b: { w: string; eid: string }): number {
+  return WORD_COLLATOR.compare(a.w, b.w) || (a.eid < b.eid ? -1 : a.eid > b.eid ? 1 : 0)
+}
+
+/**
+ * D-212：entries 缓存（按 DB 连接隔离，避免测试/多标签串缓存）。
+ *
+ * 内容条目对同一池版本不可变（D-083），重复进入词汇表/切换筛选/收藏刷新时
+ * 不必每次都逐 eid 读 entries；cards 仍每次按当前包前缀读取，收藏与掌握状态即时生效。
+ * 缓存 key 覆盖包版本与池版本/SHA，包或池变化自动失效；超大包不缓存以控内存。
+ */
+interface EntriesCache {
+  key: string
+  entries: Map<string, EntryRecord | undefined>
+}
+
+const ENTRIES_CACHE_MAX_WORDS = 5000
+const entriesCaches = new WeakMap<IDBDatabase, EntriesCache>()
+
+function entriesCacheKey(pack: PackRecord, pool: { ver?: string; sha256?: string } | undefined): string {
+  return [
+    pack.packId,
+    pack.version ?? '',
+    pack.poolRef?.ver ?? '',
+    pack.poolRef?.sha256 ?? '',
+    pool?.ver ?? '',
+    pool?.sha256 ?? '',
+    pack.words?.length ?? 0,
+  ].join('|')
+}
+
+function entriesCacheFor(db: IDBDatabase, key: string): EntriesCache {
+  const current = entriesCaches.get(db)
+  if (current?.key === key) return current
+  const next: EntriesCache = { key, entries: new Map() }
+  entriesCaches.set(db, next)
+  return next
+}
+
 async function resolvePackId(db: IDBDatabase, packId?: string): Promise<string | undefined> {
   if (packId) return packId
   const settings = await get<{ currentPackId?: string }>(db, 'settings', 'learning')
@@ -85,27 +129,53 @@ export async function listVocabulary(
   const pack = await get<PackRecord>(db, 'packs', packId)
   if (!pack || pack.status !== 'installed') return []
 
-  const cards = await getAll<CardRecord>(db, 'cards')
+  // D-211：只读当前包的 cards（键前缀 `w:<packId>:`），不再扫全库多模块/多词库的卡
+  const prefix = `w:${packId}:`
+  const [cards, pool] = await Promise.all([
+    getAll<CardRecord>(db, 'cards', IDBKeyRange.bound(prefix, `${prefix}\uffff`)),
+    get<{ ver?: string; sha256?: string }>(db, 'meta', 'pool'),
+  ])
   const byKey = new Map(cards.map((card) => [card.key, card]))
-  const candidates: Array<{ eid: string; task?: string; card?: CardRecord }> = []
+  const candidates: Array<{ eid: string; task?: string; card?: CardRecord; bucket: MasteryBucket }> = []
 
   for (const word of pack.words ?? []) {
     const card = byKey.get(cardKeyFor(packId, word))
     if (options.wrongOnly && card?.wrong !== true) continue
     if (options.favOnly && card?.fav !== true) continue
-    if (options.bucket && masteryBucket(card, options) !== options.bucket) continue
-    candidates.push({ eid: word.eid, task: word.task, card })
+    const bucket = masteryBucket(card, options)
+    if (options.bucket && bucket !== options.bucket) continue
+    candidates.push({ eid: word.eid, task: word.task, card, bucket })
   }
 
   const items: VocabularyItem[] = []
-  const entries = await getMany<EntryRecord>(
-    db,
-    'entries',
-    candidates.map((candidate) => candidate.eid),
-  )
+  const wordCount = pack.words?.length ?? 0
+  const useCache = wordCount <= ENTRIES_CACHE_MAX_WORDS
+  const cache = useCache ? entriesCacheFor(db, entriesCacheKey(pack, pool)) : undefined
+  let fallbackEntries: Array<EntryRecord | undefined> | undefined
+  if (cache) {
+    const missing: string[] = []
+    const seen = new Set<string>()
+    for (const candidate of candidates) {
+      if (cache.entries.has(candidate.eid) || seen.has(candidate.eid)) continue
+      seen.add(candidate.eid)
+      missing.push(candidate.eid)
+    }
+    if (missing.length) {
+      const fetched = await getMany<EntryRecord>(db, 'entries', missing)
+      for (let index = 0; index < missing.length; index += 1) {
+        cache.entries.set(missing[index]!, fetched[index])
+      }
+    }
+  } else {
+    fallbackEntries = await getMany<EntryRecord>(
+      db,
+      'entries',
+      candidates.map((candidate) => candidate.eid),
+    )
+  }
   for (let index = 0; index < candidates.length; index += 1) {
     const candidate = candidates[index]!
-    const entry = entries[index]
+    const entry = cache ? cache.entries.get(candidate.eid) : fallbackEntries?.[index]
     if (!entry?.w) continue
     items.push({
       packId,
@@ -119,7 +189,7 @@ export async function listVocabulary(
       kidScene: entry.kidScene,
       kidEx: entry.kidEx,
       senses: entry.senses,
-      bucket: masteryBucket(candidate.card, options),
+      bucket: candidate.bucket,
       wrong: candidate.card?.wrong === true,
       wrongCount: Number(candidate.card?.wrongCount ?? 0),
       wrongUpdatedAt:
@@ -135,7 +205,7 @@ export async function listVocabulary(
     })
   }
 
-  return items.sort((a, b) => a.w.localeCompare(b.w) || a.eid.localeCompare(b.eid))
+  return items.sort(compareWord)
 }
 
 export async function listWrongBook(
@@ -144,7 +214,7 @@ export async function listWrongBook(
 ): Promise<VocabularyItem[]> {
   const items = await listVocabulary(db, { ...options, wrongOnly: true })
   return items.sort(
-    (a, b) => (b.wrongUpdatedAt ?? 0) - (a.wrongUpdatedAt ?? 0) || a.w.localeCompare(b.w),
+    (a, b) => (b.wrongUpdatedAt ?? 0) - (a.wrongUpdatedAt ?? 0) || compareWord(a, b),
   )
 }
 
@@ -154,7 +224,7 @@ export async function listFavorites(
 ): Promise<VocabularyItem[]> {
   const items = await listVocabulary(db, { ...options, favOnly: true })
   return items.sort(
-    (a, b) => (b.favUpdatedAt ?? 0) - (a.favUpdatedAt ?? 0) || a.w.localeCompare(b.w),
+    (a, b) => (b.favUpdatedAt ?? 0) - (a.favUpdatedAt ?? 0) || compareWord(a, b),
   )
 }
 

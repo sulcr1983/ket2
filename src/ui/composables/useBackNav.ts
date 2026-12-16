@@ -74,6 +74,8 @@ const SCROLL_ROUTES = new Set([
   'wrongbook',
   'me',
   'wordSettings',
+  'exam',
+  'examPack',
 ])
 
 export function shouldRememberScroll(routeName: unknown): boolean {

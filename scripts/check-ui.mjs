@@ -18,8 +18,16 @@
  */
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { resolve } from 'node:path'
-import { findChrome, loadChromium, root } from './lib/page-audit.mjs'
-import { seed } from './lib/fixture-seed.mjs'
+import { findChrome, loadChromium, root, runPrepare } from './lib/page-audit.mjs'
+import {
+  QUIZ_SESSIONS,
+  READING,
+  READING_PASSAGES,
+  SPEAKING,
+  SPEAKING_SCENES,
+  SPEAKING_SESSIONS,
+  seed,
+} from './lib/fixture-seed.mjs'
 
 const BASELINE = resolve(root, 'design', 'baseline-412.json')
 const EXEMPTIONS = resolve(root, 'design', 'ui-exemptions.json')
@@ -87,6 +95,33 @@ const PAGES = [
   ['wrongbook', '/words/wrong', '.wrong-row, .empty'],
   ['word-settings', '/words/settings', '.content'],
   ['xunfei', '/me/xunfei', '.content'],
+  // ---- 真题模块（T-153；基线取自三模块原型，见 design/baseline-412.json 的 moduleSource）----
+  ['exam', '/exam', '.hero--exam'],
+  ['exam-pack', '/exam/pack/ket-reading-2026', '.parts-grid'],
+  ['exam-practice', `/exam/practice/${QUIZ_SESSIONS.practice}`, '.qcard'],
+  ['exam-mock', `/exam/mock/${QUIZ_SESSIONS.mock}`, '.qcard'],
+  ['exam-report', `/exam/report/${QUIZ_SESSIONS.report}`, '.stats'],
+  // ---- 阅读模块（T-157；基线取自三模块原型，见 design/baseline-412.json 的 moduleSource）----
+  // 完成反馈是阅读器页内视图、无独立路由，与真题的答题卡 / 提交确认 Sheet 同口径，不单列。
+  ['reading', '/reading', '.hero--reading'],
+  ['reading-passage', `/reading/passage/${READING.packId}/${READING_PASSAGES.audio}`, '.passage'],
+  ['reading-noaudio', `/reading/passage/${READING.packId}/${READING_PASSAGES.noaudio}`, '.passage'],
+  // 完成反馈是页内视图（T-165 登记）：第 4 项是进入动作，量到的是首次完成态
+  [
+    'reading-done',
+    `/reading/passage/${READING.packId}/${READING_PASSAGES.fresh}`,
+    '.passage',
+    {
+      click: '.btn--secondary:has-text("读完了，完成这一篇")',
+      waitFor: '.card--center',
+      text: '这篇读完了',
+    },
+  ],
+  // ---- 口语模块（T-161；基线取自三模块原型，见 design/baseline-412.json 的 moduleSource）----
+  ['speaking', '/speaking', '.hero--speaking'],
+  ['speaking-scene', `/speaking/scene/${SPEAKING.packId}/${SPEAKING_SCENES.part2}`, '.scene-img'],
+  ['speaking-session', `/speaking/session/${SPEAKING_SESSIONS.active}`, '.bubble--peer'],
+  ['speaking-result', `/speaking/result/${SPEAKING_SESSIONS.done}`, '.card--center'],
 ]
 
 /**
@@ -189,9 +224,19 @@ async function goto(page, path, selector) {
    *   3) 内容高度连续 3 次一致（1 次/2 次会在分批渲染的中间态误判）
    */
   await page
-    .waitForFunction(() => document.querySelectorAll('.skeleton').length === 0, null, {
-      timeout: 8000,
-    })
+    .waitForFunction(
+      () => {
+        // 只数真正画出来的骨架屏：状态稿骨架常驻 DOM 但 display:none（spec 14 §3.14）
+        for (const el of document.querySelectorAll('.skeleton')) {
+          const cs = getComputedStyle(el)
+          if (cs.display === 'none' || cs.visibility === 'hidden') continue
+          if (el.getBoundingClientRect().height > 0) return false
+        }
+        return true
+      },
+      null,
+      { timeout: 8000 },
+    )
     .catch(() => {})
   await page.evaluate(() => {
     delete window.__hStable
@@ -250,7 +295,14 @@ function probePage(page, probes) {
     for (const p of list) {
       // 与 snapshot-prototype 同口径：global 探针全文档取值，其余限定当前屏
       const root = p.global ? document : document.querySelector('.app')
-      const el = root ? root.querySelector(p.selector) : null
+      // 优先取**真正画出来**的元素：状态稿里常驻 DOM 的隐藏按钮（如 error 态的「重试」）
+      // 会顶掉真实控件，导致「主按钮没被比对」。都不可见时退回第一个，交给 _visible 判定。
+      const found = root ? [...root.querySelectorAll(p.selector)] : []
+      const el =
+        found.find((item) => {
+          const r = item.getBoundingClientRect()
+          return r.width > 0 && r.height > 0
+        }) ?? found[0] ?? null
       if (!el) {
         out[p.key] = null
         continue
@@ -392,7 +444,7 @@ const exempted = []
 /** D-127 页面级不变量失败（主焦点 / 可点 chip / 短内容页贴顶 / 数值卡字号），与比对失败分开统计 */
 const invariantFailures = []
 
-for (const [id, path, selector] of PAGES) {
+for (const [id, path, selector, prepare] of PAGES) {
   if (ONLY_PAGE && id !== ONLY_PAGE) continue
 
   const base = baseline.screens[id]
@@ -402,6 +454,13 @@ for (const [id, path, selector] of PAGES) {
   }
 
   await goto(page, path, selector)
+  if (prepare) {
+    const entered = await runPrepare(page, prepare)
+    if (!entered) {
+      failures.push({ page: id, issues: [`页内视图未进入（${prepare.waitFor}）`] })
+      continue
+    }
+  }
   const actual = await probePage(page, probes)
 
   const issues = []

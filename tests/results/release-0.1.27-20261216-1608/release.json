@@ -1,0 +1,56 @@
+{
+  "version": "0.1.27",
+  "date": "2026-12-16",
+  "startedAt": "2026-12-16T16:08:00+08:00",
+  "candidateCommit": "4dbcb1866113909ddda6736d08fb1020f75014e1",
+  "dirty": true,
+  "distEntry": "assets/index-AMcoBPy7.js",
+  "distCss": "assets/index-CzosvN5Z.css",
+  "cloudflare": {
+    "project": "ket2",
+    "branch": "main",
+    "deployment": "29419413-5e13-472f-92e1-e05b80a76add",
+    "deploymentUrl": "https://29419413.ket2.pages.dev",
+    "productionUrl": "https://ket2.pages.dev",
+    "status": "deployed (2026-12-16；生产入口 assets/index-AMcoBPy7.js 与 dist 一致)"
+  },
+  "prodHttpSmoke": "12/12（npm run check:prod，含版本显示 v0.1.27；tests/results/prod-smoke/2026-12-16-1797410092489.json）",
+  "prodBrowserSmoke": "28/28（tests/results/release-0.1.27-20261216-1608/smoke.json）",
+  "perfRecheck": "tests/results/release-0.1.27-20261216-1608/（vocab-scroll-cpu4.log / vocab-scroll-cpu1.log）；同环境对照 0.1.26：412@4× 2000px 30→45.2fps、style recalc 586→135ms；8000px 13.5→19.2fps；1× 2000px 61→60.7fps、104000px 51.1→50.2fps",
+  "vocabFunctional": "tests/results/release-0.1.27-20261216-1608/vocab-functional.json（1711 词生产）：ok=true，首屏 12 行、滚到底第 1711 行 delta=0、索引 850 中间定位、筛选、详情 Sheet 开/Esc 关、收藏切换滚动保持 30→30、大字体行高 66.4px 且滚到底、console error 0",
+  "tests": "112 files / 652 tests (npm run check)",
+  "browserGates": "五项全绿：pages 160/0、font-lg 160/0、ui 30 页 0 失败 + 不变量通过、layout3 20 页通过、portrait-density 通过（见 browser-gates.log）",
+  "pwaShell": "check:pwa pass（precache 84 项）",
+  "scope": [
+    "D-213（T-172）：patterns.css 13 条 .content 相关 :has() 选择器改为显式状态类（content--col-b-plain / content--col-b / content--detail / content--packs / col-a--alpha）",
+    "18 个页面文件共 19 个 .content--split 根及 VocabPage .col-a 补对应状态类（不改模板结构/视觉/路由）",
+    "perf-wiring.test.ts 增加禁止 .content :has() 回归断言与状态类存在断言",
+    "版本 0.1.27 + changelog 第 27 条"
+  ],
+  "rollbackTarget": {
+    "deployment": "58c22a3e-38ef-476c-be8b-61f44bd51d8b",
+    "version": "0.1.26",
+    "entry": "assets/index-CEuM-noJ.js"
+  },
+  "notVerified": [
+    "真机 iPhone/iPad/Android（T-106 BLOCKED）",
+    "真实讯飞录音评分",
+    "Safari/iOS PWA 安装与 7 天清理",
+    "T-104c 真实两台设备长期交替样本",
+    "AC-T05 一年后清理详细日志",
+    "downloadPack 非 reusePool 路径在真实浏览器中的成功/取消分支（同 0.1.26 未变）"
+  ],
+  "evidence": {
+    "allTests": "tests/results/release-0.1.27-20261216-1608/all-tests.txt",
+    "summary": "tests/results/release-0.1.27-20261216-1608/summary.json",
+    "browserGates": "tests/results/release-0.1.27-20261216-1608/browser-experiment.json",
+    "browserGatesLog": "tests/results/release-0.1.27-20261216-1608/browser-gates.log",
+    "pages": "tests/results/pages-2026-12-16.json",
+    "fontLg": "tests/results/font-lg-2026-12-16.json",
+    "ui": "tests/results/ui-2026-12-16/report.json",
+    "smoke": "tests/results/release-0.1.27-20261216-1608/smoke.json",
+    "vocabFunctional": "tests/results/release-0.1.27-20261216-1608/vocab-functional.json",
+    "scrollCpu1": "tests/results/release-0.1.27-20261216-1608/vocab-scroll-cpu1.log",
+    "scrollCpu4": "tests/results/release-0.1.27-20261216-1608/vocab-scroll-cpu4.log"
+  }
+}

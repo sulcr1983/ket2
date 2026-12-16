@@ -1,5 +1,5 @@
 import { getAll } from '@/platform/idb'
-import { compareVersions } from '@/core/pack'
+import { compareVersions, hasWordModule } from '@/core/pack'
 import type { PackRecord } from './read'
 
 /**
@@ -58,6 +58,10 @@ export interface AvailablePack {
   baseUrl: string
   rawBytes: number
   state: AvailablePackState
+  /** 目录里的作者预设顺序（0 起，默认排序使用） */
+  order?: number
+  /** 最近更新时间（目录 generatedAt，毫秒；缺省回退 installedAt） */
+  updatedAt?: number
   /** 仅 state === 'installed' | 'needsUpdate' 时存在 */
   installedVersion?: string
   installedAt?: number
@@ -115,6 +119,7 @@ export async function listAvailablePacks(
 
   const result: AvailablePack[] = []
   const seen = new Set<string>()
+  let order = 0
 
   for (const pack of catalog?.packs ?? []) {
     if (!isValidPack(pack)) continue
@@ -127,11 +132,15 @@ export async function listAvailablePacks(
       : installedVersion && compareVersions(pack.version, installedVersion) > 0
         ? 'needsUpdate'
         : 'installed'
+    const generatedAt =
+      typeof pack.generatedAt === 'string' ? Date.parse(pack.generatedAt) : Number.NaN
     result.push({
       packId: pack.packId,
       name: pack.name,
       version: pack.version,
       count: pack.count,
+      order: order++,
+      ...(Number.isFinite(generatedAt) ? { updatedAt: generatedAt } : {}),
       ...(pack.partCount === undefined ? {} : { partCount: pack.partCount }),
       ...(typeof pack.stage === 'string' && pack.stage ? { stage: pack.stage } : {}),
       ...(typeof pack.category === 'string' && pack.category ? { category: pack.category } : {}),
@@ -149,22 +158,23 @@ export async function listAvailablePacks(
   // 目录里没有、但本地已装的包（离线安装/自建）也要出现在商店里，否则用户无法卸载
   for (const pack of local) {
     if (seen.has(pack.packId)) continue
+    // 真题包共用 packs 店（D-175），不进词库商店
+    if (!hasWordModule(pack)) continue
     seen.add(pack.packId)
     result.push({
       packId: pack.packId,
       name: pack.name,
       version: pack.version,
       count: pack.words?.length ?? 0,
+      order: order++,
       ...(pack.parts?.length ? { partCount: pack.parts.length } : {}),
       baseUrl: `/content/packs/${pack.packId}/${pack.version}`,
       rawBytes: 0,
       state: 'installed',
       installedVersion: pack.version,
-      ...(pack.installedAt ? { installedAt: pack.installedAt } : {}),
+      ...(pack.installedAt ? { installedAt: pack.installedAt, updatedAt: pack.installedAt } : {}),
     })
   }
 
-  return result.sort(
-    (a, b) => a.name.localeCompare(b.name, 'zh-Hans-CN') || a.packId.localeCompare(b.packId),
-  )
+  return result
 }

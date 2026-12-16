@@ -200,6 +200,12 @@
   gap: 0;
 }
 
+/* 真题已上线（T-152）：上线态模块卡与两个锁定入口同栅格。
+   不套用四模块态的最小高度（140 / 150px），否则整行被撑高、锁定卡变成空壳。 */
+.content--home .mods-locked > .mod-card {
+  min-height: 0;
+}
+
 .content--home .mod--locked img {
   width: var(--ill-lock);
   height: var(--ill-lock);
@@ -207,12 +213,12 @@
 
 .content--home .mod--locked b {
   font-size: var(--fs-meta);
-  line-height: 1.2;
+  line-height: var(--lh-tight);
 }
 
 .content--home .mod-lock {
   font-size: var(--fs-meta);
-  line-height: 1.2;
+  line-height: var(--lh-tight);
 }
 
 .content--home .list--compact {
@@ -225,7 +231,7 @@
 
 .content--home .entry__sub {
   font-size: var(--fs-meta);
-  line-height: 1.2;
+  line-height: var(--lh-tight);
 }
 
 .content--home .pet-card {
@@ -233,7 +239,7 @@
 }
 
 .content--home .pet-card .entry__sub {
-  line-height: 1.2;
+  line-height: var(--lh-tight);
 }
 
 .content--home .section-title {
@@ -498,6 +504,8 @@
 }
 .parts-grid > .card {
   width: 100%;
+  /* Part 卡是纵向 `<button>`：按钮默认居中，主题与计数必须回到左对齐。 */
+  text-align: left;
 }
 @container app (min-width: 768px) {
   .parts-grid {
@@ -583,7 +591,7 @@
 }
 .vlist-grid .vlist__row .list__sub {
   font-size: var(--fs-meta);
-  line-height: 1.35;
+  line-height: var(--lh-tight);
 }
 
 /* 26) 短信息页：2026-12-11 改为贴顶
@@ -634,6 +642,23 @@
 
 @container app (min-width: 768px) {
   .hero--home {
+    min-height: 260px;
+  }
+}
+
+/* ---------- 三模块 hero 整图高度（D-177，T-162） ----------
+   素材按 hero 渲染尺寸出图：手机 375×196、平板 768×260（横屏沿用平板档）。
+   背景声明在 components.css；此处只管高度，避免跨层属性覆盖。 */
+.hero--exam,
+.hero--reading,
+.hero--speaking {
+  min-height: 196px;
+}
+
+@container app (min-width: 768px) {
+  .hero--exam,
+  .hero--reading,
+  .hero--speaking {
     min-height: 260px;
   }
 }
@@ -694,7 +719,7 @@
   -webkit-box-orient: vertical;
   overflow: hidden;
   font-size: var(--fs-meta);
-  line-height: 1.45;
+  line-height: var(--lh-body);
   color: var(--color-text-subtle);
 }
 
@@ -760,14 +785,25 @@
   }
 }
 
-/* 37) 横屏侧栏宽度对齐 spec 14 §5 的 88px */
+/* 37) 横屏侧栏宽度对齐 spec 14 §5 的 88px；安全区（D-214）：
+   横屏无 tabbar，由 rail 承担左侧刘海安全区、内容/学习页承担底部与右侧安全区。 */
 @container app (min-width: 1024px) and (orientation: landscape) {
   .rail {
-    width: 88px;
-    flex: 0 0 88px;
+    width: calc(88px + env(safe-area-inset-left, 0px));
+    flex: 0 0 calc(88px + env(safe-area-inset-left, 0px));
+    padding-left: env(safe-area-inset-left, 0px);
   }
   .rail__item {
     width: 72px;
+  }
+  .content,
+  .learn-main {
+    padding-bottom: calc(var(--space-6) + env(safe-area-inset-bottom, 0px));
+    padding-right: calc(var(--page-pad) + env(safe-area-inset-right, 0px));
+  }
+  .learn-foot {
+    padding-right: calc(var(--page-pad) + env(safe-area-inset-right, 0px));
+    padding-bottom: calc(18px + env(safe-area-inset-bottom, 0px));
   }
 }
 
@@ -797,7 +833,7 @@
    原规则 `:has(> .col-b)` 会把只有横向辅助栏的页面也算成两栏，
    导致词库页左半宽列表 + 右半屏空白（实测右侧空白 337px）。 */
 @container app (min-width: 768px) and (max-width: 1023px) {
-  .content--split:not(.content--stats):has(> .col-b:not(.col-b--detail)) {
+  .content--split:not(.content--stats).content--col-b-plain {
     display: grid;
     grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
     grid-template-rows: minmax(0, 1fr);
@@ -810,7 +846,7 @@
      该页只有横屏才出现的 .col-b--detail，上面的两栏规则（要求真实 col-b）不匹配它，
      实测 768 与 375 同为 flex 单列——83 个包要翻 8 屏，属「放大版移动端」。
      这里按 .pack-group 识别商店页：整页转 grid、col-a 跨行、每个分组的卡片排两列。 */
-  .content--split:not(.content--stats):has(.pack-group) {
+  .content--split:not(.content--stats).content--packs {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     grid-template-rows: minmax(0, 1fr);
@@ -819,7 +855,7 @@
     align-items: stretch;
   }
 
-  .content--split:has(.pack-group) > .col-a {
+  .content--split.content--packs > .col-a {
     grid-column: 1 / -1;
     height: auto;
     display: flex;
@@ -827,7 +863,7 @@
     gap: var(--space-3);
   }
 
-  .content--split:has(.pack-group) .packs {
+  .content--split.content--packs .packs {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: var(--space-2);
@@ -857,7 +893,15 @@
   /* D-168：词汇表左筛选栏在竖屏空洞 606px（右列是 5000px 长列表）。
      这是正常 master-detail，不该塞内容凑绿；但必须 sticky——否则列表一滚，
      搜索和字母索引就离开视野，等于没有筛选。 */
-  .content--split > .col-a:has(> .alpha-bar) {
+  .content--split > .col-a.col-a--alpha {
+    position: sticky;
+    top: 0;
+    align-self: start;
+  }
+
+  /* 口语场景说明（T-161）：右列是辅助栏（录音说明 / 可用词），主列滚动时它必须 sticky 跟随——
+     同词汇表筛选栏的口径（D-168：可滚动页的短栏空洞超过半屏必须 sticky）。 */
+  .content--brief > .col-b {
     position: sticky;
     top: 0;
     align-self: start;
@@ -885,6 +929,25 @@
   }
 
   .content--home .mods-locked .mod-lock {
+    margin-inline-start: auto;
+  }
+
+  /* 真题已上线（T-152）：竖屏与锁定行同构（插画 + 名称 + 入口文案），三行等高 */
+  .content--home .mods-locked > .mod-card {
+    flex-direction: row;
+    align-items: center;
+    gap: var(--space-3);
+    min-height: 76px;
+    padding: var(--space-3);
+  }
+
+  .content--home .mods-locked > .mod-card img {
+    width: var(--ill-card);
+    height: var(--ill-card);
+    flex: 0 0 auto;
+  }
+
+  .content--home .mods-locked > .mod-card .mod-card__meta {
     margin-inline-start: auto;
   }
 
@@ -932,7 +995,7 @@
 }
 
 @container app (min-width: 1024px) and (orientation: landscape) {
-  .content--split:not(.content--stats):has(> .col-b):not(:has(> .col-b--detail)) {
+  .content--split:not(.content--stats).content--col-b:not(.content--detail) {
     display: grid;
     grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
     gap: var(--space-4);
@@ -940,7 +1003,7 @@
   }
 
   /* D-167：横屏不是「竖屏两栏变宽」，而是主区 + 侧栏 + 右侧辅助区三分区 */
-  .content--split:not(.content--stats):has(> .col-b):has(> .col-b--detail) {
+  .content--split:not(.content--stats).content--col-b.content--detail {
     display: grid;
     grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.85fr) minmax(220px, 0.7fr);
     gap: var(--space-4);
@@ -954,6 +1017,21 @@
     gap: var(--space-3);
     position: sticky;
     top: 0;
+  }
+}
+
+/* ---------- 辅助栏内容内联（D-186，T-153） ----------
+   横屏由右侧 `.col-b--detail` 承担的内容，在竖屏 / 手机辅助栏隐藏时改在列内显示：
+   两侧互斥（横屏内联块隐藏），信息在各端都看得到，不新增数据、不重复显示。 */
+.detail-inline {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+@container app (min-width: 1024px) and (orientation: landscape) {
+  .detail-inline {
+    display: none;
   }
 }
 
@@ -1044,13 +1122,32 @@
 }
 
 /* D-167：词汇表横屏右侧详情辅助区。
-   手机/竖屏保持单列；横屏让列表区与筛选概览并排，不靠单纯加宽。 */
+   手机/竖屏保持单列；横屏让列表区与筛选概览并排，不靠单纯加宽。
+   D-181 修正：原三条规则对「主区 + 侧栏 + 右侧辅助栏」的三列页也生效——
+   `> :not(.col-b--detail){grid-column:1}` 会把真实 `.col-b` 也压进第 1 列（叠在主区下方），
+   右侧辅助栏落在第 2 列、第 3 列留空（实测首页 1024×768：col-a top 268 / col-b top 526 / detail top 268）。
+   现在两列页（主区 + 辅助栏）与三列页分别落位。 */
 @container app (min-width: 1024px) and (orientation: landscape) {
-  .content:has(> .col-b--detail) > :not(.col-b--detail) {
+  /* 三列页：显式落位 */
+  .content--split.content--col-b.content--detail > .col-a {
     grid-column: 1;
   }
 
-  .content:has(> .col-b--detail) {
+  .content--split.content--col-b.content--detail > .col-b {
+    grid-column: 2;
+  }
+
+  .content--split.content--col-b.content--detail > .col-b--detail {
+    grid-column: 3;
+    grid-row: 1 / span 6;
+  }
+
+  /* 两列页（主区 + 右侧辅助栏）：保持原样 */
+  .content.content--detail:not(.content--col-b) > :not(.col-b--detail) {
+    grid-column: 1;
+  }
+
+  .content.content--detail:not(.content--col-b) {
     display: grid;
     grid-template-columns: minmax(0, 1fr) minmax(220px, 260px);
     grid-auto-rows: min-content;
@@ -1058,7 +1155,7 @@
     gap: var(--space-3) var(--space-4);
   }
 
-  .content > .col-b--detail {
+  .content.content--detail:not(.content--col-b) > .col-b--detail {
     grid-column: 2;
     grid-row: 1 / span 6;
     position: sticky;
@@ -1098,11 +1195,13 @@
   margin-top: 2px;
 }
 
-/* ---------- 内容列宽度（D-117）：平板竖屏 760，横屏/桌面 980 ---------- */
+/* ---------- 内容列宽度（D-117）：平板竖屏 760，横屏/桌面 980 ----------
+   阅读播放条（T-156）与内容列同宽同内边距，避免平板上贴边。 */
 @container app (min-width: 768px) {
   .content,
   .learn-main,
-  .learn-foot {
+  .learn-foot,
+  .reader-bar {
     width: 100%;
     max-width: var(--content-max);
     margin-inline: auto;
@@ -1119,9 +1218,30 @@
 @container app (min-width: 1024px) and (orientation: landscape) {
   .content,
   .learn-main,
-  .learn-foot {
+  .learn-foot,
+  .reader-bar {
     max-width: var(--content-max-wide);
     padding-left: 32px;
     padding-right: 32px;
   }
+}
+
+/* ---------- 真题学习页：底栏多按钮口径（spec 14 §3.14；T-152） ----------
+   真题练习 / 模拟考的底栏是「上一题 / 标记 / 下一题」三个按钮：次要按钮不被压缩、
+   不折行，主按钮用既有 .grow 吸收剩余宽度（不叠 .btn--block）。
+   只对「三个相邻按钮」生效，词库四关的 1–2 个按钮底栏保持原样。 */
+.learn-foot:has(> .btn + .btn + .btn) > .btn {
+  flex: 0 0 auto;
+  white-space: nowrap;
+}
+
+.learn-foot:has(> .btn + .btn + .btn) > .btn.grow {
+  flex: 1 1 auto;
+}
+
+/* ---------- 状态块在分栏页里跨满所有列（spec 14 §3.14；T-152） ----------
+   `.app[data-state]` 会隐藏内容区里除状态块以外的子元素，但分栏网格仍在；
+   状态块若只占第 1 列，768 / 1024 右侧会留下空白。 */
+.app[data-state] .content--split > .state-view {
+  grid-column: 1 / -1;
 }

@@ -22,6 +22,7 @@ import { getPackDetail, setCurrentPack, type PackDetailView } from '@/services/c
 import { listAvailablePacks, type AvailablePack } from '@/services/content/catalog-source'
 import { downloadPack } from '@/services/content/download'
 import { uninstallPack } from '@/services/content/update'
+import { userText } from '@/ui/composables/errorText'
 
 const route = useRoute()
 const router = useRouter()
@@ -87,7 +88,7 @@ async function load() {
       error.value = '这个内容包不在本机，目录里也没有找到。'
     }
   } catch (e) {
-    error.value = e instanceof Error ? e.message : String(e)
+    error.value = userText(e)
   } finally {
     loading.value = false
   }
@@ -103,7 +104,7 @@ async function useThis() {
     // D-109：显式切换当前词库后回首页，主卡立即显示新包。
     await router.replace({ name: 'home' })
   } catch (e) {
-    error.value = e instanceof Error ? e.message : String(e)
+    error.value = userText(e)
   } finally {
     busy.value = false
   }
@@ -151,7 +152,7 @@ async function installFromDetail(): Promise<void> {
     if (e instanceof Error && e.name === 'AbortError') {
       installError.value = '已取消安装，没有写入任何内容。'
     } else {
-      installError.value = e instanceof Error ? e.message : String(e)
+      installError.value = userText(e)
     }
   } finally {
     installing.value = false
@@ -174,7 +175,7 @@ async function doUninstall() {
     confirmUninstall.value = false
     await router.replace({ name: 'packs' })
   } catch (e) {
-    error.value = e instanceof Error ? e.message : String(e)
+    error.value = userText(e)
   } finally {
     busy.value = false
   }
@@ -234,17 +235,17 @@ watch(packId, () => void load(), { immediate: true })
     </div>
 
     <div v-else-if="error" class="content">
-      <div class="empty">
+      <div class="empty" role="alert">
         <p class="empty__title">内容包没能加载</p>
         <p class="meta">{{ error }}</p>
         <button class="btn btn--primary" type="button" @click="load">重试</button>
       </div>
     </div>
 
-    <div v-else-if="detail" class="content content--split">
+    <div v-else-if="detail" class="content content--split content--col-b-plain content--col-b">
       <div class="col-a">
         <section class="card card--row">
-          <img class="ill--packcover" src="/assets/generated/pack@2x.webp" alt="" />
+          <img class="ill--packcover" src="/assets/generated/pack@2x.webp" alt="" width="96" height="96" loading="lazy" decoding="async" />
           <span class="grow">
             <span class="card__title">{{ detail.pack.name ?? packId }}</span>
             <span class="row row--wrap">
@@ -322,7 +323,7 @@ watch(packId, () => void load(), { immediate: true })
           </details>
         </section>
 
-        <section v-if="packMessage" class="card">
+        <section v-if="packMessage" class="card" role="status">
           <p class="meta">{{ packMessage }}</p>
         </section>
 
@@ -376,10 +377,10 @@ watch(packId, () => void load(), { immediate: true })
     </div>
 
     <!-- 未安装：从在线目录展示元信息并允许直接安装（FE-010） -->
-    <div v-else-if="isAvailable && available" class="content content--split">
+    <div v-else-if="isAvailable && available" class="content content--split content--col-b-plain content--col-b">
       <div class="col-a">
         <section class="card card--row">
-          <img class="ill--packcover" src="/assets/generated/pack@2x.webp" alt="" />
+          <img class="ill--packcover" src="/assets/generated/pack@2x.webp" alt="" width="96" height="96" loading="lazy" decoding="async" />
           <span class="grow">
             <span class="card__title">{{ available.name }}</span>
             <span class="row row--wrap">

@@ -5,11 +5,11 @@
  * 口径：
  * - 只算 reviews 的 new/review 首答；drill/browse 不计入。
  * - 当前词库范围；连续天数取 pet.dayStreak（全应用）。
- * - 四模块 Tab 固定顺序；未上线模块只展示预告，不返回零值。
+ * - 四模块 Tab 全部开放（D-209）；另有学习日历（整月 + 每日详情）与宠物小屋入口。
  *
  * 样式全部来自 `src/ui/components.css`，本页不写 scoped（spec 14 §8.2 第 9 条）。
  */
-import { computed, onMounted, ref } from 'vue'
+import { computed, onMounted, ref, shallowRef } from 'vue'
 import { useRouter } from 'vue-router'
 import {
   getStatsDashboard,
@@ -22,9 +22,14 @@ import {
   type StatsWordItem,
 } from '@/services/stats'
 import { getPetView, type PetView } from '@/services/pet/read'
+import { applyPetUnlocks } from '@/services/pet/unlocks'
+import { itemById } from '@/core/pet-unlocks'
 import { useApp } from '@/ui/composables/useApp'
 import { useVocabFilters, type VocabBucket } from '@/ui/composables/vocabFilters'
 import SheetShell from '@/ui/components/SheetShell.vue'
+import StatsCalendar from '@/ui/components/StatsCalendar.vue'
+import PetHouse from '@/ui/components/PetHouse.vue'
+import { userText } from '@/ui/composables/errorText'
 
 type SheetMode = 'weak' | 'forget' | 'wrong' | 'spell'
 
@@ -42,29 +47,37 @@ const MODULE_ICONS: Record<StatsModuleId, string> = {
   speaking: 'i-ph-microphone',
 }
 
+const KPI_META: Record<StatsKpiKey, { tone: string; icon: string }> = {
+  new: { tone: 'sky', icon: 'i-ph-plus' },
+  review: { tone: 'violet', icon: 'i-ph-arrows-clockwise' },
+  accuracy: { tone: 'amber', icon: 'i-ph-target' },
+  streak: { tone: 'tint', icon: 'i-ph-lightning-fill' },
+  sessions: { tone: 'sky', icon: 'i-ph-check-square' },
+  degrade: { tone: 'coral', icon: 'i-ph-warning' },
+}
+
 const router = useRouter()
 const app = useApp()
 const filters = useVocabFilters()
 
 const loading = ref(true)
 const error = ref('')
-const dashboard = ref<StatsDashboard>()
-const pet = ref<PetView>()
+// D-211：整份仪表盘（四模块趋势/列表）只整体替换，shallowRef 避免深度代理数百个嵌套对象
+const dashboard = shallowRef<StatsDashboard>()
+const pet = shallowRef<PetView>()
 const moduleId = ref<StatsModuleId>('words')
 const range = ref<StatsRange>('7d')
 
 const sheetOpen = ref(false)
 const sheetMode = ref<SheetMode>('weak')
+const petHouseOpen = ref(false)
 
 const modules = computed<ModuleStats[]>(() => {
   if (dashboard.value) return dashboard.value.modules
-  return STATS_MODULES.map((meta) => ({
-    id: meta.id,
-    label: meta.label,
-    available: meta.id === 'words',
-    ...(meta.id === 'words' ? {} : { plannedMetrics: [...meta.plannedMetrics] }),
-  }))
+  return STATS_MODULES.map((meta) => ({ id: meta.id, label: meta.label, available: true }))
 })
+
+const equippedItem = computed(() => itemById(pet.value?.state.equipped))
 
 const activeModule = computed(() => modules.value.find((item) => item.id === moduleId.value))
 const words = computed(() => modules.value.find((item) => item.id === 'words'))
@@ -95,13 +108,38 @@ const today = computed(
 
 const heroMeta = computed(() => {
   if (!isWords.value) {
-    const current = activeModule.value
-    return current ? `四模块统计框架已预留 · ${current.label}即将开放` : ''
+    return activeModule.value?.label ?? ''
   }
   if (!dashboard.value?.packId) return '还没有选词库 · 去词库商店选一个'
   const pack = dashboard.value.packName ?? app.packMeta.value?.name ?? '当前词库'
-  return `当前词库：${pack} · ${dashboard.value.rangeLabel}`
+  // 范围由页内范围选择器承担，hero 不重复（D-214）
+  return `当前词库：${pack}`
 })
+
+/** 真题 / 阅读 / 口语 Tab 的 KPI 卡（全部来自 `events` 的真实事实）。 */
+const moduleKpis = computed(() =>
+  (activeModule.value?.kpis ?? []).map((item) => {
+    const meta = KPI_META[item.key]
+    const value =
+      item.unit === '%'
+        ? accuracyText(item.value)
+        : item.value === null
+          ? '—'
+          : `${item.value}${item.unit ? ` ${item.unit}` : ''}`
+    return {
+      key: item.key,
+      label: item.label,
+      value,
+      tone: meta.tone,
+      icon: meta.icon,
+      hint: item.hint ?? dashboard.value?.rangeLabel ?? '',
+    }
+  }),
+)
+
+const moduleEmpty = computed(() =>
+  (activeModule.value?.kpis ?? []).every((item) => item.value === null || item.value === 0),
+)
 
 const kpiCards = computed(() => {
   const label = dashboard.value?.rangeLabel ?? '近 7 天'
@@ -299,12 +337,12 @@ async function load() {
         packId: app.currentPackId.value,
         now: Date.now(),
       }),
-      getPetView(db),
+      applyPetUnlocks(db).then(() => getPetView(db)),
     ])
     dashboard.value = next
     pet.value = petView
   } catch (e) {
-    error.value = e instanceof Error ? e.message : String(e)
+    error.value = userText(e)
   } finally {
     loading.value = false
   }
@@ -360,7 +398,7 @@ onMounted(load)
     </div>
 
     <div v-else-if="error" class="content content--stats">
-      <div class="empty">
+      <div class="empty" role="alert">
         <p class="empty__title">统计没能加载</p>
         <p class="meta">{{ error }}</p>
         <button class="btn btn--primary" type="button" @click="load">重试</button>
@@ -387,7 +425,7 @@ onMounted(load)
           </button>
         </div>
 
-        <div v-if="isWords" class="segmented segmented--full stats-range" role="group" aria-label="统计范围">
+        <div class="segmented segmented--full stats-range" role="group" aria-label="统计范围">
           <button
             v-for="item in RANGES"
             :key="item.id"
@@ -433,7 +471,7 @@ onMounted(load)
               </div>
             </div>
 
-            <div v-if="summary.total === 0" class="banner">
+            <div v-if="summary.total === 0" class="banner" role="status">
               <UIcon name="i-ph-info" />
               <span>这段时间还没有学习记录。学完一轮，统计就会长出来。</span>
               <button class="btn btn--ghost" type="button" @click="router.push({ name: 'words' })">
@@ -496,7 +534,11 @@ onMounted(load)
                     {{ activity.filter((point) => point.total > 0).length }} 天有学习
                   </p>
                 </div>
-                <div class="stats-heat__legend" aria-hidden="true">
+                <div
+                  class="stats-heat__legend"
+                  role="img"
+                  aria-label="图例：格子颜色越深，当天学习动作越多"
+                >
                   <span>少</span>
                   <i data-level="1" /><i data-level="2" /><i data-level="3" /><i data-level="4" />
                   <span>多</span>
@@ -579,8 +621,20 @@ onMounted(load)
             <UIcon name="i-ph-caret-right" />
           </button>
 
+          <StatsCalendar />
+
           <section v-if="pet?.enabled" class="card card--row pet-card" aria-label="宠物状态">
-            <img class="pet__img" src="/assets/generated/lumi-idle@2x.webp" alt="宠物 Lumi" />
+            <div class="pet-house__stage">
+              <img class="pet__img" src="/assets/generated/lumi-idle@2x.webp" alt="宠物 Lumi" width="64" height="64" loading="lazy" decoding="async" />
+              <span
+                v-if="equippedItem"
+                class="pet-house__badge"
+                :class="`pet-house__badge--${equippedItem.tone ?? 'mint'}`"
+                :aria-label="`已装扮：${equippedItem.label}`"
+              >
+                <UIcon :name="equippedItem.icon" />
+              </span>
+            </div>
             <span class="grow">
               <span class="entry__name">Lumi 的状态</span>
               <span class="entry__sub">
@@ -590,6 +644,9 @@ onMounted(load)
               <div class="progress">
                 <div class="progress__fill" :style="{ '--p': Math.round(pet.state.energy) + '%' }" />
               </div>
+              <button class="btn btn--secondary btn--sm" type="button" @click="petHouseOpen = true">
+                宠物小屋
+              </button>
             </span>
           </section>
 
@@ -601,16 +658,50 @@ onMounted(load)
         </template>
       </template>
 
-      <div v-else class="card card--tint stats-locked">
-        <span class="stats-locked__icon"><UIcon name="i-ph-lock-simple" /></span>
-        <p class="stats-locked__kicker">{{ activeModule?.label }} · 预留位</p>
-        <b>{{ activeModule?.label }}统计即将开放</b>
-        <p class="meta">
-          上线后会显示：{{ activeModule?.plannedMetrics?.join('、') }}。现在不显示 0 或假数据，也不放空图表。
-        </p>
-        <button class="btn btn--primary" type="button" @click="selectModule('words')">
-          先去背单词
-        </button>
+      <div v-else class="stats-main">
+        <div class="stats stats-kpis">
+          <div
+            v-for="card in moduleKpis"
+            :key="card.key"
+            class="card"
+            :class="['card--stat', `card--${card.tone}`]"
+          >
+            <div class="stats-kpi__head">
+              <span class="stats-kpi__icon"><UIcon :name="card.icon" /></span>
+              <span class="stats-kpi__hint">{{ card.hint }}</span>
+            </div>
+            <div class="stat__value">{{ card.value }}</div>
+            <div class="stat__label">{{ card.label }}</div>
+          </div>
+        </div>
+
+        <div v-if="moduleEmpty" class="banner" role="status">
+          <UIcon name="i-ph-info" />
+          <span>这段时间还没有{{ activeModule?.label }}记录。去学一轮，统计就会长出来。</span>
+        </div>
+
+        <section v-if="moduleId === 'exam' && activeModule?.parts?.length" class="card">
+          <div class="stats-card__head">
+            <div>
+              <div class="card__title">各题型得分</div>
+              <p class="meta">所选范围内按题型累计</p>
+            </div>
+          </div>
+          <div class="stats-meters">
+            <div v-for="part in activeModule.parts" :key="part.partId" class="stats-meter">
+              <span>{{ part.name }}</span>
+              <span class="stats-meter__track">
+                <span class="stats-meter__fill" :style="{ '--p': `${part.pct}%` }" />
+              </span>
+              <b>{{ part.score }}/{{ part.total }}</b>
+            </div>
+          </div>
+          <p v-if="activeModule.weakPart" class="meta">
+            最需要加强：{{ activeModule.weakPart.name }}（{{ activeModule.weakPart.pct }}%）。
+          </p>
+        </section>
+
+        <StatsCalendar />
       </div>
     </div>
 
@@ -632,6 +723,11 @@ onMounted(load)
         <button class="btn btn--primary" type="button" @click="goWrongbook">去错题本</button>
         <button class="btn btn--ghost" type="button" @click="goVocab('all')">去词汇表</button>
       </div>
+    </SheetShell>
+
+    <SheetShell v-model:open="petHouseOpen" title="宠物小屋">
+      <p class="card__title">宠物小屋</p>
+      <PetHouse @changed="load" />
     </SheetShell>
   </section>
 </template>

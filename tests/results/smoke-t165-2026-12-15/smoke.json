@@ -1,0 +1,129 @@
+{
+  "base": "http://localhost:5173",
+  "headed": true,
+  "date": "2026-12-15",
+  "total": 24,
+  "failed": 0,
+  "checks": [
+    {
+      "name": "A1 造 v1 旧库",
+      "pass": true,
+      "detail": "seeded v1"
+    },
+    {
+      "name": "A2 升级到 v3",
+      "pass": true,
+      "detail": "version=3"
+    },
+    {
+      "name": "A3 新店齐全",
+      "pass": true,
+      "detail": "backups,cards,entries,events,meta,packs,pet,quizQuestions,quizResults,quizSessions,readingPassages,readingProgress,reviews,secrets,settings"
+    },
+    {
+      "name": "A4 旧记录保留",
+      "pass": true,
+      "detail": "{\"opId\":\"legacy_e1\",\"ts\":1,\"module\":\"words\",\"type\":\"spelling\"}"
+    },
+    {
+      "name": "A5 旧索引补齐",
+      "pass": true,
+      "detail": "module,ts,type"
+    },
+    {
+      "name": "A6 应用正常启动",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "A7 启动期间无 4xx/5xx",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "B1 重点词高亮生效",
+      "pass": true,
+      "detail": ".kw=8"
+    },
+    {
+      "name": "B2 重点词列表有内容",
+      "pass": true,
+      "detail": "rows=14"
+    },
+    {
+      "name": "B3 全部加入背词有反馈",
+      "pass": true,
+      "detail": "Hard Work is about Sombat, who works with his father, a carpenter, in Thailand. | They work long, hard hours making tables and chairs, but they do not have any money. | Then one day a man dressed all in black buys the most beautiful table in the shop ... | Hospital or Cinema? | Marcie Jacome, who studies English in London, wrote this story earlier this year. | Tina is a young Brazilian woman whose dream is to become a doctor. | 8 个词当前词库没有覆盖"
+    },
+    {
+      "name": "B4 逐句音频播放",
+      "pass": true,
+      "detail": "第 3 / 6 句 · 播放中"
+    },
+    {
+      "name": "B5 收藏失败显示中文文案",
+      "pass": true,
+      "detail": "没能收藏：当前词库没有这个词。"
+    },
+    {
+      "name": "B6 离线未缓存音频提示",
+      "pass": true,
+      "detail": "现在离线，这一句的音频还没缓存，可以先读文本。"
+    },
+    {
+      "name": "B7 完成反馈与星星",
+      "pass": true,
+      "detail": "这篇读完了 / stars=2"
+    },
+    {
+      "name": "B8 卸载后回到空态",
+      "pass": true,
+      "detail": "还没有课文"
+    },
+    {
+      "name": "B9 重新安装课文包",
+      "pass": true,
+      "detail": "rows=20"
+    },
+    {
+      "name": "B10 重装后阅读进度保留",
+      "pass": true,
+      "detail": "列表里有「已读完」"
+    },
+    {
+      "name": "B11 卸载题库后回到空态",
+      "pass": true,
+      "detail": "还没有题库"
+    },
+    {
+      "name": "B12 重新安装题库",
+      "pass": true,
+      "detail": "packs=1"
+    },
+    {
+      "name": "B13 练习页渲染",
+      "pass": true,
+      "detail": "qcard=1"
+    },
+    {
+      "name": "B14 背词识别关渲染",
+      "pass": true,
+      "detail": "stem=1 opt=4"
+    },
+    {
+      "name": "B15 作答后无报错",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "B16 图标零外网请求",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "B17 运行时错误",
+      "pass": true,
+      "detail": ""
+    }
+  ]
+}

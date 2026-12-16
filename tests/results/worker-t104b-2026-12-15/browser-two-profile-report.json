@@ -1,0 +1,107 @@
+{
+  "base": "http://localhost:5173",
+  "bindCode": "E8BM-6J9P",
+  "learned": {
+    "opId": "smoke-b-1797351158557",
+    "packId": "ket-core-parts",
+    "eid": "e_pifhly6r"
+  },
+  "results": [
+    {
+      "name": "A 创建家庭空间并拿到绑定码",
+      "ok": true,
+      "detail": "E8BM-6J9P"
+    },
+    {
+      "name": "A 首次同步",
+      "ok": true,
+      "detail": "同步完成：上传 2 条，合并 2 条。"
+    },
+    {
+      "name": "B 用绑定码加入并合并云端记录",
+      "ok": true,
+      "detail": "同步完成：上传 2 条，合并 2 条。"
+    },
+    {
+      "name": "B 显示已连接",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "B 上传学习记录",
+      "ok": true,
+      "detail": "同步完成：上传 3 条，合并 3 条。"
+    },
+    {
+      "name": "A 合并到 B 的记录",
+      "ok": true,
+      "detail": "同步完成：上传 0 条，合并 3 条。"
+    },
+    {
+      "name": "A 本机出现 B 的复习记录",
+      "ok": true,
+      "detail": "smoke-b-1797351158557"
+    },
+    {
+      "name": "A 撤销 B",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "B 被撤销后停止同步并提示",
+      "ok": true,
+      "detail": "这台设备已退出同步，重新绑定后继续（本机学习记录都还在）。"
+    },
+    {
+      "name": "A 删除云端数据（二次确认）",
+      "ok": true,
+      "detail": "obJwts-_dDbDPL2LY6Ytzw"
+    },
+    {
+      "name": "A 回到未绑定状态",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "0 意外 console error",
+      "ok": true,
+      "detail": "（预期 401 ×2）"
+    }
+  ],
+  "apiLog": [
+    "[A] POST /v1/family/create → 201 {\"rev\":0}",
+    "[A] GET /v1/family → 200 {\"rev\":0}",
+    "[A] GET /v1/backup/latest → 200 {}",
+    "[A] GET /v1/sync/pull?since=0&limit=40 → 200 {\"rev\":0,\"records\":0,\"hasMore\":false,\"kinds\":\"\"}",
+    "[A] POST /v1/sync/push → 200 {\"rev\":1,\"accepted\":2}",
+    "[A] GET /v1/sync/pull?since=0&limit=40 → 200 {\"rev\":1,\"records\":2,\"hasMore\":false,\"kinds\":\"pack,setting\"}",
+    "[A] PUT /v1/backup → 200 {}",
+    "[A] GET /v1/family → 200 {\"rev\":1}",
+    "[A] GET /v1/backup/latest → 200 {}",
+    "[B] POST /v1/family/bind → 200 {\"rev\":1}",
+    "[B] GET /v1/family → 200 {\"rev\":1}",
+    "[B] GET /v1/backup/latest → 200 {}",
+    "[B] GET /v1/sync/pull?since=0&limit=40 → 200 {\"rev\":1,\"records\":2,\"hasMore\":false,\"kinds\":\"pack,setting\"}",
+    "[B] POST /v1/sync/push → 200 {\"rev\":1,\"accepted\":0}",
+    "[B] GET /v1/sync/pull?since=1&limit=40 → 200 {\"rev\":1,\"records\":0,\"hasMore\":false,\"kinds\":\"\"}",
+    "[B] PUT /v1/backup → 200 {}",
+    "[B] GET /v1/sync/pull?since=1&limit=40 → 200 {\"rev\":1,\"records\":0,\"hasMore\":false,\"kinds\":\"\"}",
+    "[B] POST /v1/sync/push → 200 {\"rev\":2,\"accepted\":3}",
+    "[B] GET /v1/sync/pull?since=1&limit=40 → 200 {\"rev\":2,\"records\":3,\"hasMore\":false,\"kinds\":\"card,review,wordDay\"}",
+    "[B] PUT /v1/backup → 200 {}",
+    "[B] GET /v1/family → 200 {\"rev\":2}",
+    "[A] GET /v1/sync/pull?since=1&limit=40 → 200 {\"rev\":2,\"records\":3,\"hasMore\":false,\"kinds\":\"card,review,wordDay\"}",
+    "[B] GET /v1/backup/latest → 200 {}",
+    "[A] GET /v1/sync/pull?since=2&limit=40 → 200 {\"rev\":2,\"records\":0,\"hasMore\":false,\"kinds\":\"\"}",
+    "[A] PUT /v1/backup → 200 {}",
+    "[A] GET /v1/family → 200 {\"rev\":2}",
+    "[A] GET /v1/backup/latest → 200 {}",
+    "[A] POST /v1/family/revoke → 200 {\"rev\":2}",
+    "[A] GET /v1/family → 200 {\"rev\":2}",
+    "[A] GET /v1/backup/latest → 200 {}",
+    "[A] DELETE /v1/family/data → 200 {}",
+    "[B] GET /v1/sync/pull?since=2&limit=40 → 401 (non-json)",
+    "[B] GET /v1/family → 401 (non-json)"
+  ],
+  "failed": 0
+}

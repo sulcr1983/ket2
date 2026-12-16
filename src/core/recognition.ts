@@ -59,3 +59,21 @@ export function applyListeningFallback(
   }
   return { variant, degraded: false }
 }
+
+export type WordAudioPolicy = 'prompt' | 'hidden' | 'reinforce'
+
+/**
+ * 识别关的单词音频口径（D-203）。
+ *
+ * - `en2zh`：英文单词已经显示在题干上，音频只是发音辅助 → 作答前可用（`prompt`）。
+ * - `listening`：音频就是题干 → 作答前可用（`prompt`）。
+ * - `zh2en`（中文 → 英文）：作答前给音频等于直接报答案 → 一律关闭（`hidden`）；
+ *   答对后播一次做发音强化（`reinforce`）。
+ *
+ * 依据：Anki 卡片通行做法——「阅读卡：文字在正面、音频在背面；听力卡：音频在正面、文字在背面；
+ * 声音会泄露答案时不要在作答前播放」。
+ */
+export function wordAudioPolicy(variant: RecognitionVariant, answered: boolean): WordAudioPolicy {
+  if (variant === 'zh2en') return answered ? 'reinforce' : 'hidden'
+  return 'prompt'
+}

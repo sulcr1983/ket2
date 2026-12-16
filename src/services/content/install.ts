@@ -38,7 +38,8 @@ function writeEntriesInBatches<T>(
   store: IDBObjectStore,
   items: T[],
   onProgress?: (p: { phase: 'entries'; done: number; total: number }) => void,
-  batchSize = 2000,
+  // D-211：2000 → 500，缩短单次 pump 主线程任务，同时保持 IDB 事务原子性（D-112）
+  batchSize = 500,
 ): Promise<void> {
   return new Promise((resolve, reject) => {
     let index = 0
@@ -310,11 +311,18 @@ export interface PoolInstallResult {
 export interface InstallPoolOptions {
   /** 池 manifest 路径；默认按当前验证版 */
   manifestPath?: string
+  /**
+   * 下载进度。分母用 manifest 的 `rawBytes`（解压后字节数）：
+   * 线上是 brotli 压缩传输，`content-length` 是压缩后大小，直接拿它当分母会让进度条瞬间顶到 100%。
+   */
   onProgress?: (p: FetchProgress) => void
+  /** 写入词条的进度（与下载分开，UI 才能分阶段显示）。 */
+  onWriteProgress?: (p: { done: number; total: number }) => void
   now?: number
 }
 
-export const DEFAULT_POOL_MANIFEST = '/content/pool/2026.12.5.1.manifest.json'
+/** 首启基础池必须与当前商店目录引用的池版本一致，避免旧内容与重复下载。 */
+export const DEFAULT_POOL_MANIFEST = '/content/pool/2026.12.11.3.manifest.json'
 
 /**
  * 下载并安装基础词池：只写 `entries` + `meta.pool`，**不写 packs/settings**。
@@ -336,7 +344,9 @@ export async function installPoolFromUrl(
       ? explicitPath
       : manifestPath.replace(/\.manifest\.json$/, '.json')
 
-  const poolBytes = await fetchBytes(poolPath, options.onProgress)
+  const poolBytes = await fetchBytes(poolPath, (p) =>
+    options.onProgress?.({ loaded: p.loaded, total: poolManifest.rawBytes }),
+  )
   if (poolBytes.byteLength !== poolManifest.rawBytes) throw new Error('pool rawBytes mismatch')
   if ((await sha256Hex(poolBytes)) !== poolManifest.sha256) throw new Error('pool sha256 mismatch')
 
@@ -350,7 +360,11 @@ export async function installPoolFromUrl(
   const meta = tx.objectStore('meta')
 
   entries.clear()
-  for (const entry of pool.entries) entries.put(entry)
+  await writeEntriesInBatches(entries, pool.entries, (p) => {
+    options.onWriteProgress?.(p)
+    // 兼容旧调用方：没有传 onWriteProgress 时，下载回调继续兼报写入进度。
+    if (!options.onWriteProgress) options.onProgress?.({ loaded: p.done, total: p.total })
+  })
   meta.put({
     k: 'pool',
     ver: pool.ver,

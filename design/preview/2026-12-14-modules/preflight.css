@@ -1,0 +1,29 @@
+/* 样张专用：模拟 Tailwind Preflight 的原生控件重置。
+   生产构建里由 @import 'tailwindcss' 提供；直接打开 HTML 时必须补上，
+   否则 button 会带浏览器默认边框/背景，列表行和底栏会出现假边框。
+   放在生产 CSS 之前加载，组件自己的 border/background 仍会覆盖。 */
+
+button,
+input,
+select,
+textarea {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: default;
+}
+
+summary {
+  cursor: pointer;
+}

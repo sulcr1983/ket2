@@ -16,6 +16,11 @@ body,
   min-height: 100%;
 }
 
+/* 仅浅色主题（spec 14 §7.1 colorMode: false）；声明 color-scheme 防止浏览器控件/滚动条进入深色 */
+:root {
+  color-scheme: light;
+}
+
 body {
   margin: 0;
   background: var(--color-bg);

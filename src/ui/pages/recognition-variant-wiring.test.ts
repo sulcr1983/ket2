@@ -20,3 +20,20 @@ describe('recognition variant wiring (D-170)', () => {
     expect(quizPage).toContain(':disabled="pickedCorrect || wrongPicks.includes(opt)"')
   })
 })
+
+describe('zh2en 音频口径接线（D-203）', () => {
+  it('作答前不给任何发音入口（题干按钮与壳层重播都隐藏）', () => {
+    expect(quizPage).toContain("v-if=\"variant !== 'listening' && audioAllowed\"")
+    expect(quizPage).toContain(":right-icon=\"audioAllowed ? 'i-ph-speaker-high' : ''\"")
+  })
+
+  it('自动发音与切换题型都受 audioAllowed 约束，换词时停掉在播音频', () => {
+    expect(quizPage).toContain('autoSpeak.value && audioAllowed.value')
+    expect(quizPage).toContain('audio.stop()')
+  })
+
+  it('答对后播一次强化发音（缺资源时静默）', () => {
+    expect(quizPage).toContain("audioPolicy.value === 'reinforce'")
+    expect(quizPage).toContain('playAudio({}, true)')
+  })
+})

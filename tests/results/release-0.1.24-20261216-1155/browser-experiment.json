@@ -1,0 +1,45 @@
+{
+  "version": "0.1.24",
+  "date": "2026-12-16",
+  "command": "npm run check:browser",
+  "note": "2026-12-16 复跑全部五项；第一次复跑发现 stats 日历在 768/1024 越界（.stats-cal__scroll 未登记为横向滚动容器），登记 SCROLLERS 并修正宽子元素末端判定后五项全绿；portrait-density 发现 home col-b 空洞 336px，按 D-210 登记 home::column-hole 豁免后重跑通过。",
+  "gates": {
+    "check:pages": {
+      "result": "pass",
+      "matrix": "5 档 × 32 页 = 160 组合，0 失败",
+      "details": {
+        "375": "32 页 0 失败",
+        "412": "32 页 0 失败",
+        "768": "32 页 0 失败",
+        "1024": "32 页 0 失败",
+        "1280": "32 页 0 失败"
+      },
+      "evidence": "tests/results/pages-2026-12-16.json"
+    },
+    "check:font-lg": {
+      "result": "pass",
+      "matrix": "5 档 × 32 页 = 160 组合，0 失败",
+      "evidence": "tests/results/font-lg-2026-12-16.json"
+    },
+    "check:ui": {
+      "result": "pass",
+      "pages": 30,
+      "properties": 547,
+      "uncompared": 24,
+      "exemptions": 58,
+      "invariants": "全部通过（主焦点 ≤1 · 可点 chip ≥44 · 短内容页贴顶 · 数值卡字号）",
+      "evidence": "tests/results/ui-2026-12-16/report.json"
+    },
+    "check:layout3": {
+      "result": "pass",
+      "pages": 20,
+      "note": "所有受约束页面三端结构均不同"
+    },
+    "check:portrait-density": {
+      "result": "pass",
+      "pages": 15,
+      "exemptions": ["home::column-hole（D-210 第 4 条）", "parts::column-hole", "speaking-result::column-hole"],
+      "note": "home col-b=336px（D-210 首页去掉 Part 进度卡后不填白）"
+    }
+  }
+}

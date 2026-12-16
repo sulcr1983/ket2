@@ -1,0 +1,61 @@
+{
+  "base": "http://localhost:5173",
+  "date": "2026-12-15",
+  "rows": [],
+  "failures": [],
+  "variants": [
+    {
+      "id": "recording",
+      "ok": true,
+      "errors": []
+    },
+    {
+      "id": "ise-down",
+      "ok": true,
+      "degradeText": "还没配置讯飞密钥，这一轮先不评分。",
+      "header": "第 2 / 3 轮",
+      "errors": []
+    },
+    {
+      "id": "text",
+      "ok": true,
+      "errors": []
+    },
+    {
+      "id": "offline",
+      "ok": true,
+      "offlineText": "离线中：系统语音可能不可用，先看文本。",
+      "errors": [
+        "CONSOLE Failed to load resource: net::ERR_INTERNET_DISCONNECTED",
+        "CONSOLE Failed to load resource: net::ERR_INTERNET_DISCONNECTED"
+      ]
+    },
+    {
+      "id": "mic-denied",
+      "ok": true,
+      "deniedText": "没有拿到麦克风权限。可以先用文字回答，或跳过这一轮。",
+      "errors": []
+    },
+    {
+      "id": "ref-sheet",
+      "ok": true,
+      "errors": []
+    },
+    {
+      "id": "complete-text",
+      "ok": true,
+      "doneHeader": "已走完 3 / 3 轮",
+      "resultText": "84 分3 轮完成 · 1 轮已评分 · 2 轮未评分",
+      "errors": []
+    },
+    {
+      "id": "result-replay",
+      "ok": true,
+      "replayButton": true,
+      "playing": true,
+      "recordingsAfterLeave": [],
+      "errors": []
+    }
+  ],
+  "runtime": []
+}

@@ -31,6 +31,51 @@ const routes: RouteRecordRaw[] = [
   { path: '/result', name: 'result', component: () => import('@/ui/pages/ResultPage.vue') },
   { path: '/reward', name: 'reward', component: () => import('@/ui/pages/RewardPage.vue') },
 
+  // ---- 真题模块（T-152；`quiz` 路由名已被背词识别关占用）----
+  { path: '/exam', name: 'exam', component: () => import('@/ui/pages/ExamHomePage.vue') },
+  { path: '/exam/pack/:packId', name: 'examPack', component: () => import('@/ui/pages/ExamPackPage.vue') },
+  {
+    path: '/exam/practice/:sessionId',
+    name: 'examPractice',
+    component: () => import('@/ui/pages/ExamSessionPage.vue'),
+  },
+  {
+    path: '/exam/mock/:sessionId',
+    name: 'examMock',
+    component: () => import('@/ui/pages/ExamSessionPage.vue'),
+  },
+  {
+    path: '/exam/report/:sessionId',
+    name: 'examReport',
+    component: () => import('@/ui/pages/ExamReportPage.vue'),
+  },
+
+  // ---- 读课文模块（T-156）----
+  { path: '/reading', name: 'reading', component: () => import('@/ui/pages/ReadingHomePage.vue') },
+  {
+    path: '/reading/passage/:packId/:passageId',
+    name: 'readingPassage',
+    component: () => import('@/ui/pages/ReadingReaderPage.vue'),
+  },
+
+  // ---- 口语模块（T-160）----
+  { path: '/speaking', name: 'speaking', component: () => import('@/ui/pages/SpeakingHomePage.vue') },
+  {
+    path: '/speaking/scene/:packId/:sceneId',
+    name: 'speakingScene',
+    component: () => import('@/ui/pages/SpeakingScenePage.vue'),
+  },
+  {
+    path: '/speaking/session/:sessionId',
+    name: 'speakingSession',
+    component: () => import('@/ui/pages/SpeakingSessionPage.vue'),
+  },
+  {
+    path: '/speaking/result/:sessionId',
+    name: 'speakingResult',
+    component: () => import('@/ui/pages/SpeakingResultPage.vue'),
+  },
+
   // ---- 设置 ----
   { path: '/me', name: 'me', component: () => import('@/ui/pages/MePage.vue') },
   { path: '/me/xunfei', name: 'xunfei', component: () => import('@/ui/pages/XunfeiPage.vue') },

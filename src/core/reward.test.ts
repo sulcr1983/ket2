@@ -1,10 +1,12 @@
 import { describe, expect, it } from 'vitest'
 import {
+  COMPLETION_STARS,
   canSettle,
   clampEnergy,
   energyDeltaForStars,
   nextDayStreak,
   rewardFor,
+  rewardForCompletion,
   starsForAccuracy,
 } from './reward'
 
@@ -28,13 +30,19 @@ describe('reward rules', () => {
     expect(clampEnergy(Number.NaN)).toBe(0)
   })
 
-  it('settles only new/review sessions with at least one first answer', () => {
+  it('settles new/review/quiz by accuracy and passage/speaking at a fixed 2 stars (D-190 / D-209)', () => {
     expect(canSettle('new')).toBe(true)
     expect(canSettle('review')).toBe(true)
+    expect(canSettle('passage')).toBe(true)
+    expect(canSettle('quiz')).toBe(true)
+    expect(canSettle('speaking')).toBe(true)
     expect(canSettle('drill')).toBe(false)
     expect(canSettle('browse')).toBe(false)
     expect(rewardFor(0, 0.9)).toBeNull()
     expect(rewardFor(2, 0.9)).toEqual({ stars: 3, energyDelta: 12 })
+    expect(rewardFor(9, 0.8)).toEqual({ stars: 3, energyDelta: 12 })
+    expect(COMPLETION_STARS).toBe(2)
+    expect(rewardForCompletion()).toEqual({ stars: 2, energyDelta: 6 })
   })
 
   it('advances streak by local day and protects against clock rollback', () => {

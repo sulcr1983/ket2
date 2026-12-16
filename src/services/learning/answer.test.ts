@@ -8,6 +8,7 @@ import { installPackData } from '@/services/content/install'
 import { getInstalledPack } from '@/services/content/read'
 import { getOrCreateDeviceId } from '@/services/system/db'
 import { submitFirstAnswer } from '@/services/learning/answer'
+import { setFavorite } from '@/services/learning/library'
 
 const root = fileURLToPath(new URL('../../../', import.meta.url))
 const pack = JSON.parse(readFileSync(`${root}public/content/packs/ket-core/2026.12.6.1/pack.json`, 'utf8'))
@@ -87,6 +88,28 @@ describe('first-answer production path', () => {
       now,
       mode: 'new',
       // 关键：不传 wordDayKey，模拟真实 UI 调用
+    })
+
+    const key = `wordDay:ket-core:${localDayKey(new Date(now))}`
+    expect(await get(db, 'meta', key)).toMatchObject({ learned: 1 })
+  })
+
+  it('counts wordDay on first new answer even if favorite already created the card', async () => {
+    const deviceId = await getOrCreateDeviceId(db)
+    const installed = await getInstalledPack(db, 'ket-core')
+    if (!installed) throw new Error('pack missing')
+    const eid = installed.words[0].eid
+    const now = Date.parse('2026-12-06T00:00:00.000Z')
+    await setFavorite(db, { packId: 'ket-core', eid, fav: true, now })
+
+    await submitFirstAnswer(db, {
+      packId: 'ket-core',
+      eid,
+      correct: true,
+      opId: 'op_test_quota_favorite',
+      deviceId,
+      now,
+      mode: 'new',
     })
 
     const key = `wordDay:ket-core:${localDayKey(new Date(now))}`

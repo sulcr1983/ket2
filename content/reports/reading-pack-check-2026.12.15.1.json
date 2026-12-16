@@ -1,0 +1,138 @@
+{
+  "generatedAt": "2026-12-15T06:06:23.768Z",
+  "dir": "public/content/packs/ket-passages-2026/2026.12.15.2",
+  "manifest": {
+    "packId": "ket-passages-2026",
+    "version": "2026.12.15.2",
+    "schemaVersion": 1,
+    "count": 348,
+    "rawBytes": 1504963,
+    "sha256": "340c6f18029beed2afbd7a6ff9b5144c820eaab01ec75c19d87cdb61e3c55802",
+    "path": "pack.json"
+  },
+  "installChainRead": {
+    "manifestOk": true,
+    "packBytesOk": true,
+    "identityOk": true,
+    "note": "模块专属契约断言（assertPack / assertPackManifest 的 reading 分支）由 T-155 实现，本脚本只复核读取顺序与内容规则。"
+  },
+  "counts": {
+    "passages": 348,
+    "sentences": 1739,
+    "audioOk": 312,
+    "audioNone": 36,
+    "keyWords": 19790,
+    "keyWordsConfirmed": 2230,
+    "audioFilesChecked": 1545
+  },
+  "checks": [
+    {
+      "name": "manifest.packId shape",
+      "ok": true,
+      "detail": "ket-passages-2026"
+    },
+    {
+      "name": "manifest.version numeric",
+      "ok": true,
+      "detail": "2026.12.15.2"
+    },
+    {
+      "name": "manifest.schemaVersion positive integer",
+      "ok": true,
+      "detail": 1
+    },
+    {
+      "name": "manifest.name non-empty",
+      "ok": true
+    },
+    {
+      "name": "manifest.count positive integer",
+      "ok": true,
+      "detail": 348
+    },
+    {
+      "name": "manifest.sha256 hex",
+      "ok": true
+    },
+    {
+      "name": "manifest.rawBytes integer",
+      "ok": true,
+      "detail": 1504963
+    },
+    {
+      "name": "manifest.path non-empty",
+      "ok": true,
+      "detail": "pack.json"
+    },
+    {
+      "name": "manifest has no poolRef/pool",
+      "ok": true,
+      "detail": "课文包不装词池；带 poolRef 的清单会被当成词包清单"
+    },
+    {
+      "name": "pack file exists",
+      "ok": true,
+      "detail": "public\\content\\packs\\ket-passages-2026\\2026.12.15.2\\pack.json"
+    },
+    {
+      "name": "pack rawBytes matches manifest",
+      "ok": true,
+      "detail": 1504963
+    },
+    {
+      "name": "pack sha256 matches manifest",
+      "ok": true
+    },
+    {
+      "name": "pack.packageId === manifest.packId",
+      "ok": true,
+      "detail": "ket-passages-2026"
+    },
+    {
+      "name": "pack.version === manifest.version",
+      "ok": true,
+      "detail": "2026.12.15.2"
+    },
+    {
+      "name": "pack.schemaVersion === manifest.schemaVersion",
+      "ok": true
+    },
+    {
+      "name": "pack.title === manifest.name",
+      "ok": true,
+      "detail": "A2–B1 阅读课文"
+    },
+    {
+      "name": "pack.modules includes reading",
+      "ok": true,
+      "detail": [
+        "reading"
+      ]
+    },
+    {
+      "name": "pack.passages is array",
+      "ok": true
+    },
+    {
+      "name": "pack.passages length === manifest.count",
+      "ok": true,
+      "detail": 348
+    },
+    {
+      "name": "pack.poolRef ver numeric",
+      "ok": true,
+      "detail": "2026.12.11.3"
+    },
+    {
+      "name": "pack.poolRef sha256 hex",
+      "ok": true
+    },
+    {
+      "name": "every declared sentence audio file exists",
+      "ok": true,
+      "detail": ""
+    }
+  ],
+  "warnings": [],
+  "errors": []
+}

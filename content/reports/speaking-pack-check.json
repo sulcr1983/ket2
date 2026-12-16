@@ -1,0 +1,14 @@
+{
+  "generatedAt": "2026-12-15T07:34:46.287Z",
+  "dir": "public/content/packs/ket-speaking-2026/2026.12.15.1",
+  "counts": {
+    "scenes": 51,
+    "turns": 120,
+    "items": 108,
+    "images": 12
+  },
+  "checks": 9,
+  "passed": 9,
+  "warnings": [],
+  "errors": []
+}

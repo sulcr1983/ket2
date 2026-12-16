@@ -119,6 +119,23 @@ export default defineConfig({
         colors: ['primary', 'secondary', 'success', 'info', 'warning', 'error', 'highlight'],
       },
       ui: uiTheme,
+      /**
+       * 图标本地化（D-193）：把源码里用到的 `i-ph-*` 在构建期打进应用，
+       * 运行时不再向 api.iconify.design 发请求。
+       *
+       * 默认不打包 → 离线 / 墙内 / API 抖动时图标全空，还会让门禁的「0 console error」失败。
+       * 这里用 @nuxt/ui 官方提供的 `icon.clientBundle.scan`（同 @nuxt/icon 的 client bundle），
+       * 图标数据来自已安装的 `@iconify-json/ph`（devDependency），不新增依赖。
+       * 默认扫描的 glob 不含 `.ts`，本项目的图标名也写在 `.ts` 里，所以显式列出 `src/**`。
+       */
+      icon: {
+        clientBundle: {
+          scan: {
+            globInclude: ['src/**/*.{vue,ts}'],
+            globExclude: ['node_modules', 'dist', 'build', 'coverage', 'tests'],
+          },
+        },
+      },
     }),
     VitePWA({
       /**
@@ -142,7 +159,8 @@ export default defineConfig({
         start_url: '/',
         scope: '/',
         display: 'standalone',
-        orientation: 'portrait-primary',
+        // D-214：不锁竖屏——应用支持平板横屏（侧边 rail + 多栏），portrait-primary 会强制 Android 安装后只能竖屏。
+        orientation: 'any',
         // lang 必须显式给：vite-plugin-pwa 默认注入 'en'，会让读屏、字体回退与安装对话框按英文处理（D-124 决策 4）
         lang: 'zh-CN',
         categories: ['education'],

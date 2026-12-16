@@ -1,0 +1,163 @@
+{
+  "date": "2026-12-16",
+  "base": "http://localhost:5173",
+  "viewports": {
+    "412": {
+      "wrongbook": {
+        "base": {
+          "sortChips": 2,
+          "pressed": [
+            "true",
+            "false"
+          ],
+          "rows": 3,
+          "overflow": false
+        },
+        "sorted": [
+          "false",
+          "true"
+        ]
+      },
+      "wordSettings": {
+        "base": {
+          "pressedCount": 21,
+          "scopePressed": [
+            "true",
+            "false"
+          ],
+          "overflow": false
+        },
+        "saved": {
+          "cls": "banner banner--ok",
+          "role": "status",
+          "icon": true,
+          "text": "已保存"
+        },
+        "error": {
+          "cls": "banner banner--error",
+          "role": "alert",
+          "icon": true,
+          "text": "每日新词额度要填一个正整数。"
+        }
+      },
+      "packs": {
+        "base": {
+          "sortChips": 3,
+          "pressed": [
+            "true",
+            "false",
+            "false"
+          ],
+          "cards": 23,
+          "firstUseRole": "absent",
+          "overflow": false
+        },
+        "sorted": [
+          "false",
+          "true",
+          "false"
+        ]
+      },
+      "xunfei": {
+        "base": {
+          "statusRole": "status",
+          "statusCls": "banner banner--warn",
+          "manualExpanded": "false",
+          "overflow": false
+        },
+        "partial": {
+          "role": "status",
+          "text": "没有识别完整，请确认三组信息都在；也可以手动填写。"
+        },
+        "expanded": {
+          "ariaExpanded": "true",
+          "inputs": 3,
+          "saveDisabled": true
+        },
+        "ready": {
+          "saveDisabled": false
+        }
+      },
+      "errors": []
+    },
+    "768": {
+      "wrongbook": {
+        "base": {
+          "sortChips": 2,
+          "pressed": [
+            "true",
+            "false"
+          ],
+          "rows": 3,
+          "overflow": false
+        },
+        "sorted": [
+          "false",
+          "true"
+        ]
+      },
+      "wordSettings": {
+        "base": {
+          "pressedCount": 21,
+          "scopePressed": [
+            "true",
+            "false"
+          ],
+          "overflow": false
+        },
+        "saved": {
+          "cls": "banner banner--ok",
+          "role": "status",
+          "icon": true,
+          "text": "已保存"
+        },
+        "error": {
+          "cls": "banner banner--error",
+          "role": "alert",
+          "icon": true,
+          "text": "每日新词额度要填一个正整数。"
+        }
+      },
+      "packs": {
+        "base": {
+          "sortChips": 3,
+          "pressed": [
+            "true",
+            "false",
+            "false"
+          ],
+          "cards": 23,
+          "firstUseRole": "absent",
+          "overflow": false
+        },
+        "sorted": [
+          "false",
+          "true",
+          "false"
+        ]
+      },
+      "xunfei": {
+        "base": {
+          "statusRole": "status",
+          "statusCls": "banner banner--warn",
+          "manualExpanded": "false",
+          "overflow": false
+        },
+        "partial": {
+          "role": "status",
+          "text": "没有识别完整，请确认三组信息都在；也可以手动填写。"
+        },
+        "expanded": {
+          "ariaExpanded": "true",
+          "inputs": 3,
+          "saveDisabled": true
+        },
+        "ready": {
+          "saveDisabled": false
+        }
+      },
+      "errors": []
+    }
+  },
+  "failures": []
+}

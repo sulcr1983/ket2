@@ -64,7 +64,9 @@ const missingIcons = iconSrcs.filter((src) => {
   }
 })
 
-const shellOk = hits.length === 0 && generated.length === 0 && entries.length > 0 && entries.length < 80
+// 2026-12-16：真题/阅读/口语页面与日历/宠物组件上线后，壳层预缓存 82 项（原上限 80）；
+// 上限调到 120 只反映壳层 chunk 增长，内容 / 音频 / 生成图仍由 forbidden 列表禁止预缓存。
+const shellOk = hits.length === 0 && generated.length === 0 && entries.length > 0 && entries.length < 120
 const identityOk =
   missingManifest.length === 0 &&
   langOk &&

@@ -64,11 +64,13 @@ onMounted(async () => {
   keys.value = await getIseKeys(db).catch(() => null)
   const kind = (route.query.kind as 'new' | 'review' | 'drill') || 'new'
   const eids = kind === 'drill' ? eidsFromQuery(route.query.eids) : undefined
+  const resume = route.query.resume === '1' || route.query.resume === 'true'
   await session.open(db, {
     packId: packId.value,
     kind,
     ...(route.query.part ? { partId: String(route.query.part) } : {}),
     ...(eids ? { eids } : {}),
+    ...(resume ? { resume: true } : {}),
   })
   gates.value = await getGateConfig(db, packId.value, modulesFromSkip(route.query.skip))
   await loadCurrent()
@@ -231,6 +233,8 @@ async function goNext(): Promise<void> {
       ...(route.query.kind ? { kind: String(route.query.kind) } : {}),
       ...(route.query.part ? { part: String(route.query.part) } : {}),
       ...(route.query.skip ? { skip: String(route.query.skip) } : {}),
+      ...(route.query.eids ? { eids: String(route.query.eids) } : {}),
+      ...(route.query.resume ? { resume: String(route.query.resume) } : {}),
     },
   })
 }
@@ -271,13 +275,13 @@ onBeforeUnmount(() => {
       <p class="meta">正在准备…</p>
     </div>
 
-    <div v-else-if="session.error.value" class="empty">
+    <div v-else-if="session.error.value" class="empty" role="alert">
       <p class="empty__title">朗读关没能加载</p>
       <p class="meta">{{ session.error.value }}</p>
     </div>
 
     <div v-else-if="!session.total.value || !item" class="empty">
-      <img class="empty__art" src="/assets/generated/emptyshelf-96@2x.webp" alt="" />
+      <img class="empty__art" src="/assets/generated/emptyshelf-96@2x.webp" alt="" width="96" height="96" loading="lazy" decoding="async" />
       <p class="empty__title">{{ emptyCopy.title }}</p>
       <p class="meta">{{ emptyCopy.hint }}</p>
       <button class="btn btn--primary" type="button" @click="emptyAction">
@@ -347,7 +351,7 @@ onBeforeUnmount(() => {
         </button>
       </div>
 
-      <div v-if="audioHint" class="banner banner--warn">
+      <div v-if="audioHint" class="banner banner--warn" role="status">
         <UIcon name="i-ph-info" />
         <span>{{ audioHint }}</span>
       </div>

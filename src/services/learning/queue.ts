@@ -87,16 +87,34 @@ export async function buildNewSessionPlan(
   const now = options.now ?? Date.now()
   const cards = await loadPackCards(db, packId)
   const remaining = await remainingNewQuota(db, packId, settings.wordPerDay, now)
-  const words = buildNewQueue(pack, cards, {
+  const excluded = new Set(options.excludeEids ?? [])
+  let words = buildNewQueue(pack, cards, {
     partId: options.partId,
     quota: remaining,
-    exclude: options.excludeEids,
+    exclude: excluded,
   })
+  let items = await toQueueItems(db, pack, words, cards)
+  // spec 01 §2.2 / DESIGN §5：deprecated 词条可复习但不进新词。
+  let deprecated = items
+    .filter((item) => item.entry?.deprecated === true)
+    .map((item) => item.word.eid)
+  while (deprecated.length > 0) {
+    for (const eid of deprecated) excluded.add(eid)
+    words = buildNewQueue(pack, cards, {
+      partId: options.partId,
+      quota: remaining,
+      exclude: excluded,
+    })
+    items = await toQueueItems(db, pack, words, cards)
+    deprecated = items
+      .filter((item) => item.entry?.deprecated === true)
+      .map((item) => item.word.eid)
+  }
   return {
     kind: 'new',
     pack,
     partId: options.partId,
-    items: await toQueueItems(db, pack, words, cards),
+    items,
     remainingQuota: remaining,
   }
 }

@@ -29,7 +29,7 @@
 
 ### 1.2 课程内 ID 预留
 
-phase1 不建真题/阅读/口语表，但冻结命名空间，避免未来迁移：
+phase1 不建口语表（真题 / 课文表见 §2.1），但冻结命名空间，避免未来迁移：
 
 | ID | 格式（建议） | 作用域 | 用途 |
 |---|---|---|---|
@@ -40,7 +40,7 @@ phase1 不建真题/阅读/口语表，但冻结命名空间，避免未来迁�
 | `task` | `[a-z0-9-]{1,24}` | 包内 | 同包同词独立训练维度 |
 
 - 包内 ID 不得用数组下标；重排不改 ID。
-- 未来进度键预留：`q:<packId>:<qid>`、`r:<packId>:<pid>`、口语按 `spid` 聚合；phase1 不建店。
+- 未来进度键预留：`q:<packId>:<qid>`、口语按 `spid` 聚合；课文进度键按 `docs/spec/04` §10.3 用 `packId:passageId`（D-188）；口语 phase1 不建店。
 - 卡键只允许 `w:`；未来模块各自键空间，不混用。
 
 ### 1.3 ID 校验汇总
@@ -71,12 +71,18 @@ phase1 不建真题/阅读/口语表，但冻结命名空间，避免未来迁�
 | `cards` | `key` | words 经 learning | FSRS + 业务字段 |
 | `reviews` | `opId` | learning | 首答历史，append-only |
 | `events` | `opId` | 模块/events | 行为事实，append-only |
+| `quizQuestions` | `packId@version:qid` | 内容服务（真题） | 题目物化；不写 `entries`；旧版本随会话保留（D-183） |
+| `quizSessions` | `sessionId` | quiz 服务 | 练习/考试会话；索 `packId`、`status` |
+| `quizResults` | `sessionId` | quiz 服务 | 提交后的成绩；不可改 |
+| `readingPassages` | `passageId` | 内容服务（课文） | 课文物化；不写 `entries`；索 `packId`；新版本覆盖同 id 并删掉已下架的篇（D-188） |
+| `readingProgress` | `packId:passageId` | reading 服务 | 停留句 / 完成时间 / 跟读摘要；索 `packId` |
 | `pet` | `k='state'` | pet 服务 | 能量/连签/累计 |
 | `settings` | `k` | 对应服务 | learning/pet/ui 分区 |
 | `secrets` | `k='ise'` | secrets 服务 | 讯飞密钥；不备份/不同步 |
 | `backups` | `k` | backup | 本机归档；不进同步/导出 |
+| `sync` | `k` | sync 服务 | 同步检查点 `state`、待同步引用 `q:<kind>:<id>`、单写者租约 `lock`、冲突 `report`（D-201，T-104a） |
 
-`sync` 店 L7/S5 再建，不预造。`personal`/`reading` 等不预建表。
+`sync` 店随 T-104a 建立（D-201）；`personal` 等不预建表。
 
 ### 2.2 meta 写权限（D-067 + D-073）
 
@@ -111,7 +117,7 @@ phase1 不建真题/阅读/口语表，但冻结命名空间，避免未来迁�
 
 `opId, ts, module, type, itemId?, mode?, stage?, spellMode?, correct?, score?, src?, dur?, deviceId, payload?`
 
-- phase1 `module ∈ {words, pet}`；words 类型：
+- phase1 `module ∈ {words, pet, quiz}`；words 类型：
   - `read`（朗读/播放失败）
   - `spelling`（拼写对错；`payload{sessionErrors,revealAnswer}`）
   - `skip`（跳过）
@@ -120,6 +126,7 @@ phase1 不建真题/阅读/口语表，但冻结命名空间，避免未来迁�
   - `setting`（额度/设置变更，可选）
   - `playback_error`
 - pet：`settlement`。
+- quiz：`start` / `answer` / `flag` / `skip` / `resume` / `submit`（真题会话；`submit` 带错题快照，见 spec 02 §10.3）。
 - 不写 answer；review 即首答事实。
 - append-only；`dur` 仅真实测量，缺失=未计时；朗读音频不落库。
 - phase1 一次操作最多一条 event；未来一对多改 `(opId,type)` 复合键。
@@ -182,8 +189,8 @@ phase1 不建真题/阅读/口语表，但冻结命名空间，避免未来迁�
 
 - `entries`：主键 `eid`；索引 `w`、`aliases`（查询/迁移，不作卡键）。
 - `packs`：主键 `packId`；保存当前已装版本、parts、status；历史版本不并存。
-- `cards`：主键 `key`；按 `due`/`wrong`/`fav` 查询在内存或轻量索引完成；不建多版本卡。
-- `reviews`/`events`：主键 `opId`；按 `cardKey`/`module`/`ts` 查询；append-only。
+- `cards`：主键 `key`；索引 `due`/`state`/`archived`/`updatedAt`（`updatedAt` 供同步游标 `(updatedAt, key)`，D-201）；按 `wrong`/`fav` 查询在内存或轻量索引完成；不建多版本卡。
+- `reviews`/`events`：主键 `opId`；按 `cardKey`/`module`/`type`/`ts` 查询；append-only。
 - `meta`：主键 `k`；`wordDay:<packId>:<date>`、`partProgress:<packId>`、`drillSession`。
 - `settings`：主键 `k`；分区 `learning/pet/ui`；不整包覆盖。
 
@@ -269,9 +276,10 @@ phase1 不建真题/阅读/口语表，但冻结命名空间，避免未来迁�
 
 ## 8. 导出/恢复（本地）
 
-- 导出白名单：cards/reviews/events/pet/settings/wordDay/partProgress/元信息；不含 secrets/deviceId/媒体/池/包体/录音/backups。
+- 导出白名单：cards/reviews/events/pet/settings/wordDay/partProgress + **readingProgress/quizResults/speakingResults 与终态会话**（`quizSessions.status='submitted'`、`speakingSessions.status='completed'`；D-201）；不含 secrets/deviceId/媒体/池/包体/录音/backups，也不含草稿与进行中会话、`drillSession`。
+- 备份格式 `version 2`（新增分区可选）；`version 1` 备份仍可导入。
 - 导入前自动导出当前一份（本机归档）。
-- 恢复默认合并：cards 取较新、reviews/events 并集、设置采用导入方、宠物有结算事件则重放否则较新快照；另提供完整替换。
+- 恢复默认合并：cards 取较新、reviews/events 并集、设置采用导入方、宠物有结算事件则重放否则较新快照；阅读进度取较新位置 + 较早完成时间；成绩与终态会话本地已有则保留本机；另提供完整替换。
 - 恢复前快照；失败回滚；schema 过新拒绝。
 - 自建词库单独导出/导入（含学习记录）；官方包历史随导出白名单。
 

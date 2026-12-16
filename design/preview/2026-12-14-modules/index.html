@@ -1,0 +1,415 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>小S英语 · 三模块原型（2026-12-14）</title>
+  <link rel="stylesheet" href="preflight.css" />
+  <link rel="stylesheet" href="../../../src/ui/tokens.css" />
+  <link rel="stylesheet" href="../../../src/ui/base.css" />
+  <link rel="stylesheet" href="../../../src/ui/components.css" />
+  <link rel="stylesheet" href="../../../src/ui/patterns.css" />
+  <link rel="stylesheet" href="preview.css" />
+  <link rel="stylesheet" href="proto.css" />
+</head>
+<body data-device="phone">
+  <div id="sprite-slot"></div>
+
+  <header class="pv-bar">
+    <div class="pv-bar__title">
+      <b>小S英语 · 三模块原型（真题 / 读课文 / 口语）</b>
+      <span>2026-12-14 · 待签核 · 26 屏 × 三端 · 只用已登记类 + proto.css 提案层 · 未改 src / docs / TASKS</span>
+    </div>
+    <div class="pv-bar__actions">
+      <button class="pv-btn is-on" type="button" data-size="std">标准字号</button>
+      <button class="pv-btn" type="button" data-size="lg">大字体</button>
+      <span class="pv-sep" aria-hidden="true"></span>
+      <button class="pv-btn is-on" type="button" data-device="phone">手机 375</button>
+      <button class="pv-btn" type="button" data-device="tablet">平板竖屏 768</button>
+      <button class="pv-btn" type="button" data-device="landscape">平板横屏 1024</button>
+    </div>
+  </header>
+
+  <nav class="pv-nav" aria-label="样张页面">
+    <a href="#s01">01 首页</a>
+    <a href="#s02">02 真题·首页</a>
+    <a href="#s03">03 套题详情</a>
+    <a href="#s04">04 普通练习</a>
+    <a href="#s05">05 答题卡</a>
+    <a href="#s06">06 模拟考</a>
+    <a href="#s07">07 提交确认</a>
+    <a href="#s08">08 成绩报告</a>
+    <a href="#s09">09 真题·状态稿</a>
+    <a href="#s10">10 读课文·首页</a>
+    <a href="#s11">11 阅读器</a>
+    <a href="#s12">12 译文开</a>
+    <a href="#s13">13 查词</a>
+    <a href="#s14">14 音频缺失</a>
+    <a href="#s15">15 查词无结果</a>
+    <a href="#s16">16 完成反馈</a>
+    <a href="#s17">17 读课文·状态稿</a>
+    <a href="#s18">18 口语·场景</a>
+    <a href="#s19">19 场景说明</a>
+    <a href="#s20">20 对话轮次</a>
+    <a href="#s21">21 录音中</a>
+    <a href="#s22">22 麦克风拒绝</a>
+    <a href="#s23">23 讯飞不可用</a>
+    <a href="#s24">24 口语离线</a>
+    <a href="#s25">25 统一反馈</a>
+    <a href="#s26">26 口语·状态稿</a>
+    <a href="#notes">说明</a>
+  </nav>
+
+  <main class="pv-main">
+    <section class="pv-intro">
+      <p><b>这一版是什么：</b>真题（T-101）/ 读课文（T-103）/ 口语（T-102）三个模块的 HTML 原型，26 屏 × 三端。页面清单与三端结构来自 <code>delivery/ai-20261214/下一阶段调研-剩余工作与分工.md</code> §2.1；规则来自 <code>docs/spec/02</code>、<code>03</code>、<code>04</code>；组件与令牌来自 <code>docs/spec/14</code>。</p>
+      <p><b>怎么看：</b>顶部切「手机 375 / 平板竖屏 768 / 平板横屏 1024」与「标准 / 大字体」，所有画框一起切。三端是三套骨架（竖屏两栏、横屏主区 + 右侧辅助栏 + rail），不是把手机拉宽。画框内可滚动。</p>
+      <p><b>边界：</b>只复用生产已登记的类；不够用的写在 <code>proto.css</code>（提案层，签核后才登记进 spec 14 §3）。演示数据取真实题库 / 课文 / 口语包与真实词池，进度与成绩是演示态。本轮未改 <code>src/</code>、<code>docs/spec/</code>、<code>TASKS.md</code>，未提交、未部署。</p>
+    </section>
+
+    <!-- ============ 01 首页 ============ -->
+    <section class="pv-group" id="s01">
+      <div class="pv-head">
+        <h2>01 · 首页（四模块上线 + 六项导航）</h2>
+        <p>沿用已验收的四模块态（<code>.mods-grid</code> + <code>.mod-card</code>）；三个锁定入口换成上线态；底部导航六项（口语已进导航）；横屏补右侧「今日 / 本周」。</p>
+      </div>
+      <div class="pv-pair">
+        <div class="pv-frame"><span class="pv-tag">01 · 首页</span><div class="app" data-template="home" data-nav="home"></div></div>
+      </div>
+    </section>
+
+    <!-- ============ 02 真题模块首页 ============ -->
+    <section class="pv-group" id="s02">
+      <div class="pv-head">
+        <h2>02 · 真题 · 模块首页</h2>
+        <p>手机：hero + 单列（继续卡 + 题库）。竖屏：主区 + 侧栏（今日练习 / 模拟考 / 错题本）。横屏：+ 右侧最近成绩与两种模式说明。</p>
+      </div>
+      <div class="pv-pair">
+        <div class="pv-frame"><span class="pv-tag">02 · 真题首页</span><div class="app" data-template="exam-home" data-nav="exam"></div></div>
+      </div>
+    </section>
+
+    <!-- ============ 03 套题详情 ============ -->
+    <section class="pv-group" id="s03">
+      <div class="pv-head">
+        <h2>03 · 真题 · 套题详情</h2>
+        <p>lightbar + 摘要与操作 / Part 列表两栏；横屏 + 右侧练习规则与模拟考规则（折叠）。</p>
+      </div>
+      <div class="pv-pair">
+        <div class="pv-frame"><span class="pv-tag">03 · 套题详情</span><div class="app" data-template="exam-pack" data-nav="exam"></div></div>
+      </div>
+    </section>
+
+    <!-- ============ 04 普通练习（三种题型） ============ -->
+    <section class="pv-group" id="s04">
+      <div class="pv-head">
+        <h2>04 · 真题 · 普通练习（三种题型）</h2>
+        <p>学习壳 + 本轮栏 + 题目卡 + 长选项 + 解析。手机长选项单列，平板起两列；横屏 + 右侧答题卡。三帧分别是 3 选 1（配图）、匹配（共用文本块）、完形填空（行内空位）。</p>
+      </div>
+      <div class="pv-pair pv-pair--quad">
+        <div class="pv-frame"><span class="pv-tag">04a · 3 选 1（配图）</span><div class="app" data-template="exam-practice" data-nav="exam" data-tabbar="0" data-rail="learning" data-variant="mc3"></div></div>
+        <div class="pv-frame"><span class="pv-tag">04b · 匹配（共用文本块）</span><div class="app" data-template="exam-practice" data-nav="exam" data-tabbar="0" data-rail="learning" data-variant="matching"></div></div>
+        <div class="pv-frame"><span class="pv-tag">04c · 完形填空（行内空位）</span><div class="app" data-template="exam-practice" data-nav="exam" data-tabbar="0" data-rail="learning" data-variant="cloze"></div></div>
+      </div>
+    </section>
+
+    <!-- ============ 05 答题卡 Sheet ============ -->
+    <section class="pv-group" id="s05">
+      <div class="pv-head">
+        <h2>05 · 真题 · 答题卡 Sheet</h2>
+        <p>底部抽屉：题号网格（未答 / 已答 / 已标记 / 当前）+ 图例 + 继续作答 / 提交。</p>
+      </div>
+      <div class="pv-pair">
+        <div class="pv-frame"><span class="pv-tag">05 · 答题卡</span><div class="app" data-template="exam-practice" data-nav="exam" data-tabbar="0" data-rail="learning" data-variant="mc3" data-sheet="1"></div></div>
+      </div>
+    </section>
+
+    <!-- ============ 06 模拟考 ============ -->
+    <section class="pv-group" id="s06">
+      <div class="pv-head">
+        <h2>06 · 真题 · 模拟考</h2>
+        <p>learnbar 带倒计时（点计时按钮暂停 / 继续，暂停停表）；考试中不看解析；横屏右侧答题卡 + 提交。</p>
+      </div>
+      <div class="pv-pair">
+        <div class="pv-frame"><span class="pv-tag">06 · 模拟考</span><div class="app" data-template="exam-mock" data-nav="exam" data-tabbar="0" data-rail="learning"></div></div>
+      </div>
+    </section>
+
+    <!-- ============ 07 提交确认 Sheet ============ -->
+    <section class="pv-group" id="s07">
+      <div class="pv-head">
+        <h2>07 · 真题 · 提交确认 Sheet</h2>
+        <p>写明后果：提交后锁定、未答按错处理；给出未答数与标记数。</p>
+      </div>
+      <div class="pv-pair">
+        <div class="pv-frame"><span class="pv-tag">07 · 提交确认</span><div class="app" data-template="exam-mock" data-nav="exam" data-tabbar="0" data-rail="learning" data-sheet="1"></div></div>
+      </div>
+    </section>
+
+    <!-- ============ 08 成绩报告 ============ -->
+    <section class="pv-group" id="s08">
+      <div class="pv-head">
+        <h2>08 · 真题 · 成绩报告</h2>
+        <p>总分 / 正确率 / 用时 / 未答 + 各题型得分 + 错题与解析（可加入背词）；横屏 + 右侧成绩口径。</p>
+      </div>
+      <div class="pv-pair">
+        <div class="pv-frame"><span class="pv-tag">08 · 成绩报告</span><div class="app" data-template="exam-report" data-nav="exam" data-tabbar="0"></div></div>
+      </div>
+    </section>
+
+    <!-- ============ 09 真题状态稿 ============ -->
+    <section class="pv-group" id="s09">
+      <div class="pv-head">
+        <h2>09 · 真题 · 状态稿（加载 / 空 / 错误 / 离线）</h2>
+        <p>前三态走生产机制 <code>.app[data-state]</code> + <code>.state-view</code>，会隐藏整个内容区，因此是单列状态块；离线帧保留完整三端结构，只在顶部加离线条。</p>
+      </div>
+      <div class="pv-pair pv-pair--quad">
+        <div class="pv-frame"><span class="pv-tag">09a · 加载</span><div class="app" data-template="exam-states" data-nav="exam" data-state="loading"></div></div>
+        <div class="pv-frame"><span class="pv-tag">09b · 空</span><div class="app" data-template="exam-states" data-nav="exam" data-state="empty"></div></div>
+        <div class="pv-frame"><span class="pv-tag">09c · 错误</span><div class="app" data-template="exam-states" data-nav="exam" data-state="error"></div></div>
+        <div class="pv-frame"><span class="pv-tag">09d · 离线</span><div class="app" data-template="exam-states" data-nav="exam" data-offline="1"></div></div>
+      </div>
+    </section>
+
+    <!-- ============ 10 读课文模块首页 ============ -->
+    <section class="pv-group" id="s10">
+      <div class="pv-head">
+        <h2>10 · 读课文 · 模块首页</h2>
+        <p>继续卡 + 课文列表（Part 卡结构）；侧栏今日阅读与重点词复习；横屏 + 右侧最近阅读与完成口径。</p>
+      </div>
+      <div class="pv-pair">
+        <div class="pv-frame"><span class="pv-tag">10 · 读课文首页</span><div class="app" data-template="reading-home" data-nav="reading"></div></div>
+      </div>
+    </section>
+
+    <!-- ============ 11 阅读器（译文关） ============ -->
+    <section class="pv-group" id="s11">
+      <div class="pv-head">
+        <h2>11 · 读课文 · 阅读器（译文关）</h2>
+        <p>lightbar + 杂志式正文 + 底部播放条；当前句高亮、重点词虚线标记；侧栏句子目录与重点词；横屏右侧常驻查词卡（不弹 Sheet）。</p>
+      </div>
+      <div class="pv-pair">
+        <div class="pv-frame"><span class="pv-tag">11 · 阅读器</span><div class="app" data-template="reader" data-nav="reading" data-tabbar="0" data-rail="learning" data-variant="plain"></div></div>
+      </div>
+    </section>
+
+    <!-- ============ 12 阅读器（译文开） ============ -->
+    <section class="pv-group" id="s12">
+      <div class="pv-head">
+        <h2>12 · 读课文 · 阅读器（译文开）</h2>
+        <p>句子变块级，逐句显示中文；当前句仍是琥珀高亮；其余结构与 11 相同。</p>
+      </div>
+      <div class="pv-pair">
+        <div class="pv-frame"><span class="pv-tag">12 · 译文开</span><div class="app" data-template="reader" data-nav="reading" data-tabbar="0" data-rail="learning" data-variant="zh"></div></div>
+      </div>
+    </section>
+
+    <!-- ============ 13 查词 Sheet ============ -->
+    <section class="pv-group" id="s13">
+      <div class="pv-head">
+        <h2>13 · 读课文 · 查词 Sheet</h2>
+        <p>沿用词汇详情四段：词头卡 / 例句卡 / 状态 KPI / 折叠来源；主行动「加入背词」。查词不写学习数据。</p>
+      </div>
+      <div class="pv-pair">
+        <div class="pv-frame"><span class="pv-tag">13 · 查词</span><div class="app" data-template="reader" data-nav="reading" data-tabbar="0" data-rail="learning" data-variant="plain" data-sheet="word"></div></div>
+      </div>
+    </section>
+
+    <!-- ============ 14 音频缺失 ============ -->
+    <section class="pv-group" id="s14">
+      <div class="pv-head">
+        <h2>14 · 读课文 · 音频缺失</h2>
+        <p>正文顶部提示 + 播放键禁用；文本照常可读，读完同样算完成（spec 04 §7）。</p>
+      </div>
+      <div class="pv-pair">
+        <div class="pv-frame"><span class="pv-tag">14 · 音频缺失</span><div class="app" data-template="reader" data-nav="reading" data-tabbar="0" data-rail="learning" data-variant="noaudio"></div></div>
+      </div>
+    </section>
+
+    <!-- ============ 15 查词无结果 ============ -->
+    <section class="pv-group" id="s15">
+      <div class="pv-head">
+        <h2>15 · 读课文 · 查词无结果</h2>
+        <p>「暂无释义」+ 收藏 + 自建词库未开放提示；不白屏（spec 04 §3.3 / §7）。</p>
+      </div>
+      <div class="pv-pair">
+        <div class="pv-frame"><span class="pv-tag">15 · 查词无结果</span><div class="app" data-template="reader" data-nav="reading" data-tabbar="0" data-rail="learning" data-variant="plain" data-sheet="noresult"></div></div>
+      </div>
+    </section>
+
+    <!-- ============ 16 完成反馈 ============ -->
+    <section class="pv-group" id="s16">
+      <div class="pv-head">
+        <h2>16 · 读课文 · 完成反馈</h2>
+        <p>读完即完成：结果 + 重点词复习 + 奖励面板；跟读可选、不影响完成；横屏 + 右侧结算口径。奖励区不播放动画。</p>
+      </div>
+      <div class="pv-pair">
+        <div class="pv-frame"><span class="pv-tag">16 · 完成反馈</span><div class="app" data-template="reading-done" data-nav="reading" data-tabbar="0"></div></div>
+      </div>
+    </section>
+
+    <!-- ============ 17 读课文状态稿 ============ -->
+    <section class="pv-group" id="s17">
+      <div class="pv-head">
+        <h2>17 · 读课文 · 状态稿（加载 / 空 / 错误 / 离线）</h2>
+        <p>与 09 同机制：前三态为单列状态块，离线帧保留完整三端结构。</p>
+      </div>
+      <div class="pv-pair pv-pair--quad">
+        <div class="pv-frame"><span class="pv-tag">17a · 加载</span><div class="app" data-template="reading-states" data-nav="reading" data-state="loading"></div></div>
+        <div class="pv-frame"><span class="pv-tag">17b · 空</span><div class="app" data-template="reading-states" data-nav="reading" data-state="empty"></div></div>
+        <div class="pv-frame"><span class="pv-tag">17c · 错误</span><div class="app" data-template="reading-states" data-nav="reading" data-state="error"></div></div>
+        <div class="pv-frame"><span class="pv-tag">17d · 离线</span><div class="app" data-template="reading-states" data-nav="reading" data-offline="1"></div></div>
+      </div>
+    </section>
+
+    <!-- ============ 18 口语场景列表 ============ -->
+    <section class="pv-group" id="s18">
+      <div class="pv-head">
+        <h2>18 · 口语 · 场景列表</h2>
+        <p>口语已进底部导航（用户 2026-12-14 拍板，原为隐藏底栏 + 返回键）。手机 hero + 单列；竖屏主区 + 侧栏（最近反馈 / 录音不留存）；横屏 + 右侧评分与隐私口径。</p>
+      </div>
+      <div class="pv-pair">
+        <div class="pv-frame"><span class="pv-tag">18 · 场景列表</span><div class="app" data-template="speaking-home" data-nav="speaking"></div></div>
+      </div>
+    </section>
+
+    <!-- ============ 19 场景说明 ============ -->
+    <section class="pv-group" id="s19">
+      <div class="pv-head">
+        <h2>19 · 口语 · 场景说明</h2>
+        <p>场景图 + 角色与目标 + 轮次预览 + 开始对话；侧栏录音说明与可用词；横屏 + 右侧评分口径。</p>
+      </div>
+      <div class="pv-pair">
+        <div class="pv-frame"><span class="pv-tag">19 · 场景说明</span><div class="app" data-template="speaking-brief" data-nav="speaking"></div></div>
+      </div>
+    </section>
+
+    <!-- ============ 20 对话轮次 ============ -->
+    <section class="pv-group" id="s20">
+      <div class="pv-head">
+        <h2>20 · 口语 · 对话轮次</h2>
+        <p>learnbar + 气泡（同伴 / 你）+ 贴底回应区（麦克风 + 文字替代）；横屏 + 右侧参考表达与提示。</p>
+      </div>
+      <div class="pv-pair">
+        <div class="pv-frame"><span class="pv-tag">20 · 对话轮次</span><div class="app" data-template="speaking-turn" data-nav="speaking" data-tabbar="0" data-rail="learning" data-variant="idle"></div></div>
+      </div>
+    </section>
+
+    <!-- ============ 21 录音中 ============ -->
+    <section class="pv-group" id="s21">
+      <div class="pv-head">
+        <h2>21 · 口语 · 录音中</h2>
+        <p>麦克风转琥珀 + 波形 + 计时 + 状态文案；停止后自动提交评测。</p>
+      </div>
+      <div class="pv-pair">
+        <div class="pv-frame"><span class="pv-tag">21 · 录音中</span><div class="app" data-template="speaking-turn" data-nav="speaking" data-tabbar="0" data-rail="learning" data-variant="rec"></div></div>
+      </div>
+    </section>
+
+    <!-- ============ 22 麦克风拒绝 ============ -->
+    <section class="pv-group" id="s22">
+      <div class="pv-head">
+        <h2>22 · 口语 · 麦克风拒绝</h2>
+        <p>说明 + 文字替代 + 跳过；不阻断任务（spec 03 §7）。文字回答不评分但算完成。</p>
+      </div>
+      <div class="pv-pair">
+        <div class="pv-frame"><span class="pv-tag">22 · 麦克风拒绝</span><div class="app" data-template="speaking-turn" data-nav="speaking" data-tabbar="0" data-rail="learning" data-variant="mic-denied"></div></div>
+      </div>
+    </section>
+
+    <!-- ============ 23 讯飞不可用 ============ -->
+    <section class="pv-group" id="s23">
+      <div class="pv-head">
+        <h2>23 · 口语 · 讯飞不可用</h2>
+        <p>提示「服务暂不可用」+ 重试 / 继续；明示未评分，不用错误色，不阻断。</p>
+      </div>
+      <div class="pv-pair">
+        <div class="pv-frame"><span class="pv-tag">23 · 讯飞不可用</span><div class="app" data-template="speaking-turn" data-nav="speaking" data-tabbar="0" data-rail="learning" data-variant="ise-down"></div></div>
+      </div>
+    </section>
+
+    <!-- ============ 24 口语离线 ============ -->
+    <section class="pv-group" id="s24">
+      <div class="pv-head">
+        <h2>24 · 口语 · 离线</h2>
+        <p>顶部离线条 + 系统语音可能不可用的提示；文本流程可完整走完（spec 03 §7）。</p>
+      </div>
+      <div class="pv-pair">
+        <div class="pv-frame"><span class="pv-tag">24 · 离线</span><div class="app" data-template="speaking-turn" data-nav="speaking" data-tabbar="0" data-rail="learning" data-variant="offline" data-offline="1"></div></div>
+      </div>
+    </section>
+
+    <!-- ============ 25 统一反馈 ============ -->
+    <section class="pv-group" id="s25">
+      <div class="pv-head">
+        <h2>25 · 口语 · 统一反馈</h2>
+        <p>评分 + 问题位置 + 正确表达 + 改进建议 + 回听；逐轮明细与奖励；横屏 + 右侧评分口径与录音删除说明。</p>
+      </div>
+      <div class="pv-pair">
+        <div class="pv-frame"><span class="pv-tag">25 · 统一反馈</span><div class="app" data-template="speaking-result" data-nav="speaking" data-tabbar="0"></div></div>
+      </div>
+    </section>
+
+    <!-- ============ 26 口语状态稿 ============ -->
+    <section class="pv-group" id="s26">
+      <div class="pv-head">
+        <h2>26 · 口语 · 状态稿（加载 / 空 / 错误 / 离线）</h2>
+        <p>与 09 / 17 同机制：前三态为单列状态块，离线帧保留完整三端结构。</p>
+      </div>
+      <div class="pv-pair pv-pair--quad">
+        <div class="pv-frame"><span class="pv-tag">26a · 加载</span><div class="app" data-template="speaking-states" data-nav="speaking" data-state="loading"></div></div>
+        <div class="pv-frame"><span class="pv-tag">26b · 空</span><div class="app" data-template="speaking-states" data-nav="speaking" data-state="empty"></div></div>
+        <div class="pv-frame"><span class="pv-tag">26c · 错误</span><div class="app" data-template="speaking-states" data-nav="speaking" data-state="error"></div></div>
+        <div class="pv-frame"><span class="pv-tag">26d · 离线</span><div class="app" data-template="speaking-states" data-nav="speaking" data-offline="1"></div></div>
+      </div>
+    </section>
+
+    <!-- ============ 说明 ============ -->
+    <section class="pv-changes" id="notes">
+      <h2>说明：待登记组件与已发现问题</h2>
+      <p class="pv-intro">完整清单、签核方式与文件说明见同目录 <code>README.md</code>。本节只列评审时最需要拍板的两件事。</p>
+
+      <h3>1. 签核后要登记进 spec 14 §3 的新组件</h3>
+      <table>
+        <thead><tr><th>类</th><th>用途</th><th>状态</th><th>建议登记位置</th></tr></thead>
+        <tbody>
+          <tr><td><code>.qcard</code> / <code>__lead</code> / <code>__text</code> / <code>__blocks</code> / <code>__block</code> / <code>__gap</code></td><td>题目卡：长文本题干、匹配题共用文本块、完形填空行内空位</td><td>默认 / 已填 / 当前</td><td>§3.8 学习专用组件</td></tr>
+          <tr><td><code>.opts--single</code></td><td>长选项：手机单列，平板起两列</td><td>—</td><td>§3.2 选项变体</td></tr>
+          <tr><td><code>.timer</code></td><td>模拟考倒计时（等宽数字，点它暂停 / 继续）</td><td>默认 / <code>is-warn</code> / <code>is-paused</code></td><td>§3.8</td></tr>
+          <tr><td><code>.asheet</code> / <code>__no</code> / <code>__legend</code></td><td>答题卡题号网格</td><td>未答 / <code>is-done</code> / <code>is-flag</code> / <code>is-current</code></td><td>§3.9 浮层</td></tr>
+          <tr><td><code>.explain</code></td><td>解析块（正确答案 + 解析 + 词汇）</td><td>—</td><td>§3.8</td></tr>
+          <tr><td><code>.score-row</code></td><td>题型得分行（名称 + 进度 + 数值）</td><td>—</td><td>§3.6 数据列表</td></tr>
+          <tr><td><code>.passage</code> / <code>.sent</code> / <code>.sent__zh</code> / <code>.kw</code></td><td>杂志式阅读排版</td><td>默认 / <code>is-current</code> / <code>is-read</code></td><td>新增「阅读专用组件」</td></tr>
+          <tr><td><code>.reader-bar</code> / <code>__status</code></td><td>阅读播放条（按钮用既有 <code>.btn</code> / <code>.iconbtn</code>）</td><td>播放 / 暂停 / 音频缺失</td><td>§3.8</td></tr>
+          <tr><td><code>.bubble</code>（<code>--peer</code> / <code>--me</code>）</td><td>对话气泡</td><td>—</td><td>新增「口语专用组件」</td></tr>
+          <tr><td><code>.respond</code></td><td>口语回应区（贴底，拇指区）</td><td>—</td><td>§3.8</td></tr>
+          <tr><td><code>.learn-foot</code> 多按钮口径</td><td>次要按钮不压缩不折行，主按钮用既有 <code>.grow</code></td><td>—</td><td>§3.8 补一条</td></tr>
+        </tbody>
+      </table>
+
+      <h3>2. 本轮在原型里规避、但生产需要修的问题</h3>
+      <table>
+        <thead><tr><th>#</th><th>问题</th><th>原型里的处理</th><th>建议</th></tr></thead>
+        <tbody>
+          <tr><td>1</td><td><code>patterns.css</code> 商店规则以 <code>:has(.pack-group)</code> 为键：任何「真实 <code>.col-b</code> + <code>.pack-group</code>」的页面，768 档会变成「col-a 跨行 + 包卡两列」并与侧栏重叠</td><td>模块首页用 <code>.section-title</code> + <code>.packs</code>，不用 <code>.pack-group</code></td><td>把该规则限定为「没有真实 <code>.col-b</code> 的页面」，并补一条 D-xxx</td></tr>
+          <tr><td>2</td><td><code>.content:has(&gt; .col-b--detail) &gt; :not(.col-b--detail){grid-column:1}</code> 会把真实 <code>.col-b</code> 也压进第 1 列，第 3 列留空（1024 横屏）</td><td><code>proto.css</code> 末尾只做落位覆盖（不改生产文件）</td><td>修 <code>patterns.css</code>：三列页按 <code>.col-a / .col-b / .col-b--detail</code> 显式落位</td></tr>
+          <tr><td>3</td><td>未内置 Inter：英文弯引号在中文回退字体下渲染成全角，英文句子出现多余空隙</td><td>演示数据一律用 ASCII 引号</td><td>内容侧规范化 ASCII，或补 <code>@font-face</code></td></tr>
+          <tr><td>4</td><td><code>.learn-foot</code> 放 3 个按钮时，<code>.btn--block</code> 会把次要按钮压到折行</td><td>主按钮改用 <code>.grow</code>，并在 <code>proto.css</code> 声明不折行口径</td><td>按 §3.8 登记后落到生产</td></tr>
+          <tr><td>5</td><td>告示类题目图是 500×500 的正方形，<code>.ill--stem</code>（112px）偏小，孩子读不清告示文字</td><td>先用已登记的 <code>.ill--stem</code>，不新造插画尺寸</td><td>在 §2.8 登记一档「题目配图」尺寸，或复用 <code>--ill-entry-w/h</code></td></tr>
+          <tr><td>6</td><td>课文源标题是切段编号（如 <code>1 (A2)（1/3）</code>）</td><td>原型用首句作占位标题，并在页面里标注「标题待人工维护」</td><td>内容管线补人工标题字段</td></tr>
+        </tbody>
+      </table>
+
+      <p class="pv-note"><b>状态：</b>待签核。签核前不改 <code>src/</code>、<code>docs/spec/</code>、<code>TASKS.md</code>，不提交、不部署。</p>
+    </section>
+  </main>
+
+  <script src="icons.js"></script>
+  <script src="data.js"></script>
+  <script src="screens-home.js"></script>
+  <script src="screens-exam.js"></script>
+  <script src="screens-reading.js"></script>
+  <script src="screens-speaking.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

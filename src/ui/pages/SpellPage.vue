@@ -28,6 +28,7 @@ import { spellTarget, normalizeSpelling } from '@/core/spelling'
 import { getLearningSettings, getGateConfig, updateLearningSettings } from '@/services/settings'
 import type { ResolvedGateConfig } from '@/core/gates'
 import { useWordAudioPlayer } from '@/ui/composables/useWordAudioPlayer'
+import { userText } from '@/ui/composables/errorText'
 
 const route = useRoute()
 const router = useRouter()
@@ -198,11 +199,13 @@ async function load() {
   modeOverride.value = null
   const kind = (route.query.kind as 'new' | 'review' | 'drill') || 'new'
   const eids = kind === 'drill' ? eidsFromQuery(route.query.eids) : undefined
+  const resume = route.query.resume === '1' || route.query.resume === 'true'
   await session.open(db, {
     packId: packId.value,
     kind,
     ...(route.query.part ? { partId: String(route.query.part) } : {}),
     ...(eids ? { eids } : {}),
+    ...(resume ? { resume: true } : {}),
   })
   gates.value = await getGateConfig(db, packId.value, modulesFromSkip(route.query.skip))
   // D-118：首次进入也要应用“词组/超长词默认键盘”，不能只在换词时生效
@@ -241,6 +244,8 @@ async function advanceGate() {
       ...(route.query.kind ? { kind: String(route.query.kind) } : {}),
       ...(route.query.part ? { part: String(route.query.part) } : {}),
       ...(route.query.skip ? { skip: String(route.query.skip) } : {}),
+      ...(route.query.eids ? { eids: String(route.query.eids) } : {}),
+      ...(route.query.resume ? { resume: String(route.query.resume) } : {}),
     },
   })
 }
@@ -320,6 +325,7 @@ function clearPeekTimer() {
 function peek() {
   if (revealed.value || peeked.value) return
   peeked.value = true
+  if (entry.value) session.recordHint(entry.value.eid)
   clearPeekTimer()
   peekTimer = window.setTimeout(() => {
     peeked.value = false
@@ -342,6 +348,7 @@ async function submit() {
       sessionErrors: sessionErrors.value,
     })
     sessionErrors.value = res.sessionErrors
+    if (!res.correct && entry.value) session.recordSpellingError(entry.value.eid)
 
     if (res.correct) {
       feedback.value = 'ok'
@@ -357,7 +364,7 @@ async function submit() {
     }
   } catch (e) {
     // 异常必须可见（PRODUCT §5 异常旅程：不静默丢数据）
-    submitError.value = e instanceof Error ? e.message : String(e)
+    submitError.value = userText(e)
     console.error('[spell] submit failed', e)
   } finally {
     submitting.value = false
@@ -502,7 +509,7 @@ onBeforeUnmount(clearPeekTimer)
     :can-skip="false"
     @exit="exit"
   >
-    <div class="empty">
+    <div class="empty" role="alert">
       <p class="empty__title">这一轮没能加载</p>
       <p class="meta">{{ session.error.value }}</p>
       <button class="btn btn--primary" type="button" @click="exit">返回</button>
@@ -518,7 +525,7 @@ onBeforeUnmount(clearPeekTimer)
     @exit="exit"
   >
     <div class="empty">
-      <img class="empty__art" src="/assets/generated/emptyshelf-96@2x.webp" alt="" />
+      <img class="empty__art" src="/assets/generated/emptyshelf-96@2x.webp" alt="" width="96" height="96" loading="lazy" decoding="async" />
       <p class="empty__title">{{ emptyCopy.title }}</p>
       <p class="meta">{{ emptyCopy.hint }}</p>
       <button class="btn btn--primary" type="button" @click="emptyAction">
@@ -657,25 +664,25 @@ onBeforeUnmount(clearPeekTimer)
         <p class="meta">连续答错 {{ sessionErrors }} 次</p>
 
         <!-- 连错 4 次的完整出口（契约 §3.4） -->
-        <div v-if="revealed" class="banner banner--warn">
+        <div v-if="revealed" class="banner banner--warn" role="status">
           <UIcon name="i-ph-lightbulb-fill" />
           <span>正确拼写是 <b>{{ revealText }}</b>，看一遍再继续。</span>
         </div>
-        <div v-else-if="feedback === 'ok'" class="banner banner--ok">
+        <div v-else-if="feedback === 'ok'" class="banner banner--ok" role="status">
           <UIcon name="i-ph-check-circle-fill" />
           <span>拼对了。</span>
         </div>
-        <div v-else-if="feedback === 'bad'" class="banner banner--error">
+        <div v-else-if="feedback === 'bad'" class="banner banner--error" role="status">
           <UIcon name="i-ph-x-circle-fill" />
           <span>还不太对，再试一次。</span>
         </div>
 
-        <div v-if="submitError" class="banner banner--error">
+        <div v-if="submitError" class="banner banner--error" role="alert">
           <UIcon name="i-ph-warning-circle-fill" />
           <span>提交失败：{{ submitError }}</span>
         </div>
 
-        <div v-if="audioHint" class="banner banner--warn">
+        <div v-if="audioHint" class="banner banner--warn" role="status">
           <UIcon name="i-ph-info" />
           <span>{{ audioHint }}</span>
         </div>

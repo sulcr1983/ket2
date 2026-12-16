@@ -1,0 +1,58 @@
+{
+  "version": "0.1.26",
+  "date": "2026-12-16",
+  "startedAt": "2026-12-16T15:00:00+08:00",
+  "candidateCommit": "4dbcb1866113909ddda6736d08fb1020f75014e1",
+  "dirty": true,
+  "distEntry": "assets/index-CEuM-noJ.js",
+  "cloudflare": {
+    "project": "ket2",
+    "branch": "main",
+    "deployment": "58c22a3e-38ef-476c-be8b-61f44bd51d8b",
+    "deploymentUrl": "https://58c22a3e.ket2.pages.dev",
+    "productionUrl": "https://ket2.pages.dev",
+    "status": "deployed (2026-12-16；首版 4417be56 后补 CSS contain 与批量测量优化并重新部署，生产入口 assets/index-CEuM-noJ.js)"
+  },
+  "prodHttpSmoke": "12/12（npm run check:prod，最终部署后复跑）",
+  "prodBrowserSmoke": "28/28（tests/results/release-0.1.26-20261216-1500/smoke.json）",
+  "perfRecheck": "tests/results/perf-2026-12-16-0126/（prod-412-seeded-cpu4.json / prod-1280-seeded.json / vocab-scroll-cpu1.log / vocab-scroll-cpu4.log）",
+  "vocabFunctional": "tests/results/release-0.1.26-20261216-1500/vocab-functional.json（1711 词生产）：首屏仅渲染 12 行、滚到底精确定位第 1711 行（底部对齐 delta=0）、中间跳转 850 索引附近、筛选/详情/收藏/滚动位置保持/大字体 66.4px 行高全部通过，console error 0",
+  "tests": "112 files / 651 tests (npm run check)",
+  "browserGates": "五项全绿：pages 160/0、font-lg 160/0、ui 30 页 0 失败 + 不变量通过、layout3 20 页通过、portrait-density 通过（最终代码复跑，见 browser-experiment.json / browser-gates.log）",
+  "pwaShell": "check:pwa pass（precache 84 项，含 vocab.worker / content.worker 两个 worker chunk）",
+  "scope": [
+    "D-212 性能收口（T-171）：词汇表改用 @tanstack/vue-virtual@3.14.1 虚拟滚动（动态测高、scrollMargin、contain、内缩焦点环，移除 PAGE_SIZE/显示更多）",
+    "词表 Worker（vocab.worker.ts + client）+ library.ts entries 缓存（按 DB/包/池版本失效，cards 实时读取）",
+    "内容 Worker（content.worker.ts + client）：首启 installPoolFromUrl 整体 Worker 化；downloadPack 非 reusePool 池下载/校验/解析/暂存/安装 Worker 化（含 AbortSignal 取消）",
+    "platform/http.ts fetchBytes 可选 AbortSignal",
+    "测试：library entries 缓存命中/失效、perf-wiring 虚拟列表/worker 接线；spec 12/14/15 同步",
+    "版本 0.1.26 + changelog 第 27 条"
+  ],
+  "rollbackTarget": {
+    "deployment": "f44b08e9-cfeb-456d-8712-b26f7ec259c2",
+    "version": "0.1.25",
+    "entry": "assets/index-1EDy-SaM.js"
+  },
+  "notVerified": [
+    "真机 iPhone/iPad/Android（T-106 BLOCKED）",
+    "真实讯飞录音评分",
+    "Safari/iOS PWA 安装与 7 天清理",
+    "T-104c 真实两台设备长期交替样本",
+    "AC-T05 一年后清理详细日志",
+    "downloadPack 非 reusePool 路径在真实浏览器中的成功/取消分支（代码路径接入 content worker；vitest 无 Worker 环境走主线程原路径，生产 perf 流程的 ket-1500 为 reusePool 复用路径，未触发 worker 池下载）"
+  ],
+  "evidence": {
+    "allTests": "tests/results/release-0.1.26-20261216-1500/all-tests.txt",
+    "summary": "tests/results/release-0.1.26-20261216-1500/summary.json",
+    "browserGates": "tests/results/release-0.1.26-20261216-1500/browser-experiment.json",
+    "browserGatesLog": "tests/results/release-0.1.26-20261216-1500/browser-gates.log",
+    "pages": "tests/results/pages-2026-12-16.json",
+    "fontLg": "tests/results/font-lg-2026-12-16.json",
+    "ui": "tests/results/ui-2026-12-16/report.json",
+    "smoke": "tests/results/release-0.1.26-20261216-1500/smoke.json",
+    "vocabFunctional": "tests/results/release-0.1.26-20261216-1500/vocab-functional.json",
+    "perf": "tests/results/perf-2026-12-16-0126/",
+    "scrollCpu1": "tests/results/perf-2026-12-16-0126/vocab-scroll-cpu1.log",
+    "scrollCpu4": "tests/results/perf-2026-12-16-0126/vocab-scroll-cpu4.log"
+  }
+}

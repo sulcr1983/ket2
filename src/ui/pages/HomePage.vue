@@ -8,80 +8,56 @@
  *
  * - 品牌栏：logo + 品牌名 + slogan + 我的入口（D-088）
  * - 背单词主行动卡（深色实底 + 进度 + 继续上次）
- * - 真题/读课文/口语：锁定态（可见不可点，D-087）
+ * - 真题：已上线入口（T-152）；读课文：已上线入口（T-156）；口语：已上线入口（T-160）
  * - 词库区：商店 / 词汇表 / 错题本；宠物陪伴区（D-089）
  * - 不设"今日任务卡"，不做跨模块任务聚合（D-090）
  */
-import { computed, onMounted, ref } from 'vue'
+import { computed, onMounted, ref, shallowRef } from 'vue'
 import { useRouter } from 'vue-router'
 import { useApp } from '@/ui/composables/useApp'
 import { getPetView, type PetView } from '@/services/pet/read'
+import { applyPetUnlocks } from '@/services/pet/unlocks'
+import { itemById } from '@/core/pet-unlocks'
+import SheetShell from '@/ui/components/SheetShell.vue'
+import PetHouse from '@/ui/components/PetHouse.vue'
 import { evaluateResume, type ResumeEvaluation } from '@/services/learning/resume'
 import { remainingNewQuota, buildReviewSessionPlan } from '@/services/learning/queue'
+import { listWrongBook } from '@/services/learning/library'
 import { getLearningSettings } from '@/services/settings'
-import { installPoolFromUrl, DEFAULT_POOL_MANIFEST } from '@/services/content/install'
 
 const router = useRouter()
 const app = useApp()
-const { current, packMeta, packDetail, ready, hasPack, poolReady, pool } = app
+const { current, packMeta, packDetail, hasPack, pool, preparing, prepareState, prepareError } = app
 
-const pet = ref<PetView>()
+// D-211：宠物视图只整体替换，shallowRef 避免深度代理
+const pet = shallowRef<PetView>()
+const petHouseOpen = ref(false)
+const equippedItem = computed(() => itemById(pet.value?.state.equipped))
+
+async function reloadPet(): Promise<void> {
+  const db = app.db.value
+  if (!db) return
+  pet.value = await getPetView(db)
+}
 const resume = ref<ResumeEvaluation>()
 const remaining = ref<number>()
 /** V2 首页口径：今日新词 x/y + 复习到期数，让主卡信息完整 */
 const wordPerDay = ref<number>()
 const reviewDue = ref<number | null>(null)
+/** 词库工具箱的真实数字（D-197）：已学词数来自已加载的 packDetail，错词数单独读一次错题本。 */
+const wrongCount = ref<number | null>(null)
 
-/** 首次下载离线资源（用户点按钮才开始，避免一进来就静默拉 13MB） */
-const installing = ref(false)
-const progressPct = ref(0)
-const downloadError = ref('')
+/** 首次进入自动准备学习资源（D-204）：只显示进度，不让用户点按钮。 */
+const preparePct = computed(() => prepareState.value.pct)
+const prepareMessage = computed(() => prepareState.value.message || '正在准备学习资源')
 
-async function startDownload() {
-  const db = app.db.value
-  if (!db || installing.value) return
-  installing.value = true
-  progressPct.value = 0
-  downloadError.value = ''
-  try {
-    await installPoolFromUrl(db, {
-      manifestPath: DEFAULT_POOL_MANIFEST,
-      onProgress: (p) => {
-        if (p.total > 0) {
-          progressPct.value = Math.min(99, Math.round((p.loaded / p.total) * 100))
-        }
-      },
-    })
-    progressPct.value = 100
-    await app.reloadCurrent()
-  } catch (e) {
-    downloadError.value = e instanceof Error ? e.message : String(e)
-  } finally {
-    installing.value = false
-  }
+async function retryPrepare(): Promise<void> {
+  await app.retryPrepare()
 }
-
-/** 锁定的三个模块（spec 12 §3.1：只做锁定态，不设可点空页） */
-const LOCKED = [
-  { key: 'exam', label: '真题', icon: 'exam' },
-  { key: 'read', label: '读课文', icon: 'reading' },
-  { key: 'speak', label: '口语', icon: 'speaking' },
-]
 
 const overallPct = computed(() => {
   const ratio = packDetail.value?.overall.ratio
   return typeof ratio === 'number' ? Math.round(ratio * 100) : 0
-})
-
-/**
- * D-168（2026-12-11）：竖屏右列空洞 288px。填充用真实的 Part 进度——主卡只有
- * 整体进度一条，这里列出未完成的分段，是「接下来学哪段」的真实决策信息，
- * 不与主卡重复数字（D-148），也不是编造的装饰内容。数据来自已加载的 packDetail。
- */
-const partRows = computed(() => {
-  const parts = packDetail.value?.parts ?? []
-  const undone = parts.filter((p) => !p.done)
-  return (undone.length ? undone : parts).slice(0, 4)
 })
 
 const metaLine = computed(() => {
@@ -95,22 +71,33 @@ const ctaText = computed(() =>
   resume.value?.status === 'ok' ? '继续上次' : '开始学习',
 )
 
+const seenCount = computed(() => packDetail.value?.overall.seen ?? 0)
+const wrongLabel = computed(() => {
+  if (wrongCount.value === null) return '查看错词'
+  return wrongCount.value > 0 ? `${wrongCount.value} 个错词` : '没有错词'
+})
+
 onMounted(async () => {
   await app.boot()
   const db = app.db.value
   if (!db || !current.value) return
 
-  const [petView, settings, resumeEval] = await Promise.all([
-    getPetView(db),
+  const [petView, settings, resumeEval, wrongs] = await Promise.all([
+    applyPetUnlocks(db).then(() => getPetView(db)),
     getLearningSettings(db),
     evaluateResume(db),
+    listWrongBook(db).catch(() => null),
   ])
   pet.value = petView
   wordPerDay.value = settings.wordPerDay
-  remaining.value = await remainingNewQuota(db, current.value.packId, settings.wordPerDay)
-  reviewDue.value = await buildReviewSessionPlan(db, current.value.packId)
-    .then((plan) => plan.items.length + (plan.more ?? 0))
-    .catch(() => null)
+  wrongCount.value = wrongs ? wrongs.length : null
+  // D-211：剩余额度与到期队列互不依赖，并行读取
+  const [remainingCount, plan] = await Promise.all([
+    remainingNewQuota(db, current.value.packId, settings.wordPerDay),
+    buildReviewSessionPlan(db, current.value.packId).catch(() => null),
+  ])
+  remaining.value = remainingCount
+  reviewDue.value = plan ? plan.items.length + (plan.more ?? 0) : null
   resume.value = resumeEval
 })
 
@@ -125,7 +112,7 @@ function goLearning() {
   <section class="screen">
     <div class="hero hero--img hero--home">
       <div class="topbar topbar--brand">
-        <img class="brand__logo" src="/assets/generated/logo@2x.webp" alt="" />
+        <img class="brand__logo" src="/assets/generated/logo@2x.webp" alt="" width="44" height="44" decoding="async" />
         <span class="brand__text">
           <span class="brand__name">小S英语</span>
           <span class="brand__slogan">我家的私人英语教练</span>
@@ -138,52 +125,46 @@ function goLearning() {
       <!-- D-119：首页 hero 整图铺底（hero-home-m/t），不再叠加 .hero__art 单体插画 -->
     </div>
 
-    <div class="content content--split content--home">
+    <div class="content content--split content--home content--col-b-plain content--col-b content--detail">
       <div class="col-a" data-reveal style="--i: 0">
-        <!-- 首次启动要装内容包（实测约 11s），必须给出反馈，不能干等 -->
-        <div v-if="!ready" class="empty" role="status" aria-live="polite">
-          <img class="empty__art" src="/assets/generated/emptyshelf-96@2x.webp" alt="" />
-          <p class="empty__title">正在准备学习内容</p>
-          <p class="meta">首次打开要装一次词库，之后就不用再等了。</p>
-          <div class="progress"><div class="progress__fill" :style="{ '--p': '40%' }" /></div>
-        </div>
-
-        <!-- 首次访问：说明这是 App、要下载离线资源，用户点按钮才开始 -->
-        <!-- 无池：下载基础词池（D-094：首启只装池，不装任何默认包） -->
-        <div v-else-if="!poolReady" class="card card--primary mod-main">
+        <!-- D-204：首启自动准备（基础词池 + 入门词包），只给真实进度，不让用户点按钮 -->
+        <div v-if="preparing" class="card card--primary mod-main" role="status" aria-live="polite">
           <div class="mod-main__head">
-            <img class="mod-main__art" src="/assets/generated/flashcards@2x.webp" alt="" />
+            <img class="mod-main__art" src="/assets/generated/flashcards@2x.webp" alt="" width="64" height="64" decoding="async" />
             <span class="grow">
-              <span class="mod-main__name">欢迎使用小S英语</span>
-              <span class="mod-main__sub">先下载一次基础词池</span>
+              <span class="mod-main__name">正在准备学习资源</span>
+              <span class="mod-main__sub">{{ prepareMessage }}</span>
             </span>
           </div>
 
           <div class="mod-main__stats">
-            <span class="mod-main__meta">基础词池 24,079 词 · 约 3.5MB（压缩后）</span>
-            <span class="mod-main__meta">下载一次，之后离线也能学</span>
+            <span class="mod-main__meta">基础词池 24,079 词 · 约 3.7MB（已压缩）</span>
+            <span class="mod-main__meta">只需准备一次，之后离线也能学</span>
           </div>
 
           <div class="progress progress--on-dark">
-            <div class="progress__fill" :style="{ '--p': progressPct + '%' }" />
+            <div class="progress__fill" :style="{ '--p': preparePct + '%' }" />
           </div>
-
-          <p v-if="downloadError" class="meta">{{ downloadError }}</p>
-
-          <button
-            class="mod-main__cta"
-            type="button"
-            :disabled="installing"
-            @click="startDownload"
-          >
-            {{ installing ? `正在下载 ${progressPct}%` : '下载基础词池' }}
-          </button>
+          <p class="mod-main__meta">{{ preparePct }}%</p>
         </div>
 
-        <!-- 池已就绪但还没选词库：去商店 -->
+        <!-- 准备失败：可见错误 + 重试，不静默卡住 -->
+        <div v-else-if="prepareError" class="card card--primary mod-main" role="alert">
+          <div class="mod-main__head">
+            <img class="mod-main__art" src="/assets/generated/flashcards@2x.webp" alt="" width="64" height="64" decoding="async" />
+            <span class="grow">
+              <span class="mod-main__name">学习资源没准备好</span>
+              <span class="mod-main__sub">{{ prepareError }}</span>
+            </span>
+          </div>
+
+          <button class="mod-main__cta" type="button" @click="retryPrepare">重试</button>
+        </div>
+
+        <!-- 没有任何已装词库（例如用户把词库都删了）：去商店选 -->
         <div v-else-if="!hasPack" class="card card--primary mod-main">
           <div class="mod-main__head">
-            <img class="mod-main__art" src="/assets/generated/flashcards@2x.webp" alt="" />
+            <img class="mod-main__art" src="/assets/generated/flashcards@2x.webp" alt="" width="64" height="64" decoding="async" />
             <span class="grow">
               <span class="mod-main__name">词池已就绪</span>
               <span class="mod-main__sub">去词库商店选一个词库开始</span>
@@ -205,7 +186,7 @@ function goLearning() {
         <template v-else>
           <div class="card card--primary mod-main">
             <div class="mod-main__head">
-              <img class="mod-main__art" src="/assets/generated/flashcards@2x.webp" alt="" />
+              <img class="mod-main__art" src="/assets/generated/flashcards@2x.webp" alt="" width="64" height="64" decoding="async" />
               <span class="grow">
                 <span class="mod-main__name">背单词</span>
                 <span class="mod-main__sub">{{ current?.meta.name }}</span>
@@ -232,51 +213,89 @@ function goLearning() {
             </button>
           </div>
 
-          <p class="section-title">即将开放</p>
-          <div class="mods-locked" aria-label="即将开放的模块">
-            <div v-for="item in LOCKED" :key="item.key" class="mod--locked" aria-disabled="true">
-              <img :src="`/assets/generated/${item.icon}-44@2x.webp`" alt="" />
-              <b>{{ item.label }}</b>
-              <span class="mod-lock">
-                <UIcon name="i-ph-lock-simple" />
-                即将开放
-              </span>
-            </div>
+          <p class="section-title">更多模块</p>
+          <div class="mods-locked" aria-label="其他模块">
+            <!-- 真题已上线（T-152）：可点，进模块首页；与锁定入口同栅格 -->
+            <button class="mod-card" type="button" @click="router.push({ name: 'exam' })">
+              <img src="/assets/generated/exam@2x.webp" alt="" loading="lazy" decoding="async" />
+              <span class="mod-card__name">真题</span>
+              <span class="mod-card__meta">去练习</span>
+            </button>
+            <!-- 读课文已上线（T-156）：可点，进模块首页 -->
+            <button class="mod-card" type="button" @click="router.push({ name: 'reading' })">
+              <img src="/assets/generated/reading@2x.webp" alt="" loading="lazy" decoding="async" />
+              <span class="mod-card__name">读课文</span>
+              <span class="mod-card__meta">去阅读</span>
+            </button>
+            <!-- 口语已上线（T-160）：可点，进模块首页 -->
+            <button class="mod-card" type="button" @click="router.push({ name: 'speaking' })">
+              <img src="/assets/generated/speaking@2x.webp" alt="" loading="lazy" decoding="async" />
+              <span class="mod-card__name">口语</span>
+              <span class="mod-card__meta">去练习</span>
+            </button>
           </div>
         </template>
       </div>
 
       <div class="col-b" data-reveal style="--i: 1">
-        <p class="section-title">词库</p>
-        <div class="card list list--compact">
-          <button class="list__item" type="button" @click="router.push({ name: 'packs' })">
-            <span class="tileicon tileicon--sky"><UIcon name="i-ph-package-fill" /></span>
-            <span class="grow">
-              <span class="entry__name">词库商店</span>
-              <span class="entry__sub">换一个词库学</span>
-            </span>
-            <UIcon name="i-ph-caret-right" />
-          </button>
-          <button class="list__item" type="button" @click="router.push({ name: 'vocab' })">
-            <span class="tileicon tileicon--violet"><UIcon name="i-ph-book-open-fill" /></span>
-            <span class="grow">
-              <span class="entry__name">词汇表</span>
-              <span class="entry__sub">{{ metaLine || '查看已学单词' }}</span>
-            </span>
-            <UIcon name="i-ph-caret-right" />
-          </button>
-          <button class="list__item" type="button" @click="router.push({ name: 'wrongbook' })">
-            <span class="tileicon tileicon--amber"><UIcon name="i-ph-warning-circle-fill" /></span>
-            <span class="grow">
-              <span class="entry__name">错题本</span>
-              <span class="entry__sub">把错的捡回来</span>
-            </span>
-            <UIcon name="i-ph-caret-right" />
-          </button>
-        </div>
+        <!-- 词库工具箱（D-197）：宫格而不是设置式列表，每格带真实数字；
+             还没选词库时只留「词库商店」，不摆没有数据的死入口（D-087）。 -->
+        <section class="card vocab-card" aria-label="词库">
+          <p class="section-title">词库</p>
+          <div class="tools" :class="{ 'tools--single': !hasPack }">
+            <button
+              class="tool"
+              :class="{ 'tool--row': !hasPack }"
+              type="button"
+              @click="router.push({ name: 'packs' })"
+            >
+              <span class="tileicon tileicon--sky"><UIcon name="i-ph-package-fill" /></span>
+              <span class="tool__text">
+                <span class="tool__name">词库商店</span>
+                <span class="tool__meta">换词书</span>
+              </span>
+              <UIcon v-if="!hasPack" name="i-ph-caret-right" />
+            </button>
+            <button
+              v-if="hasPack"
+              class="tool"
+              type="button"
+              @click="router.push({ name: 'vocab' })"
+            >
+              <span class="tileicon tileicon--violet"><UIcon name="i-ph-book-open-fill" /></span>
+              <span class="tool__text">
+                <span class="tool__name">词汇表</span>
+                <span class="tool__meta">已学 {{ seenCount }} 词</span>
+              </span>
+            </button>
+            <button
+              v-if="hasPack"
+              class="tool"
+              type="button"
+              @click="router.push({ name: 'wrongbook' })"
+            >
+              <span class="tileicon tileicon--amber"><UIcon name="i-ph-warning-circle-fill" /></span>
+              <span class="tool__text">
+                <span class="tool__name">错题本</span>
+                <span class="tool__meta">{{ wrongLabel }}</span>
+              </span>
+            </button>
+          </div>
+          <p v-if="!hasPack" class="meta">选好词库后，这里会出现词汇表和错题本。</p>
+        </section>
 
         <section v-if="pet?.enabled" class="card card--row pet-card" aria-label="宠物">
-          <img class="pet__img" src="/assets/generated/lumi-idle@2x.webp" alt="宠物 Lumi" />
+          <div class="pet-house__stage">
+            <img class="pet__img" src="/assets/generated/lumi-idle@2x.webp" alt="宠物 Lumi" width="64" height="64" loading="lazy" decoding="async" />
+            <span
+              v-if="equippedItem"
+              class="pet-house__badge"
+              :class="`pet-house__badge--${equippedItem.tone ?? 'mint'}`"
+              :aria-label="`已装扮：${equippedItem.label}`"
+            >
+              <UIcon :name="equippedItem.icon" />
+            </span>
+          </div>
           <span class="grow">
             <span class="entry__name">{{ pet.state.name || 'Lumi' }} 陪着你</span>
             <span class="entry__sub">
@@ -285,32 +304,15 @@ function goLearning() {
             <div class="progress">
               <div class="progress__fill" :style="{ '--p': Math.round(pet.state.energy) + '%' }" />
             </div>
+            <button class="btn btn--secondary btn--sm" type="button" @click="petHouseOpen = true">
+              宠物小屋
+            </button>
           </span>
           <span class="stars" aria-hidden="true">
             <UIcon v-for="n in 3" :key="n" name="i-ph-star-fill" />
           </span>
         </section>
 
-        <!-- D-168：竖屏右列空洞 288px，用真实 Part 进度填充（主卡只有整体进度）。
-             横屏该列变窄，此卡同样成立，不需另写断点。 -->
-        <section v-if="partRows.length" class="card list list--compact">
-          <p class="section-title">Part 进度</p>
-          <button
-            v-for="p in partRows"
-            :key="p.partId"
-            class="list__item"
-            type="button"
-            :aria-label="`${p.name}，已学 ${p.seen} / ${p.total} 词`"
-            @click="current && router.push({ name: 'parts', params: { packId: current.packId } })"
-          >
-            <span class="tileicon tileicon--mint"><UIcon name="i-ph-book-open-fill" /></span>
-            <span class="grow">
-              <span class="entry__name">{{ p.name }}</span>
-              <span class="entry__sub">{{ p.seen }}/{{ p.total }} 词</span>
-            </span>
-            <span class="chip chip--outline">{{ Math.round(p.ratio * 100) }}%</span>
-          </button>
-        </section>
       </div>
 
       <aside class="col-b--detail" aria-label="横屏学习概览">
@@ -335,5 +337,10 @@ function goLearning() {
         </section>
       </aside>
     </div>
+
+    <SheetShell v-model:open="petHouseOpen" title="宠物小屋">
+      <p class="card__title">宠物小屋</p>
+      <PetHouse @changed="reloadPet" />
+    </SheetShell>
   </section>
 </template>

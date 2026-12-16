@@ -6,7 +6,7 @@
  * card--tint 学习目标 / card list list__item / 版本卡），
  * 样式全部来自 `src/ui/components.css`，本页不写 scoped（spec 14 §8.2 第 9 条）。
  *
- * - 学习设置：每日新词额度、复习上限（离散值用 chips，不上 stepper 避免越界）
+ * - 学习设置：每日新词额度、复习上限（预设 chips + 手动填写任意正整数，不设上限，D-206）
  * - 存储：占用 / 自检 / 持久化申请
  * - 备份：导出 / 导入（校验后二次确认，导入前由服务层自动快照）
  * - 入口：词库商店 / 词汇表 / 错题本；版本信息
@@ -15,10 +15,16 @@ import { computed, onMounted, ref, shallowRef } from 'vue'
 import { useRouter } from 'vue-router'
 import { useApp } from '@/ui/composables/useApp'
 import { useBackNav } from '@/ui/composables/useBackNav'
-import { QUOTA_OPTIONS, REV_OPTIONS } from '@/ui/composables/learningOptions'
+import {
+  QUOTA_OPTIONS,
+  REV_OPTIONS,
+  parsePositiveCount,
+  parseRevLimitInput,
+} from '@/ui/composables/learningOptions'
 import { applyFontSize } from '@/ui/composables/useFontSize'
 import { showUpdateNotice } from '@/ui/composables/updateNotice'
 import SheetShell from '@/ui/components/SheetShell.vue'
+import CloudSyncCard from '@/ui/components/CloudSyncCard.vue'
 import { checkForUpdate, applyAppUpdate } from '@/shell/pwa'
 import { APP_CHANGELOG } from '@/shell/changelog'
 import { getLearningSettings, updateLearningSettings, type LearningSettings } from '@/services/settings'
@@ -36,6 +42,7 @@ import {
   BackupVersionError,
   type BackupDocument,
 } from '@/services/backup'
+import { userText } from '@/ui/composables/errorText'
 
 const router = useRouter()
 const app = useApp()
@@ -47,7 +54,19 @@ const storage = ref<StorageInfo>()
 const checkOk = ref<boolean | null>(null)
 const checkDetail = ref('')
 const message = ref('')
+/** D-217：保存反馈区分成功 / 失败语义（banner--ok + status / banner--error + alert） */
+const messageTone = ref<'ok' | 'error'>('ok')
+let messageTimer: ReturnType<typeof setTimeout> | undefined
 const busy = ref(false)
+
+function showMessage(text: string, tone: 'ok' | 'error' = 'ok', duration = 1500): void {
+  message.value = text
+  messageTone.value = tone
+  if (messageTimer) clearTimeout(messageTimer)
+  if (tone === 'ok') {
+    messageTimer = setTimeout(() => (message.value = ''), duration)
+  }
+}
 
 const importInput = ref<HTMLInputElement | null>(null)
 // shallowRef：备份文档是纯数据，深层 ref 会把它包成 Proxy，
@@ -151,13 +170,36 @@ async function patch(p: Partial<LearningSettings>) {
   busy.value = true
   try {
     settings.value = await updateLearningSettings(db, p)
-    message.value = '已保存'
-    setTimeout(() => (message.value = ''), 1500)
+    showMessage('已保存')
   } catch (e) {
-    message.value = e instanceof Error ? e.message : '保存失败'
+    showMessage(userText(e, '保存失败'), 'error')
   } finally {
     busy.value = false
   }
+}
+
+/** D-206：额度不设最高值，可手动填写任意正整数；失焦或回车提交。 */
+async function commitQuota(event: Event) {
+  const input = event.target as HTMLInputElement
+  const value = parsePositiveCount(input.value)
+  if (value === null) {
+    showMessage(userText(new Error('wordPerDay must be a positive integer'), '保存失败'), 'error')
+    input.value = String(settings.value?.wordPerDay ?? '')
+    return
+  }
+  if (value !== settings.value?.wordPerDay) await patch({ wordPerDay: value })
+}
+
+/** D-206：复习上限同样可手动填写；留空 = 不限。 */
+async function commitRevLimit(event: Event) {
+  const input = event.target as HTMLInputElement
+  const value = parseRevLimitInput(input.value)
+  if (value === undefined) {
+    showMessage(userText(new Error('revLimit must be a positive integer or null'), '保存失败'), 'error')
+    input.value = settings.value?.revLimit == null ? '' : String(settings.value.revLimit)
+    return
+  }
+  if (value !== (settings.value?.revLimit ?? null)) await patch({ revLimit: value })
 }
 
 async function checkStorage() {
@@ -200,8 +242,7 @@ async function doExport() {
   URL.revokeObjectURL(url)
   await markBackupExported(db).catch(() => undefined)
   lastBackupAt.value = Date.now()
-  message.value = '备份已导出'
-  setTimeout(() => (message.value = ''), 2000)
+  showMessage('备份已导出', 'ok', 2000)
 }
 
 function back(): void {
@@ -263,7 +304,13 @@ function importErrorText(error: unknown): string {
   if (text === 'invalid backup json') return '文件不是有效的 JSON'
   if (text === 'unsupported backup format') return '不是小S英语的备份文件'
   if (text.startsWith('invalid backup section')) return '备份文件缺少必要数据，已拒绝导入'
-  return text
+  return userText(error, '备份文件已损坏，导入已取消')
+}
+
+/** 云端恢复会改写本机数据：重新读设置与当前词库。 */
+async function onCloudRestored(): Promise<void> {
+  await load()
+  await app.reloadCurrent()
 }
 
 onMounted(load)
@@ -292,13 +339,25 @@ onMounted(load)
       </div>
     </div>
 
-    <div v-else class="content content--float content--split">
+    <div v-else class="content content--float content--split content--col-b-plain content--col-b">
       <div class="col-a" data-reveal style="--i: 0">
         <section class="card card--tint">
           <span class="card__title">学习目标</span>
 
           <div class="row row--between">
             <span>每天新词</span>
+            <input
+              class="input--num"
+              type="number"
+              inputmode="numeric"
+              min="1"
+              step="1"
+              :value="settings?.wordPerDay"
+              aria-label="每天新词数量，可手动填写，不限最高"
+              :disabled="busy"
+              @change="commitQuota"
+              @keyup.enter="commitQuota"
+            />
           </div>
           <div class="row">
             <button
@@ -307,6 +366,7 @@ onMounted(load)
               type="button"
               class="chip chip--outline"
               :class="{ 'is-on': settings?.wordPerDay === n }"
+              :aria-pressed="settings?.wordPerDay === n"
               @click="patch({ wordPerDay: n })"
             >
               {{ n }}
@@ -315,6 +375,19 @@ onMounted(load)
 
           <div class="row row--between">
             <span>每次复习上限</span>
+            <input
+              class="input--num"
+              type="number"
+              inputmode="numeric"
+              min="1"
+              step="1"
+              placeholder="不限"
+              :value="settings?.revLimit ?? ''"
+              aria-label="每次复习上限，可手动填写，留空表示不限"
+              :disabled="busy"
+              @change="commitRevLimit"
+              @keyup.enter="commitRevLimit"
+            />
           </div>
           <div class="row">
             <button
@@ -323,14 +396,23 @@ onMounted(load)
               type="button"
               class="chip chip--outline"
               :class="{ 'is-on': settings?.revLimit === o.value }"
+              :aria-pressed="settings?.revLimit === o.value"
               @click="patch({ revLimit: o.value })"
             >
               {{ o.label }}
             </button>
           </div>
 
-          <p class="meta">改完立即生效，按自己的节奏来。</p>
-          <p v-if="message" class="meta">{{ message }}</p>
+          <p class="meta">改完立即生效，按自己的节奏来。预设只是快捷选项，也可以直接填写任意正整数，不限最高；复习上限留空表示不限。</p>
+          <p
+            v-if="message"
+            class="banner"
+            :class="messageTone === 'error' ? 'banner--error' : 'banner--ok'"
+            :role="messageTone === 'error' ? 'alert' : 'status'"
+          >
+            <UIcon :name="messageTone === 'error' ? 'i-ph-warning-circle-fill' : 'i-ph-check-circle-fill'" />
+            <span>{{ message }}</span>
+          </p>
         </section>
 
         <section class="card">
@@ -359,7 +441,7 @@ onMounted(load)
             <UIcon :name="checkOk ? 'i-ph-check-circle-fill' : 'i-ph-warning-circle-fill'" />
             {{ checkDetail }}
           </p>
-          <p v-if="storageNote" class="banner" :class="storageNoteTone === 'ok' ? 'banner--ok' : 'banner--warn'">
+          <p v-if="storageNote" class="banner" :class="storageNoteTone === 'ok' ? 'banner--ok' : 'banner--warn'" role="status">
             <UIcon :name="storageNoteTone === 'ok' ? 'i-ph-check-circle-fill' : 'i-ph-info'" />
             <span>{{ storageNote }}</span>
           </p>
@@ -368,7 +450,7 @@ onMounted(load)
         <section class="card">
           <span class="card__title">备份</span>
           <p class="meta">导出一份本机学习数据，换设备时再导回来。导入前会自动在本机留一份快照。</p>
-          <p v-if="backupStale" class="banner banner--warn">
+          <p v-if="backupStale" class="banner banner--warn" role="status">
             <UIcon name="i-ph-warning-circle-fill" />
             <span>
               {{
@@ -395,7 +477,7 @@ onMounted(load)
             @change="onImportFile"
           />
 
-          <div v-if="pendingImport" class="banner banner--warn">
+          <div v-if="pendingImport" class="banner banner--warn banner--stack">
             <p>
               已读取「{{ pendingImport.fileName }}」：卡 {{ pendingImport.document.cards.length }} ·
               复习 {{ pendingImport.document.reviews.length }} · 事件
@@ -406,6 +488,7 @@ onMounted(load)
                 type="button"
                 class="chip chip--outline"
                 :class="{ 'is-on': importMode === 'merge' }"
+                :aria-pressed="importMode === 'merge'"
                 @click="importMode = 'merge'"
               >
                 合并（推荐）
@@ -414,6 +497,7 @@ onMounted(load)
                 type="button"
                 class="chip chip--outline"
                 :class="{ 'is-on': importMode === 'replace' }"
+                :aria-pressed="importMode === 'replace'"
                 @click="importMode = 'replace'"
               >
                 完整替换
@@ -423,8 +507,10 @@ onMounted(load)
               完整替换会覆盖本机当前学习记录（导入前仍会留快照）。
             </p>
             <div class="row">
+              <!-- D-217 / D-125：页面已有「导出备份文件」唯一主按钮；合并用 btn--list、完整替换用 btn--danger -->
               <button
-                class="btn btn--primary btn--sm"
+                class="btn btn--sm"
+                :class="importMode === 'replace' ? 'btn--danger' : 'btn--list'"
                 type="button"
                 :disabled="importing"
                 @click="confirmImport"
@@ -442,9 +528,11 @@ onMounted(load)
             </div>
           </div>
 
-          <div v-if="importError" class="banner banner--error">{{ importError }}</div>
-          <div v-if="importSummary" class="banner banner--ok">{{ importSummary }}</div>
+          <div v-if="importError" class="banner banner--error" role="alert">{{ importError }}</div>
+          <div v-if="importSummary" class="banner banner--ok" role="status">{{ importSummary }}</div>
         </section>
+
+        <CloudSyncCard @restored="onCloudRestored" />
       </div>
 
       <div class="col-b" data-reveal style="--i: 1">
@@ -460,7 +548,7 @@ onMounted(load)
 
         <section class="card">
           <div class="row">
-            <img class="brand__logo brand__logo--lg" src="/assets/generated/logo@2x.webp" alt="小S英语" />
+            <img class="brand__logo brand__logo--lg" src="/assets/generated/logo@2x.webp" alt="小S英语" width="48" height="48" loading="lazy" decoding="async" />
             <span class="grow">
               <span class="card__title">小S英语</span>
               <span class="meta">我家的私人英语教练 · v{{ version }}</span>

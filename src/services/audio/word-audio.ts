@@ -47,7 +47,7 @@ function isOffline(): boolean {
  * 请求兜底成 index.html 并返回 200，若不检查就会把 HTML 当音频缓存、还报"成功"。
  * 缺省（无 content-type）按二进制接受，避免误伤省略响应头的静态服务器。
  */
-function isAudioLike(response: Response): boolean {
+export function isAudioLike(response: Response): boolean {
   const type = (response.headers.get('content-type') ?? '').trim().toLowerCase()
   if (!type) return true
   if (type.startsWith('audio/')) return true

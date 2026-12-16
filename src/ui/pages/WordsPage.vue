@@ -19,12 +19,14 @@ import SheetShell from '@/ui/components/SheetShell.vue'
 import { resetLearningSession } from '@/ui/composables/useLearningSession'
 import { buildReviewSessionPlan, remainingNewQuota } from '@/services/learning/queue'
 import { evaluateResume, type ResumeEvaluation } from '@/services/learning/resume'
-import { getGateConfig, getLearningSettings } from '@/services/settings'
+import { getGateConfig, getLearningSettings, updateLearningSettings } from '@/services/settings'
 import { listAvailablePacks, type AvailablePack } from '@/services/content/catalog-source'
 import { setCurrentPack } from '@/services/content/catalog'
 import { downloadPack } from '@/services/content/download'
 import { wordsPrimaryAction, wordsPrimaryLabel } from '@/ui/composables/wordsCta'
+import { partGapReason } from '@/core/part'
 import type { LearningGate } from '@/core/gates'
+import { userText } from '@/ui/composables/errorText'
 
 const router = useRouter()
 const app = useApp()
@@ -152,6 +154,46 @@ const currentPartPct = computed(() =>
 )
 
 /**
+ * D-202：Part 进度 = 已首答新词数 / Part 词数，与「掌握 / 复习过」无关。
+ * 没到 100% 必须说清原因——最常见的是今日新词额度用完（本 Part 还剩词）。
+ */
+const currentPartGap = computed(() => {
+  const part = currentPart.value
+  if (!part) return null
+  const reason = partGapReason(part, remaining.value)
+  if (reason === 'done') return null
+  return { reason, unseen: part.unseen }
+})
+const currentPartGapText = computed(() => {
+  const gap = currentPartGap.value
+  if (!gap) return ''
+  return gap.reason === 'quota'
+    ? `今日新词额度已用完，${currentPart.value?.name ?? '本 Part'}还剩 ${gap.unseen} 个新词。`
+    : `${currentPart.value?.name ?? '本 Part'}还剩 ${gap.unseen} 个新词没学。`
+})
+const addQuotaCount = computed(() => Math.min(5, currentPartGap.value?.unseen ?? 0))
+const addingQuota = ref(false)
+
+/** 今日加学：把每日额度临时调高，继续学完本 Part 剩下的新词。 */
+async function addTodayQuota(): Promise<void> {
+  const db = app.db.value
+  const packId = current.value?.packId
+  const add = addQuotaCount.value
+  if (!db || !packId || !add || addingQuota.value) return
+  addingQuota.value = true
+  try {
+    const settings = await getLearningSettings(db)
+    const next = settings.wordPerDay + add
+    await updateLearningSettings(db, { wordPerDay: next })
+    remaining.value = await remainingNewQuota(db, packId, next)
+  } catch (e) {
+    error.value = userText(e, '调整额度失败')
+  } finally {
+    addingQuota.value = false
+  }
+}
+
+/**
  * D-168（2026-12-11）：竖屏右列实测空洞 378px（内容止于 581，tabbar 在 960）。
  * 填充用真实增量信息——Part 进度：主卡只有当前 Part 一条进度，这里列出未完成
  * 的前几个，既不重复数字（D-148），也是选段学习的真实决策信息。
@@ -183,7 +225,9 @@ const primaryLabel = computed(() => wordsPrimaryLabel(primaryAction.value))
 
 function startPrimary(): void {
   const action = primaryAction.value === 'review' ? 'review' : 'new'
-  if (resume.value?.status === 'ok') {
+  // spec 01 §9：普通任务（new/review）再次进入时询问；drill 直接继续，不弹出询问。
+  const resumable = resume.value?.status === 'ok' && resume.value.session?.kind !== 'drill'
+  if (resumable) {
     pendingAction.value = action
     resumePrompt.value = true
     return
@@ -211,14 +255,18 @@ async function load() {
       loading.value = false
       return
     }
-    const settings = await getLearningSettings(db)
-    remaining.value = await remainingNewQuota(db, current.value.packId, settings.wordPerDay)
-    resume.value = await evaluateResume(db)
-    // 到期数复用只读的复习队列装配（不新增服务层接口）；包未装/读取失败时保持 null → 文案回落
-    reviewDue.value = await buildReviewSessionPlan(db, current.value.packId)
-      .then((plan) => plan.items.length + (plan.more ?? 0))
-      .catch(() => null)
-    const config = await getGateConfig(db, current.value.packId)
+    const packId = current.value.packId
+    // D-211：进入背词页时的只读查询并行，缩短路由切换后的主线程占用
+    const [settings, resumeEval, plan, config] = await Promise.all([
+      getLearningSettings(db),
+      evaluateResume(db),
+      // 到期数复用只读的复习队列装配（不新增服务层接口）；包未装/读取失败时保持 null → 文案回落
+      buildReviewSessionPlan(db, packId).catch(() => null),
+      getGateConfig(db, packId),
+    ])
+    remaining.value = await remainingNewQuota(db, packId, settings.wordPerDay)
+    resume.value = resumeEval
+    reviewDue.value = plan ? plan.items.length + (plan.more ?? 0) : null
     gatesOn.value = {
       recognition: true,
       card: config.modules.card === 'on',
@@ -226,7 +274,7 @@ async function load() {
       spelling: config.modules.spelling === 'on',
     }
   } catch (e) {
-    error.value = e instanceof Error ? e.message : String(e)
+    error.value = userText(e)
   } finally {
     loading.value = false
   }
@@ -259,12 +307,15 @@ function continueLast() {
   if (!packId) return
   // 必须带回 kind/part，否则会话会被按 new + 无 Part 重建，续练点与队列对不上
   const kind = rec?.kind === 'review' || rec?.kind === 'drill' ? rec.kind : 'new'
+  const eids = rec?.kind === 'drill' ? rec.items.map((item) => item.eid).join(',') : ''
   router.push({
     name: 'quiz',
     params: { packId },
     query: {
       kind,
       ...(rec?.partId ? { part: rec.partId } : {}),
+      ...(eids ? { eids } : {}),
+      resume: '1',
     },
   })
 }
@@ -296,7 +347,7 @@ async function pickLib(p: AvailablePack): Promise<void> {
     libOpen.value = false
     await load()
   } catch (e) {
-    error.value = e instanceof Error ? e.message : String(e)
+    error.value = userText(e)
   } finally {
     libBusy.value = ''
   }
@@ -337,7 +388,7 @@ onMounted(load)
     </div>
 
     <div v-else-if="error" class="content content--home">
-      <div class="empty">
+      <div class="empty" role="alert">
         <p class="empty__title">这一页没能加载</p>
         <p class="meta">{{ error }}</p>
         <button class="btn btn--primary" type="button" @click="load">重试</button>
@@ -354,7 +405,7 @@ onMounted(load)
       </div>
     </div>
 
-    <div v-else class="content content--float content--split content--home">
+    <div v-else class="content content--float content--split content--home content--col-b-plain content--col-b content--detail">
       <div class="col-a">
         <div v-if="autoUpdateNote" class="banner" role="status">
           <UIcon
@@ -366,7 +417,7 @@ onMounted(load)
         <section class="card card--float">
           <div class="card-banner">
             <span class="card-banner__label">今日新词</span>
-            <img class="card-banner__art" src="/assets/generated/flashcards@2x.webp" alt="" />
+            <img class="card-banner__art" src="/assets/generated/flashcards@2x.webp" alt="" width="68" height="68" loading="lazy" decoding="async" />
           </div>
           <div class="row row--between">
             <span class="card__title">
@@ -383,11 +434,26 @@ onMounted(load)
           </div>
           <p class="meta">
             {{ quotaText }}
-            <template v-if="currentPart">· {{ currentPart.name }}进度 {{ currentPartPct }}%</template>
+            <template v-if="currentPart">
+              · {{ currentPart.name }} 已学 {{ currentPart.seen }}/{{ currentPart.total }}（{{
+                currentPartPct
+              }}%）
+            </template>
             <span class="sr-only">额度是每天最多学几个新词，可以在背词设置里改。</span>
           </p>
+          <!-- D-202：没到 100% 必须说清原因（额度用完 / 还有词没学），不能只给一个百分比。 -->
+          <p v-if="currentPartGapText" class="meta" role="status">{{ currentPartGapText }}</p>
           <button class="btn btn--primary btn--block" type="button" @click="startPrimary">
             {{ primaryLabel }}
+          </button>
+          <button
+            v-if="currentPartGap?.reason === 'quota' && addQuotaCount > 0"
+            class="btn btn--secondary btn--block"
+            type="button"
+            :disabled="addingQuota"
+            @click="addTodayQuota"
+          >
+            {{ addingQuota ? '正在调整…' : `今日加学 ${addQuotaCount} 个` }}
           </button>
           <button
             v-if="packMeta && packMeta.partCount > 0"
@@ -412,7 +478,12 @@ onMounted(load)
         <section class="card card--tint stack stack--sm">
           <div class="row row--between">
             <span class="card__title">本次关卡</span>
-            <button class="link" type="button" @click="gatesOpen = !gatesOpen">
+            <button
+              class="link"
+              type="button"
+              :aria-expanded="gatesOpen"
+              @click="gatesOpen = !gatesOpen"
+            >
               {{ gatesOpen ? '收起' : '调整' }}
             </button>
           </div>
@@ -460,7 +531,7 @@ onMounted(load)
         </div>
 
         <button class="card card--row card--current" type="button" @click="openLibPicker">
-          <img class="pack__cover" src="/assets/generated/pack-64@2x.webp" alt="" />
+          <img class="pack__cover" src="/assets/generated/pack-64@2x.webp" alt="" width="64" height="64" loading="lazy" decoding="async" />
           <span class="grow">
             <span class="pack__name">{{ current?.meta.name }}</span>
             <span class="pack__desc">{{ metaLine }} · 正在使用</span>
@@ -470,12 +541,12 @@ onMounted(load)
 
         <div class="stats">
           <button class="card card--tile card--sky" type="button" @click="router.push({ name: 'vocab' })">
-            <img class="ill" src="/assets/generated/vocab@2x.webp" alt="" />
+            <img class="ill" src="/assets/generated/vocab@2x.webp" alt="" loading="lazy" decoding="async" />
             <span class="entry__name">词汇表</span>
             <span class="entry__sub">{{ packMeta?.wordCount ?? 0 }} 词</span>
           </button>
           <button class="card card--tile card--violet" type="button" @click="router.push({ name: 'wrongbook' })">
-            <img class="ill" src="/assets/generated/wrongbook@2x.webp" alt="" />
+            <img class="ill" src="/assets/generated/wrongbook@2x.webp" alt="" loading="lazy" decoding="async" />
             <span class="entry__name">错题本</span>
             <span class="entry__sub">把错的捡回来</span>
           </button>
@@ -496,7 +567,9 @@ onMounted(load)
             <span class="tileicon tileicon--mint"><UIcon name="i-ph-book-open-fill" /></span>
             <span class="grow">
               <span class="entry__name">{{ p.name }}</span>
-              <span class="entry__sub">{{ p.seen }}/{{ p.total }} 词</span>
+              <span class="entry__sub">
+                已学 {{ p.seen }}/{{ p.total }}<template v-if="p.unseen > 0"> · 还差 {{ p.unseen }} 个</template>
+              </span>
             </span>
             <span class="chip chip--outline">{{ Math.round(p.ratio * 100) }}%</span>
           </button>
@@ -567,7 +640,7 @@ onMounted(load)
           :disabled="libBusy === p.packId"
           @click="pickLib(p)"
         >
-          <img class="pack__cover" src="/assets/generated/pack-64@2x.webp" alt="" />
+          <img class="pack__cover" src="/assets/generated/pack-64@2x.webp" alt="" width="64" height="64" loading="lazy" decoding="async" />
           <span class="grow">
             <span class="pack__name">{{ p.name }}</span>
             <span class="pack__desc">

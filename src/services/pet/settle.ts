@@ -1,17 +1,24 @@
-import { canSettle, clampEnergy, nextDayStreak, rewardFor } from '@/core/reward'
-import type { SessionKind } from '@/core/session'
+import {
+  canSettle,
+  clampEnergy,
+  nextDayStreak,
+  rewardFor,
+  rewardForCompletion,
+  type SettleKind,
+} from '@/core/reward'
 import { localDayKey } from '@/kernel/day'
 import { idbRequest, txDone } from '@/platform/idb'
 import { normalizePet, type PetState } from './read'
 
 export interface SettlementSummary {
   completed: number
-  accuracy: number
+  /** 课文完成没有正确率（D-190），可缺省。 */
+  accuracy?: number
   durationMs?: number
 }
 
 export interface SettleInput {
-  kind: SessionKind
+  kind: SettleKind
   summary: SettlementSummary
   opId: string
   deviceId: string
@@ -34,9 +41,15 @@ export interface SettleResult {
 
 export async function settleSession(db: IDBDatabase, input: SettleInput): Promise<SettleResult> {
   const now = input.now ?? Date.now()
-  const reward = canSettle(input.kind)
-    ? rewardFor(input.summary.completed, input.summary.accuracy)
-    : null
+  // 课文与口语完成（D-190 / D-209）：没有正确率，固定 2 星；其余种类按正确率分档。
+  const fixedStars = input.kind === 'passage' || input.kind === 'speaking'
+  const reward = fixedStars
+    ? input.summary.completed > 0
+      ? rewardForCompletion()
+      : null
+    : canSettle(input.kind)
+      ? rewardFor(input.summary.completed, input.summary.accuracy ?? 0)
+      : null
   if (!reward) {
     return {
       settled: false,
@@ -122,7 +135,7 @@ export async function settleSession(db: IDBDatabase, input: SettleInput): Promis
           kind: input.kind,
           stars: reward.stars,
           energyDelta: reward.energyDelta,
-          accuracy: input.summary.accuracy,
+          accuracy: input.summary.accuracy ?? null,
           dayStreak: streak.dayStreak,
           clockRollback: streak.clockRollback,
         },

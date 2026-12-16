@@ -20,6 +20,10 @@ export interface PlayAudioOptions {
   missingHint?: string
   /** 浏览器拒绝播放时的提示 */
   blockedHint?: string
+  /** 离线且这个发音还没缓存时的提示 */
+  offlineHint?: string
+  /** 取音频失败（网络 / 5xx，可重试）时的提示 */
+  failedHint?: string
   /** 是否为自动播放；自动播放被用户手势策略拦截时静默登记补播 */
   auto?: boolean
 }
@@ -70,9 +74,19 @@ export function useWordAudioPlayer(db: () => IDBDatabase | undefined) {
       const res = await getWordAudio(database, eid)
       if (token !== playToken) return false
 
-      if (!res.blob && !res.url) {
+      /**
+       * 只有「已缓存 / 刚取到」才交给 `<audio>`：离线未缓存（`offline`）、本机没有（`missing`）、
+       * 取失败（`failed`）在**加载阶段**就判定并给对应提示——这些状态仍带 `url`，
+       * 交给 `<audio>` 会退化成 `onerror` 的通用提示，分不清是没缓存、404 还是解码失败。
+       */
+      if (res.status !== 'cached' && res.status !== 'fetched') {
         status.value = 'failed'
-        if (options.missingHint) hint.value = options.missingHint
+        hint.value =
+          res.status === 'offline'
+            ? (options.offlineHint ?? '现在离线，这个词的发音还没缓存。')
+            : res.status === 'missing'
+              ? (options.missingHint ?? '这个词暂时没有发音。')
+              : (options.failedHint ?? '发音暂时放不出来，点喇叭再试一次。')
         return false
       }
 

@@ -1,6 +1,6 @@
 import { DB_NAME } from '@/kernel/constants'
 
-export const DB_VERSION = 1
+export const DB_VERSION = 5
 
 interface StoreDefinition {
   keyPath: string
@@ -23,6 +23,8 @@ export const STORES = {
       ['due', 'due'],
       ['state', 'state'],
       ['archived', 'archived'],
+      /** 同步增量游标 `(updatedAt, key)` 用（D-201）。 */
+      ['updatedAt', 'updatedAt'],
     ],
   },
   reviews: {
@@ -37,12 +39,42 @@ export const STORES = {
     indexes: [
       ['ts', 'ts'],
       ['module', 'module'],
+      ['type', 'type'],
     ],
   },
+  /** 真题题目物化（内容平面）：键 `packId@version:qid`，旧会话按自己的版本读题。 */
+  quizQuestions: { keyPath: 'key' },
+  quizSessions: {
+    keyPath: 'sessionId',
+    indexes: [
+      ['packId', 'packId'],
+      ['status', 'status'],
+    ],
+  },
+  quizResults: { keyPath: 'sessionId' },
+  /** 课文物化（内容平面）：键 `passageId`（docs/spec/04 §10.3）；不写 `entries`。 */
+  readingPassages: { keyPath: 'passageId', indexes: [['packId', 'packId']] },
+  /** 阅读进度：键 `packId:passageId`；位置 / 完成时间 / 跟读摘要。 */
+  readingProgress: { keyPath: 'key', indexes: [['packId', 'packId']] },
+  /** 口语场景物化（内容平面）：键 `sceneId`（docs/spec/03 §10.3）；不写 `entries`。 */
+  speakingScenes: { keyPath: 'sceneId', indexes: [['packId', 'packId']] },
+  /** 口语会话：键 `sp_<opId>`；答案只存评分摘要与文字，原始录音不落库。 */
+  speakingSessions: {
+    keyPath: 'sessionId',
+    indexes: [
+      ['sceneId', 'sceneId'],
+      ['packId', 'packId'],
+      ['status', 'status'],
+    ],
+  },
+  /** 口语成绩：键 `sessionId`；评分汇总 + 逐轮摘要，卸载口语包后仍可查看。 */
+  speakingResults: { keyPath: 'sessionId' },
   pet: { keyPath: 'k' },
   settings: { keyPath: 'k' },
   secrets: { keyPath: 'k' },
   backups: { keyPath: 'k' },
+  /** 同步本机状态（D-201）：`state` 检查点、`q:<kind>:<id>` 待同步引用、`lock` 租约、`report` 冲突。 */
+  sync: { keyPath: 'k' },
 } satisfies Record<string, StoreDefinition>
 
 export type StoreName = keyof typeof STORES
@@ -73,16 +105,23 @@ export function openDatabase(
     const open = factory.open(name, DB_VERSION)
     open.onupgradeneeded = () => {
       const db = open.result
+      const upgrade = open.transaction
       for (const [storeName, rawDef] of Object.entries(STORES)) {
-        if (db.objectStoreNames.contains(storeName)) continue
         const def = rawDef as StoreDefinition
-        const store = db.createObjectStore(storeName, { keyPath: def.keyPath })
+        // 已存在的店只补缺失索引，不动既有数据。
+        const store = db.objectStoreNames.contains(storeName)
+          ? upgrade!.objectStore(storeName)
+          : db.createObjectStore(storeName, { keyPath: def.keyPath })
         for (const [indexName, keyPath, options] of def.indexes ?? []) {
-          store.createIndex(indexName, keyPath, options)
+          if (!store.indexNames.contains(indexName)) store.createIndex(indexName, keyPath, options)
         }
       }
     }
-    open.onsuccess = () => resolve(open.result)
+    open.onsuccess = () => {
+      // 别的标签页要升级库版本时让路，否则升级会被旧连接一直挡住。
+      open.result.onversionchange = () => open.result.close()
+      resolve(open.result)
+    }
     open.onerror = () => reject(open.error ?? new Error('IndexedDB open failed'))
   })
 }

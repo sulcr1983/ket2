@@ -1,0 +1,69 @@
+{
+  "version": "0.1.27",
+  "date": "2026-12-16",
+  "check": {
+    "command": "npm run check",
+    "exitCode": 0,
+    "files": 112,
+    "tests": 652,
+    "passed": 652,
+    "failed": 0,
+    "skipped": 0,
+    "log": "tests/results/release-0.1.27-20261216-1608/all-tests.txt"
+  },
+  "build": {
+    "command": "NODE_OPTIONS= npm run build",
+    "ok": true,
+    "distEntry": "assets/index-AMcoBPy7.js",
+    "distCss": "assets/index-CzosvN5Z.css",
+    "workerChunks": ["assets/content.worker-D0fjeKeJ.js", "assets/vocab.worker-CK1YjU4W.js"],
+    "precacheEntries": 84
+  },
+  "pwaShell": {
+    "command": "npm run check:pwa",
+    "ok": true,
+    "entries": 84,
+    "forbiddenHits": [],
+    "generatedEntries": []
+  },
+  "prod": {
+    "deployed": true,
+    "deployment": "29419413-5e13-472f-92e1-e05b80a76add",
+    "url": "https://29419413.ket2.pages.dev",
+    "productionUrl": "https://ket2.pages.dev",
+    "entry": "assets/index-AMcoBPy7.js",
+    "versionShown": "v0.1.27",
+    "checkProd": "12/12",
+    "smoke": "28/28（tests/results/release-0.1.27-20261216-1608/smoke.json）",
+    "rollbackTarget": "58c22a3e-38ef-476c-be8b-61f44bd51d8b (0.1.26, assets/index-CEuM-noJ.js)"
+  },
+  "browserGates": {
+    "command": "npm run check:browser（dev server 5173，最终代码复跑）",
+    "exitCode": 0,
+    "result": "五项全绿：pages 160/0、font-lg 160/0、ui 30 页 0 失败 + 不变量通过、layout3 20 页通过、portrait-density 通过（home/parts/speaking-result 已登记豁免）",
+    "log": "tests/results/release-0.1.27-20261216-1608/browser-gates.log"
+  },
+  "perf": {
+    "base": "https://ket2.pages.dev",
+    "versionChecked": "生产 profile 先清理旧 Service Worker 缓存后确认加载 assets/index-AMcoBPy7.js 与 assets/index-CzosvN5Z.css；样式表无 .content :has()（hasContentHas=false），状态类出现 21 处",
+    "seed": "ket-1500 KET 官方词库（1711 词），相同 perf-audit 种子数据（412×915，profile ket2-perf-XODaUD/profile）",
+    "scrollDistances412Cpu4": {
+      "evidence": "tests/results/release-0.1.27-20261216-1608/vocab-scroll-cpu4.log",
+      "2000px": {"fps": 45.2, "p95Ms": 50, "maxMs": 100.1, "taskMs": 1359, "layoutMs": 252, "recalcMs": 135},
+      "8000px": {"fps": 19.2, "p95Ms": 200, "maxMs": 250, "taskMs": 1582, "layoutMs": 375, "recalcMs": 308},
+      "20000px": {"fps": 13.8, "p95Ms": 216.7, "maxMs": 249.9, "taskMs": 1695, "layoutMs": 439, "recalcMs": 392}
+    },
+    "scrollDistances412Cpu1": {
+      "evidence": "tests/results/release-0.1.27-20261216-1608/vocab-scroll-cpu1.log",
+      "2000px": {"fps": 60.7, "p95Ms": 16.8, "maxMs": 16.8, "taskMs": 438, "recalcMs": 42},
+      "20000px": {"fps": 57.4, "p95Ms": 33.2, "maxMs": 33.4, "taskMs": 1166, "recalcMs": 201},
+      "104000px": {"fps": 50.2, "p95Ms": 33.4, "maxMs": 33.4, "taskMs": 1506, "recalcMs": 469}
+    },
+    "comparisonWith0126": {
+      "note": "0.1.26 同环境、同脚本、同 profile：412@4× 2000px=30fps（recalc 586ms）、8000px=13.5fps、20000px=11fps；412@1× 2000/20000/103997px=61/61/51.1fps。0.1.27 2000px 45.2fps（recalc 135ms），8000px 19.2fps，20000px 13.8fps；1× 60.7/57.4/50.2fps。",
+      "staleSwNote": "0.1.27 首次复测（未清 SW 缓存）仍加载 assets/index-CEuM-noJ.js（0.1.26），得到与 0.1.26 一致的 28.4fps/612ms，已剔除作废；清理缓存后为下方有效数据。",
+      "remainingBoundary": "4× CPU 下单帧 8000/20000px 的极端扫动仍受虚拟行增删/重绘与 headless 软件绘制限制（13.8–19.2fps）；同时 1× 真实全量扫动 50.2fps、p95 33.4ms 无 >50ms 帧。"
+    },
+    "functional": "tests/results/release-0.1.27-20261216-1608/vocab-functional.json"
+  }
+}

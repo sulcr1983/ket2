@@ -123,4 +123,25 @@ describe('useWordAudioPlayer', () => {
     player.stop()
     vi.unstubAllGlobals()
   })
+
+  it('does not try to play an uncached word audio while offline', async () => {
+    const state: FakeState = { instances: [] }
+    installFakeAudio(state)
+    // 离线状态仍带 url：不能交给 <audio>（会退化成 onerror 的通用提示）
+    getWordAudio.mockResolvedValueOnce({ eid: 'e_test', status: 'offline', url: '/content/audio/w/test.mp3' })
+
+    const scope = effectScope()
+    const player = scope.run(() => useWordAudioPlayer(() => ({}) as IDBDatabase))
+    expect(player).toBeTruthy()
+    if (!player) return
+
+    const ok = await player.play('e_test', { offlineHint: '离线没缓存' })
+    expect(ok).toBe(false)
+    expect(state.instances).toHaveLength(0)
+    expect(player.hint.value).toBe('离线没缓存')
+    expect(player.status.value).toBe('failed')
+
+    player.stop()
+    vi.unstubAllGlobals()
+  })
 })

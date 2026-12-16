@@ -2,19 +2,24 @@
 /**
  * 词库商店（V2 五大类分组重构；D-101）
  *
- * 结构对齐 V2 商店设计：搜索 / 全部·已下载·可下载 / 五大类分组 / 组内卡片 / 折叠。
- * 数据只走 listAvailablePacks；分类来自 pack-taxonomy（D-100/D-101），不在前端猜。
+ * 结构对齐 V2 商店设计：搜索 / 全部·已下载·可下载 / 五大类分组 / 组内卡片 / 折叠；
+ * D-215 起增加「专项练习」组，纳入真题 / 读课文 / 口语三个模块内容包。
+ * 数据只走 listStorePacks（词包 + 三模块包）；分类来自 pack-taxonomy（D-100/D-101），不在前端猜。
  *
  * 性能：每组默认只渲染 4 张卡；分组可折叠；“显示全部”才展开该组。
- * 下载：使用 createDownloadQueue，允许多个包排队；每行独立进度，不互相禁用。
+ * 下载：词包使用 createDownloadQueue，允许多个包排队；模块包走各自安装函数。
  */
 import { computed, onMounted, ref } from 'vue'
 import { useRouter } from 'vue-router'
-import { listAvailablePacks, type AvailablePack } from '@/services/content/catalog-source'
+import { listStorePacks, type StoreModuleKind, type StorePack } from '@/services/content/store-source'
 import { setCurrentPack } from '@/services/content/catalog'
+import { installQuizPackFromUrl } from '@/services/content/quiz'
+import { installReadingPackFromUrl } from '@/services/content/reading'
+import { installSpeakingPackFromUrl } from '@/services/content/speaking'
 import { createDownloadQueue } from '@/services/content/download'
 import { useApp } from '@/ui/composables/useApp'
 import { useBackNav } from '@/ui/composables/useBackNav'
+import { userText } from '@/ui/composables/errorText'
 
 const router = useRouter()
 const app = useApp()
@@ -23,12 +28,20 @@ const queue = createDownloadQueue()
 
 const loading = ref(true)
 const error = ref('')
-const packs = ref<AvailablePack[]>([])
+const packs = ref<StorePack[]>([])
 const keyword = ref('')
 const tab = ref<'all' | 'installed' | 'available'>('all')
 const sort = ref<'default' | 'name' | 'recent'>('default')
 const busyId = ref('')
+const moduleBusy = ref('')
 const notice = ref('')
+/** D-218：商店操作反馈区分 info / ok / warn / error */
+const noticeTone = ref<'info' | 'ok' | 'warn' | 'error'>('info')
+
+function showNotice(text: string, tone: 'info' | 'ok' | 'warn' | 'error' = 'info'): void {
+  notice.value = text
+  noticeTone.value = tone
+}
 
 type DownloadState = { status: 'queued' | 'downloading'; pct: number }
 const downloads = ref<Record<string, DownloadState>>({})
@@ -51,6 +64,7 @@ interface GroupDef {
   icon: string
 }
 const GROUP_DEFS: GroupDef[] = [
+  { id: 'modules', name: '专项练习', desc: '真题 · 读课文 · 口语', icon: 'i-ph-lightning-fill' },
   { id: 'cambridge', name: '剑桥考级', desc: 'YLE · KET · PET', icon: 'i-ph-target-fill' },
   { id: 'textbook', name: '教材同步', desc: '人教 · 外研社 · 北师大', icon: 'i-ph-graduation-cap-fill' },
   { id: 'exam-cn', name: '国内考试', desc: '四六级 · 考研 · 专四八', icon: 'i-ph-exam-fill' },
@@ -60,6 +74,9 @@ const GROUP_DEFS: GroupDef[] = [
 const OTHER_GROUP: GroupDef = { id: 'other', name: '其他词库', desc: '本机导入 / 未分类', icon: 'i-ph-books-fill' }
 const GROUP_BY_ID = new Map([...GROUP_DEFS, OTHER_GROUP].map((g) => [g.id, g]))
 const SUB_NAMES: Record<string, string> = {
+  quiz: '真题',
+  reading: '读课文',
+  speaking: '口语',
   yle: '剑桥少儿',
   ket: 'KET · A2',
   pet: 'PET · B1',
@@ -90,10 +107,11 @@ const showAll = ref<Record<string, boolean>>({})
 
 /** D-170：首次使用没有已装词库时，把适合起步的三个包置顶并标注「推荐」。 */
 const RECOMMENDED_IDS = new Set(['ket-core-parts', 'ket-1500', 'ket-topic-all'])
+const wordPacks = computed(() => packs.value.filter((p) => !p.module))
 const showFirstUseHint = computed(
   () =>
-    packs.value.length > 0 &&
-    !packs.value.some((p) => p.state !== 'available') &&
+    wordPacks.value.length > 0 &&
+    !wordPacks.value.some((p) => p.state !== 'available') &&
     !keyword.value.trim() &&
     tab.value === 'all',
 )
@@ -105,17 +123,12 @@ const currentProgress = computed(() => {
   return detail ? Math.round(detail.overall.ratio * 100) : null
 })
 
-function groupOf(p: AvailablePack): string {
+function groupOf(p: StorePack): string {
   return p.group && GROUP_BY_ID.has(p.group) ? p.group : 'other'
 }
 
-function subName(p: AvailablePack): string {
+function subName(p: StorePack): string {
   return p.sub ? (SUB_NAMES[p.sub] ?? p.sub) : ''
-}
-
-function descLine(p: AvailablePack): string {
-  const parts = p.partCount ? ` · ${p.partCount} 个 Part` : ''
-  return `${p.count} 词${parts}`
 }
 
 const filtered = computed(() => {
@@ -124,7 +137,7 @@ const filtered = computed(() => {
   if (tab.value === 'installed') rows = rows.filter((p) => p.state !== 'available')
   else if (tab.value === 'available') rows = rows.filter((p) => p.state === 'available')
   if (kw) {
-    const subHit = (p: AvailablePack) => (subName(p) || '').toLowerCase().includes(kw)
+    const subHit = (p: StorePack) => (subName(p) || '').toLowerCase().includes(kw)
     rows = rows.filter(
       (p) =>
         p.name.toLowerCase().includes(kw) ||
@@ -135,7 +148,7 @@ const filtered = computed(() => {
   return [...rows]
 })
 
-function compareRows(a: AvailablePack, b: AvailablePack): number {
+function compareRows(a: StorePack, b: StorePack): number {
   const aInstalled = a.state !== 'available' ? 0 : 1
   const bInstalled = b.state !== 'available' ? 0 : 1
   if (aInstalled !== bInstalled) return aInstalled - bInstalled
@@ -144,8 +157,15 @@ function compareRows(a: AvailablePack, b: AvailablePack): number {
     const bRec = RECOMMENDED_IDS.has(b.packId) ? 0 : 1
     if (aRec !== bRec) return aRec - bRec
   }
-  if (sort.value === 'recent') return (b.installedAt ?? 0) - (a.installedAt ?? 0)
-  return a.name.localeCompare(b.name, 'zh-Hans-CN')
+  if (sort.value === 'recent') {
+    return (
+      (b.updatedAt ?? b.installedAt ?? 0) - (a.updatedAt ?? a.installedAt ?? 0) ||
+      a.name.localeCompare(b.name, 'zh-Hans-CN')
+    )
+  }
+  if (sort.value === 'name') return a.name.localeCompare(b.name, 'zh-Hans-CN')
+  // spec / BLUEPRINT §2.2：默认作者预设顺序（目录顺序），名称排序是可选项。
+  return (a.order ?? 0) - (b.order ?? 0) || a.name.localeCompare(b.name, 'zh-Hans-CN')
 }
 
 /** 分组总数/已下载数按完整目录算，不随 tab/search 改变。 */
@@ -162,7 +182,7 @@ const groupTotals = computed(() => {
 })
 
 const groups = computed(() => {
-  const byGroup = new Map<string, AvailablePack[]>()
+  const byGroup = new Map<string, StorePack[]>()
   for (const p of filtered.value) {
     const id = groupOf(p)
     const list = byGroup.get(id) ?? []
@@ -186,7 +206,9 @@ const groups = computed(() => {
 
 const totalLine = computed(() => {
   const n = filtered.value.length
-  return n === packs.value.length ? `共 ${n} 个词库` : `筛选出 ${n} 个 / 共 ${packs.value.length} 个词库`
+  return n === packs.value.length
+    ? `共 ${n} 个内容包`
+    : `筛选出 ${n} 个 / 共 ${packs.value.length} 个内容包`
 })
 
 const hasFilters = computed(
@@ -213,7 +235,7 @@ function toggleShowAll(id: string): void {
  * 词库更新已改为全量静默（`WordsPage.autoUpdateInstalledPacks`），
  * 让用户为「版本号变了」做决策是多余的心智负担；旧版本在下次打开背单词时会自动升级。
  */
-function stateChips(p: AvailablePack): Array<{ text: string; tone: string }> {
+function stateChips(p: StorePack): Array<{ text: string; tone: string }> {
   const recommended =
     showFirstUseHint.value && RECOMMENDED_IDS.has(p.packId)
       ? [{ text: '推荐', tone: 'mint' }]
@@ -229,13 +251,14 @@ async function load() {
   loading.value = true
   error.value = ''
   notice.value = ''
+  noticeTone.value = 'info'
   try {
     await app.boot()
     const db = app.db.value
     if (!db) return
-    packs.value = await listAvailablePacks(db)
+    packs.value = await listStorePacks(db)
   } catch (e) {
-    error.value = e instanceof Error ? e.message : String(e)
+    error.value = userText(e)
   } finally {
     loading.value = false
   }
@@ -249,7 +272,7 @@ function setDownload(packId: string, state: DownloadState | undefined): void {
 }
 
 /** 安装：走串行下载队列，但允许用户同时点多个包；每行独立进度。 */
-async function install(pack: AvailablePack) {
+async function install(pack: StorePack) {
   const db = app.db.value
   if (!db || downloads.value[pack.packId]) return
   setDownload(pack.packId, { status: 'queued', pct: 0 })
@@ -271,23 +294,44 @@ async function install(pack: AvailablePack) {
       },
     })
     if (result.reason === 'cellular-confirmation') {
-      notice.value = '当前不在 Wi-Fi，确认后可用流量下载'
+      showNotice('当前不在 Wi-Fi，确认后可用流量下载', 'warn')
     } else if (result.reason === 'insufficient-space') {
       const need = result.requiredBytes ? `${(result.requiredBytes / 1048576).toFixed(1)} MB` : '未知'
       const free = result.freeBytes ? `${(result.freeBytes / 1048576).toFixed(1)} MB` : '未知'
-      notice.value = `空间不足：需要 ${need}，可用 ${free}`
+      showNotice(`空间不足：需要 ${need}，可用 ${free}`, 'warn')
     } else {
       await load()
       await app.reloadCurrent()
       const active = app.currentPackId.value === pack.packId
-      notice.value = active
-        ? `已安装「${pack.name}」并设为当前词库`
-        : `已安装「${pack.name}」，点「使用」切换`
+      showNotice(
+        active ? `已安装「${pack.name}」并设为当前词库` : `已安装「${pack.name}」，点「使用」切换`,
+        'ok',
+      )
     }
   } catch (e) {
-    notice.value = e instanceof Error ? e.message : String(e)
+    showNotice(userText(e), 'error')
   } finally {
     setDownload(pack.packId, undefined)
+  }
+}
+
+/** 模块包安装：真题 / 读课文 / 口语各自走 install*PackFromUrl。 */
+async function installModule(pack: StorePack): Promise<void> {
+  const db = app.db.value
+  if (!db || !pack.module || moduleBusy.value) return
+  const updating = pack.state !== 'available'
+  moduleBusy.value = pack.packId
+  notice.value = ''
+  try {
+    if (pack.module === 'quiz') await installQuizPackFromUrl(db, { baseUrl: pack.baseUrl })
+    else if (pack.module === 'reading') await installReadingPackFromUrl(db, { baseUrl: pack.baseUrl })
+    else await installSpeakingPackFromUrl(db, { baseUrl: pack.baseUrl })
+    await load()
+    showNotice(updating ? `已更新「${pack.name}」` : `已安装「${pack.name}」，可点「打开」进入`, 'ok')
+  } catch (e) {
+    showNotice(userText(e), 'error')
+  } finally {
+    moduleBusy.value = ''
   }
 }
 
@@ -299,8 +343,24 @@ function back(): void {
   backNav.back({ name: 'words' })
 }
 
+const MODULE_ROUTES: Record<StoreModuleKind, string> = {
+  quiz: 'exam',
+  reading: 'reading',
+  speaking: 'speaking',
+}
+
+function openModule(p: StorePack): void {
+  if (!p.module) return
+  void router.push({ name: MODULE_ROUTES[p.module] })
+}
+
+function openRow(p: StorePack): void {
+  if (p.module) openModule(p)
+  else openPack(p)
+}
+
 /** D-109：安装 ≠ 使用。已安装但不是当前包时，由用户点「使用」显式切换。 */
-async function usePack(p: AvailablePack): Promise<void> {
+async function usePack(p: StorePack): Promise<void> {
   const db = app.db.value
   if (!db || busyId.value) return
   busyId.value = p.packId
@@ -310,17 +370,17 @@ async function usePack(p: AvailablePack): Promise<void> {
     app.applyCurrent(view)
     await router.replace({ name: 'home' })
   } catch (e) {
-    notice.value = e instanceof Error ? e.message : String(e)
+    showNotice(userText(e), 'error')
   } finally {
     busyId.value = ''
   }
 }
 
-function openPack(p: AvailablePack): void {
+function openPack(p: StorePack): void {
   router.push({ name: 'pack', params: { packId: p.packId } })
 }
 
-function openParts(p: AvailablePack): void {
+function openParts(p: StorePack): void {
   router.push({ name: 'parts', params: { packId: p.packId } })
 }
 
@@ -343,7 +403,7 @@ onMounted(load)
       </div>
     </div>
 
-    <div class="content content--float content--split">
+    <div class="content content--float content--split content--col-b content--detail content--packs">
       <div class="col-a" data-reveal style="--i: 0">
         <label class="search">
           <UIcon name="i-ph-magnifying-glass" />
@@ -377,18 +437,40 @@ onMounted(load)
             type="button"
             class="chip chip--outline"
             :class="{ 'is-on': sort === s[0] }"
+            :aria-pressed="sort === s[0]"
             @click="sort = s[0]"
           >
             {{ s[1] }}
           </button>
         </div>
 
-        <div v-if="notice" class="banner">
-          <UIcon name="i-ph-info" />
+        <div
+          v-if="notice"
+          class="banner"
+          :class="
+            noticeTone === 'error'
+              ? 'banner--error'
+              : noticeTone === 'ok'
+                ? 'banner--ok'
+                : noticeTone === 'warn'
+                  ? 'banner--warn'
+                  : ''
+          "
+          :role="noticeTone === 'error' ? 'alert' : 'status'"
+        >
+          <UIcon
+            :name="
+              noticeTone === 'error'
+                ? 'i-ph-warning-circle-fill'
+                : noticeTone === 'ok'
+                  ? 'i-ph-check-circle-fill'
+                  : 'i-ph-info'
+            "
+          />
           <span>{{ notice }}</span>
         </div>
 
-        <p v-if="showFirstUseHint" class="banner banner--ok">
+        <p v-if="showFirstUseHint" class="banner banner--ok" role="status">
           <UIcon name="i-ph-sparkle-fill" />
           <span>
             第一次使用？推荐先装「必背核心词 · 多 Part」（82 词）或「KET 官方词库」（1711 词）。
@@ -400,14 +482,14 @@ onMounted(load)
           <p class="meta">正在读取词库…</p>
         </div>
 
-        <div v-else-if="error" class="empty">
+        <div v-else-if="error" class="empty" role="alert">
           <p class="empty__title">商店没能加载</p>
           <p class="meta">{{ error }}</p>
           <button class="btn btn--primary" type="button" @click="load">重试</button>
         </div>
 
         <div v-else-if="!filtered.length" class="empty">
-          <img class="empty__art" src="/assets/generated/emptyshelf-96@2x.webp" alt="" />
+          <img class="empty__art" src="/assets/generated/emptyshelf-96@2x.webp" alt="" width="96" height="96" loading="lazy" decoding="async" />
           <p class="empty__title">{{ hasFilters ? '没有匹配的词库' : '这里还没有词库' }}</p>
           <p class="meta">
             {{ hasFilters ? '换个关键词或下载状态试试。' : '词库目录暂时读不到，稍后重试。' }}
@@ -443,11 +525,11 @@ onMounted(load)
                 <!-- D-156：单行式紧凑布局。原为「头部 + footer」两行（实测 190px/张，
                      20 张共 7.8 屏），翻不动。现合并为一行：封面 44 + 名称/描述 + 状态 + 一个操作按钮，
                      详情改为整卡点击。既省高度又不丢功能。 -->
-                <img class="ill ill--cover pack-card__cover" src="/assets/generated/pack-64@2x.webp" alt="" />
-                <button class="pack-card__main" type="button" @click="openPack(p)">
+                <img class="ill ill--cover pack-card__cover" src="/assets/generated/pack-64@2x.webp" alt="" width="44" height="44" loading="lazy" decoding="async" />
+                <button class="pack-card__main" type="button" @click="openRow(p)">
                   <span class="pack__name">{{ p.name }}</span>
                   <span class="pack__desc">
-                    {{ p.count }} 词<template v-if="p.partCount"> · {{ p.partCount }} Part</template>
+                    {{ p.desc }}
                     <template v-if="p.packId === currentId && currentProgress !== null">
                       · 整体 {{ currentProgress }}%
                     </template>
@@ -464,7 +546,36 @@ onMounted(load)
                   </span>
                 </span>
                 <span class="pack-card__actions">
-                  <template v-if="downloads[p.packId]">
+                  <template v-if="p.module">
+                    <span v-if="moduleBusy === p.packId" class="chip chip--amber">安装中</span>
+                    <button
+                      v-else-if="p.state === 'available'"
+                      class="btn btn--list btn--sm"
+                      type="button"
+                      :disabled="Boolean(moduleBusy)"
+                      @click="installModule(p)"
+                    >
+                      安装
+                    </button>
+                    <button
+                      v-else-if="p.state === 'needsUpdate'"
+                      class="btn btn--list btn--sm"
+                      type="button"
+                      :disabled="Boolean(moduleBusy)"
+                      @click="installModule(p)"
+                    >
+                      更新
+                    </button>
+                    <button
+                      v-else
+                      class="btn btn--secondary btn--sm"
+                      type="button"
+                      @click="openModule(p)"
+                    >
+                      打开
+                    </button>
+                  </template>
+                  <template v-else-if="downloads[p.packId]">
                     <span class="chip chip--amber">
                       {{ downloads[p.packId].status === 'queued' ? '排队中' : `${downloads[p.packId].pct}%` }}
                     </span>
@@ -521,7 +632,7 @@ onMounted(load)
             <span class="grow">
               <span class="pack__name">{{ currentRow.name }}</span>
               <span class="pack__desc">
-                {{ descLine(currentRow) }} · v{{ currentRow.version }}
+                {{ currentRow.desc }} · v{{ currentRow.version }}
               </span>
             </span>
           </div>

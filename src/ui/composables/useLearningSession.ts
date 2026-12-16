@@ -8,13 +8,24 @@
  */
 import { computed, readonly, ref, shallowRef } from 'vue'
 import type { LearningGate, ResolvedGateConfig } from '@/core/gates'
-import { buildNewSessionPlan, buildReviewSessionPlan, buildDrillSessionPlan } from '@/services/learning/queue'
+import {
+  buildNewSessionPlan,
+  buildReviewSessionPlan,
+  buildDrillSessionPlan,
+  buildBrowseSessionPlan,
+  buildResumeSessionPlan,
+  remainingNewQuota,
+} from '@/services/learning/queue'
 import type { SessionPlan, SessionQueueItem } from '@/services/learning/queue'
+import { adjustNewSessionQuota } from '@/services/learning/quota'
 import { submitFirstAnswer } from '@/services/learning/answer'
+import { recordDrillAnswer } from '@/services/learning/drill'
 import { skipWord } from '@/services/learning/skip'
 import { completeSession } from '@/services/learning/session'
-import { saveDrillSession, clearDrillSession } from '@/services/learning/resume'
+import { saveDrillSession, clearDrillSession, evaluateResume } from '@/services/learning/resume'
+import { getLearningSettings } from '@/services/settings'
 import { summarizeSession, type AttemptFact, type SessionSummary } from '@/core/result'
+import { userText } from './errorText'
 
 export type SessionKind = 'new' | 'review' | 'drill' | 'browse'
 
@@ -29,6 +40,8 @@ export interface OpenSessionOptions {
   partId?: string
   /** drill 专用：指定词 */
   eids?: string[]
+  /** 从 48h 续练记录继续（仅 continueLast 传入） */
+  resume?: boolean
 }
 
 /**
@@ -160,6 +173,7 @@ export function useLearningSession(): LearningSession {
 
 /** 丢弃当前会话（结果页领奖后、或明确重新开始时） */
 export function resetLearningSession(): void {
+  activeSession?.dispose()
   activeSession = undefined
 }
 
@@ -172,9 +186,76 @@ function createLearningSession() {
   const answered = new Set<string>()
   const loading = ref(true)
   const error = ref('')
-  const startedAt = ref(0)
   const finished = ref(false)
   const summary = ref<SessionSummary>()
+  /** 仅 new 会话：当前目标与今日剩余额度（供任务内 +/- 调整展示） */
+  const wordPerDay = ref<number>()
+  const remainingQuota = ref<number>()
+
+  // 活跃用时（spec 01 §8.1 / §9）：恢复会话累计，页面不可见时不计时。
+  let activeMs = 0
+  let activeSince: number | null = null
+  let timerAttached = false
+
+  function isHidden(): boolean {
+    return typeof document !== 'undefined' && document.visibilityState === 'hidden'
+  }
+
+  function onVisibilityChange(): void {
+    if (!plan.value || finished.value) return
+    if (isHidden()) {
+      if (activeSince !== null) {
+        activeMs += Math.max(0, Date.now() - activeSince)
+        activeSince = null
+      }
+    } else if (activeSince === null) {
+      activeSince = Date.now()
+    }
+  }
+
+  function startTimer(initialMs = 0): void {
+    stopTimer()
+    activeMs = Math.max(0, Math.round(initialMs))
+    activeSince = isHidden() ? null : Date.now()
+    if (typeof document !== 'undefined' && !timerAttached) {
+      document.addEventListener('visibilitychange', onVisibilityChange)
+      timerAttached = true
+    }
+  }
+
+  function stopTimer(): void {
+    if (activeSince !== null) {
+      activeMs += Math.max(0, Date.now() - activeSince)
+      activeSince = null
+    }
+    if (timerAttached && typeof document !== 'undefined') {
+      document.removeEventListener('visibilitychange', onVisibilityChange)
+      timerAttached = false
+    }
+  }
+
+  function readActiveMs(): number {
+    if (activeSince === null) return Math.max(0, Math.round(activeMs))
+    return Math.max(0, Math.round(activeMs + Math.max(0, Date.now() - activeSince)))
+  }
+
+  /** 保存剩余词与累计活跃用时；会话结束或剩余为空时清掉续练点（spec 15 §4）。 */
+  async function persistResume(db: IDBDatabase): Promise<void> {
+    if (!plan.value || plan.value.kind === 'browse' || finished.value) return
+    const handled = new Set(attempts.value.map((attempt) => attempt.eid))
+    const remaining = items.value.filter((item) => !handled.has(item.word.eid))
+    if (!remaining.length) {
+      await clearDrillSession(db).catch(() => undefined)
+      return
+    }
+    await saveDrillSession(db, {
+      packId: plan.value.pack.packId,
+      ...(plan.value.partId ? { partId: plan.value.partId } : {}),
+      kind: plan.value.kind,
+      items: remaining.map((item) => ({ eid: item.word.eid })),
+      activeMs: readActiveMs(),
+    }).catch(() => undefined)
+  }
 
   const total = computed(() => items.value.length)
   /** 已完成（已作答、未跳过）：横屏 learn-rail 的「已完成」 */
@@ -190,11 +271,19 @@ function createLearningSession() {
     return plan.value.kind === 'review' ? '复习' : plan.value.kind === 'drill' ? '专项' : '新词'
   })
 
+  async function buildPlanFor(db: IDBDatabase, opts: OpenSessionOptions): Promise<SessionPlan> {
+    if (opts.kind === 'review') return buildReviewSessionPlan(db, opts.packId)
+    if (opts.kind === 'drill') return buildDrillSessionPlan(db, opts.packId, opts.eids)
+    if (opts.kind === 'browse') return buildBrowseSessionPlan(db, opts.packId)
+    return buildNewSessionPlan(db, opts.packId, { partId: opts.partId })
+  }
+
   async function open(db: IDBDatabase, opts: OpenSessionOptions): Promise<void> {
     // 跨页复用：四关共用同一会话；若是同一会话且尚未结束，直接沿用队列与已答记录
     const current = plan.value
     const sameDrillEids =
       opts.kind !== 'drill' ||
+      Boolean(opts.resume) ||
       (opts.eids ?? []).join(',') === current?.items.map((item) => item.word.eid).join(',')
     if (
       current &&
@@ -214,31 +303,45 @@ function createLearningSession() {
     attempts.value = []
     answered.clear()
     index.value = 0
+    stopTimer()
     try {
-      const built =
-        opts.kind === 'review'
-          ? await buildReviewSessionPlan(db, opts.packId)
-          : opts.kind === 'drill'
-            ? await buildDrillSessionPlan(db, opts.packId, opts.eids)
-            : await buildNewSessionPlan(db, opts.packId, { partId: opts.partId })
+      let built: SessionPlan
+      let resumedActiveMs = 0
+      if (opts.resume) {
+        const evaluation = await evaluateResume(db)
+        const record = evaluation.status === 'ok' ? evaluation.session : undefined
+        if (
+          record &&
+          record.packId === opts.packId &&
+          record.kind === opts.kind &&
+          (record.partId ?? undefined) === opts.partId
+        ) {
+          built = await buildResumeSessionPlan(db, record)
+          resumedActiveMs = record.activeMs ?? 0
+        } else {
+          built = await buildPlanFor(db, opts)
+        }
+      } else {
+        built = await buildPlanFor(db, opts)
+      }
       plan.value = built
       items.value = built.items
-      startedAt.value = Date.now()
-
-      // 保存续练点（退出后能恢复）；契约 §4
-      // browse 不产生写入，也不该有续练点（ResumeKind 不含 browse）
-      if (built.items.length > 0 && built.kind !== 'browse') {
-        await saveDrillSession(db, {
-          packId: opts.packId,
-          ...(opts.partId ? { partId: opts.partId } : {}),
-          kind: built.kind,
-          items: built.items.map((i) => ({ eid: i.word.eid })),
-        }).catch(() => {
-          // 续练点保存失败不阻断学习
-        })
+      startTimer(resumedActiveMs)
+      if (built.kind === 'new') {
+        const settings = await getLearningSettings(db)
+        wordPerDay.value = settings.wordPerDay
+        const quota = built.remainingQuota ?? (await remainingNewQuota(db, opts.packId, settings.wordPerDay))
+        remainingQuota.value = quota
+        plan.value = { ...built, remainingQuota: quota }
+      } else {
+        wordPerDay.value = undefined
+        remainingQuota.value = undefined
       }
+
+      // 保存续练点（退出后能恢复）；browse 零写入，不保存续练点。
+      if (built.items.length > 0) await persistResume(db)
     } catch (e) {
-      error.value = e instanceof Error ? e.message : String(e)
+      error.value = userText(e)
     } finally {
       loading.value = false
     }
@@ -268,19 +371,32 @@ function createLearningSession() {
           mode: plan.value.kind === 'review' ? 'review' : 'new',
           ...(extra?.wordDayKey ? { wordDayKey: extra.wordDayKey } : {}),
         })
+      } else if (plan.value.kind === 'drill') {
+        await recordDrillAnswer(db, {
+          packId: plan.value.pack.packId,
+          eid: item.word.eid,
+          correct,
+          opId: newOpId(deviceId),
+          deviceId,
+        })
       }
       // 写入成功后才标记“已提交首答”：失败时允许用户重试，不会被误判为重复提交。
       answered.add(item.key)
+      if (plan.value.kind === 'new' && typeof remainingQuota.value === 'number') {
+        remainingQuota.value = Math.max(0, remainingQuota.value - 1)
+      }
     }
     // 重试时只更新“最后答案”，首答 firstCorrect 永远不变；结果页/薄弱词按首答算。
     const existing = attempts.value.find((a) => a.eid === item.word.eid)
     if (existing) existing.correct = correct
     else attempts.value = [...attempts.value, { eid: item.word.eid, correct, firstCorrect: correct }]
+    await persistResume(db)
   }
 
   async function skip(db: IDBDatabase, deviceId: string, stage: 'recognition' | 'spelling' = 'recognition'): Promise<void> {
     const item = current.value
     if (!item || !plan.value) return
+    if (plan.value.kind === 'browse') return
     await skipWord(db, {
       packId: plan.value.pack.packId,
       eid: item.word.eid,
@@ -289,7 +405,22 @@ function createLearningSession() {
       deviceId,
     })
     attempts.value = [...attempts.value, { eid: item.word.eid, skipped: true }]
+    await persistResume(db)
     // D-140：不再 next()；页面调用 advanceGate 统一推进，避免多跳一个词
+  }
+
+  /** 记录拼写错误次数（供结果页薄弱词综合判断，spec 01 §8.1）。 */
+  function recordSpellingError(eid: string): void {
+    const existing = attempts.value.find((attempt) => attempt.eid === eid)
+    if (existing) existing.spellingErrors = Number(existing.spellingErrors ?? 0) + 1
+    else attempts.value = [...attempts.value, { eid, spellingErrors: 1 }]
+  }
+
+  /** 记录“看一眼”提示次数（供结果页薄弱词综合判断）。 */
+  function recordHint(eid: string): void {
+    const existing = attempts.value.find((attempt) => attempt.eid === eid)
+    if (existing) existing.hints = Number(existing.hints ?? 0) + 1
+    else attempts.value = [...attempts.value, { eid, hints: 1 }]
   }
 
   function next(): boolean {
@@ -314,19 +445,103 @@ function createLearningSession() {
     currentGate: LearningGate,
   ): Promise<{ action: 'gate'; step: GateStep } | { action: 'next-word'; step: GateStep } | { action: 'done'; outcome?: SessionOutcome }> {
     const step = nextGateRoute(config, currentGate)
-    if (step) return { action: 'gate', step }
+    if (step) {
+      await persistResume(db)
+      return { action: 'gate', step }
+    }
 
     // 本词四关都走完 → 下一个词，回到第一关
-    if (next()) return { action: 'next-word', step: firstGateRoute(config) }
+    if (next()) {
+      await persistResume(db)
+      return { action: 'next-word', step: firstGateRoute(config) }
+    }
 
     const outcome = await finish(db, deviceId)
     return { action: 'done', outcome }
   }
 
+  /**
+   * 任务内增减额度（spec 01 §5.2 / spec 15 §5.2）：只对 new 会话可用。
+   * 改大按原序补词；改小只移除未练词，已学/已跳过不回收；当日目标不低于已学数。
+   * 返回新的 plan 后前端直接替换剩余队列；队列为空且有已答词时立即收尾进入结果页。
+   */
+  async function adjustQuota(
+    db: IDBDatabase,
+    deviceId: string,
+    nextWordPerDay: number,
+  ): Promise<{ wordPerDay: number; remainingQuota: number; note?: string; outcome?: SessionOutcome }> {
+    if (!plan.value || plan.value.kind !== 'new') {
+      throw new Error('only new sessions can adjust quota')
+    }
+    const currentPlan = plan.value
+    const packId = currentPlan.pack.packId
+    const prevSettings = await getLearningSettings(db)
+    const prevRemaining = await remainingNewQuota(db, packId, prevSettings.wordPerDay)
+    const learnedToday = Math.max(0, prevSettings.wordPerDay - prevRemaining)
+    const target = Math.max(Math.floor(nextWordPerDay), Math.max(1, learnedToday))
+    const handled = attempts.value.map((attempt) => attempt.eid)
+    const adjusted = await adjustNewSessionQuota(db, {
+      packId,
+      partId: currentPlan.partId,
+      wordPerDay: target,
+      handledEids: handled,
+    })
+
+    const handledSet = new Set(handled)
+    const planKeys = new Set(adjusted.plan.items.map((item) => item.key))
+    const originalItems = items.value
+    const origIndex = index.value
+    const currentKey = current.value?.key
+    const kept = originalItems.filter(
+      (item) => handledSet.has(item.word.eid) || planKeys.has(item.key),
+    )
+    const keptKeys = new Set(kept.map((item) => item.key))
+    const merged = [
+      ...kept,
+      ...adjusted.plan.items.filter((item) => !keptKeys.has(item.key)),
+    ]
+
+    let nextIndex = merged.findIndex((item) => item.key === currentKey)
+    if (nextIndex < 0) {
+      const before = originalItems
+        .slice(0, origIndex)
+        .filter((item) => keptKeys.has(item.key)).length
+      nextIndex = before
+    }
+
+    plan.value = { ...adjusted.plan, items: merged }
+    items.value = merged
+    index.value = Math.min(nextIndex, Math.max(0, merged.length - 1))
+    wordPerDay.value = adjusted.settings.wordPerDay
+    remainingQuota.value = adjusted.plan.remainingQuota ?? 0
+
+    const note =
+      adjusted.plan.items.length === 0 && (adjusted.plan.remainingQuota ?? 0) > 0
+        ? '本 Part 已学完'
+        : undefined
+
+    if (nextIndex >= merged.length && attempts.value.length > 0) {
+      const outcome = await finish(db, deviceId)
+      return {
+        wordPerDay: adjusted.settings.wordPerDay,
+        remainingQuota: remainingQuota.value ?? 0,
+        ...(note ? { note } : {}),
+        ...(outcome ? { outcome } : {}),
+      }
+    }
+    await persistResume(db)
+    return {
+      wordPerDay: adjusted.settings.wordPerDay,
+      remainingQuota: remainingQuota.value ?? 0,
+      ...(note ? { note } : {}),
+    }
+  }
+
   /** 收尾：写会话事件、清续练点，返回结果页所需的完整数据（契约 §5.1 / §11.3） */
   async function finish(db: IDBDatabase, deviceId: string): Promise<SessionOutcome | undefined> {
     if (!plan.value) return undefined
-    const durationMs = Date.now() - startedAt.value
+    const durationMs = readActiveMs()
+    stopTimer()
     const s = summarizeSession(attempts.value, durationMs)
     const outcome: SessionOutcome = {
       kind: plan.value.kind,
@@ -334,6 +549,12 @@ function createLearningSession() {
       ...(plan.value.partId ? { partId: plan.value.partId } : {}),
       summary: s,
       eids: items.value.map((i) => i.word.eid),
+    }
+    // browse 零写入：不写 session event、不清任何数据（spec 01 §7.3）。
+    if (plan.value.kind === 'browse') {
+      summary.value = s
+      finished.value = true
+      return outcome
     }
     try {
       const done = await completeSession(db, {
@@ -351,7 +572,7 @@ function createLearningSession() {
       return outcome
     } catch (e) {
       // 收尾失败不阻断：学习事实已逐词落库，结果页仍可展示（契约 §5.1 幂等）
-      error.value = e instanceof Error ? e.message : String(e)
+      error.value = userText(e)
       return outcome
     }
   }
@@ -370,11 +591,17 @@ function createLearningSession() {
     error,
     finished,
     summary,
+    wordPerDay,
+    remainingQuota,
     open,
     answer,
     skip,
+    adjustQuota,
+    recordSpellingError,
+    recordHint,
     next,
     finish,
     advance,
+    dispose: stopTimer,
   }
 }

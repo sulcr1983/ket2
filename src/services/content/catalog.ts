@@ -5,6 +5,7 @@ import {
   type PartProgressMeta,
 } from '@/core/part'
 import { cardKeyFor, type SessionCard } from '@/core/session'
+import { hasWordModule } from '@/core/pack'
 import { getAll, get } from '@/platform/idb'
 import { getLearningSettings, updateLearningSettings } from '@/services/settings'
 import { getPackMeta, packMetaOf, type PackMeta, type PackRecord, type PartMeta } from './read'
@@ -48,12 +49,15 @@ export function summarizePack(pack: PackRecord): PackSummary {
 export async function listPacks(db: IDBDatabase): Promise<PackSummary[]> {
   const packs = await getAll<PackRecord>(db, 'packs')
   return packs
+    .filter(hasWordModule)
     .map(summarizePack)
     .sort((a, b) => a.installedAt - b.installedAt || a.name.localeCompare(b.name))
 }
 
+/** 词包原始记录（含 needsUpdate）。真题包走 `services/content/quiz.ts`，不在这里返回。 */
 export async function getPack(db: IDBDatabase, packId: string): Promise<PackRecord | undefined> {
-  return get<PackRecord>(db, 'packs', packId)
+  const pack = await get<PackRecord>(db, 'packs', packId)
+  return pack && hasWordModule(pack) ? pack : undefined
 }
 
 export async function getPartProgressMeta(

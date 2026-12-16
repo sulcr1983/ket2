@@ -10,8 +10,10 @@ export interface FetchProgress {
 export async function fetchBytes(
   url: string,
   onProgress?: (p: FetchProgress) => void,
+  signal?: AbortSignal,
 ): Promise<Uint8Array> {
-  const response = await fetch(url)
+  if (signal?.aborted) throw new DOMException('Aborted', 'AbortError')
+  const response = await fetch(url, signal ? { signal } : undefined)
   if (!response.ok) throw new Error(`fetch failed ${response.status}: ${url}`)
 
   if (!onProgress || !response.body) {

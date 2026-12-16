@@ -1,4 +1,4 @@
-import type { PackPart, PoolEntry, WordPack } from '@/core/pack'
+import { hasWordModule, type PackPart, type PoolEntry, type WordPack } from '@/core/pack'
 import { get } from '@/platform/idb'
 
 export interface PackRecord extends WordPack {
@@ -26,12 +26,13 @@ export interface PackMeta {
   unassignedWordCount: number
 }
 
+/** 已安装的词包。真题包与词包共用 `packs` 店（D-175），这里只认词包。 */
 export async function getInstalledPack(
   db: IDBDatabase,
   packId: string,
 ): Promise<PackRecord | undefined> {
   const pack = await get<PackRecord>(db, 'packs', packId)
-  return pack?.status === 'installed' ? pack : undefined
+  return pack?.status === 'installed' && hasWordModule(pack) ? pack : undefined
 }
 
 export async function getEntry(db: IDBDatabase, eid: string): Promise<PoolEntry | undefined> {

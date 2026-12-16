@@ -1,20 +1,25 @@
 <script setup lang="ts">
 /**
- * Part 列表（原型 jade-v3.html `data-screen="parts"` / spec 12 §4.5 / spec 14 §3.12）
+ * Part 列表（D-205 重设计）
  *
- * 结构**直接采用原型**（lightbar / content--center / card--tint card--row / parts-grid /
- * card--row card--current / part__theme / part__right / part__pct），
- * 样式全部来自 `src/ui/components.css`，本页不写 scoped（spec 14 §8.2 第 9 条）。
+ * 三端各自成立，不再是「同一份单列布局换宽度」：
+ * - 手机：主区（规则 / 整体进度 / Part 卡片）叠侧栏（接下来学 + 今日额度），单列；
+ * - 平板竖屏：主区 + 侧栏两栏；
+ * - 平板横屏：主区 + 侧栏（接下来学）+ 右侧常驻「今日额度」辅助栏（`.detail-inline` 与它互斥）。
  *
- * 文档冲突处理：原型 Part 卡写着「41 词」，但 PRODUCT §2.3、spec 12 §4.5、spec 14 §3.12
- * 三处都明确「不显示总词数 / 预计时间」。按 D-080 冲突优先级（PRODUCT/docs 高于原型），
- * 这里**不显示词数**，只显示主题。
+ * 进度口径（D-202）：已首答过的新词数 ÷ Part 词数，与「掌握 / 复习过」无关；
+ * 没到 100% 时在卡片与侧栏里说清原因（今日额度用完 / 还有词没学）。
  */
 import { computed, ref, watch } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { useApp } from '@/ui/composables/useApp'
 import { partTheme } from '@/ui/composables/partTheme'
 import { getPackDetail, type PackDetailView } from '@/services/content/catalog'
+import { getEntry } from '@/services/content/read'
+import { remainingNewQuota } from '@/services/learning/queue'
+import { getLearningSettings } from '@/services/settings'
+import { partGapReason, partWords, type PartProgress } from '@/core/part'
+import { userText } from '@/ui/composables/errorText'
 
 const route = useRoute()
 const router = useRouter()
@@ -24,6 +29,10 @@ const packId = computed(() => String(route.params.packId ?? ''))
 const loading = ref(true)
 const error = ref('')
 const detail = ref<PackDetailView>()
+const remaining = ref<number | null>(null)
+const wordPerDay = ref<number | null>(null)
+/** 当前 Part 的前几个词（真实词条），帮用户判断这一段学什么。 */
+const preview = ref<Array<{ eid: string; w: string; zh: string }>>([])
 
 const packName = computed(() => detail.value?.pack.name ?? '')
 
@@ -37,6 +46,49 @@ const currentPartId = computed(() => {
   )
 })
 
+const focusPart = computed(() => {
+  const parts = detail.value?.parts ?? []
+  return parts.find((p) => p.partId === currentPartId.value) ?? parts[0]
+})
+const focusPct = computed(() => (focusPart.value ? Math.round(focusPart.value.ratio * 100) : 0))
+const focusGapText = computed(() => {
+  const part = focusPart.value
+  if (!part) return ''
+  const reason = partGapReason(part, remaining.value)
+  if (reason === 'done') return '这个 Part 的词都首答过了，可以重学一遍。'
+  if (reason === 'quota') return `今日新词额度已用完，还剩 ${part.unseen} 个新词。`
+  return `还剩 ${part.unseen} 个新词没学。`
+})
+
+const overallPct = computed(() => Math.round((detail.value?.overall.ratio ?? 0) * 100))
+const quotaText = computed(() => {
+  if (remaining.value === null) return '今日额度稍后可见'
+  if (remaining.value <= 0) return '今日新词额度已用完'
+  return `今日还剩 ${remaining.value} 个新词`
+})
+
+function partStatus(part: PartProgress): string {
+  if (part.done) return '已完成 · 可重学'
+  return part.seen > 0 ? '进行中' : '未开始'
+}
+
+async function loadPreview(): Promise<void> {
+  const db = app.db.value
+  const pack = detail.value?.pack
+  const part = focusPart.value
+  if (!db || !pack || !part) {
+    preview.value = []
+    return
+  }
+  const words = partWords(pack, part.partId).slice(0, 8)
+  const entries = await Promise.all(words.map((word) => getEntry(db, word.eid)))
+  preview.value = entries
+    .map((entry, index) =>
+      entry ? { eid: words[index]!.eid, w: entry.w ?? '', zh: entry.zh ?? '' } : null,
+    )
+    .filter((item): item is { eid: string; w: string; zh: string } => Boolean(item && item.w))
+}
+
 async function load() {
   loading.value = true
   error.value = ''
@@ -45,9 +97,16 @@ async function load() {
     const db = app.db.value
     if (!db) return
     detail.value = await getPackDetail(db, packId.value)
-    if (!detail.value) error.value = '这个内容包不在本机。'
+    if (!detail.value) {
+      error.value = '这个内容包不在本机。'
+      return
+    }
+    const settings = await getLearningSettings(db)
+    wordPerDay.value = settings.wordPerDay
+    remaining.value = await remainingNewQuota(db, packId.value, settings.wordPerDay)
+    await loadPreview()
   } catch (e) {
-    error.value = e instanceof Error ? e.message : String(e)
+    error.value = userText(e)
   } finally {
     loading.value = false
   }
@@ -88,50 +147,125 @@ watch(packId, () => void load(), { immediate: true })
       </div>
     </div>
 
-    <div class="content content--center">
+    <div class="content content--split content--col-b-plain content--col-b content--detail">
       <div v-if="loading" class="stack" role="status" aria-live="polite" aria-busy="true">
         <div v-for="i in 3" :key="i" class="skeleton" />
         <p class="meta">正在准备 Part…</p>
       </div>
 
-      <div v-else-if="error" class="empty">
+      <div v-else-if="error" class="empty" role="alert">
         <p class="empty__title">Part 列表没能加载</p>
         <p class="meta">{{ error }}</p>
         <button class="btn btn--primary" type="button" @click="load">重试</button>
       </div>
 
       <template v-else-if="detail">
-        <section class="card card--tint card--row">
-          <img class="ill ill--mini" src="/assets/generated/calendar@2x.webp" alt="" />
-          <span class="grow">
-            <span class="entry__name">不锁后续 Part</span>
-            <span class="entry__sub">可以先学任意一个；已完成的 Part 也能重学。</span>
-          </span>
-        </section>
-
-        <div class="parts-grid">
-          <button
-            v-for="p in detail.parts"
-            :key="p.partId"
-            class="card card--row"
-            :class="{ 'card--current': p.partId === currentPartId }"
-            type="button"
-            @click="openPart(p.partId)"
-          >
+        <div class="col-a">
+          <section class="card card--tint card--row">
+            <img class="ill ill--mini" src="/assets/generated/calendar@2x.webp" alt="" width="52" height="52" loading="lazy" decoding="async" />
             <span class="grow">
-              <b>{{ p.name }}</b>
+              <span class="entry__name">不锁后续 Part</span>
+              <span class="entry__sub">可以先学任意一个；已完成的 Part 也能重学。</span>
+              <span class="entry__sub">
+                进度 = 这个 Part 里已经首答过的新词数 ÷ 全部词数；答对答错都算，复习不重复计。
+              </span>
+            </span>
+          </section>
+
+          <section class="card">
+            <div class="row row--between">
+              <span class="card__title">整体进度</span>
+              <span class="part__pct">{{ overallPct }}%</span>
+            </div>
+            <div class="progress">
+              <div class="progress__fill" :style="{ '--p': overallPct + '%' }" />
+            </div>
+            <p class="meta">已学 {{ detail.overall.seen }}/{{ detail.overall.total }} 词</p>
+          </section>
+
+          <div class="parts-grid">
+            <button
+              v-for="p in detail.parts"
+              :key="p.partId"
+              class="card"
+              :class="{ 'card--current': p.partId === currentPartId }"
+              type="button"
+              @click="openPart(p.partId)"
+            >
+              <span class="row row--between">
+                <b>{{ p.name }}</b>
+                <span class="chip" :class="{ 'chip--mint': p.done || p.seen > 0 }">
+                  {{ partStatus(p) }}
+                </span>
+              </span>
               <span class="part__theme">{{ partTheme(p.theme) }}</span>
-            </span>
-            <span class="stack stack--sm part__right">
-              <span v-if="p.done" class="chip chip--mint">已完成 · 可重学</span>
-              <span v-else-if="p.seen > 0" class="chip chip--mint">进行中</span>
-              <span v-else class="chip">未开始</span>
-              <span class="part__pct">{{ Math.round(p.ratio * 100) }}%</span>
-            </span>
-          </button>
+              <div class="progress">
+                <div class="progress__fill" :style="{ '--p': Math.round(p.ratio * 100) + '%' }" />
+              </div>
+              <span class="row row--between">
+                <span class="meta">
+                  已学 {{ p.seen }}/{{ p.total }}<template v-if="p.unseen > 0"> · 还差 {{ p.unseen }} 个</template>
+                </span>
+                <span class="part__pct">{{ Math.round(p.ratio * 100) }}%</span>
+              </span>
+            </button>
+          </div>
         </div>
 
-        <p class="meta center">共 {{ detail.parts.length }} 个 Part</p>
+        <!-- 侧栏：手机叠在主区下方，竖屏 / 横屏成为右列（不是把单列拉宽） -->
+        <div class="col-b">
+          <section v-if="focusPart" class="card card--tint">
+            <p class="section-title">接下来学</p>
+            <p class="card__title">{{ focusPart.name }}</p>
+            <p class="meta">
+              {{ partTheme(focusPart.theme) }} · 已学 {{ focusPart.seen }}/{{ focusPart.total }}
+            </p>
+            <div class="progress">
+              <div class="progress__fill" :style="{ '--p': focusPct + '%' }" />
+            </div>
+            <p class="meta">{{ focusGapText }}</p>
+            <div v-if="preview.length" class="row row--wrap">
+              <span v-for="word in preview" :key="word.eid" class="chip chip--outline">
+                {{ word.w }}
+              </span>
+            </div>
+            <button class="btn btn--primary btn--block" type="button" @click="openPart(focusPart.partId)">
+              {{ focusPart.done ? '重学这个 Part' : '学这个 Part' }}
+            </button>
+          </section>
+
+          <!-- 横屏右侧辅助栏的内容：竖屏 / 手机辅助栏隐藏时在列内显示（D-186），两侧互斥 -->
+          <div class="detail-inline">
+            <section class="card">
+              <p class="section-title">今日额度</p>
+              <p class="card__title">{{ quotaText }}</p>
+              <p class="meta">每日额度 {{ wordPerDay ?? '—' }} 个新词。</p>
+              <button
+                class="btn btn--secondary btn--block"
+                type="button"
+                @click="router.push({ name: 'wordSettings' })"
+              >
+                去背词设置
+              </button>
+            </section>
+          </div>
+        </div>
+
+        <!-- 横屏专用：第三分区（今日额度常驻，不弹 Sheet） -->
+        <aside class="col-b--detail" aria-label="今日额度">
+          <section class="card">
+            <p class="section-title">今日额度</p>
+            <p class="card__title">{{ quotaText }}</p>
+            <p class="meta">每日额度 {{ wordPerDay ?? '—' }} 个新词。</p>
+            <button
+              class="btn btn--secondary btn--block"
+              type="button"
+              @click="router.push({ name: 'wordSettings' })"
+            >
+              去背词设置
+            </button>
+          </section>
+        </aside>
       </template>
     </div>
   </section>

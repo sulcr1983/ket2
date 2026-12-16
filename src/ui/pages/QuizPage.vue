@@ -24,6 +24,7 @@ import {
   variantForItem,
   withVariantOverride,
   applyListeningFallback,
+  wordAudioPolicy,
   RECOGNITION_VARIANTS,
   type RecognitionVariant,
 } from '@/core/recognition'
@@ -32,6 +33,7 @@ import { getWordMedia, type WordMedia } from '@/services/content/media'
 import type { PoolEntry } from '@/core/pack'
 import { getGateConfig, getLearningSettings } from '@/services/settings'
 import { useWordAudioPlayer, type PlayAudioOptions } from '@/ui/composables/useWordAudioPlayer'
+import { userText } from '@/ui/composables/errorText'
 import type { ResolvedGateConfig } from '@/core/gates'
 
 const route = useRoute()
@@ -99,7 +101,16 @@ const variant = computed<RecognitionVariant>(() => {
   return fallback.variant
 })
 
-const audioAvailable = computed(() => Boolean(entry.value?.slug))
+const audioAvailable = computed(() => {
+  if (!entry.value?.slug) return false
+  if (audioState.value === 'failed') return false
+  if (media.value) return Boolean(media.value.wordAudio)
+  return true
+})
+
+/** D-203：中文→英文作答前不给任何单词音频（听了等于抄答案）；答对后播一次做强化。 */
+const audioPolicy = computed(() => wordAudioPolicy(variant.value, pickedCorrect.value))
+const audioAllowed = computed(() => audioPolicy.value !== 'hidden')
 
 /** 正确答案文本 */
 const answerText = computed(() => {
@@ -153,11 +164,13 @@ async function load() {
   const kind = (route.query.kind as 'new' | 'review' | 'drill') || 'new'
   // drill 可带指定词表（结果页「重新练习本次全部单词」「专项复习薄弱词」）
   const eids = kind === 'drill' ? eidsFromQuery(route.query.eids) : undefined
+  const resume = route.query.resume === '1' || route.query.resume === 'true'
   await session.open(db, {
     packId: packId.value,
     kind,
     ...(route.query.part ? { partId: String(route.query.part) } : {}),
     ...(eids ? { eids } : {}),
+    ...(resume ? { resume: true } : {}),
   })
   gates.value = await getGateConfig(db, packId.value, modulesFromSkip(route.query.skip))
   await refreshMedia()
@@ -173,7 +186,8 @@ async function load() {
     }
   }
   // D-133：识别关承担单词音；所有变体进入时按 autoSpeak 自动播一次
-  if (autoSpeak.value && entry.value?.slug) void playAudio({ auto: true })
+  // D-203：中文→英文作答前不自动播（等于报答案）。
+  if (autoSpeak.value && audioAllowed.value && entry.value?.slug) void playAudio({ auto: true })
 }
 
 const gates = ref<ResolvedGateConfig>()
@@ -196,6 +210,8 @@ async function advanceGate() {
       ...(route.query.kind ? { kind: String(route.query.kind) } : {}),
       ...(route.query.part ? { part: String(route.query.part) } : {}),
       ...(route.query.skip ? { skip: String(route.query.skip) } : {}),
+      ...(route.query.eids ? { eids: String(route.query.eids) } : {}),
+      ...(route.query.resume ? { resume: String(route.query.resume) } : {}),
     },
   })
 }
@@ -204,6 +220,8 @@ function resetPerWord() {
   wrongPicks.value = []
   pickedCorrect.value = false
   feedback.value = ''
+  // 换词 / 切题型：停掉正在播的音频，并取消等待手势的自动补播（否则切到中文→英文会泄露答案）。
+  audio.stop()
   audioState.value = 'idle'
   audioHint.value = ''
   answerError.value = ''
@@ -216,7 +234,7 @@ watch(
     resetPerWord()
     void refreshMedia()
     // 换词后的自动发音同样允许在首个手势后补播
-    if (autoSpeak.value) void playAudio({ auto: true })
+    if (autoSpeak.value && audioAllowed.value) void playAudio({ auto: true })
   },
 )
 
@@ -230,8 +248,7 @@ async function commitAnswer(correct: boolean, opt: string): Promise<boolean> {
     pendingPick.value = null
     return true
   } catch (e) {
-    answerError.value =
-      e instanceof Error ? `保存失败：${e.message}` : '保存失败，请检查存储后重试。'
+    answerError.value = `保存失败：${userText(e, '请检查存储后重试。')}`
     pendingPick.value = { opt, correct }
     return false
   }
@@ -240,6 +257,8 @@ async function commitAnswer(correct: boolean, opt: string): Promise<boolean> {
 function applyCorrect(): void {
   pickedCorrect.value = true
   feedback.value = 'ok'
+  // D-203：中文→英文答对后播一次发音做强化；缺资源时静默，不打扰。
+  if (audioPolicy.value === 'reinforce' && entry.value?.slug) playAudio({}, true)
   window.setTimeout(() => {
     if (pickedCorrect.value) goNext()
   }, 1400)
@@ -309,15 +328,16 @@ function cycleVariant() {
   const nextVariant = RECOGNITION_VARIANTS[(idx + 1) % RECOGNITION_VARIANTS.length]
   overrides.value = withVariantOverride(overrides.value, it.key, nextVariant)
   resetPerWord()
-  if (autoSpeak.value) void playAudio({ auto: true })
+  if (autoSpeak.value && audioAllowed.value) void playAudio({ auto: true })
 }
 
-function playAudio(options: PlayAudioOptions = {}): void {
+/** `silent`：答对后的强化发音，缺资源 / 被拦截时都不弹提示。 */
+function playAudio(options: PlayAudioOptions = {}, silent = false): void {
   const e = entry.value
   if (!e) return
   void audio.play(e.eid, {
-    missingHint: '这个词暂时没有发音，先按拼写选。',
-    blockedHint: '浏览器阻止了发音，点“听发音”再试一次。',
+    missingHint: silent ? '' : '这个词暂时没有发音，先按拼写选。',
+    blockedHint: silent ? '' : '浏览器阻止了发音，点“听发音”再试一次。',
     ...options,
   })
 }
@@ -348,7 +368,7 @@ onMounted(load)
     :can-skip="false"
     @exit="exit"
   >
-    <div class="empty">
+    <div class="empty" role="alert">
       <p class="empty__title">这一轮没能加载</p>
       <p class="meta">{{ session.error.value }}</p>
       <button class="btn btn--primary" type="button" @click="exit">返回</button>
@@ -364,7 +384,7 @@ onMounted(load)
     @exit="exit"
   >
     <div class="empty">
-      <img class="empty__art" src="/assets/generated/emptyshelf-96@2x.webp" alt="" />
+      <img class="empty__art" src="/assets/generated/emptyshelf-96@2x.webp" alt="" width="96" height="96" loading="lazy" decoding="async" />
       <p class="empty__title">{{ emptyCopy.title }}</p>
       <p class="meta">{{ emptyCopy.hint }}</p>
       <button class="btn btn--primary" type="button" @click="emptyAction">
@@ -384,8 +404,8 @@ onMounted(load)
       :can-skip="false"
       :primary-label="session.isLast.value && pickedCorrect ? '完成本轮' : ''"
       :primary-busy="submitting"
-      right-icon="i-ph-speaker-high"
-      right-label="重播单词发音"
+      :right-icon="audioAllowed ? 'i-ph-speaker-high' : ''"
+      :right-label="audioAllowed ? '重播单词发音' : ''"
       @exit="exit"
       @primary="goNext"
       @right="playAudio({})"
@@ -399,7 +419,7 @@ onMounted(load)
               切换题型
             </button>
             <button
-              v-if="variant !== 'listening'"
+              v-if="variant !== 'listening' && audioAllowed"
               class="audio"
               type="button"
               aria-label="听单词发音"
@@ -420,6 +440,7 @@ onMounted(load)
 
         <div v-else-if="variant === 'zh2en'" class="stem">
           <p class="stem__zh">{{ entry?.zh }}</p>
+          <p v-if="!pickedCorrect" class="stem__ph">选出英文后再听发音</p>
         </div>
 
         <div v-else class="stem">
@@ -428,10 +449,10 @@ onMounted(load)
         </div>
 
         <!-- D-138：当前词真实图片；无图直接收起 -->
-        <img v-if="media?.image" class="ill ill--stem" :src="media.image" alt="" />
+        <img v-if="media?.image" class="ill ill--stem" :src="media.image" alt="" width="112" height="112" loading="lazy" decoding="async" />
       </section>
 
-      <div v-if="degraded" class="banner banner--warn">
+      <div v-if="degraded" class="banner banner--warn" role="status">
         <UIcon name="i-ph-info" />
         <span>发音暂时放不出来，先按拼写选。</span>
       </div>
@@ -461,11 +482,11 @@ onMounted(load)
       </div>
 
       <!-- 反馈（原型 .banner--ok / .banner--error） -->
-      <div v-if="feedback === 'ok'" class="banner banner--ok">
+      <div v-if="feedback === 'ok'" class="banner banner--ok" role="status">
         <UIcon name="i-ph-check-circle-fill" />
         <span>答对了，继续下一个。</span>
       </div>
-      <div v-else-if="feedback === 'bad'" class="banner banner--error">
+      <div v-else-if="feedback === 'bad'" class="banner banner--error" role="status">
         <UIcon name="i-ph-x-circle-fill" />
         <span>答错了，再试一次。</span>
       </div>

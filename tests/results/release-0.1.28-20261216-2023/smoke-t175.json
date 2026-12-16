@@ -1,0 +1,39 @@
+{
+  "base": "https://ket2.pages.dev",
+  "startedAt": "2026-12-16T13:04:02.510Z",
+  "checks": [
+    {
+      "name": "prod store shows 专项练习",
+      "pass": true,
+      "detail": "专项练习 真题 · 读课文 · 口语 已下载 0/3 A2–B1 阅读课文 阅读课文 · v2026.12.15.2 未下载 安装 KET 口语场景 口语场景 · v2026.12.15.1 未下载 安装 KET 阅读 Part 1–5 阅读真题 · v2026.12.14.1 未下载 安装"
+    },
+    {
+      "name": "prod store lists three module packs",
+      "pass": true,
+      "detail": "专项练习 真题 · 读课文 · 口语 已下载 0/3 A2–B1 阅读课文 阅读课文 · v2026.12.15.2 未下载 安装 KET 口语场景 口语场景 · v2026.12.15.1 未下载 安装 KET 阅读 Part 1–5 阅读真题 · v2026.12.14.1 未下载 安装"
+    },
+    {
+      "name": "prod store module rows have install action",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "prod xunfei parses colon paste",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "prod xunfei save enabled after parse",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "prod xunfei manual fallback enables save",
+      "pass": true,
+      "detail": null
+    }
+  ],
+  "errors": [],
+  "finishedAt": "2026-12-16T13:04:17.517Z",
+  "ok": true
+}
