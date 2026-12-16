@@ -8,7 +8,7 @@
  * 结构与类名直接采用原型；样式全部来自 `src/ui/components.css`，本页不写 scoped（spec 14 §8.2 第 9 条）。
  *
  * 规则（契约）：
- * - 答对：柔和绿反馈，约 1.4s 自动下一词，也可点「继续」
+ * - 答对：不显示正确提示，直接进入下一关（D-221）
  * - 答错：柔和红，不显示正确答案，允许继续选；同词只提交一次首答
  * - 跳过：无确认，立即下一个，入错题本
  */
@@ -64,7 +64,7 @@ const overrides = ref<Record<string, RecognitionVariant>>({})
 const wrongPicks = ref<string[]>([])
 const pickedCorrect = ref(false)
 const submitting = ref(false)
-const feedback = ref<'ok' | 'bad' | ''>('')
+const feedback = ref<'bad' | ''>('')
 const audio = useWordAudioPlayer(() => app.db.value)
 const audioState = audio.status
 const audioHint = audio.hint
@@ -256,12 +256,10 @@ async function commitAnswer(correct: boolean, opt: string): Promise<boolean> {
 
 function applyCorrect(): void {
   pickedCorrect.value = true
-  feedback.value = 'ok'
   // D-203：中文→英文答对后播一次发音做强化；缺资源时静默，不打扰。
   if (audioPolicy.value === 'reinforce' && entry.value?.slug) playAudio({}, true)
-  window.setTimeout(() => {
-    if (pickedCorrect.value) goNext()
-  }, 1400)
+  // D-221：答对不显示正确提示，直接进入下一关。
+  void goNext()
 }
 
 async function pick(opt: string) {
@@ -481,12 +479,8 @@ onMounted(load)
         </button>
       </div>
 
-      <!-- 反馈（原型 .banner--ok / .banner--error） -->
-      <div v-if="feedback === 'ok'" class="banner banner--ok" role="status">
-        <UIcon name="i-ph-check-circle-fill" />
-        <span>答对了，继续下一个。</span>
-      </div>
-      <div v-else-if="feedback === 'bad'" class="banner banner--error" role="status">
+      <!-- 反馈：答错保留提示；答对直接进入下一关，不显示正确提示（D-221） -->
+      <div v-if="feedback === 'bad'" class="banner banner--error" role="status">
         <UIcon name="i-ph-x-circle-fill" />
         <span>答错了，再试一次。</span>
       </div>

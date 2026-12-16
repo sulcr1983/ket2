@@ -83,7 +83,6 @@ describe('design system quick-fix across pages (D-218 / T-177)', () => {
 
   it('marks quiz and spelling feedback with polite status and submit errors as alerts', () => {
     const quiz = read('src/ui/pages/QuizPage.vue')
-    expect(quiz).toContain('class="banner banner--ok" role="status"')
     expect(quiz).toContain('class="banner banner--error" role="status"')
     const spell = read('src/ui/pages/SpellPage.vue')
     expect(spell).toContain('class="banner banner--ok" role="status"')

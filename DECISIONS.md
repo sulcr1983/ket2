@@ -4,7 +4,7 @@
 
 > **冲突**：按 `ENGINEERING.md` §2 冲突优先级（D-080 单一真源）；归档只读，仅用于追溯。
 
-> **日期**：2026-12-16　**总数**：D-001～D-220。
+> **日期**：2026-12-17　**总数**：D-001～D-221。
 
 
 ---
@@ -2332,6 +2332,16 @@
   3. 本机全量门禁、生产构建、PWA 检查、浏览器门禁、Cloudflare Pages 部署、`check:prod`、生产冒烟与 Git push 的实际结果记录在 `TASKS.md` T-023 / T-178 与 `tests/results/release-0.1.29-*`。
 - **关联**：D-216、D-217、D-218、D-219；T-023、T-104、T-106、T-176、T-177、T-178。
 - **验证**（2026-12-16，实际执行）：`npm run check` **118 文件 / 683 项全过**；`check:browser` 五项全过（pages 160/0、font-lg 160/0、ui 30 页 553 项 0 失败 + 不变量通过、layout3 20 页、portrait-density 通过）；`NODE_OPTIONS= npm run build` 通过（入口 `assets/index-CsqGPFIZ.js`、样式 `assets/index-Bc-XqvGK.css`，precache 88 项）；`check:pwa` 通过；Cloudflare Pages 部署 deployment `715611f9-d5f4-4c74-a936-561acf49ed84`；`npm run check:prod` **12/12**（版本 v0.1.29、入口一致）；生产浏览器冒烟 **28/28**；快照 `tests/results/release-0.1.29-20261216-2320/`。Git 提交 `56e33e0` 并推送成功：分支 `feat/s3-foundation` 由 `4dbcb18` 更新到 `56e33e0`（`git -c http.version=HTTP/1.1 push origin feat/s3-foundation`，无 force；本机 GitHub HTTPS 需强制 HTTP/1.1）。
+
+#### D-221　识别关答对不显示正确提示，直接进入下一关
+- **状态**：已实施（2026-12-17，用户反馈「背单词-识别卡，选择正确之后，不需要显示正确提示，直接进入下一关」）
+- **决策**：
+  1. 识别关答对后不再设置 `feedback = 'ok'`、不渲染「答对了，继续下一个。」banner，也不等待 1400ms 定时器；保存首答成功后立即调用 `goNext()` / `advanceGate()` 进入下一关（或结果页）。
+  2. 答错反馈保留（`.banner--error[role=status]`「答错了，再试一次。」），不显示正确答案、允许继续选、同词只提交一次首答的规则不变；首答保存失败仍显示错误条 + 重试且不推进。
+  3. 同步修订 spec 01 §3.2、spec 12 §4.7、spec 14 §4.1；`recognition-variant-wiring.test.ts` 增加断言，`design-quickfix-pages.test.ts` 去掉 QuizPage 的 ok banner 断言。
+- **影响**：`src/ui/pages/QuizPage.vue`、`src/ui/pages/recognition-variant-wiring.test.ts`、`src/ui/pages/design-quickfix-pages.test.ts`、`docs/spec/01`/`12`/`14`、`DECISIONS.md`、`TASKS.md`。不改判分/FSRS 写入、不改其它关卡反馈。
+- **关联**：D-133、D-140、D-203；T-179。
+- **验证**（2026-12-17，实际执行）：`npm run check` **118 文件 / 684 项全过**；`NODE_OPTIONS= npm run build` 通过（入口 `assets/index-BNzTa5Ba.js`、样式 `assets/index-Bc-XqvGK.css`，precache 88 项）；`check:pwa` 通过；headed 本地冒烟选对后 126ms 跳转到下一关、无「答对了」提示、0 console error（`tests/results/release-0.1.30-20261217-0009/smoke-recognition.json`）；Cloudflare Pages 部署 deployment `85a11393-60b5-4ae0-954f-5af4d137e9cc`，`check:prod` **12/12**、生产浏览器冒烟 **28/28**；`check:pages` 160/0、`check-ui --page quiz` 19 项 OK（单页逻辑改动使用定向门禁，未等待全量 `check:browser`）。
 
 ---
 

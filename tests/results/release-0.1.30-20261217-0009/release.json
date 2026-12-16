@@ -1,0 +1,28 @@
+{
+  "version": "0.1.30",
+  "date": "2026-12-17",
+  "project": "ket2",
+  "pagesProject": "ket2",
+  "branch": "main",
+  "deploymentId": "85a11393-60b5-4ae0-954f-5af4d137e9cc",
+  "deploymentUrl": "https://85a11393.ket2.pages.dev",
+  "productionUrl": "https://ket2.pages.dev",
+  "entry": "assets/index-BNzTa5Ba.js",
+  "style": "assets/index-Bc-XqvGK.css",
+  "precacheEntries": 88,
+  "gitBranch": "feat/s3-foundation",
+  "rollbackTarget": {
+    "version": "0.1.29",
+    "deploymentId": "715611f9-d5f4-4c74-a936-561acf49ed84",
+    "entry": "assets/index-CsqGPFIZ.js"
+  },
+  "checks": {
+    "npmCheck": "118 files / 684 tests passed",
+    "build": "passed",
+    "pwa": "passed",
+    "targetedBrowserGates": "check:pages 160/0 passed; check:ui --page quiz 19 items OK; full check:browser not completed (stopped for time; logic-only single-page change)",
+    "checkProd": "12/12",
+    "prodSmoke": "28/28",
+    "recognitionHeadedSmoke": "passed (126ms advance, no correct prompt, 0 console error)"
+  }
+}

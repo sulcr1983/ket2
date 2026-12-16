@@ -37,3 +37,12 @@ describe('zh2en 音频口径接线（D-203）', () => {
     expect(quizPage).toContain('playAudio({}, true)')
   })
 })
+
+describe('识别关答对直接进入下一关（D-221）', () => {
+  it('不显示答对提示，也不等待 1.4 秒', () => {
+    expect(quizPage).not.toContain('答对了，继续下一个')
+    expect(quizPage).not.toContain("feedback.value = 'ok'")
+    expect(quizPage).not.toContain('1400')
+    expect(quizPage).toContain('void goNext()')
+  })
+})

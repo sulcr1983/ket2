@@ -13,6 +13,14 @@ export interface ChangelogEntry {
  */
 export const APP_CHANGELOG: ChangelogEntry[] = [
   {
+    version: '0.1.30',
+    date: '2026-12-17',
+    title: '识别关答对后直接进入下一关',
+    items: [
+      '背单词识别关选对后不再显示「答对了」提示，直接进入下一关；答错提示与重试保持不变',
+    ],
+  },
+  {
     version: '0.1.29',
     date: '2026-12-16',
     title: '界面反馈与无障碍语义补全，新增一年期明细日志自动清理',
