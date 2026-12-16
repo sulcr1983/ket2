@@ -11,6 +11,8 @@
   "style": "assets/index-Bc-XqvGK.css",
   "precacheEntries": 88,
   "gitBranch": "feat/s3-foundation",
+  "gitCommit": "59ee53f",
+  "gitPush": "a0d6c62..59ee53f (no force)",
   "rollbackTarget": {
     "version": "0.1.29",
     "deploymentId": "715611f9-d5f4-4c74-a936-561acf49ed84",

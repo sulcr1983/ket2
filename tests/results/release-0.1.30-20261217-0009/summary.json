@@ -10,7 +10,10 @@
   "checkProd": "12/12",
   "prodSmoke": "28/28",
   "recognitionSmoke": "passed",
+  "gitCommit": "59ee53f",
+  "gitPush": "origin/feat/s3-foundation",
   "artifacts": [
+    "push.log",
     "all-tests.txt",
     "build.log",
     "check-pwa.log",
