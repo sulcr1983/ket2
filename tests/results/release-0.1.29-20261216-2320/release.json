@@ -10,6 +10,9 @@
   "entry": "assets/index-CsqGPFIZ.js",
   "style": "assets/index-Bc-XqvGK.css",
   "precacheEntries": 88,
+  "gitBranch": "feat/s3-foundation",
+  "gitCommit": "56e33e0",
+  "gitPush": "4dbcb18..56e33e0 (no force)",
   "rollbackTarget": {
     "version": "0.1.28",
     "deploymentId": "7ba06746-2d81-4561-b19c-184e50feda93",

@@ -9,7 +9,10 @@
   "browserGates": "all passed",
   "checkProd": "12/12",
   "prodSmoke": "28/28",
+  "gitCommit": "56e33e0",
+  "gitPush": "origin/feat/s3-foundation",
   "artifacts": [
+    "push.log",
     "all-tests.txt",
     "build.log",
     "check-pwa.log",

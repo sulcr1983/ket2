@@ -2331,7 +2331,7 @@
   2. 单任务状态归位：T-023 完成 0.1.29 发布记录并勾选；T-104 因 T-104c 需真实两台设备改为 `BLOCKED`（不再占 `DOING`）；T-106 保持 `BLOCKED`；当前无 `DOING`/`TODO` 任务。
   3. 本机全量门禁、生产构建、PWA 检查、浏览器门禁、Cloudflare Pages 部署、`check:prod`、生产冒烟与 Git push 的实际结果记录在 `TASKS.md` T-023 / T-178 与 `tests/results/release-0.1.29-*`。
 - **关联**：D-216、D-217、D-218、D-219；T-023、T-104、T-106、T-176、T-177、T-178。
-- **验证**（2026-12-16，实际执行）：`npm run check` **118 文件 / 683 项全过**；`check:browser` 五项全过（pages 160/0、font-lg 160/0、ui 30 页 553 项 0 失败 + 不变量通过、layout3 20 页、portrait-density 通过）；`NODE_OPTIONS= npm run build` 通过（入口 `assets/index-CsqGPFIZ.js`、样式 `assets/index-Bc-XqvGK.css`，precache 88 项）；`check:pwa` 通过；Cloudflare Pages 部署 deployment `715611f9-d5f4-4c74-a936-561acf49ed84`；`npm run check:prod` **12/12**（版本 v0.1.29、入口一致）；生产浏览器冒烟 **28/28**；快照 `tests/results/release-0.1.29-20261216-2320/`。Git push 结果待 push 后回填。
+- **验证**（2026-12-16，实际执行）：`npm run check` **118 文件 / 683 项全过**；`check:browser` 五项全过（pages 160/0、font-lg 160/0、ui 30 页 553 项 0 失败 + 不变量通过、layout3 20 页、portrait-density 通过）；`NODE_OPTIONS= npm run build` 通过（入口 `assets/index-CsqGPFIZ.js`、样式 `assets/index-Bc-XqvGK.css`，precache 88 项）；`check:pwa` 通过；Cloudflare Pages 部署 deployment `715611f9-d5f4-4c74-a936-561acf49ed84`；`npm run check:prod` **12/12**（版本 v0.1.29、入口一致）；生产浏览器冒烟 **28/28**；快照 `tests/results/release-0.1.29-20261216-2320/`。Git 提交 `56e33e0` 并推送成功：分支 `feat/s3-foundation` 由 `4dbcb18` 更新到 `56e33e0`（`git -c http.version=HTTP/1.1 push origin feat/s3-foundation`，无 force；本机 GitHub HTTPS 需强制 HTTP/1.1）。
 
 ---
 
