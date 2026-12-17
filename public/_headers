@@ -1,0 +1,10 @@
+# Cloudflare Pages 缓存策略（D-224）
+# 带内容哈希的构建产物可长期缓存；sw.js 必须每次回源校验，保证更新能立即被发现。
+/assets/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/workbox-*.js
+  Cache-Control: public, max-age=31536000, immutable
+
+/sw.js
+  Cache-Control: no-cache, must-revalidate

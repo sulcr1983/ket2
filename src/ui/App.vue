@@ -18,7 +18,7 @@ import { installScrollRestoration } from '@/ui/composables/useBackNav'
 import { watchReveals } from '@/ui/composables/useReveals'
 import { showUpdateNotice } from '@/ui/composables/updateNotice'
 import { getLearningSettings } from '@/services/settings'
-import { onAppUpdateReady } from '@/shell/pwa'
+import { checkForUpdate, onAppUpdateReady } from '@/shell/pwa'
 
 /** 显示底部导航的顶层页面 */
 const TAB_ROUTES = new Set([
@@ -133,9 +133,24 @@ function syncOnlineState(): void {
   offline.value = typeof navigator !== 'undefined' && navigator.onLine === false
 }
 
-/** 自动应用更新只在顶层 tab 与页面可见时进行（D-083 安全时机；D-103 去掉手动按钮） */
-const AUTO_APPLY_ROUTES = new Set(['home', 'words', 'stats', 'exam'])
-const AUTO_APPLY_MS = 1200
+/**
+ * 自动应用更新：页面可见且不在「进行中的任务 / 不可打断页」时静默刷新（D-083、D-224）。
+ *
+ * 旧实现只允许 home/words/stats/exam 四个顶层页，用户停在「我的 / 阅读器 / 词汇表」时
+ * 新版本即使已接管也不会生效；现在改为排除法：只有学习会话、成绩/奖励（内存态）、
+ * 阅读器（滚动位置）、内容包商店/详情（可能正在下载）不自动刷新，其余页面 400ms 后无感切换。
+ * 新 SW 由 Workbox autoUpdate 在激活时接管，刷新即拿到新壳；不弹「正在更新」提示（无痕迹）。
+ */
+const AUTO_APPLY_BLOCK = new Set([
+  ...LEARNING_ROUTES,
+  'speakingSession',
+  'result',
+  'reward',
+  'readingPassage',
+  'packs',
+  'pack',
+])
+const AUTO_APPLY_MS = 400
 
 const app = useApp()
 
@@ -223,18 +238,22 @@ function scheduleAutoApply(): void {
   window.clearTimeout(autoApplyTimer)
   autoApplyTimer = undefined
   if (!updateReady.value || updating.value) return
-  if (!AUTO_APPLY_ROUTES.has(activeName.value)) return
+  if (AUTO_APPLY_BLOCK.has(activeName.value)) return
   if (document.visibilityState !== 'visible') return
   autoApplyTimer = window.setTimeout(() => void applyUpdateNow(), AUTO_APPLY_MS)
 }
 
 watch(() => [updateReady.value, activeName.value], scheduleAutoApply)
+// D-224：SPA 路由切换时顺带静默探测一次（pwa.ts 内 5 秒节流）；部署后用户一导航即发现新版本
+watch(activeName, () => {
+  void checkForUpdate(false)
+})
 
 async function applyUpdateNow(): Promise<void> {
   if (!runUpdate || updating.value) return
   updating.value = true
   window.clearTimeout(autoApplyTimer)
-  showUpdateNotice('updating', '正在更新', '马上就好，不需要操作', { persist: true })
+  // D-224：自动更新不弹提示（无痕迹）；手动「检查更新」由设置页自己提示「发现新版本」
   try {
     await runUpdate()
   } catch {

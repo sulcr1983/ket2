@@ -4,7 +4,7 @@
 
 > **冲突**：按 `ENGINEERING.md` §2 冲突优先级（D-080 单一真源）；归档只读，仅用于追溯。
 
-> **日期**：2026-12-17　**总数**：D-001～D-223。
+> **日期**：2026-12-17　**总数**：D-001～D-224。
 
 
 ---
@@ -2379,6 +2379,36 @@
 - **影响**：`src/ui/patterns.css`、`src/ui/components.css`、`src/ui/pages/VocabPage.vue`、`src/ui/pages/MePage.vue`、`src/ui/pages/ux-interaction-audit-fixes.test.ts`、`docs/spec/14`、`DECISIONS.md`、`TASKS.md`。
 - **关联**：D-159、D-167、D-168、D-169、D-222；T-180。
 - **验证**（2026-12-17，实际执行）：同 T-180 证据；`npm run check` 119 文件 / 694 项；`npm run check:browser` 五项全过且 baseline / 豁免未改；本地实测（`D:/test/ux-interaction-audit/tablet-measure.mjs`、`audit-shots-tablet/after-*.png`，768/1024/1280，0 溢出 0 console error）：统计 `.stats-insights` 宽 430/360/404（原 240/200/225）；词汇表列宽 250+438 / 220+380+240 / 220+424+240，`vlist__meta` 162/131/154（原 54/36/50）；词库商店 1024 列表 596 + 辅助栏 260（原 339 + 空列 275）；首页宠物按钮 75×44 单行、标题单行；我的页标题与副标题上下两行（top 442 / 481）；768 口语回应卡贴底。未升版本、未构建、未部署。
+
+#### D-224　PWA 更新机制改回官方 virtual:pwa-register + 0.1.31 发布（2026-12-17）
+- **状态**：已实施并上线（2026-12-17，用户反馈「点更新没啥反应、更新记录也没有、是不是没按部署文档部署」，并要求「参考成熟 PWA 更新机制、更新秒速且无痕迹、不要自己造轮子」）
+- **事实核查**：
+  1. 线上 `https://ket2.pages.dev` 仍是 0.1.30（入口 `assets/index-BNzTa5Ba.js`，与 T-179 发布记录一致）；T-180（`84ec397`）只做了本地提交，**没有升版本、没有写更新记录、没有部署**——所以点「检查更新」只会得到「已是最新版本 v0.1.30」，「更新记录」也只有到 0.1.30。
+  2. 线上实测：点「检查更新」约 1 秒后提示「已是最新版本 当前 v0.1.30」并 2.6 秒收起；「更新记录」Sheet 正常打开（v0.1.30 + 可展开的「历史版本（30）」）——按钮本身没坏，是**没有新版本可更**。
+  3. 但现行 `src/shell/pwa.ts` 仍手写 `register()` / `updatefound` / `controllerchange` / `hadController` / `hasNewHtmlBuild` 兜底，且自动刷新只允许 `home/words/stats/exam` 四页：用户停在「我的 / 词汇表 / 阅读器」等页面时新 SW 即使接管也不会生效，更新慢且时不生效；自动刷新还会弹「正在更新」提示，不够无感。
+- **调研（2026-12-17，真实链接）**：
+  - vite-plugin-pwa 官方 Auto Update：https://vite-pwa-org.netlify.app/guide/auto-update —— `registerType:'autoUpdate'` 强制 `skipWaiting+clientsClaim`，页面入口用 `registerSW({ immediate: true })`，由 workbox-window 在 `activated(isUpdate)` 时刷新；
+  - vite-plugin-pwa 官方 Periodic SW Updates：https://vite-pwa-org.netlify.app/guide/periodic-sw-updates —— `onRegisteredSW(swUrl, r)` 中先 `fetch(swUrl,{cache:'no-store',headers:{cache:'no-store','cache-control':'no-cache'}})`，状态 200 再 `r.update()`；`r.installing` 或离线时跳过；
+  - Chrome Workbox 更新处理：https://developer.chrome.com/docs/workbox/handling-service-worker-updates —— `skipWaiting` 后监听接管事件再刷新，避免旧壳混用。
+  - 结论：**A 直接复用**——`vite-plugin-pwa@2.0.0` 已内置 `virtual:pwa-register` 与 `workbox-window@7.4.1`，不新增依赖、不升级插件主版本（D-083 第 5 条）。
+- **决策**：
+  1. **`src/shell/pwa.ts` 重写为官方虚拟模块薄封装**：`registerSW({ immediate: true, onNeedReload, onRegisteredSW, onRegisterError })`；删除手写 `navigator.serviceWorker.register()`、`controllerchange`、`hadController` 守卫、`hasNewHtmlBuild` HTML hash 兜底与 `waitForInstalled`。首次安装不触发更新由 workbox-window 的 `isUpdate` 原生保证（D-173 意图保留）。
+  2. **检查时机**：官方周期片段 60 秒 + 回到前台（`visibilitychange`）+ 窗口聚焦（`focus`）+ 恢复联网（`online`）+ SPA 路由切换（`App.vue` 监听路由）+ 已受控页面注册后 300ms 立即探测一次；后台探测 5 秒节流；手动「检查更新」走同一 `probe()`（6 秒超时，超时返回 `pending`；`update()` resolve 后再等 450ms 观察 `updatefound`，避免把刚发现的更新误报成 latest）。
+  3. **刷新策略（更新秒速且无痕迹）**：`App.vue` 自动刷新由「四页白名单」改为「排除法」`AUTO_APPLY_BLOCK = 学习页（quiz/card/read/spell/examPractice/examMock）+ speakingSession + result + reward + readingPassage + packs + pack`；其余页面在新 SW 激活后 **400ms** 静默 `location.reload()`，**不再弹「正在更新」提示**（仅失败提示）；被排除页面等用户回到安全页面再刷新。手动「检查更新」仍由设置页提示「发现新版本 → 正在为你更新」。
+  4. **发布与更新记录**：版本升至 **0.1.31**，`APP_CHANGELOG` 顶部追加 0.1.31（汇总 T-180 界面/平板修复 + 本次更新机制优化），解决“没有更新记录”；按 `docs/spec/11` §4.8 完整发布（快照 → 构建/门禁 → `wrangler pages deploy` → `check:prod` → 生产浏览器冒烟 28 项 + 更新实测 → 回滚目标 0.1.30 `85a11393-60b5-4ae0-954f-5af4d137e9cc`）。用户 2026-12-17 的追问即部署授权依据。
+  5. **构建与缓存（更新秒速的关键）**：实测线上 0.1.30 的 SW 在本机网络下安装 >75 秒只缓存 39/88 个条目——Vite 默认按路由拆成 75 个 JS chunk，Workbox 需逐个请求，且 Cloudflare Pages 默认 `Cache-Control: max-age=0, must-revalidate` 使重复校验也走网络；旧客户端点「检查更新」6 秒超时后还可能误报。
+     - `vite.config.ts` 增加 `build.rollupOptions.output.inlineDynamicImports: true`：单入口 JS（826KB → 约 300KB gzip）替代 75 个 chunk，预缓存条目 88 → 17（单 JS + CSS + 2 个 Worker + 图标/manifest/根 HTML）；首屏多下载约 180KB gzip（PWA 安装后由 SW 缓存兜底），换取新 SW 安装/切换只需少数请求。Worker 仍独立文件（`content.worker` / `vocab.worker`）。
+     - 新增 `public/_headers`（Cloudflare Pages 原生支持的响应头文件）：`/assets/*` 与 `/workbox-*.js` → `public, max-age=31536000, immutable`；`/sw.js` → `no-cache, must-revalidate`。带哈希的资源可被浏览器 HTTP 缓存复用，SW 预缓存与页面加载不再重复回源，更新检查永远拿到最新 sw.js。
+     - 仍不改 `vite.config.ts` 的 `registerType:'autoUpdate'` / `skipWaiting` / `clientsClaim` / Workbox 预缓存范围（只缓存应用壳，D-083）；不新增依赖、不升级依赖。
+- **影响**：`src/shell/pwa.ts`、`src/shell/pwa.test.ts`、`src/ui/App.vue`、`vite.config.ts`、`public/_headers`、`package.json`、`package-lock.json`、`src/shell/changelog.ts`、`docs/spec/14` §3.9、`docs/spec/10` §4.1/§10.7、`docs/spec/11` §4、`DECISIONS.md`、`TASKS.md`、`tests/results/release-0.1.31-*`。
+- **关联**：D-083、D-106、D-108、D-164、D-173、D-222、D-223；T-181、T-023。
+- **验证**（2026-12-17，实际执行；快照 `tests/results/release-0.1.31-20261217-1238/`）：
+  - `npm run check` **119 文件 / 694 项全过**（`check:version` v0.1.31 / changelog 32 条、`check:layout` 4873 paths、`check:classes` 376 类名、`check:inline`/`check:css` 0 违规、`typecheck` 通过）；`NODE_OPTIONS= npm run build` 通过（入口 `assets/index-GdGfsjhQ.js` / 样式 `assets/index-CvhM4M3I.css`，precache **17 entries / 1821.63 KiB**，原 88 entries）；`npm run check:pwa` 通过。
+  - 部署：`wrangler pages deploy dist --project-name=ket2 --branch=main`（去掉失效本地代理后成功）→ deployment `e4313f44-08fa-46f6-8ec7-9e3ff4c0bc8e`；`npm run check:prod` **12/12**（入口一致、版本 v0.1.31）；生产浏览器冒烟 **28/28**、0 console error；生产响应头 `/assets/*` 为 `public, max-age=31536000, immutable`、`/sw.js` 为 `no-cache, must-revalidate`。
+  - 真实旧客户端（持久化 Chrome profile，初始 v0.1.30 / `index-BNzTa5Ba.js` / SW activated / 83 缓存）：重新打开生产首页后 **5863ms** 自动静默切到 `index-GdGfsjhQ.js`（loads 2、同 hash、0 toast、0 console error）；「我的」显示 v0.1.31，更新记录顶部为 0.1.31 条目（`prod-old-client-update.json`）。
+  - 新版本生产实测（全新 Chrome profile）：SW 注册到 activated + 接管 **3137ms**（旧 88 条版本在同一慢网环境 >75 秒仅缓存 39/88 未激活）；「检查更新」**778ms** 返回「已是最新版本 当前 v0.1.31」；更新记录显示 0.1.31（`prod-new-sw-check.json`）。
+  - 本地更新端到端（真实构建产物 + 改写 sw.js 模拟发版）：安全页 `#/me` 聚焦后 **1558ms** 静默刷新（0 toast）；排除页 `#/packs` 不刷新、切回首页 **540ms** 自动刷新；手动检查 **1333ms** 完成刷新并出现「发现新版本」提示；全新安装 loads=1 不自动刷新；0 console error（`pwa-update-e2e2.mjs`）。
+  - 未验证：`wrangler rollback` 未演练；真机 T-106 仍 BLOCKED。已部署 0.1.31；回滚目标 0.1.30（`85a11393-60b5-4ae0-954f-5af4d137e9cc`）。
 
 ---
 

@@ -1,0 +1,31 @@
+{
+  "version": "0.1.31",
+  "date": "2026-12-17",
+  "status": "deployed",
+  "deploymentId": "e4313f44-08fa-46f6-8ec7-9e3ff4c0bc8e",
+  "entry": "assets/index-GdGfsjhQ.js",
+  "style": "assets/index-CvhM4M3I.css",
+  "precacheEntries": 17,
+  "check": "119 files / 694 tests passed",
+  "pwa": "passed",
+  "checkProd": "12/12",
+  "prodSmoke": "28/28",
+  "oldClientUpdate": "0.1.30 -> 0.1.31 in 5863ms, silent, 0 errors, update log shows 0.1.31",
+  "freshSWActivation": "3137ms",
+  "manualCheckLatest": "778ms",
+  "localUpdateE2E": "meAutoFocus 1558ms silent; packs deferred then home 540ms; manual check 1333ms; fresh install no self-reload",
+  "artifacts": [
+    "all-tests.txt",
+    "build.log",
+    "check-pwa.log",
+    "deploy.log",
+    "check-prod.log",
+    "prod-smoke.log",
+    "prod-smoke.json",
+    "pwa-update-e2e2.mjs",
+    "prod-old-client-update.mjs",
+    "prod-old-client-update.json",
+    "prod-new-sw-check.mjs",
+    "prod-new-sw-check.json"
+  ]
+}

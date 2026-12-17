@@ -1,0 +1,39 @@
+{
+  "version": "0.1.31",
+  "date": "2026-12-17",
+  "project": "ket2",
+  "pagesProject": "ket2",
+  "branch": "main",
+  "deploymentId": "e4313f44-08fa-46f6-8ec7-9e3ff4c0bc8e",
+  "deploymentUrl": "https://e4313f44.ket2.pages.dev",
+  "productionUrl": "https://ket2.pages.dev",
+  "entry": "assets/index-GdGfsjhQ.js",
+  "style": "assets/index-CvhM4M3I.css",
+  "precacheEntries": 17,
+  "gitBranch": "feat/s3-foundation",
+  "gitCommit": "84ec397 + D-224 working tree (release commit follows)",
+  "rollbackTarget": {
+    "version": "0.1.30",
+    "deploymentId": "85a11393-60b5-4ae0-954f-5af4d137e9cc",
+    "entry": "assets/index-BNzTa5Ba.js"
+  },
+  "pool": {
+    "version": "2026.12.11.3",
+    "count": 24079,
+    "sha256": "299d562315e3a2beacc65eee45d613b8bd8dbe0d8b9348f4aecbcf570736a330",
+    "gzipBytes": 3655472,
+    "coveredBy": "pack-files.test.ts (npm run check) + check:prod 12/12"
+  },
+  "checks": {
+    "npmCheck": "119 files / 694 tests passed",
+    "build": "passed (precache 17 entries, 1821.63 KiB)",
+    "pwa": "passed",
+    "checkProd": "12/12",
+    "prodSmoke": "28/28 (0 console error)",
+    "oldClient0130To0131": "auto silent reload in 5863ms (2 loads, 0 console error, hash #/, Me shows v0.1.31, update log shows 0.1.31)",
+    "freshSWActivation": "3137ms (cached 12; old 88-entry build >75s / 39 of 88 not activated)",
+    "manualCheckLatest": "778ms -> latest v0.1.31",
+    "localUpdateE2E": "meAutoFocus 1558ms silent (0 toasts); packs excluded then home reload 540ms; manual check update 1333ms + found toast; fresh install loads=1 no self-reload",
+    "headers": "/assets/* immutable + /sw.js no-cache verified on prod response headers"
+  }
+}

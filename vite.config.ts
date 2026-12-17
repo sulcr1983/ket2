@@ -251,4 +251,18 @@ export default defineConfig({
       '@': fileURLToPath(new URL('./src', import.meta.url)),
     },
   },
+  build: {
+    /**
+     * D-224：单包输出（inlineDynamicImports）。
+     * 应用总 JS 仅 ~800KB（gzip ~300KB），而默认按路由拆成 75 个 chunk 后，
+     * Workbox 预缓存要逐个请求（慢网每次 1–2 秒，安装可达 1–2 分钟，更新“没反应”）。
+     * 合并为单个入口脚本后预缓存条目从 88 降到个位数，SW 安装/切换可在数秒内完成；
+     * 代价是首屏多下载约 180KB（gzip），PWA 安装后由 SW 缓存兜底。
+     */
+    rollupOptions: {
+      output: {
+        inlineDynamicImports: true,
+      },
+    },
+  },
 })
