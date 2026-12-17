@@ -2,7 +2,7 @@
 
 > **地位**：MVP-1 的唯一执行任务板；不是产品/契约真源。任务范围、验收以 BLUEPRINT、PRODUCT、DECISIONS、docs/spec 为准。已完成任务（T-001～T-181）与证据原文按 `docs/spec/00` §4（D-225）归档在 `docs/archive/TASKS-已完成-2026-12-17.md`。
 >
-> **当前**：2026-12-17；**0.1.35 已部署生产**（deployment `0564e3ab-56c9-47d3-b7ae-58f73a133a0e`，入口 `assets/index-0h6B_kew.js` / 样式 `assets/index-D3a4U0o_.css`，precache 17 项，`npm run check:prod` **12/12**、生产浏览器冒烟 **28/28**（0 console error）、生产布局核验通过（商店 1024 两列 432/432、统计逐行对齐、模块首页「?」帮助且无侧栏）、服务器端 Worker 生产冒烟 **19/19**（测试家庭已清空）；回滚目标 0.1.34 `253a7e7c-5c6a-4c0b-b560-782fc4ebbf32`；快照 `tests/results/release-0.1.35-20261217-2218/`）；`npm run check` **123 文件 / 720 项全过**（新增 ISE 明细 1 项 + 发音建议 3 项，见 §2 T-186）；无 `DOING`/`TODO`，阻塞 2 项（见 §2）。**本行是发布状态唯一真源**（D-225），其他文档只引用不抄写。
+> **当前**：2026-12-17；**0.1.36 已部署生产**（deployment `71806a25-ed1d-46fd-904b-149a9673df56`，入口 `assets/index-D7pNwQZk.js` / 样式 `assets/index-bAYTtZDU.css`，precache 17 项，`npm run check:prod` **12/12**、生产浏览器冒烟 **28/28**（0 console error）、生产实测读课文 1024 网格 3 轨（col-a 576 / col-b 280，课文列表 282×2）与完成页动作可见（y=369）、已读完重读回到第 1 句，服务器端 Worker 生产冒烟 **19/19**（未重部署，测试家庭已清空）；回滚目标 0.1.35 `0564e3ab-56c9-47d3-b7ae-58f73a133a0e`；快照 `tests/results/release-0.1.36-20261218-0005/`）；`npm run check` **124 文件 / 725 项全过**（新增 `card-reading-followup.test.ts` 5 项，见 §2 T-187）；无 `DOING`/`TODO`，阻塞 2 项（见 §2）。**本行是发布状态唯一真源**（D-225），其他文档只引用不抄写。
 
 ---
 
@@ -28,7 +28,7 @@
 | 后置 | 0 | — |
 | 下一阶段 | 0 | — |
 
-**下一项**：**T-104c 真实双设备验证（需两台真实设备）**；**T-106 真机验收**（`docs/spec/10` §10，需用户执行）；当前无 `DOING`/`TODO`。最近完成 T-186（D-229：讯飞评分明细 + 平板统计/词卡/商店/模块首页布局，0.1.35 已发布，证据 `tests/results/release-0.1.35-20261217-2218/`）。
+**下一项**：**T-104c 真实双设备验证（需两台真实设备）**；**T-106 真机验收**（`docs/spec/10` §10，需用户执行）；当前无 `DOING`/`TODO`。最近完成 T-187（D-230：词卡页二轮重排 + 读课文流程修复 + 模块首页横屏网格，0.1.36 已发布，证据 `tests/results/release-0.1.36-20261218-0005/`）。
 
 **时间盒**：D-064 目标 2026-12-20 全量 MVP-1（目标非承诺；未达只调日期不砍功能，改期需用户确认）。
 
@@ -36,7 +36,7 @@
 
 ---
 
-## 2. 待办与阻塞（阻塞 2 项；含本轮新增已完成 T-182 / T-183 / T-184 / T-185 / T-186）
+## 2. 待办与阻塞（阻塞 2 项；含本轮新增已完成 T-182 / T-183 / T-184 / T-185 / T-186 / T-187）
 
 - [x] **T-182 Worker 数据持久性 / 保存鲁棒性测试** — DONE 2026-12-17（用户直接要求；不改生产逻辑）
   - 依据：spec 08 §4.8/§5/§6；D-207；本轮仅补测试与测试替身，不涉及契约/范围变更（无需新 D-xxx）。
@@ -92,6 +92,17 @@
   - 验收：`npm run check` **123 文件 / 720 项全过**（新增 ISE 明细 1 项 + 发音建议 3 项）；浏览器门禁与模拟验证见发布记录。
   - 证据：`tests/results/followup-20261217/shots/`（统计 top/bottom、词卡 375/412/768/1024、商店 1024、模块首页 1024）；模拟脚本与截图归档发布目录。
   - 发布（2026-12-17 22:18–22:27）：版本 0.1.35；Cloudflare Pages deployment `0564e3ab-56c9-47d3-b7ae-58f73a133a0e`（入口 `assets/index-0h6B_kew.js` / 样式 `assets/index-D3a4U0o_.css`，precache 17 项）；`check:prod` **12/12**、生产冒烟 **28/28**、Worker 复跑 **19/19**；生产实测商店 1024 两列 432/432、统计逐行等高对齐、模块首页无侧栏且有「?」帮助；0 溢出 0 console error。回滚目标 0.1.34 `253a7e7c-5c6a-4c0b-b560-782fc4ebbf32`；证据 `tests/results/release-0.1.35-20261217-2218/`。
+
+- [x] **T-187 词卡页二轮重排 + 读课文流程修复 + 模块首页横屏网格（D-230）** — DONE 2026-12-17
+  - 依据：用户反馈截图自查；D-230；spec 14 §2.6.1。
+  - 交付物：
+    - [x] 词卡页：`CardPage.vue` 改为 `wordcard__block`（其他义项 / 例句）+ `wordcard__meta`（搭配 / 场景）+ `wordcard__label`；`patterns.css` 卡片吃满学习区（`.learn-col > .card--word`）、内容垂直居中、平板左右两栏、行高全部令牌化。
+    - [x] 读课文：已读完篇目重读从第 1 句开始；末句底栏「完成本篇」；完成页「继续下一篇 / 回课文列表」置于结果卡下方；今日阅读 chip 修正。
+    - [x] 模块首页：`.content--split.content--module-home` 1024 横屏补 `display: grid` 并收窄列表最小列宽到 240px（col-a 576 / col-b 280，列表 2 列）。
+    - [x] 回归测试：`src/ui/pages/card-reading-followup.test.ts`（5 项）。
+  - 验收：`npm run check` **124 文件 / 725 项全过**；check:ui / check:pages / check:font-lg / check:layout3 / check:portrait-density 全过；真实浏览器复测词卡四档、读课文完成页与重读、模块首页 1024、口语 / 真题 / 背词流程，0 console error。
+  - 证据：`tests/results/followup2-20261217/shots/`、`tests/results/followup2-20261217/`。
+  - 发布（2026-12-17 23:55–00:15）：版本 0.1.36；Cloudflare Pages deployment `71806a25-ed1d-46fd-904b-149a9673df56`（入口 `assets/index-D7pNwQZk.js` / 样式 `assets/index-bAYTtZDU.css`，precache 17 项，1846.75 KiB）；`check:prod` **12/12**、生产冒烟 **28/28**、Worker 复跑 **19/19**；生产实测读课文 1024 网格与完成页动作、重读第 1 句；0 溢出 0 console error。回滚目标 0.1.35 `0564e3ab-56c9-47d3-b7ae-58f73a133a0e`；证据 `tests/results/release-0.1.36-20261218-0005/`。
 
 - [ ] **T-104 同步与备份** — BLOCKED · L7（a / b 已完成；c 需真实两台设备，当前无设备可测）
   - 依据：`08-同步与备份.md`；D-074；D-103；D-201；D-207；D-208

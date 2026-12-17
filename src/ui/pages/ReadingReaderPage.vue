@@ -561,7 +561,8 @@ async function load(): Promise<void> {
       opId: newOpId(),
       deviceId: app.deviceId.value,
     })
-    current.value = started.progress.sentenceIndex
+    // 已读完的篇重读时从第 1 句开始：原先恢复到最后一句，播放一下就「读完结束」，流程走不下去
+    current.value = started.progress.completedAt !== undefined ? 0 : started.progress.sentenceIndex
     readCount.value = started.progress.readAloud?.count ?? 0
     keys.value = await getIseKeys(db).catch(() => null)
 
@@ -767,6 +768,20 @@ onBeforeUnmount(() => {
             </div>
           </section>
 
+            <div class="row">
+              <button
+                v-if="nextPassageId"
+                class="btn btn--primary grow"
+                type="button"
+                @click="goNext"
+              >
+                继续下一篇
+              </button>
+              <button class="btn btn--secondary grow" type="button" @click="goList">
+                回课文列表
+              </button>
+            </div>
+
           <section class="card">
             <span class="card__title">重点词复习</span>
             <div v-if="keyWordRows.length" class="list">
@@ -851,20 +866,6 @@ onBeforeUnmount(() => {
               <p class="muted">{{ readHint }}</p>
             </div>
           </section>
-
-          <div class="row">
-            <button
-              v-if="nextPassageId"
-              class="btn btn--primary grow"
-              type="button"
-              @click="goNext"
-            >
-              继续下一篇
-            </button>
-            <button class="btn btn--secondary grow" type="button" @click="goList">
-              回课文列表
-            </button>
-          </div>
         </div>
 
         <aside class="col-b--detail" aria-label="结算口径">
@@ -914,7 +915,17 @@ onBeforeUnmount(() => {
       >
         <UIcon name="i-ph-caret-right" />
       </button>
-      <span class="reader-bar__status">{{ statusText }}</span>
+      <span v-if="current < lastIndex" class="reader-bar__status">{{ statusText }}</span>
+      <!-- 到最后一句时底栏直接给「完成本篇」：读完/听完正好接上，不用再回头找按钮 -->
+      <button
+        v-else
+        class="btn btn--secondary"
+        type="button"
+        :disabled="completing"
+        @click="complete"
+      >
+        {{ completing ? '记录中…' : '完成本篇' }}
+      </button>
     </div>
 
     <SheetShell v-model:open="lookupOpen" :title="lookupWordText ? `查词：${lookupWordText}` : '查词'">

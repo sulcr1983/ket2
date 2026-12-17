@@ -1452,28 +1452,71 @@
   }
 }
 
+/* 词卡撑满学习区：.learn-col > .card--stem 的 flex:0 0 auto 优先级更高，这里用同特异度覆盖 */
+.learn-col > .card--word {
+  flex: 1 1 auto;
+}
+
 /* ============================================================
-   词卡页：单释义一屏展示 + 平板左右分栏（2026-12-17 重排）
-   手机：词/图 → 释义 → 其他义项 → 孩子说 → 例句，单列纵向，多个义项自然下拉；
-   平板起：左栏词 + 音标 + 词图，右栏释义 / 其他义项 / 孩子说 / 例句 / 搭配，
-   单释义在 768/1024 一屏看完，不再被底部主按钮遮住。
+   词卡页（2026-12-17 二轮重排，T-187）
+   - 卡片吃满学习区高度：单释义内容垂直居中、四周留白均衡，底部不再空荡
+   - 手机：词 + 音标 + 词图居中一列 → 释义 → 其他义项 → 孩子说 → 例句 → 搭配/场景
+   - 平板：卡片内左右两栏（左词图 / 右释义与信息块），整体垂直居中
+   - 各信息块独立成卡、标签与正文分层、块间距拉开，文字不再挤成一团
    ============================================================ */
 .card--word {
+  flex: 1 1 auto;
+  padding: var(--space-5) var(--space-4);
   gap: var(--space-3);
 }
 
+.card--word .wordcard__head {
+  flex: 0 0 auto;
+}
+
 .wordcard__body {
+  flex: 1 1 auto;
   display: flex;
   flex-direction: column;
-  gap: var(--space-3);
+  justify-content: center;
+  gap: var(--space-4);
+  min-width: 0;
 }
 
 .wordcard__main {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: var(--space-2);
+  gap: var(--space-3);
   min-width: 0;
+}
+
+.card--word .stem {
+  padding: 0;
+}
+
+.card--word .stem__word {
+  line-height: var(--lh-num);
+  overflow-wrap: anywhere;
+}
+
+.card--word .stem__ph {
+  margin-top: 6px;
+}
+
+.card--word .scene,
+.card--word .scene--empty {
+  width: 108px;
+  height: 108px;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  flex: 0 0 auto;
+}
+
+.card--word .scene {
+  object-fit: contain;
+  background: var(--color-accent-mint-container);
 }
 
 .wordcard__side {
@@ -1483,106 +1526,145 @@
   min-width: 0;
 }
 
+.card--word .stem__zh {
+  margin: 0;
+  font-size: var(--fs-h1);
+  font-weight: var(--fw-bold);
+  line-height: var(--lh-tight);
+  text-align: center;
+}
+
+.wordcard__block {
+  padding: var(--space-3) var(--space-4);
+  gap: var(--space-2);
+  border-radius: var(--radius-row);
+}
+
 .wordcard__senses {
-  padding: var(--space-2) var(--space-3);
   gap: var(--space-2);
 }
 
+.wordcard__example {
+  gap: var(--space-2);
+}
+
+.wordcard__block-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  min-height: 32px;
+}
+
+.wordcard__label {
+  font-size: var(--fs-meta);
+  font-weight: var(--fw-bold);
+  letter-spacing: 0.02em;
+  color: var(--color-text-muted);
+}
+
 .wordcard__sense {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 2px 6px;
   margin: 0;
   font-size: var(--fs-body);
   line-height: var(--lh-body);
   color: var(--color-text);
 }
 
-.wordcard__example {
-  padding: var(--space-3);
+.wordcard__pos {
+  font-size: var(--fs-meta);
+  font-weight: var(--fw-bold);
+  color: var(--color-text-muted);
+}
+
+.card--word .kid-say {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  padding: var(--space-3) var(--space-4);
+}
+
+.card--word .kid-say__text {
+  font-size: var(--fs-body);
+  line-height: var(--lh-reading);
+}
+
+.card--word .ex__en {
+  margin: 0;
+  font-size: var(--fs-body);
+  font-weight: var(--fw-bold);
+  line-height: var(--lh-body);
+}
+
+.wordcard__example-zh {
+  margin: 0;
+  line-height: var(--lh-reading);
+}
+
+.wordcard__meta {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 0 var(--space-1);
+}
+
+.wordcard__meta > p {
+  display: flex;
+  align-items: baseline;
   gap: var(--space-2);
+  margin: 0;
+  font-size: var(--fs-body);
+  line-height: var(--lh-reading);
+  color: var(--color-text);
+}
+
+.wordcard__meta .wordcard__label {
+  flex: 0 0 auto;
 }
 
 @container app (max-width: 767px) {
   .card--word {
-    padding: 14px;
-    gap: 10px;
+    padding: var(--space-4) var(--space-4) var(--space-5);
+    gap: var(--space-3);
   }
 
-  .card--word .scene {
-    max-width: 88px;
-  }
-
+  .card--word .scene,
   .card--word .scene--empty {
-    width: 88px;
-    height: 88px;
-  }
-
-  .card--word .wordcard__side {
-    gap: 10px;
-  }
-
-  .card--word .wordcard__senses,
-  .card--word .wordcard__example {
-    padding: 10px 12px;
-  }
-
-  .card--word .kid-say {
-    padding: 6px 10px;
+    width: 104px;
+    height: 104px;
   }
 }
 
 @container app (min-width: 768px) {
   .card--word {
-    padding: 12px 14px;
-    gap: var(--space-2);
+    padding: var(--space-5);
+    gap: var(--space-3);
   }
 
+  /* 平板：卡片内左右两栏，两栏各自垂直居中，整体占满卡片高度 */
   .card--word .wordcard__body {
-    gap: var(--space-2);
+    display: grid;
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+    align-items: center;
+    align-content: center;
+    gap: var(--space-6);
   }
 
-  /* 平板：词 + 音标与词图并排（省掉竖向一张图的高度），
-     单释义一屏看完；多义项在下方两列排版，避免越拉越长。 */
   .card--word .wordcard__main {
-    flex-direction: row;
-    justify-content: center;
-    align-items: center;
     gap: var(--space-4);
   }
 
-  .card--word .wordcard__main .stem {
+  .card--word .scene,
+  .card--word .scene--empty {
+    width: 136px;
+    height: 136px;
+  }
+
+  .card--word .stem__zh {
     text-align: left;
-  }
-
-  .card--word .scene {
-    max-width: 96px;
-    max-height: 96px;
-  }
-
-  .card--word .wordcard__side {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: var(--space-2) var(--space-3);
-    align-items: start;
-  }
-
-  .card--word .wordcard__side > .stem__zh,
-  .card--word .wordcard__side > .wordcard__senses,
-  .card--word .wordcard__side > .stack:not(.wordcard__example),
-  .card--word .wordcard__side > .banner {
-    grid-column: 1 / -1;
-  }
-
-  .card--word .wordcard__senses {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: var(--space-2) var(--space-4);
-  }
-
-  .card--word .wordcard__senses > .row {
-    grid-column: 1 / -1;
-  }
-
-  .card--word .wordcard__example {
-    padding: var(--space-2) var(--space-3);
   }
 }
 
@@ -1722,16 +1804,23 @@
     align-items: stretch;
   }
 
+  /* 2026-12-17 修正：去掉 content--col-b 类后，页面失去 display:grid 会退回单列纵向
+     （col-b 整块掉到长列表下方）。这里显式声明网格：主区占 2 轨、侧栏占第 3 轨。 */
   .content--split.content--module-home {
+    display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--space-4);
+    align-items: start;
   }
 
   .content--split.content--module-home > .col-a {
     grid-column: span 2;
+    min-width: 0;
   }
 
   .content--split.content--module-home > .col-b {
     grid-column: 3;
+    min-width: 0;
   }
 }
 
@@ -1748,9 +1837,14 @@
   .content--split.content--module-home .col-a > .packs,
   .content--split.content--module-home .col-a > .parts-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
     gap: var(--space-3);
     align-items: stretch;
+  }
+
+  /* 真题的题库卡（带封面）保持整行，不挤成两列 */
+  .content--split.content--module-home .col-a > .packs {
+    grid-template-columns: minmax(0, 1fr);
   }
 
   /* 真题：保留有价值的「最近成绩」数据（横屏原先只藏在右侧栏 / 移动端内联），

@@ -288,7 +288,7 @@ onMounted(load)
       @primary="next"
     >
       <section class="card card--stem card--stem-photo stack card--word">
-        <div class="row row--between">
+        <div class="row row--between wordcard__head">
           <span class="chip">词卡</span>
           <div class="row">
             <!-- 更多义项弹窗入口 -->
@@ -307,7 +307,7 @@ onMounted(load)
           </div>
         </div>
 
-        <!-- 手机单列纵向；平板起左右分栏（词 + 图 | 释义 + 例句），单释义一屏看完 -->
+        <!-- 手机单列纵向（词/音标/图 → 释义与信息块）；平板左右分栏，卡片吃满学习区高度 -->
         <div class="wordcard__body">
           <div class="wordcard__main">
             <div class="stem">
@@ -323,17 +323,17 @@ onMounted(load)
           <div class="wordcard__side">
             <p v-if="entry?.zh" class="stem__zh">{{ entry.zh }}</p>
 
-            <!-- 多个释义直接列在主卡内：手机允许下拉，平板并排收纳 -->
-            <div v-if="extraSenses.length" class="card card--tint wordcard__senses">
-              <div class="row row--between">
-                <span class="meta">其他义项</span>
+            <!-- 多个释义直接列在主卡内：手机允许下拉，平板在右栏收纳 -->
+            <section v-if="extraSenses.length" class="card card--tint wordcard__block wordcard__senses">
+              <div class="wordcard__block-head">
+                <span class="wordcard__label">其他义项</span>
                 <button class="link" type="button" @click="sensesOpen = true">看例句</button>
               </div>
               <p v-for="(sense, index) in extraSenses" :key="index" class="wordcard__sense">
-                <span v-if="sense.pos" class="meta">{{ sense.pos }}</span>
-                {{ sense.zh }}
+                <span v-if="sense.pos" class="wordcard__pos">{{ sense.pos }}</span>
+                <span>{{ sense.zh }}</span>
               </p>
-            </div>
+            </section>
 
             <!-- D-113：儿童白话升级为“孩子说”气泡，不再是一行灰字 -->
             <div v-if="detail.kidZh" class="kid-say">
@@ -341,9 +341,9 @@ onMounted(load)
               <p class="kid-say__text">{{ detail.kidZh }}</p>
             </div>
 
-            <div v-if="example.en" class="card card--tint stack stack--sm wordcard__example">
-              <div class="row row--between">
-                <p class="meta">例句</p>
+            <section v-if="example.en" class="card card--tint wordcard__block wordcard__example">
+              <div class="wordcard__block-head">
+                <span class="wordcard__label">例句</span>
                 <button
                   v-if="media?.exampleAudio && exampleAudioTrusted"
                   class="btn btn--secondary btn--sm"
@@ -354,12 +354,18 @@ onMounted(load)
                 </button>
               </div>
               <p class="ex__en">{{ example.en }}</p>
-              <p v-if="example.zh" class="muted">{{ example.zh }}</p>
-            </div>
+              <p v-if="example.zh" class="muted wordcard__example-zh">{{ example.zh }}</p>
+            </section>
 
-            <div v-if="detail.kidColl || detail.kidScene" class="stack stack--sm">
-              <p v-if="detail.kidColl" class="meta">搭配 · {{ detail.kidColl }}</p>
-              <p v-if="detail.kidScene" class="meta">场景 · {{ detail.kidScene }}</p>
+            <div v-if="detail.kidColl || detail.kidScene" class="wordcard__meta">
+              <p v-if="detail.kidColl">
+                <span class="wordcard__label">搭配</span>
+                <span>{{ detail.kidColl }}</span>
+              </p>
+              <p v-if="detail.kidScene">
+                <span class="wordcard__label">场景</span>
+                <span>{{ detail.kidScene }}</span>
+              </p>
             </div>
 
             <div v-if="audioHint" class="banner banner--warn" role="status">

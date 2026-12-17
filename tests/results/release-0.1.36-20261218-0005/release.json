@@ -1,0 +1,59 @@
+{
+  "version": "0.1.36",
+  "date": "2026-12-17",
+  "project": "ket2",
+  "pagesProject": "ket2",
+  "branch": "main",
+  "deploymentId": "71806a25-ed1d-46fd-904b-149a9673df56",
+  "deploymentUrl": "https://71806a25.ket2.pages.dev",
+  "productionUrl": "https://ket2.pages.dev",
+  "entry": "assets/index-D7pNwQZk.js",
+  "style": "assets/index-bAYTtZDU.css",
+  "precacheEntries": 17,
+  "gitBranch": "feat/s3-foundation",
+  "rollbackTarget": {
+    "version": "0.1.35",
+    "deploymentId": "0564e3ab-56c9-47d3-b7ae-58f73a133a0e",
+    "entry": "assets/index-0h6B_kew.js"
+  },
+  "worker": {
+    "name": "ket2-cloud",
+    "url": "https://ket2-cloud.tizifree.ccwu.cc",
+    "deployedThisRelease": false,
+    "note": "本轮未改 Worker 源码，未重部署；复跑 19/19，测试家庭已删除。"
+  },
+  "checks": {
+    "npmCheck": "124 files / 725 tests passed",
+    "build": "passed (precache 17 entries, 1846.75 KiB)",
+    "pwa": "passed",
+    "checkProd": "12/12 (线上 v0.1.36，入口 assets/index-D7pNwQZk.js 与本地一致)",
+    "prodSmoke": "28/28 (0 console error)",
+    "workerProdSmoke": "19/19",
+    "browserGates": "check:ui 0 mismatch; check:pages 160/160; font-lg / layout3 / portrait-density passed",
+    "prodVerify": "reading 1024 grid 3 tracks colA 576 / colB 280, list 282x282; reader last-sentence bar 完成本篇 -> done next y=369; reopen completed passage starts 第 1 / 6 句; 0 overflow 0 console error"
+  },
+  "artifacts": [
+    "all-tests.txt",
+    "build.log",
+    "check-pwa.log",
+    "deploy.log",
+    "check-prod.log",
+    "prod-smoke.log",
+    "smoke.json",
+    "worker-prod-smoke.mjs",
+    "worker-prod-smoke.json",
+    "worker-prod-smoke.txt",
+    "prod-r2-check.mjs",
+    "prod-r2-check.txt",
+    "prod-reading-1024.png",
+    "prod-reading-done-412.png",
+    "followup2-20261217/",
+    "card-new.mjs",
+    "verify-r2.mjs",
+    "verify-r-mobile.mjs",
+    "flows2.mjs",
+    "other-flows.mjs",
+    "release.json",
+    "summary.json"
+  ]
+}

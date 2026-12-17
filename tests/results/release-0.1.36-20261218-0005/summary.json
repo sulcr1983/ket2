@@ -1,0 +1,16 @@
+{
+  "version": "0.1.36",
+  "date": "2026-12-17",
+  "status": "deployed",
+  "deploymentId": "71806a25-ed1d-46fd-904b-149a9673df56",
+  "entry": "assets/index-D7pNwQZk.js",
+  "style": "assets/index-bAYTtZDU.css",
+  "precacheEntries": 17,
+  "check": "124 files / 725 tests passed",
+  "pwa": "passed",
+  "checkProd": "12/12",
+  "prodSmoke": "28/28",
+  "workerProdSmoke": "19/19",
+  "rollbackTarget": "0.1.35 / 0564e3ab-56c9-47d3-b7ae-58f73a133a0e",
+  "gitCommit": "pending"
+}

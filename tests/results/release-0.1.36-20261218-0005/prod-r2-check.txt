@@ -1,0 +1,63 @@
+{
+ "home1024": {
+  "disp": "grid",
+  "cols": "280px 280px 280px",
+  "colA": {
+   "x": 120,
+   "y": 226,
+   "w": 576,
+   "h": 1556
+  },
+  "colB": {
+   "x": 712,
+   "y": 226,
+   "w": 280,
+   "h": 654
+  },
+  "listCols": "282px 282px",
+  "overflow": 0
+ },
+ "reader": {
+  "hash": "#/reading/passage/ket-passages-2026/cefr-a2-1-s1",
+  "status": "第 1 / 6 句 · 暂无音频",
+  "overflow": 0
+ },
+ "last": {
+  "status": null,
+  "barBtn": "完成本篇"
+ },
+ "done": {
+  "title": "读完啦 New books this month",
+  "next": {
+   "y": 369,
+   "x": 20,
+   "w": 180
+  },
+  "list": {
+   "y": 369,
+   "x": 210,
+   "w": 182
+  }
+ },
+ "reopen": {
+  "hash": "#/reading/passage/ket-passages-2026/cefr-a2-1-s1",
+  "status": "第 1 / 6 句 · 暂无音频"
+ },
+ "exam1024": {
+  "disp": "grid",
+  "tracks": 3,
+  "aW": 0,
+  "bW": 0,
+  "bY": 0,
+  "overflow": 0
+ },
+ "speaking1024": {
+  "disp": "grid",
+  "tracks": 3,
+  "aW": 0,
+  "bW": 0,
+  "bY": 0,
+  "overflow": 0
+ },
+ "errors": 0
+}

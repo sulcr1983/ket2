@@ -348,8 +348,14 @@ async function uninstall(): Promise<void> {
               <span class="entry__name">{{ passage.title }}</span>
               <span class="entry__sub">{{ passageMeta(passage) }}</span>
             </span>
-            <span class="chip" :class="stateOf(passage) === 'reading' ? 'chip--mint' : ''">
-              {{ stateOf(passage) === 'reading' ? '继续' : '新篇' }}
+            <span
+              class="chip"
+              :class="{
+                'chip--mint': stateOf(passage) === 'done',
+                'chip--amber': stateOf(passage) === 'reading',
+              }"
+            >
+              {{ stateOf(passage) === 'reading' ? '继续' : stateOf(passage) === 'done' ? '已读完' : '新篇' }}
             </span>
             <UIcon name="i-ph-caret-right" />
           </button>

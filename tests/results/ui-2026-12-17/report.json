@@ -1,5 +1,5 @@
 {
-  "base": "http://localhost:5173",
+  "base": "http://127.0.0.1:5173",
   "date": "2026-12-17",
   "baseline": "design/baseline-412.json",
   "viewport": "412×915（原型基线为 phone 档，屏幕 392×895）",
@@ -9,7 +9,7 @@
     "favorites": 2,
     "seeded": 24,
     "totalWords": 82,
-    "deviceId": "dev-a749899b",
+    "deviceId": "dev-4c6ad176",
     "wordPerDay": 80,
     "currentPackId": "ket-core-parts",
     "quiz": {
@@ -103,9 +103,9 @@
           "sizes": []
         },
         "centering": {
-          "ratio": 1.1,
+          "ratio": 1.12,
           "topGap": 8,
-          "bottomGap": -74
+          "bottomGap": -84
         },
         "statCard": {
           "total": 0,
@@ -132,9 +132,9 @@
           "sizes": []
         },
         "centering": {
-          "ratio": 1.67,
+          "ratio": 1.69,
           "topGap": 8,
-          "bottomGap": -494
+          "bottomGap": -504
         },
         "statCard": {
           "total": 0,
@@ -159,9 +159,9 @@
           "sizes": []
         },
         "centering": {
-          "ratio": 3.68,
+          "ratio": 3.42,
           "topGap": 0,
-          "bottomGap": -1974
+          "bottomGap": -1756
         },
         "statCard": {
           "total": 0,
@@ -188,9 +188,9 @@
           "sizes": []
         },
         "centering": {
-          "ratio": 1.15,
+          "ratio": 1.17,
           "topGap": 16,
-          "bottomGap": -138
+          "bottomGap": -148
         },
         "statCard": {
           "total": 0,
@@ -217,9 +217,9 @@
           "sizes": []
         },
         "centering": {
-          "ratio": 1.54,
+          "ratio": 1.56,
           "topGap": 16,
-          "bottomGap": -440
+          "bottomGap": -450
         },
         "statCard": {
           "total": 0,
@@ -254,7 +254,7 @@
     {
       "page": "card",
       "protoScreen": "card",
-      "compared": 19,
+      "compared": 14,
       "issues": [],
       "invariants": {
         "primary": {
@@ -400,9 +400,9 @@
           "sizes": []
         },
         "centering": {
-          "ratio": 0.19,
+          "ratio": 0.2,
           "topGap": 0,
-          "bottomGap": 596
+          "bottomGap": 584
         },
         "statCard": {
           "total": 4,
@@ -429,9 +429,9 @@
           "sizes": []
         },
         "centering": {
-          "ratio": 2.53,
+          "ratio": 2.9,
           "topGap": 0,
-          "bottomGap": -1124
+          "bottomGap": -1378
         },
         "statCard": {
           "total": 0,
@@ -456,9 +456,9 @@
           "sizes": []
         },
         "centering": {
-          "ratio": 6.69,
+          "ratio": 6.77,
           "topGap": 16,
-          "bottomGap": -4476
+          "bottomGap": -4486
         },
         "statCard": {
           "total": 0,
@@ -485,9 +485,9 @@
           "sizes": []
         },
         "centering": {
-          "ratio": 0.68,
+          "ratio": 0.69,
           "topGap": 16,
-          "bottomGap": 235
+          "bottomGap": 225
         },
         "statCard": {
           "total": 0,
@@ -512,9 +512,9 @@
           "sizes": []
         },
         "centering": {
-          "ratio": 2.76,
+          "ratio": 2.81,
           "topGap": 16,
-          "bottomGap": -1402
+          "bottomGap": -1418
         },
         "statCard": {
           "total": 0,
@@ -541,9 +541,9 @@
           "sizes": []
         },
         "centering": {
-          "ratio": 0.84,
+          "ratio": 0.85,
           "topGap": 16,
-          "bottomGap": 111
+          "bottomGap": 101
         },
         "statCard": {
           "total": 0,
@@ -570,9 +570,9 @@
           "sizes": []
         },
         "centering": {
-          "ratio": 2.31,
+          "ratio": 2.35,
           "topGap": 0,
-          "bottomGap": -906
+          "bottomGap": -916
         },
         "statCard": {
           "total": 0,
@@ -599,9 +599,9 @@
           "sizes": []
         },
         "centering": {
-          "ratio": 2.04,
+          "ratio": 2.07,
           "topGap": 16,
-          "bottomGap": -833
+          "bottomGap": -843
         },
         "statCard": {
           "total": 0,
@@ -705,9 +705,9 @@
           "sizes": []
         },
         "centering": {
-          "ratio": 4.43,
+          "ratio": 4.49,
           "topGap": 0,
-          "bottomGap": -2361
+          "bottomGap": -2371
         },
         "statCard": {
           "total": 0,
@@ -821,9 +821,9 @@
           "sizes": []
         },
         "centering": {
-          "ratio": 4,
+          "ratio": 4.06,
           "topGap": 0,
-          "bottomGap": -2069
+          "bottomGap": -2079
         },
         "statCard": {
           "total": 0,
@@ -850,9 +850,9 @@
           "sizes": []
         },
         "centering": {
-          "ratio": 1.53,
+          "ratio": 1.55,
           "topGap": 16,
-          "bottomGap": -433
+          "bottomGap": -443
         },
         "statCard": {
           "total": 0,
@@ -925,6 +925,7 @@
     "pack.chip：探针取到不同元素（原型 `chip chip--mint` / 生产 `chip`），跳过",
     "parts.btnPrimary：原型不可见，跳过",
     "quiz.btnPrimary：原型不可见，跳过",
+    "card.card：探针取到不同元素（原型 `card card--stem card--stem-photo stack` / 生产 `card card--stem card--stem-photo stack card--word`），跳过",
     "read.btnPrimary：探针取到不同元素（原型 `btn btn--primary grow` / 生产 `btn btn--primary btn--block`），跳过",
     "spell.btnPrimary：生产为 disabled 态，跳过",
     "result.chip：原型有 .chip，生产当前态未渲染（条件渲染未命中或生产缺失），需人工确认",
@@ -947,61 +948,36 @@
     "home.app.fontSize：16px → 15px（豁免：D-150（移动端字号档））",
     "home.hero.minHeight：128px → 196px（差 68.0px）（豁免：D-122 决策 4）",
     "home.hero.paddingBottom：8px → 24px（差 16.0px）（豁免：D-122 决策 4）",
-    "home.cardPrimary.boxShadow：rgba(15, 23, 20, 0.04) 0px 2px 4px 0px, rgba(9, 22, 18, 0.34) 0px 22px 44px -24px → rgba(15, 23, 20, 0.04) 0px 2px 4px 0px, rgba(9, 22, 18, 0.34) 0px 22px 44px -24px, rgba(255, 255, 255, 0.18) 0px 1px 0px 0px inset（豁免：D-152（卡面统一质感：所有卡片带内高光））",
-    "home.card.boxShadow：rgba(15, 23, 20, 0.04) 0px 2px 4px 0px, rgba(9, 22, 18, 0.34) 0px 22px 44px -24px → rgba(15, 23, 20, 0.04) 0px 2px 4px 0px, rgba(9, 22, 18, 0.34) 0px 22px 44px -24px, rgba(255, 255, 255, 0.18) 0px 1px 0px 0px inset（豁免：D-152（卡面统一质感：所有卡片带内高光））",
-    "home.tabbar.backgroundColor：rgba(255, 255, 255, 0.94) → rgba(252, 253, 252, 0.82)（豁免：D-151（导航栏视觉升级：磨砂玻璃 + 薄荷胶囊激活态））",
-    "home.tabbar.borderTopColor：rgb(226, 232, 228) → rgba(13, 59, 46, 0.06)（豁免：D-151（导航栏视觉升级：磨砂玻璃 + 薄荷胶囊激活态））",
     "words.app.fontSize：16px → 15px（豁免：D-150（移动端字号档））",
     "words.btnPrimary.fontSize：17px → 15px（豁免：D-143（删除 --fs-strong 17px 档））",
-    "words.card.boxShadow：rgba(15, 23, 20, 0.04) 0px 2px 4px 0px, rgba(9, 22, 18, 0.34) 0px 22px 44px -24px → rgba(15, 23, 20, 0.04) 0px 2px 4px 0px, rgba(9, 22, 18, 0.34) 0px 22px 44px -24px, rgba(255, 255, 255, 0.7) 0px 1px 0px 0px inset（豁免：D-152（卡面统一质感：所有卡片带内高光））",
-    "words.tabbar.backgroundColor：rgba(255, 255, 255, 0.94) → rgba(252, 253, 252, 0.82)（豁免：D-151（导航栏视觉升级：磨砂玻璃 + 薄荷胶囊激活态））",
-    "words.tabbar.borderTopColor：rgb(226, 232, 228) → rgba(13, 59, 46, 0.06)（豁免：D-151（导航栏视觉升级：磨砂玻璃 + 薄荷胶囊激活态））",
     "packs.app.fontSize：16px → 15px（豁免：D-150（移动端字号档））",
     "pack.app.fontSize：16px → 15px（豁免：D-150（移动端字号档））",
     "pack.btnPrimary.fontSize：17px → 15px（豁免：D-143（删除 --fs-strong 17px 档））",
-    "pack.card.boxShadow：rgba(15, 23, 20, 0.04) 0px 1px 2px 0px, rgba(15, 23, 20, 0.18) 0px 12px 28px -18px → rgba(15, 23, 20, 0.04) 0px 1px 2px 0px, rgba(15, 23, 20, 0.18) 0px 12px 28px -18px, rgba(255, 255, 255, 0.7) 0px 1px 0px 0px inset（豁免：D-152（卡面统一质感：所有卡片带内高光））",
     "parts.app.fontSize：16px → 15px（豁免：D-150（移动端字号档））",
-    "parts.card.boxShadow：none → rgba(255, 255, 255, 0.65) 0px 1px 0px 0px inset（豁免：D-152（卡面统一质感：所有卡片带内高光））",
     "quiz.app.fontSize：16px → 15px（豁免：D-150（移动端字号档））",
-    "quiz.card.boxShadow：rgba(15, 23, 20, 0.04) 0px 1px 2px 0px, rgba(15, 23, 20, 0.18) 0px 12px 28px -18px → rgba(15, 23, 20, 0.04) 0px 1px 2px 0px, rgba(15, 23, 20, 0.18) 0px 12px 28px -18px, rgba(255, 255, 255, 0.7) 0px 1px 0px 0px inset（豁免：D-152（卡面统一质感：所有卡片带内高光））",
     "quiz.opt.fontSize：17px → 15px（豁免：D-143（删除 --fs-strong 17px 档））",
-    "quiz.opt.borderTopColor：rgb(212, 221, 215) → rgb(135, 148, 141)（豁免：D-214（控件描边 ≥3:1））",
     "card.app.fontSize：16px → 15px（豁免：D-150（移动端字号档））",
     "card.btnPrimary.fontSize：17px → 15px（豁免：D-143（删除 --fs-strong 17px 档））",
-    "card.card.boxShadow：rgba(15, 23, 20, 0.04) 0px 1px 2px 0px, rgba(15, 23, 20, 0.18) 0px 12px 28px -18px → rgba(15, 23, 20, 0.04) 0px 1px 2px 0px, rgba(15, 23, 20, 0.18) 0px 12px 28px -18px, rgba(255, 255, 255, 0.7) 0px 1px 0px 0px inset（豁免：D-152（卡面统一质感：所有卡片带内高光））",
     "read.app.fontSize：16px → 15px（豁免：D-150（移动端字号档））",
-    "read.card.boxShadow：rgba(15, 23, 20, 0.04) 0px 1px 2px 0px, rgba(15, 23, 20, 0.18) 0px 12px 28px -18px → rgba(15, 23, 20, 0.04) 0px 1px 2px 0px, rgba(15, 23, 20, 0.18) 0px 12px 28px -18px, rgba(255, 255, 255, 0.7) 0px 1px 0px 0px inset（豁免：D-152（卡面统一质感：所有卡片带内高光））",
     "spell.app.fontSize：16px → 15px（豁免：D-150（移动端字号档））",
-    "spell.card.boxShadow：rgba(15, 23, 20, 0.04) 0px 1px 2px 0px, rgba(15, 23, 20, 0.18) 0px 12px 28px -18px → rgba(15, 23, 20, 0.04) 0px 1px 2px 0px, rgba(15, 23, 20, 0.18) 0px 12px 28px -18px, rgba(255, 255, 255, 0.7) 0px 1px 0px 0px inset（豁免：D-152（卡面统一质感：所有卡片带内高光））",
     "result.app.fontSize：16px → 15px（豁免：D-150（移动端字号档））",
     "result.btnPrimary.fontSize：17px → 15px（豁免：D-143（删除 --fs-strong 17px 档））",
-    "result.card.boxShadow：rgba(15, 23, 20, 0.04) 0px 1px 2px 0px, rgba(15, 23, 20, 0.18) 0px 12px 28px -18px → rgba(15, 23, 20, 0.04) 0px 1px 2px 0px, rgba(15, 23, 20, 0.18) 0px 12px 28px -18px, rgba(255, 255, 255, 0.7) 0px 1px 0px 0px inset（豁免：D-152（卡面统一质感：所有卡片带内高光））",
     "reward.app.fontSize：16px → 15px（豁免：D-150（移动端字号档））",
     "reward.btnPrimary.fontSize：17px → 15px（豁免：D-143（删除 --fs-strong 17px 档））",
-    "reward.card.boxShadow：rgba(15, 23, 20, 0.04) 0px 1px 2px 0px, rgba(15, 23, 20, 0.18) 0px 12px 28px -18px → rgba(15, 23, 20, 0.04) 0px 1px 2px 0px, rgba(15, 23, 20, 0.18) 0px 12px 28px -18px, rgba(255, 255, 255, 0.7) 0px 1px 0px 0px inset（豁免：D-152（卡面统一质感：所有卡片带内高光））",
     "stats.app.fontSize：16px → 15px（豁免：D-150（移动端字号档））",
-    "stats.tabbar.backgroundColor：rgba(255, 255, 255, 0.94) → rgba(252, 253, 252, 0.82)（豁免：D-151（导航栏视觉升级：磨砂玻璃 + 薄荷胶囊激活态））",
-    "stats.tabbar.borderTopColor：rgb(226, 232, 228) → rgba(13, 59, 46, 0.06)（豁免：D-151（导航栏视觉升级：磨砂玻璃 + 薄荷胶囊激活态））",
     "me.app.fontSize：16px → 15px（豁免：D-150（移动端字号档））",
-    "me.card.boxShadow：none → rgba(255, 255, 255, 0.65) 0px 1px 0px 0px inset（豁免：D-152（卡面统一质感：所有卡片带内高光））",
     "vocab.app.fontSize：16px → 15px（豁免：D-150（移动端字号档））",
     "wrongbook.app.fontSize：16px → 15px（豁免：D-150（移动端字号档））",
     "wrongbook.btnPrimary.fontSize：17px → 15px（豁免：D-143（删除 --fs-strong 17px 档））",
     "word-settings.app.fontSize：16px → 15px（豁免：D-150（移动端字号档））",
-    "word-settings.card.boxShadow：rgba(15, 23, 20, 0.04) 0px 1px 2px 0px, rgba(15, 23, 20, 0.18) 0px 12px 28px -18px → rgba(15, 23, 20, 0.04) 0px 1px 2px 0px, rgba(15, 23, 20, 0.18) 0px 12px 28px -18px, rgba(255, 255, 255, 0.7) 0px 1px 0px 0px inset（豁免：D-152（卡面统一质感：所有卡片带内高光））",
     "xunfei.app.fontSize：16px → 15px（豁免：D-150（移动端字号档））",
-    "xunfei.card.boxShadow：rgba(15, 23, 20, 0.04) 0px 1px 2px 0px, rgba(15, 23, 20, 0.18) 0px 12px 28px -18px → rgba(15, 23, 20, 0.04) 0px 1px 2px 0px, rgba(15, 23, 20, 0.18) 0px 12px 28px -18px, rgba(255, 255, 255, 0.7) 0px 1px 0px 0px inset（豁免：D-152（卡面统一质感：所有卡片带内高光））",
-    "exam.hero.backgroundImage：radial-gradient(120% 90% at 88% 0%, rgba(167, 227, 198, 0.16) 0%, rgba(167, 227, 198, 0) 60%), linear-gradient(158deg, rgb(13, 59, 46) 0%, rgb(44, 94, 78) 100%) → linear-gradient(90deg, rgba(8, 41, 31, 0.95) 0%, rgba(8, 41, 31, 0.68) 45%, rgba(8, 41, 31, 0.32) 100%), url()（豁免：D-177（三模块 hero 各自出图））",
     "exam.hero.backgroundSize：auto, auto → cover, cover（豁免：D-177（三模块 hero 各自出图））",
     "exam.hero.backgroundPosition：0% 0%, 0% 0% → 100% 50%, 100% 50%（豁免：D-177（三模块 hero 各自出图））",
     "exam.hero.minHeight：auto → 196px（豁免：D-177（三模块 hero 各自出图））",
-    "exam-practice.opt.borderTopColor：rgb(212, 221, 215) → rgb(135, 148, 141)（豁免：D-214（控件描边 ≥3:1））",
-    "exam-mock.opt.borderTopColor：rgb(212, 221, 215) → rgb(135, 148, 141)（豁免：D-214（控件描边 ≥3:1））",
-    "reading.hero.backgroundImage：radial-gradient(120% 90% at 88% 0%, rgba(167, 227, 198, 0.16) 0%, rgba(167, 227, 198, 0) 60%), linear-gradient(158deg, rgb(13, 59, 46) 0%, rgb(44, 94, 78) 100%) → linear-gradient(90deg, rgba(8, 41, 31, 0.95) 0%, rgba(8, 41, 31, 0.68) 45%, rgba(8, 41, 31, 0.32) 100%), url()（豁免：D-177（三模块 hero 各自出图））",
+    "exam-mock.opt.borderTopColor：rgb(13, 59, 46) → rgb(135, 148, 141)（豁免：D-214（控件描边 ≥3:1））",
     "reading.hero.backgroundSize：auto, auto → cover, cover（豁免：D-177（三模块 hero 各自出图））",
     "reading.hero.backgroundPosition：0% 0%, 0% 0% → 100% 50%, 100% 50%（豁免：D-177（三模块 hero 各自出图））",
     "reading.hero.minHeight：auto → 196px（豁免：D-177（三模块 hero 各自出图））",
-    "speaking.hero.backgroundImage：radial-gradient(120% 90% at 88% 0%, rgba(167, 227, 198, 0.16) 0%, rgba(167, 227, 198, 0) 60%), linear-gradient(158deg, rgb(13, 59, 46) 0%, rgb(44, 94, 78) 100%) → linear-gradient(90deg, rgba(8, 41, 31, 0.95) 0%, rgba(8, 41, 31, 0.68) 45%, rgba(8, 41, 31, 0.32) 100%), url()（豁免：D-177（三模块 hero 各自出图））",
     "speaking.hero.backgroundSize：auto, auto → cover, cover（豁免：D-177（三模块 hero 各自出图））",
     "speaking.hero.backgroundPosition：0% 0%, 0% 0% → 100% 50%, 100% 50%（豁免：D-177（三模块 hero 各自出图））",
     "speaking.hero.minHeight：auto → 196px（豁免：D-177（三模块 hero 各自出图））"
