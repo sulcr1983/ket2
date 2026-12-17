@@ -174,7 +174,7 @@ async function stopAndEvaluate(): Promise<void> {
 function reasonText(reason: string): string {
   switch (reason) {
     case 'no-key':
-      return '还没配置讯飞密钥，本次未评分，可以先听一遍示范发音'
+      return '语音评分还没开通，这次不评分，可以先听一遍示范发音'
     case 'offline':
       return '当前离线，本次未评分，可以先听一遍示范发音'
     case '48195':

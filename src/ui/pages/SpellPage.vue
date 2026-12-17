@@ -655,7 +655,7 @@ onBeforeUnmount(clearPeekTimer)
           </button>
         </div>
         <span id="spell-skip-hint" class="sr-only">
-          跳过会把这个词放进错题本，不计错次；不影响本次进度。
+          跳过会把这个词放进错题本，先不算答错；不影响本次进度。
         </span>
 
         <!-- ⑤ 操作提示：说清隐藏交互（点已填字母可退回） -->

@@ -7,7 +7,7 @@
  * 样式全部来自 `src/ui/components.css`，本页不写 scoped（spec 14 §8.2 第 9 条）。
  *
  * - 学习设置：每日新词额度、复习上限（预设 chips + 手动填写任意正整数，不设上限，D-206）
- * - 存储：占用 / 自检 / 持久化申请
+ * - 存储：占用 / 检查本机数据 / 长期保留（原“持久化”）
  * - 备份：导出 / 导入（校验后二次确认，导入前由服务层自动快照）
  * - 入口：词库商店 / 词汇表 / 错题本；版本信息
  */
@@ -133,15 +133,20 @@ async function checkUpdate(): Promise<void> {
   }
 }
 
+/** 空间大小：超过 1 GB 用 GB 显示，避免家长读到「6144.0 MB」这种数字 */
+function fmtSpace(mb: number): string {
+  return mb >= 1024 ? `${(mb / 1024).toFixed(1)} GB` : `${mb.toFixed(1)} MB`
+}
+
 const storageLine = computed(() => {
   const s = storage.value
   if (!s) return '读取中…'
-  if (!s.supported) return '浏览器不支持存储估算'
-  const used = typeof s.usage === 'number' ? `${(s.usage / 1048576).toFixed(1)} MB` : '未知'
-  const free = typeof s.free === 'number' ? `${(s.free / 1048576).toFixed(1)} MB` : '未知'
-  const persisted =
-    s.persisted === true ? '持久化已开启' : s.persisted === false ? '尚未持久化' : '持久化状态未知'
-  return `已用 ${used} · 可用 ${free} · ${persisted}`
+  if (!s.supported) return '这个浏览器查不到存储空间'
+  const used = typeof s.usage === 'number' ? fmtSpace(s.usage / 1048576) : '未知'
+  const free = typeof s.free === 'number' ? fmtSpace(s.free / 1048576) : '未知'
+  const kept =
+    s.persisted === true ? '长期保留已开启' : s.persisted === false ? '还没开启长期保留' : '长期保留状态未知'
+  return `已用 ${used} / 可用 ${free} · ${kept}`
 })
 
 async function load() {
@@ -219,10 +224,10 @@ async function persist() {
     const persisted = storage.value.persisted === true
     storageNoteTone.value = persisted ? 'ok' : 'warn'
     storageNote.value = persisted
-      ? '已开启持久化：系统清理缓存时更不容易删掉本机学习记录。'
+      ? '长期保留已开启：系统清理缓存时更不容易删掉本机学习记录。'
       : granted
-        ? '浏览器已接受申请，但当前仍未标记为持久化；可把应用安装到主屏幕再试。'
-        : '浏览器没有授予持久化；请把应用安装到主屏幕，或在浏览器站点设置中允许存储。'
+        ? '浏览器接受了申请，但还没正式生效；可以先把应用安装到主屏幕再试。'
+        : '浏览器没有同意开启长期保留；可以把应用安装到主屏幕，或在浏览器站点设置里允许保存数据。'
   } finally {
     persisting.value = false
   }
@@ -403,7 +408,7 @@ onMounted(load)
             </button>
           </div>
 
-          <p class="meta">改完立即生效，按自己的节奏来。预设只是快捷选项，也可以直接填写任意正整数，不限最高；复习上限留空表示不限。</p>
+          <p class="meta">改完立即生效。可以直接填任意正整数（不设上限）；复习上限留空 = 不限。</p>
           <p
             v-if="message"
             class="banner"
@@ -418,9 +423,9 @@ onMounted(load)
         <section class="card">
           <span class="card__title">存储</span>
           <p class="meta">{{ storageLine }}</p>
-          <div class="row">
+          <div class="row row--wrap">
             <button class="btn btn--secondary btn--sm" type="button" @click="checkStorage">
-              自检
+              检查本机数据
             </button>
             <button
               class="btn btn--secondary btn--sm"
@@ -430,10 +435,10 @@ onMounted(load)
             >
               {{
                 storage?.persisted === true
-                  ? '已持久化'
+                  ? '长期保留已开启'
                   : persisting
-                    ? '正在申请…'
-                    : '申请持久化'
+                    ? '正在开启…'
+                    : '开启长期保留'
               }}
             </button>
           </div>
@@ -537,19 +542,19 @@ onMounted(load)
 
       <div class="col-b" data-reveal style="--i: 1">
         <section class="card list">
-          <span class="card__title">语音服务</span>
+          <span class="card__title">语音评分（可选）</span>
           <button class="list__item" type="button" @click="router.push({ name: 'xunfei' })">
             <span class="tileicon tileicon--violet"><UIcon name="i-ph-speaker-high-fill" /></span>
-            <span class="grow">讯飞服务</span>
+            <span class="grow">口语语音评分</span>
             <UIcon name="i-ph-caret-right" />
           </button>
-          <p class="meta">口语评分需要配置讯飞密钥；不配置也能使用朗读降级。</p>
+          <p class="meta">口语打分用讯飞语音；不配置也能正常学，只是口语不计分。</p>
         </section>
 
         <section class="card">
           <div class="row">
             <img class="brand__logo brand__logo--lg" src="/assets/generated/logo@2x.webp" alt="小S英语" width="48" height="48" loading="lazy" decoding="async" />
-            <span class="grow">
+            <span class="grow stack stack--sm">
               <span class="card__title">小S英语</span>
               <span class="meta">我家的私人英语教练 · v{{ version }}</span>
             </span>

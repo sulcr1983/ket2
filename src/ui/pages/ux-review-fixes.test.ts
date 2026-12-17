@@ -76,7 +76,7 @@ describe('UI/UX/PWA review fixes (D-214 / T-173 / T-174)', () => {
     for (const v of ['1', '1.08', '1.25', '1.55', '1.65']) {
       expect(tokens).toContain(`--lh-${v === '1' ? 'flat' : v === '1.08' ? 'num' : v === '1.25' ? 'tight' : v === '1.55' ? 'body' : 'reading'}: ${v};`)
     }
-    expect(tokens).toContain('--lh-prose: 1.8;')
+    expect(tokens).toContain('--lh-prose: 2.2;')
     for (const file of ['src/ui/components.css', 'src/ui/patterns.css']) {
       const raw = read(file)
         .split('\n')

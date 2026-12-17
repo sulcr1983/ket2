@@ -190,7 +190,7 @@ onMounted(load)
           </button>
         </div>
 
-        <p class="meta center">MVP-1 只有背单词模块，不显示其他模块的空分组。</p>
+        <p class="meta center">目前这里只显示背单词的错题，其他模块的错题暂时不列。</p>
       </template>
     </div>
 

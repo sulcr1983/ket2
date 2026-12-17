@@ -410,7 +410,7 @@ async function complete(): Promise<void> {
 function reasonText(reason: string): string {
   switch (reason) {
     case 'no-key':
-      return '还没配置讯飞密钥，本次未评分。'
+      return '语音评分还没开通，这次不评分。'
     case 'offline':
       return '当前离线，本次未评分。'
     case '48195':
@@ -567,8 +567,9 @@ async function load(): Promise<void> {
       .filter((row): row is { eid: string; entry: PoolEntry } => Boolean(row.entry))
     favEids.value = new Set((await listFavorites(db).catch(() => [])).map((item) => item.eid))
 
+    // D-222：进入页面从正文顶部开始（D-159 贴顶），不再自动滚到「当前句」——
+    // 大字体 / 长文下会把标题滚到吸顶栏后面，读者也从中间开始看。切句 / 播放时的跟随保留。
     await nextTick()
-    scrollToCurrent()
   } catch (e) {
     error.value = userText(e)
   } finally {

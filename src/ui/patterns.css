@@ -816,13 +816,20 @@
     display: grid;
     grid-template-columns: 168px minmax(0, 1fr);
     gap: var(--space-4);
-    align-items: start;
+    /* D-223：列必须占满高度，回应区（.respond margin-top:auto）才能贴底；
+       内容本身仍按 .learn-col justify-content:flex-start 贴顶（D-159）。 */
+    align-items: stretch;
   }
 
   .learn-rail {
     display: flex;
     position: sticky;
     top: 0;
+    align-self: start;
+  }
+
+  .learn-main > .learn-wrap > .col-b--detail {
+    align-self: start;
   }
 }
 
@@ -968,6 +975,11 @@
     height: var(--ill-entry-w);
   }
 
+  /* D-223：768 竖屏右栏 293px，装饰星标（aria-hidden）挤得「Lumi 陪着你」折成两行；隐藏星标把空间还给名字与按钮 */
+  .content--home .pet-card .stars {
+    display: none;
+  }
+
   /* 背单词：入口 tile 用更大插画与更高卡片承载信息，不靠拉伸 */
   .content--home .stats .card--tile {
     min-height: 150px;
@@ -1048,6 +1060,17 @@
     gap: var(--space-3);
     position: sticky;
     top: 0;
+  }
+}
+
+/* D-223：1024 横屏 .content--float 上浮到 hero 上，.stats-today 在控制卡右侧直接压在深色 hero 图上
+   （深色文字对比度不足）。给它表面底 + 描边 + 内边距，移动端/竖屏保持原纯文本行。 */
+@container app (min-width: 1024px) and (orientation: landscape) {
+  .content--stats .stats-today {
+    background: var(--color-surface);
+    border: var(--border-w) solid var(--color-line);
+    border-radius: var(--radius-row);
+    padding: 10px 14px;
   }
 }
 
@@ -1158,6 +1181,46 @@
   .content.content--detail:not(.content--col-b) > .col-b--detail {
     grid-column: 2;
     grid-row: 1 / span 6;
+    position: sticky;
+    top: 0;
+  }
+}
+
+/* D-223：词汇表列宽重分配。
+   原通用分栏把 1.35fr 给了筛选栏：768 下筛选 395 / 列表 293，1024 下 339 / 275 / 226，
+   主列表反而最窄（vlist__meta 实测被压到 36–54px，释义显示成 adj.…）。
+   筛选栏只需容纳搜索 + 4 个状态 chip +「首字母」触发 chip，收窄后把宽度还给列表。 */
+@container app (min-width: 768px) and (max-width: 1023px) {
+  .content--split.content--col-b-plain.content--vocab {
+    grid-template-columns: minmax(220px, 250px) minmax(0, 1fr);
+  }
+}
+
+@container app (min-width: 1024px) and (orientation: landscape) {
+  .content--split.content--col-b.content--detail.content--vocab {
+    grid-template-columns: minmax(180px, 220px) minmax(0, 1fr) minmax(220px, 240px);
+  }
+}
+
+/* D-223：词库商店横屏空列。
+   PacksPage 的 content 带 content--col-b/content--detail，但只有 col-a 与 col-b--detail；
+   通用三列模板把它压进第 1 列（339px），第 2 列（275px）整列空着。横屏改为「列表 + 辅助栏」两列，
+   卡片两列流（与 768 竖屏一致）。 */
+@container app (min-width: 1024px) and (orientation: landscape) {
+  .content--split.content--col-b.content--detail.content--packs {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(220px, 260px);
+    gap: var(--space-4);
+    align-items: start;
+  }
+
+  .content--split.content--col-b.content--detail.content--packs > .col-a {
+    grid-column: 1;
+  }
+
+  .content--split.content--col-b.content--detail.content--packs > .col-b--detail {
+    grid-column: 2;
+    grid-row: 1;
     position: sticky;
     top: 0;
   }

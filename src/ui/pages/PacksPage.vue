@@ -2,7 +2,8 @@
 /**
  * 词库商店（V2 五大类分组重构；D-101）
  *
- * 结构对齐 V2 商店设计：搜索 / 全部·已下载·可下载 / 五大类分组 / 组内卡片 / 折叠；
+ * 结构对齐 V2 商店设计：搜索 / 全部·已安装·未安装 / 五大类分组 / 组内卡片 / 折叠；
+ * D-222：状态词统一为「已安装 / 未安装 / 使用中」，与「安装」动作同一套说法；标题不再截断。
  * D-215 起增加「专项练习」组，纳入真题 / 读课文 / 口语三个模块内容包。
  * 数据只走 listStorePacks（词包 + 三模块包）；分类来自 pack-taxonomy（D-100/D-101），不在前端猜。
  *
@@ -48,8 +49,8 @@ const downloads = ref<Record<string, DownloadState>>({})
 
 const TABS = [
   ['all', '全部'],
-  ['installed', '已下载'],
-  ['available', '可下载'],
+  ['installed', '已安装'],
+  ['available', '未安装'],
 ] as const
 const SORTS = [
   ['default', '默认排序'],
@@ -168,7 +169,7 @@ function compareRows(a: StorePack, b: StorePack): number {
   return (a.order ?? 0) - (b.order ?? 0) || a.name.localeCompare(b.name, 'zh-Hans-CN')
 }
 
-/** 分组总数/已下载数按完整目录算，不随 tab/search 改变。 */
+/** 分组总数/已安装数按完整目录算，不随 tab/search 改变。 */
 const groupTotals = computed(() => {
   const totals = new Map<string, { total: number; installed: number }>()
   for (const p of packs.value) {
@@ -240,11 +241,11 @@ function stateChips(p: StorePack): Array<{ text: string; tone: string }> {
     showFirstUseHint.value && RECOMMENDED_IDS.has(p.packId)
       ? [{ text: '推荐', tone: 'mint' }]
       : []
-  if (p.packId === currentId.value) return [...recommended, { text: '正在使用', tone: 'mint' }]
+  if (p.packId === currentId.value) return [...recommended, { text: '使用中', tone: 'mint' }]
   if (p.state === 'installed' || p.state === 'needsUpdate') {
-    return [...recommended, { text: '已下载', tone: 'outline' }]
+    return [...recommended, { text: '已安装', tone: 'outline' }]
   }
-  return [...recommended, { text: '未下载', tone: 'outline' }]
+  return [...recommended, { text: '未安装', tone: 'outline' }]
 }
 
 async function load() {
@@ -492,7 +493,7 @@ onMounted(load)
           <img class="empty__art" src="/assets/generated/emptyshelf-96@2x.webp" alt="" width="96" height="96" loading="lazy" decoding="async" />
           <p class="empty__title">{{ hasFilters ? '没有匹配的词库' : '这里还没有词库' }}</p>
           <p class="meta">
-            {{ hasFilters ? '换个关键词或下载状态试试。' : '词库目录暂时读不到，稍后重试。' }}
+            {{ hasFilters ? '换个关键词或安装状态试试。' : '词库目录暂时读不到，稍后重试。' }}
           </p>
           <button
             class="btn btn--primary"
@@ -516,7 +517,7 @@ onMounted(load)
                 <b>{{ g.name }}</b>
                 <span class="meta">{{ g.desc }}</span>
               </span>
-              <span class="chip chip--mint">已下载 {{ g.installed }}/{{ g.total }}</span>
+              <span class="chip chip--mint">已安装 {{ g.installed }}/{{ g.total }}</span>
               <UIcon :name="expanded[g.id] ? 'i-ph-caret-up' : 'i-ph-caret-down'" />
             </button>
 

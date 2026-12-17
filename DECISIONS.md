@@ -4,7 +4,7 @@
 
 > **冲突**：按 `ENGINEERING.md` §2 冲突优先级（D-080 单一真源）；归档只读，仅用于追溯。
 
-> **日期**：2026-12-17　**总数**：D-001～D-221。
+> **日期**：2026-12-17　**总数**：D-001～D-223。
 
 
 ---
@@ -2342,6 +2342,43 @@
 - **影响**：`src/ui/pages/QuizPage.vue`、`src/ui/pages/recognition-variant-wiring.test.ts`、`src/ui/pages/design-quickfix-pages.test.ts`、`docs/spec/01`/`12`/`14`、`DECISIONS.md`、`TASKS.md`。不改判分/FSRS 写入、不改其它关卡反馈。
 - **关联**：D-133、D-140、D-203；T-179。
 - **验证**（2026-12-17，实际执行）：`npm run check` **118 文件 / 684 项全过**；`NODE_OPTIONS= npm run build` 通过（入口 `assets/index-BNzTa5Ba.js`、样式 `assets/index-Bc-XqvGK.css`，precache 88 项）；`check:pwa` 通过；headed 本地冒烟选对后 126ms 跳转到下一关、无「答对了」提示、0 console error（`tests/results/release-0.1.30-20261217-0009/smoke-recognition.json`）；Cloudflare Pages 部署 deployment `85a11393-60b5-4ae0-954f-5af4d137e9cc`，`check:prod` **12/12**、生产浏览器冒烟 **28/28**；`check:pages` 160/0、`check-ui --page quiz` 19 项 OK（单页逻辑改动使用定向门禁，未等待全量 `check:browser`）。Git 提交 `59ee53f` 已推送 `origin/feat/s3-foundation`（`a0d6c62..59ee53f`，无 force）。
+
+#### D-222　UX 交互审计问题修复（2026-12-17，ux-interaction-audit 诊断 Top 5 + 次要项）
+- **状态**：已实施（2026-12-17，用户要求修复 UX 诊断报告列出的全部问题）
+- **来源**：2026-12-17 用户要求「把诊断的问题都修复，做好文档管理和更新」；诊断见 `D:/test/ux-interaction-audit/小S英语前端UX诊断报告-2026-12-17.md`（9 层评分 76/100：可用但需优化）。
+- **决策**：
+  1. **工程术语清除（P1）**：错题本底部、背词设置、我的页、学习页跳过提示、口语与模块页文案改为人话。用户可见文案不得再出现 `MVP-1`、`唯一评分点`、`讯飞评分，失败可降级`、`申请持久化` / `尚未持久化` / `自检`、`讯飞密钥` 等工程词（规则见 `ux-interaction-audit-fixes.test.ts`）；动作与判定规则不变。
+  2. **我的页不折叠高级项**：原报告建议把存储 / 自检 / 语音服务折叠进默认关闭的「高级设置」。768×1024 实测当前两栏内容底距 tabbar 仅约 24px（`col-a` / `col-b` 底 936、tabbar 顶 960），折叠存储（161px）或语音服务（205px）任一都会让栏轨空洞越过 160px（D-168 门禁），且页面没有可补的真实增量信息；按 D-168「不为填白编造内容」，本轮只改文案、不改结构。
+  3. **阅读器逐词热区（P1）**：`--lh-prose` 1.8 → 2.2（仅 `.passage__para` 使用）；`.sent__w` 增加 `padding: 6px 3px; margin: -6px 1px`，把行内词按钮命中高度从 27px 提到 45–46px，同时保持行内排版（margin box = 行高）；横向仍受行内文本约束（窄词最窄约 14px，WCAG 2.5.8 行内文本例外），靠竖向放大 + 词间 2px 空隙降低误触。不改查词 / 逐句音频 / 高亮能力。
+  4. **口语对话唯一主操作（P2）**：空闲与录音中只保留回应区麦克风（开始 / 停止），底栏不再渲染第二个 `.btn--primary`（原「开始说 / 停止并提交」）；文字回答、降级、全部完成时底栏主按钮照旧；空闲 / 录音中「跳过这一轮」独占底栏并 `.grow`。`primary()` / `primaryLabel` 去掉重复分支；不改录音 / 评分 / 降级流程。
+  5. **模块首页卸载入口可理解（P2）**：真题 / 读课文 / 口语首页右上角由 44×44 纯图标（`iconbtn iconbtn--plain` + `i-ph-trash`）改为带文字的 `btn btn--secondary btn--sm`（垃圾桶图标 + 「卸载」），`aria-label` 保留「卸载题库 / 课文包 / 口语包」；卸载确认 Sheet 与影响说明不变。
+  6. **词汇表首字母筛选折叠（P2）**：默认只显示一个 `button.chip`「首字母：全部/当前字母」（`aria-expanded` + `aria-controls="vocab-alpha-bar"`）；点击展开原 `.alpha-bar`（A–Z 全部可见、命中区 44×44、不横滑），选字母或「全部」后收起。D-126「全部可见、不横滑、不缩小命中区」在展开态保持；解决默认态 4 行字母把一屏压到 6 个词的问题。筛选状态仍走 `useVocabFilters` 单例（返回页面保留）。
+  7. **词库商店状态词统一 + 标题不截断（P2）**：tab、卡片状态 chip 与分组计数统一为「已安装 / 未安装 / 使用中」（原「已下载 / 可下载 / 正在使用」）；空态提示同步为「安装状态」；`.pack-card__main .pack__name` 取消单行省略，允许完整换行（spec 14 §3.6.5 ① 对词库商店卡片登记例外：多个词库名前缀相同，截断后无法区分）。不改安装 / 排序 / 自动更新逻辑。
+  8. **额度按钮补名词（P3）**：学习页「减 1 / 加 1」→「今日新词 −1 / 今日新词 +1」，该行加 `row--wrap` 防窄屏溢出；aria-label 与 `session.adjustQuota` 不变。
+  9. **跳过提示统一（P3）**：`LearnShell` 的 `#learn-skip-hint` 与 `SpellPage` 的 `#spell-skip-hint` 统一为「跳过会把这个词放进错题本，先不算答错；不影响本次进度。」；保留 `aria-describedby` 与无确认跳过契约。
+  10. **阅读器进入页从顶部开始（P2，修大字体门禁暴露的问题）**：去掉 `load()` 末尾的 `scrollToCurrent()`，进入阅读页不再自动滚到「当前句」（375 大字体 × 行高 2.2 时会把标题滚到吸顶栏后面，读者从第 3 句开始看）；手动切句 / 播放时的滚动跟随保留（`goSentence` 内 `nextTick(scrollToCurrent)`）。spec 04 §3 同步。
+  11. **不改（按既有决策）**：学习页“上重下空”不做垂直居中 / 拉伸填白（D-159、D-169 与 `check:ui` 短内容页贴顶不变量）；我的页不折叠（D-168，第 2 条）；不改数据 / 同步 / FSRS / 内容包 / 依赖 / 版本号，不部署。
+  12. **门禁与测试**：新增 `src/ui/pages/ux-interaction-audit-fixes.test.ts` 锁定上述规则；更新受影响的旧断言（`ux-review-fixes.test.ts` 的 `--lh-prose` 期望）；不新增豁免、不改 baseline。
+- **影响**：`src/ui/pages/{WrongbookPage,WordSettingsPage,MePage,SpeakingSessionPage,ExamHomePage,ReadingHomePage,SpeakingHomePage,VocabPage,PacksPage,SpellPage,ReadingReaderPage,ReadPage}.vue`、`src/ui/components/LearnShell.vue`、`src/ui/tokens.css`、`src/ui/components.css`、新增测试与旧断言更新、`docs/spec/12`/`14`/`04`、`DECISIONS.md`、`TASKS.md`。
+- **关联**：D-126、D-159、D-168、D-169、D-206、D-214、D-217、D-221；T-180。
+- **验证**（2026-12-17，实际执行）：`npm run check` **119 文件 / 694 项全过**（含新增 `src/ui/pages/ux-interaction-audit-fixes.test.ts` 10 项）；`npm run check:browser` 五项全过——`check:pages` 160/0、`check:font-lg` 160/0（首轮 375 reading-passage 暴露载入自动滚到当前句导致「首块被吸顶栏裁切」，改为进入页从正文顶部开始后复测通过）、`check:ui` 30 页 547 项 0 失败 + 页面级不变量全过 + 豁免仍 61 项且未改 baseline（未参与比对 24 项，含 `speaking-session.btnPrimary` 生产不可见，已人工确认由麦克风承担唯一主操作）、`check:layout3` 20 页通过、`check:portrait-density` 通过（既有豁免 3 项）。本地浏览器实测（`D:/test/ux-interaction-audit/verify-fixes.json` + `audit-shots-after/`，412×915 / 375×667，0 console error）：阅读 76 个词按钮命中高 45px；口语对话页可见 `.btn--primary` 0 个、无「开始说」；三模块首页卸载按钮 83×44 且文字「卸载」；词汇表折叠态可见 14 行（原 6 行）、展开 21 个字母 44px、选字母后收起并筛选；词库商店旧状态词 0 处、长标题完整换行；跳过提示双处一致；额度按钮 115×44；375 四页 0 溢出。未升版本、未构建、未部署。
+
+#### D-223　平板端 UX 诊断与布局修复（2026-12-17，768 竖屏 / 1024 横屏 / 1280）
+- **状态**：已实施（2026-12-17，用户指出「平板端也要做诊断，不能只做移动端」）
+- **来源**：2026-12-17 用 `ux-interaction-audit` 框架补拍 768×1024 / 1024×768 共 21 页（截图 `D:/test/ux-interaction-audit/audit-shots-tablet/`），全部 0 横向溢出、0 console error；但发现 6 处平板专属布局缺陷。
+- **决策**：
+  1. **统计页洞察区单列（P1）**：`@container app (min-width: 768px)` 把 `.stats-insights` 分成 `1.15fr / 0.85fr` 两列，而统计主列实际只有 360–430px，导致「学习趋势」仅 200–240px 宽、`最近 30 天` 仅 148–178px 宽（标题竖排折成三行、热力格过小）。改为洞察区始终单列（趋势、热力各占满主列）；`stats-trend` 150px 高度保留。
+  2. **词汇表列宽重分配（P1）**：768 下筛选栏 395px + 列表 293px、1024 下 339 + 275 + 226，主列表反而最窄，`vlist__meta` 被压到 36–54px（释义显示成 `adj.…`）。VocabPage 的 `.content` 增加 `content--vocab` 类名：768 竖屏 `minmax(220px,250px) minmax(0,1fr)`（实测筛选 250 / 列表 438）；≥1024 横屏 `minmax(180px,220px) minmax(0,1fr) minmax(220px,240px)`（实测 1024：筛选 220 / 列表 380 / 详情 240；1280：220 / 424 / 240）。`col-a--alpha` sticky 规则不变。
+  3. **词库商店横屏空列（P1）**：PacksPage 的 `.content` 带 `content--col-b content--detail` 但只有 `col-a` 与 `col-b--detail`，≥1024 命中的是「主区 + 侧栏 + 辅助栏」三列模板 → `col-a` 只占第 1 列 339px，中间 275px 是空列。新增 ≥1024 横屏 `.content--packs` 规则：两列 `minmax(0,1fr) minmax(220px,260px)`（列表 596 + 辅助栏 260），卡片保持单列（实测 2 列卡片会把「A2–B1 阅读课文」折成两行、「KET 口语场景」从词中间折断）。
+  4. **首页宠物卡折行（P2）**：768 竖屏右栏 293px 下「宠物小屋」被折成两行；`.pet-card .btn { white-space: nowrap; flex: 0 0 auto; }`；同时隐藏装饰星标 `.stars`（`aria-hidden`）把空间还给「Lumi 陪着你」与按钮（修复标题被折成「Lumi 陪 / 着你」）。
+  5. **我的页品牌卡标题粘连（P2）**：`小S英语` 与 `我家的私人英语教练 · v0.1.30` 两个 `span` 行内相连（实测同一行粘连），外层 `.grow` 改 `grow stack stack--sm` 纵向排布。
+  6. **词汇表筛选 chip 换行（随第 2 条）**：筛选栏收窄到 220–250px 后 4 个状态 chip 会横向溢出（已掌握被裁切），筛选行改 `row row--wrap`（375 一行、平板两行）。
+  7. **统计页今日条对比度（随第 1 条）**：1024 横屏 `.content--float` 上浮到 hero 上，`.stats-today` 直接压在深色插画上；1024 横屏给它 `.card` 同款表面底 + 描边 + 内边距。
+  8. **学习页竖屏列高不拉伸（P2）**：≥768 `.learn-wrap` 为 grid 且 `align-items: start`，`.learn-col` 不占满高度，口语对话页 `respond` 的 `margin-top:auto` 失效 → 回应卡下方出现约 330px 空白。改 `align-items: stretch`，`.learn-rail` 显式 `align-self: start`（sticky 不变）；各学习页内容仍 `justify-content: flex-start` 贴顶（D-159），只把空白移到聊天气泡与回应区之间（回应区贴底拇指区）。
+  9. **不改**：不动三端骨架规则（D-167/D-168）、不改 `check:ui` baseline/豁免、不改业务契约/依赖/版本号、不部署。
+- **影响**：`src/ui/patterns.css`、`src/ui/components.css`、`src/ui/pages/VocabPage.vue`、`src/ui/pages/MePage.vue`、`src/ui/pages/ux-interaction-audit-fixes.test.ts`、`docs/spec/14`、`DECISIONS.md`、`TASKS.md`。
+- **关联**：D-159、D-167、D-168、D-169、D-222；T-180。
+- **验证**（2026-12-17，实际执行）：同 T-180 证据；`npm run check` 119 文件 / 694 项；`npm run check:browser` 五项全过且 baseline / 豁免未改；本地实测（`D:/test/ux-interaction-audit/tablet-measure.mjs`、`audit-shots-tablet/after-*.png`，768/1024/1280，0 溢出 0 console error）：统计 `.stats-insights` 宽 430/360/404（原 240/200/225）；词汇表列宽 250+438 / 220+380+240 / 220+424+240，`vlist__meta` 162/131/154（原 54/36/50）；词库商店 1024 列表 596 + 辅助栏 260（原 339 + 空列 275）；首页宠物按钮 75×44 单行、标题单行；我的页标题与副标题上下两行（top 442 / 481）；768 口语回应卡贴底。未升版本、未构建、未部署。
 
 ---
 

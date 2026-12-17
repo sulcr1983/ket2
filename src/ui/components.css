@@ -1575,6 +1575,12 @@ button.chip:disabled {
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.65);
 }
 
+/* D-223：768 竖屏右栏 293px 下「宠物小屋」会被折成两行，按钮文字保持单行 */
+.pet-card .btn {
+  white-space: nowrap;
+  flex: 0 0 auto;
+}
+
 /* ---------- 模块入口：锁定态（D-087） ---------- */
 .mods-locked {
   display: grid;
@@ -4081,8 +4087,10 @@ button.slot {
 }
 
 @container app (min-width: 768px) {
+  /* D-223：统计主列在平板/桌面只有 360–430px，原 1.15fr/0.85fr 双列会把「最近 30 天」
+     压到 148–178px（标题竖排、热力格过小）。洞察区统一单列，趋势与热力各占满主列。 */
   .stats-insights {
-    grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+    grid-template-columns: minmax(0, 1fr);
     align-items: start;
   }
 
@@ -4348,10 +4356,14 @@ button.slot {
   padding: 0;
 }
 
+/* D-222：词库商店卡片标题不再单行省略——多个词库名前缀相同（「强化词 · KET Part1 …」），
+   截断后无法区分。允许完整换行（spec 14 §3.6.5 ① 对商店卡片登记例外）；
+   描述仍保持单行省略，避免卡片过高。 */
 .pack-card__main .pack__name {
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
+  overflow: visible;
+  text-overflow: clip;
+  white-space: normal;
+  text-wrap: pretty;
 }
 
 .pack-card__main .pack__desc {
@@ -4931,10 +4943,14 @@ button.slot {
   color: var(--color-text-muted);
 }
 
-/* 可点词：行内按钮，去掉按钮默认外观，继承正文排版（点词查词，spec 04 §3.3） */
+/* 可点词：行内按钮，去掉按钮默认外观，继承正文排版（点词查词，spec 04 §3.3）。
+   D-222：原命中高度仅 27px（= 行高），手指极易点错邻词。用「上下padding + 等量负margin」
+   把命中高度撑到 ≥44px，同时 margin box 仍等于行高，不破坏行内排版；
+   左右各 3px 内边距 + 1px 外边距让相邻词命中框不重叠（窄词宽度仍受行内文本约束）。 */
 .sent__w {
   display: inline-block;
-  padding: 0;
+  padding: 6px 3px;
+  margin: -6px 1px;
   border: 0;
   background: transparent;
   font: inherit;

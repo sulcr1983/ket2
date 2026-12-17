@@ -228,12 +228,13 @@ async function uninstall(): Promise<void> {
         </div>
         <button
           v-if="installed"
-          class="iconbtn iconbtn--plain"
+          class="btn btn--secondary btn--sm"
           type="button"
           aria-label="卸载课文包"
           @click="confirmUninstall = true"
         >
           <UIcon name="i-ph-trash" />
+          卸载
         </button>
       </div>
       <div class="hero__body">

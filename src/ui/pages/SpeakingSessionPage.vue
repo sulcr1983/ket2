@@ -114,13 +114,23 @@ const timerText = computed(() => {
 })
 
 const showText = computed(() => textMode.value || degrade.value === 'mic-denied')
+/**
+ * 空闲 / 录音中：回应区麦克风是唯一的开始 / 停止操作（D-222）。
+ * 底栏此时不再渲染第二个主按钮，避免「点麦克风还是点开始说」的犹豫。
+ */
+const micOnly = computed(
+  () =>
+    !allDone.value &&
+    (phase.value === 'idle' || phase.value === 'recording') &&
+    !showText.value &&
+    !degrade.value,
+)
 const primaryLabel = computed(() => {
   if (allDone.value) return phase.value === 'completing' ? '正在记录…' : '完成对话'
-  if (phase.value === 'recording') return '停止并提交'
   if (phase.value === 'submitting') return '评分中…'
   if (showText.value) return '提交文字'
   if (degrade.value) return '继续'
-  return '开始说'
+  return ''
 })
 const primaryDisabled = computed(
   () =>
@@ -167,7 +177,7 @@ function degradeText(reason: SpeakingDegradeReason): string {
     case 'recording-decode':
       return '录音没能解析，这一轮先不评分。'
     case 'ise-no-key':
-      return '还没配置讯飞密钥，这一轮先不评分。'
+      return '语音评分还没开通，这一轮先不评分。'
     case 'ise-offline':
       return '现在离线，评测没法提交，这一轮先不评分。'
     case 'ise-invalid-text':
@@ -415,19 +425,11 @@ function primary(): void {
     void complete()
     return
   }
-  if (phase.value === 'recording') {
-    void stopAndSubmit()
-    return
-  }
   if (showText.value) {
     submitText()
     return
   }
-  if (degrade.value) {
-    skip()
-    return
-  }
-  void startRecording()
+  if (degrade.value) skip()
 }
 
 function exit(): void {
@@ -691,13 +693,16 @@ onBeforeUnmount(() => {
       <button
         v-if="!allDone"
         class="btn btn--ghost"
+        :class="{ grow: micOnly }"
         type="button"
         :disabled="phase !== 'idle'"
         @click="skip"
       >
         跳过这一轮
       </button>
+      <!-- 空闲 / 录音中由回应区麦克风承担唯一主操作（D-222），底栏不重复渲染主按钮 -->
       <button
+        v-if="!micOnly"
         class="btn btn--primary grow"
         :class="{ 'is-loading': phase === 'submitting' || phase === 'completing' }"
         type="button"

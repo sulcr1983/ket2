@@ -35,6 +35,12 @@ const actionError = ref('')
 const items = shallowRef<VocabularyItem[]>([])
 // 筛选放模块级单例：返回本页时筛选与滚动位置保持一致，不会出现"换了内容却停在中间"
 const { keyword, bucket, letter, expanded } = useVocabFilters()
+/** D-222：首字母字母条默认折叠为一行触发 chip，展开后仍显示全部字母（不横滑、不缩小 44px 命中区） */
+const alphaOpen = ref(false)
+function pickLetter(next: string): void {
+  letter.value = next
+  alphaOpen.value = false
+}
 const busy = ref('')
 /** D-111：详情统一走底部 Sheet，不再行内展开整页 */
 const sheetOpen = ref(false)
@@ -285,7 +291,7 @@ onMounted(load)
 
     <div
       ref="contentRef"
-      class="content content--split content--col-b-plain content--col-b content--detail"
+      class="content content--split content--col-b-plain content--col-b content--detail content--vocab"
     >
       <aside ref="filterRef" class="col-a col-a--alpha" aria-label="词汇筛选与索引">
       <label class="search">
@@ -299,7 +305,7 @@ onMounted(load)
         />
       </label>
 
-      <div class="row" role="group" aria-label="筛选">
+      <div class="row row--wrap" role="group" aria-label="筛选">
         <button
           v-for="b in BUCKETS"
           :key="b[0]"
@@ -313,13 +319,30 @@ onMounted(load)
         </button>
       </div>
 
-      <div class="alpha-bar" role="group" aria-label="按首字母筛选">
+      <button
+        class="chip chip--outline"
+        type="button"
+        :class="{ 'is-on': letter !== '' }"
+        :aria-expanded="alphaOpen"
+        aria-controls="vocab-alpha-bar"
+        @click="alphaOpen = !alphaOpen"
+      >
+        首字母：{{ letter || '全部' }}
+        <UIcon :name="alphaOpen ? 'i-ph-caret-up' : 'i-ph-caret-down'" />
+      </button>
+      <div
+        v-if="alphaOpen"
+        id="vocab-alpha-bar"
+        class="alpha-bar"
+        role="group"
+        aria-label="按首字母筛选"
+      >
         <button
           type="button"
           class="chip chip--outline"
           :class="{ 'is-on': letter === '' }"
           :aria-pressed="letter === ''"
-          @click="letter = ''"
+          @click="pickLetter('')"
         >
           全部
         </button>
@@ -330,7 +353,7 @@ onMounted(load)
           class="chip chip--outline"
           :class="{ 'is-on': letter === l }"
           :aria-pressed="letter === l"
-          @click="letter = l"
+          @click="pickLetter(l)"
         >
           {{ l }}
         </button>

@@ -33,9 +33,9 @@ import { userText } from '@/ui/composables/errorText'
 type Scope = 'global' | 'pack'
 
 const GATES: Array<{ id: LearningGate; label: string; icon: string; hint: string }> = [
-  { id: 'recognition', label: '识别', icon: 'i-ph-eye', hint: '必开；唯一评分点' },
+  { id: 'recognition', label: '识别', icon: 'i-ph-eye', hint: '必开；只有这一关判对错' },
   { id: 'card', label: '词卡', icon: 'i-ph-cards', hint: '看词形、释义与例句' },
-  { id: 'reading', label: '朗读', icon: 'i-ph-microphone', hint: '讯飞评分，失败可降级' },
+  { id: 'reading', label: '朗读', icon: 'i-ph-microphone', hint: '语音打分；打不了分会自动跳过' },
   { id: 'spelling', label: '拼写', icon: 'i-ph-keyboard', hint: '字母块或键盘输入' },
 ]
 
@@ -482,7 +482,7 @@ onMounted(load)
               {{ option.label }}
             </button>
           </div>
-          <p class="meta">预设只是快捷选项，也可以直接填写任意正整数，不限最高；复习上限留空表示不限。</p>
+          <p class="meta">改完立即生效。可以直接填任意正整数（不设上限）；复习上限留空 = 不限。</p>
         </section>
 
         <section class="card">
@@ -533,10 +533,9 @@ onMounted(load)
         </section>
 
         <section class="card">
-          <span class="card__title">设置如何生效</span>
+          <span class="card__title">设置怎么生效</span>
           <p class="meta">
-            优先级：任务内临时修改 &gt; 当前词库 &gt; 全局 &gt; 出厂默认。任务内修改只在本次学习有效，
-            下一个词自动回到这里的设置。
+            临时改动只在这次学习有效，下一个词会回到这里的设置；其他改动按「当前词库 &gt; 全局 &gt; 默认」生效。
           </p>
         </section>
       </div>

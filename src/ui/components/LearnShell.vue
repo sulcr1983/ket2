@@ -142,7 +142,7 @@ async function changeQuota(delta: number): Promise<void> {
           </div>
         </aside>
         <div class="learn-col">
-          <div v-if="isNewSession && session.plan.value" class="row row--between">
+          <div v-if="isNewSession && session.plan.value" class="row row--between row--wrap">
             <span class="meta">
               今日新词 剩余 {{ session.remainingQuota.value ?? 0 }} / 目标
               {{ session.wordPerDay.value ?? 0 }}
@@ -155,7 +155,7 @@ async function changeQuota(delta: number): Promise<void> {
                 :disabled="adjustingQuota || (session.wordPerDay.value ?? 0) <= 1"
                 @click="changeQuota(-1)"
               >
-                减 1
+                今日新词 −1
               </button>
               <button
                 class="btn btn--secondary btn--sm"
@@ -164,7 +164,7 @@ async function changeQuota(delta: number): Promise<void> {
                 :disabled="adjustingQuota"
                 @click="changeQuota(1)"
               >
-                加 1
+                今日新词 +1
               </button>
             </span>
           </div>
@@ -200,7 +200,7 @@ async function changeQuota(delta: number): Promise<void> {
       </button>
       <!-- 跳过会写错题本，这条后果必须在按钮上可被读屏关联（T-065 自解释） -->
       <span id="learn-skip-hint" class="sr-only">
-        跳过会把这个词放进错题本，稍后可以重刷；不影响本次进度。
+        跳过会把这个词放进错题本，先不算答错；不影响本次进度。
       </span>
       <button
         v-if="primaryLabel"
