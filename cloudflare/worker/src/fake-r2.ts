@@ -60,14 +60,17 @@ export class FakeR2 implements R2BucketLike {
   }> {
     const prefix = options?.prefix ?? ''
     const keys = [...this.objects.keys()].filter((key) => key.startsWith(prefix)).sort()
-    const start = options?.cursor ? Number(options.cursor) : 0
+    // 用「上一页最后一个 key」当游标（与真实 R2 的不透明游标一致）：
+    // 删除前几页的对象后剩余 key 会前移，数字偏移会跳读，key 游标不会。
+    const found = options?.cursor ? keys.findIndex((key) => key > options.cursor!) : 0
+    const start = found < 0 ? keys.length : found
     const limit = options?.limit ?? 1000
     const page = keys.slice(start, start + limit)
     const truncated = start + limit < keys.length
     return {
       objects: page.map((key) => ({ key })),
       truncated,
-      ...(truncated ? { cursor: String(start + limit) } : {}),
+      ...(truncated && page.length ? { cursor: page[page.length - 1] } : {}),
     }
   }
 }
