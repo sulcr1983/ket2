@@ -2345,7 +2345,7 @@
 
 #### D-222　UX 交互审计问题修复（2026-12-17，ux-interaction-audit 诊断 Top 5 + 次要项）
 - **状态**：已实施（2026-12-17，用户要求修复 UX 诊断报告列出的全部问题）
-- **来源**：2026-12-17 用户要求「把诊断的问题都修复，做好文档管理和更新」；诊断见 `D:/test/ux-interaction-audit/小S英语前端UX诊断报告-2026-12-17.md`（9 层评分 76/100：可用但需优化）。
+- **来源**：2026-12-17 用户要求「把诊断的问题都修复，做好文档管理和更新」；诊断见 `delivery/ux-audit-20261217/小S英语前端UX诊断报告-2026-12-17.md`（9 层评分 76/100：可用但需优化；报告与截图/量测数据按 `docs/spec/00` §4 归档于 `delivery/`，不进 Git）。
 - **决策**：
   1. **工程术语清除（P1）**：错题本底部、背词设置、我的页、学习页跳过提示、口语与模块页文案改为人话。用户可见文案不得再出现 `MVP-1`、`唯一评分点`、`讯飞评分，失败可降级`、`申请持久化` / `尚未持久化` / `自检`、`讯飞密钥` 等工程词（规则见 `ux-interaction-audit-fixes.test.ts`）；动作与判定规则不变。
   2. **我的页不折叠高级项**：原报告建议把存储 / 自检 / 语音服务折叠进默认关闭的「高级设置」。768×1024 实测当前两栏内容底距 tabbar 仅约 24px（`col-a` / `col-b` 底 936、tabbar 顶 960），折叠存储（161px）或语音服务（205px）任一都会让栏轨空洞越过 160px（D-168 门禁），且页面没有可补的真实增量信息；按 D-168「不为填白编造内容」，本轮只改文案、不改结构。
@@ -2361,11 +2361,11 @@
   12. **门禁与测试**：新增 `src/ui/pages/ux-interaction-audit-fixes.test.ts` 锁定上述规则；更新受影响的旧断言（`ux-review-fixes.test.ts` 的 `--lh-prose` 期望）；不新增豁免、不改 baseline。
 - **影响**：`src/ui/pages/{WrongbookPage,WordSettingsPage,MePage,SpeakingSessionPage,ExamHomePage,ReadingHomePage,SpeakingHomePage,VocabPage,PacksPage,SpellPage,ReadingReaderPage,ReadPage}.vue`、`src/ui/components/LearnShell.vue`、`src/ui/tokens.css`、`src/ui/components.css`、新增测试与旧断言更新、`docs/spec/12`/`14`/`04`、`DECISIONS.md`、`TASKS.md`。
 - **关联**：D-126、D-159、D-168、D-169、D-206、D-214、D-217、D-221；T-180。
-- **验证**（2026-12-17，实际执行）：`npm run check` **119 文件 / 694 项全过**（含新增 `src/ui/pages/ux-interaction-audit-fixes.test.ts` 10 项）；`npm run check:browser` 五项全过——`check:pages` 160/0、`check:font-lg` 160/0（首轮 375 reading-passage 暴露载入自动滚到当前句导致「首块被吸顶栏裁切」，改为进入页从正文顶部开始后复测通过）、`check:ui` 30 页 547 项 0 失败 + 页面级不变量全过 + 豁免仍 61 项且未改 baseline（未参与比对 24 项，含 `speaking-session.btnPrimary` 生产不可见，已人工确认由麦克风承担唯一主操作）、`check:layout3` 20 页通过、`check:portrait-density` 通过（既有豁免 3 项）。本地浏览器实测（`D:/test/ux-interaction-audit/verify-fixes.json` + `audit-shots-after/`，412×915 / 375×667，0 console error）：阅读 76 个词按钮命中高 45px；口语对话页可见 `.btn--primary` 0 个、无「开始说」；三模块首页卸载按钮 83×44 且文字「卸载」；词汇表折叠态可见 14 行（原 6 行）、展开 21 个字母 44px、选字母后收起并筛选；词库商店旧状态词 0 处、长标题完整换行；跳过提示双处一致；额度按钮 115×44；375 四页 0 溢出。未升版本、未构建、未部署。
+- **验证**（2026-12-17，实际执行）：`npm run check` **119 文件 / 694 项全过**（含新增 `src/ui/pages/ux-interaction-audit-fixes.test.ts` 10 项）；`npm run check:browser` 五项全过——`check:pages` 160/0、`check:font-lg` 160/0（首轮 375 reading-passage 暴露载入自动滚到当前句导致「首块被吸顶栏裁切」，改为进入页从正文顶部开始后复测通过）、`check:ui` 30 页 547 项 0 失败 + 页面级不变量全过 + 豁免仍 61 项且未改 baseline（未参与比对 24 项，含 `speaking-session.btnPrimary` 生产不可见，已人工确认由麦克风承担唯一主操作）、`check:layout3` 20 页通过、`check:portrait-density` 通过（既有豁免 3 项）。本地浏览器实测（`delivery/ux-audit-20261217/data/verify-fixes.json` + `shots/mobile-after/`，412×915 / 375×667，0 console error）：阅读 76 个词按钮命中高 45px；口语对话页可见 `.btn--primary` 0 个、无「开始说」；三模块首页卸载按钮 83×44 且文字「卸载」；词汇表折叠态可见 14 行（原 6 行）、展开 21 个字母 44px、选字母后收起并筛选；词库商店旧状态词 0 处、长标题完整换行；跳过提示双处一致；额度按钮 115×44；375 四页 0 溢出。未升版本、未构建、未部署。
 
 #### D-223　平板端 UX 诊断与布局修复（2026-12-17，768 竖屏 / 1024 横屏 / 1280）
 - **状态**：已实施（2026-12-17，用户指出「平板端也要做诊断，不能只做移动端」）
-- **来源**：2026-12-17 用 `ux-interaction-audit` 框架补拍 768×1024 / 1024×768 共 21 页（截图 `D:/test/ux-interaction-audit/audit-shots-tablet/`），全部 0 横向溢出、0 console error；但发现 6 处平板专属布局缺陷。
+- **来源**：2026-12-17 用 `ux-interaction-audit` 框架补拍 768×1024 / 1024×768 共 21 页（截图 `delivery/ux-audit-20261217/shots/tablet/`），全部 0 横向溢出、0 console error；但发现 6 处平板专属布局缺陷。
 - **决策**：
   1. **统计页洞察区单列（P1）**：`@container app (min-width: 768px)` 把 `.stats-insights` 分成 `1.15fr / 0.85fr` 两列，而统计主列实际只有 360–430px，导致「学习趋势」仅 200–240px 宽、`最近 30 天` 仅 148–178px 宽（标题竖排折成三行、热力格过小）。改为洞察区始终单列（趋势、热力各占满主列）；`stats-trend` 150px 高度保留。
   2. **词汇表列宽重分配（P1）**：768 下筛选栏 395px + 列表 293px、1024 下 339 + 275 + 226，主列表反而最窄，`vlist__meta` 被压到 36–54px（释义显示成 `adj.…`）。VocabPage 的 `.content` 增加 `content--vocab` 类名：768 竖屏 `minmax(220px,250px) minmax(0,1fr)`（实测筛选 250 / 列表 438）；≥1024 横屏 `minmax(180px,220px) minmax(0,1fr) minmax(220px,240px)`（实测 1024：筛选 220 / 列表 380 / 详情 240；1280：220 / 424 / 240）。`col-a--alpha` sticky 规则不变。
@@ -2378,7 +2378,7 @@
   9. **不改**：不动三端骨架规则（D-167/D-168）、不改 `check:ui` baseline/豁免、不改业务契约/依赖/版本号、不部署。
 - **影响**：`src/ui/patterns.css`、`src/ui/components.css`、`src/ui/pages/VocabPage.vue`、`src/ui/pages/MePage.vue`、`src/ui/pages/ux-interaction-audit-fixes.test.ts`、`docs/spec/14`、`DECISIONS.md`、`TASKS.md`。
 - **关联**：D-159、D-167、D-168、D-169、D-222；T-180。
-- **验证**（2026-12-17，实际执行）：同 T-180 证据；`npm run check` 119 文件 / 694 项；`npm run check:browser` 五项全过且 baseline / 豁免未改；本地实测（`D:/test/ux-interaction-audit/tablet-measure.mjs`、`audit-shots-tablet/after-*.png`，768/1024/1280，0 溢出 0 console error）：统计 `.stats-insights` 宽 430/360/404（原 240/200/225）；词汇表列宽 250+438 / 220+380+240 / 220+424+240，`vlist__meta` 162/131/154（原 54/36/50）；词库商店 1024 列表 596 + 辅助栏 260（原 339 + 空列 275）；首页宠物按钮 75×44 单行、标题单行；我的页标题与副标题上下两行（top 442 / 481）；768 口语回应卡贴底。未升版本、未构建、未部署。
+- **验证**（2026-12-17，实际执行）：同 T-180 证据；`npm run check` 119 文件 / 694 项；`npm run check:browser` 五项全过且 baseline / 豁免未改；本地实测（`delivery/ux-audit-20261217/scripts/tablet-measure.mjs`、`shots/tablet/after-*.png`，768/1024/1280，0 溢出 0 console error）：统计 `.stats-insights` 宽 430/360/404（原 240/200/225）；词汇表列宽 250+438 / 220+380+240 / 220+424+240，`vlist__meta` 162/131/154（原 54/36/50）；词库商店 1024 列表 596 + 辅助栏 260（原 339 + 空列 275）；首页宠物按钮 75×44 单行、标题单行；我的页标题与副标题上下两行（top 442 / 481）；768 口语回应卡贴底。未升版本、未构建、未部署。
 
 #### D-224　PWA 更新机制改回官方 virtual:pwa-register + 0.1.31 发布（2026-12-17）
 - **状态**：已实施并上线（2026-12-17，用户反馈「点更新没啥反应、更新记录也没有、是不是没按部署文档部署」，并要求「参考成熟 PWA 更新机制、更新秒速且无痕迹、不要自己造轮子」）
