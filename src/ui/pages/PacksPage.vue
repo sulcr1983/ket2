@@ -33,6 +33,9 @@ const packs = ref<StorePack[]>([])
 const keyword = ref('')
 const tab = ref<'all' | 'installed' | 'available'>('all')
 const sort = ref<'default' | 'name' | 'recent'>('default')
+/** D-226：四分区切换（背单词 / 真题 / 读课文 / 口语），页内 ref，重进商店恢复默认。 */
+type StoreSection = 'words' | 'quiz' | 'reading' | 'speaking'
+const section = ref<StoreSection>('words')
 const busyId = ref('')
 const moduleBusy = ref('')
 const notice = ref('')
@@ -57,6 +60,27 @@ const SORTS = [
   ['name', '名称'],
   ['recent', '最近更新'],
 ] as const
+
+/** D-226：四个模块分区，每个有独立名称与功能说明；模块包来自 listStorePacks 的 module 字段。 */
+interface SectionDef {
+  id: StoreSection
+  name: string
+  desc: string
+  icon: string
+}
+const SECTIONS: SectionDef[] = [
+  { id: 'words', name: '背单词', desc: '词库 · 识别 / 词卡 / 朗读 / 拼写', icon: 'i-ph-books-fill' },
+  { id: 'quiz', name: '真题', desc: '按真实题型练习与模拟考', icon: 'i-ph-exam-fill' },
+  { id: 'reading', name: '读课文', desc: '双语课文 · 逐句音频 · 点词查义', icon: 'i-ph-book-open-text-fill' },
+  { id: 'speaking', name: '口语', desc: 'KET 场景对话 · 录音回答 · 逐轮反馈', icon: 'i-ph-chat-centered-fill' },
+]
+const SECTION_BY_ID = new Map(SECTIONS.map((s) => [s.id, s]))
+/** 模块包在四分区里的显示名，复用 SUB_NAMES 的口径。 */
+const SECTION_PACK_NAME: Record<Exclude<StoreSection, 'words'>, string> = {
+  quiz: '真题',
+  reading: '读课文',
+  speaking: '口语',
+}
 
 interface GroupDef {
   id: string
@@ -111,6 +135,7 @@ const RECOMMENDED_IDS = new Set(['ket-core-parts', 'ket-1500', 'ket-topic-all'])
 const wordPacks = computed(() => packs.value.filter((p) => !p.module))
 const showFirstUseHint = computed(
   () =>
+    section.value === 'words' &&
     wordPacks.value.length > 0 &&
     !wordPacks.value.some((p) => p.state !== 'available') &&
     !keyword.value.trim() &&
@@ -124,7 +149,22 @@ const currentProgress = computed(() => {
   return detail ? Math.round(detail.overall.ratio * 100) : null
 })
 
+/** D-226：当前分区的候选包；背单词=词包，其余=对应模块包。 */
+const sectionPacks = computed(() =>
+  section.value === 'words'
+    ? packs.value.filter((p) => !p.module)
+    : packs.value.filter((p) => p.module === section.value),
+)
+
+/** D-226：模块分区只显示一个分组，词包分区沿用五大类 + 其他。 */
+const sectionGroupDefs = computed<GroupDef[]>(() => {
+  if (section.value === 'words') return [...GROUP_DEFS, OTHER_GROUP]
+  const def = SECTION_BY_ID.get(section.value)!
+  return [{ id: `section-${def.id}`, name: def.name, desc: def.desc, icon: def.icon }]
+})
+
 function groupOf(p: StorePack): string {
+  if (section.value !== 'words') return `section-${section.value}`
   return p.group && GROUP_BY_ID.has(p.group) ? p.group : 'other'
 }
 
@@ -134,7 +174,7 @@ function subName(p: StorePack): string {
 
 const filtered = computed(() => {
   const kw = keyword.value.trim().toLowerCase()
-  let rows = packs.value
+  let rows = sectionPacks.value
   if (tab.value === 'installed') rows = rows.filter((p) => p.state !== 'available')
   else if (tab.value === 'available') rows = rows.filter((p) => p.state === 'available')
   if (kw) {
@@ -172,7 +212,7 @@ function compareRows(a: StorePack, b: StorePack): number {
 /** 分组总数/已安装数按完整目录算，不随 tab/search 改变。 */
 const groupTotals = computed(() => {
   const totals = new Map<string, { total: number; installed: number }>()
-  for (const p of packs.value) {
+  for (const p of sectionPacks.value) {
     const id = groupOf(p)
     const row = totals.get(id) ?? { total: 0, installed: 0 }
     row.total += 1
@@ -190,7 +230,7 @@ const groups = computed(() => {
     list.push(p)
     byGroup.set(id, list)
   }
-  return [...GROUP_DEFS, OTHER_GROUP]
+  return sectionGroupDefs.value
     .map((def) => {
       const rows = (byGroup.get(def.id) ?? []).sort(compareRows)
       const totals = groupTotals.value.get(def.id) ?? { total: rows.length, installed: 0 }
@@ -207,9 +247,8 @@ const groups = computed(() => {
 
 const totalLine = computed(() => {
   const n = filtered.value.length
-  return n === packs.value.length
-    ? `共 ${n} 个内容包`
-    : `筛选出 ${n} 个 / 共 ${packs.value.length} 个内容包`
+  const total = sectionPacks.value.length
+  return n === total ? `共 ${n} 个内容包` : `筛选出 ${n} 个 / 共 ${total} 个内容包`
 })
 
 const hasFilters = computed(
@@ -406,6 +445,23 @@ onMounted(load)
 
     <div class="content content--float content--split content--col-b content--detail content--packs">
       <div class="col-a" data-reveal style="--i: 0">
+        <div class="section-switch" role="tablist" aria-label="内容模块">
+          <button
+            v-for="s in SECTIONS"
+            :key="s.id"
+            type="button"
+            role="tab"
+            class="section-switch__item"
+            :class="{ 'is-on': section === s.id }"
+            :aria-selected="section === s.id"
+            @click="section = s.id"
+          >
+            <UIcon :name="s.icon" />
+            <span>{{ s.name }}</span>
+            <small>{{ s.desc }}</small>
+          </button>
+        </div>
+
         <label class="search">
           <UIcon name="i-ph-magnifying-glass" />
           <input
@@ -627,7 +683,7 @@ onMounted(load)
       </div>
 
       <div class="col-b col-b--detail" data-reveal style="--i: 1">
-        <section v-if="currentRow" class="card card--current">
+        <section v-if="currentRow && section === 'words'" class="card card--current">
           <div class="row">
             <span class="tileicon tileicon--sky"><UIcon name="i-ph-books-fill" /></span>
             <span class="grow">

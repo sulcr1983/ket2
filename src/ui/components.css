@@ -4379,6 +4379,62 @@ button.slot {
   flex: 0 0 auto;
 }
 
+/* D-226：词库商店四模块分区切换。四个等宽入口，每个带图标 + 名称 + 功能说明；
+   只用语义令牌，触控命中 ≥ --tap-min；窄屏说明换行不截断。 */
+.section-switch {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--space-2);
+}
+
+.section-switch__item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-1);
+  min-height: calc(var(--tap-min) + var(--space-4));
+  padding: var(--space-2) var(--space-1);
+  text-align: center;
+  background: var(--color-surface);
+  border: var(--border-w) solid var(--color-line);
+  border-radius: var(--radius-row);
+  color: var(--color-text-muted);
+}
+
+.section-switch__item > svg {
+  width: var(--icon-lg);
+  height: var(--icon-lg);
+  color: var(--color-primary);
+}
+
+.section-switch__item > span {
+  font-size: var(--fs-body);
+  font-weight: 600;
+  color: var(--color-text);
+}
+
+.section-switch__item > small {
+  font-size: var(--fs-meta);
+  line-height: var(--lh-tight);
+  color: var(--color-text-subtle);
+}
+
+.section-switch__item.is-on {
+  border-color: var(--color-primary);
+  background: var(--color-primary-container);
+}
+
+.section-switch__item.is-on > span {
+  color: var(--color-on-primary-container);
+}
+
+@container app (max-width: 639px) {
+  .section-switch {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
 /* D-156：窄屏不隐藏状态 chip（否则「未下载/已下载」的信息丢失），
    改为压小内边距与间距。字号必须 ≥ --fs-meta(13px)，断点用标准 639。
    注意：pack-card__chips 在 375 下实测宽度为 0（被 flex 压没），

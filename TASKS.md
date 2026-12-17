@@ -2,7 +2,7 @@
 
 > **地位**：MVP-1 的唯一执行任务板；不是产品/契约真源。任务范围、验收以 BLUEPRINT、PRODUCT、DECISIONS、docs/spec 为准。已完成任务（T-001～T-181）与证据原文按 `docs/spec/00` §4（D-225）归档在 `docs/archive/TASKS-已完成-2026-12-17.md`。
 >
-> **当前**：2026-12-17；**0.1.31 已部署生产**（deployment `e4313f44-08fa-46f6-8ec7-9e3ff4c0bc8e`，入口 `assets/index-GdGfsjhQ.js` / 样式 `assets/index-CvhM4M3I.css`，precache 17 项，`npm run check:prod` **12/12**、生产浏览器冒烟 **28/28**；旧 0.1.30 客户端实测 5.9 秒静默更新）；`npm run check` **119 文件 / 694 项全过**；无 `DOING`/`TODO`，阻塞 2 项（见 §2）。**本行是发布状态唯一真源**（D-225），其他文档只引用不抄写。
+> **当前**：2026-12-17；**0.1.31 已部署生产**（deployment `e4313f44-08fa-46f6-8ec7-9e3ff4c0bc8e`，入口 `assets/index-GdGfsjhQ.js` / 样式 `assets/index-CvhM4M3I.css`，precache 17 项，`npm run check:prod` **12/12**、生产浏览器冒烟 **28/28**；旧 0.1.30 客户端实测 5.9 秒静默更新）；`npm run check` **121 文件 / 713 项全过**（新增 Worker 鲁棒性测试 13 项 + 商店四分区接线 6 项，见 §2 T-182 / T-183）；无 `DOING`/`TODO`，阻塞 2 项（见 §2）。**本行是发布状态唯一真源**（D-225），其他文档只引用不抄写。
 
 ---
 
@@ -32,11 +32,29 @@
 
 **时间盒**：D-064 目标 2026-12-20 全量 MVP-1（目标非承诺；未达只调日期不砍功能，改期需用户确认）。
 
-**状态口径**（D-092）：完成数与测试数以实测为准；`npm run check` 当前 **119 文件 / 694 项全过**（含 `check:layout` + `check:classes` + `check:inline` + `check:css` + typecheck + test；2026-12-17 实测，见归档中 T-180 / T-181 证据）。
+**状态口径**（D-092）：完成数与测试数以实测为准；`npm run check` 当前 **121 文件 / 713 项全过**（含 `check:layout` + `check:classes` + `check:inline` + `check:css` + typecheck + test；2026-12-17 实测，见 §2 T-182 / T-183 与归档中 T-180 / T-181 证据）。
 
 ---
 
-## 2. 待办与阻塞（2 项）
+## 2. 待办与阻塞（阻塞 2 项；含本轮新增已完成 T-182 / T-183）
+
+- [x] **T-182 Worker 数据持久性 / 保存鲁棒性测试** — DONE 2026-12-17（用户直接要求；不改生产逻辑）
+  - 依据：spec 08 §4.8/§5/§6；D-207；本轮仅补测试与测试替身，不涉及契约/范围变更（无需新 D-xxx）。
+  - 交付物：
+    - [x] `cloudflare/worker/src/robustness.test.ts`（13 项）：重启后令牌/同步/备份可读、head 损坏受控 500 且家庭隔离、分片缺口不跳读、并发 412 后孤儿分片不可见且重传覆盖、去重跨重启、大备份按字节恢复且只留两份、备份索引损坏自恢复、快照丢失明确 404、家庭隔离、畸形/超限请求零写入、R2 限速 503+Retry-After 且 head 不变、1200 对象跨分页删净、绑定码/撤销跨重启生效。
+    - [x] `cloudflare/worker/src/fake-r2.ts`：`list` 游标由数字偏移改为「上一页末 key」（贴近真实 R2 不透明游标；删除前页后剩余 key 前移不再跳读）。仅测试替身，不进部署包。
+  - 验收：`npx vitest run cloudflare/worker/src` **3 文件 / 30 项全过**；`npm run check` **120 文件 / 707 项全过**（较修改前 694 项 +13）；未访问生产 Worker / 真 R2。
+  - 证据：本轮终端实测（2026-12-17 16:50–16:52）；diff 仅 `fake-r2.ts` + 新增 `robustness.test.ts` + 测试计数文档同步。
+
+- [x] **T-183 词库商店四模块分区** — DONE 2026-12-17（用户选择「商店内四分区」；D-226）
+  - 依据：`docs/spec/12` §4.3、`docs/spec/15` §11.4；D-100 / D-101 / D-215 / D-222 / D-226。
+  - 交付物：
+    - [x] `PacksPage.vue` 顶部四分区入口「背单词 / 真题 / 读课文 / 口语」，各带独立功能说明；section 为页内 ref（重进恢复默认），分区过滤词包 / 模块包并各自分组；模块分区隐藏当前词包详情栏；筛选 / 安装 / 排序逻辑不变。
+    - [x] `components.css` 新增 `.section-switch*` 语义令牌样式（4 列，窄屏 2 列，命中 ≥44px）。
+    - [x] `src/ui/pages/packs-four-sections.test.ts`（6 项）：四分区定义与文案、页内状态、分区过滤与分组、tablist 语义、详情栏门控、spec 同步。
+    - [x] 决策 D-226；spec 12 §4.3 / spec 15 §11.4 同步。
+  - 验收：`npm run check` **121 文件 / 713 项全过**（check:classes / check:css 0 违规）；定向 4 文件 25 项全过。不改路由 / 底栏 / store-source 契约 / 安装链路；未升版本、未部署。
+  - 证据：本轮终端实测（2026-12-17 17:03–17:05）；用户经选择确认采用「商店内四分区」而非独立商店页。
 
 - [ ] **T-104 同步与备份** — BLOCKED · L7（a / b 已完成；c 需真实两台设备，当前无设备可测）
   - 依据：`08-同步与备份.md`；D-074；D-103；D-201；D-207；D-208
