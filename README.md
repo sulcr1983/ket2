@@ -7,7 +7,7 @@
   一台平板，一套真正能每天坚持下来的英语学习系统</p>
 
   <p>
-    <img alt="version" src="https://img.shields.io/badge/version-0.1.23-0d3b2e?style=flat-square" />
+    <img alt="version" src="https://img.shields.io/badge/version-0.1.31-0d3b2e?style=flat-square" />
     <img alt="PWA" src="https://img.shields.io/badge/PWA-可安装-2f7d5f?style=flat-square" />
     <img alt="offline" src="https://img.shields.io/badge/offline-离线可用-7a9b5a?style=flat-square" />
     <img alt="local first" src="https://img.shields.io/badge/data-本地优先-c9a24b?style=flat-square" />
@@ -124,7 +124,7 @@
 
 词库商店有 **83 个词库包**：剑桥 KET / PET / 少儿英语，40 个教材同步包，以及四六级、考研、雅思、托福等考试词库。装哪个练哪个，学习进度按词库独立，不会互相覆盖。
 
-学习记录、错词、阅读进度与设置全部保存在设备本地。换设备时用导出 / 导入迁移；云同步正在开发中，完成后会作为可选功能提供。
+学习记录、错词、阅读进度与设置全部保存在设备本地。换设备时用导出 / 导入迁移；也提供可选的云同步（家庭空间），不开同步也能完整使用，双设备实测仍在进行。
 
 - **离线可用**：装好的词库、课文与音频留在本机，飞机上也能背、也能读。
 - **不需要账号**：没有注册、登录、订阅和内购；打开就能用。
@@ -186,18 +186,20 @@
 
 ## 文档
 
-> **地位**：仓库入口；本文是产品介绍，下面是继续深入的技术与决策文档。
+> **地位**：仓库入口；本文是产品介绍，下面是文档导航。文档真源优先级见 `ENGINEERING.md` §2（D-080）；分层与滚动归档规则见 `docs/spec/00` §4（D-225）。**发布状态只看 `TASKS.md` 顶部**。
 
 | 想了解 | 看这里 |
 |---|---|
+| 当前版本、任务与证据 | [TASKS.md](TASKS.md)（顶部「当前」为发布状态唯一真源；§2 为仅剩的 2 项阻塞） |
 | 产品范围与验收口径 | [PRODUCT.md](PRODUCT.md) |
-| 长期路线与模块边界 | [BLUEPRINT.md](BLUEPRINT.md) |
-| 关键决策与取舍 | [DECISIONS.md](DECISIONS.md) |
+| 长期路线与模块边界 | [BLUEPRINT.md](BLUEPRINT.md)（§14 文档地图） |
+| 关键决策与取舍 | [DECISIONS.md](DECISIONS.md)（§1 全量索引；§2 活跃正文 D-190 起；更早全文在 `docs/archive/`） |
 | 架构、数据与存储设计 | [DESIGN.md](DESIGN.md) |
 | 工程规范、测试与发布 | [ENGINEERING.md](ENGINEERING.md) |
-| 当前任务与证据 | [TASKS.md](TASKS.md) |
-| 分模块施工规格 | [docs/spec/](docs/spec/) |
-| 编程协作约束 | [AGENTS.md](AGENTS.md) |
+| 分模块施工规格 | [docs/spec/](docs/spec/)：`00` 目录约定、`01`–`04` 四模块、`05`–`09` 数据与服务、`10` 验收、`11` 工程运行、`12` 信息架构、`13` AI 审计、`14` UI 规范、`15` 服务层契约 |
+| 已完成任务 / 历史决策 / 阶段记录 | `docs/archive/`（只读；D-225 滚动归档在 `TASKS-已完成-2026-12-17.md`、`决策记录-D-059-D-189.md`、`阶段进度记录-2026-12-17.md`） |
+| 一次性诊断 / 审计快照 | `delivery/`（本地物，不进 Git；如 `delivery/ux-audit-20261217/`） |
+| AI 协作约束 | [AGENTS.md](AGENTS.md) |
 
 ---
 
