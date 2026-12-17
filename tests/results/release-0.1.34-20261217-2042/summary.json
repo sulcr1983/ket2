@@ -12,5 +12,5 @@
   "prodSmoke": "28/28",
   "workerProdSmoke": "19/19",
   "rollbackTarget": "0.1.33 / 428c2dfb-9ec3-4969-a41a-b4a12e987637",
-  "gitCommit": "pending"
+  "gitCommit": "5000faa"
 }
