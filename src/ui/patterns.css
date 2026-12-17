@@ -1316,26 +1316,43 @@
   grid-column: 1 / -1;
 }
 
-/* ============================================================
-   审计修正 2026-12-17：平板统计页「主次分区 + 规整网格」重排（T-185）
-   原 1024 横屏是 控制列 / 主列 / 辅助列 三栏 + 控制卡压 hero，
-   视觉上像把格子乱堆；现改为统一纵向节奏：
-     ① 顶部一条通栏控制条（模块 + 范围）
-     ② 主区：今日概览 + 等宽 KPI 一行（1024 四列 / 768 两列）+ 趋势
-     ③ 侧区：词汇掌握 + 需要关注
-   两侧宽度比固定，卡片不再跨栏错位。
-   ============================================================ */
+/* 平板统计页：按行对齐的仪表盘网格（T-185，2026-12-17 重排）
+   参考成熟后台通用结构：全局控制条 → 指标条 → 图表与洞察按行成对排列。
+   同一行左右卡片网格拉伸到等高，底部边缘始终对齐；不再用两根独立长列
+   （侧栏一路拉长会让下拉时左右彻底失衡）。 */
+.stats-attention-block,
+.stats-side-stack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  min-width: 0;
+}
+
 @container app (min-width: 768px) {
   .content--stats {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(240px, 0.55fr);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-areas:
+      "control control"
+      "today today"
+      "banner banner"
+      "kpis kpis"
+      "trend trend"
+      "heat attention"
+      "mastery side"
+      "calendar calendar";
     gap: var(--space-4);
-    align-items: start;
+    align-items: stretch;
+  }
+
+  .content--stats > .stats-main,
+  .content--stats > .stats-side,
+  .content--stats .stats-insights {
+    display: contents;
   }
 
   .content--stats > .stats-control {
-    grid-column: 1 / -1;
-    grid-row: auto;
+    grid-area: control;
     display: flex;
     flex-direction: row;
     align-items: center;
@@ -1353,54 +1370,65 @@
     width: auto;
   }
 
-  .stats-main {
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-4);
-    grid-column: 1;
-    grid-row: auto;
+  .content--stats > .stats-main > .banner {
+    grid-area: banner;
   }
 
-  .stats-side {
-    display: flex;
-    flex-direction: column;
+  .content--stats .stats-today {
+    grid-area: today;
+  }
+
+  .content--stats .stats-kpis {
+    grid-area: kpis;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .content--stats .stats-trend-card {
+    grid-area: trend;
+  }
+
+  .content--stats .stats-mastery {
+    grid-area: mastery;
+  }
+
+  .content--stats .stats-heat {
+    grid-area: heat;
+  }
+
+  .content--stats .stats-attention-block {
+    grid-area: attention;
+  }
+
+  .content--stats .stats-attention-block > .stats {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
     gap: var(--space-3);
-    grid-column: 2;
-    grid-row: auto;
   }
 
-  .stats-kpis {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+  .content--stats .stats-cal {
+    grid-area: calendar;
+  }
+
+  .content--stats .stats-side-stack {
+    grid-area: side;
+  }
+
+  .content--stats .stats-side-stack > .stats-footnote {
+    margin: 0;
   }
 }
 
 @container app (min-width: 1024px) {
   .content--stats {
-    grid-template-columns: minmax(0, 1fr) minmax(260px, 0.48fr);
-  }
-
-  /* 横屏与竖屏的结构差异（spec 14 §2.6.1）：竖屏主区单列堆叠；
-     横屏主区再分「今日概览 + 2×2 指标」与「趋势」两栏，右侧为重点关注栏。 */
-  .stats-main {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 0.9fr);
+    grid-template-columns: repeat(12, minmax(0, 1fr));
     grid-template-areas:
-      "today insights"
-      "kpis insights";
-    align-items: start;
-  }
-
-  .stats-today {
-    grid-area: today;
-  }
-
-  .stats-kpis {
-    grid-area: kpis;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-  .stats-insights {
-    grid-area: insights;
+      "control control control control control control control control control control control control"
+      "today today today today today today today today today today today today"
+      "banner banner banner banner banner banner banner banner banner banner banner banner"
+      "kpis kpis kpis kpis kpis kpis kpis kpis kpis kpis kpis kpis"
+      "trend trend trend trend trend trend trend trend mastery mastery mastery mastery"
+      "heat heat heat heat heat heat heat heat attention attention attention attention"
+      "calendar calendar calendar calendar calendar calendar calendar calendar side side side side";
   }
 }
 
@@ -1421,5 +1449,319 @@
 @container app (min-width: 1024px) {
   .content--stats .stats-trend__labels span:nth-child(even) {
     visibility: hidden;
+  }
+}
+
+/* ============================================================
+   词卡页：单释义一屏展示 + 平板左右分栏（2026-12-17 重排）
+   手机：词/图 → 释义 → 其他义项 → 孩子说 → 例句，单列纵向，多个义项自然下拉；
+   平板起：左栏词 + 音标 + 词图，右栏释义 / 其他义项 / 孩子说 / 例句 / 搭配，
+   单释义在 768/1024 一屏看完，不再被底部主按钮遮住。
+   ============================================================ */
+.card--word {
+  gap: var(--space-3);
+}
+
+.wordcard__body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.wordcard__main {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-2);
+  min-width: 0;
+}
+
+.wordcard__side {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  min-width: 0;
+}
+
+.wordcard__senses {
+  padding: var(--space-2) var(--space-3);
+  gap: var(--space-2);
+}
+
+.wordcard__sense {
+  margin: 0;
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+  color: var(--color-text);
+}
+
+.wordcard__example {
+  padding: var(--space-3);
+  gap: var(--space-2);
+}
+
+@container app (max-width: 767px) {
+  .card--word {
+    padding: 14px;
+    gap: 10px;
+  }
+
+  .card--word .scene {
+    max-width: 88px;
+  }
+
+  .card--word .scene--empty {
+    width: 88px;
+    height: 88px;
+  }
+
+  .card--word .wordcard__side {
+    gap: 10px;
+  }
+
+  .card--word .wordcard__senses,
+  .card--word .wordcard__example {
+    padding: 10px 12px;
+  }
+
+  .card--word .kid-say {
+    padding: 6px 10px;
+  }
+}
+
+@container app (min-width: 768px) {
+  .card--word {
+    padding: 12px 14px;
+    gap: var(--space-2);
+  }
+
+  .card--word .wordcard__body {
+    gap: var(--space-2);
+  }
+
+  /* 平板：词 + 音标与词图并排（省掉竖向一张图的高度），
+     单释义一屏看完；多义项在下方两列排版，避免越拉越长。 */
+  .card--word .wordcard__main {
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+    gap: var(--space-4);
+  }
+
+  .card--word .wordcard__main .stem {
+    text-align: left;
+  }
+
+  .card--word .scene {
+    max-width: 96px;
+    max-height: 96px;
+  }
+
+  .card--word .wordcard__side {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-2) var(--space-3);
+    align-items: start;
+  }
+
+  .card--word .wordcard__side > .stem__zh,
+  .card--word .wordcard__side > .wordcard__senses,
+  .card--word .wordcard__side > .stack:not(.wordcard__example),
+  .card--word .wordcard__side > .banner {
+    grid-column: 1 / -1;
+  }
+
+  .card--word .wordcard__senses {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-2) var(--space-4);
+  }
+
+  .card--word .wordcard__senses > .row {
+    grid-column: 1 / -1;
+  }
+
+  .card--word .wordcard__example {
+    padding: var(--space-2) var(--space-3);
+  }
+}
+
+/* ---------- 讯飞评测明细（D-228 / 官方结果字段） ---------- */
+.pron {
+  gap: var(--space-2);
+}
+
+.pron__dims {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1) var(--space-2);
+}
+
+.pron__dim {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 4px;
+  padding: 2px var(--space-2);
+  border-radius: var(--radius-pill);
+  background: var(--color-surface-muted);
+  font-size: var(--fs-meta);
+  color: var(--color-text-muted);
+}
+
+.pron__dim b {
+  font-size: var(--fs-meta);
+  color: var(--color-text);
+}
+
+.pron__words {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.pron__word {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding: 4px var(--space-2);
+  border: var(--border-w) solid var(--color-line);
+  border-radius: var(--radius-ctl);
+  background: var(--color-surface);
+  min-width: 0;
+}
+
+.pron__word-head {
+  display: inline-flex;
+  align-items: baseline;
+  gap: var(--space-1);
+  font-size: var(--fs-meta);
+}
+
+.pron__score {
+  font-style: normal;
+  font-weight: var(--fw-bold);
+  color: var(--color-primary);
+}
+
+.pron__flag {
+  font-size: var(--fs-meta);
+  color: var(--color-state-danger-on-container);
+}
+
+.pron__sylls,
+.pron__phones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 3px;
+}
+
+.pron__syll,
+.pron__phone {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 2px;
+  padding: 1px 5px;
+  border-radius: var(--radius-ctl);
+  font-size: var(--fs-meta);
+  background: var(--color-accent-mint-container);
+  color: var(--color-accent-mint);
+}
+
+.pron__syll i {
+  font-style: normal;
+  font-weight: var(--fw-bold);
+}
+
+.pron__syll--warn,
+.pron__phone--warn {
+  background: var(--color-state-warn-container);
+  color: var(--color-state-warn-on-container);
+}
+
+.pron__syll--bad,
+.pron__phone--bad {
+  background: var(--color-state-danger-container);
+  color: var(--color-state-danger-on-container);
+}
+
+.pron__phone {
+  background: var(--color-surface-muted);
+  color: var(--color-text-muted);
+}
+
+.pron__advice {
+  margin: 0;
+  padding-left: 1.1em;
+  font-size: var(--fs-meta);
+  line-height: var(--lh-body);
+  color: var(--color-text-muted);
+}
+
+/* ============================================================
+   词库商店 / 模块首页：平板横屏规整分栏（2026-12-17）
+   商店：参考成熟应用商店 / 卡片网格（auto-fill 多列、卡片等高、无默认选中详情栏），
+   竖屏 2 列、横屏 3 列；移除默认把首包「强化词」钉在右侧的窄栏。
+   真题 / 读课文 / 口语首页：删除右侧重复的说明卡，说明收进顶部 ? 帮助弹层；
+   横屏主区占 2 轨、侧栏占 1 轨（与竖屏 2 栏结构仍然不同）。
+   ============================================================ */
+@container app (min-width: 1024px) and (orientation: landscape) {
+  /* 货架式卡片：1024 可用宽度 ~872px 时 2 列（每列 ~432px），标题/状态/按钮不挤；
+     3 轨是页面网格骨架（主区跨满 3 轨），卡片内部按 2 列排。 */
+  .content--split.content--packs {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .content--split.content--packs > .col-a {
+    grid-column: 1 / -1;
+  }
+
+  .content--split.content--packs .packs {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-2);
+    align-items: stretch;
+  }
+
+  .content--split.content--module-home {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .content--split.content--module-home > .col-a {
+    grid-column: span 2;
+  }
+
+  .content--split.content--module-home > .col-b {
+    grid-column: 3;
+  }
+}
+
+@container app (min-width: 1280px) {
+  .content--split.content--packs .packs {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+/* 横屏模块首页（真题 / 读课文 / 口语）：去掉右侧重复说明栏后，
+   主体列表不能拉成一整列——题库 / 课文 / 场景改为两列等高卡片，
+   与顶部继续卡组成「主卡 → 网格」的规整纵向节奏（成熟列表页布局）。 */
+@container app (min-width: 1024px) and (orientation: landscape) {
+  .content--split.content--module-home .col-a > .packs,
+  .content--split.content--module-home .col-a > .parts-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: var(--space-3);
+    align-items: stretch;
+  }
+
+  /* 真题：保留有价值的「最近成绩」数据（横屏原先只藏在右侧栏 / 移动端内联），
+     纯说明卡「两种模式」已移到 ? 帮助弹层，这里不重复占位。 */
+  .content--split.content--module-home .detail-inline {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: var(--space-3);
+  }
+
+  .content--split.content--module-home .detail-inline > section + section {
+    display: none;
   }
 }

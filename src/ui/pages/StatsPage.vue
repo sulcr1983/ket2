@@ -480,7 +480,7 @@ onMounted(load)
             </div>
 
             <div class="stats-insights">
-              <section class="card">
+              <section class="card stats-trend-card">
               <div class="stats-card__head">
                 <div>
                   <div class="card__title">学习趋势</div>
@@ -588,6 +588,7 @@ onMounted(load)
             <p class="meta">点一行查看词汇表里的对应词；掌握 = FSRS 复习状态。</p>
           </section>
 
+          <div class="stats-attention-block">
           <p class="section-title">需要关注 <span class="meta">点开看 Top 20</span></p>
           <div class="stats">
             <button
@@ -607,7 +608,11 @@ onMounted(load)
               <UIcon class="stats-attention__chevron" name="i-ph-caret-right" />
             </button>
           </div>
+          </div>
 
+          <StatsCalendar />
+
+          <div class="stats-side-stack">
           <button
             class="card card--row"
             type="button"
@@ -620,8 +625,6 @@ onMounted(load)
             </span>
             <UIcon name="i-ph-caret-right" />
           </button>
-
-          <StatsCalendar />
 
           <section v-if="pet?.enabled" class="card card--row pet-card" aria-label="宠物状态">
             <div class="pet-house__stage">
@@ -654,6 +657,7 @@ onMounted(load)
             统计只算正常学习与复习，刷题和浏览不计入。薄弱词＝错题中错误≥2次；易忘词＝FSRS
             遗忘≥2次；拼写错误按所选范围统计。用时缺失不估算。统计截至 {{ generatedTime }}，数据仅存本机。
           </p>
+          </div>
           </div>
         </template>
       </template>

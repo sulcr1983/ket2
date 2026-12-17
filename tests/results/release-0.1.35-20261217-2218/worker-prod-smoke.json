@@ -1,0 +1,103 @@
+{
+  "base": "https://ket2-cloud.tizifree.ccwu.cc",
+  "at": "2026-12-17T14:30:47.781Z",
+  "passed": 19,
+  "total": 19,
+  "rows": [
+    {
+      "name": "健康检查",
+      "ok": true,
+      "detail": "status=200"
+    },
+    {
+      "name": "CORS 预检",
+      "ok": true,
+      "detail": "status=204 allow-origin=https://ket2.pages.dev"
+    },
+    {
+      "name": "创建家庭空间",
+      "ok": true,
+      "detail": "familyId=2t2-xVW3WQN381VLs5lE-w status=201"
+    },
+    {
+      "name": "首次推送",
+      "ok": true,
+      "detail": "{\"rev\":1,\"accepted\":3}"
+    },
+    {
+      "name": "拉取",
+      "ok": true,
+      "detail": "rev=1 n=3"
+    },
+    {
+      "name": "重复推送幂等",
+      "ok": true,
+      "detail": "{\"rev\":1,\"accepted\":0}"
+    },
+    {
+      "name": "baseRev 落后 → 412",
+      "ok": true,
+      "detail": "status=412"
+    },
+    {
+      "name": "绑定第二台设备",
+      "ok": true,
+      "detail": "status=200"
+    },
+    {
+      "name": "绑定码一次性",
+      "ok": true,
+      "detail": "status=410"
+    },
+    {
+      "name": "第二台设备拉到记录",
+      "ok": true,
+      "detail": "n=3"
+    },
+    {
+      "name": "上传备份",
+      "ok": true,
+      "detail": "{\"id\":\"9bc1fd41b6eb52fdbe83b06211f125315600534fa4bd3a2ee14dc1ad14ac7cd9\",\"bytes\":91,\"at\":1797517832401}"
+    },
+    {
+      "name": "读取备份概况",
+      "ok": true,
+      "detail": "bytes=91"
+    },
+    {
+      "name": "恢复返回备份数据",
+      "ok": true,
+      "detail": "status=200"
+    },
+    {
+      "name": "设备列表",
+      "ok": true,
+      "detail": "n=2"
+    },
+    {
+      "name": "撤销设备",
+      "ok": true,
+      "detail": "status=200"
+    },
+    {
+      "name": "被撤销设备 401",
+      "ok": true,
+      "detail": "status=401"
+    },
+    {
+      "name": "删除需二次确认",
+      "ok": true,
+      "detail": "status=400"
+    },
+    {
+      "name": "删除云端数据",
+      "ok": true,
+      "detail": "{\"deleted\":4,\"remaining\":false}"
+    },
+    {
+      "name": "删除后令牌失效",
+      "ok": true,
+      "detail": "status=401"
+    }
+  ]
+}

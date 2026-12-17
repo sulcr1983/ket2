@@ -56,8 +56,11 @@ describe('packs page four module sections (D-226)', () => {
     expect(css).toContain('.section-switch__item.is-on {')
   })
 
-  it('hides the word-pack detail rail outside the words section', () => {
-    expect(packs).toContain('v-if="currentRow && section === \'words\'"')
+  it('does not pin a default detail rail on the store page (audit follow-up 2026-12-17)', () => {
+    // 原横屏右侧固定「当前词包（强化词）」卡片：未选中也占 260px，已移除；
+    // 详情走卡片的 查看 Part / 详情 按钮。
+    expect(packs).not.toContain('col-b--detail')
+    expect(packs).toContain('content content--float content--split content--packs')
   })
 
   it('expands module groups by default so packs are installable (audit 2026-12-17)', () => {

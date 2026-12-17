@@ -7,7 +7,7 @@
   一台平板，一套真正能每天坚持下来的英语学习系统</p>
 
   <p>
-    <img alt="version" src="https://img.shields.io/badge/version-0.1.34-0d3b2e?style=flat-square" />
+    <img alt="version" src="https://img.shields.io/badge/version-0.1.35-0d3b2e?style=flat-square" />
     <img alt="PWA" src="https://img.shields.io/badge/PWA-可安装-2f7d5f?style=flat-square" />
     <img alt="offline" src="https://img.shields.io/badge/offline-离线可用-7a9b5a?style=flat-square" />
     <img alt="local first" src="https://img.shields.io/badge/data-本地优先-c9a24b?style=flat-square" />

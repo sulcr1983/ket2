@@ -43,6 +43,7 @@ const sessions = ref<SpeakingSession[]>([])
 const installing = ref(false)
 const installError = ref('')
 const confirmUninstall = ref(false)
+const helpOpen = ref(false)
 const uninstalling = ref(false)
 const uninstallError = ref('')
 const visibleLimit = ref(PAGE_SIZE)
@@ -254,16 +255,26 @@ async function uninstall(): Promise<void> {
           口语
           <span class="topbar__sub">{{ heroSub }}</span>
         </div>
-        <button
-          v-if="installed"
-          class="btn btn--secondary btn--sm"
-          type="button"
-          aria-label="卸载口语包"
+        <div class="row">
+          <button
+            class="iconbtn"
+            type="button"
+            aria-label="模块说明"
+            @click="helpOpen = true"
+          >
+            <UIcon name="i-ph-question" />
+          </button>
+          <button
+            v-if="installed"
+            class="btn btn--secondary btn--sm"
+            type="button"
+            aria-label="卸载口语包"
           @click="confirmUninstall = true"
         >
-          <UIcon name="i-ph-trash" />
-          卸载
-        </button>
+            <UIcon name="i-ph-trash" />
+            卸载
+          </button>
+        </div>
       </div>
       <div class="hero__body">
         <div class="hero__text">
@@ -273,7 +284,7 @@ async function uninstall(): Promise<void> {
       </div>
     </div>
 
-    <div class="content content--float content--split content--col-b-plain content--col-b content--detail">
+    <div class="content content--float content--split content--col-b-plain content--module-home">
       <div class="col-a" data-reveal style="--i: 0">
         <section v-if="continueScene && continueSession" class="card card--float">
           <div class="card-banner">
@@ -383,18 +394,6 @@ async function uninstall(): Promise<void> {
         </section>
       </div>
 
-      <aside class="col-b--detail" aria-label="评分与隐私">
-        <section class="card card--tint">
-          <p class="section-title">怎么算完成</p>
-          <p class="meta">把预设轮次说完就算完成，不要求发音满分。</p>
-          <p class="meta">评分不改 FSRS；语音评分不是唯一依据。</p>
-        </section>
-
-        <section class="card">
-          <p class="section-title">隐私</p>
-          <p class="meta">录音只在结果页临时保留，可回听；离开即删除，不进备份与同步。</p>
-        </section>
-      </aside>
 
       <div class="state-view" data-state="loading" role="status" aria-live="polite">
         <span v-for="i in 4" :key="i" class="skeleton" />
@@ -459,6 +458,19 @@ async function uninstall(): Promise<void> {
         >
           取消
         </button>
+      </div>
+    </SheetShell>
+    <SheetShell v-model:open="helpOpen" title="口语模块说明">
+      <div class="stack stack--sm">
+        <section class="card card--tint stack stack--sm">
+          <p class="section-title">怎么算完成</p>
+          <p class="meta">把预设轮次说完就算完成，不要求发音满分。</p>
+          <p class="meta">评分不改 FSRS；语音评分不是唯一依据。</p>
+        </section>
+        <section class="card stack stack--sm">
+          <p class="section-title">隐私</p>
+          <p class="meta">录音只在结果页临时保留，可回听；离开即删除，不进备份与同步。</p>
+        </section>
       </div>
     </SheetShell>
   </section>

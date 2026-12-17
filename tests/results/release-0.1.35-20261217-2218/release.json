@@ -1,0 +1,54 @@
+{
+  "version": "0.1.35",
+  "date": "2026-12-17",
+  "project": "ket2",
+  "pagesProject": "ket2",
+  "branch": "main",
+  "deploymentId": "0564e3ab-56c9-47d3-b7ae-58f73a133a0e",
+  "deploymentUrl": "https://0564e3ab.ket2.pages.dev",
+  "productionUrl": "https://ket2.pages.dev",
+  "entry": "assets/index-0h6B_kew.js",
+  "style": "assets/index-D3a4U0o_.css",
+  "precacheEntries": 17,
+  "gitBranch": "feat/s3-foundation",
+  "rollbackTarget": {
+    "version": "0.1.34",
+    "deploymentId": "253a7e7c-5c6a-4c0b-b560-782fc4ebbf32",
+    "entry": "assets/index-1awxw5o-.js"
+  },
+  "worker": {
+    "name": "ket2-cloud",
+    "url": "https://ket2-cloud.tizifree.ccwu.cc",
+    "deployedThisRelease": false,
+    "note": "本轮未改 Worker 生产源码，未重新部署；复跑 19/19 冒烟，测试家庭已删除。"
+  },
+  "checks": {
+    "npmCheck": "123 files / 720 tests passed",
+    "build": "passed (precache 17 entries, 1844.36 KiB)",
+    "pwa": "passed",
+    "checkProd": "12/12 (线上 v0.1.35，入口 assets/index-0h6B_kew.js 与本地一致)",
+    "prodSmoke": "28/28 (0 console error)",
+    "workerProdSmoke": "19/19",
+    "prodLayout": "store 1024 -> 432px 432px 2 cols / aside removed; stats rows aligned (trend/mastery 335, heat/attention 597, cal/side 353); exam help button present, no aside; 0 overflow, 0 console error",
+    "browserGates": "check:ui 0 mismatch; check:pages 160/160; font-lg / layout3 / portrait-density passed",
+    "audioSim": "fake mic + mocked ISE WebSocket: read-aloud 100 with 4 dims + word detail; speaking 100; audio decode ok"
+  },
+  "artifacts": [
+    "all-tests.txt",
+    "build.log",
+    "check-pwa.log",
+    "deploy.log",
+    "check-prod.log",
+    "prod-smoke.log",
+    "smoke.json",
+    "worker-prod-smoke.mjs",
+    "worker-prod-smoke.json",
+    "worker-prod-smoke.txt",
+    "prod-layout-check.mjs",
+    "prod-packs-1024.png",
+    "prod-stats-1024.png",
+    "prod-exam-1024.png",
+    "release.json",
+    "summary.json"
+  ]
+}

@@ -37,6 +37,7 @@ const progress = ref<ReadingProgress[]>([])
 const installing = ref(false)
 const installError = ref('')
 const confirmUninstall = ref(false)
+const helpOpen = ref(false)
 const uninstalling = ref(false)
 const uninstallError = ref('')
 const visibleLimit = ref(PAGE_SIZE)
@@ -226,16 +227,26 @@ async function uninstall(): Promise<void> {
           读课文
           <span class="topbar__sub">{{ heroSub }}</span>
         </div>
-        <button
-          v-if="installed"
-          class="btn btn--secondary btn--sm"
-          type="button"
-          aria-label="卸载课文包"
+        <div class="row">
+          <button
+            class="iconbtn"
+            type="button"
+            aria-label="模块说明"
+            @click="helpOpen = true"
+          >
+            <UIcon name="i-ph-question" />
+          </button>
+          <button
+            v-if="installed"
+            class="btn btn--secondary btn--sm"
+            type="button"
+            aria-label="卸载课文包"
           @click="confirmUninstall = true"
         >
-          <UIcon name="i-ph-trash" />
-          卸载
-        </button>
+            <UIcon name="i-ph-trash" />
+            卸载
+          </button>
+        </div>
       </div>
       <div class="hero__body">
         <div class="hero__text">
@@ -245,7 +256,7 @@ async function uninstall(): Promise<void> {
       </div>
     </div>
 
-    <div class="content content--float content--split content--col-b-plain content--col-b content--detail">
+    <div class="content content--float content--split content--col-b-plain content--module-home">
       <div class="col-a" data-reveal style="--i: 0">
         <section v-if="continuePassage" class="card card--float">
           <div class="card-banner">
@@ -366,22 +377,6 @@ async function uninstall(): Promise<void> {
         </section>
       </div>
 
-      <aside class="col-b--detail" aria-label="阅读说明">
-        <section v-if="continuePassage" class="card card--sky">
-          <p class="section-title">最近阅读</p>
-          <p class="card__title">{{ continuePassage.title }}</p>
-          <p class="meta">{{ passageMeta(continuePassage) }}</p>
-          <div class="progress">
-            <div class="progress__fill" :style="{ '--p': continuePct + '%' }" />
-          </div>
-        </section>
-
-        <section class="card">
-          <p class="section-title">读完就算完成</p>
-          <p class="meta">读完一篇 = 完成一次阅读任务，结算星星与能量。</p>
-          <p class="meta">不按阅读时长估算；阅读完成不代表词汇已掌握。</p>
-        </section>
-      </aside>
 
       <div class="state-view" data-state="loading" role="status" aria-live="polite">
         <span v-for="i in 4" :key="i" class="skeleton" />
@@ -446,6 +441,15 @@ async function uninstall(): Promise<void> {
         >
           取消
         </button>
+      </div>
+    </SheetShell>
+    <SheetShell v-model:open="helpOpen" title="读课文模块说明">
+      <div class="stack stack--sm">
+        <section class="card card--tint stack stack--sm">
+          <p class="section-title">读完就算完成</p>
+          <p class="meta">读完一篇 = 完成一次阅读任务，结算星星与能量。</p>
+          <p class="meta">不按阅读时长估算；阅读完成不代表词汇已掌握。</p>
+        </section>
       </div>
     </SheetShell>
   </section>

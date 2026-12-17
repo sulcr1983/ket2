@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it } from 'vitest'
-import { evaluateSentence, evaluateWord, parseIseXml } from './ise'
+import { __resetWordCategoryFallback, evaluateSentence, evaluateWord, parseIseXml } from './ise'
 
 const XML = `<read_word version="1.1" total_score="4.5" accuracy_score="4.2" fluency_score="4.7" integrity_score="4.0" standard_score="4.3">
   <word content="apple" total_score="4.5" global_index="0" dp_message="0"/>
@@ -63,6 +63,7 @@ const keys = { appid: 'appid123', apikey: 'key456', apisecret: 'secret789' }
 afterEach(() => {
   FakeWebSocket.instances = []
   FakeWebSocket.reply = 'ok'
+  __resetWordCategoryFallback()
 })
 
 describe('iFlytek ISE XML parser', () => {
@@ -81,8 +82,53 @@ describe('iFlytek ISE XML parser', () => {
       fluency: 94,
       completeness: 80,
       standard: 86,
-      words: [{ word: 'apple', score: 90, dpMessage: 0 }],
+      coverage: 1,
+      isRejected: false,
+      tag: 'read_word',
+      words: [
+        {
+          word: 'apple',
+          score: 90,
+          dpMessage: 0,
+          accuracy: null,
+          error: null,
+          syllables: [],
+          phonemes: [],
+        },
+      ],
     })
+  })
+
+  it('parses official syllable/phoneme detail and sentence breakdown', () => {
+    const XML = `<xml><read_chapter version="1.1" total_score="4.0" accuracy_score="4.2" fluency_score="3.8" integrity_score="4.0" standard_score="4.1" word_count="3">
+      <sentence index="0" content="I see a cat." total_score="4.0" accuracy_score="4.2" fluency_score="3.8" standard_score="4.1" word_count="4">
+        <word content="see" total_score="4.5" global_index="1" dp_message="0" beg_pos="10" end_pos="40">
+          <syll syll_score="4.5" content="see" syll_accent="1" serr_msg="0"/>
+          <phone dp_message="0" content="s" beg_pos="10" end_pos="20"/>
+          <phone dp_message="128" content="iy" beg_pos="20" end_pos="40"/>
+        </word>
+        <word content="a" total_score="3.0" global_index="2" dp_message="16">
+          <syll syll_score="3.0" content="a" syll_accent="0" serr_msg="1"/>
+        </word>
+      </sentence>
+    </read_chapter></xml>`
+    const parsed = parseIseXml(XML)
+    expect(parsed).toMatchObject({
+      score: 80,
+      completeness: 80,
+      coverage: 2 / 3,
+      sentences: [{ index: 0, content: 'I see a cat.', score: 80 }],
+    })
+    expect(parsed?.words[0]).toMatchObject({
+      word: 'see',
+      score: 90,
+      syllables: [{ text: 'see', score: 90, accent: true, error: null }],
+      phonemes: [
+        { text: 's', dpMessage: 0 },
+        { text: 'iy', dpMessage: 128 },
+      ],
+    })
+    expect(parsed?.words[1]).toMatchObject({ word: 'a', score: 60, error: 'Omission' })
   })
 
   it('returns null when there is no total score', () => {

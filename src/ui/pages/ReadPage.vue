@@ -24,7 +24,8 @@ import { useLearningSession, setLastOutcome } from '@/ui/composables/useLearning
 import { getEntry } from '@/services/content/read'
 import type { PoolEntry } from '@/core/pack'
 import { getIseKeys } from '@/services/secrets'
-import { evaluateWord, type IseKeys } from '@/platform/ise'
+import { evaluateWord, type IseKeys, type IseResult } from '@/platform/ise'
+import PronDetail from '@/ui/components/PronDetail.vue'
 import { startRecording, type RecordingSession } from '@/platform/recorder'
 import { submitReading } from '@/services/learning/reading'
 import { getGateConfig } from '@/services/settings'
@@ -45,6 +46,8 @@ const audioHint = audioPlayer.hint
 const phase = ref<Phase>('idle')
 const score = ref<number | null>(null)
 const scored = ref(false)
+/** 本次评分的官方明细（词/音节/分维度）；未评分或换词时清空 */
+const detail = ref<IseResult | null>(null)
 /** 未评分时的原因文案（中性色展示，不用错误色） */
 const degradeText = ref('')
 
@@ -81,6 +84,7 @@ watch(
   async () => {
     score.value = null
     scored.value = false
+  detail.value = null
     degradeText.value = ''
     audioHint.value = ''
     phase.value = 'idle'
@@ -116,6 +120,7 @@ async function toggleRecord(): Promise<void> {
   degradeText.value = ''
   score.value = null
   scored.value = false
+  detail.value = null
 
   const started = await startRecording({
     // D-113：孩子读完停顿后 VAD 自动停，直接进入评分，不用再点一次
@@ -153,6 +158,7 @@ async function stopAndEvaluate(): Promise<void> {
   if (iseOutcome.ok) {
     scored.value = true
     score.value = iseOutcome.result.score
+    detail.value = iseOutcome.result
   } else {
     degradeText.value = reasonText(iseOutcome.reason)
   }
@@ -262,6 +268,7 @@ onBeforeUnmount(() => {
 
 <template>
   <LearnShell
+    :show-aside="false"
     :index="session.index.value + 1"
     :total="session.total.value"
     stage="朗读"
@@ -332,6 +339,7 @@ onBeforeUnmount(() => {
         <span class="stars" :aria-label="`${starCount} 星`">
           <UIcon v-for="n in 3" :key="n" :name="n <= starCount ? 'i-ph-star-fill' : 'i-ph-star'" />
         </span>
+        <PronDetail :result="detail" />
       </div>
 
       <!-- 未评分（原型 speakUnscored，中性色不用错误色） -->

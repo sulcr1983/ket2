@@ -1,0 +1,16 @@
+{
+  "version": "0.1.35",
+  "date": "2026-12-17",
+  "status": "deployed",
+  "deploymentId": "0564e3ab-56c9-47d3-b7ae-58f73a133a0e",
+  "entry": "assets/index-0h6B_kew.js",
+  "style": "assets/index-D3a4U0o_.css",
+  "precacheEntries": 17,
+  "check": "123 files / 720 tests passed",
+  "pwa": "passed",
+  "checkProd": "12/12",
+  "prodSmoke": "28/28",
+  "workerProdSmoke": "19/19",
+  "rollbackTarget": "0.1.34 / 253a7e7c-5c6a-4c0b-b560-782fc4ebbf32",
+  "gitCommit": "pending"
+}

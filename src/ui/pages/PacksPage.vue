@@ -449,7 +449,7 @@ onMounted(load)
       </div>
     </div>
 
-    <div class="content content--float content--split content--col-b content--detail content--packs">
+    <div class="content content--float content--split content--packs">
       <div class="col-a" data-reveal style="--i: 0">
         <div class="section-switch" role="tablist" aria-label="内容模块">
           <button
@@ -686,33 +686,6 @@ onMounted(load)
 
           <p class="meta center">{{ totalLine }}</p>
         </template>
-      </div>
-
-      <div class="col-b col-b--detail" data-reveal style="--i: 1">
-        <section v-if="currentRow && section === 'words'" class="card card--current">
-          <div class="row">
-            <span class="tileicon tileicon--sky"><UIcon name="i-ph-books-fill" /></span>
-            <span class="grow">
-              <span class="pack__name">{{ currentRow.name }}</span>
-              <span class="pack__desc">
-                {{ currentRow.desc }} · v{{ currentRow.version }}
-              </span>
-            </span>
-          </div>
-          <div class="row">
-            <button
-              class="btn btn--primary btn--sm grow"
-              type="button"
-              @click="openParts(currentRow)"
-            >
-              查看 Part
-            </button>
-            <button class="btn btn--secondary btn--sm" type="button" @click="openPack(currentRow)">
-              详情
-            </button>
-          </div>
-          <p class="meta">横屏下这里显示选中内容包摘要；竖屏走独立详情页。</p>
-        </section>
       </div>
     </div>
   </section>

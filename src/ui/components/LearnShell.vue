@@ -32,6 +32,8 @@ const props = withDefaults(
     /** 顶栏右侧额外操作（如切换题型） */
     rightIcon?: string
     rightLabel?: string
+    /** 横屏右侧步骤提示栏（词卡 / 朗读等页内容重复时关闭） */
+    showAside?: boolean
   }>(),
   {
     canSkip: true,
@@ -40,6 +42,7 @@ const props = withDefaults(
     primaryDisabled: false,
     rightIcon: '',
     rightLabel: '',
+    showAside: true,
   },
 )
 
@@ -174,7 +177,7 @@ async function changeQuota(delta: number): Promise<void> {
         </div>
 
         <!-- 横屏专用步骤辅助栏：竖屏隐藏；横屏提供本题操作说明，不重复本轮数字 -->
-        <aside class="col-b--detail" aria-label="横屏操作辅助">
+        <aside v-if="showAside" class="col-b--detail" aria-label="横屏操作辅助">
           <section class="card card--tint">
             <p class="section-title">{{ stage }}关</p>
             <p class="card__title">按步完成</p>

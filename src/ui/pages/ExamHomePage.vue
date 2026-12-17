@@ -44,6 +44,7 @@ const installError = ref('')
 const starting = ref('')
 const actionError = ref('')
 const confirmUninstall = ref(false)
+const helpOpen = ref(false)
 const uninstalling = ref(false)
 const uninstallError = ref('')
 
@@ -332,16 +333,26 @@ async function uninstall(): Promise<void> {
           真题
           <span class="topbar__sub">{{ heroSub }}</span>
         </div>
-        <button
-          v-if="primary"
-          class="btn btn--secondary btn--sm"
-          type="button"
-          aria-label="卸载题库"
+        <div class="row">
+          <button
+            class="iconbtn"
+            type="button"
+            aria-label="模块说明"
+            @click="helpOpen = true"
+          >
+            <UIcon name="i-ph-question" />
+          </button>
+          <button
+            v-if="primary"
+            class="btn btn--secondary btn--sm"
+            type="button"
+            aria-label="卸载题库"
           @click="confirmUninstall = true"
         >
-          <UIcon name="i-ph-trash" />
-          卸载
-        </button>
+            <UIcon name="i-ph-trash" />
+            卸载
+          </button>
+        </div>
       </div>
       <div class="hero__body">
         <div class="hero__text">
@@ -351,7 +362,7 @@ async function uninstall(): Promise<void> {
       </div>
     </div>
 
-    <div class="content content--float content--split content--col-b-plain content--col-b content--detail">
+    <div class="content content--float content--split content--col-b-plain content--module-home">
       <div class="col-a" data-reveal style="--i: 0">
         <div v-if="actionError" class="banner banner--error" role="alert">
           <UIcon name="i-ph-warning-circle-fill" />
@@ -528,38 +539,6 @@ async function uninstall(): Promise<void> {
         </div>
       </div>
 
-      <aside class="col-b--detail" aria-label="最近成绩">
-        <section class="card card--sky">
-          <p class="section-title">最近成绩</p>
-          <template v-if="latestResult">
-            <p class="card__title">{{ latestResult.score }} / {{ latestResult.total }}</p>
-            <p class="meta">
-              正确率 {{ latestResult.pct }}% · 用时 {{ formatDuration(latestResult.durationMs) }} ·
-              {{ formatDayLabel(latestResult.submittedAt) }}
-            </p>
-            <div class="progress">
-              <div class="progress__fill" :style="{ '--p': latestResult.pct + '%' }" />
-            </div>
-            <button
-              class="btn btn--secondary btn--block"
-              type="button"
-              @click="router.push({ name: 'examReport', params: { sessionId: latestResult.sessionId } })"
-            >
-              看成绩报告
-            </button>
-          </template>
-          <template v-else>
-            <p class="card__title">还没有成绩</p>
-            <p class="meta">提交一次练习或模拟考后，这里会显示最近一次得分。</p>
-          </template>
-        </section>
-
-        <section class="card">
-          <p class="section-title">两种模式</p>
-          <p class="meta"><b>练习</b>：一题一页，可改答案、跳过、标记，每题后看解析。</p>
-          <p class="meta"><b>模拟考</b>：倒计时、暂停停表、自动保存，提交后不能改答案。</p>
-        </section>
-      </aside>
 
       <div class="state-view" data-state="loading" role="status" aria-live="polite">
         <span v-for="i in 4" :key="i" class="skeleton" />
@@ -623,6 +602,19 @@ async function uninstall(): Promise<void> {
         >
           取消
         </button>
+      </div>
+    </SheetShell>
+    <SheetShell v-model:open="helpOpen" title="真题模块说明">
+      <div class="stack stack--sm">
+        <section class="card card--tint stack stack--sm">
+          <p class="section-title">两种模式</p>
+          <p class="meta"><b>练习</b>：一题一页，可改答案、跳过、标记，每题后看解析。</p>
+          <p class="meta"><b>模拟考</b>：倒计时、暂停停表、自动保存，提交后不能改答案。</p>
+        </section>
+        <section class="card stack stack--sm">
+          <p class="section-title">成绩与错题</p>
+          <p class="meta">提交一次练习或模拟考后，首页「最近成绩」显示得分；错题与薄弱词在对应入口查看。</p>
+        </section>
       </div>
     </SheetShell>
   </section>

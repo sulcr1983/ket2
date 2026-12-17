@@ -42,7 +42,8 @@ import { listFavorites } from '@/services/learning/library'
 import { settleSession, type SettleResult } from '@/services/pet/settle'
 import { getPetView, type PetView } from '@/services/pet/read'
 import { getIseKeys } from '@/services/secrets'
-import { evaluateSentence, type IseKeys } from '@/platform/ise'
+import { evaluateSentence, type IseKeys, type IseResult } from '@/platform/ise'
+import PronDetail from '@/ui/components/PronDetail.vue'
 import { startRecording, type RecordingSession } from '@/platform/recorder'
 import { userText } from '@/ui/composables/errorText'
 
@@ -86,6 +87,7 @@ const favEids = ref<Set<string>>(new Set())
 const readPhase = ref<ReadPhase>('idle')
 const readScore = ref<number | null>(null)
 const readScored = ref(false)
+const readDetail = ref<IseResult | null>(null)
 const readHint = ref('')
 const readCount = ref(0)
 const keys = ref<IseKeys | null>(null)
@@ -441,6 +443,7 @@ async function toggleRead(): Promise<void> {
   readHint.value = ''
   readScore.value = null
   readScored.value = false
+  readDetail.value = null
   const started = await startRecording({
     onAutoStop: () => {
       void stopAndEvaluate()
@@ -477,6 +480,7 @@ async function stopAndEvaluate(): Promise<void> {
   if (evaluated.ok) {
     readScored.value = true
     readScore.value = evaluated.result.score
+    readDetail.value = evaluated.result
   }
 
   try {
@@ -538,6 +542,7 @@ async function load(): Promise<void> {
   readHint.value = ''
   readScore.value = null
   readScored.value = false
+  readDetail.value = null
   stopAudio()
 
   try {
@@ -836,6 +841,7 @@ onBeforeUnmount(() => {
                 <b>本次评分</b>
                 <span class="chip chip--mint">{{ readScore }} 分</span>
               </div>
+              <PronDetail :result="readDetail" />
             </div>
             <div v-else-if="readHint" class="card card--tint stack stack--sm">
               <div class="row row--between">

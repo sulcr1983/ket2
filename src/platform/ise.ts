@@ -4,10 +4,39 @@ export interface IseKeys {
   apisecret: string
 }
 
+export interface IseSyllableScore {
+  text: string
+  score: number | null
+  /** 官方 serr_msg：音节读错 / 未重读等 */
+  error: string | null
+  accent: boolean
+}
+
+export interface IsePhonemeScore {
+  text: string
+  score: number | null
+  dpMessage: number | null
+}
+
 export interface IseWordScore {
   word: string
   score: number | null
   dpMessage: number | null
+  /** 词级准确度（部分题型只给 total_score） */
+  accuracy?: number | null
+  /** 官方 dp_message 语义：Omission / Insertion / Repeat / Replace */
+  error?: string | null
+  syllables?: IseSyllableScore[]
+  phonemes?: IsePhonemeScore[]
+}
+
+export interface IseSentenceScore {
+  index: number
+  content: string
+  score: number | null
+  accuracy: number | null
+  fluency: number | null
+  standard: number | null
 }
 
 export interface IseResult {
@@ -17,9 +46,23 @@ export interface IseResult {
   completeness: number | null
   standard: number | null
   words: IseWordScore[]
+  /** 句子/篇章题型按句汇总（单词题型为空数组） */
+  sentences?: IseSentenceScore[]
+  category?: string | null
+  tag?: string | null
+  isRejected?: boolean
+  coverage?: number | null
 }
 
 const TO100 = (value: number): number => Math.max(0, Math.min(100, Math.round(value * 20)))
+
+/** 官方 dp_message：16 漏读 / 32 增读 / 64 回读 / 128 替换 */
+const ISE_DP: Record<number, string> = {
+  16: 'Omission',
+  32: 'Insertion',
+  64: 'Repeat',
+  128: 'Replace',
+}
 
 function attrOf(source: string, name: string): string | null {
   const match = new RegExp(`(?:^|[\\s])${name}="([^"]*)"`).exec(source)
@@ -32,10 +75,21 @@ function numOf(value: string | null): number | null {
   return Number.isFinite(parsed) ? parsed : null
 }
 
+function to100(value: number | null): number | null {
+  return value === null ? null : TO100(value)
+}
+
+/**
+ * 讯飞语音评测（流式版）英文结果解析（按官方「语音评测试题格式及结果说明」层级）：
+ *   read_word / read_sentence / read_chapter → sentence（按句）→ word（按词）→ syll / phone。
+ * 伪词 sil / fil（静音 / 噪音）无 global_index 也无 total_score，直接跳过（官方注意事项）。
+ * 与 V1 speech.js 的 parseIseXml 同口径；任何字段缺失都按 null 处理，拿不到总分才返回 null。
+ */
 export function parseIseXml(xml: string): IseResult | null {
   const source = String(xml ?? '')
   const scoreTag = /<(read_\w+)\b([^>]*\btotal_score="[^"]*"[^>]*)>/.exec(source)
   if (!scoreTag) return null
+  const tag = scoreTag[1]
   const attributes = scoreTag[2]
   const total = numOf(attrOf(attributes, 'total_score'))
   if (total === null) return null
@@ -44,23 +98,106 @@ export function parseIseXml(xml: string): IseResult | null {
   const fluency = numOf(attrOf(attributes, 'fluency_score'))
   const integrity = numOf(attrOf(attributes, 'integrity_score'))
   const standard = numOf(attrOf(attributes, 'standard_score'))
+  const wordCount = numOf(attrOf(attributes, 'word_count'))
 
   const words: IseWordScore[] = []
-  const wordPattern = /<word\b([^>]*)>/g
-  for (;;) {
-    const match = wordPattern.exec(source)
-    if (!match) break
-    const wordAttributes = match[1]
-    const globalIndex = numOf(attrOf(wordAttributes, 'global_index'))
-    const hasScore = /(?:^|[\s])total_score="/.test(wordAttributes)
-    if (globalIndex === null && !hasScore) continue
-    const score = numOf(attrOf(wordAttributes, 'total_score'))
-    words.push({
-      word: attrOf(wordAttributes, 'content') ?? '',
-      score: score === null ? null : TO100(score),
-      dpMessage: numOf(attrOf(wordAttributes, 'dp_message')),
-    })
+  const sentences: IseSentenceScore[] = []
+
+  const buildWord = (wordAttrs: string, inner: string): IseWordScore | null => {
+    const gi = numOf(attrOf(wordAttrs, 'global_index'))
+    const hasScore = /(?:^|[\s])total_score="/.test(wordAttrs)
+    if (gi === null && !hasScore) return null
+    const dp = numOf(attrOf(wordAttrs, 'dp_message'))
+    const score5 = numOf(attrOf(wordAttrs, 'total_score'))
+    const acc5 = numOf(attrOf(wordAttrs, 'accuracy_score'))
+    const syllables: IseSyllableScore[] = []
+    const phonemes: IsePhonemeScore[] = []
+
+    const syllRe = /<syll\b([^>]*?)\/>|<syll\b([^>]*)>([\s\S]*?)<\/syll>/g
+    let sm: RegExpExecArray | null
+    while ((sm = syllRe.exec(inner))) {
+      const sa = sm[1] ?? sm[2] ?? ''
+      const syllInner = sm[3] ?? ''
+      const syllScore = numOf(attrOf(sa, 'syll_score'))
+      const serr = attrOf(sa, 'serr_msg')
+      syllables.push({
+        text: attrOf(sa, 'content') ?? '',
+        score: to100(syllScore),
+        error: !serr || serr === '0' ? null : serr,
+        accent: attrOf(sa, 'syll_accent') === '1',
+      })
+      const phoneRe = /<phone\b([^>]*?)\/?>/g
+      let pm: RegExpExecArray | null
+      while ((pm = phoneRe.exec(syllInner))) {
+        phonemes.push({
+          text: attrOf(pm[1], 'content') ?? '',
+          score: null,
+          dpMessage: numOf(attrOf(pm[1], 'dp_message')),
+        })
+      }
+    }
+    if (!phonemes.length) {
+      const phoneRe = /<phone\b([^>]*?)\/?>/g
+      let pm: RegExpExecArray | null
+      while ((pm = phoneRe.exec(inner))) {
+        phonemes.push({
+          text: attrOf(pm[1], 'content') ?? '',
+          score: null,
+          dpMessage: numOf(attrOf(pm[1], 'dp_message')),
+        })
+      }
+    }
+
+    return {
+      word: attrOf(wordAttrs, 'content') ?? '',
+      score: to100(score5),
+      dpMessage: dp,
+      accuracy: to100(acc5),
+      error: dp === null || dp === 0 ? null : (ISE_DP[dp] ?? 'Error'),
+      syllables,
+      phonemes,
+    }
   }
+
+  // ① 按 <sentence> 分块（官方 read_sentence / read_chapter 结果结构）
+  const sentenceRe = /<sentence\b([^>]*)>([\s\S]*?)<\/sentence>/g
+  let sm2: RegExpExecArray | null
+  while ((sm2 = sentenceRe.exec(source))) {
+    const sa = sm2[1]
+    const body = sm2[2]
+    const indexRaw = numOf(attrOf(sa, 'index'))
+    const sentence: IseSentenceScore = {
+      index: indexRaw === null ? sentences.length : Math.round(indexRaw),
+      content: attrOf(sa, 'content') ?? '',
+      score: to100(numOf(attrOf(sa, 'total_score')) ?? numOf(attrOf(sa, 'score'))),
+      accuracy: to100(numOf(attrOf(sa, 'accuracy_score'))),
+      fluency: to100(numOf(attrOf(sa, 'fluency_score'))),
+      standard: to100(numOf(attrOf(sa, 'standard_score'))),
+    }
+    const wordRe = /<word\b([^>]*)>([\s\S]*?)<\/word>/g
+    let wm: RegExpExecArray | null
+    while ((wm = wordRe.exec(body))) {
+      const word = buildWord(wm[1], wm[2])
+      if (word) words.push(word)
+    }
+    sentences.push(sentence)
+  }
+
+  // ② 单词题型 / 旧格式：没有 <sentence> 包裹，或 <word> 自闭合
+  if (!words.length) {
+    const wordRe = /<word\b([^>]*)>([\s\S]*?)<\/word>|<word\b([^>]*?)\/>/g
+    let wm: RegExpExecArray | null
+    while ((wm = wordRe.exec(source))) {
+      const word = buildWord(wm[1] ?? wm[3] ?? '', wm[2] ?? '')
+      if (word) words.push(word)
+    }
+  }
+
+  // 覆盖率按官方口径：漏读（dp=16）不算已读；插入/回读/替换不算漏读
+  const refCount =
+    wordCount ?? words.filter((word) => word.dpMessage !== 32).length ?? words.length
+  const omitted = words.filter((word) => word.dpMessage === 16).length
+  const coverage = refCount > 0 ? Math.max(0, Math.min(1, (refCount - omitted) / refCount)) : null
 
   return {
     score: TO100(total),
@@ -69,8 +206,13 @@ export function parseIseXml(xml: string): IseResult | null {
     completeness: integrity === null ? null : TO100(integrity),
     standard: standard === null ? null : TO100(standard),
     words,
+    ...(sentences.length ? { sentences } : {}),
+    tag,
+    isRejected: attrOf(attributes, 'is_rejected') === 'true',
+    coverage,
   }
 }
+
 
 export type IseFailureReason =
   | 'no-key'
@@ -152,11 +294,23 @@ function isOffline(): boolean {
   return typeof navigator !== 'undefined' && navigator.onLine === false
 }
 
+/** read_word 未开通时按 V1 口径降级到 read_sentence，并记住结果避免每次再试错。 */
+let wordCategoryFallback = false
+
+export function __resetWordCategoryFallback(): void {
+  wordCategoryFallback = false
+}
+
 export async function evaluateWord(
   input: EvaluateWordInput,
   options: EvaluateWordOptions = {},
 ): Promise<IseOutcome> {
-  return evaluate(input, options, { category: 'read_word', marker: '[word]' })
+  if (!wordCategoryFallback) {
+    const primary = await evaluate(input, options, { category: 'read_word', marker: '[word]' })
+    if (primary.ok || primary.reason !== '48195') return primary
+    wordCategoryFallback = true
+  }
+  return evaluate(input, options, { category: 'read_sentence', marker: '[content]' })
 }
 
 /**

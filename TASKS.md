@@ -2,7 +2,7 @@
 
 > **地位**：MVP-1 的唯一执行任务板；不是产品/契约真源。任务范围、验收以 BLUEPRINT、PRODUCT、DECISIONS、docs/spec 为准。已完成任务（T-001～T-181）与证据原文按 `docs/spec/00` §4（D-225）归档在 `docs/archive/TASKS-已完成-2026-12-17.md`。
 >
-> **当前**：2026-12-17；**0.1.34 已部署生产**（deployment `253a7e7c-5c6a-4c0b-b560-782fc4ebbf32`，入口 `assets/index-1awxw5o-.js` / 样式 `assets/index-CYA4EEhT.css`，precache 17 项，`npm run check:prod` **12/12**、生产浏览器冒烟 **28/28**（0 console error）、服务器端 Worker 生产冒烟 **19/19**（测试家庭已清空）；回滚目标 0.1.33 `428c2dfb-9ec3-4969-a41a-b4a12e987637`；快照 `tests/results/release-0.1.34-20261217-2042/`）；`npm run check` **122 文件 / 716 项全过**（新增录音竞态 2 项 + 模块分组回归 1 项，见 §2 T-185）；无 `DOING`/`TODO`，阻塞 2 项（见 §2）。**本行是发布状态唯一真源**（D-225），其他文档只引用不抄写。
+> **当前**：2026-12-17；**0.1.35 已部署生产**（deployment `0564e3ab-56c9-47d3-b7ae-58f73a133a0e`，入口 `assets/index-0h6B_kew.js` / 样式 `assets/index-D3a4U0o_.css`，precache 17 项，`npm run check:prod` **12/12**、生产浏览器冒烟 **28/28**（0 console error）、生产布局核验通过（商店 1024 两列 432/432、统计逐行对齐、模块首页「?」帮助且无侧栏）、服务器端 Worker 生产冒烟 **19/19**（测试家庭已清空）；回滚目标 0.1.34 `253a7e7c-5c6a-4c0b-b560-782fc4ebbf32`；快照 `tests/results/release-0.1.35-20261217-2218/`）；`npm run check` **123 文件 / 720 项全过**（新增 ISE 明细 1 项 + 发音建议 3 项，见 §2 T-186）；无 `DOING`/`TODO`，阻塞 2 项（见 §2）。**本行是发布状态唯一真源**（D-225），其他文档只引用不抄写。
 
 ---
 
@@ -28,7 +28,7 @@
 | 后置 | 0 | — |
 | 下一阶段 | 0 | — |
 
-**下一项**：**T-104c 真实双设备验证（需两台真实设备）**；**T-106 真机验收**（`docs/spec/10` §10，需用户执行）；当前无 `DOING`/`TODO`。最近完成 T-185（D-228：对抗性审计修复 + 平板统计分区 + 录音竞态 + 模块包可见性，0.1.34 已发布，证据 `tests/results/release-0.1.34-20261217-2042/`）。
+**下一项**：**T-104c 真实双设备验证（需两台真实设备）**；**T-106 真机验收**（`docs/spec/10` §10，需用户执行）；当前无 `DOING`/`TODO`。最近完成 T-186（D-229：讯飞评分明细 + 平板统计/词卡/商店/模块首页布局，0.1.35 已发布，证据 `tests/results/release-0.1.35-20261217-2218/`）。
 
 **时间盒**：D-064 目标 2026-12-20 全量 MVP-1（目标非承诺；未达只调日期不砍功能，改期需用户确认）。
 
@@ -36,7 +36,7 @@
 
 ---
 
-## 2. 待办与阻塞（阻塞 2 项；含本轮新增已完成 T-182 / T-183 / T-184 / T-185）
+## 2. 待办与阻塞（阻塞 2 项；含本轮新增已完成 T-182 / T-183 / T-184 / T-185 / T-186）
 
 - [x] **T-182 Worker 数据持久性 / 保存鲁棒性测试** — DONE 2026-12-17（用户直接要求；不改生产逻辑）
   - 依据：spec 08 §4.8/§5/§6；D-207；本轮仅补测试与测试替身，不涉及契约/范围变更（无需新 D-xxx）。
@@ -80,6 +80,18 @@
   - 验收：`npm run check` **122 文件 / 716 项全过**（新增 3 项测试）；`check:ui` 0 不符；`check:pages` **160/160**；`check:font-lg` / `check:layout3` / `check:portrait-density` 全过；`check:css` / `check:classes` 通过。
   - 模拟验证（无需真机）：Chrome `--use-fake-device-for-media-stream` + `--use-file-for-fake-audio-capture` 播放合成 WAV，`page.routeWebSocket` 模拟讯飞 ISE；旧代码复现「没有录到声音 / 未评分」，修复后朗读关 **100 分**、口语轮次 **100 分**、内容音频可解码（status 200 / duration 2016ms）；模块包安装→打开实测三模块均读到内容；0 console error。证据 `tests/results/audio-sim-20261217/`、`tests/results/module-pack-sim-20261217/`、`tests/results/tablet-layout-20261217/`。
   - 发布（2026-12-17 20:42–20:49）：版本 0.1.34；Cloudflare Pages deployment `253a7e7c-5c6a-4c0b-b560-782fc4ebbf32`（入口 `assets/index-1awxw5o-.js` / 样式 `assets/index-CYA4EEhT.css`，precache 17 项）；`check:prod` **12/12**（线上 v0.1.34、入口与本地一致）、生产浏览器冒烟 **28/28**；Worker 生产源码未改、未重部署，复跑 **19/19**（测试家庭已删除）。回滚目标 0.1.33 `428c2dfb-9ec3-4969-a41a-b4a12e987637`；证据与模拟脚本归档 `tests/results/release-0.1.34-20261217-2042/`。
+
+- [x] **T-186 平板布局与讯飞评分细化（D-229）** — DONE 2026-12-17（用户多轮反馈，按讯飞官方文档 + V1 + 成熟布局方案落地）
+  - 依据：讯飞开放平台《语音评测（流式版）》官方文档；V1 `ket/speech.js` / `ket/pron-view.js`；D-229；spec14 §2.6.1。
+  - 交付物：
+    - [x] 评分明细：`platform/ise.ts` 解析词/音节/音素、四维分、覆盖率、句子分；`read_word` 48195 自动降级并记忆；`core/pronunciation.ts` 分级与纠音建议；`PronDetail.vue` 接入朗读关与课文跟读。
+    - [x] 统计页：`StatsPage.vue` 增加 attention / side-stack 包裹，`patterns.css` 改为按行对齐的网格区域（768 两栏 / 1024 十二栏），同行卡片等高、底部对齐。
+    - [x] 词卡页：`CardPage.vue` 左右分栏结构（`wordcard__body/main/side`）、多义项内联（排除与主释义重复项）、平板左右分栏 + 2 列义项；手机压缩间距，单释义 375/412/768/1024 一屏看完；词卡 / 朗读页关闭重复步骤提示栏。
+    - [x] 词库商店：移除默认右侧详情栏（「强化词」钉位）；横屏 2 列卡片（每列 ~432px，1280 起 3 列），信息排列恢复规整。
+    - [x] 模块首页（真题 / 读课文 / 口语）：删除右侧重复说明栏，说明收进顶部「?」弹层；题库 / 课文 / 场景横屏两列（auto-fit minmax(320px)）；真题保留「最近成绩」数据内联、纯说明仅在帮助弹层。
+  - 验收：`npm run check` **123 文件 / 720 项全过**（新增 ISE 明细 1 项 + 发音建议 3 项）；浏览器门禁与模拟验证见发布记录。
+  - 证据：`tests/results/followup-20261217/shots/`（统计 top/bottom、词卡 375/412/768/1024、商店 1024、模块首页 1024）；模拟脚本与截图归档发布目录。
+  - 发布（2026-12-17 22:18–22:27）：版本 0.1.35；Cloudflare Pages deployment `0564e3ab-56c9-47d3-b7ae-58f73a133a0e`（入口 `assets/index-0h6B_kew.js` / 样式 `assets/index-D3a4U0o_.css`，precache 17 项）；`check:prod` **12/12**、生产冒烟 **28/28**、Worker 复跑 **19/19**；生产实测商店 1024 两列 432/432、统计逐行等高对齐、模块首页无侧栏且有「?」帮助；0 溢出 0 console error。回滚目标 0.1.34 `253a7e7c-5c6a-4c0b-b560-782fc4ebbf32`；证据 `tests/results/release-0.1.35-20261217-2218/`。
 
 - [ ] **T-104 同步与备份** — BLOCKED · L7（a / b 已完成；c 需真实两台设备，当前无设备可测）
   - 依据：`08-同步与备份.md`；D-074；D-103；D-201；D-207；D-208

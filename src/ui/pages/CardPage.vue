@@ -107,8 +107,13 @@ const exampleAudioTrusted = computed(() => {
   return Boolean(kidExTrusted.value)
 })
 
-const moreSenses = computed(() =>  senses.value.filter((s) => s.zh && s.zh !== entry.value?.zh),
-)
+/** 去掉与主释义重复的条目：「服务」不应再作为「更多义项」出现一次。 */
+const extraSenses = computed(() => {
+  const primary = str(entry.value?.zh)
+  return senses.value.filter((s) => s.zh && s.zh !== primary && !primary.includes(s.zh))
+})
+
+const moreSenses = extraSenses
 
 /**
  * 2026-12-11：更多义项由 `<details>` 折叠改为弹窗。
@@ -219,6 +224,7 @@ onMounted(load)
 
 <template>
   <LearnShell
+    :show-aside="false"
     v-if="session.loading.value"
     :index="0"
     :total="0"
@@ -233,6 +239,7 @@ onMounted(load)
   </LearnShell>
 
   <LearnShell
+    :show-aside="false"
     v-else-if="session.error.value"
     :index="0"
     :total="0"
@@ -248,6 +255,7 @@ onMounted(load)
   </LearnShell>
 
   <LearnShell
+    :show-aside="false"
     v-else-if="!session.total.value"
     :index="0"
     :total="0"
@@ -269,6 +277,7 @@ onMounted(load)
   </LearnShell>
 
   <LearnShell
+    :show-aside="false"
     v-else
       :index="session.index.value + 1"
       :total="session.total.value"
@@ -278,13 +287,13 @@ onMounted(load)
       @exit="exit"
       @primary="next"
     >
-      <section class="card card--stem card--stem-photo stack">
+      <section class="card card--stem card--stem-photo stack card--word">
         <div class="row row--between">
           <span class="chip">词卡</span>
           <div class="row">
-            <!-- 2026-12-11：更多义项改为弹窗入口（原 details 折叠行占 44px） -->
+            <!-- 更多义项弹窗入口 -->
             <button
-              v-if="moreSenses.length"
+              v-if="extraSenses.length"
               class="iconbtn"
               type="button"
               aria-label="更多义项"
@@ -298,49 +307,66 @@ onMounted(load)
           </div>
         </div>
 
-        <div class="stem">
-          <p class="stem__word">{{ entry?.w }}</p>
-          <p v-if="entry?.ph" class="stem__ph">{{ entry.ph }}</p>
-        </div>
+        <!-- 手机单列纵向；平板起左右分栏（词 + 图 | 释义 + 例句），单释义一屏看完 -->
+        <div class="wordcard__body">
+          <div class="wordcard__main">
+            <div class="stem">
+              <p class="stem__word">{{ entry?.w }}</p>
+              <p v-if="entry?.ph" class="stem__ph">{{ entry.ph }}</p>
+            </div>
 
-        <!-- 词图完整展示（contain），不再用 cover 裁切 -->
-        <img v-if="media?.image" class="scene" :src="media.image" :alt="entry?.w" loading="lazy" decoding="async" />
-        <div v-else class="scene scene--empty" aria-hidden="true" />
-
-        <p v-if="entry?.zh" class="stem__zh">{{ entry.zh }}</p>
-        <!-- D-113：儿童白话升级为“孩子说”气泡，不再是一行灰字 -->
-        <div v-if="detail.kidZh" class="kid-say">
-          <span class="kid-say__label">孩子说</span>
-          <p class="kid-say__text">{{ detail.kidZh }}</p>
-        </div>
-
-        <div v-if="example.en" class="card card--tint stack stack--sm">
-          <div class="row row--between">
-            <p class="meta">例句</p>
-            <button
-              v-if="media?.exampleAudio && exampleAudioTrusted"
-              class="btn btn--secondary btn--sm"
-              type="button"
-              @click="playExample"
-            >
-              听例句
-            </button>
+            <!-- 词图完整展示（contain），不再用 cover 裁切 -->
+            <img v-if="media?.image" class="scene" :src="media.image" :alt="entry?.w" loading="lazy" decoding="async" />
+            <div v-else class="scene scene--empty" aria-hidden="true" />
           </div>
-          <p class="ex__en">{{ example.en }}</p>
-          <p v-if="example.zh" class="muted">{{ example.zh }}</p>
-        </div>
 
-        <div v-if="detail.kidColl || detail.kidScene" class="stack stack--sm">
-          <p v-if="detail.kidColl" class="meta">搭配 · {{ detail.kidColl }}</p>
-          <p v-if="detail.kidScene" class="meta">场景 · {{ detail.kidScene }}</p>
-        </div>
+          <div class="wordcard__side">
+            <p v-if="entry?.zh" class="stem__zh">{{ entry.zh }}</p>
 
-        <!-- 2026-12-11：原 `<details>` 折叠块已移除，改为右上角图标按钮 + SheetShell 弹窗。
-             理由：折叠行本身占 44px，而 375 档词卡已超可用区 105px；义项属低频深层信息。 -->
+            <!-- 多个释义直接列在主卡内：手机允许下拉，平板并排收纳 -->
+            <div v-if="extraSenses.length" class="card card--tint wordcard__senses">
+              <div class="row row--between">
+                <span class="meta">其他义项</span>
+                <button class="link" type="button" @click="sensesOpen = true">看例句</button>
+              </div>
+              <p v-for="(sense, index) in extraSenses" :key="index" class="wordcard__sense">
+                <span v-if="sense.pos" class="meta">{{ sense.pos }}</span>
+                {{ sense.zh }}
+              </p>
+            </div>
 
-        <div v-if="audioHint" class="banner banner--warn" role="status">
-          <UIcon name="i-ph-info" />
-          <span>{{ audioHint }}</span>
+            <!-- D-113：儿童白话升级为“孩子说”气泡，不再是一行灰字 -->
+            <div v-if="detail.kidZh" class="kid-say">
+              <span class="kid-say__label">孩子说</span>
+              <p class="kid-say__text">{{ detail.kidZh }}</p>
+            </div>
+
+            <div v-if="example.en" class="card card--tint stack stack--sm wordcard__example">
+              <div class="row row--between">
+                <p class="meta">例句</p>
+                <button
+                  v-if="media?.exampleAudio && exampleAudioTrusted"
+                  class="btn btn--secondary btn--sm"
+                  type="button"
+                  @click="playExample"
+                >
+                  听例句
+                </button>
+              </div>
+              <p class="ex__en">{{ example.en }}</p>
+              <p v-if="example.zh" class="muted">{{ example.zh }}</p>
+            </div>
+
+            <div v-if="detail.kidColl || detail.kidScene" class="stack stack--sm">
+              <p v-if="detail.kidColl" class="meta">搭配 · {{ detail.kidColl }}</p>
+              <p v-if="detail.kidScene" class="meta">场景 · {{ detail.kidScene }}</p>
+            </div>
+
+            <div v-if="audioHint" class="banner banner--warn" role="status">
+              <UIcon name="i-ph-info" />
+              <span>{{ audioHint }}</span>
+            </div>
+          </div>
         </div>
       </section>
 
