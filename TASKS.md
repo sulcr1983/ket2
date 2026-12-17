@@ -1326,6 +1326,7 @@
     7. **本地更新端到端**（`pwa-update-e2e2.mjs`，本地静态服务真实构建产物 + 改写 sw.js 模拟发版）：安全页 `#/me` 聚焦触发后 **1558ms** 静默刷新（0 toast，仍 `#/me`）；排除页 `#/packs` 不刷新（loads 不变），切回首页后 **540ms** 自动刷新；手动「检查更新」**1333ms** 完成刷新并出现「发现新版本」提示；全新安装 loads=1 不自动刷新（D-173 由 workbox-window `isUpdate` 原生保证）；全程 0 console error。
     8. **池校验**：`2026.12.11.3` count 24079 / sha256 `299d5623…a330` / gzip 3,655,472 bytes（≤4MB），`pack-files.test.ts` 在 `npm run check` 通过，`check:prod` 校验线上 manifest 200。
     9. **未做 / 未验证**：`wrangler rollback` 未演练；真机 T-106 仍 BLOCKED；Cloudflare 传播瞬时差未重复测。
+    10. **Git**：实现与快照提交 `a0923ca`，已推送 `origin/feat/s3-foundation`（`c743cb9..a0923ca`，无 force）。
   - 未覆盖 / 待确认：无。
 
 - [ ] **T-106 UI 精修与最终审计** — BLOCKED · L9/L10

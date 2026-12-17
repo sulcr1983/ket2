@@ -27,5 +27,7 @@
     "prod-old-client-update.json",
     "prod-new-sw-check.mjs",
     "prod-new-sw-check.json"
-  ]
+  ],
+  "gitCommit": "a0923ca",
+  "gitPush": "c743cb9..a0923ca (feat/s3-foundation, no force)"
 }

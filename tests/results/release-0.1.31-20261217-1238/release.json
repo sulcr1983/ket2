@@ -11,7 +11,7 @@
   "style": "assets/index-CvhM4M3I.css",
   "precacheEntries": 17,
   "gitBranch": "feat/s3-foundation",
-  "gitCommit": "84ec397 + D-224 working tree (release commit follows)",
+  "gitCommit": "a0923ca",
   "rollbackTarget": {
     "version": "0.1.30",
     "deploymentId": "85a11393-60b5-4ae0-954f-5af4d137e9cc",
@@ -35,5 +35,6 @@
     "manualCheckLatest": "778ms -> latest v0.1.31",
     "localUpdateE2E": "meAutoFocus 1558ms silent (0 toasts); packs excluded then home reload 540ms; manual check update 1333ms + found toast; fresh install loads=1 no self-reload",
     "headers": "/assets/* immutable + /sw.js no-cache verified on prod response headers"
-  }
+  },
+  "gitPush": "c743cb9..a0923ca (feat/s3-foundation, no force)"
 }
