@@ -1,0 +1,21 @@
+PASS 健康检查 — status=200
+PASS CORS 预检 — status=204 allow-origin=https://ket2.pages.dev
+PASS 创建家庭空间 — familyId=5BKkXlJupK-J9DjaK95kzg status=201
+PASS 首次推送 — {"rev":1,"accepted":3}
+PASS 拉取 — rev=1 n=3
+PASS 重复推送幂等 — {"rev":1,"accepted":0}
+PASS baseRev 落后 → 412 — status=412
+PASS 绑定第二台设备 — status=200
+PASS 绑定码一次性 — status=410
+PASS 第二台设备拉到记录 — n=3
+PASS 上传备份 — {"id":"9bc1fd41b6eb52fdbe83b06211f125315600534fa4bd3a2ee14dc1ad14ac7cd9","bytes":91,"at":1797512035631}
+PASS 读取备份概况 — bytes=91
+PASS 恢复返回备份数据 — status=200
+PASS 设备列表 — n=2
+PASS 撤销设备 — status=200
+PASS 被撤销设备 401 — status=401
+PASS 删除需二次确认 — status=400
+PASS 删除云端数据 — {"deleted":4,"remaining":false}
+PASS 删除后令牌失效 — status=401
+
+19/19 通过（https://ket2-cloud.tizifree.ccwu.cc）

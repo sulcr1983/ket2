@@ -310,7 +310,7 @@
 
 /* ---------- 色调卡片：一套参数化，替代 4 个重复变体（S6） ----------
    D-227：改为同色系半透明玻璃填充 + 同色轻外阴影（修订 D-152「无外阴影」）；
-   不再单色平涂。变体只赋 3 个变量，新增色调只加一行。 */
+   不再单色平涂。变体只赋 2 个变量（填充/阴影），玻璃边统一用 --glass-border；新增色调只加一行。 */
 .card--tint,
 .card--sky,
 .card--violet,
@@ -327,31 +327,26 @@
 
 .card--tint {
   --card-tone-bg: var(--glass-fill-mint);
-  --card-tone-border: var(--glass-border);
   --card-tone-shadow: var(--shadow-tint-mint);
 }
 
 .card--sky {
   --card-tone-bg: var(--glass-fill-sky);
-  --card-tone-border: var(--glass-border);
   --card-tone-shadow: var(--shadow-tint-sky);
 }
 
 .card--violet {
   --card-tone-bg: var(--glass-fill-violet);
-  --card-tone-border: var(--glass-border);
   --card-tone-shadow: var(--shadow-tint-violet);
 }
 
 .card--amber {
   --card-tone-bg: var(--glass-fill-amber);
-  --card-tone-border: var(--glass-border);
   --card-tone-shadow: var(--shadow-tint-amber);
 }
 
 .card--coral {
   --card-tone-bg: var(--glass-fill-coral);
-  --card-tone-border: var(--glass-border);
   --card-tone-shadow: var(--shadow-tint-coral);
 }
 
@@ -1288,9 +1283,13 @@ button.chip:disabled {
 }
 
 .segmented button.is-on {
-  background: var(--color-primary);
+  /* 审计修正：D-227 配方要求「深墨玉玻璃胶囊」，不是纯色块；用 inset 描边避免尺寸抖动 */
+  background: var(--glass-gloss-dark), var(--color-primary);
   color: var(--color-on-primary);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.24), 0 4px 10px -6px rgba(8, 41, 31, 0.5);
+  box-shadow:
+    inset 0 0 0 1px var(--glass-border),
+    inset 0 1px 0 rgba(255, 255, 255, 0.24),
+    0 4px 10px -6px rgba(8, 41, 31, 0.5);
 }
 
 /* ---------- 内容包 ---------- */
@@ -2512,9 +2511,10 @@ button.slot {
 
 /* ---------- hero 内的图标按钮：压在亮区主视觉上也要有足够对比度 ---------- */
 .hero .iconbtn {
+  /* 审计修正：D-227 §2.13 要求实时模糊面统一走玻璃令牌，禁止散落裸数值 */
   background: var(--color-overlay-subtle);
-  -webkit-backdrop-filter: blur(6px) saturate(1.4);
-  backdrop-filter: blur(6px) saturate(1.4);
+  -webkit-backdrop-filter: var(--glass-blur-nav);
+  backdrop-filter: var(--glass-blur-nav);
   border-color: var(--glass-border);
   box-shadow: inset 0 1px 0 var(--glass-highlight), 0 6px 14px -8px rgba(8, 41, 31, 0.4);
 }

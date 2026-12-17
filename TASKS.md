@@ -2,7 +2,7 @@
 
 > **地位**：MVP-1 的唯一执行任务板；不是产品/契约真源。任务范围、验收以 BLUEPRINT、PRODUCT、DECISIONS、docs/spec 为准。已完成任务（T-001～T-181）与证据原文按 `docs/spec/00` §4（D-225）归档在 `docs/archive/TASKS-已完成-2026-12-17.md`。
 >
-> **当前**：2026-12-17；**0.1.33 已部署生产**（deployment `428c2dfb-9ec3-4969-a41a-b4a12e987637`，入口 `assets/index-C7TlZ2iZ.js` / 样式 `assets/index-9qMJ5mKb.css`，precache 17 项，`npm run check:prod` **12/12**、生产浏览器冒烟 **28/28**（0 console error）、服务器端 Worker 生产冒烟 **19/19**（测试家庭已清空）；回滚目标 0.1.32 `1e735a2d-834d-4242-9c10-65d5023dee83`；快照 `tests/results/release-0.1.33-20261217-1833/`）；`npm run check` **121 文件 / 713 项全过**（本轮为 Liquid Glass 视觉升级，未新增测试文件）；无 `DOING`/`TODO`，阻塞 2 项（见 §2）。**本行是发布状态唯一真源**（D-225），其他文档只引用不抄写。
+> **当前**：2026-12-17；**0.1.34 已部署生产**（deployment `253a7e7c-5c6a-4c0b-b560-782fc4ebbf32`，入口 `assets/index-1awxw5o-.js` / 样式 `assets/index-CYA4EEhT.css`，precache 17 项，`npm run check:prod` **12/12**、生产浏览器冒烟 **28/28**（0 console error）、服务器端 Worker 生产冒烟 **19/19**（测试家庭已清空）；回滚目标 0.1.33 `428c2dfb-9ec3-4969-a41a-b4a12e987637`；快照 `tests/results/release-0.1.34-20261217-2042/`）；`npm run check` **122 文件 / 716 项全过**（新增录音竞态 2 项 + 模块分组回归 1 项，见 §2 T-185）；无 `DOING`/`TODO`，阻塞 2 项（见 §2）。**本行是发布状态唯一真源**（D-225），其他文档只引用不抄写。
 
 ---
 
@@ -28,7 +28,7 @@
 | 后置 | 0 | — |
 | 下一阶段 | 0 | — |
 
-**下一项**：**T-104c 真实双设备验证（需两台真实设备）**；**T-106 真机验收**（`docs/spec/10` §10，需用户执行）；当前无 `DOING`/`TODO`。最近完成 T-184（D-227：Liquid Glass 液态玻璃材质升级 + 0.1.33 发布 + Worker 生产冒烟，证据 `tests/results/release-0.1.33-20261217-1833/`）。
+**下一项**：**T-104c 真实双设备验证（需两台真实设备）**；**T-106 真机验收**（`docs/spec/10` §10，需用户执行）；当前无 `DOING`/`TODO`。最近完成 T-185（D-228：对抗性审计修复 + 平板统计分区 + 录音竞态 + 模块包可见性，0.1.34 已发布，证据 `tests/results/release-0.1.34-20261217-2042/`）。
 
 **时间盒**：D-064 目标 2026-12-20 全量 MVP-1（目标非承诺；未达只调日期不砍功能，改期需用户确认）。
 
@@ -36,7 +36,7 @@
 
 ---
 
-## 2. 待办与阻塞（阻塞 2 项；含本轮新增已完成 T-182 / T-183 / T-184）
+## 2. 待办与阻塞（阻塞 2 项；含本轮新增已完成 T-182 / T-183 / T-184 / T-185）
 
 - [x] **T-182 Worker 数据持久性 / 保存鲁棒性测试** — DONE 2026-12-17（用户直接要求；不改生产逻辑）
   - 依据：spec 08 §4.8/§5/§6；D-207；本轮仅补测试与测试替身，不涉及契约/范围变更（无需新 D-xxx）。
@@ -69,6 +69,17 @@
   - 验收：`npm run check` **121 文件 / 713 项全过**（check:version / layout / classes / inline / css / typecheck / test）；`check:ui`（重定基线后）**0 不符 · 0 不变量失败 · 豁免 35 项未新增**；`check:pages` **160/160**（5 档 × 32 页 0 失败）；`check:font-lg` 160/0；`check:layout3` 通过；`check:portrait-density` 通过；测试页 0 console error。
   - 证据：2026-12-17 18:04–18:33 实测；诊断 `tests/results/depth-audit-20261217/`；视觉证据 `tests/results/liquid-glass-20261217/shots/`（412/1024 的 home / words / packs / stats / me / vocab，紧凑四分区 52px、无横向溢出）。
   - 发布（2026-12-17 18:40–18:55）：版本 0.1.33；Cloudflare Pages deployment `428c2dfb-9ec3-4969-a41a-b4a12e987637`（入口 `assets/index-C7TlZ2iZ.js` / 样式 `assets/index-9qMJ5mKb.css`，precache 17 项）；`npm run check` 121/713、构建、`check:pwa` 通过；`check:prod` **12/12**（线上 v0.1.33、入口与本地一致）；生产浏览器冒烟 **28/28**（0 console error）；Worker 生产源码未改、未重部署，对 `https://ket2-cloud.tizifree.ccwu.cc` 复跑 **19/19**（测试家庭已删除）。回滚目标 0.1.32 `1e735a2d-834d-4242-9c10-65d5023dee83`；证据 `tests/results/release-0.1.33-20261217-1833/`。
+
+- [x] **T-185 对抗性审计修复：材质下限 / 模块包可见性 / 录音竞态 / 平板统计分区** — DONE 2026-12-17（用户要求审计 + 三项追加反馈；D-228）
+  - 依据：`delivery/audit-2026-12-17-liquid-glass.md`；D-152 / D-215 / D-226 / D-227 / D-228；spec14 §2.6.1 / §2.13。
+  - 交付物：
+    - [x] 材质审计修复：玻璃填充不透明度下限（白 ≥ .62 / tint ≥ .78）、hero 图标按钮模糊令牌化、分段选中项深墨玉玻璃、横屏 `.stats-today` 玻璃化、补登记 `--glass-tab-on-bg`、清理未使用的 `--card-tone-border`。
+    - [x] 商店模块包可见性：`PacksPage.vue` 新增 `isExpanded()`，`section-*` 分组默认展开（显式折叠才隐藏），真题 / 读课文 / 口语包可见、可安装、可打开；新增回归断言 `packs-four-sections.test.ts`。
+    - [x] 录音竞态：`src/platform/recorder.ts` 所有停止入口共用 `ensureStopped()`（先挂 onstop 再 stop），修复 VAD / 超时自动停止后漏掉 `dataavailable` 导致误报「没有录到声音」；新增 `src/platform/recorder.test.ts` 2 项（自动停止保住录音 + 拒绝权限映射）。
+    - [x] 平板统计分区：`patterns.css` ≥768 通栏控制条 + 主/侧两栏、≥1024 主区再分「今日概览 + 2×2 指标」与「趋势/热力」两栏，侧区为掌握度/关注项；768 大字体档日历卡头换行，1024 趋势日期隔项隐藏。
+  - 验收：`npm run check` **122 文件 / 716 项全过**（新增 3 项测试）；`check:ui` 0 不符；`check:pages` **160/160**；`check:font-lg` / `check:layout3` / `check:portrait-density` 全过；`check:css` / `check:classes` 通过。
+  - 模拟验证（无需真机）：Chrome `--use-fake-device-for-media-stream` + `--use-file-for-fake-audio-capture` 播放合成 WAV，`page.routeWebSocket` 模拟讯飞 ISE；旧代码复现「没有录到声音 / 未评分」，修复后朗读关 **100 分**、口语轮次 **100 分**、内容音频可解码（status 200 / duration 2016ms）；模块包安装→打开实测三模块均读到内容；0 console error。证据 `tests/results/audio-sim-20261217/`、`tests/results/module-pack-sim-20261217/`、`tests/results/tablet-layout-20261217/`。
+  - 发布（2026-12-17 20:42–20:49）：版本 0.1.34；Cloudflare Pages deployment `253a7e7c-5c6a-4c0b-b560-782fc4ebbf32`（入口 `assets/index-1awxw5o-.js` / 样式 `assets/index-CYA4EEhT.css`，precache 17 项）；`check:prod` **12/12**（线上 v0.1.34、入口与本地一致）、生产浏览器冒烟 **28/28**；Worker 生产源码未改、未重部署，复跑 **19/19**（测试家庭已删除）。回滚目标 0.1.33 `428c2dfb-9ec3-4969-a41a-b4a12e987637`；证据与模拟脚本归档 `tests/results/release-0.1.34-20261217-2042/`。
 
 - [ ] **T-104 同步与备份** — BLOCKED · L7（a / b 已完成；c 需真实两台设备，当前无设备可测）
   - 依据：`08-同步与备份.md`；D-074；D-103；D-201；D-207；D-208

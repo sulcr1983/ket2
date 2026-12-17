@@ -148,7 +148,6 @@ export async function startRecording(
   const chunks: BlobPart[] = []
   const recorder = new MediaRecorder(stream, mime ? { mimeType: mime } : undefined)
   const startedAt = Date.now()
-  let stopped = false
   let result: RecorderOutcome | undefined
   let spoke = false
 
@@ -156,6 +155,26 @@ export async function startRecording(
     if (event.data && event.data.size > 0) chunks.push(event.data)
   }
   recorder.start()
+
+  /* 审计修正 2026-12-17：停止必须「先挂 onstop、再调 stop」，且所有停止入口共用同一 Promise。
+     原实现里 VAD/超时硬停先调 recorder.stop() 再同步触发 onAutoStop → ReadPage 立刻 stop()；
+     finish() 看到 state 已是 inactive 就直接 resolve，早于 dataavailable 事件 → chunks 为空 →
+     用户看到「没有录到声音」。现在无论谁先触发，都等同一个 stop 完成信号。 */
+  let stopDone: Promise<void> | undefined
+  const ensureStopped = (): Promise<void> => {
+    if (stopDone) return stopDone
+    stopDone = new Promise<void>((resolve) => {
+      const done = () => resolve()
+      recorder.onstop = done
+      try {
+        if (recorder.state !== 'inactive') recorder.stop()
+        else done()
+      } catch {
+        done()
+      }
+    })
+    return stopDone
+  }
 
   const release = () => {
     for (const track of stream.getTracks()) track.stop()
@@ -184,13 +203,8 @@ export async function startRecording(
 
   let autoStopNotified = false
   const hardStop = () => {
-    if (recorder.state === 'recording') {
-      try {
-        recorder.stop()
-      } catch {
-        // 已停止
-      }
-    }
+    // 先挂 onstop 再停止；不 await，让页面回调能立刻开始评分，但 finish() 会等同一 Promise
+    void ensureStopped()
     cleanupVad()
     if (!autoStopNotified) {
       autoStopNotified = true
@@ -256,21 +270,7 @@ export async function startRecording(
 
   const finish = async (): Promise<RecorderOutcome> => {
     if (result) return result
-    if (!stopped) {
-      stopped = true
-      await new Promise<void>((resolve) => {
-        if (recorder.state === 'inactive') {
-          resolve()
-          return
-        }
-        recorder.onstop = () => resolve()
-        try {
-          recorder.stop()
-        } catch {
-          resolve()
-        }
-      })
-    }
+    await ensureStopped()
     cleanupVad()
     release()
 

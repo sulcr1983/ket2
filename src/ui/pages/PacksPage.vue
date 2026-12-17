@@ -261,8 +261,14 @@ function clearFilters(): void {
   sort.value = 'default'
 }
 
+/** 审计修正：模块分区的分组 id（section-*）不在初始 expanded 表里，必须默认展开，
+   否则「共 1 个内容包」却看不到卡片，用户无法安装 / 打开真题 / 读课文 / 口语包。 */
+function isExpanded(id: string): boolean {
+  return expanded.value[id] !== false
+}
+
 function toggleGroup(id: string): void {
-  expanded.value = { ...expanded.value, [id]: !expanded.value[id] }
+  expanded.value = { ...expanded.value, [id]: !isExpanded(id) }
 }
 
 function toggleShowAll(id: string): void {
@@ -565,7 +571,7 @@ onMounted(load)
             <button
               class="pack-group__head"
               type="button"
-              :aria-expanded="expanded[g.id]"
+              :aria-expanded="isExpanded(g.id)"
               @click="toggleGroup(g.id)"
             >
               <span class="tileicon tileicon--sky"><UIcon :name="g.icon" /></span>
@@ -574,10 +580,10 @@ onMounted(load)
                 <span class="meta">{{ g.desc }}</span>
               </span>
               <span class="chip chip--mint">已安装 {{ g.installed }}/{{ g.total }}</span>
-              <UIcon :name="expanded[g.id] ? 'i-ph-caret-up' : 'i-ph-caret-down'" />
+              <UIcon :name="isExpanded(g.id) ? 'i-ph-caret-up' : 'i-ph-caret-down'" />
             </button>
 
-            <div v-if="expanded[g.id]" class="packs">
+            <div v-if="isExpanded(g.id)" class="packs">
               <article v-for="p in g.visible" :key="p.packId" class="card pack-card">
                 <!-- D-156：单行式紧凑布局。原为「头部 + footer」两行（实测 190px/张，
                      20 张共 7.8 屏），翻不动。现合并为一行：封面 44 + 名称/描述 + 状态 + 一个操作按钮，

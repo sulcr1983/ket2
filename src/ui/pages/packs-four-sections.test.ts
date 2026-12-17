@@ -60,6 +60,15 @@ describe('packs page four module sections (D-226)', () => {
     expect(packs).toContain('v-if="currentRow && section === \'words\'"')
   })
 
+  it('expands module groups by default so packs are installable (audit 2026-12-17)', () => {
+    // 回归：section-* 分组 id 不在初始 expanded 表里，旧模板 v-if="expanded[g.id]"
+    // 让模块分区「共 1 个包」却看不到卡片，用户无法安装 / 打开。
+    expect(packs).toContain('function isExpanded(id: string): boolean')
+    expect(packs).toContain("return expanded.value[id] !== false")
+    expect(packs).toContain('v-if="isExpanded(g.id)"')
+    expect(packs).toContain(':aria-expanded="isExpanded(g.id)"')
+  })
+
   it('keeps the four-section scope in the specs', () => {
     expect(spec12).toContain('四个分区')
     expect(spec15).toContain('四个分区')

@@ -150,7 +150,8 @@ describe('ux interaction audit fixes (D-222 / T-180)', () => {
     expect(components).toContain('D-223：统计主列在平板/桌面只有 360–430px')
     expect(components).toMatch(/\.pet-card \.btn \{[^}]*white-space: nowrap/)
     expect(patterns).toMatch(/D-223：768 竖屏右栏 293px[\s\S]*?\.content--home \.pet-card \.stars \{[\s\S]*?display: none/)
-    expect(patterns).toMatch(/D-223：1024 横屏 \.content--float[\s\S]*?\.content--stats \.stats-today \{[\s\S]*?background: var\(--color-surface\)/)
+    // D-227 审计：横屏 stats-today 从实底改为玻璃卡，保留 D-223 的压 hero 对比目标
+    expect(patterns).toMatch(/D-223：1024 横屏 \.content--float[\s\S]*?\.content--stats \.stats-today \{[\s\S]*?background: var\(--glass-gloss\), var\(--glass-fill\)/)
     expect(read('src/ui/pages/MePage.vue')).toContain('class="grow stack stack--sm"')
     expect(spec14).toContain('D-223 平板布局修正')
   })

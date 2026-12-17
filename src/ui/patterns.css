@@ -1064,12 +1064,19 @@
 }
 
 /* D-223：1024 横屏 .content--float 上浮到 hero 上，.stats-today 在控制卡右侧直接压在深色 hero 图上
-   （深色文字对比度不足）。给它表面底 + 描边 + 内边距，移动端/竖屏保持原纯文本行。 */
+   （深色文字对比度不足）。给它玻璃底 + 玻璃边 + 内边距，移动端/竖屏保持原纯文本行。
+   审计修正 2026-12-17：原实底 + --color-line 深色描边违反 D-227（玻璃卡禁止深色描边/平涂）。
+   填充不透明度 ≥ .62，保证深墨玉文字压在 hero 上仍有足够对比。 */
 @container app (min-width: 1024px) and (orientation: landscape) {
   .content--stats .stats-today {
-    background: var(--color-surface);
-    border: var(--border-w) solid var(--color-line);
+    background: var(--glass-gloss), var(--glass-fill);
+    border: var(--border-w) solid var(--glass-border);
+    border-top-color: var(--glass-border-strong);
     border-radius: var(--radius-row);
+    box-shadow:
+      inset 0 1px 0 var(--glass-highlight),
+      inset 0 -1px 0 var(--glass-shade),
+      var(--shadow-card);
     padding: 10px 14px;
   }
 }
@@ -1307,4 +1314,112 @@
    状态块若只占第 1 列，768 / 1024 右侧会留下空白。 */
 .app[data-state] .content--split > .state-view {
   grid-column: 1 / -1;
+}
+
+/* ============================================================
+   审计修正 2026-12-17：平板统计页「主次分区 + 规整网格」重排（T-185）
+   原 1024 横屏是 控制列 / 主列 / 辅助列 三栏 + 控制卡压 hero，
+   视觉上像把格子乱堆；现改为统一纵向节奏：
+     ① 顶部一条通栏控制条（模块 + 范围）
+     ② 主区：今日概览 + 等宽 KPI 一行（1024 四列 / 768 两列）+ 趋势
+     ③ 侧区：词汇掌握 + 需要关注
+   两侧宽度比固定，卡片不再跨栏错位。
+   ============================================================ */
+@container app (min-width: 768px) {
+  .content--stats {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(240px, 0.55fr);
+    gap: var(--space-4);
+    align-items: start;
+  }
+
+  .content--stats > .stats-control {
+    grid-column: 1 / -1;
+    grid-row: auto;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+  }
+
+  .content--stats > .stats-control .stats-modules {
+    flex: 1 1 340px;
+  }
+
+  .content--stats > .stats-control .stats-range {
+    flex: 0 0 auto;
+    width: auto;
+  }
+
+  .stats-main {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+    grid-column: 1;
+    grid-row: auto;
+  }
+
+  .stats-side {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+    grid-column: 2;
+    grid-row: auto;
+  }
+
+  .stats-kpis {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@container app (min-width: 1024px) {
+  .content--stats {
+    grid-template-columns: minmax(0, 1fr) minmax(260px, 0.48fr);
+  }
+
+  /* 横屏与竖屏的结构差异（spec 14 §2.6.1）：竖屏主区单列堆叠；
+     横屏主区再分「今日概览 + 2×2 指标」与「趋势」两栏，右侧为重点关注栏。 */
+  .stats-main {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 0.9fr);
+    grid-template-areas:
+      "today insights"
+      "kpis insights";
+    align-items: start;
+  }
+
+  .stats-today {
+    grid-area: today;
+  }
+
+  .stats-kpis {
+    grid-area: kpis;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .stats-insights {
+    grid-area: insights;
+  }
+}
+
+/* 审计修正：768 大字体档下统计日历卡的月份导航与标题并排会越界 2px；
+   允许卡片头换行并把月份导航压回卡内，不放宽任何越界阈值。 */
+@container app (min-width: 768px) {
+  .content--stats .stats-card__head {
+    flex-wrap: wrap;
+  }
+
+  .content--stats .stats-cal .stats-card__head > .row {
+    flex: 0 1 auto;
+    min-width: 0;
+  }
+}
+
+/* 横屏主区较窄，7 个日期标签会挤成「12...」；隔一个隐藏，保留可读锚点。 */
+@container app (min-width: 1024px) {
+  .content--stats .stats-trend__labels span:nth-child(even) {
+    visibility: hidden;
+  }
 }
