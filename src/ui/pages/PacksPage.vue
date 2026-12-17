@@ -454,11 +454,11 @@ onMounted(load)
             class="section-switch__item"
             :class="{ 'is-on': section === s.id }"
             :aria-selected="section === s.id"
+            :title="s.desc"
             @click="section = s.id"
           >
             <UIcon :name="s.icon" />
             <span>{{ s.name }}</span>
-            <small>{{ s.desc }}</small>
           </button>
         </div>
 

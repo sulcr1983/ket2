@@ -1,0 +1,543 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>小S英语 · 立体感升级方向样张（2026-12-17）</title>
+  <link rel="icon" href="data:," />
+  <link rel="stylesheet" href="proto.css" />
+</head>
+<body data-style="lg" data-page="home">
+
+<!-- Liquid Glass 折射滤镜（Chromium 的 backdrop-filter: url(#id) 才生效，其他浏览器自动降级为 blur） -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <filter id="lg-refract" x="-10%" y="-10%" width="120%" height="120%" color-interpolation-filters="sRGB">
+    <feTurbulence type="fractalNoise" baseFrequency="0.006 0.009" numOctaves="2" seed="11" result="noise" />
+    <feGaussianBlur in="noise" stdDeviation="3" result="soft" />
+    <feDisplacementMap in="SourceGraphic" in2="soft" scale="14" xChannelSelector="R" yChannelSelector="G" />
+  </filter>
+</svg>
+
+<!-- 图标集 -->
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
+  <symbol id="i-home" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 10.5 12 3.5l8.5 7v9a1 1 0 0 1-1 1h-4.5v-6h-6v6H4.5a1 1 0 0 1-1-1z"/></symbol>
+  <symbol id="i-books" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.2A2.2 2.2 0 0 1 6.2 3H11v16.5H6.2A2.2 2.2 0 0 0 4 21.7zM20 5.2A2.2 2.2 0 0 0 17.8 3H13v16.5h4.8a2.2 2.2 0 0 1 2.2 2.2z"/></symbol>
+  <symbol id="i-exam" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3.5" width="14" height="17" rx="2.6"/><path d="M9 8.5h6M9 12.5h6M9 16.5h3.5"/></symbol>
+  <symbol id="i-read" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6.6C10.4 5 7.8 4.5 4 5v13c3.8-.5 6.4 0 8 1.5 1.6-1.5 4.2-2 8-1.5V5c-3.8-.5-6.4 0-8 1.6zM12 6.6v12.9"/></symbol>
+  <symbol id="i-mic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3"/></symbol>
+  <symbol id="i-stats" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 20v-8M12 20V4M19 20v-6"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></symbol>
+  <symbol id="i-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7"/></symbol>
+  <symbol id="i-star" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="m12 3.5 2.6 5.4 5.9.8-4.3 4.1 1 5.9-5.2-2.8-5.2 2.8 1-5.9L3.5 9.7l5.9-.8z"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-more" viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="12" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="19" cy="12" r="1.8"/></symbol>
+  <symbol id="i-back" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="m15 5-7 7 7 7"/></symbol>
+  <symbol id="i-spark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 3.5c.6 4.6 2.9 6.9 7.5 7.5-4.6.6-6.9 2.9-7.5 7.5-.6-4.6-2.9-6.9-7.5-7.5 4.6-.6 6.9-2.9 7.5-7.5z"/></symbol>
+  <symbol id="i-pet" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20.5s-7.5-4.3-7.5-9.6A4.4 4.4 0 0 1 12 7.7a4.4 4.4 0 0 1 7.5 3.2c0 5.3-7.5 9.6-7.5 9.6z"/></symbol>
+</svg>
+
+<header class="bar">
+  <div class="bar__title">小S英语 · 立体感升级方向<small>2026-12-17 样张 · 纯静态原型，不改生产代码</small></div>
+  <div class="bar__group">
+    <span class="bar__label">2026 趋势方向</span>
+    <button class="pv-btn" data-set-style="lg" type="button">Liquid Glass 液态玻璃</button>
+    <button class="pv-btn" data-set-style="clay" type="button">Clay 软胶立体</button>
+    <button class="pv-btn" data-set-style="skeu" type="button">Modern Skeuo 现代拟物</button>
+    <button class="pv-btn" data-set-style="spatial" type="button">Spatial 空间层叠</button>
+  </div>
+  <div class="bar__group">
+    <span class="bar__label">页面</span>
+    <button class="pv-btn" data-set-page="home" type="button">首页</button>
+    <button class="pv-btn" data-set-page="stats" type="button">统计</button>
+    <button class="pv-btn" data-set-page="store" type="button">词库商店</button>
+    <button class="pv-btn" data-set-page="components" type="button">组件总览</button>
+  </div>
+</header>
+
+<section class="note">
+  <div class="note__card" id="noteCard">
+    <div>
+      <b id="noteName">Liquid Glass · 液态玻璃（Apple iOS 26 风）</b>
+      <span id="noteDesc"></span>
+      <span class="ref" id="noteRef"></span>
+    </div>
+    <div>
+      <b>适合谁</b>
+      <span id="noteFit"></span>
+    </div>
+    <div class="bad">
+      <b>代价 / 注意</b>
+      <span id="noteCost"></span>
+    </div>
+  </div>
+</section>
+
+<main class="stage">
+  <div class="device">
+    <div class="app">
+      <div class="app__bg" aria-hidden="true">
+        <span class="blob b1"></span><span class="blob b2"></span><span class="blob b3"></span>
+        <span class="grain"></span>
+      </div>
+
+      <!-- ================= 首页 ================= -->
+      <section class="page is-on" data-page="home">
+        <div class="scroll">
+        <div class="hero hero--home">
+          <div class="hero__top">
+            <div class="hero__brand">
+              <img src="../../../assets/generated/logo-48@2x.webp" alt="" />
+              <div><b>小S英语</b><small>每天 15 分钟，稳稳进步</small></div>
+            </div>
+            <span class="grow"></span>
+            <button class="iconbtn glass" type="button" aria-label="通知"><svg><use href="#i-spark"/></svg></button>
+            <button class="iconbtn glass" type="button" aria-label="更多"><svg><use href="#i-more"/></svg></button>
+          </div>
+          <div class="hero__greet">
+            <span class="hero__badge"><svg style="width:12px;height:12px"><use href="#i-star"/></svg> 连续学习 12 天</span>
+            <h1>你好，小S</h1>
+            <p>今天也来学一点，5 分钟就够</p>
+          </div>
+        </div>
+
+        <div class="flow">
+          <div class="card card--dark pull-up">
+            <div class="home-cta">
+              <img class="home-cta__ill" src="../../../assets/generated/flashcards-52@2x.webp" alt="" />
+              <div class="grow">
+                <h2>今天背 15 个新词</h2>
+                <div class="muted" style="margin-top:2px">还差 7 个就完成今天的任务</div>
+              </div>
+            </div>
+            <div class="progress"><i style="--p:53%"></i></div>
+            <div class="between">
+              <span class="muted">已完成 8 / 15</span>
+              <span class="muted">约 6 分钟</span>
+            </div>
+            <button class="btn btn--on-dark btn--block" type="button">继续背单词</button>
+          </div>
+
+          <div class="section-title">今日安排 <span class="more">共 3 项</span></div>
+          <div class="card listcard">
+            <button class="row-item" type="button">
+              <img src="../../../assets/generated/exam-44@2x.webp" alt="" />
+              <span class="grow"><b>刷真题</b><small>按真实题型练一练</small></span>
+              <span class="chev"><svg style="width:15px;height:15px"><use href="#i-chev"/></svg></span>
+            </button>
+            <button class="row-item" type="button">
+              <img src="../../../assets/generated/reading-44@2x.webp" alt="" />
+              <span class="grow"><b>读课文</b><small>双语课文 · 点词查义</small></span>
+              <span class="chev"><svg style="width:15px;height:15px"><use href="#i-chev"/></svg></span>
+            </button>
+            <button class="row-item" type="button">
+              <img src="../../../assets/generated/speaking-44@2x.webp" alt="" />
+              <span class="grow"><b>练口语</b><small>KET 场景对话 · 录音回答</small></span>
+              <span class="chev"><svg style="width:15px;height:15px"><use href="#i-chev"/></svg></span>
+            </button>
+          </div>
+
+          <div class="card t--mint pet-row">
+            <img src="../../../assets/generated/lumi-idle-64@2x.webp" alt="" />
+            <div class="grow">
+              <h3 style="font-size:14.5px">Lumi 在等你</h3>
+              <div class="muted">今天已经学了 8 个词，再学 7 个就完成任务啦</div>
+            </div>
+            <span class="chip chip--mint">+6 能量</span>
+          </div>
+
+          <div class="section-title">最近学到的</div>
+          <div class="card listcard">
+            <button class="row-item" type="button">
+              <span class="tileicon tileicon--sky"><svg><use href="#i-clock"/></svg></span>
+              <span class="grow"><b>hang out</b><small>出去玩；闲逛</small></span>
+              <span class="chip">已掌握</span>
+            </button>
+            <button class="row-item" type="button">
+              <span class="tileicon tileicon--amber"><svg><use href="#i-star"/></svg></span>
+              <span class="grow"><b>available</b><small>可获得的；有空的</small></span>
+              <span class="chip chip--amber">复习中</span>
+            </button>
+          </div>
+        </div>
+        </div>
+
+        <nav class="tabbar" aria-label="底部导航">
+          <button class="tab is-on" type="button"><span class="tab__ico"><svg><use href="#i-home"/></svg></span>首页</button>
+          <button class="tab" type="button"><span class="tab__ico"><svg><use href="#i-books"/></svg></span>背单词</button>
+          <button class="tab" type="button"><span class="tab__ico"><svg><use href="#i-exam"/></svg></span>真题</button>
+          <button class="tab" type="button"><span class="tab__ico"><svg><use href="#i-read"/></svg></span>读课文</button>
+          <button class="tab" type="button"><span class="tab__ico"><svg><use href="#i-mic"/></svg></span>口语</button>
+          <button class="tab" type="button"><span class="tab__ico"><svg><use href="#i-stats"/></svg></span>统计</button>
+        </nav>
+      </section>
+
+      <!-- ================= 统计 ================= -->
+      <section class="page" data-page="stats">
+        <div class="scroll">
+        <div class="hero hero--stats hero--slim">
+          <div class="hero__top">
+            <div class="hero__brand">
+              <img src="../../../assets/generated/logo-48@2x.webp" alt="" />
+              <div><b>统计</b><small>本周学习概览</small></div>
+            </div>
+            <span class="grow"></span>
+            <button class="iconbtn glass" type="button" aria-label="更多"><svg><use href="#i-more"/></svg></button>
+          </div>
+          <div class="hero__greet">
+            <h1>本周已坚持 5 天</h1>
+            <p>再学 2 天，就能拿到本周徽章</p>
+          </div>
+        </div>
+
+        <div class="flow">
+          <div class="card pull-up gap-10">
+            <div class="seg">
+              <button type="button"><svg><use href="#i-home"/></svg>总览</button>
+              <button type="button"><svg><use href="#i-books"/></svg>背单词</button>
+              <button type="button"><svg><use href="#i-exam"/></svg>真题</button>
+              <button type="button"><svg><use href="#i-mic"/></svg>口语</button>
+            </div>
+            <div class="seg">
+              <button class="is-on" type="button">今日</button>
+              <button type="button">近 7 天</button>
+              <button type="button">近 30 天</button>
+              <button type="button">全部</button>
+            </div>
+          </div>
+
+          <div class="kpis">
+            <div class="card t--mint kpi">
+              <span class="tileicon tileicon--mint"><svg><use href="#i-spark"/></svg></span>
+              <div class="num">8<small>词</small></div>
+              <div class="lbl">今日新词</div>
+            </div>
+            <div class="card t--sky kpi">
+              <span class="tileicon tileicon--sky"><svg><use href="#i-clock"/></svg></span>
+              <div class="num">6<small>分钟</small></div>
+              <div class="lbl">今日学习时长</div>
+            </div>
+            <div class="card t--amber kpi">
+              <span class="tileicon tileicon--amber"><svg><use href="#i-star"/></svg></span>
+              <div class="num">12<small>天</small></div>
+              <div class="lbl">连续学习</div>
+            </div>
+            <div class="card t--violet kpi">
+              <span class="tileicon tileicon--violet"><svg><use href="#i-check"/></svg></span>
+              <div class="num">92<small>%</small></div>
+              <div class="lbl">近 7 天正确率</div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="between">
+              <h2 style="font-size:14.5px">学习趋势</h2>
+              <div class="row" style="gap:6px"><span class="chip chip--on">近 7 天</span><span class="chip">正确率</span></div>
+            </div>
+            <div class="bars">
+              <div class="barcol"><i style="--h:40px"></i><span>一</span></div>
+              <div class="barcol"><i style="--h:66px"></i><span>二</span></div>
+              <div class="barcol off"><i style="--h:12px"></i><span>三</span></div>
+              <div class="barcol"><i style="--h:78px"></i><span>四</span></div>
+              <div class="barcol"><i style="--h:54px"></i><span>五</span></div>
+              <div class="barcol"><i style="--h:88px"></i><span>六</span></div>
+              <div class="barcol"><i style="--h:30px"></i><span>日</span></div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="between">
+              <h2 style="font-size:14.5px">学习日历</h2>
+              <span class="muted">最近 8 周</span>
+            </div>
+            <div class="heat" aria-hidden="true">
+              <i></i><i class="l1"></i><i></i><i class="l2"></i><i class="l1"></i><i></i><i class="l3"></i>
+              <i class="l1"></i><i class="l2"></i><i class="l4"></i><i class="l1"></i><i></i><i class="l2"></i><i class="l3"></i>
+              <i class="l1"></i><i class="l2"></i><i class="l3"></i><i class="l2"></i><i class="l1"></i><i class="l4"></i><i class="l2"></i>
+              <i></i><i class="l1"></i><i class="l2"></i><i class="l3"></i><i class="l2"></i><i class="l1"></i><i class="l2"></i>
+              <i class="l1"></i><i class="l2"></i><i></i><i class="l3"></i><i class="l2"></i><i class="l4"></i><i class="l1"></i>
+            </div>
+          </div>
+
+          <div class="card t--mint">
+            <div class="row">
+              <span class="tileicon tileicon--mint"><svg><use href="#i-star"/></svg></span>
+              <div class="grow">
+                <h3 style="font-size:14px">再坚持 2 天就有新徽章</h3>
+                <div class="muted">本周已学 5 天，继续保持每天 15 分钟</div>
+              </div>
+            </div>
+          </div>
+        </div>
+        </div>
+
+        <nav class="tabbar" aria-label="底部导航">
+          <button class="tab" type="button"><span class="tab__ico"><svg><use href="#i-home"/></svg></span>首页</button>
+          <button class="tab" type="button"><span class="tab__ico"><svg><use href="#i-books"/></svg></span>背单词</button>
+          <button class="tab" type="button"><span class="tab__ico"><svg><use href="#i-exam"/></svg></span>真题</button>
+          <button class="tab" type="button"><span class="tab__ico"><svg><use href="#i-read"/></svg></span>读课文</button>
+          <button class="tab" type="button"><span class="tab__ico"><svg><use href="#i-mic"/></svg></span>口语</button>
+          <button class="tab is-on" type="button"><span class="tab__ico"><svg><use href="#i-stats"/></svg></span>统计</button>
+        </nav>
+      </section>
+
+      <!-- ================= 词库商店 ================= -->
+      <section class="page" data-page="store">
+        <div class="scroll">
+        <div class="hero hero--store hero--slim">
+          <div class="hero__top">
+            <button class="iconbtn glass" type="button" aria-label="返回"><svg><use href="#i-back"/></svg></button>
+            <div class="grow"><b style="font-size:16px">词库商店</b></div>
+            <button class="iconbtn glass" type="button" aria-label="搜索"><svg><use href="#i-search"/></svg></button>
+          </div>
+          <div class="hero__greet">
+            <h1>想学什么，直接点</h1>
+            <p>官方与拓展学习包 · 离线可用</p>
+          </div>
+        </div>
+
+        <div class="flow">
+          <!-- 改进后的四模块切换：紧凑分段，不再是大白卡片 -->
+          <div class="modseg pull-up">
+            <button class="is-on" type="button"><svg><use href="#i-books"/></svg>背单词<small>词库</small></button>
+            <button type="button"><svg><use href="#i-exam"/></svg>真题<small>练习考试</small></button>
+            <button type="button"><svg><use href="#i-read"/></svg>读课文<small>双语阅读</small></button>
+            <button type="button"><svg><use href="#i-mic"/></svg>口语<small>场景对话</small></button>
+          </div>
+
+          <label class="search">
+            <svg><use href="#i-search"/></svg>
+            <input type="search" placeholder="搜索词库 / 分类 / 关键词" />
+          </label>
+
+          <div class="row" style="gap:6px;flex-wrap:wrap">
+            <span class="chip chip--on">全部</span>
+            <span class="chip">已安装</span>
+            <span class="chip">未安装</span>
+            <span class="grow"></span>
+            <span class="chip">默认排序</span>
+          </div>
+
+          <div class="section-title">小学与初中词库 <span class="more">已安装 1/3</span></div>
+          <div class="card listcard">
+            <div class="pack-row">
+              <img src="../../../assets/generated/pack-64@2x.webp" alt="" />
+              <div class="grow"><b>KET 核心词汇</b><small>2026.12 · 2,400 词 · 识别 / 词卡 / 拼写</small></div>
+              <span class="chip chip--mint">已安装</span>
+            </div>
+            <div class="pack-row">
+              <img src="../../../assets/generated/pack-64@2x.webp" alt="" />
+              <div class="grow"><b>PET 进阶词汇</b><small>2026.12 · 3,100 词 · 分类整理</small></div>
+              <button class="btn btn--list" type="button">安装</button>
+            </div>
+            <div class="pack-row">
+              <img src="../../../assets/generated/pack-64@2x.webp" alt="" />
+              <div class="grow"><b>小学高频词</b><small>2026.11 · 800 词 · 适合入门</small></div>
+              <span class="chip">未安装</span>
+            </div>
+          </div>
+
+          <div class="section-title">当前词库 <span class="more">正在使用</span></div>
+          <div class="card t--mint">
+            <div class="row">
+              <span class="tileicon tileicon--mint"><svg><use href="#i-books"/></svg></span>
+              <div class="grow">
+                <h3 style="font-size:14.5px">KET 核心词汇</h3>
+                <div class="muted">已学 8 / 2,400 词 · 今日新词 15 个</div>
+              </div>
+              <button class="btn btn--primary btn--sm" type="button">继续学</button>
+            </div>
+          </div>
+        </div>
+        </div>
+
+        <nav class="tabbar" aria-label="底部导航">
+          <button class="tab" type="button"><span class="tab__ico"><svg><use href="#i-home"/></svg></span>首页</button>
+          <button class="tab is-on" type="button"><span class="tab__ico"><svg><use href="#i-books"/></svg></span>背单词</button>
+          <button class="tab" type="button"><span class="tab__ico"><svg><use href="#i-exam"/></svg></span>真题</button>
+          <button class="tab" type="button"><span class="tab__ico"><svg><use href="#i-read"/></svg></span>读课文</button>
+          <button class="tab" type="button"><span class="tab__ico"><svg><use href="#i-mic"/></svg></span>口语</button>
+          <button class="tab" type="button"><span class="tab__ico"><svg><use href="#i-stats"/></svg></span>统计</button>
+        </nav>
+      </section>
+
+      <!-- ================= 组件总览 ================= -->
+      <section class="page" data-page="components">
+        <div class="board">
+          <div class="row" style="justify-content:space-between">
+            <div>
+              <h2 style="font-size:18px">组件元素总览</h2>
+              <div class="muted">同一套组件在「当前方向」下的样子：表面 / 按钮 / 标签 / 输入 / 导航 / 浮层 / 装饰</div>
+            </div>
+            <span class="chip chip--mint" id="boardStyleTag">方向 D · 混合（推荐）</span>
+          </div>
+
+          <!-- 1 表面 -->
+          <div class="cblock">
+            <h3 class="cblock__title">1. 表面与卡片 <small>同一屏里不同「厚度」的层次</small></h3>
+            <div class="cgrid g4">
+              <div class="card mini-card">
+                <span class="chip">白卡</span>
+                <h4>普通内容卡</h4>
+                <p>实底白 + 上沿高光 + 下沿暗边 + 落地阴影，正文阅读区保持实底。</p>
+              </div>
+              <div class="card t--mint mini-card">
+                <span class="chip chip--mint">着色卡</span>
+                <h4>进度 / 提示</h4>
+                <p>浅色渐变底 + 同色系轻阴影 + 高光，不再是平贴色块。</p>
+              </div>
+              <div class="card card--dark mini-card">
+                <span class="chip" style="background:rgba(255,255,255,.16);border-color:rgba(255,255,255,.24);color:#fff">深色主卡</span>
+                <h4>今日主任务</h4>
+                <p style="color:rgba(255,255,255,.72)">墨玉渐变 + 内高光 + 深投影，作为页面唯一焦点。</p>
+              </div>
+              <div class="glass mini-card" style="border-radius:18px;display:flex;flex-direction:column;gap:8px;padding:13px">
+                <span class="chip">玻璃浮层</span>
+                <h4 style="margin:0;font-size:13.5px">弹层 / 工具条</h4>
+                <p style="margin:0;font-size:11.5px;color:var(--ink-3);line-height:1.5">半透明 + 背景模糊 + 1px 白色高光边，只给浮层与小控件用。</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- 2 按钮 -->
+          <div class="cblock">
+            <h3 class="cblock__title">2. 按钮 <small>主 / 次 / 文字 / 列表 / 危险 / 图标</small></h3>
+            <div class="cgrid g3">
+              <div class="sample">
+                <small>主行动（每屏 1 个）</small>
+                <button class="btn btn--primary" type="button">开始学习</button>
+                <button class="btn btn--primary btn--sm" type="button">继续学</button>
+                <button class="btn btn--primary btn--block btn--disabled" type="button">不可用</button>
+              </div>
+              <div class="sample">
+                <small>次行动 / 文字 / 列表</small>
+                <button class="btn btn--secondary" type="button">换一个</button>
+                <div class="row"><button class="btn btn--ghost btn--sm" type="button">跳过</button><button class="btn btn--list" type="button">安装</button><button class="btn btn--danger btn--sm" type="button">卸载</button></div>
+              </div>
+              <div class="sample">
+                <small>图标按钮 / 深底高亮</small>
+                <div class="row">
+                  <button class="iconbtn iconbtn--plain" type="button"><svg><use href="#i-search"/></svg></button>
+                  <button class="iconbtn iconbtn--plain" type="button"><svg><use href="#i-more"/></svg></button>
+                  <div style="background:var(--brand);border-radius:16px;padding:8px;display:flex;gap:8px"><button class="iconbtn" type="button"><svg><use href="#i-back"/></svg></button><button class="iconbtn" type="button"><svg><use href="#i-spark"/></svg></button></div>
+                </div>
+                <div class="row"><button class="iconbtn glass" style="color:var(--brand);width:42px;height:42px" type="button"><svg><use href="#i-mic"/></svg></button><button class="iconbtn glass" style="color:var(--brand);width:42px;height:42px" type="button"><svg><use href="#i-plus"/></svg></button><span class="muted">玻璃图标钮</span></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 3 图标块 + 标签 -->
+          <div class="cblock">
+            <h3 class="cblock__title">3. 图标块与标签 <small>tileicon / chip / 3D 小插画</small></h3>
+            <div class="cgrid g2">
+              <div class="sample">
+                <small>图标块（渐变 + 高光弧）</small>
+                <div class="row" style="gap:12px">
+                  <span class="tileicon tileicon--mint"><svg><use href="#i-check"/></svg></span>
+                  <span class="tileicon tileicon--sky"><svg><use href="#i-clock"/></svg></span>
+                  <span class="tileicon tileicon--amber"><svg><use href="#i-star"/></svg></span>
+                  <span class="tileicon tileicon--violet"><svg><use href="#i-spark"/></svg></span>
+                </div>
+                <small>3D 小插画</small>
+                <div class="row" style="gap:10px">
+                  <img src="../../../assets/generated/exam-44@2x.webp" alt="" style="width:38px;height:38px" />
+                  <img src="../../../assets/generated/reading-44@2x.webp" alt="" style="width:38px;height:38px" />
+                  <img src="../../../assets/generated/speaking-44@2x.webp" alt="" style="width:38px;height:38px" />
+                  <img src="../../../assets/generated/medal@2x.webp" alt="" style="width:38px;height:38px" />
+                </div>
+              </div>
+              <div class="sample">
+                <small>状态 chip / 筛选 chip</small>
+                <div class="row" style="flex-wrap:wrap;gap:6px">
+                  <span class="chip">已安装</span><span class="chip">未安装</span><span class="chip">使用中</span>
+                  <span class="chip chip--mint">已掌握</span><span class="chip chip--amber">复习中</span><span class="chip chip--coral">待加强</span>
+                </div>
+                <div class="row" style="flex-wrap:wrap;gap:6px">
+                  <span class="chip chip--on">全部</span><span class="chip">已安装</span><span class="chip">未安装</span><span class="chip">默认排序</span>
+                </div>
+                <small>分段控件</small>
+                <div class="seg" style="max-width:260px"><button class="is-on" type="button">今日</button><button type="button">近 7 天</button><button type="button">全部</button></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 4 输入与作答 -->
+          <div class="cblock">
+            <h3 class="cblock__title">4. 输入与作答 <small>搜索 / 选项 / 开关 / 进度</small></h3>
+            <div class="cgrid g2">
+              <div class="sample">
+                <small>搜索框</small>
+                <label class="search"><svg><use href="#i-search"/></svg><input type="search" placeholder="搜索单词、词库或课文" /></label>
+                <small>选项（作答态）</small>
+                <div class="opt"><b>A</b>different</div>
+                <div class="opt is-right"><b>B</b>return <span style="margin-left:auto;color:#1b5c44"><svg style="width:16px;height:16px"><use href="#i-check"/></svg></span></div>
+                <div class="opt is-wrong"><b>C</b>match</div>
+              </div>
+              <div class="sample">
+                <small>开关</small>
+                <div class="row"><button class="toggle is-on" type="button" aria-label="开"></button><button class="toggle" type="button" aria-label="关"></button><span class="muted">自动播放发音</span></div>
+                <small>进度条 / 圆环</small>
+                <div class="progress progress--light"><i style="--p:62%"></i></div>
+                <div class="row" style="gap:16px">
+                  <span class="ring" style="--p:68%"><span>68%</span></span>
+                  <div class="grow">
+                    <b style="font-size:13.5px">学习进度</b>
+                    <div class="muted">已掌握 1,632 / 2,400 词</div>
+                    <div class="progress progress--light" style="margin-top:8px"><i style="--p:68%"></i></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 5 导航与浮层 -->
+          <div class="cblock">
+            <h3 class="cblock__title">5. 导航、浮层与反馈 <small>导航栏 / 底部弹层 / 提示条</small></h3>
+            <div class="cgrid g2">
+              <div class="sample" style="padding:0;overflow:hidden;gap:0">
+                <div style="padding:12px 14px 8px"><small>底部导航（磨砂玻璃）</small></div>
+                <nav class="tabbar" style="border-radius:0 0 16px 16px" aria-label="示例导航">
+                  <button class="tab is-on" type="button"><span class="tab__ico"><svg><use href="#i-home"/></svg></span>首页</button>
+                  <button class="tab" type="button"><span class="tab__ico"><svg><use href="#i-books"/></svg></span>背单词</button>
+                  <button class="tab" type="button"><span class="tab__ico"><svg><use href="#i-exam"/></svg></span>真题</button>
+                  <button class="tab" type="button"><span class="tab__ico"><svg><use href="#i-read"/></svg></span>读课文</button>
+                  <button class="tab" type="button"><span class="tab__ico"><svg><use href="#i-mic"/></svg></span>口语</button>
+                </nav>
+              </div>
+              <div class="sample">
+                <small>提示条</small>
+                <div class="banner banner--ok"><svg style="width:16px;height:16px"><use href="#i-check"/></svg> 已保存，下次打开会记住</div>
+                <div class="banner banner--err"><svg style="width:16px;height:16px"><use href="#i-spark"/></svg> 没连上网络，稍后再试</div>
+                <small>底部弹层（Sheet）</small>
+                <div class="sheet">
+                  <span class="sheet__handle"></span>
+                  <div class="row">
+                    <span class="tileicon tileicon--mint"><svg><use href="#i-books"/></svg></span>
+                    <div class="grow"><b style="font-size:14px">安装「PET 进阶词汇」？</b><div class="muted">约占 38 MB，安装后可离线学习</div></div>
+                  </div>
+                  <div class="row" style="gap:8px"><button class="btn btn--secondary btn--sm grow" type="button">再想想</button><button class="btn btn--primary btn--sm grow" type="button">立即安装</button></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 6 SVG / 装饰层 -->
+          <div class="cblock">
+            <h3 class="cblock__title">6. SVG 与装饰层 <small>可叠加在任何方向上的「氛围」</small></h3>
+            <div class="cgrid g4">
+              <div><div class="swatch swatch--blob"></div><div class="swatch-label">背景光斑（极光渐变）</div></div>
+              <div><div class="swatch swatch--grain"></div><div class="swatch-label">颗粒噪点（SVG 固化，不耗性能）</div></div>
+              <div><div class="swatch swatch--rim"><span class="chip">渐变高光边</span></div><div class="swatch-label">Mask 渐变描边</div></div>
+              <div><div class="swatch swatch--spec"></div><div class="swatch-label">玻璃高光弧 + 上沿受光</div></div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </div>
+</main>
+
+<script src="app.js"></script>
+</body>
+</html>

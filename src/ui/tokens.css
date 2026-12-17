@@ -131,6 +131,13 @@
   --color-overlay-medium: rgba(8, 41, 31, 0.68);
   --color-overlay-strong: rgba(8, 41, 31, 0.95);
 
+  /* ---------- 语义：hero 压暗（D-227 Liquid Glass） ----------
+     仅用于全部 hero 变体的渐变（露出 3D 主体，左侧/顶部仍保证白字对比）；
+     --color-overlay-* 保留给 sheet 背板与 hero 内按钮，不联动。 */
+  --hero-scrim-strong: rgba(8, 41, 31, 0.84);
+  --hero-scrim-medium: rgba(8, 41, 31, 0.48);
+  --hero-scrim-subtle: rgba(8, 41, 31, 0.14);
+
   /* ---------- 语义：白色叠层阶梯（深色底上的白字/装饰，收敛散落 rgba） ---------- */
   --color-on-dark-strong: rgba(255, 255, 255, 0.94);
   --color-on-dark-base: rgba(255, 255, 255, 0.86);
@@ -203,10 +210,41 @@
   --radius-hero: 30px;
   --radius-pill: 999px;
 
-  --shadow-card: 0 1px 2px rgba(15, 23, 20, 0.04), 0 12px 28px -18px rgba(15, 23, 20, 0.18);
-  --shadow-float: 0 2px 4px rgba(15, 23, 20, 0.04), 0 22px 44px -24px rgba(9, 22, 18, 0.34);
+  /* D-227：重新定值（原值 0.04/0.18 在浅底上几乎不可见，卡片读成平贴方框）。
+     接触阴影（1px 贴地）+ 环境阴影（10–20px 扩散），保持墨玉环境色而非纯黑。 */
+  --shadow-card: 0 1px 2px rgba(8, 41, 31, 0.06), 0 10px 22px -12px rgba(8, 41, 31, 0.28);
+  --shadow-float: 0 2px 4px rgba(8, 41, 31, 0.08), 0 20px 36px -16px rgba(8, 41, 31, 0.36);
   --shadow-none: none;
   --border-w: 1px;
+
+  /* ---------- Liquid Glass 材质令牌（D-227，spec 14 §2.5 / §2.13） ----------
+     只做视觉材质：不新增 DOM；gloss 与填充叠成 background 多层，位于内容之下。
+     内容卡只用静态玻璃（无实时 backdrop-filter）；实时模糊仅外壳导航 / 弹层 / hero 浮钮。 */
+  --glass-fill: linear-gradient(135deg, rgba(255, 255, 255, 0.66) 0%, rgba(255, 255, 255, 0.3) 44%, rgba(255, 255, 255, 0.46) 100%);
+  --glass-fill-mint: linear-gradient(135deg, rgba(234, 250, 243, 0.78) 0%, rgba(190, 229, 210, 0.5) 100%);
+  --glass-fill-sky: linear-gradient(135deg, rgba(238, 246, 255, 0.78) 0%, rgba(184, 213, 245, 0.5) 100%);
+  --glass-fill-amber: linear-gradient(135deg, rgba(255, 248, 236, 0.78) 0%, rgba(246, 213, 166, 0.5) 100%);
+  --glass-fill-violet: linear-gradient(135deg, rgba(246, 242, 255, 0.78) 0%, rgba(206, 192, 243, 0.5) 100%);
+  --glass-fill-coral: linear-gradient(135deg, rgba(253, 240, 237, 0.78) 0%, rgba(245, 207, 200, 0.5) 100%);
+  --glass-gloss: linear-gradient(135deg, rgba(255, 255, 255, 0.42) 0%, rgba(255, 255, 255, 0.06) 34%, rgba(255, 255, 255, 0) 62%, rgba(255, 255, 255, 0.14) 100%);
+  --glass-gloss-dark: linear-gradient(135deg, rgba(255, 255, 255, 0.2) 0%, rgba(255, 255, 255, 0.02) 36%, rgba(255, 255, 255, 0) 64%, rgba(255, 255, 255, 0.08) 100%);
+  --glass-border: rgba(255, 255, 255, 0.62);
+  --glass-border-strong: rgba(255, 255, 255, 0.86);
+  --glass-highlight: rgba(255, 255, 255, 0.96);
+  --glass-shade: rgba(8, 41, 31, 0.1);
+  --glass-blur: blur(18px) saturate(1.75);
+  --glass-blur-nav: blur(22px) saturate(1.8);
+  --glass-fill-nav: linear-gradient(155deg, rgba(255, 255, 255, 0.58) 0%, rgba(255, 255, 255, 0.32) 100%);
+  --shadow-tint-mint: 0 1px 2px rgba(8, 41, 31, 0.05), 0 10px 20px -12px rgba(46, 125, 91, 0.36);
+  --shadow-tint-sky: 0 1px 2px rgba(8, 41, 31, 0.05), 0 10px 20px -12px rgba(47, 111, 181, 0.34);
+  --shadow-tint-amber: 0 1px 2px rgba(8, 41, 31, 0.05), 0 10px 20px -12px rgba(166, 99, 20, 0.32);
+  --shadow-tint-violet: 0 1px 2px rgba(8, 41, 31, 0.05), 0 10px 20px -12px rgba(107, 91, 168, 0.34);
+  --shadow-tint-coral: 0 1px 2px rgba(8, 41, 31, 0.05), 0 10px 20px -12px rgba(196, 62, 44, 0.28);
+  --ambient-bg:
+    radial-gradient(120% 70% at 88% 0%, rgba(167, 227, 198, 0.42) 0%, rgba(167, 227, 198, 0) 55%),
+    radial-gradient(100% 70% at 0% 100%, rgba(184, 213, 245, 0.34) 0%, rgba(184, 213, 245, 0) 55%),
+    radial-gradient(90% 60% at 100% 70%, rgba(206, 192, 243, 0.22) 0%, rgba(206, 192, 243, 0) 60%);
+  --glass-tab-on-bg: linear-gradient(160deg, rgba(255, 255, 255, 0.86) 0%, rgba(234, 244, 238, 0.72) 100%);
 
   /* ---------- 尺寸与触控 ---------- */
   --tap-min: 44px;

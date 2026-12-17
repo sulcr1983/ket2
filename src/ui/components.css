@@ -14,7 +14,11 @@
   display: flex;
   flex-direction: column;
   overflow: hidden;
-  background: var(--color-bg);
+  /* D-227：静态极光环境层（无动画/无额外 DOM）；玻璃卡透过半透明填充与环境色叠色 */
+  background-color: var(--color-bg);
+  background-image: var(--ambient-bg);
+  background-repeat: no-repeat;
+  background-attachment: local;
   color: var(--color-text);
   font-size: var(--fs-body);
   line-height: var(--lh-body);
@@ -204,18 +208,25 @@
 /* D-151：磨砂玻璃底 —— 半透明 + backdrop 模糊让内容从底下透出来，
    配顶部内高光（模拟玻璃上沿受光）与朝内容的柔和外阴影（把导航从页面抬起）。
    这里的 rgba 是磨砂玻璃所需的固定 alpha，不是随手硬编码的品牌色。 */
+/* D-151：磨砂玻璃底；D-227 Liquid Glass 升级为悬浮玻璃胶囊：
+   左右/下留 10px（下叠加 safe-area），四边 1px 白色高光边（上沿更亮）+
+   内高光/内暗边 + 上浮阴影；高度仍 --tabbar-h（check:pages 量 64px）。 */
 .tabbar {
   flex: 0 0 auto;
   display: flex;
-  height: calc(var(--tabbar-h) + env(safe-area-inset-bottom, 0px));
-  padding-bottom: env(safe-area-inset-bottom, 0px);
-  background: rgba(252, 253, 252, 0.82);
-  -webkit-backdrop-filter: blur(20px) saturate(1.8);
-  backdrop-filter: blur(20px) saturate(1.8);
-  border-top: 1px solid rgba(13, 59, 46, 0.06);
+  height: var(--tabbar-h);
+  margin: 0 10px calc(10px + env(safe-area-inset-bottom, 0px));
+  padding-bottom: 0;
+  background: var(--glass-fill-nav);
+  -webkit-backdrop-filter: var(--glass-blur-nav);
+  backdrop-filter: var(--glass-blur-nav);
+  border: 1px solid var(--glass-border);
+  border-top-color: var(--glass-border-strong);
+  border-radius: var(--radius-card);
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.9),
-    0 -10px 28px -18px rgba(13, 59, 46, 0.28);
+    inset 0 1px 0 var(--glass-highlight),
+    inset 0 -1px 0 var(--glass-shade),
+    0 12px 30px -14px rgba(8, 41, 31, 0.34);
 }
 
 .tab {
@@ -242,12 +253,12 @@
   inset: 6px 8px;
   z-index: -1;
   border-radius: 16px;
-  background: linear-gradient(
-    160deg,
-    var(--color-accent-mint-container) 0%,
-    var(--color-primary-container) 100%
-  );
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.8);
+  /* D-227：激活胶囊 = 玻璃白底（透出底栏玻璃），内高光 + 轻阴影 */
+  background: var(--glass-tab-on-bg);
+  box-shadow:
+    inset 0 1px 0 var(--glass-highlight),
+    inset 0 -1px 0 var(--glass-shade),
+    0 2px 6px rgba(8, 41, 31, 0.1);
 }
 
 .tab.is-active {
@@ -272,16 +283,18 @@
   display: none;
 }
 
-/* ---------- 卡片 ---------- */
+/* D-227 Liquid Glass：玻璃填充 + 斜向 gloss（多层 background，位于内容之下）
+   + 1px 白色高光边 + 上沿内高光 / 下沿内暗边 + 落地阴影。
+   内容卡不用实时 backdrop-filter（背后是静态 --ambient-bg，模糊无收益且耗 GPU）。 */
 .card {
-  background: var(--color-surface);
-  border: 1px solid var(--color-line);
+  background: var(--glass-gloss), var(--glass-fill);
+  border: 1px solid var(--glass-border);
+  border-top-color: var(--glass-border-strong);
   border-radius: var(--radius-card);
-  /* D-152：卡面统一质感 = 外阴影（浮起）+ 上沿内高光（受光）。
-     内高光是「卡片」与「平贴色块」的分界，全站所有 variant 都必须有。 */
   box-shadow:
-    var(--shadow-card),
-    inset 0 1px 0 rgba(255, 255, 255, 0.7);
+    inset 0 1px 0 var(--glass-highlight),
+    inset 0 -1px 0 var(--glass-shade),
+    var(--shadow-card);
   padding: 18px;
   display: flex;
   flex-direction: column;
@@ -290,49 +303,56 @@
 
 .card--float {
   box-shadow:
-    var(--shadow-float),
-    inset 0 1px 0 rgba(255, 255, 255, 0.7);
+    inset 0 1px 0 var(--glass-highlight),
+    inset 0 -1px 0 var(--glass-shade),
+    var(--shadow-float);
 }
 
 /* ---------- 色调卡片：一套参数化，替代 4 个重复变体（S6） ----------
-   原 card--tint / --sky / --violet / --amber 四段规则结构完全相同，
-   只是换颜色变量。收敛为 --card-tone-bg / --card-tone-border 两个自定义属性，
-   变体只负责赋值。新增色调只需加一行，不用复制整段规则。 */
+   D-227：改为同色系半透明玻璃填充 + 同色轻外阴影（修订 D-152「无外阴影」）；
+   不再单色平涂。变体只赋 3 个变量，新增色调只加一行。 */
 .card--tint,
 .card--sky,
 .card--violet,
 .card--amber,
 .card--coral {
-  background: var(--card-tone-bg, var(--color-accent-mint-container));
-  border-color: var(--card-tone-border, var(--color-accent-mint-border));
-  /* D-152：彩色卡保留「无外阴影」（外阴影会让色卡显脏），但必须有内高光，
-     否则整块看起来是平贴色块而非卡片。spec14 §3.3「无阴影」已精确化为「无外阴影」。 */
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.65);
+  background: var(--glass-gloss), var(--card-tone-bg, var(--glass-fill-mint));
+  border-color: var(--glass-border);
+  border-top-color: var(--glass-border-strong);
+  box-shadow:
+    inset 0 1px 0 var(--glass-highlight),
+    inset 0 -1px 0 var(--glass-shade),
+    var(--card-tone-shadow, var(--shadow-tint-mint));
 }
 
 .card--tint {
-  --card-tone-bg: var(--color-accent-mint-container);
-  --card-tone-border: var(--color-accent-mint-border);
+  --card-tone-bg: var(--glass-fill-mint);
+  --card-tone-border: var(--glass-border);
+  --card-tone-shadow: var(--shadow-tint-mint);
 }
 
 .card--sky {
-  --card-tone-bg: var(--color-accent-sky-container);
-  --card-tone-border: var(--color-accent-sky-border);
+  --card-tone-bg: var(--glass-fill-sky);
+  --card-tone-border: var(--glass-border);
+  --card-tone-shadow: var(--shadow-tint-sky);
 }
 
 .card--violet {
-  --card-tone-bg: var(--color-accent-violet-container);
-  --card-tone-border: var(--color-accent-violet-border);
+  --card-tone-bg: var(--glass-fill-violet);
+  --card-tone-border: var(--glass-border);
+  --card-tone-shadow: var(--shadow-tint-violet);
 }
 
 .card--amber {
-  --card-tone-bg: var(--color-accent-amber-container);
-  --card-tone-border: var(--color-accent-amber-border);
+  --card-tone-bg: var(--glass-fill-amber);
+  --card-tone-border: var(--glass-border);
+  --card-tone-shadow: var(--shadow-tint-amber);
 }
 
 .card--coral {
-  --card-tone-bg: var(--color-state-danger-container);
-  --card-tone-border: var(--color-state-danger-border);
+  --card-tone-bg: var(--glass-fill-coral);
+  --card-tone-border: var(--glass-border);
+  --card-tone-shadow: var(--shadow-tint-coral);
 }
 
 .card--row {
@@ -402,18 +422,31 @@
 .btn--primary {
   background: var(--color-primary);
   color: var(--color-on-primary);
-  box-shadow: inset 0 1px 0 var(--color-on-dark-faint), 0 12px 26px -16px rgba(13, 59, 46, 0.7);
+  /* D-227 Liquid Glass：主按钮保留实底（白字对比稳定），加内高光 + 接触/环境双层阴影 */
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.28),
+    0 2px 4px rgba(8, 41, 31, 0.1),
+    0 12px 22px -12px rgba(13, 59, 46, 0.55);
+  transition:
+    transform var(--dur-fast) var(--ease-out),
+    background var(--dur-fast) var(--ease-out),
+    box-shadow var(--dur-fast) var(--ease-out);
 }
 
 .btn--primary:active {
   transform: translateY(1px);
   background: var(--color-primary-deep);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.2),
+    0 1px 2px rgba(8, 41, 31, 0.12),
+    0 6px 12px -10px rgba(13, 59, 46, 0.5);
 }
 
 .btn--secondary {
   background: var(--color-surface);
   color: var(--color-primary);
   border: 1px solid var(--color-control-border);
+  box-shadow: 0 1px 2px rgba(8, 41, 31, 0.05), 0 6px 14px -10px rgba(8, 41, 31, 0.2);
 }
 
 /* 列表项强调行动（D-125 / spec 14 §3.1）：浅主色底 + 主色字 + 主色描边。
@@ -1129,7 +1162,7 @@ button.chip:disabled {
   max-width: 86%;
   padding: 11px 18px;
   border-radius: var(--radius-pill);
-  background: var(--color-overlay-strong);
+  background: var(--hero-scrim-strong);
   color: var(--color-on-primary);
   font-size: var(--fs-body);
   font-weight: 600;
@@ -1236,7 +1269,12 @@ button.chip:disabled {
   display: inline-flex;
   padding: 3px;
   border-radius: var(--radius-pill);
-  background: var(--color-bg);
+  /* D-227：玻璃凹槽（静态玻璃，无实时模糊）：半透明填充 + 白色玻璃边 + 上沿内暗/下沿内高光 */
+  background: var(--glass-fill-nav);
+  border: 1px solid var(--glass-border);
+  box-shadow:
+    inset 0 1px 2px rgba(8, 41, 31, 0.08),
+    inset 0 -1px 0 var(--glass-highlight);
 }
 
 .segmented button {
@@ -1252,6 +1290,7 @@ button.chip:disabled {
 .segmented button.is-on {
   background: var(--color-primary);
   color: var(--color-on-primary);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.24), 0 4px 10px -6px rgba(8, 41, 31, 0.5);
 }
 
 /* ---------- 内容包 ---------- */
@@ -1277,7 +1316,10 @@ button.chip:disabled {
 
 .card--current {
   border-color: var(--color-primary);
-  box-shadow: var(--shadow-card), inset 0 0 0 1px var(--color-primary);
+  box-shadow:
+    inset 0 0 0 1px var(--color-primary),
+    inset 0 1px 0 var(--glass-highlight),
+    var(--shadow-card);
 }
 
 /* ---------- 结果页 ---------- */
@@ -1499,7 +1541,12 @@ button.chip:disabled {
     var(--tile-from, transparent) 0%,
     var(--tile-to, transparent) 100%
   );
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.75);
+  /* D-227：1px 玻璃边 + 上沿内高光 + 下沿内暗边 + 更深图标阴影 */
+  border: 1px solid var(--glass-border);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.75),
+    inset 0 -1px 0 var(--glass-shade),
+    0 6px 12px -7px rgba(13, 59, 46, 0.36);
 }
 
 /* 2026-12-11 T-136 审计修复：图标块内的 SVG 原先**没有尺寸规则**，
@@ -1627,8 +1674,12 @@ button.chip:disabled {
 /* ---------- 内页浅色顶栏 ---------- */
 .lightbar {
   flex: 0 0 auto;
-  background: var(--color-surface);
-  border-bottom: 1px solid var(--color-line);
+  /* D-227：内页顶栏 = 实时玻璃条（填充 + 模糊 + 底部玻璃边 + 轻微下投影） */
+  background: var(--glass-fill-nav);
+  -webkit-backdrop-filter: var(--glass-blur-nav);
+  backdrop-filter: var(--glass-blur-nav);
+  border-bottom: 1px solid var(--glass-border);
+  box-shadow: inset 0 -1px 0 var(--glass-shade), 0 8px 20px -16px rgba(8, 41, 31, 0.28);
   padding: 8px var(--page-pad);
 }
 
@@ -1659,9 +1710,9 @@ button.chip:disabled {
   background-image:
     linear-gradient(
       90deg,
-      var(--color-overlay-strong) 0%,
-      var(--color-overlay-medium) 45%,
-      var(--color-overlay-subtle) 100%
+      var(--hero-scrim-strong) 0%,
+      var(--hero-scrim-medium) 45%,
+      var(--hero-scrim-subtle) 100%
     ),
     url('/assets/generated/words@2x.webp');
 }
@@ -1670,9 +1721,9 @@ button.chip:disabled {
   background-image:
     linear-gradient(
       90deg,
-      var(--color-overlay-strong) 0%,
-      var(--color-overlay-medium) 45%,
-      var(--color-overlay-subtle) 100%
+      var(--hero-scrim-strong) 0%,
+      var(--hero-scrim-medium) 45%,
+      var(--hero-scrim-subtle) 100%
     ),
     url('/assets/generated/store@2x.webp');
 }
@@ -1681,9 +1732,9 @@ button.chip:disabled {
   background-image:
     linear-gradient(
       90deg,
-      var(--color-overlay-strong) 0%,
-      var(--color-overlay-medium) 45%,
-      var(--color-overlay-subtle) 100%
+      var(--hero-scrim-strong) 0%,
+      var(--hero-scrim-medium) 45%,
+      var(--hero-scrim-subtle) 100%
     ),
     url('/assets/generated/reward@2x.webp');
 }
@@ -1692,9 +1743,9 @@ button.chip:disabled {
   background-image:
     linear-gradient(
       90deg,
-      var(--color-overlay-strong) 0%,
-      var(--color-overlay-medium) 45%,
-      var(--color-overlay-subtle) 100%
+      var(--hero-scrim-strong) 0%,
+      var(--hero-scrim-medium) 45%,
+      var(--hero-scrim-subtle) 100%
     ),
     url('/assets/generated/stats@2x.webp');
 }
@@ -1703,9 +1754,9 @@ button.chip:disabled {
   background-image:
     linear-gradient(
       90deg,
-      var(--color-overlay-strong) 0%,
-      var(--color-overlay-medium) 45%,
-      var(--color-overlay-subtle) 100%
+      var(--hero-scrim-strong) 0%,
+      var(--hero-scrim-medium) 45%,
+      var(--hero-scrim-subtle) 100%
     ),
     url('/assets/generated/settings@2x.webp');
 }
@@ -1717,9 +1768,9 @@ button.chip:disabled {
   background-image:
     linear-gradient(
       90deg,
-      var(--color-overlay-strong) 0%,
-      var(--color-overlay-medium) 45%,
-      var(--color-overlay-subtle) 100%
+      var(--hero-scrim-strong) 0%,
+      var(--hero-scrim-medium) 45%,
+      var(--hero-scrim-subtle) 100%
     ),
     url('/assets/generated/hero-exam-m@2x.webp');
 }
@@ -1728,9 +1779,9 @@ button.chip:disabled {
   background-image:
     linear-gradient(
       90deg,
-      var(--color-overlay-strong) 0%,
-      var(--color-overlay-medium) 45%,
-      var(--color-overlay-subtle) 100%
+      var(--hero-scrim-strong) 0%,
+      var(--hero-scrim-medium) 45%,
+      var(--hero-scrim-subtle) 100%
     ),
     url('/assets/generated/hero-reading-m@2x.webp');
 }
@@ -1739,9 +1790,9 @@ button.chip:disabled {
   background-image:
     linear-gradient(
       90deg,
-      var(--color-overlay-strong) 0%,
-      var(--color-overlay-medium) 45%,
-      var(--color-overlay-subtle) 100%
+      var(--hero-scrim-strong) 0%,
+      var(--hero-scrim-medium) 45%,
+      var(--hero-scrim-subtle) 100%
     ),
     url('/assets/generated/hero-speaking-m@2x.webp');
 }
@@ -1751,9 +1802,9 @@ button.chip:disabled {
     background-image:
       linear-gradient(
         90deg,
-        var(--color-overlay-strong) 0%,
-        var(--color-overlay-medium) 45%,
-        var(--color-overlay-subtle) 100%
+        var(--hero-scrim-strong) 0%,
+        var(--hero-scrim-medium) 45%,
+        var(--hero-scrim-subtle) 100%
       ),
       url('/assets/generated/hero-exam-t@2x.webp');
   }
@@ -1762,9 +1813,9 @@ button.chip:disabled {
     background-image:
       linear-gradient(
         90deg,
-        var(--color-overlay-strong) 0%,
-        var(--color-overlay-medium) 45%,
-        var(--color-overlay-subtle) 100%
+        var(--hero-scrim-strong) 0%,
+        var(--hero-scrim-medium) 45%,
+        var(--hero-scrim-subtle) 100%
       ),
       url('/assets/generated/hero-reading-t@2x.webp');
   }
@@ -1773,9 +1824,9 @@ button.chip:disabled {
     background-image:
       linear-gradient(
         90deg,
-        var(--color-overlay-strong) 0%,
-        var(--color-overlay-medium) 45%,
-        var(--color-overlay-subtle) 100%
+        var(--hero-scrim-strong) 0%,
+        var(--hero-scrim-medium) 45%,
+        var(--hero-scrim-subtle) 100%
       ),
       url('/assets/generated/hero-speaking-t@2x.webp');
   }
@@ -1913,9 +1964,16 @@ button.chip:disabled {
   display: flex;
   flex-direction: column;
   gap: 14px;
-  background: var(--color-surface);
+  /* D-227：弹层 = 实时玻璃面板（gloss + 玻璃填充 + 1px 白色边 + 内高光 + float 阴影） */
+  background: var(--glass-gloss), var(--glass-fill-nav);
+  border: 1px solid var(--glass-border);
+  border-bottom: 0;
   border-radius: var(--radius-card) var(--radius-card) 0 0;
-  box-shadow: var(--shadow-float);
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
+  box-shadow:
+    inset 0 1px 0 var(--glass-highlight),
+    var(--shadow-float);
 }
 
 .mic {
@@ -2455,7 +2513,10 @@ button.slot {
 /* ---------- hero 内的图标按钮：压在亮区主视觉上也要有足够对比度 ---------- */
 .hero .iconbtn {
   background: var(--color-overlay-subtle);
-  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px) saturate(1.4);
+  backdrop-filter: blur(6px) saturate(1.4);
+  border-color: var(--glass-border);
+  box-shadow: inset 0 1px 0 var(--glass-highlight), 0 6px 14px -8px rgba(8, 41, 31, 0.4);
 }
 
 /* ---------- 品牌 logo：上传版已含字标，按比例显示 ---------- */
@@ -2837,9 +2898,9 @@ button.slot {
   background-image:
     linear-gradient(
       180deg,
-      var(--color-overlay-strong) 0%,
-      var(--color-overlay-subtle) 52%,
-      var(--color-overlay-medium) 100%
+      var(--hero-scrim-strong) 0%,
+      var(--hero-scrim-subtle) 52%,
+      var(--hero-scrim-medium) 100%
     ),
     url('/assets/generated/hero-home-m@2x.webp');
   background-size: cover;
@@ -2851,9 +2912,9 @@ button.slot {
     background-image:
       linear-gradient(
         180deg,
-        var(--color-overlay-strong) 0%,
-        var(--color-overlay-subtle) 52%,
-        var(--color-overlay-medium) 100%
+        var(--hero-scrim-strong) 0%,
+        var(--hero-scrim-subtle) 52%,
+        var(--hero-scrim-medium) 100%
       ),
       url('/assets/generated/hero-home-t@2x.webp');
   }
@@ -2861,12 +2922,13 @@ button.slot {
 
 /* ---------- 首页主行动卡：深色实底，作为唯一视觉焦点 ---------- */
 .card--primary {
-  background: linear-gradient(150deg, var(--color-primary) 0%, var(--color-primary-deep) 100%);
+  /* D-227：深墨玉玻璃主卡 —— 墨玉渐变 + 弱斜向 gloss + 内高光 + float 阴影 */
+  background: var(--glass-gloss-dark), linear-gradient(150deg, var(--color-primary) 0%, var(--color-primary-deep) 100%);
   border-color: transparent;
-  /* D-152：深墨玉底用更弱的内高光（.18），避免过曝；外阴影仍用 float 档。 */
   box-shadow:
-    var(--shadow-float),
-    inset 0 1px 0 rgba(255, 255, 255, 0.18);
+    inset 0 1px 0 rgba(255, 255, 255, 0.26),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.06),
+    var(--shadow-float);
   color: var(--color-on-primary);
 }
 
@@ -3283,6 +3345,8 @@ button.slot {
 
 @container app (min-width: 1024px) {
   /* D-151：与底部 tabbar 同一套磨砂玻璃语言（半透明 + backdrop 模糊 + 内高光 + 外阴影） */
+  /* D-151 / D-227：与底部 tabbar 同一套 Liquid Glass 语言（半透明玻璃填充 + 实时模糊 +
+     玻璃边 + 内高光/内暗边 + 右侧柔影）；宽度仍 --rail-w。 */
   .rail {
     display: flex;
     flex-direction: column;
@@ -3291,13 +3355,14 @@ button.slot {
     width: var(--rail-w);
     flex: 0 0 var(--rail-w);
     padding: var(--space-4) 0;
-    background: rgba(252, 253, 252, 0.82);
-    -webkit-backdrop-filter: blur(20px) saturate(1.8);
-    backdrop-filter: blur(20px) saturate(1.8);
-    border-right: 1px solid rgba(13, 59, 46, 0.06);
+    background: var(--glass-fill-nav);
+    -webkit-backdrop-filter: var(--glass-blur-nav);
+    backdrop-filter: var(--glass-blur-nav);
+    border-right: 1px solid var(--glass-border);
     box-shadow:
-      inset -1px 0 0 rgba(255, 255, 255, 0.9),
-      10px 0 28px -20px rgba(13, 59, 46, 0.28);
+      inset -1px 0 0 var(--glass-highlight),
+      inset 1px 0 0 var(--glass-shade),
+      10px 0 28px -20px rgba(8, 41, 31, 0.32);
   }
 
   .rail__item {
@@ -4381,10 +4446,12 @@ button.slot {
 
 /* D-226：词库商店四模块分区切换。四个等宽入口，每个带图标 + 名称 + 功能说明；
    只用语义令牌，触控命中 ≥ --tap-min；窄屏说明换行不截断。 */
+/* D-226 四模块分区；D-227 改紧凑玻璃分段（与原型一致）：4 等宽、一行、只放图标+短名
+   （功能说明移到对应模块分组头 / title 提示），高度 52px ≥ 44 命中区。 */
 .section-switch {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: var(--space-2);
+  gap: var(--space-1);
 }
 
 .section-switch__item {
@@ -4392,47 +4459,55 @@ button.slot {
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: var(--space-1);
-  min-height: calc(var(--tap-min) + var(--space-4));
-  padding: var(--space-2) var(--space-1);
+  gap: 3px;
+  min-height: var(--tap-btn);
+  padding: var(--space-1) 2px;
   text-align: center;
-  background: var(--color-surface);
-  border: var(--border-w) solid var(--color-line);
+  background: var(--glass-gloss), var(--glass-fill);
+  border: 1px solid var(--glass-border);
+  border-top-color: var(--glass-border-strong);
   border-radius: var(--radius-row);
   color: var(--color-text-muted);
+  box-shadow:
+    inset 0 1px 0 var(--glass-highlight),
+    inset 0 -1px 0 var(--glass-shade),
+    0 1px 2px rgba(8, 41, 31, 0.05),
+    0 6px 12px -8px rgba(8, 41, 31, 0.22);
+  transition:
+    transform var(--dur-fast) var(--ease-out),
+    box-shadow var(--dur-fast) var(--ease-out),
+    background var(--dur-fast) var(--ease-out);
 }
 
 .section-switch__item > svg {
-  width: var(--icon-lg);
-  height: var(--icon-lg);
+  width: var(--icon-sm);
+  height: var(--icon-sm);
   color: var(--color-primary);
 }
 
 .section-switch__item > span {
-  font-size: var(--fs-body);
-  font-weight: 600;
+  font-size: var(--fs-meta);
+  font-weight: 700;
+  line-height: var(--lh-tight);
   color: var(--color-text);
 }
 
-.section-switch__item > small {
-  font-size: var(--fs-meta);
-  line-height: var(--lh-tight);
-  color: var(--color-text-subtle);
+.section-switch__item.is-on {
+  background: var(--glass-gloss-dark), linear-gradient(150deg, var(--color-primary) 0%, var(--color-primary-deep) 100%);
+  border-color: transparent;
+  color: var(--color-on-primary);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.26),
+    0 2px 4px rgba(8, 41, 31, 0.12),
+    0 10px 18px -10px rgba(13, 59, 46, 0.55);
 }
 
-.section-switch__item.is-on {
-  border-color: var(--color-primary);
-  background: var(--color-primary-container);
+.section-switch__item.is-on > svg {
+  color: var(--color-on-dark-highlight);
 }
 
 .section-switch__item.is-on > span {
-  color: var(--color-on-primary-container);
-}
-
-@container app (max-width: 639px) {
-  .section-switch {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
+  color: var(--color-on-primary);
 }
 
 /* D-156：窄屏不隐藏状态 chip（否则「未下载/已下载」的信息丢失），
@@ -5156,4 +5231,65 @@ button.slot {
   object-fit: cover;
   border-radius: var(--radius-row);
   background: var(--color-accent-mint-container);
+}
+
+/* ============================================================
+   D-227 Liquid Glass 降级（spec 14 §2.13 / §6）
+   1) 系统开启「减少透明度」→ 玻璃面退回实底，保留玻璃边与阴影（层级不丢）
+   2) 浏览器不支持 backdrop-filter → 导航/弹层用实底（内容卡本就不用实时模糊）
+   ============================================================ */
+@media (prefers-reduced-transparency: reduce) {
+  .card {
+    background: var(--color-surface);
+  }
+
+  .card--tint {
+    background: var(--color-accent-mint-container);
+  }
+
+  .card--sky {
+    background: var(--color-accent-sky-container);
+  }
+
+  .card--violet {
+    background: var(--color-accent-violet-container);
+  }
+
+  .card--amber {
+    background: var(--color-accent-amber-container);
+  }
+
+  .card--coral {
+    background: var(--color-state-danger-container);
+  }
+
+  .card--primary {
+    background: linear-gradient(150deg, var(--color-primary) 0%, var(--color-primary-deep) 100%);
+  }
+
+  .tabbar,
+  .rail,
+  .sheet__panel,
+  .lightbar,
+  .segmented,
+  .hero .iconbtn {
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+
+  .tabbar,
+  .rail,
+  .sheet__panel,
+  .lightbar {
+    background: var(--color-surface);
+  }
+}
+
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .tabbar,
+  .rail,
+  .sheet__panel,
+  .lightbar {
+    background: var(--color-surface);
+  }
 }

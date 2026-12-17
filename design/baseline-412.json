@@ -14,7 +14,8 @@
     "因此本基线只承诺「颜色/字号/圆角/高度/背景类型」可比；依赖视口宽度的属性（maxWidth 等）仅供参考。",
     "_hasImage 表示 backgroundImage 是否含 url()，用于区分「整图铺底」与「纯渐变」。",
     "真题五屏、阅读四屏与口语四屏取自三模块原型的手机 375 画框（`moduleSource`），protoScreen 记为 `modules:<画框选择器>`。",
-    "探针取值口径与 check-ui 一致：优先取**真正画出来**的元素，都不可见时退回第一个（状态稿常驻 DOM 的隐藏块不会顶掉真实控件）。"
+    "探针取值口径与 check-ui 一致：优先取**真正画出来**的元素，都不可见时退回第一个（状态稿常驻 DOM 的隐藏块不会顶掉真实控件）。",
+    "2026-12-17 D-227 Liquid Glass：材质属性（boxShadow/backgroundColor/backgroundImage/borderTopColor/borderBottomColor/borderRadius）由 --rebaseline 按新材质重定基线；布局/尺寸/字号/字重仍以原型为准。"
   ],
   "probes": [
     {
@@ -158,7 +159,7 @@
           "_className": "app"
         },
         "hero": {
-          "backgroundImage": "linear-gradient(rgba(8, 41, 31, 0.95) 0%, rgba(8, 41, 31, 0.32) 52%, rgba(8, 41, 31, 0.68) 100%), url(\"file:///D:/test/ket2/delivery/ai-20261207/proposals/assets/gen/hero-home-m.png\")",
+          "backgroundImage": "linear-gradient(rgba(8, 41, 31, 0.84) 0%, rgba(8, 41, 31, 0.14) 52%, rgba(8, 41, 31, 0.48) 100%), url()",
           "backgroundSize": "cover, cover",
           "backgroundPosition": "50% 50%, 50% 50%",
           "minHeight": "128px",
@@ -171,11 +172,11 @@
           "_className": "hero hero--img hero--home"
         },
         "cardPrimary": {
-          "backgroundImage": "linear-gradient(150deg, rgb(13, 59, 46) 0%, rgb(8, 41, 31) 100%)",
+          "backgroundImage": "linear-gradient(135deg, rgba(255, 255, 255, 0.2) 0%, rgba(255, 255, 255, 0.02) 36%, rgba(255, 255, 255, 0) 64%, rgba(255, 255, 255, 0.08) 100%), linear-gradient(150deg, rgb(13, 59, 46) 0%, rgb(8, 41, 31) 100%)",
           "backgroundColor": "rgba(0, 0, 0, 0)",
           "borderRadius": "24px",
           "padding": "12px",
-          "boxShadow": "rgba(15, 23, 20, 0.04) 0px 2px 4px 0px, rgba(9, 22, 18, 0.34) 0px 22px 44px -24px",
+          "boxShadow": "rgba(255, 255, 255, 0.26) 0px 1px 0px 0px inset, rgba(255, 255, 255, 0.06) 0px -1px 0px 0px inset, rgba(8, 41, 31, 0.08) 0px 2px 4px 0px, rgba(8, 41, 31, 0.36) 0px 20px 36px -16px",
           "color": "rgb(255, 255, 255)",
           "_hasImage": false,
           "_boxHeight": 236,
@@ -201,7 +202,7 @@
           "borderRadius": "24px",
           "padding": "12px",
           "borderTopColor": "rgba(0, 0, 0, 0)",
-          "boxShadow": "rgba(15, 23, 20, 0.04) 0px 2px 4px 0px, rgba(9, 22, 18, 0.34) 0px 22px 44px -24px",
+          "boxShadow": "rgba(255, 255, 255, 0.26) 0px 1px 0px 0px inset, rgba(255, 255, 255, 0.06) 0px -1px 0px 0px inset, rgba(8, 41, 31, 0.08) 0px 2px 4px 0px, rgba(8, 41, 31, 0.36) 0px 20px 36px -16px",
           "_hasImage": false,
           "_boxHeight": 236,
           "_visible": true,
@@ -210,8 +211,8 @@
         },
         "tabbar": {
           "minHeight": "auto",
-          "backgroundColor": "rgba(255, 255, 255, 0.94)",
-          "borderTopColor": "rgb(226, 232, 228)",
+          "backgroundColor": "rgba(0, 0, 0, 0)",
+          "borderTopColor": "rgba(255, 255, 255, 0.86)",
           "_hasImage": false,
           "_boxHeight": 64,
           "_visible": true,
@@ -260,7 +261,7 @@
           "_className": "app"
         },
         "hero": {
-          "backgroundImage": "linear-gradient(90deg, rgba(8, 41, 31, 0.95) 0%, rgba(8, 41, 31, 0.68) 45%, rgba(8, 41, 31, 0.32) 100%), url(\"file:///D:/test/ket2/delivery/ai-20261207/proposals/assets/gen/words.png\")",
+          "backgroundImage": "linear-gradient(90deg, rgba(8, 41, 31, 0.84) 0%, rgba(8, 41, 31, 0.48) 45%, rgba(8, 41, 31, 0.14) 100%), url()",
           "backgroundSize": "cover, cover",
           "backgroundPosition": "100% 50%, 100% 50%",
           "minHeight": "96px",
@@ -287,11 +288,11 @@
           "_className": "btn btn--primary btn--block"
         },
         "card": {
-          "backgroundColor": "rgb(255, 255, 255)",
+          "backgroundColor": "rgba(0, 0, 0, 0)",
           "borderRadius": "24px",
           "padding": "18px",
-          "borderTopColor": "rgb(226, 232, 228)",
-          "boxShadow": "rgba(15, 23, 20, 0.04) 0px 2px 4px 0px, rgba(9, 22, 18, 0.34) 0px 22px 44px -24px",
+          "borderTopColor": "rgba(255, 255, 255, 0.86)",
+          "boxShadow": "rgba(255, 255, 255, 0.96) 0px 1px 0px 0px inset, rgba(8, 41, 31, 0.1) 0px -1px 0px 0px inset, rgba(8, 41, 31, 0.08) 0px 2px 4px 0px, rgba(8, 41, 31, 0.36) 0px 20px 36px -16px",
           "_hasImage": false,
           "_boxHeight": 263,
           "_visible": true,
@@ -300,8 +301,8 @@
         },
         "tabbar": {
           "minHeight": "auto",
-          "backgroundColor": "rgba(255, 255, 255, 0.94)",
-          "borderTopColor": "rgb(226, 232, 228)",
+          "backgroundColor": "rgba(0, 0, 0, 0)",
+          "borderTopColor": "rgba(255, 255, 255, 0.86)",
           "_hasImage": false,
           "_boxHeight": 64,
           "_visible": true,
@@ -350,7 +351,7 @@
           "_className": "app"
         },
         "hero": {
-          "backgroundImage": "linear-gradient(90deg, rgba(8, 41, 31, 0.95) 0%, rgba(8, 41, 31, 0.68) 45%, rgba(8, 41, 31, 0.32) 100%), url(\"file:///D:/test/ket2/delivery/ai-20261207/proposals/assets/gen/store.png\")",
+          "backgroundImage": "linear-gradient(90deg, rgba(8, 41, 31, 0.84) 0%, rgba(8, 41, 31, 0.48) 45%, rgba(8, 41, 31, 0.14) 100%), url()",
           "backgroundSize": "cover, cover",
           "backgroundPosition": "100% 50%, 100% 50%",
           "minHeight": "auto",
@@ -377,11 +378,11 @@
           "_className": "btn btn--primary btn--sm grow"
         },
         "card": {
-          "backgroundColor": "rgb(255, 255, 255)",
+          "backgroundColor": "rgba(0, 0, 0, 0)",
           "borderRadius": "24px",
           "padding": "14px 16px",
-          "borderTopColor": "rgb(13, 59, 46)",
-          "boxShadow": "rgba(15, 23, 20, 0.04) 0px 1px 2px 0px, rgba(15, 23, 20, 0.18) 0px 12px 28px -18px, rgb(13, 59, 46) 0px 0px 0px 1px inset",
+          "borderTopColor": "rgba(255, 255, 255, 0.86)",
+          "boxShadow": "rgba(255, 255, 255, 0.96) 0px 1px 0px 0px inset, rgba(8, 41, 31, 0.1) 0px -1px 0px 0px inset, rgba(8, 41, 31, 0.06) 0px 1px 2px 0px, rgba(8, 41, 31, 0.28) 0px 10px 22px -12px",
           "_hasImage": false,
           "_boxHeight": 127,
           "_visible": true,
@@ -446,11 +447,11 @@
           "_className": "btn btn--primary btn--block"
         },
         "card": {
-          "backgroundColor": "rgb(255, 255, 255)",
+          "backgroundColor": "rgba(0, 0, 0, 0)",
           "borderRadius": "24px",
           "padding": "14px 16px",
-          "borderTopColor": "rgb(226, 232, 228)",
-          "boxShadow": "rgba(15, 23, 20, 0.04) 0px 1px 2px 0px, rgba(15, 23, 20, 0.18) 0px 12px 28px -18px",
+          "borderTopColor": "rgba(255, 255, 255, 0.86)",
+          "boxShadow": "rgba(255, 255, 255, 0.96) 0px 1px 0px 0px inset, rgba(8, 41, 31, 0.1) 0px -1px 0px 0px inset, rgba(8, 41, 31, 0.06) 0px 1px 2px 0px, rgba(8, 41, 31, 0.28) 0px 10px 22px -12px",
           "_hasImage": false,
           "_boxHeight": 211,
           "_visible": true,
@@ -472,8 +473,8 @@
         },
         "lightbar": {
           "minHeight": "auto",
-          "backgroundColor": "rgb(255, 255, 255)",
-          "borderBottomColor": "rgb(226, 232, 228)",
+          "backgroundColor": "rgba(0, 0, 0, 0)",
+          "borderBottomColor": "rgba(255, 255, 255, 0.62)",
           "_hasImage": false,
           "_boxHeight": 65,
           "_visible": true,
@@ -524,11 +525,11 @@
           "_className": "btn btn--primary btn--sm"
         },
         "card": {
-          "backgroundColor": "rgb(234, 244, 238)",
+          "backgroundColor": "rgba(0, 0, 0, 0)",
           "borderRadius": "24px",
           "padding": "14px 16px",
-          "borderTopColor": "rgb(207, 231, 219)",
-          "boxShadow": "none",
+          "borderTopColor": "rgba(255, 255, 255, 0.86)",
+          "boxShadow": "rgba(255, 255, 255, 0.96) 0px 1px 0px 0px inset, rgba(8, 41, 31, 0.1) 0px -1px 0px 0px inset, rgba(8, 41, 31, 0.05) 0px 1px 2px 0px, rgba(46, 125, 91, 0.36) 0px 10px 20px -12px",
           "_hasImage": false,
           "_boxHeight": 97,
           "_visible": true,
@@ -550,8 +551,8 @@
         },
         "lightbar": {
           "minHeight": "auto",
-          "backgroundColor": "rgb(255, 255, 255)",
-          "borderBottomColor": "rgb(226, 232, 228)",
+          "backgroundColor": "rgba(0, 0, 0, 0)",
+          "borderBottomColor": "rgba(255, 255, 255, 0.62)",
           "_hasImage": false,
           "_boxHeight": 68,
           "_visible": true,
@@ -606,7 +607,7 @@
           "borderRadius": "24px",
           "padding": "18px",
           "borderTopColor": "rgb(207, 231, 219)",
-          "boxShadow": "rgba(15, 23, 20, 0.04) 0px 1px 2px 0px, rgba(15, 23, 20, 0.18) 0px 12px 28px -18px",
+          "boxShadow": "rgba(255, 255, 255, 0.96) 0px 1px 0px 0px inset, rgba(8, 41, 31, 0.1) 0px -1px 0px 0px inset, rgba(8, 41, 31, 0.06) 0px 1px 2px 0px, rgba(8, 41, 31, 0.28) 0px 10px 22px -12px",
           "_hasImage": true,
           "_boxHeight": 298,
           "_visible": true,
@@ -620,7 +621,7 @@
           "fontSize": "17px",
           "fontWeight": "600",
           "backgroundColor": "rgb(255, 255, 255)",
-          "borderTopColor": "rgb(212, 221, 215)",
+          "borderTopColor": "rgb(135, 148, 141)",
           "_hasImage": false,
           "_boxHeight": 75,
           "_visible": true,
@@ -685,7 +686,7 @@
           "borderRadius": "24px",
           "padding": "18px",
           "borderTopColor": "rgb(207, 231, 219)",
-          "boxShadow": "rgba(15, 23, 20, 0.04) 0px 1px 2px 0px, rgba(15, 23, 20, 0.18) 0px 12px 28px -18px",
+          "boxShadow": "rgba(255, 255, 255, 0.96) 0px 1px 0px 0px inset, rgba(8, 41, 31, 0.1) 0px -1px 0px 0px inset, rgba(8, 41, 31, 0.06) 0px 1px 2px 0px, rgba(8, 41, 31, 0.28) 0px 10px 22px -12px",
           "_hasImage": true,
           "_boxHeight": 535,
           "_visible": true,
@@ -752,7 +753,7 @@
           "borderRadius": "24px",
           "padding": "18px",
           "borderTopColor": "rgb(207, 231, 219)",
-          "boxShadow": "rgba(15, 23, 20, 0.04) 0px 1px 2px 0px, rgba(15, 23, 20, 0.18) 0px 12px 28px -18px",
+          "boxShadow": "rgba(255, 255, 255, 0.96) 0px 1px 0px 0px inset, rgba(8, 41, 31, 0.1) 0px -1px 0px 0px inset, rgba(8, 41, 31, 0.06) 0px 1px 2px 0px, rgba(8, 41, 31, 0.28) 0px 10px 22px -12px",
           "_hasImage": true,
           "_boxHeight": 418,
           "_visible": true,
@@ -819,7 +820,7 @@
           "borderRadius": "24px",
           "padding": "18px",
           "borderTopColor": "rgb(207, 231, 219)",
-          "boxShadow": "rgba(15, 23, 20, 0.04) 0px 1px 2px 0px, rgba(15, 23, 20, 0.18) 0px 12px 28px -18px",
+          "boxShadow": "rgba(255, 255, 255, 0.96) 0px 1px 0px 0px inset, rgba(8, 41, 31, 0.1) 0px -1px 0px 0px inset, rgba(8, 41, 31, 0.06) 0px 1px 2px 0px, rgba(8, 41, 31, 0.28) 0px 10px 22px -12px",
           "_hasImage": true,
           "_boxHeight": 395,
           "_visible": true,
@@ -882,11 +883,11 @@
           "_className": "btn btn--primary btn--block"
         },
         "card": {
-          "backgroundColor": "rgb(255, 255, 255)",
+          "backgroundColor": "rgba(0, 0, 0, 0)",
           "borderRadius": "24px",
           "padding": "18px",
-          "borderTopColor": "rgb(226, 232, 228)",
-          "boxShadow": "rgba(15, 23, 20, 0.04) 0px 1px 2px 0px, rgba(15, 23, 20, 0.18) 0px 12px 28px -18px",
+          "borderTopColor": "rgba(255, 255, 255, 0.86)",
+          "boxShadow": "rgba(255, 255, 255, 0.96) 0px 1px 0px 0px inset, rgba(8, 41, 31, 0.1) 0px -1px 0px 0px inset, rgba(8, 41, 31, 0.06) 0px 1px 2px 0px, rgba(8, 41, 31, 0.28) 0px 10px 22px -12px",
           "_hasImage": false,
           "_boxHeight": 368,
           "_visible": true,
@@ -908,8 +909,8 @@
         },
         "lightbar": {
           "minHeight": "auto",
-          "backgroundColor": "rgb(255, 255, 255)",
-          "borderBottomColor": "rgb(226, 232, 228)",
+          "backgroundColor": "rgba(0, 0, 0, 0)",
+          "borderBottomColor": "rgba(255, 255, 255, 0.62)",
           "_hasImage": false,
           "_boxHeight": 65,
           "_visible": true,
@@ -945,7 +946,7 @@
           "_className": "app"
         },
         "hero": {
-          "backgroundImage": "linear-gradient(90deg, rgba(8, 41, 31, 0.95) 0%, rgba(8, 41, 31, 0.68) 45%, rgba(8, 41, 31, 0.32) 100%), url(\"file:///D:/test/ket2/delivery/ai-20261207/proposals/assets/gen/reward.png\")",
+          "backgroundImage": "linear-gradient(90deg, rgba(8, 41, 31, 0.84) 0%, rgba(8, 41, 31, 0.48) 45%, rgba(8, 41, 31, 0.14) 100%), url()",
           "backgroundSize": "cover, cover",
           "backgroundPosition": "100% 50%, 100% 50%",
           "minHeight": "auto",
@@ -972,11 +973,11 @@
           "_className": "btn btn--primary btn--block"
         },
         "card": {
-          "backgroundColor": "rgb(255, 255, 255)",
+          "backgroundColor": "rgba(0, 0, 0, 0)",
           "borderRadius": "24px",
           "padding": "18px",
-          "borderTopColor": "rgb(226, 232, 228)",
-          "boxShadow": "rgba(15, 23, 20, 0.04) 0px 1px 2px 0px, rgba(15, 23, 20, 0.18) 0px 12px 28px -18px",
+          "borderTopColor": "rgba(255, 255, 255, 0.86)",
+          "boxShadow": "rgba(255, 255, 255, 0.96) 0px 1px 0px 0px inset, rgba(8, 41, 31, 0.1) 0px -1px 0px 0px inset, rgba(8, 41, 31, 0.06) 0px 1px 2px 0px, rgba(8, 41, 31, 0.28) 0px 10px 22px -12px",
           "_hasImage": false,
           "_boxHeight": 272,
           "_visible": true,
@@ -1026,7 +1027,7 @@
           "_className": "app"
         },
         "hero": {
-          "backgroundImage": "linear-gradient(90deg, rgba(8, 41, 31, 0.95) 0%, rgba(8, 41, 31, 0.68) 45%, rgba(8, 41, 31, 0.32) 100%), url(\"file:///D:/test/ket2/delivery/ai-20261207/proposals/assets/gen/stats.png\")",
+          "backgroundImage": "linear-gradient(90deg, rgba(8, 41, 31, 0.84) 0%, rgba(8, 41, 31, 0.48) 45%, rgba(8, 41, 31, 0.14) 100%), url()",
           "backgroundSize": "cover, cover",
           "backgroundPosition": "100% 50%, 100% 50%",
           "minHeight": "auto",
@@ -1053,11 +1054,11 @@
           "_className": "btn btn--primary btn--sm"
         },
         "card": {
-          "backgroundColor": "rgb(234, 242, 251)",
+          "backgroundColor": "rgba(0, 0, 0, 0)",
           "borderRadius": "24px",
           "padding": "24px",
-          "borderTopColor": "rgb(207, 224, 245)",
-          "boxShadow": "none",
+          "borderTopColor": "rgba(255, 255, 255, 0.86)",
+          "boxShadow": "rgba(255, 255, 255, 0.96) 0px 1px 0px 0px inset, rgba(8, 41, 31, 0.1) 0px -1px 0px 0px inset, rgba(8, 41, 31, 0.08) 0px 2px 4px 0px, rgba(8, 41, 31, 0.36) 0px 20px 36px -16px",
           "_hasImage": false,
           "_boxHeight": 132,
           "_visible": true,
@@ -1066,8 +1067,8 @@
         },
         "tabbar": {
           "minHeight": "auto",
-          "backgroundColor": "rgba(255, 255, 255, 0.94)",
-          "borderTopColor": "rgb(226, 232, 228)",
+          "backgroundColor": "rgba(0, 0, 0, 0)",
+          "borderTopColor": "rgba(255, 255, 255, 0.86)",
           "_hasImage": false,
           "_boxHeight": 64,
           "_visible": true,
@@ -1106,7 +1107,7 @@
           "_className": "app"
         },
         "hero": {
-          "backgroundImage": "linear-gradient(90deg, rgba(8, 41, 31, 0.95) 0%, rgba(8, 41, 31, 0.68) 45%, rgba(8, 41, 31, 0.32) 100%), url(\"file:///D:/test/ket2/delivery/ai-20261207/proposals/assets/gen/settings.png\")",
+          "backgroundImage": "linear-gradient(90deg, rgba(8, 41, 31, 0.84) 0%, rgba(8, 41, 31, 0.48) 45%, rgba(8, 41, 31, 0.14) 100%), url()",
           "backgroundSize": "cover, cover",
           "backgroundPosition": "100% 50%, 100% 50%",
           "minHeight": "auto",
@@ -1133,11 +1134,11 @@
           "_className": "btn btn--primary btn--sm"
         },
         "card": {
-          "backgroundColor": "rgb(234, 244, 238)",
+          "backgroundColor": "rgba(0, 0, 0, 0)",
           "borderRadius": "24px",
           "padding": "18px",
-          "borderTopColor": "rgb(207, 231, 219)",
-          "boxShadow": "none",
+          "borderTopColor": "rgba(255, 255, 255, 0.86)",
+          "boxShadow": "rgba(255, 255, 255, 0.96) 0px 1px 0px 0px inset, rgba(8, 41, 31, 0.1) 0px -1px 0px 0px inset, rgba(8, 41, 31, 0.05) 0px 1px 2px 0px, rgba(46, 125, 91, 0.36) 0px 10px 20px -12px",
           "_hasImage": false,
           "_boxHeight": 235,
           "_visible": true,
@@ -1217,8 +1218,8 @@
         },
         "lightbar": {
           "minHeight": "auto",
-          "backgroundColor": "rgb(255, 255, 255)",
-          "borderBottomColor": "rgb(226, 232, 228)",
+          "backgroundColor": "rgba(0, 0, 0, 0)",
+          "borderBottomColor": "rgba(255, 255, 255, 0.62)",
           "_hasImage": false,
           "_boxHeight": 68,
           "_visible": true,
@@ -1269,11 +1270,11 @@
           "_className": "btn btn--primary btn--block"
         },
         "card": {
-          "backgroundColor": "rgb(255, 255, 255)",
+          "backgroundColor": "rgba(0, 0, 0, 0)",
           "borderRadius": "24px",
           "padding": "18px",
-          "borderTopColor": "rgb(226, 232, 228)",
-          "boxShadow": "rgba(15, 23, 20, 0.04) 0px 1px 2px 0px, rgba(15, 23, 20, 0.18) 0px 12px 28px -18px",
+          "borderTopColor": "rgb(207, 231, 219)",
+          "boxShadow": "rgba(255, 255, 255, 0.96) 0px 1px 0px 0px inset, rgba(8, 41, 31, 0.1) 0px -1px 0px 0px inset, rgba(8, 41, 31, 0.06) 0px 1px 2px 0px, rgba(8, 41, 31, 0.28) 0px 10px 22px -12px",
           "_hasImage": false,
           "_boxHeight": 359,
           "_visible": true,
@@ -1295,8 +1296,8 @@
         },
         "lightbar": {
           "minHeight": "auto",
-          "backgroundColor": "rgb(255, 255, 255)",
-          "borderBottomColor": "rgb(226, 232, 228)",
+          "backgroundColor": "rgba(0, 0, 0, 0)",
+          "borderBottomColor": "rgba(255, 255, 255, 0.62)",
           "_hasImage": false,
           "_boxHeight": 68,
           "_visible": true,
@@ -1347,11 +1348,11 @@
           "_className": "btn btn--primary btn--sm"
         },
         "card": {
-          "backgroundColor": "rgb(255, 255, 255)",
+          "backgroundColor": "rgba(0, 0, 0, 0)",
           "borderRadius": "24px",
           "padding": "18px",
-          "borderTopColor": "rgb(226, 232, 228)",
-          "boxShadow": "rgba(15, 23, 20, 0.04) 0px 1px 2px 0px, rgba(15, 23, 20, 0.18) 0px 12px 28px -18px",
+          "borderTopColor": "rgba(255, 255, 255, 0.86)",
+          "boxShadow": "rgba(255, 255, 255, 0.96) 0px 1px 0px 0px inset, rgba(8, 41, 31, 0.1) 0px -1px 0px 0px inset, rgba(8, 41, 31, 0.06) 0px 1px 2px 0px, rgba(8, 41, 31, 0.28) 0px 10px 22px -12px",
           "_hasImage": false,
           "_boxHeight": 187,
           "_visible": true,
@@ -1373,8 +1374,8 @@
         },
         "lightbar": {
           "minHeight": "auto",
-          "backgroundColor": "rgb(255, 255, 255)",
-          "borderBottomColor": "rgb(226, 232, 228)",
+          "backgroundColor": "rgba(0, 0, 0, 0)",
+          "borderBottomColor": "rgba(255, 255, 255, 0.62)",
           "_hasImage": false,
           "_boxHeight": 65,
           "_visible": true,
@@ -1425,11 +1426,11 @@
           "_className": "btn btn--primary btn--block"
         },
         "card": {
-          "backgroundColor": "rgb(255, 255, 255)",
+          "backgroundColor": "rgba(0, 0, 0, 0)",
           "borderRadius": "24px",
           "padding": "18px",
-          "borderTopColor": "rgb(226, 232, 228)",
-          "boxShadow": "rgba(15, 23, 20, 0.04) 0px 1px 2px 0px, rgba(15, 23, 20, 0.18) 0px 12px 28px -18px",
+          "borderTopColor": "rgba(255, 255, 255, 0.86)",
+          "boxShadow": "rgba(255, 255, 255, 0.96) 0px 1px 0px 0px inset, rgba(8, 41, 31, 0.1) 0px -1px 0px 0px inset, rgba(8, 41, 31, 0.06) 0px 1px 2px 0px, rgba(8, 41, 31, 0.28) 0px 10px 22px -12px",
           "_hasImage": false,
           "_boxHeight": 525,
           "_visible": true,
@@ -1451,8 +1452,8 @@
         },
         "lightbar": {
           "minHeight": "auto",
-          "backgroundColor": "rgb(255, 255, 255)",
-          "borderBottomColor": "rgb(226, 232, 228)",
+          "backgroundColor": "rgba(0, 0, 0, 0)",
+          "borderBottomColor": "rgba(255, 255, 255, 0.62)",
           "_hasImage": false,
           "_boxHeight": 65,
           "_visible": true,
@@ -1478,7 +1479,7 @@
           "_className": "app"
         },
         "hero": {
-          "backgroundImage": "radial-gradient(120% 90% at 88% 0%, rgba(167, 227, 198, 0.16) 0%, rgba(167, 227, 198, 0) 60%), linear-gradient(158deg, rgb(13, 59, 46) 0%, rgb(44, 94, 78) 100%)",
+          "backgroundImage": "linear-gradient(90deg, rgba(8, 41, 31, 0.84) 0%, rgba(8, 41, 31, 0.48) 45%, rgba(8, 41, 31, 0.14) 100%), url()",
           "backgroundSize": "auto, auto",
           "backgroundPosition": "0% 0%, 0% 0%",
           "minHeight": "auto",
@@ -1505,11 +1506,11 @@
           "_className": "btn btn--primary btn--block"
         },
         "card": {
-          "backgroundColor": "rgb(255, 255, 255)",
+          "backgroundColor": "rgba(0, 0, 0, 0)",
           "borderRadius": "24px",
           "padding": "18px",
-          "borderTopColor": "rgb(226, 232, 228)",
-          "boxShadow": "rgba(15, 23, 20, 0.04) 0px 2px 4px 0px, rgba(9, 22, 18, 0.34) 0px 22px 44px -24px, rgba(255, 255, 255, 0.7) 0px 1px 0px 0px inset",
+          "borderTopColor": "rgba(255, 255, 255, 0.86)",
+          "boxShadow": "rgba(255, 255, 255, 0.96) 0px 1px 0px 0px inset, rgba(8, 41, 31, 0.1) 0px -1px 0px 0px inset, rgba(8, 41, 31, 0.08) 0px 2px 4px 0px, rgba(8, 41, 31, 0.36) 0px 20px 36px -16px",
           "_hasImage": false,
           "_boxHeight": 362,
           "_visible": true,
@@ -1518,8 +1519,8 @@
         },
         "tabbar": {
           "minHeight": "auto",
-          "backgroundColor": "rgba(252, 253, 252, 0.82)",
-          "borderTopColor": "rgba(13, 59, 46, 0.06)",
+          "backgroundColor": "rgba(0, 0, 0, 0)",
+          "borderTopColor": "rgba(255, 255, 255, 0.86)",
           "_hasImage": false,
           "_boxHeight": 64,
           "_visible": true,
@@ -1583,11 +1584,11 @@
           "_className": "btn btn--primary btn--block"
         },
         "card": {
-          "backgroundColor": "rgb(255, 255, 255)",
+          "backgroundColor": "rgba(0, 0, 0, 0)",
           "borderRadius": "24px",
           "padding": "14px 16px",
-          "borderTopColor": "rgb(226, 232, 228)",
-          "boxShadow": "rgba(15, 23, 20, 0.04) 0px 1px 2px 0px, rgba(15, 23, 20, 0.18) 0px 12px 28px -18px, rgba(255, 255, 255, 0.7) 0px 1px 0px 0px inset",
+          "borderTopColor": "rgba(255, 255, 255, 0.86)",
+          "boxShadow": "rgba(255, 255, 255, 0.96) 0px 1px 0px 0px inset, rgba(8, 41, 31, 0.1) 0px -1px 0px 0px inset, rgba(8, 41, 31, 0.06) 0px 1px 2px 0px, rgba(8, 41, 31, 0.28) 0px 10px 22px -12px",
           "_hasImage": false,
           "_boxHeight": 215,
           "_visible": true,
@@ -1596,8 +1597,8 @@
         },
         "tabbar": {
           "minHeight": "auto",
-          "backgroundColor": "rgba(252, 253, 252, 0.82)",
-          "borderTopColor": "rgba(13, 59, 46, 0.06)",
+          "backgroundColor": "rgba(0, 0, 0, 0)",
+          "borderTopColor": "rgba(255, 255, 255, 0.86)",
           "_hasImage": false,
           "_boxHeight": 64,
           "_visible": true,
@@ -1618,8 +1619,8 @@
         },
         "lightbar": {
           "minHeight": "auto",
-          "backgroundColor": "rgb(255, 255, 255)",
-          "borderBottomColor": "rgb(226, 232, 228)",
+          "backgroundColor": "rgba(0, 0, 0, 0)",
+          "borderBottomColor": "rgba(255, 255, 255, 0.62)",
           "_hasImage": false,
           "_boxHeight": 67,
           "_visible": true,
@@ -1670,11 +1671,11 @@
           "_className": "btn btn--primary grow"
         },
         "card": {
-          "backgroundColor": "rgb(255, 255, 255)",
+          "backgroundColor": "rgba(0, 0, 0, 0)",
           "borderRadius": "24px",
           "padding": "18px",
-          "borderTopColor": "rgb(226, 232, 228)",
-          "boxShadow": "rgba(15, 23, 20, 0.04) 0px 1px 2px 0px, rgba(15, 23, 20, 0.18) 0px 12px 28px -18px, rgba(255, 255, 255, 0.7) 0px 1px 0px 0px inset",
+          "borderTopColor": "rgba(255, 255, 255, 0.86)",
+          "boxShadow": "rgba(255, 255, 255, 0.96) 0px 1px 0px 0px inset, rgba(8, 41, 31, 0.1) 0px -1px 0px 0px inset, rgba(8, 41, 31, 0.06) 0px 1px 2px 0px, rgba(8, 41, 31, 0.28) 0px 10px 22px -12px",
           "_hasImage": false,
           "_boxHeight": 364,
           "_visible": true,
@@ -1688,7 +1689,7 @@
           "fontSize": "15px",
           "fontWeight": "600",
           "backgroundColor": "rgb(255, 255, 255)",
-          "borderTopColor": "rgb(212, 221, 215)",
+          "borderTopColor": "rgb(135, 148, 141)",
           "_hasImage": false,
           "_boxHeight": 62,
           "_visible": true,
@@ -1749,11 +1750,11 @@
           "_className": "btn btn--primary grow"
         },
         "card": {
-          "backgroundColor": "rgb(255, 255, 255)",
+          "backgroundColor": "rgba(0, 0, 0, 0)",
           "borderRadius": "24px",
           "padding": "18px",
-          "borderTopColor": "rgb(226, 232, 228)",
-          "boxShadow": "rgba(15, 23, 20, 0.04) 0px 1px 2px 0px, rgba(15, 23, 20, 0.18) 0px 12px 28px -18px, rgba(255, 255, 255, 0.7) 0px 1px 0px 0px inset",
+          "borderTopColor": "rgba(255, 255, 255, 0.86)",
+          "boxShadow": "rgba(255, 255, 255, 0.96) 0px 1px 0px 0px inset, rgba(8, 41, 31, 0.1) 0px -1px 0px 0px inset, rgba(8, 41, 31, 0.06) 0px 1px 2px 0px, rgba(8, 41, 31, 0.28) 0px 10px 22px -12px",
           "_hasImage": false,
           "_boxHeight": 315,
           "_visible": true,
@@ -1767,7 +1768,7 @@
           "fontSize": "15px",
           "fontWeight": "600",
           "backgroundColor": "rgb(255, 255, 255)",
-          "borderTopColor": "rgb(212, 221, 215)",
+          "borderTopColor": "rgb(13, 59, 46)",
           "_hasImage": false,
           "_boxHeight": 69,
           "_visible": true,
@@ -1816,11 +1817,11 @@
         "cardPrimary": null,
         "btnPrimary": null,
         "card": {
-          "backgroundColor": "rgb(255, 255, 255)",
+          "backgroundColor": "rgba(0, 0, 0, 0)",
           "borderRadius": "24px",
           "padding": "18px",
-          "borderTopColor": "rgb(226, 232, 228)",
-          "boxShadow": "rgba(15, 23, 20, 0.04) 0px 1px 2px 0px, rgba(15, 23, 20, 0.18) 0px 12px 28px -18px, rgba(255, 255, 255, 0.7) 0px 1px 0px 0px inset",
+          "borderTopColor": "rgba(255, 255, 255, 0.86)",
+          "boxShadow": "rgba(255, 255, 255, 0.96) 0px 1px 0px 0px inset, rgba(8, 41, 31, 0.1) 0px -1px 0px 0px inset, rgba(8, 41, 31, 0.06) 0px 1px 2px 0px, rgba(8, 41, 31, 0.28) 0px 10px 22px -12px",
           "_hasImage": false,
           "_boxHeight": 278,
           "_visible": true,
@@ -1842,8 +1843,8 @@
         },
         "lightbar": {
           "minHeight": "auto",
-          "backgroundColor": "rgb(255, 255, 255)",
-          "borderBottomColor": "rgb(226, 232, 228)",
+          "backgroundColor": "rgba(0, 0, 0, 0)",
+          "borderBottomColor": "rgba(255, 255, 255, 0.62)",
           "_hasImage": false,
           "_boxHeight": 67,
           "_visible": true,
@@ -1879,7 +1880,7 @@
           "_className": "app"
         },
         "hero": {
-          "backgroundImage": "radial-gradient(120% 90% at 88% 0%, rgba(167, 227, 198, 0.16) 0%, rgba(167, 227, 198, 0) 60%), linear-gradient(158deg, rgb(13, 59, 46) 0%, rgb(44, 94, 78) 100%)",
+          "backgroundImage": "linear-gradient(90deg, rgba(8, 41, 31, 0.84) 0%, rgba(8, 41, 31, 0.48) 45%, rgba(8, 41, 31, 0.14) 100%), url()",
           "backgroundSize": "auto, auto",
           "backgroundPosition": "0% 0%, 0% 0%",
           "minHeight": "auto",
@@ -1906,11 +1907,11 @@
           "_className": "btn btn--primary btn--block"
         },
         "card": {
-          "backgroundColor": "rgb(255, 255, 255)",
+          "backgroundColor": "rgba(0, 0, 0, 0)",
           "borderRadius": "24px",
           "padding": "18px",
-          "borderTopColor": "rgb(226, 232, 228)",
-          "boxShadow": "rgba(15, 23, 20, 0.04) 0px 2px 4px 0px, rgba(9, 22, 18, 0.34) 0px 22px 44px -24px, rgba(255, 255, 255, 0.7) 0px 1px 0px 0px inset",
+          "borderTopColor": "rgba(255, 255, 255, 0.86)",
+          "boxShadow": "rgba(255, 255, 255, 0.96) 0px 1px 0px 0px inset, rgba(8, 41, 31, 0.1) 0px -1px 0px 0px inset, rgba(8, 41, 31, 0.08) 0px 2px 4px 0px, rgba(8, 41, 31, 0.36) 0px 20px 36px -16px",
           "_hasImage": false,
           "_boxHeight": 391,
           "_visible": true,
@@ -1919,8 +1920,8 @@
         },
         "tabbar": {
           "minHeight": "auto",
-          "backgroundColor": "rgba(252, 253, 252, 0.82)",
-          "borderTopColor": "rgba(13, 59, 46, 0.06)",
+          "backgroundColor": "rgba(0, 0, 0, 0)",
+          "borderTopColor": "rgba(255, 255, 255, 0.86)",
           "_hasImage": false,
           "_boxHeight": 64,
           "_visible": true,
@@ -1984,11 +1985,11 @@
           "_className": "btn btn--primary"
         },
         "card": {
-          "backgroundColor": "rgb(255, 255, 255)",
+          "backgroundColor": "rgba(0, 0, 0, 0)",
           "borderRadius": "24px",
           "padding": "18px",
-          "borderTopColor": "rgb(226, 232, 228)",
-          "boxShadow": "rgba(15, 23, 20, 0.04) 0px 1px 2px 0px, rgba(15, 23, 20, 0.18) 0px 12px 28px -18px, rgba(255, 255, 255, 0.7) 0px 1px 0px 0px inset",
+          "borderTopColor": "rgba(255, 255, 255, 0.86)",
+          "boxShadow": "rgba(255, 255, 255, 0.96) 0px 1px 0px 0px inset, rgba(8, 41, 31, 0.1) 0px -1px 0px 0px inset, rgba(8, 41, 31, 0.06) 0px 1px 2px 0px, rgba(8, 41, 31, 0.28) 0px 10px 22px -12px",
           "_hasImage": false,
           "_boxHeight": 429,
           "_visible": true,
@@ -2010,8 +2011,8 @@
         },
         "lightbar": {
           "minHeight": "auto",
-          "backgroundColor": "rgb(255, 255, 255)",
-          "borderBottomColor": "rgb(226, 232, 228)",
+          "backgroundColor": "rgba(0, 0, 0, 0)",
+          "borderBottomColor": "rgba(255, 255, 255, 0.62)",
           "_hasImage": false,
           "_boxHeight": 67,
           "_visible": true,
@@ -2062,11 +2063,11 @@
           "_className": "btn btn--primary"
         },
         "card": {
-          "backgroundColor": "rgb(255, 255, 255)",
+          "backgroundColor": "rgba(0, 0, 0, 0)",
           "borderRadius": "24px",
           "padding": "18px",
-          "borderTopColor": "rgb(226, 232, 228)",
-          "boxShadow": "rgba(15, 23, 20, 0.04) 0px 1px 2px 0px, rgba(15, 23, 20, 0.18) 0px 12px 28px -18px, rgba(255, 255, 255, 0.7) 0px 1px 0px 0px inset",
+          "borderTopColor": "rgba(255, 255, 255, 0.86)",
+          "boxShadow": "rgba(255, 255, 255, 0.96) 0px 1px 0px 0px inset, rgba(8, 41, 31, 0.1) 0px -1px 0px 0px inset, rgba(8, 41, 31, 0.06) 0px 1px 2px 0px, rgba(8, 41, 31, 0.28) 0px 10px 22px -12px",
           "_hasImage": false,
           "_boxHeight": 429,
           "_visible": true,
@@ -2088,8 +2089,8 @@
         },
         "lightbar": {
           "minHeight": "auto",
-          "backgroundColor": "rgb(255, 255, 255)",
-          "borderBottomColor": "rgb(226, 232, 228)",
+          "backgroundColor": "rgba(0, 0, 0, 0)",
+          "borderBottomColor": "rgba(255, 255, 255, 0.62)",
           "_hasImage": false,
           "_boxHeight": 67,
           "_visible": true,
@@ -2140,11 +2141,11 @@
           "_className": "btn btn--primary grow"
         },
         "card": {
-          "backgroundColor": "rgb(255, 255, 255)",
+          "backgroundColor": "rgba(0, 0, 0, 0)",
           "borderRadius": "24px",
           "padding": "18px",
-          "borderTopColor": "rgb(226, 232, 228)",
-          "boxShadow": "rgba(15, 23, 20, 0.04) 0px 1px 2px 0px, rgba(15, 23, 20, 0.18) 0px 12px 28px -18px, rgba(255, 255, 255, 0.7) 0px 1px 0px 0px inset",
+          "borderTopColor": "rgba(255, 255, 255, 0.86)",
+          "boxShadow": "rgba(255, 255, 255, 0.96) 0px 1px 0px 0px inset, rgba(8, 41, 31, 0.1) 0px -1px 0px 0px inset, rgba(8, 41, 31, 0.06) 0px 1px 2px 0px, rgba(8, 41, 31, 0.28) 0px 10px 22px -12px",
           "_hasImage": false,
           "_boxHeight": 278,
           "_visible": true,
@@ -2166,8 +2167,8 @@
         },
         "lightbar": {
           "minHeight": "auto",
-          "backgroundColor": "rgb(255, 255, 255)",
-          "borderBottomColor": "rgb(226, 232, 228)",
+          "backgroundColor": "rgba(0, 0, 0, 0)",
+          "borderBottomColor": "rgba(255, 255, 255, 0.62)",
           "_hasImage": false,
           "_boxHeight": 67,
           "_visible": true,
@@ -2203,7 +2204,7 @@
           "_className": "app"
         },
         "hero": {
-          "backgroundImage": "radial-gradient(120% 90% at 88% 0%, rgba(167, 227, 198, 0.16) 0%, rgba(167, 227, 198, 0) 60%), linear-gradient(158deg, rgb(13, 59, 46) 0%, rgb(44, 94, 78) 100%)",
+          "backgroundImage": "linear-gradient(90deg, rgba(8, 41, 31, 0.84) 0%, rgba(8, 41, 31, 0.48) 45%, rgba(8, 41, 31, 0.14) 100%), url()",
           "backgroundSize": "auto, auto",
           "backgroundPosition": "0% 0%, 0% 0%",
           "minHeight": "auto",
@@ -2230,11 +2231,11 @@
           "_className": "btn btn--primary btn--block"
         },
         "card": {
-          "backgroundColor": "rgb(255, 255, 255)",
+          "backgroundColor": "rgba(0, 0, 0, 0)",
           "borderRadius": "24px",
           "padding": "18px",
-          "borderTopColor": "rgb(226, 232, 228)",
-          "boxShadow": "rgba(15, 23, 20, 0.04) 0px 2px 4px 0px, rgba(9, 22, 18, 0.34) 0px 22px 44px -24px, rgba(255, 255, 255, 0.7) 0px 1px 0px 0px inset",
+          "borderTopColor": "rgba(255, 255, 255, 0.86)",
+          "boxShadow": "rgba(255, 255, 255, 0.96) 0px 1px 0px 0px inset, rgba(8, 41, 31, 0.1) 0px -1px 0px 0px inset, rgba(8, 41, 31, 0.08) 0px 2px 4px 0px, rgba(8, 41, 31, 0.36) 0px 20px 36px -16px",
           "_hasImage": false,
           "_boxHeight": 362,
           "_visible": true,
@@ -2243,8 +2244,8 @@
         },
         "tabbar": {
           "minHeight": "auto",
-          "backgroundColor": "rgba(252, 253, 252, 0.82)",
-          "borderTopColor": "rgba(13, 59, 46, 0.06)",
+          "backgroundColor": "rgba(0, 0, 0, 0)",
+          "borderTopColor": "rgba(255, 255, 255, 0.86)",
           "_hasImage": false,
           "_boxHeight": 64,
           "_visible": true,
@@ -2308,11 +2309,11 @@
           "_className": "btn btn--primary btn--block"
         },
         "card": {
-          "backgroundColor": "rgb(255, 255, 255)",
+          "backgroundColor": "rgba(0, 0, 0, 0)",
           "borderRadius": "24px",
           "padding": "18px",
-          "borderTopColor": "rgb(226, 232, 228)",
-          "boxShadow": "rgba(15, 23, 20, 0.04) 0px 1px 2px 0px, rgba(15, 23, 20, 0.18) 0px 12px 28px -18px, rgba(255, 255, 255, 0.7) 0px 1px 0px 0px inset",
+          "borderTopColor": "rgba(255, 255, 255, 0.86)",
+          "boxShadow": "rgba(255, 255, 255, 0.96) 0px 1px 0px 0px inset, rgba(8, 41, 31, 0.1) 0px -1px 0px 0px inset, rgba(8, 41, 31, 0.06) 0px 1px 2px 0px, rgba(8, 41, 31, 0.28) 0px 10px 22px -12px",
           "_hasImage": false,
           "_boxHeight": 220,
           "_visible": true,
@@ -2321,8 +2322,8 @@
         },
         "tabbar": {
           "minHeight": "auto",
-          "backgroundColor": "rgba(252, 253, 252, 0.82)",
-          "borderTopColor": "rgba(13, 59, 46, 0.06)",
+          "backgroundColor": "rgba(0, 0, 0, 0)",
+          "borderTopColor": "rgba(255, 255, 255, 0.86)",
           "_hasImage": false,
           "_boxHeight": 64,
           "_visible": true,
@@ -2343,8 +2344,8 @@
         },
         "lightbar": {
           "minHeight": "auto",
-          "backgroundColor": "rgb(255, 255, 255)",
-          "borderBottomColor": "rgb(226, 232, 228)",
+          "backgroundColor": "rgba(0, 0, 0, 0)",
+          "borderBottomColor": "rgba(255, 255, 255, 0.62)",
           "_hasImage": false,
           "_boxHeight": 67,
           "_visible": true,
@@ -2395,11 +2396,11 @@
           "_className": "btn btn--primary grow"
         },
         "card": {
-          "backgroundColor": "rgb(255, 255, 255)",
+          "backgroundColor": "rgba(0, 0, 0, 0)",
           "borderRadius": "24px",
           "padding": "18px",
-          "borderTopColor": "rgb(226, 232, 228)",
-          "boxShadow": "rgba(15, 23, 20, 0.04) 0px 1px 2px 0px, rgba(15, 23, 20, 0.18) 0px 12px 28px -18px, rgba(255, 255, 255, 0.7) 0px 1px 0px 0px inset",
+          "borderTopColor": "rgba(255, 255, 255, 0.86)",
+          "boxShadow": "rgba(255, 255, 255, 0.96) 0px 1px 0px 0px inset, rgba(8, 41, 31, 0.1) 0px -1px 0px 0px inset, rgba(8, 41, 31, 0.06) 0px 1px 2px 0px, rgba(8, 41, 31, 0.28) 0px 10px 22px -12px",
           "_hasImage": false,
           "_boxHeight": 221,
           "_visible": true,
@@ -2462,11 +2463,11 @@
           "_className": "btn btn--primary grow"
         },
         "card": {
-          "backgroundColor": "rgb(255, 255, 255)",
+          "backgroundColor": "rgba(0, 0, 0, 0)",
           "borderRadius": "24px",
           "padding": "18px",
-          "borderTopColor": "rgb(226, 232, 228)",
-          "boxShadow": "rgba(15, 23, 20, 0.04) 0px 1px 2px 0px, rgba(15, 23, 20, 0.18) 0px 12px 28px -18px, rgba(255, 255, 255, 0.7) 0px 1px 0px 0px inset",
+          "borderTopColor": "rgba(255, 255, 255, 0.86)",
+          "boxShadow": "rgba(255, 255, 255, 0.96) 0px 1px 0px 0px inset, rgba(8, 41, 31, 0.1) 0px -1px 0px 0px inset, rgba(8, 41, 31, 0.06) 0px 1px 2px 0px, rgba(8, 41, 31, 0.28) 0px 10px 22px -12px",
           "_hasImage": false,
           "_boxHeight": 336,
           "_visible": true,
@@ -2488,8 +2489,8 @@
         },
         "lightbar": {
           "minHeight": "auto",
-          "backgroundColor": "rgb(255, 255, 255)",
-          "borderBottomColor": "rgb(226, 232, 228)",
+          "backgroundColor": "rgba(0, 0, 0, 0)",
+          "borderBottomColor": "rgba(255, 255, 255, 0.62)",
           "_hasImage": false,
           "_boxHeight": 67,
           "_visible": true,

@@ -33,6 +33,7 @@ const BASELINE = resolve(root, 'design', 'baseline-412.json')
 const EXEMPTIONS = resolve(root, 'design', 'ui-exemptions.json')
 const args = process.argv.slice(2)
 const JSON_OUT = args.includes('--json')
+const REBASELINE = args.includes('--rebaseline')
 const baseArg = args.indexOf('--base')
 const BASE = baseArg >= 0 ? args[baseArg + 1] : process.env.PAGE_BASE || 'http://localhost:5173'
 const pageArg = args.indexOf('--page')
@@ -403,6 +404,22 @@ function checkInvariants(page) {
 const baseline = JSON.parse(readFileSync(BASELINE, 'utf8'))
 const probes = baseline.probes
 
+/**
+ * D-227：材质改版专用「重新定基线」白名单。
+ * 只允许更新与视觉材质直接相关的属性（背景/阴影/描边色/圆角），
+ * 布局与尺寸属性（padding/minHeight/fontSize/fontWeight/颜色文字…）仍严格以原型为准。
+ * 用法：node scripts/check-ui.mjs --rebaseline --base http://127.0.0.1:5173
+ */
+const REBASELINE_PROPS = new Set([
+  'boxShadow',
+  'backgroundColor',
+  'backgroundImage',
+  'borderTopColor',
+  'borderBottomColor',
+  'borderRadius',
+])
+const rebaselineLog = []
+
 const chromium = loadChromium()
 const executablePath = findChrome()
 if (!chromium || !executablePath) {
@@ -462,6 +479,26 @@ for (const [id, path, selector, prepare] of PAGES) {
     }
   }
   const actual = await probePage(page, probes)
+
+  // D-227：显式重新定基线（仅材质属性；默认不启用，普通运行仍严格比对）
+  if (REBASELINE) {
+    for (const p of probes) {
+      const exp = base.probes[p.key]
+      const act = actual[p.key]
+      if (!exp || !act || !exp._visible || !act._visible) continue
+      if (exp._disabled || act._disabled) continue
+      for (const prop of p.props) {
+        if (!REBASELINE_PROPS.has(prop)) continue
+        if (exp[prop] === undefined || act[prop] === undefined) continue
+        const normalized =
+          prop === 'backgroundImage' ? String(act[prop]).replace(/url\([^)]*\)/g, 'url()') : act[prop]
+        if (String(exp[prop]) !== String(normalized)) {
+          rebaselineLog.push(`${id}.${p.key}.${prop}：${String(exp[prop]).slice(0, 70)} → ${String(normalized).slice(0, 70)}`)
+          exp[prop] = normalized
+        }
+      }
+    }
+  }
 
   const issues = []
   const compared = []
@@ -567,6 +604,17 @@ for (const [id, path, selector, prepare] of PAGES) {
 }
 
 await browser.close()
+
+if (REBASELINE) {
+  baseline.note = [
+    ...(baseline.note || []),
+    '2026-12-17 D-227 Liquid Glass：材质属性（boxShadow/backgroundColor/backgroundImage/borderTopColor/borderBottomColor/borderRadius）由 --rebaseline 按新材质重定基线；布局/尺寸/字号/字重仍以原型为准。',
+  ]
+  writeFileSync(BASELINE, `${JSON.stringify(baseline, null, 2)}\n`)
+  console.log(`\n重新定基线完成（D-227 材质属性）：更新 ${rebaselineLog.length} 项`)
+  rebaselineLog.forEach((l) => console.log(`  - ${l}`))
+  process.exit(0)
+}
 
 const report = {
   base: BASE,

@@ -4,7 +4,7 @@
 >
 > **冲突**：按 `ENGINEERING.md` §2 冲突优先级（D-080 单一真源）；归档只读，仅用于追溯。
 >
-> **日期**：2026-12-17　**总数**：D-001～D-226（活跃正文 D-190～D-226；D-001～D-189 索引见 §1）。
+> **日期**：2026-12-17　**总数**：D-001～D-227（活跃正文 D-190～D-227；D-001～D-189 索引见 §1）。
 
 ---
 
@@ -217,7 +217,7 @@
 
 ---
 
-## 2. 活跃决策正文（D-190～D-226）
+## 2. 活跃决策正文（D-190～D-227）
 
 #### D-190　课文完成的结算口径：首次读完 2 星 +6，重读不结算
 - **状态**：已生效（2026-12-15，用户授权拍板；取代 D-189 第 6 条）
@@ -807,6 +807,27 @@
 - **影响**：`src/ui/pages/PacksPage.vue`、`src/ui/components.css`（新增 `.section-switch*`）、`docs/spec/12` §4.3、`docs/spec/14`、`docs/spec/15` §11.4、`DECISIONS.md`、`TASKS.md`。无新依赖、无 D-xxx 之外的契约变更。
 - **关联**：D-100 / D-101（商店分组与目录契约）、D-215（三模块包入店）、D-222（状态词）、D-080（治理冻结，本条属产品规格增长，允许）；用户 2026-12-17 拍板「商店内四分区」。
 - **验证**（2026-12-17，实际执行）：`npm run check` **121 文件 / 713 项全过**（含新增四分区接线单测 6 项）；四分区接线与文案断言见 `src/ui/pages/packs-four-sections.test.ts`。未升版本、未部署（发布需用户另行授权）。
+
+---
+
+#### D-227　视觉材质升级：Liquid Glass 液态玻璃（2026-12-17，用户选定方向并授权「先做设计规范，再提升优化」）
+- **状态**：已实施（2026-12-17，按「先规范、再实现、后验证」执行；未升版本、未部署）
+- **问题**（诊断 `tests/results/depth-audit-20261217/` + 调研 `delivery/research/2026-12-17-立体感-玻璃拟态-SVG调研.md`）：界面整体偏平——`--shadow-card` 从建站起过弱（等效几乎不可见）；tint 卡按 D-152 禁外阴影只有 1px 内高光；统计页 15 卡中 9 张 tint；hero 压暗 .95→.68 遮住 3D 主体；0.1.32 四分区卡片纯平。用户明确反馈「全部都是平板（扁平）设计，没有立体感」，要求参考 2026 流行设计、要立体感强 + 更多 SVG 与半透明。
+- **调研与选型**：对比 2026 四个公开流行方向（Liquid Glass / Claymorphism / Modern Skeuomorphism / Spatial Depth），产出可切换 HTML 原型 `design/preview/2026-12-17-depth/index.html`（单文件自包含，4 方向 × 首页/统计/词库商店/组件总览）。用户 2026-12-17 选定 **Liquid Glass（Apple iOS 26 风）**，并要求先落设计规范再实现。
+- **决策**：
+  1. **材质语言 = Liquid Glass（浅色，品牌墨玉绿不变）**：卡片统一升级为玻璃材质——斜向玻璃填充（半透明白渐变）+ 斜向 gloss 高光（并入 `background` 多层，不新增伪元素层）+ 1px 白色高光边（上沿更亮）+ 上沿内高光 + 下沿内暗边 + 落地阴影。`--shadow-card` / `--shadow-float` 重新定值（更强可见）。
+  2. **彩色卡（tint）台阶化**：改「同色系半透明玻璃渐变 + 白色玻璃边 + 同色系轻外阴影（`--shadow-tint-*`）+ 内高光/内暗边」，**废止 D-152「彩色卡无外阴影」**（保留其内高光初衷）；禁止单色平涂。
+  3. **深色主卡 `.card--primary`**：墨玉渐变 + 玻璃斜向高光 + 更强内高光 + `--shadow-float`。
+  4. **环境层**：`.app` 底层铺静态「极光光斑」背景（`--ambient-bg`：右上薄荷 / 左下天蓝 / 右下淡紫三团低饱和 radial-gradient，无动画）；玻璃卡与导航透出环境色形成通透感。不新增 DOM 节点、不改布局。
+  5. **实时模糊边界（性能红线）**：`backdrop-filter` 只用于**外壳与浮层**——`.tabbar`、`.rail`、`.lightbar`（如启用）、`.sheet__panel`、hero 内 `.iconbtn`；**内容卡不用实时 backdrop-filter**（其背后是静态环境渐变，模糊无视觉收益、只耗 GPU），用半透明玻璃渐变 + 高光边实现同等观感。禁止对 `backdrop-filter` 做动画。
+  6. **导航形态**：`.tabbar` 升级为**悬浮玻璃胶囊**（左右/下 10px 外边距、圆角 `--radius-card`、四边玻璃边 + 内高光 + 上浮阴影、实时模糊；高度仍 `--tabbar-h: 64px`，安全区改用下外边距叠加 `env(safe-area-inset-bottom)`）；横屏 `.rail` 强化玻璃边与阴影（宽度仍 88px）。不改导航项数量/顺序/路由/文案。
+  7. **hero 露出 3D**：新增 `--hero-scrim-strong/medium/subtle`（0.84 / 0.48 / 0.14），仅替换全部 hero 变体渐变；`--color-overlay-*` 保持给 sheet 背板/hero 内按钮用，避免联动。文字对比仍以实测为准（必要时回退）。
+  8. **按钮 / 图标块 / 分段 / 弹层**：主按钮保留 `--color-primary` 实底（不改底色），加内高光 + 双层阴影；次按钮加柔影；`.tileicon` 加 1px 玻璃边 + 更深的图标阴影 + 下沿内暗边；`.segmented` 容器改玻璃凹槽、选中项深墨玉玻璃胶囊；`.sheet__panel` 顶部圆角玻璃面板（实时模糊 + 玻璃边 + 内高光）。
+  9. **不改**：不改令牌语义名（只新增 Liquid Glass 令牌 + 重定阴影/hero scrim 值）、不改布局骨架 / 信息架构 / 路由 / 字号 / 触控尺寸 / 文案 / 功能；不新增依赖；不加指针追踪眩光 JS（静态 gloss 即可）；不做 SVG 折射滤镜（Chromium-only，留作后续增强）。
+  10. **基线**：`design/baseline-412.json` 的材质属性（`boxShadow` / `backgroundColor` / `backgroundImage` / `borderTopColor` / `borderRadius` 等）按 D-227 重新定基线（只更新受本决策影响的属性，布局与尺寸属性仍以原型为准）；豁免不新增。spec 14 同步新增 §2.13 与修订 §2.5/§2.10/§3.3/§3.11/§6/§9。
+- **影响**：`src/ui/tokens.css`、`src/ui/components.css`、`src/ui/patterns.css`、`docs/spec/14-UI设计规范.md`、`design/baseline-412.json`、`DECISIONS.md`、`TASKS.md`；证据 `tests/results/release-0.1.32-*/` 之外新增 `tests/results/liquid-glass-20261217/`。
+- **关联**：D-117 / D-121 / D-143（令牌与视觉基线）、D-151（底栏玻璃先例）、D-152 / D-153（层次条款，材质部分由本条修订）、D-217 / D-218（设计系统快改）、D-222 / D-223、D-226；T-184。
+- **验证**（2026-12-17，实际执行）：见 `TASKS.md` T-184 证据行（`npm run check`、`check:ui` 重新定基线后结果、五档 `check:pages`、截图与对比度实测）。
 
 ---
 

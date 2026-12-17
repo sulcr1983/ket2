@@ -1,0 +1,1785 @@
+{
+  "412": {
+    "/": {
+      "cards": [
+        {
+          "cls": "card card--primary mod-main",
+          "bg": "rgba(0, 0, 0, 0)",
+          "bgImg": "linear-gradient(150deg, rgb(13, 59, 46) 0%, rgb(8, 41, 31) 100%)",
+          "shadow": "rgba(15, 23, 20, 0.04) 0px 2px 4px 0px, rgba(9, 22, 18, 0.34) 0px 22px 44px -24px, rgba(255, 255, 255, 0.18) 0px 1px 0px",
+          "border": "1px rgba(0, 0, 0, 0)",
+          "radius": "24px",
+          "w": 372,
+          "h": 208
+        },
+        {
+          "cls": "card vocab-card",
+          "bg": "rgb(255, 255, 255)",
+          "bgImg": "none",
+          "shadow": "rgba(15, 23, 20, 0.04) 0px 1px 2px 0px, rgba(15, 23, 20, 0.18) 0px 12px 28px -18px, rgba(255, 255, 255, 0.7) 0px 1px 0px",
+          "border": "1px rgb(226, 232, 228)",
+          "radius": "24px",
+          "w": 372,
+          "h": 194
+        },
+        {
+          "cls": "card card--row pet-card",
+          "bg": "rgba(0, 0, 0, 0)",
+          "bgImg": "linear-gradient(135deg, rgb(207, 231, 219) 0%, rgb(234, 244, 238) 55%, rgb(255, 255, 255) ",
+          "shadow": "rgba(255, 255, 255, 0.65) 0px 1px 0px 0px inset",
+          "border": "1px rgb(207, 231, 219)",
+          "radius": "24px",
+          "w": 372,
+          "h": 102
+        }
+      ],
+      "symbols": {
+        "card": {
+          "cls": "card card--primary mod-main",
+          "bg": "rgba(0, 0, 0, 0)",
+          "bgImg": "linear-gradient(150deg, rgb(13, 59, 46) 0%, rgb(8, 41, 31) 100%)",
+          "shadow": "rgba(15, 23, 20, 0.04) 0px 2px 4px 0px, rgba(9, 22, 18, 0.34) 0px 22px 44px -24px, rgba(255, 255, 255, 0.18) 0px 1px 0px",
+          "border": "1px rgba(0, 0, 0, 0)",
+          "radius": "24px"
+        },
+        "tint": {
+          "cls": "card card--tint",
+          "bg": "rgb(234, 244, 238)",
+          "bgImg": "none",
+          "shadow": "rgba(255, 255, 255, 0.65) 0px 1px 0px 0px inset",
+          "border": "1px rgb(207, 231, 219)",
+          "radius": "24px"
+        },
+        "tileicon": {
+          "cls": "tileicon tileicon--sky",
+          "bg": "rgba(0, 0, 0, 0)",
+          "bgImg": "linear-gradient(160deg, rgb(234, 242, 251) 0%, rgb(207, 224, 245) 100%)",
+          "shadow": "rgba(255, 255, 255, 0.75) 0px 1px 0px 0px inset",
+          "border": "0px rgb(30, 78, 121)",
+          "radius": "14px"
+        },
+        "listItem": null,
+        "hero": {
+          "cls": "hero hero--img hero--home",
+          "bg": "rgba(0, 0, 0, 0)",
+          "bgImg": "linear-gradient(rgba(8, 41, 31, 0.95) 0%, rgba(8, 41, 31, 0.32) 52%, rgba(8, 41, 31, 0.68)",
+          "shadow": "none",
+          "border": "0px rgb(255, 255, 255)",
+          "radius": "0px 0px 30px 30px"
+        },
+        "sectionSwitch": null,
+        "btnPrimary": {
+          "cls": "btn btn--primary btn--sm grow",
+          "bg": "rgb(13, 59, 46)",
+          "bgImg": "none",
+          "shadow": "rgba(255, 255, 255, 0.16) 0px 1px 0px 0px inset, rgba(13, 59, 46, 0.7) 0px 12px 26px -16px",
+          "border": "0px rgb(255, 255, 255)",
+          "radius": "12px"
+        },
+        "segmented": null,
+        "chip": {
+          "cls": "chip chip--outline",
+          "bg": "rgba(0, 0, 0, 0)",
+          "bgImg": "none",
+          "shadow": "none",
+          "border": "1px rgb(135, 148, 141)",
+          "radius": "999px"
+        }
+      },
+      "counts": {
+        "card": 5,
+        "cardNoShadow": 0,
+        "cardTint": 1,
+        "cardTintNoShadow": 0,
+        "gradientTiles": 3,
+        "tiles": 3
+      }
+    },
+    "/words": {
+      "cards": [
+        {
+          "cls": "card card--float",
+          "bg": "rgb(255, 255, 255)",
+          "bgImg": "none",
+          "shadow": "rgba(15, 23, 20, 0.04) 0px 2px 4px 0px, rgba(9, 22, 18, 0.34) 0px 22px 44px -24px, rgba(255, 255, 255, 0.7) 0px 1px 0px ",
+          "border": "1px rgb(226, 232, 228)",
+          "radius": "24px",
+          "w": 372,
+          "h": 454
+        },
+        {
+          "cls": "card card--tint stack stack--sm",
+          "bg": "rgb(234, 244, 238)",
+          "bgImg": "none",
+          "shadow": "rgba(255, 255, 255, 0.65) 0px 1px 0px 0px inset",
+          "border": "1px rgb(207, 231, 219)",
+          "radius": "24px",
+          "w": 372,
+          "h": 110
+        },
+        {
+          "cls": "card card--row card--current",
+          "bg": "rgb(255, 255, 255)",
+          "bgImg": "none",
+          "shadow": "rgba(15, 23, 20, 0.04) 0px 1px 2px 0px, rgba(15, 23, 20, 0.18) 0px 12px 28px -18px, rgb(13, 59, 46) 0px 0px 0px 1px inse",
+          "border": "1px rgb(13, 59, 46)",
+          "radius": "24px",
+          "w": 372,
+          "h": 97
+        },
+        {
+          "cls": "card card--tile card--sky",
+          "bg": "rgb(234, 242, 251)",
+          "bgImg": "none",
+          "shadow": "rgba(255, 255, 255, 0.65) 0px 1px 0px 0px inset",
+          "border": "1px rgb(207, 224, 245)",
+          "radius": "24px",
+          "w": 181,
+          "h": 154
+        },
+        {
+          "cls": "card card--tile card--violet",
+          "bg": "rgb(240, 238, 250)",
+          "bgImg": "none",
+          "shadow": "rgba(255, 255, 255, 0.65) 0px 1px 0px 0px inset",
+          "border": "1px rgb(220, 215, 242)",
+          "radius": "24px",
+          "w": 181,
+          "h": 154
+        },
+        {
+          "cls": "card list list--compact",
+          "bg": "rgb(255, 255, 255)",
+          "bgImg": "none",
+          "shadow": "rgba(15, 23, 20, 0.04) 0px 1px 2px 0px, rgba(15, 23, 20, 0.18) 0px 12px 28px -18px, rgba(255, 255, 255, 0.7) 0px 1px 0px",
+          "border": "1px rgb(226, 232, 228)",
+          "radius": "24px",
+          "w": 372,
+          "h": 142
+        },
+        {
+          "cls": "card list list--compact",
+          "bg": "rgb(255, 255, 255)",
+          "bgImg": "none",
+          "shadow": "rgba(15, 23, 20, 0.04) 0px 1px 2px 0px, rgba(15, 23, 20, 0.18) 0px 12px 28px -18px, rgba(255, 255, 255, 0.7) 0px 1px 0px",
+          "border": "1px rgb(226, 232, 228)",
+          "radius": "24px",
+          "w": 372,
+          "h": 82
+        }
+      ],
+      "symbols": {
+        "card": {
+          "cls": "card card--float",
+          "bg": "rgb(255, 255, 255)",
+          "bgImg": "none",
+          "shadow": "rgba(15, 23, 20, 0.04) 0px 2px 4px 0px, rgba(9, 22, 18, 0.34) 0px 22px 44px -24px, rgba(255, 255, 255, 0.7) 0px 1px 0px ",
+          "border": "1px rgb(226, 232, 228)",
+          "radius": "24px"
+        },
+        "tint": {
+          "cls": "card card--tint stack stack--sm",
+          "bg": "rgb(234, 244, 238)",
+          "bgImg": "none",
+          "shadow": "rgba(255, 255, 255, 0.65) 0px 1px 0px 0px inset",
+          "border": "1px rgb(207, 231, 219)",
+          "radius": "24px"
+        },
+        "tileicon": {
+          "cls": "tileicon tileicon--mint",
+          "bg": "rgba(0, 0, 0, 0)",
+          "bgImg": "linear-gradient(160deg, rgb(234, 244, 238) 0%, rgb(207, 231, 219) 100%)",
+          "shadow": "rgba(255, 255, 255, 0.75) 0px 1px 0px 0px inset",
+          "border": "0px rgb(13, 59, 46)",
+          "radius": "14px"
+        },
+        "listItem": {
+          "cls": "list__item",
+          "bg": "rgba(0, 0, 0, 0)",
+          "bgImg": "linear-gradient(90deg, rgb(234, 244, 238) 0%, rgba(255, 255, 255, 0) 62%)",
+          "shadow": "none",
+          "border": "0px rgb(19, 29, 25)",
+          "radius": "0px"
+        },
+        "hero": {
+          "cls": "hero hero--img hero--words",
+          "bg": "rgba(0, 0, 0, 0)",
+          "bgImg": "linear-gradient(90deg, rgba(8, 41, 31, 0.95) 0%, rgba(8, 41, 31, 0.68) 45%, rgba(8, 41, 31",
+          "shadow": "none",
+          "border": "0px rgb(255, 255, 255)",
+          "radius": "0px 0px 30px 30px"
+        },
+        "sectionSwitch": null,
+        "btnPrimary": {
+          "cls": "btn btn--primary btn--block",
+          "bg": "rgb(13, 59, 46)",
+          "bgImg": "none",
+          "shadow": "rgba(255, 255, 255, 0.16) 0px 1px 0px 0px inset, rgba(13, 59, 46, 0.7) 0px 12px 26px -16px",
+          "border": "0px rgb(255, 255, 255)",
+          "radius": "14px"
+        },
+        "segmented": null,
+        "chip": {
+          "cls": "chip chip--mint",
+          "bg": "rgb(207, 231, 219)",
+          "bgImg": "none",
+          "shadow": "none",
+          "border": "0px rgb(8, 41, 31)",
+          "radius": "999px"
+        }
+      },
+      "counts": {
+        "card": 10,
+        "cardNoShadow": 0,
+        "cardTint": 4,
+        "cardTintNoShadow": 0,
+        "gradientTiles": 4,
+        "tiles": 4
+      }
+    },
+    "/packs": {
+      "cards": [
+        {
+          "cls": "card pack-card",
+          "bg": "rgb(255, 255, 255)",
+          "bgImg": "none",
+          "shadow": "rgba(15, 23, 20, 0.04) 0px 1px 2px 0px, rgba(15, 23, 20, 0.18) 0px 12px 28px -18px, rgba(255, 255, 255, 0.7) 0px 1px 0px",
+          "border": "1px rgb(226, 232, 228)",
+          "radius": "24px",
+          "w": 372,
+          "h": 86
+        },
+        {
+          "cls": "card pack-card",
+          "bg": "rgb(255, 255, 255)",
+          "bgImg": "none",
+          "shadow": "rgba(15, 23, 20, 0.04) 0px 1px 2px 0px, rgba(15, 23, 20, 0.18) 0px 12px 28px -18px, rgba(255, 255, 255, 0.7) 0px 1px 0px",
+          "border": "1px rgb(226, 232, 228)",
+          "radius": "24px",
+          "w": 372,
+          "h": 62
+        },
+        {
+          "cls": "card pack-card",
+          "bg": "rgb(255, 255, 255)",
+          "bgImg": "none",
+          "shadow": "rgba(15, 23, 20, 0.04) 0px 1px 2px 0px, rgba(15, 23, 20, 0.18) 0px 12px 28px -18px, rgba(255, 255, 255, 0.7) 0px 1px 0px",
+          "border": "1px rgb(226, 232, 228)",
+          "radius": "24px",
+          "w": 372,
+          "h": 86
+        },
+        {
+          "cls": "card pack-card",
+          "bg": "rgb(255, 255, 255)",
+          "bgImg": "none",
+          "shadow": "rgba(15, 23, 20, 0.04) 0px 1px 2px 0px, rgba(15, 23, 20, 0.18) 0px 12px 28px -18px, rgba(255, 255, 255, 0.7) 0px 1px 0px",
+          "border": "1px rgb(226, 232, 228)",
+          "radius": "24px",
+          "w": 372,
+          "h": 62
+        },
+        {
+          "cls": "card pack-card",
+          "bg": "rgb(255, 255, 255)",
+          "bgImg": "none",
+          "shadow": "rgba(15, 23, 20, 0.04) 0px 1px 2px 0px, rgba(15, 23, 20, 0.18) 0px 12px 28px -18px, rgba(255, 255, 255, 0.7) 0px 1px 0px",
+          "border": "1px rgb(226, 232, 228)",
+          "radius": "24px",
+          "w": 372,
+          "h": 62
+        },
+        {
+          "cls": "card pack-card",
+          "bg": "rgb(255, 255, 255)",
+          "bgImg": "none",
+          "shadow": "rgba(15, 23, 20, 0.04) 0px 1px 2px 0px, rgba(15, 23, 20, 0.18) 0px 12px 28px -18px, rgba(255, 255, 255, 0.7) 0px 1px 0px",
+          "border": "1px rgb(226, 232, 228)",
+          "radius": "24px",
+          "w": 372,
+          "h": 62
+        },
+        {
+          "cls": "card pack-card",
+          "bg": "rgb(255, 255, 255)",
+          "bgImg": "none",
+          "shadow": "rgba(15, 23, 20, 0.04) 0px 1px 2px 0px, rgba(15, 23, 20, 0.18) 0px 12px 28px -18px, rgba(255, 255, 255, 0.7) 0px 1px 0px",
+          "border": "1px rgb(226, 232, 228)",
+          "radius": "24px",
+          "w": 372,
+          "h": 62
+        },
+        {
+          "cls": "card pack-card",
+          "bg": "rgb(255, 255, 255)",
+          "bgImg": "none",
+          "shadow": "rgba(15, 23, 20, 0.04) 0px 1px 2px 0px, rgba(15, 23, 20, 0.18) 0px 12px 28px -18px, rgba(255, 255, 255, 0.7) 0px 1px 0px",
+          "border": "1px rgb(226, 232, 228)",
+          "radius": "24px",
+          "w": 372,
+          "h": 62
+        },
+        {
+          "cls": "card pack-card",
+          "bg": "rgb(255, 255, 255)",
+          "bgImg": "none",
+          "shadow": "rgba(15, 23, 20, 0.04) 0px 1px 2px 0px, rgba(15, 23, 20, 0.18) 0px 12px 28px -18px, rgba(255, 255, 255, 0.7) 0px 1px 0px",
+          "border": "1px rgb(226, 232, 228)",
+          "radius": "24px",
+          "w": 372,
+          "h": 86
+        },
+        {
+          "cls": "card pack-card",
+          "bg": "rgb(255, 255, 255)",
+          "bgImg": "none",
+          "shadow": "rgba(15, 23, 20, 0.04) 0px 1px 2px 0px, rgba(15, 23, 20, 0.18) 0px 12px 28px -18px, rgba(255, 255, 255, 0.7) 0px 1px 0px",
+          "border": "1px rgb(226, 232, 228)",
+          "radius": "24px",
+          "w": 372,
+          "h": 86
+        },
+        {
+          "cls": "card pack-card",
+          "bg": "rgb(255, 255, 255)",
+          "bgImg": "none",
+          "shadow": "rgba(15, 23, 20, 0.04) 0px 1px 2px 0px, rgba(15, 23, 20, 0.18) 0px 12px 28px -18px, rgba(255, 255, 255, 0.7) 0px 1px 0px",
+          "border": "1px rgb(226, 232, 228)",
+          "radius": "24px",
+          "w": 372,
+          "h": 62
+        },
+        {
+          "cls": "card pack-card",
+          "bg": "rgb(255, 255, 255)",
+          "bgImg": "none",
+          "shadow": "rgba(15, 23, 20, 0.04) 0px 1px 2px 0px, rgba(15, 23, 20, 0.18) 0px 12px 28px -18px, rgba(255, 255, 255, 0.7) 0px 1px 0px",
+          "border": "1px rgb(226, 232, 228)",
+          "radius": "24px",
+          "w": 372,
+          "h": 86
+        },
+        {
+          "cls": "card pack-card",
+          "bg": "rgb(255, 255, 255)",
+          "bgImg": "none",
+          "shadow": "rgba(15, 23, 20, 0.04) 0px 1px 2px 0px, rgba(15, 23, 20, 0.18) 0px 12px 28px -18px, rgba(255, 255, 255, 0.7) 0px 1px 0px",
+          "border": "1px rgb(226, 232, 228)",
+          "radius": "24px",
+          "w": 372,
+          "h": 62
+        },
+        {
+          "cls": "card pack-card",
+          "bg": "rgb(255, 255, 255)",
+          "bgImg": "none",
+          "shadow": "rgba(15, 23, 20, 0.04) 0px 1px 2px 0px, rgba(15, 23, 20, 0.18) 0px 12px 28px -18px, rgba(255, 255, 255, 0.7) 0px 1px 0px",
+          "border": "1px rgb(226, 232, 228)",
+          "radius": "24px",
+          "w": 372,
+          "h": 62
+        },
+        {
+          "cls": "card pack-card",
+          "bg": "rgb(255, 255, 255)",
+          "bgImg": "none",
+          "shadow": "rgba(15, 23, 20, 0.04) 0px 1px 2px 0px, rgba(15, 23, 20, 0.18) 0px 12px 28px -18px, rgba(255, 255, 255, 0.7) 0px 1px 0px",
+          "border": "1px rgb(226, 232, 228)",
+          "radius": "24px",
+          "w": 372,
+          "h": 62
+        },
+        {
+          "cls": "card pack-card",
+          "bg": "rgb(255, 255, 255)",
+          "bgImg": "none",
+          "shadow": "rgba(15, 23, 20, 0.04) 0px 1px 2px 0px, rgba(15, 23, 20, 0.18) 0px 12px 28px -18px, rgba(255, 255, 255, 0.7) 0px 1px 0px",
+          "border": "1px rgb(226, 232, 228)",
+          "radius": "24px",
+          "w": 372,
+          "h": 62
+        },
+        {
+          "cls": "card pack-card",
+          "bg": "rgb(255, 255, 255)",
+          "bgImg": "none",
+          "shadow": "rgba(15, 23, 20, 0.04) 0px 1px 2px 0px, rgba(15, 23, 20, 0.18) 0px 12px 28px -18px, rgba(255, 255, 255, 0.7) 0px 1px 0px",
+          "border": "1px rgb(226, 232, 228)",
+          "radius": "24px",
+          "w": 372,
+          "h": 86
+        },
+        {
+          "cls": "card pack-card",
+          "bg": "rgb(255, 255, 255)",
+          "bgImg": "none",
+          "shadow": "rgba(15, 23, 20, 0.04) 0px 1px 2px 0px, rgba(15, 23, 20, 0.18) 0px 12px 28px -18px, rgba(255, 255, 255, 0.7) 0px 1px 0px",
+          "border": "1px rgb(226, 232, 228)",
+          "radius": "24px",
+          "w": 372,
+          "h": 62
+        },
+        {
+          "cls": "card pack-card",
+          "bg": "rgb(255, 255, 255)",
+          "bgImg": "none",
+          "shadow": "rgba(15, 23, 20, 0.04) 0px 1px 2px 0px, rgba(15, 23, 20, 0.18) 0px 12px 28px -18px, rgba(255, 255, 255, 0.7) 0px 1px 0px",
+          "border": "1px rgb(226, 232, 228)",
+          "radius": "24px",
+          "w": 372,
+          "h": 86
+        },
+        {
+          "cls": "card pack-card",
+          "bg": "rgb(255, 255, 255)",
+          "bgImg": "none",
+          "shadow": "rgba(15, 23, 20, 0.04) 0px 1px 2px 0px, rgba(15, 23, 20, 0.18) 0px 12px 28px -18px, rgba(255, 255, 255, 0.7) 0px 1px 0px",
+          "border": "1px rgb(226, 232, 228)",
+          "radius": "24px",
+          "w": 372,
+          "h": 62
+        }
+      ],
+      "symbols": {
+        "card": {
+          "cls": "card pack-card",
+          "bg": "rgb(255, 255, 255)",
+          "bgImg": "none",
+          "shadow": "rgba(15, 23, 20, 0.04) 0px 1px 2px 0px, rgba(15, 23, 20, 0.18) 0px 12px 28px -18px, rgba(255, 255, 255, 0.7) 0px 1px 0px",
+          "border": "1px rgb(226, 232, 228)",
+          "radius": "24px"
+        },
+        "tint": null,
+        "tileicon": {
+          "cls": "tileicon tileicon--sky",
+          "bg": "rgba(0, 0, 0, 0)",
+          "bgImg": "linear-gradient(160deg, rgb(234, 242, 251) 0%, rgb(207, 224, 245) 100%)",
+          "shadow": "rgba(255, 255, 255, 0.75) 0px 1px 0px 0px inset",
+          "border": "0px rgb(30, 78, 121)",
+          "radius": "14px"
+        },
+        "listItem": null,
+        "hero": {
+          "cls": "hero hero--img hero--store",
+          "bg": "rgba(0, 0, 0, 0)",
+          "bgImg": "linear-gradient(90deg, rgba(8, 41, 31, 0.95) 0%, rgba(8, 41, 31, 0.68) 45%, rgba(8, 41, 31",
+          "shadow": "none",
+          "border": "0px rgb(255, 255, 255)",
+          "radius": "0px 0px 30px 30px"
+        },
+        "sectionSwitch": {
+          "cls": "section-switch__item is-on",
+          "bg": "rgb(207, 231, 219)",
+          "bgImg": "none",
+          "shadow": "none",
+          "border": "1px rgb(13, 59, 46)",
+          "radius": "16px"
+        },
+        "btnPrimary": {
+          "cls": "btn btn--primary btn--sm grow",
+          "bg": "rgb(13, 59, 46)",
+          "bgImg": "none",
+          "shadow": "rgba(255, 255, 255, 0.16) 0px 1px 0px 0px inset, rgba(13, 59, 46, 0.7) 0px 12px 26px -16px",
+          "border": "0px rgb(255, 255, 255)",
+          "radius": "12px"
+        },
+        "segmented": {
+          "cls": "segmented segmented--full",
+          "bg": "rgb(242, 245, 243)",
+          "bgImg": "none",
+          "shadow": "none",
+          "border": "0px rgb(19, 29, 25)",
+          "radius": "999px"
+        },
+        "chip": {
+          "cls": "chip chip--outline is-on",
+          "bg": "rgb(13, 59, 46)",
+          "bgImg": "none",
+          "shadow": "none",
+          "border": "1px rgb(13, 59, 46)",
+          "radius": "999px"
+        }
+      },
+      "counts": {
+        "card": 21,
+        "cardNoShadow": 0,
+        "cardTint": 0,
+        "cardTintNoShadow": 0,
+        "gradientTiles": 6,
+        "tiles": 6
+      }
+    },
+    "/stats": {
+      "cards": [
+        {
+          "cls": "card card--float stats-control is-in",
+          "bg": "rgb(255, 255, 255)",
+          "bgImg": "none",
+          "shadow": "rgba(15, 23, 20, 0.04) 0px 2px 4px 0px, rgba(9, 22, 18, 0.34) 0px 22px 44px -24px, rgba(255, 255, 255, 0.7) 0px 1px 0px ",
+          "border": "1px rgb(226, 232, 228)",
+          "radius": "24px",
+          "w": 372,
+          "h": 140
+        },
+        {
+          "cls": "card card--stat card--sky",
+          "bg": "rgb(234, 242, 251)",
+          "bgImg": "none",
+          "shadow": "rgba(255, 255, 255, 0.65) 0px 1px 0px 0px inset",
+          "border": "1px rgb(207, 224, 245)",
+          "radius": "24px",
+          "w": 181,
+          "h": 167
+        },
+        {
+          "cls": "card card--stat card--violet",
+          "bg": "rgb(240, 238, 250)",
+          "bgImg": "none",
+          "shadow": "rgba(255, 255, 255, 0.65) 0px 1px 0px 0px inset",
+          "border": "1px rgb(220, 215, 242)",
+          "radius": "24px",
+          "w": 181,
+          "h": 167
+        },
+        {
+          "cls": "card card--stat card--amber",
+          "bg": "rgb(253, 243, 227)",
+          "bgImg": "none",
+          "shadow": "rgba(255, 255, 255, 0.65) 0px 1px 0px 0px inset",
+          "border": "1px rgb(247, 226, 188)",
+          "radius": "24px",
+          "w": 181,
+          "h": 167
+        },
+        {
+          "cls": "card card--stat card--tint",
+          "bg": "rgb(234, 244, 238)",
+          "bgImg": "none",
+          "shadow": "rgba(255, 255, 255, 0.65) 0px 1px 0px 0px inset",
+          "border": "1px rgb(207, 231, 219)",
+          "radius": "24px",
+          "w": 181,
+          "h": 167
+        },
+        {
+          "cls": "card",
+          "bg": "rgb(255, 255, 255)",
+          "bgImg": "none",
+          "shadow": "rgba(15, 23, 20, 0.04) 0px 1px 2px 0px, rgba(15, 23, 20, 0.18) 0px 12px 28px -18px, rgba(255, 255, 255, 0.7) 0px 1px 0px",
+          "border": "1px rgb(226, 232, 228)",
+          "radius": "24px",
+          "w": 372,
+          "h": 316
+        },
+        {
+          "cls": "card stats-heat",
+          "bg": "rgb(255, 255, 255)",
+          "bgImg": "none",
+          "shadow": "rgba(15, 23, 20, 0.04) 0px 1px 2px 0px, rgba(15, 23, 20, 0.18) 0px 12px 28px -18px, rgba(255, 255, 255, 0.7) 0px 1px 0px",
+          "border": "1px rgb(226, 232, 228)",
+          "radius": "24px",
+          "w": 372,
+          "h": 338
+        },
+        {
+          "cls": "card card--tint stats-mastery",
+          "bg": "rgb(234, 244, 238)",
+          "bgImg": "none",
+          "shadow": "rgba(255, 255, 255, 0.65) 0px 1px 0px 0px inset",
+          "border": "1px rgb(207, 231, 219)",
+          "radius": "24px",
+          "w": 372,
+          "h": 260
+        },
+        {
+          "cls": "card stats-attention card--sky",
+          "bg": "rgb(234, 242, 251)",
+          "bgImg": "none",
+          "shadow": "rgba(255, 255, 255, 0.65) 0px 1px 0px 0px inset",
+          "border": "1px rgb(207, 224, 245)",
+          "radius": "24px",
+          "w": 181,
+          "h": 150
+        },
+        {
+          "cls": "card stats-attention card--amber",
+          "bg": "rgb(253, 243, 227)",
+          "bgImg": "none",
+          "shadow": "rgba(255, 255, 255, 0.65) 0px 1px 0px 0px inset",
+          "border": "1px rgb(247, 226, 188)",
+          "radius": "24px",
+          "w": 181,
+          "h": 150
+        },
+        {
+          "cls": "card stats-attention card--violet",
+          "bg": "rgb(240, 238, 250)",
+          "bgImg": "none",
+          "shadow": "rgba(255, 255, 255, 0.65) 0px 1px 0px 0px inset",
+          "border": "1px rgb(220, 215, 242)",
+          "radius": "24px",
+          "w": 181,
+          "h": 132
+        },
+        {
+          "cls": "card stats-attention card--coral",
+          "bg": "rgb(253, 236, 233)",
+          "bgImg": "none",
+          "shadow": "rgba(255, 255, 255, 0.65) 0px 1px 0px 0px inset",
+          "border": "1px rgb(245, 207, 200)",
+          "radius": "24px",
+          "w": 181,
+          "h": 132
+        },
+        {
+          "cls": "card card--row",
+          "bg": "rgb(255, 255, 255)",
+          "bgImg": "none",
+          "shadow": "rgba(15, 23, 20, 0.04) 0px 1px 2px 0px, rgba(15, 23, 20, 0.18) 0px 12px 28px -18px, rgba(255, 255, 255, 0.7) 0px 1px 0px",
+          "border": "1px rgb(226, 232, 228)",
+          "radius": "24px",
+          "w": 372,
+          "h": 74
+        },
+        {
+          "cls": "card card--cal stats-cal",
+          "bg": "rgb(255, 255, 255)",
+          "bgImg": "none",
+          "shadow": "rgba(15, 23, 20, 0.04) 0px 1px 2px 0px, rgba(15, 23, 20, 0.18) 0px 12px 28px -18px, rgba(255, 255, 255, 0.7) 0px 1px 0px",
+          "border": "1px rgb(226, 232, 228)",
+          "radius": "24px",
+          "w": 372,
+          "h": 352
+        },
+        {
+          "cls": "card card--row pet-card",
+          "bg": "rgba(0, 0, 0, 0)",
+          "bgImg": "linear-gradient(135deg, rgb(207, 231, 219) 0%, rgb(234, 244, 238) 55%, rgb(255, 255, 255) ",
+          "shadow": "rgba(255, 255, 255, 0.65) 0px 1px 0px 0px inset",
+          "border": "1px rgb(207, 231, 219)",
+          "radius": "24px",
+          "w": 372,
+          "h": 125
+        }
+      ],
+      "symbols": {
+        "card": {
+          "cls": "card card--float stats-control is-in",
+          "bg": "rgb(255, 255, 255)",
+          "bgImg": "none",
+          "shadow": "rgba(15, 23, 20, 0.04) 0px 2px 4px 0px, rgba(9, 22, 18, 0.34) 0px 22px 44px -24px, rgba(255, 255, 255, 0.7) 0px 1px 0px ",
+          "border": "1px rgb(226, 232, 228)",
+          "radius": "24px"
+        },
+        "tint": {
+          "cls": "card card--stat card--sky",
+          "bg": "rgb(234, 242, 251)",
+          "bgImg": "none",
+          "shadow": "rgba(255, 255, 255, 0.65) 0px 1px 0px 0px inset",
+          "border": "1px rgb(207, 224, 245)",
+          "radius": "24px"
+        },
+        "tileicon": {
+          "cls": "tileicon tileicon--sky",
+          "bg": "rgba(0, 0, 0, 0)",
+          "bgImg": "linear-gradient(160deg, rgb(234, 242, 251) 0%, rgb(207, 224, 245) 100%)",
+          "shadow": "rgba(255, 255, 255, 0.75) 0px 1px 0px 0px inset",
+          "border": "0px rgb(30, 78, 121)",
+          "radius": "14px"
+        },
+        "listItem": null,
+        "hero": {
+          "cls": "hero hero--img hero--stats",
+          "bg": "rgba(0, 0, 0, 0)",
+          "bgImg": "linear-gradient(90deg, rgba(8, 41, 31, 0.95) 0%, rgba(8, 41, 31, 0.68) 45%, rgba(8, 41, 31",
+          "shadow": "none",
+          "border": "0px rgb(255, 255, 255)",
+          "radius": "0px 0px 30px 30px"
+        },
+        "sectionSwitch": null,
+        "btnPrimary": {
+          "cls": "btn btn--primary btn--sm grow",
+          "bg": "rgb(13, 59, 46)",
+          "bgImg": "none",
+          "shadow": "rgba(255, 255, 255, 0.16) 0px 1px 0px 0px inset, rgba(13, 59, 46, 0.7) 0px 12px 26px -16px",
+          "border": "0px rgb(255, 255, 255)",
+          "radius": "12px"
+        },
+        "segmented": {
+          "cls": "segmented segmented--full stats-range",
+          "bg": "rgb(242, 245, 243)",
+          "bgImg": "none",
+          "shadow": "none",
+          "border": "0px rgb(19, 29, 25)",
+          "radius": "999px"
+        },
+        "chip": {
+          "cls": "chip chip--outline",
+          "bg": "rgba(0, 0, 0, 0)",
+          "bgImg": "none",
+          "shadow": "none",
+          "border": "1px rgb(135, 148, 141)",
+          "radius": "999px"
+        }
+      },
+      "counts": {
+        "card": 15,
+        "cardNoShadow": 0,
+        "cardTint": 9,
+        "cardTintNoShadow": 0,
+        "gradientTiles": 1,
+        "tiles": 1
+      }
+    },
+    "/me": {
+      "cards": [
+        {
+          "cls": "card card--tint",
+          "bg": "rgb(234, 244, 238)",
+          "bgImg": "none",
+          "shadow": "rgba(255, 255, 255, 0.65) 0px 1px 0px 0px inset",
+          "border": "1px rgb(207, 231, 219)",
+          "radius": "24px",
+          "w": 372,
+          "h": 370
+        },
+        {
+          "cls": "card",
+          "bg": "rgb(255, 255, 255)",
+          "bgImg": "none",
+          "shadow": "rgba(15, 23, 20, 0.04) 0px 1px 2px 0px, rgba(15, 23, 20, 0.18) 0px 12px 28px -18px, rgba(255, 255, 255, 0.7) 0px 1px 0px",
+          "border": "1px rgb(226, 232, 228)",
+          "radius": "24px",
+          "w": 372,
+          "h": 160
+        },
+        {
+          "cls": "card",
+          "bg": "rgb(255, 255, 255)",
+          "bgImg": "none",
+          "shadow": "rgba(15, 23, 20, 0.04) 0px 1px 2px 0px, rgba(15, 23, 20, 0.18) 0px 12px 28px -18px, rgba(255, 255, 255, 0.7) 0px 1px 0px",
+          "border": "1px rgb(226, 232, 228)",
+          "radius": "24px",
+          "w": 372,
+          "h": 243
+        },
+        {
+          "cls": "card",
+          "bg": "rgb(255, 255, 255)",
+          "bgImg": "none",
+          "shadow": "rgba(15, 23, 20, 0.04) 0px 1px 2px 0px, rgba(15, 23, 20, 0.18) 0px 12px 28px -18px, rgba(255, 255, 255, 0.7) 0px 1px 0px",
+          "border": "1px rgb(226, 232, 228)",
+          "radius": "24px",
+          "w": 372,
+          "h": 441
+        },
+        {
+          "cls": "card list",
+          "bg": "rgb(255, 255, 255)",
+          "bgImg": "none",
+          "shadow": "rgba(15, 23, 20, 0.04) 0px 1px 2px 0px, rgba(15, 23, 20, 0.18) 0px 12px 28px -18px, rgba(255, 255, 255, 0.7) 0px 1px 0px",
+          "border": "1px rgb(226, 232, 228)",
+          "radius": "24px",
+          "w": 372,
+          "h": 204
+        },
+        {
+          "cls": "card",
+          "bg": "rgb(255, 255, 255)",
+          "bgImg": "none",
+          "shadow": "rgba(15, 23, 20, 0.04) 0px 1px 2px 0px, rgba(15, 23, 20, 0.18) 0px 12px 28px -18px, rgba(255, 255, 255, 0.7) 0px 1px 0px",
+          "border": "1px rgb(226, 232, 228)",
+          "radius": "24px",
+          "w": 372,
+          "h": 188
+        },
+        {
+          "cls": "card",
+          "bg": "rgb(255, 255, 255)",
+          "bgImg": "none",
+          "shadow": "rgba(15, 23, 20, 0.04) 0px 1px 2px 0px, rgba(15, 23, 20, 0.18) 0px 12px 28px -18px, rgba(255, 255, 255, 0.7) 0px 1px 0px",
+          "border": "1px rgb(226, 232, 228)",
+          "radius": "24px",
+          "w": 372,
+          "h": 285
+        }
+      ],
+      "symbols": {
+        "card": {
+          "cls": "card card--tint",
+          "bg": "rgb(234, 244, 238)",
+          "bgImg": "none",
+          "shadow": "rgba(255, 255, 255, 0.65) 0px 1px 0px 0px inset",
+          "border": "1px rgb(207, 231, 219)",
+          "radius": "24px"
+        },
+        "tint": {
+          "cls": "card card--tint",
+          "bg": "rgb(234, 244, 238)",
+          "bgImg": "none",
+          "shadow": "rgba(255, 255, 255, 0.65) 0px 1px 0px 0px inset",
+          "border": "1px rgb(207, 231, 219)",
+          "radius": "24px"
+        },
+        "tileicon": {
+          "cls": "tileicon tileicon--violet",
+          "bg": "rgba(0, 0, 0, 0)",
+          "bgImg": "linear-gradient(160deg, rgb(240, 238, 250) 0%, rgb(220, 215, 242) 100%)",
+          "shadow": "rgba(255, 255, 255, 0.75) 0px 1px 0px 0px inset",
+          "border": "0px rgb(74, 63, 134)",
+          "radius": "14px"
+        },
+        "listItem": {
+          "cls": "list__item",
+          "bg": "rgba(0, 0, 0, 0)",
+          "bgImg": "linear-gradient(90deg, rgb(240, 238, 250) 0%, rgba(255, 255, 255, 0) 62%)",
+          "shadow": "none",
+          "border": "0px rgb(19, 29, 25)",
+          "radius": "0px"
+        },
+        "hero": {
+          "cls": "hero hero--img hero--settings",
+          "bg": "rgba(0, 0, 0, 0)",
+          "bgImg": "linear-gradient(90deg, rgba(8, 41, 31, 0.95) 0%, rgba(8, 41, 31, 0.68) 45%, rgba(8, 41, 31",
+          "shadow": "none",
+          "border": "0px rgb(255, 255, 255)",
+          "radius": "0px 0px 30px 30px"
+        },
+        "sectionSwitch": null,
+        "btnPrimary": {
+          "cls": "btn btn--primary btn--sm",
+          "bg": "rgb(13, 59, 46)",
+          "bgImg": "none",
+          "shadow": "rgba(255, 255, 255, 0.16) 0px 1px 0px 0px inset, rgba(13, 59, 46, 0.7) 0px 12px 26px -16px",
+          "border": "0px rgb(255, 255, 255)",
+          "radius": "12px"
+        },
+        "segmented": null,
+        "chip": {
+          "cls": "chip chip--outline",
+          "bg": "rgba(0, 0, 0, 0)",
+          "bgImg": "none",
+          "shadow": "none",
+          "border": "1px rgb(135, 148, 141)",
+          "radius": "999px"
+        }
+      },
+      "counts": {
+        "card": 7,
+        "cardNoShadow": 0,
+        "cardTint": 1,
+        "cardTintNoShadow": 0,
+        "gradientTiles": 1,
+        "tiles": 1
+      }
+    }
+  },
+  "1024": {
+    "/": {
+      "cards": [
+        {
+          "cls": "card card--primary mod-main",
+          "bg": "rgba(0, 0, 0, 0)",
+          "bgImg": "linear-gradient(150deg, rgb(13, 59, 46) 0%, rgb(8, 41, 31) 100%)",
+          "shadow": "rgba(15, 23, 20, 0.04) 0px 2px 4px 0px, rgba(9, 22, 18, 0.34) 0px 22px 44px -24px, rgba(255, 255, 255, 0.18) 0px 1px 0px",
+          "border": "1px rgba(0, 0, 0, 0)",
+          "radius": "24px",
+          "w": 339,
+          "h": 212
+        },
+        {
+          "cls": "card vocab-card",
+          "bg": "rgb(255, 255, 255)",
+          "bgImg": "none",
+          "shadow": "rgba(15, 23, 20, 0.04) 0px 1px 2px 0px, rgba(15, 23, 20, 0.18) 0px 12px 28px -18px, rgba(255, 255, 255, 0.7) 0px 1px 0px",
+          "border": "1px rgb(226, 232, 228)",
+          "radius": "24px",
+          "w": 275,
+          "h": 191
+        },
+        {
+          "cls": "card card--tint",
+          "bg": "rgb(234, 244, 238)",
+          "bgImg": "none",
+          "shadow": "rgba(255, 255, 255, 0.65) 0px 1px 0px 0px inset",
+          "border": "1px rgb(207, 231, 219)",
+          "radius": "24px",
+          "w": 226,
+          "h": 193
+        },
+        {
+          "cls": "card",
+          "bg": "rgb(255, 255, 255)",
+          "bgImg": "none",
+          "shadow": "rgba(15, 23, 20, 0.04) 0px 1px 2px 0px, rgba(15, 23, 20, 0.18) 0px 12px 28px -18px, rgba(255, 255, 255, 0.7) 0px 1px 0px",
+          "border": "1px rgb(226, 232, 228)",
+          "radius": "24px",
+          "w": 226,
+          "h": 126
+        }
+      ],
+      "symbols": {
+        "card": {
+          "cls": "card card--primary mod-main",
+          "bg": "rgba(0, 0, 0, 0)",
+          "bgImg": "linear-gradient(150deg, rgb(13, 59, 46) 0%, rgb(8, 41, 31) 100%)",
+          "shadow": "rgba(15, 23, 20, 0.04) 0px 2px 4px 0px, rgba(9, 22, 18, 0.34) 0px 22px 44px -24px, rgba(255, 255, 255, 0.18) 0px 1px 0px",
+          "border": "1px rgba(0, 0, 0, 0)",
+          "radius": "24px"
+        },
+        "tint": {
+          "cls": "card card--tint",
+          "bg": "rgb(234, 244, 238)",
+          "bgImg": "none",
+          "shadow": "rgba(255, 255, 255, 0.65) 0px 1px 0px 0px inset",
+          "border": "1px rgb(207, 231, 219)",
+          "radius": "24px"
+        },
+        "tileicon": {
+          "cls": "tileicon tileicon--sky",
+          "bg": "rgba(0, 0, 0, 0)",
+          "bgImg": "linear-gradient(160deg, rgb(234, 242, 251) 0%, rgb(207, 224, 245) 100%)",
+          "shadow": "rgba(255, 255, 255, 0.75) 0px 1px 0px 0px inset",
+          "border": "0px rgb(30, 78, 121)",
+          "radius": "14px"
+        },
+        "listItem": null,
+        "hero": {
+          "cls": "hero hero--img hero--home",
+          "bg": "rgba(0, 0, 0, 0)",
+          "bgImg": "linear-gradient(rgba(8, 41, 31, 0.95) 0%, rgba(8, 41, 31, 0.32) 52%, rgba(8, 41, 31, 0.68)",
+          "shadow": "none",
+          "border": "0px rgb(255, 255, 255)",
+          "radius": "0px 0px 30px 30px"
+        },
+        "sectionSwitch": null,
+        "btnPrimary": {
+          "cls": "btn btn--primary btn--sm grow",
+          "bg": "rgb(13, 59, 46)",
+          "bgImg": "none",
+          "shadow": "rgba(255, 255, 255, 0.16) 0px 1px 0px 0px inset, rgba(13, 59, 46, 0.7) 0px 12px 26px -16px",
+          "border": "0px rgb(255, 255, 255)",
+          "radius": "12px"
+        },
+        "segmented": null,
+        "chip": null
+      },
+      "counts": {
+        "card": 4,
+        "cardNoShadow": 0,
+        "cardTint": 1,
+        "cardTintNoShadow": 0,
+        "gradientTiles": 1,
+        "tiles": 1
+      }
+    },
+    "/words": {
+      "cards": [
+        {
+          "cls": "card card--float",
+          "bg": "rgb(255, 255, 255)",
+          "bgImg": "none",
+          "shadow": "rgba(15, 23, 20, 0.04) 0px 2px 4px 0px, rgba(9, 22, 18, 0.34) 0px 22px 44px -24px, rgba(255, 255, 255, 0.7) 0px 1px 0px ",
+          "border": "1px rgb(226, 232, 228)",
+          "radius": "24px",
+          "w": 339,
+          "h": 455
+        },
+        {
+          "cls": "card card--tint stack stack--sm",
+          "bg": "rgb(234, 244, 238)",
+          "bgImg": "none",
+          "shadow": "rgba(255, 255, 255, 0.65) 0px 1px 0px 0px inset",
+          "border": "1px rgb(207, 231, 219)",
+          "radius": "24px",
+          "w": 339,
+          "h": 110
+        },
+        {
+          "cls": "card card--row card--current",
+          "bg": "rgb(255, 255, 255)",
+          "bgImg": "none",
+          "shadow": "rgba(15, 23, 20, 0.04) 0px 1px 2px 0px, rgba(15, 23, 20, 0.18) 0px 12px 28px -18px, rgb(13, 59, 46) 0px 0px 0px 1px inse",
+          "border": "1px rgb(13, 59, 46)",
+          "radius": "24px",
+          "w": 275,
+          "h": 145
+        },
+        {
+          "cls": "card card--tile card--sky",
+          "bg": "rgb(234, 242, 251)",
+          "bgImg": "none",
+          "shadow": "rgba(255, 255, 255, 0.65) 0px 1px 0px 0px inset",
+          "border": "1px rgb(207, 224, 245)",
+          "radius": "24px",
+          "w": 132,
+          "h": 155
+        },
+        {
+          "cls": "card card--tile card--violet",
+          "bg": "rgb(240, 238, 250)",
+          "bgImg": "none",
+          "shadow": "rgba(255, 255, 255, 0.65) 0px 1px 0px 0px inset",
+          "border": "1px rgb(220, 215, 242)",
+          "radius": "24px",
+          "w": 132,
+          "h": 155
+        },
+        {
+          "cls": "card list list--compact",
+          "bg": "rgb(255, 255, 255)",
+          "bgImg": "none",
+          "shadow": "rgba(15, 23, 20, 0.04) 0px 1px 2px 0px, rgba(15, 23, 20, 0.18) 0px 12px 28px -18px, rgba(255, 255, 255, 0.7) 0px 1px 0px",
+          "border": "1px rgb(226, 232, 228)",
+          "radius": "24px",
+          "w": 275,
+          "h": 142
+        },
+        {
+          "cls": "card list list--compact",
+          "bg": "rgb(255, 255, 255)",
+          "bgImg": "none",
+          "shadow": "rgba(15, 23, 20, 0.04) 0px 1px 2px 0px, rgba(15, 23, 20, 0.18) 0px 12px 28px -18px, rgba(255, 255, 255, 0.7) 0px 1px 0px",
+          "border": "1px rgb(226, 232, 228)",
+          "radius": "24px",
+          "w": 275,
+          "h": 93
+        },
+        {
+          "cls": "card card--tint",
+          "bg": "rgb(234, 244, 238)",
+          "bgImg": "none",
+          "shadow": "rgba(255, 255, 255, 0.65) 0px 1px 0px 0px inset",
+          "border": "1px rgb(207, 231, 219)",
+          "radius": "24px",
+          "w": 226,
+          "h": 168
+        },
+        {
+          "cls": "card",
+          "bg": "rgb(255, 255, 255)",
+          "bgImg": "none",
+          "shadow": "rgba(15, 23, 20, 0.04) 0px 1px 2px 0px, rgba(15, 23, 20, 0.18) 0px 12px 28px -18px, rgba(255, 255, 255, 0.7) 0px 1px 0px",
+          "border": "1px rgb(226, 232, 228)",
+          "radius": "24px",
+          "w": 226,
+          "h": 190
+        }
+      ],
+      "symbols": {
+        "card": {
+          "cls": "card card--float",
+          "bg": "rgb(255, 255, 255)",
+          "bgImg": "none",
+          "shadow": "rgba(15, 23, 20, 0.04) 0px 2px 4px 0px, rgba(9, 22, 18, 0.34) 0px 22px 44px -24px, rgba(255, 255, 255, 0.7) 0px 1px 0px ",
+          "border": "1px rgb(226, 232, 228)",
+          "radius": "24px"
+        },
+        "tint": {
+          "cls": "card card--tint stack stack--sm",
+          "bg": "rgb(234, 244, 238)",
+          "bgImg": "none",
+          "shadow": "rgba(255, 255, 255, 0.65) 0px 1px 0px 0px inset",
+          "border": "1px rgb(207, 231, 219)",
+          "radius": "24px"
+        },
+        "tileicon": {
+          "cls": "tileicon tileicon--mint",
+          "bg": "rgba(0, 0, 0, 0)",
+          "bgImg": "linear-gradient(160deg, rgb(234, 244, 238) 0%, rgb(207, 231, 219) 100%)",
+          "shadow": "rgba(255, 255, 255, 0.75) 0px 1px 0px 0px inset",
+          "border": "0px rgb(13, 59, 46)",
+          "radius": "14px"
+        },
+        "listItem": {
+          "cls": "list__item",
+          "bg": "rgba(0, 0, 0, 0)",
+          "bgImg": "linear-gradient(90deg, rgb(234, 244, 238) 0%, rgba(255, 255, 255, 0) 62%)",
+          "shadow": "none",
+          "border": "0px rgb(19, 29, 25)",
+          "radius": "0px"
+        },
+        "hero": {
+          "cls": "hero hero--img hero--words",
+          "bg": "rgba(0, 0, 0, 0)",
+          "bgImg": "linear-gradient(90deg, rgba(8, 41, 31, 0.95) 0%, rgba(8, 41, 31, 0.68) 45%, rgba(8, 41, 31",
+          "shadow": "none",
+          "border": "0px rgb(255, 255, 255)",
+          "radius": "0px 0px 30px 30px"
+        },
+        "sectionSwitch": null,
+        "btnPrimary": {
+          "cls": "btn btn--primary btn--block",
+          "bg": "rgb(13, 59, 46)",
+          "bgImg": "none",
+          "shadow": "rgba(255, 255, 255, 0.16) 0px 1px 0px 0px inset, rgba(13, 59, 46, 0.7) 0px 12px 26px -16px",
+          "border": "0px rgb(255, 255, 255)",
+          "radius": "14px"
+        },
+        "segmented": null,
+        "chip": {
+          "cls": "chip chip--mint",
+          "bg": "rgb(207, 231, 219)",
+          "bgImg": "none",
+          "shadow": "none",
+          "border": "0px rgb(8, 41, 31)",
+          "radius": "999px"
+        }
+      },
+      "counts": {
+        "card": 10,
+        "cardNoShadow": 0,
+        "cardTint": 4,
+        "cardTintNoShadow": 0,
+        "gradientTiles": 4,
+        "tiles": 4
+      }
+    },
+    "/packs": {
+      "cards": [
+        {
+          "cls": "card pack-card",
+          "bg": "rgb(255, 255, 255)",
+          "bgImg": "none",
+          "shadow": "rgba(15, 23, 20, 0.04) 0px 1px 2px 0px, rgba(15, 23, 20, 0.18) 0px 12px 28px -18px, rgba(255, 255, 255, 0.7) 0px 1px 0px",
+          "border": "1px rgb(226, 232, 228)",
+          "radius": "24px",
+          "w": 596,
+          "h": 64
+        },
+        {
+          "cls": "card pack-card",
+          "bg": "rgb(255, 255, 255)",
+          "bgImg": "none",
+          "shadow": "rgba(15, 23, 20, 0.04) 0px 1px 2px 0px, rgba(15, 23, 20, 0.18) 0px 12px 28px -18px, rgba(255, 255, 255, 0.7) 0px 1px 0px",
+          "border": "1px rgb(226, 232, 228)",
+          "radius": "24px",
+          "w": 596,
+          "h": 64
+        },
+        {
+          "cls": "card pack-card",
+          "bg": "rgb(255, 255, 255)",
+          "bgImg": "none",
+          "shadow": "rgba(15, 23, 20, 0.04) 0px 1px 2px 0px, rgba(15, 23, 20, 0.18) 0px 12px 28px -18px, rgba(255, 255, 255, 0.7) 0px 1px 0px",
+          "border": "1px rgb(226, 232, 228)",
+          "radius": "24px",
+          "w": 596,
+          "h": 64
+        },
+        {
+          "cls": "card pack-card",
+          "bg": "rgb(255, 255, 255)",
+          "bgImg": "none",
+          "shadow": "rgba(15, 23, 20, 0.04) 0px 1px 2px 0px, rgba(15, 23, 20, 0.18) 0px 12px 28px -18px, rgba(255, 255, 255, 0.7) 0px 1px 0px",
+          "border": "1px rgb(226, 232, 228)",
+          "radius": "24px",
+          "w": 596,
+          "h": 64
+        },
+        {
+          "cls": "card pack-card",
+          "bg": "rgb(255, 255, 255)",
+          "bgImg": "none",
+          "shadow": "rgba(15, 23, 20, 0.04) 0px 1px 2px 0px, rgba(15, 23, 20, 0.18) 0px 12px 28px -18px, rgba(255, 255, 255, 0.7) 0px 1px 0px",
+          "border": "1px rgb(226, 232, 228)",
+          "radius": "24px",
+          "w": 596,
+          "h": 64
+        },
+        {
+          "cls": "card pack-card",
+          "bg": "rgb(255, 255, 255)",
+          "bgImg": "none",
+          "shadow": "rgba(15, 23, 20, 0.04) 0px 1px 2px 0px, rgba(15, 23, 20, 0.18) 0px 12px 28px -18px, rgba(255, 255, 255, 0.7) 0px 1px 0px",
+          "border": "1px rgb(226, 232, 228)",
+          "radius": "24px",
+          "w": 596,
+          "h": 64
+        },
+        {
+          "cls": "card pack-card",
+          "bg": "rgb(255, 255, 255)",
+          "bgImg": "none",
+          "shadow": "rgba(15, 23, 20, 0.04) 0px 1px 2px 0px, rgba(15, 23, 20, 0.18) 0px 12px 28px -18px, rgba(255, 255, 255, 0.7) 0px 1px 0px",
+          "border": "1px rgb(226, 232, 228)",
+          "radius": "24px",
+          "w": 596,
+          "h": 64
+        },
+        {
+          "cls": "card pack-card",
+          "bg": "rgb(255, 255, 255)",
+          "bgImg": "none",
+          "shadow": "rgba(15, 23, 20, 0.04) 0px 1px 2px 0px, rgba(15, 23, 20, 0.18) 0px 12px 28px -18px, rgba(255, 255, 255, 0.7) 0px 1px 0px",
+          "border": "1px rgb(226, 232, 228)",
+          "radius": "24px",
+          "w": 596,
+          "h": 64
+        },
+        {
+          "cls": "card pack-card",
+          "bg": "rgb(255, 255, 255)",
+          "bgImg": "none",
+          "shadow": "rgba(15, 23, 20, 0.04) 0px 1px 2px 0px, rgba(15, 23, 20, 0.18) 0px 12px 28px -18px, rgba(255, 255, 255, 0.7) 0px 1px 0px",
+          "border": "1px rgb(226, 232, 228)",
+          "radius": "24px",
+          "w": 596,
+          "h": 64
+        },
+        {
+          "cls": "card pack-card",
+          "bg": "rgb(255, 255, 255)",
+          "bgImg": "none",
+          "shadow": "rgba(15, 23, 20, 0.04) 0px 1px 2px 0px, rgba(15, 23, 20, 0.18) 0px 12px 28px -18px, rgba(255, 255, 255, 0.7) 0px 1px 0px",
+          "border": "1px rgb(226, 232, 228)",
+          "radius": "24px",
+          "w": 596,
+          "h": 64
+        },
+        {
+          "cls": "card pack-card",
+          "bg": "rgb(255, 255, 255)",
+          "bgImg": "none",
+          "shadow": "rgba(15, 23, 20, 0.04) 0px 1px 2px 0px, rgba(15, 23, 20, 0.18) 0px 12px 28px -18px, rgba(255, 255, 255, 0.7) 0px 1px 0px",
+          "border": "1px rgb(226, 232, 228)",
+          "radius": "24px",
+          "w": 596,
+          "h": 64
+        },
+        {
+          "cls": "card pack-card",
+          "bg": "rgb(255, 255, 255)",
+          "bgImg": "none",
+          "shadow": "rgba(15, 23, 20, 0.04) 0px 1px 2px 0px, rgba(15, 23, 20, 0.18) 0px 12px 28px -18px, rgba(255, 255, 255, 0.7) 0px 1px 0px",
+          "border": "1px rgb(226, 232, 228)",
+          "radius": "24px",
+          "w": 596,
+          "h": 64
+        },
+        {
+          "cls": "card pack-card",
+          "bg": "rgb(255, 255, 255)",
+          "bgImg": "none",
+          "shadow": "rgba(15, 23, 20, 0.04) 0px 1px 2px 0px, rgba(15, 23, 20, 0.18) 0px 12px 28px -18px, rgba(255, 255, 255, 0.7) 0px 1px 0px",
+          "border": "1px rgb(226, 232, 228)",
+          "radius": "24px",
+          "w": 596,
+          "h": 64
+        },
+        {
+          "cls": "card pack-card",
+          "bg": "rgb(255, 255, 255)",
+          "bgImg": "none",
+          "shadow": "rgba(15, 23, 20, 0.04) 0px 1px 2px 0px, rgba(15, 23, 20, 0.18) 0px 12px 28px -18px, rgba(255, 255, 255, 0.7) 0px 1px 0px",
+          "border": "1px rgb(226, 232, 228)",
+          "radius": "24px",
+          "w": 596,
+          "h": 64
+        },
+        {
+          "cls": "card pack-card",
+          "bg": "rgb(255, 255, 255)",
+          "bgImg": "none",
+          "shadow": "rgba(15, 23, 20, 0.04) 0px 1px 2px 0px, rgba(15, 23, 20, 0.18) 0px 12px 28px -18px, rgba(255, 255, 255, 0.7) 0px 1px 0px",
+          "border": "1px rgb(226, 232, 228)",
+          "radius": "24px",
+          "w": 596,
+          "h": 64
+        },
+        {
+          "cls": "card pack-card",
+          "bg": "rgb(255, 255, 255)",
+          "bgImg": "none",
+          "shadow": "rgba(15, 23, 20, 0.04) 0px 1px 2px 0px, rgba(15, 23, 20, 0.18) 0px 12px 28px -18px, rgba(255, 255, 255, 0.7) 0px 1px 0px",
+          "border": "1px rgb(226, 232, 228)",
+          "radius": "24px",
+          "w": 596,
+          "h": 64
+        },
+        {
+          "cls": "card pack-card",
+          "bg": "rgb(255, 255, 255)",
+          "bgImg": "none",
+          "shadow": "rgba(15, 23, 20, 0.04) 0px 1px 2px 0px, rgba(15, 23, 20, 0.18) 0px 12px 28px -18px, rgba(255, 255, 255, 0.7) 0px 1px 0px",
+          "border": "1px rgb(226, 232, 228)",
+          "radius": "24px",
+          "w": 596,
+          "h": 64
+        },
+        {
+          "cls": "card pack-card",
+          "bg": "rgb(255, 255, 255)",
+          "bgImg": "none",
+          "shadow": "rgba(15, 23, 20, 0.04) 0px 1px 2px 0px, rgba(15, 23, 20, 0.18) 0px 12px 28px -18px, rgba(255, 255, 255, 0.7) 0px 1px 0px",
+          "border": "1px rgb(226, 232, 228)",
+          "radius": "24px",
+          "w": 596,
+          "h": 64
+        },
+        {
+          "cls": "card pack-card",
+          "bg": "rgb(255, 255, 255)",
+          "bgImg": "none",
+          "shadow": "rgba(15, 23, 20, 0.04) 0px 1px 2px 0px, rgba(15, 23, 20, 0.18) 0px 12px 28px -18px, rgba(255, 255, 255, 0.7) 0px 1px 0px",
+          "border": "1px rgb(226, 232, 228)",
+          "radius": "24px",
+          "w": 596,
+          "h": 64
+        },
+        {
+          "cls": "card pack-card",
+          "bg": "rgb(255, 255, 255)",
+          "bgImg": "none",
+          "shadow": "rgba(15, 23, 20, 0.04) 0px 1px 2px 0px, rgba(15, 23, 20, 0.18) 0px 12px 28px -18px, rgba(255, 255, 255, 0.7) 0px 1px 0px",
+          "border": "1px rgb(226, 232, 228)",
+          "radius": "24px",
+          "w": 596,
+          "h": 64
+        },
+        {
+          "cls": "card card--current",
+          "bg": "rgb(255, 255, 255)",
+          "bgImg": "none",
+          "shadow": "rgba(15, 23, 20, 0.04) 0px 1px 2px 0px, rgba(15, 23, 20, 0.18) 0px 12px 28px -18px, rgb(13, 59, 46) 0px 0px 0px 1px inse",
+          "border": "1px rgb(13, 59, 46)",
+          "radius": "24px",
+          "w": 260,
+          "h": 240
+        }
+      ],
+      "symbols": {
+        "card": {
+          "cls": "card pack-card",
+          "bg": "rgb(255, 255, 255)",
+          "bgImg": "none",
+          "shadow": "rgba(15, 23, 20, 0.04) 0px 1px 2px 0px, rgba(15, 23, 20, 0.18) 0px 12px 28px -18px, rgba(255, 255, 255, 0.7) 0px 1px 0px",
+          "border": "1px rgb(226, 232, 228)",
+          "radius": "24px"
+        },
+        "tint": null,
+        "tileicon": {
+          "cls": "tileicon tileicon--sky",
+          "bg": "rgba(0, 0, 0, 0)",
+          "bgImg": "linear-gradient(160deg, rgb(234, 242, 251) 0%, rgb(207, 224, 245) 100%)",
+          "shadow": "rgba(255, 255, 255, 0.75) 0px 1px 0px 0px inset",
+          "border": "0px rgb(30, 78, 121)",
+          "radius": "14px"
+        },
+        "listItem": null,
+        "hero": {
+          "cls": "hero hero--img hero--store",
+          "bg": "rgba(0, 0, 0, 0)",
+          "bgImg": "linear-gradient(90deg, rgba(8, 41, 31, 0.95) 0%, rgba(8, 41, 31, 0.68) 45%, rgba(8, 41, 31",
+          "shadow": "none",
+          "border": "0px rgb(255, 255, 255)",
+          "radius": "0px 0px 30px 30px"
+        },
+        "sectionSwitch": {
+          "cls": "section-switch__item is-on",
+          "bg": "rgb(207, 231, 219)",
+          "bgImg": "none",
+          "shadow": "none",
+          "border": "1px rgb(13, 59, 46)",
+          "radius": "16px"
+        },
+        "btnPrimary": {
+          "cls": "btn btn--primary btn--sm grow",
+          "bg": "rgb(13, 59, 46)",
+          "bgImg": "none",
+          "shadow": "rgba(255, 255, 255, 0.16) 0px 1px 0px 0px inset, rgba(13, 59, 46, 0.7) 0px 12px 26px -16px",
+          "border": "0px rgb(255, 255, 255)",
+          "radius": "12px"
+        },
+        "segmented": {
+          "cls": "segmented segmented--full",
+          "bg": "rgb(242, 245, 243)",
+          "bgImg": "none",
+          "shadow": "none",
+          "border": "0px rgb(19, 29, 25)",
+          "radius": "999px"
+        },
+        "chip": {
+          "cls": "chip chip--outline is-on",
+          "bg": "rgb(13, 59, 46)",
+          "bgImg": "none",
+          "shadow": "none",
+          "border": "1px rgb(13, 59, 46)",
+          "radius": "999px"
+        }
+      },
+      "counts": {
+        "card": 21,
+        "cardNoShadow": 0,
+        "cardTint": 0,
+        "cardTintNoShadow": 0,
+        "gradientTiles": 6,
+        "tiles": 6
+      }
+    },
+    "/stats": {
+      "cards": [
+        {
+          "cls": "card card--float stats-control is-in",
+          "bg": "rgb(255, 255, 255)",
+          "bgImg": "none",
+          "shadow": "rgba(15, 23, 20, 0.04) 0px 2px 4px 0px, rgba(9, 22, 18, 0.34) 0px 22px 44px -24px, rgba(255, 255, 255, 0.7) 0px 1px 0px ",
+          "border": "1px rgb(226, 232, 228)",
+          "radius": "24px",
+          "w": 220,
+          "h": 140
+        },
+        {
+          "cls": "card card--stat card--sky",
+          "bg": "rgb(234, 242, 251)",
+          "bgImg": "none",
+          "shadow": "rgba(255, 255, 255, 0.65) 0px 1px 0px 0px inset",
+          "border": "1px rgb(207, 224, 245)",
+          "radius": "24px",
+          "w": 175,
+          "h": 171
+        },
+        {
+          "cls": "card card--stat card--violet",
+          "bg": "rgb(240, 238, 250)",
+          "bgImg": "none",
+          "shadow": "rgba(255, 255, 255, 0.65) 0px 1px 0px 0px inset",
+          "border": "1px rgb(220, 215, 242)",
+          "radius": "24px",
+          "w": 175,
+          "h": 171
+        },
+        {
+          "cls": "card card--stat card--amber",
+          "bg": "rgb(253, 243, 227)",
+          "bgImg": "none",
+          "shadow": "rgba(255, 255, 255, 0.65) 0px 1px 0px 0px inset",
+          "border": "1px rgb(247, 226, 188)",
+          "radius": "24px",
+          "w": 175,
+          "h": 171
+        },
+        {
+          "cls": "card card--stat card--tint",
+          "bg": "rgb(234, 244, 238)",
+          "bgImg": "none",
+          "shadow": "rgba(255, 255, 255, 0.65) 0px 1px 0px 0px inset",
+          "border": "1px rgb(207, 231, 219)",
+          "radius": "24px",
+          "w": 175,
+          "h": 171
+        },
+        {
+          "cls": "card",
+          "bg": "rgb(255, 255, 255)",
+          "bgImg": "none",
+          "shadow": "rgba(15, 23, 20, 0.04) 0px 1px 2px 0px, rgba(15, 23, 20, 0.18) 0px 12px 28px -18px, rgba(255, 255, 255, 0.7) 0px 1px 0px",
+          "border": "1px rgb(226, 232, 228)",
+          "radius": "24px",
+          "w": 360,
+          "h": 335
+        },
+        {
+          "cls": "card stats-heat",
+          "bg": "rgb(255, 255, 255)",
+          "bgImg": "none",
+          "shadow": "rgba(15, 23, 20, 0.04) 0px 1px 2px 0px, rgba(15, 23, 20, 0.18) 0px 12px 28px -18px, rgba(255, 255, 255, 0.7) 0px 1px 0px",
+          "border": "1px rgb(226, 232, 228)",
+          "radius": "24px",
+          "w": 360,
+          "h": 331
+        },
+        {
+          "cls": "card card--tint stats-mastery",
+          "bg": "rgb(234, 244, 238)",
+          "bgImg": "none",
+          "shadow": "rgba(255, 255, 255, 0.65) 0px 1px 0px 0px inset",
+          "border": "1px rgb(207, 231, 219)",
+          "radius": "24px",
+          "w": 260,
+          "h": 302
+        },
+        {
+          "cls": "card stats-attention card--sky",
+          "bg": "rgb(234, 242, 251)",
+          "bgImg": "none",
+          "shadow": "rgba(255, 255, 255, 0.65) 0px 1px 0px 0px inset",
+          "border": "1px rgb(207, 224, 245)",
+          "radius": "24px",
+          "w": 260,
+          "h": 132
+        },
+        {
+          "cls": "card stats-attention card--amber",
+          "bg": "rgb(253, 243, 227)",
+          "bgImg": "none",
+          "shadow": "rgba(255, 255, 255, 0.65) 0px 1px 0px 0px inset",
+          "border": "1px rgb(247, 226, 188)",
+          "radius": "24px",
+          "w": 260,
+          "h": 132
+        },
+        {
+          "cls": "card stats-attention card--violet",
+          "bg": "rgb(240, 238, 250)",
+          "bgImg": "none",
+          "shadow": "rgba(255, 255, 255, 0.65) 0px 1px 0px 0px inset",
+          "border": "1px rgb(220, 215, 242)",
+          "radius": "24px",
+          "w": 260,
+          "h": 132
+        },
+        {
+          "cls": "card stats-attention card--coral",
+          "bg": "rgb(253, 236, 233)",
+          "bgImg": "none",
+          "shadow": "rgba(255, 255, 255, 0.65) 0px 1px 0px 0px inset",
+          "border": "1px rgb(245, 207, 200)",
+          "radius": "24px",
+          "w": 260,
+          "h": 132
+        },
+        {
+          "cls": "card card--row",
+          "bg": "rgb(255, 255, 255)",
+          "bgImg": "none",
+          "shadow": "rgba(15, 23, 20, 0.04) 0px 1px 2px 0px, rgba(15, 23, 20, 0.18) 0px 12px 28px -18px, rgba(255, 255, 255, 0.7) 0px 1px 0px",
+          "border": "1px rgb(226, 232, 228)",
+          "radius": "24px",
+          "w": 260,
+          "h": 75
+        },
+        {
+          "cls": "card card--cal stats-cal",
+          "bg": "rgb(255, 255, 255)",
+          "bgImg": "none",
+          "shadow": "rgba(15, 23, 20, 0.04) 0px 1px 2px 0px, rgba(15, 23, 20, 0.18) 0px 12px 28px -18px, rgba(255, 255, 255, 0.7) 0px 1px 0px",
+          "border": "1px rgb(226, 232, 228)",
+          "radius": "24px",
+          "w": 260,
+          "h": 628
+        },
+        {
+          "cls": "card card--row pet-card",
+          "bg": "rgba(0, 0, 0, 0)",
+          "bgImg": "linear-gradient(135deg, rgb(207, 231, 219) 0%, rgb(234, 244, 238) 55%, rgb(255, 255, 255) ",
+          "shadow": "rgba(255, 255, 255, 0.65) 0px 1px 0px 0px inset",
+          "border": "1px rgb(207, 231, 219)",
+          "radius": "24px",
+          "w": 260,
+          "h": 147
+        }
+      ],
+      "symbols": {
+        "card": {
+          "cls": "card card--float stats-control is-in",
+          "bg": "rgb(255, 255, 255)",
+          "bgImg": "none",
+          "shadow": "rgba(15, 23, 20, 0.04) 0px 2px 4px 0px, rgba(9, 22, 18, 0.34) 0px 22px 44px -24px, rgba(255, 255, 255, 0.7) 0px 1px 0px ",
+          "border": "1px rgb(226, 232, 228)",
+          "radius": "24px"
+        },
+        "tint": {
+          "cls": "card card--stat card--sky",
+          "bg": "rgb(234, 242, 251)",
+          "bgImg": "none",
+          "shadow": "rgba(255, 255, 255, 0.65) 0px 1px 0px 0px inset",
+          "border": "1px rgb(207, 224, 245)",
+          "radius": "24px"
+        },
+        "tileicon": {
+          "cls": "tileicon tileicon--sky",
+          "bg": "rgba(0, 0, 0, 0)",
+          "bgImg": "linear-gradient(160deg, rgb(234, 242, 251) 0%, rgb(207, 224, 245) 100%)",
+          "shadow": "rgba(255, 255, 255, 0.75) 0px 1px 0px 0px inset",
+          "border": "0px rgb(30, 78, 121)",
+          "radius": "14px"
+        },
+        "listItem": null,
+        "hero": {
+          "cls": "hero hero--img hero--stats",
+          "bg": "rgba(0, 0, 0, 0)",
+          "bgImg": "linear-gradient(90deg, rgba(8, 41, 31, 0.95) 0%, rgba(8, 41, 31, 0.68) 45%, rgba(8, 41, 31",
+          "shadow": "none",
+          "border": "0px rgb(255, 255, 255)",
+          "radius": "0px 0px 30px 30px"
+        },
+        "sectionSwitch": null,
+        "btnPrimary": {
+          "cls": "btn btn--primary btn--sm grow",
+          "bg": "rgb(13, 59, 46)",
+          "bgImg": "none",
+          "shadow": "rgba(255, 255, 255, 0.16) 0px 1px 0px 0px inset, rgba(13, 59, 46, 0.7) 0px 12px 26px -16px",
+          "border": "0px rgb(255, 255, 255)",
+          "radius": "12px"
+        },
+        "segmented": {
+          "cls": "segmented segmented--full stats-range",
+          "bg": "rgb(242, 245, 243)",
+          "bgImg": "none",
+          "shadow": "none",
+          "border": "0px rgb(19, 29, 25)",
+          "radius": "999px"
+        },
+        "chip": {
+          "cls": "chip chip--outline",
+          "bg": "rgba(0, 0, 0, 0)",
+          "bgImg": "none",
+          "shadow": "none",
+          "border": "1px rgb(135, 148, 141)",
+          "radius": "999px"
+        }
+      },
+      "counts": {
+        "card": 15,
+        "cardNoShadow": 0,
+        "cardTint": 9,
+        "cardTintNoShadow": 0,
+        "gradientTiles": 1,
+        "tiles": 1
+      }
+    },
+    "/me": {
+      "cards": [
+        {
+          "cls": "card card--tint",
+          "bg": "rgb(234, 244, 238)",
+          "bgImg": "none",
+          "shadow": "rgba(255, 255, 255, 0.65) 0px 1px 0px 0px inset",
+          "border": "1px rgb(207, 231, 219)",
+          "radius": "24px",
+          "w": 458,
+          "h": 371
+        },
+        {
+          "cls": "card",
+          "bg": "rgb(255, 255, 255)",
+          "bgImg": "none",
+          "shadow": "rgba(15, 23, 20, 0.04) 0px 1px 2px 0px, rgba(15, 23, 20, 0.18) 0px 12px 28px -18px, rgba(255, 255, 255, 0.7) 0px 1px 0px",
+          "border": "1px rgb(226, 232, 228)",
+          "radius": "24px",
+          "w": 458,
+          "h": 161
+        },
+        {
+          "cls": "card",
+          "bg": "rgb(255, 255, 255)",
+          "bgImg": "none",
+          "shadow": "rgba(15, 23, 20, 0.04) 0px 1px 2px 0px, rgba(15, 23, 20, 0.18) 0px 12px 28px -18px, rgba(255, 255, 255, 0.7) 0px 1px 0px",
+          "border": "1px rgb(226, 232, 228)",
+          "radius": "24px",
+          "w": 458,
+          "h": 246
+        },
+        {
+          "cls": "card",
+          "bg": "rgb(255, 255, 255)",
+          "bgImg": "none",
+          "shadow": "rgba(15, 23, 20, 0.04) 0px 1px 2px 0px, rgba(15, 23, 20, 0.18) 0px 12px 28px -18px, rgba(255, 255, 255, 0.7) 0px 1px 0px",
+          "border": "1px rgb(226, 232, 228)",
+          "radius": "24px",
+          "w": 458,
+          "h": 441
+        },
+        {
+          "cls": "card list",
+          "bg": "rgb(255, 255, 255)",
+          "bgImg": "none",
+          "shadow": "rgba(15, 23, 20, 0.04) 0px 1px 2px 0px, rgba(15, 23, 20, 0.18) 0px 12px 28px -18px, rgba(255, 255, 255, 0.7) 0px 1px 0px",
+          "border": "1px rgb(226, 232, 228)",
+          "radius": "24px",
+          "w": 398,
+          "h": 185
+        },
+        {
+          "cls": "card",
+          "bg": "rgb(255, 255, 255)",
+          "bgImg": "none",
+          "shadow": "rgba(15, 23, 20, 0.04) 0px 1px 2px 0px, rgba(15, 23, 20, 0.18) 0px 12px 28px -18px, rgba(255, 255, 255, 0.7) 0px 1px 0px",
+          "border": "1px rgb(226, 232, 228)",
+          "radius": "24px",
+          "w": 398,
+          "h": 189
+        },
+        {
+          "cls": "card",
+          "bg": "rgb(255, 255, 255)",
+          "bgImg": "none",
+          "shadow": "rgba(15, 23, 20, 0.04) 0px 1px 2px 0px, rgba(15, 23, 20, 0.18) 0px 12px 28px -18px, rgba(255, 255, 255, 0.7) 0px 1px 0px",
+          "border": "1px rgb(226, 232, 228)",
+          "radius": "24px",
+          "w": 398,
+          "h": 266
+        }
+      ],
+      "symbols": {
+        "card": {
+          "cls": "card card--tint",
+          "bg": "rgb(234, 244, 238)",
+          "bgImg": "none",
+          "shadow": "rgba(255, 255, 255, 0.65) 0px 1px 0px 0px inset",
+          "border": "1px rgb(207, 231, 219)",
+          "radius": "24px"
+        },
+        "tint": {
+          "cls": "card card--tint",
+          "bg": "rgb(234, 244, 238)",
+          "bgImg": "none",
+          "shadow": "rgba(255, 255, 255, 0.65) 0px 1px 0px 0px inset",
+          "border": "1px rgb(207, 231, 219)",
+          "radius": "24px"
+        },
+        "tileicon": {
+          "cls": "tileicon tileicon--violet",
+          "bg": "rgba(0, 0, 0, 0)",
+          "bgImg": "linear-gradient(160deg, rgb(240, 238, 250) 0%, rgb(220, 215, 242) 100%)",
+          "shadow": "rgba(255, 255, 255, 0.75) 0px 1px 0px 0px inset",
+          "border": "0px rgb(74, 63, 134)",
+          "radius": "14px"
+        },
+        "listItem": {
+          "cls": "list__item",
+          "bg": "rgba(0, 0, 0, 0)",
+          "bgImg": "linear-gradient(90deg, rgb(240, 238, 250) 0%, rgba(255, 255, 255, 0) 62%)",
+          "shadow": "none",
+          "border": "0px rgb(19, 29, 25)",
+          "radius": "0px"
+        },
+        "hero": {
+          "cls": "hero hero--img hero--settings",
+          "bg": "rgba(0, 0, 0, 0)",
+          "bgImg": "linear-gradient(90deg, rgba(8, 41, 31, 0.95) 0%, rgba(8, 41, 31, 0.68) 45%, rgba(8, 41, 31",
+          "shadow": "none",
+          "border": "0px rgb(255, 255, 255)",
+          "radius": "0px 0px 30px 30px"
+        },
+        "sectionSwitch": null,
+        "btnPrimary": {
+          "cls": "btn btn--primary btn--sm",
+          "bg": "rgb(13, 59, 46)",
+          "bgImg": "none",
+          "shadow": "rgba(255, 255, 255, 0.16) 0px 1px 0px 0px inset, rgba(13, 59, 46, 0.7) 0px 12px 26px -16px",
+          "border": "0px rgb(255, 255, 255)",
+          "radius": "12px"
+        },
+        "segmented": null,
+        "chip": {
+          "cls": "chip chip--outline",
+          "bg": "rgba(0, 0, 0, 0)",
+          "bgImg": "none",
+          "shadow": "none",
+          "border": "1px rgb(135, 148, 141)",
+          "radius": "999px"
+        }
+      },
+      "counts": {
+        "card": 7,
+        "cardNoShadow": 0,
+        "cardTint": 1,
+        "cardTintNoShadow": 0,
+        "gradientTiles": 1,
+        "tiles": 1
+      }
+    }
+  }
+}

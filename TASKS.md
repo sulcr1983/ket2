@@ -36,7 +36,7 @@
 
 ---
 
-## 2. 待办与阻塞（阻塞 2 项；含本轮新增已完成 T-182 / T-183）
+## 2. 待办与阻塞（阻塞 2 项；含本轮新增已完成 T-182 / T-183 / T-184）
 
 - [x] **T-182 Worker 数据持久性 / 保存鲁棒性测试** — DONE 2026-12-17（用户直接要求；不改生产逻辑）
   - 依据：spec 08 §4.8/§5/§6；D-207；本轮仅补测试与测试替身，不涉及契约/范围变更（无需新 D-xxx）。
@@ -57,6 +57,17 @@
   - 证据：本轮终端实测（2026-12-17 17:03–17:05）；用户经选择确认采用「商店内四分区」而非独立商店页。
   - 发布（2026-12-17，用户授权「部署和服务器端冒烟测试」）：版本 `0.1.32`（`package.json` + `changelog.ts` 顶部条目）；`NODE_OPTIONS= npm run build` 入口 `assets/index-BFxH4PQ6.js` / 样式 `assets/index-jtcVOPhL.css`，precache 17 项；Cloudflare Pages 部署 deployment `1e735a2d-834d-4242-9c10-65d5023dee83`（https://1e735a2d.ket2.pages.dev，生产 https://ket2.pages.dev，source `136cfa2`）；`npm run check:prod` **12/12**（线上 v0.1.32、入口一致）；生产浏览器冒烟 **28/28**（0 console error、三档无溢出）；生产商店四分区真实浏览器核验 **11/11**（四入口 + 逐个切换 + 375 无溢出 + 0 console error，截图 `prod-store-1024.png` / `prod-store-exam-1024.png` / `prod-store-375.png`）；回滚目标 0.1.31 `e4313f44-08fa-46f6-8ec7-9e3ff4c0bc8e`；快照 `tests/results/release-0.1.32-20261217-1715/`。
   - 服务器端冒烟（同批）：Worker 生产源码本轮未改、未重部署；对 `https://ket2-cloud.tizifree.ccwu.cc` 复跑完整生命周期 **19/19**（健康检查 / CORS / 创建 / 推送 / 拉取 / 幂等去重 / 412 / 绑定第二设备 / 绑定码一次性 / 第二设备拉取 / 备份上传-概况-恢复 / 设备列表 / 撤销 / 被撤销 401 / 删除二次确认 / 删除云端数据 4 对象 / 删除后 401）；测试家庭已删除，R2 无残留。证据 `worker-prod-smoke.{mjs,json,txt}`。
+
+- [x] **T-184 Liquid Glass 视觉材质升级** — DONE 2026-12-17（用户选定 Liquid Glass 方向并授权全流程；D-227）
+  - 依据：`docs/spec/14` §2.5 / §2.10 / §2.13 / §3.3 / §3.11 / §6 / §9；D-227；调研 `delivery/research/2026-12-17-立体感-玻璃拟态-SVG调研.md`；可切换原型 `design/preview/2026-12-17-depth/index.html`（单文件自包含）。
+  - 交付物：
+    - [x] 规范：spec14 新增 **§2.13 Liquid Glass 材质系统**（环境层 / 静态玻璃卡 / 实时玻璃外壳 / Do-Don't）+ §2.5 玻璃令牌与 8 类组件配方表；修订 §2.5（`--shadow-card/float` 重定值 + `--hero-scrim-*`/`--ambient-bg`）、§2.10（白色高光边、tint 允许外阴影、tileicon/tabbar/rail 行）、§3.3（D-152 材质条款由 Liquid Glass 取代）、§3.11（悬浮玻璃底栏/玻璃 rail）、§6（玻璃对比、减少透明降级、性能边界）、§9（材质合规项）；spec12 §4.3 / spec15 §11.4 同步紧凑分段；决策 D-227。
+    - [x] 令牌 `src/ui/tokens.css`：`--shadow-card/float` 重定值；新增 `--glass-fill[-mint/sky/amber/violet/coral]`、`--glass-gloss[-dark]`、`--glass-border[-strong]`、`--glass-highlight`、`--glass-shade`、`--glass-blur[-nav]`、`--glass-fill-nav`、`--shadow-tint-*`、`--hero-scrim-*`、`--ambient-bg`、`--glass-tab-on-bg`。
+    - [x] 组件 `src/ui/components.css`：`.app` 静态极光环境层；`.card` 玻璃配方（gloss+填充多层、1px 白色高光边、上高光/下暗边、落地阴影）；tint 卡同色玻璃渐变 + 同色轻外阴影；`.card--primary` 深色玻璃；`.card--current` 保留主色描边 + 玻璃阴影；`.btn--primary/secondary` 内高光与双层阴影；`.tileicon` 玻璃边 + 内暗边；`.tabbar` 悬浮玻璃胶囊（高度仍 64px、下外边距含 safe-area）；`.rail` / `.lightbar` / `.sheet__panel` 实时玻璃；`.segmented` 玻璃凹槽；全部 hero 换 `--hero-scrim-*` 露出 3D；`prefers-reduced-transparency` 与 `@supports not (backdrop-filter)` 实底降级；内容卡无实时 blur。
+    - [x] 商店四分区入口改**紧凑玻璃分段**（4 等宽一行 52px、图标+短名，功能说明移至模块分组头与 `title`）；`PacksPage.vue` 移除按钮内 `<small>`。
+    - [x] `scripts/check-ui.mjs` 增加 `--rebaseline`（仅材质属性白名单，默认关闭、普通运行仍严格）；`design/baseline-412.json` 材质属性重定基线 **135 项**（布局 / 尺寸 / 字号 / 字重 / 豁免均未动）。
+  - 验收：`npm run check` **121 文件 / 713 项全过**（check:version / layout / classes / inline / css / typecheck / test）；`check:ui`（重定基线后）**0 不符 · 0 不变量失败 · 豁免 35 项未新增**；`check:pages` **160/160**（5 档 × 32 页 0 失败）；`check:font-lg` 160/0；`check:layout3` 通过；`check:portrait-density` 通过；测试页 0 console error。
+  - 证据：2026-12-17 18:04–18:33 实测；诊断 `tests/results/depth-audit-20261217/`；视觉证据 `tests/results/liquid-glass-20261217/shots/`（412/1024 的 home / words / packs / stats / me / vocab，紧凑四分区 52px、无横向溢出）。
 
 - [ ] **T-104 同步与备份** — BLOCKED · L7（a / b 已完成；c 需真实两台设备，当前无设备可测）
   - 依据：`08-同步与备份.md`；D-074；D-103；D-201；D-207；D-208
