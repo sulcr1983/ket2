@@ -1088,6 +1088,97 @@
 - **代价（如实）**：CEFR C1/C2 及无分级词线上无发音——这是 Pages Free 文件数限制下的取舍，家庭自用可接受，未来迁 R2 可恢复。
 - **关联**：D-242、D-240、D-243；spec 11 §发布、spec 16 §4.4。
 
+#### D-247　课文自动完形生成器：从 A2 课文生成 KET 阅读 Part 4/5 专项练习包（2026-12-22，已实施未发布）
+
+- **状态**：已实施（2026-12-22）：新增脚本 `content/scripts/build-cloze-from-passages.mjs`，从 A2 课文 127 篇生成源 `content/source/data/questions-cloze-passages.json`（901 对象）与内容包 `cloze-passages-a2` / `2026.12.22.1`（Part 4 117 套 + Part 5 121 篇），产物落 `public/content/quiz/` 与 `public/content/packs/`，已登记 `QUIZ_PACK_SOURCES`。`build-quiz-pack` 0 warnings；`check-quiz-pack` **36 项全通过**。**未发布到生产 Pages**。
+- **背景**：用户 2026-12-22 要求「专门的阅读题」，调研结论（`delivery/research/2026-12-22-KET阅读题库与开源方案调研.md`）：大规模 KET 真题不可自由下载，课文自动完形是零版权风险的可持续扩题路径。
+- **决策**：
+  1. **只借原文不改原文**：答案取自课文原词，机械正确（`answerVerified:true` 指与原文一致，不代表人工审定）。
+  2. **Part 4（选词填空）**：挖实词（n/v/adj 唯一词性），干扰项取词池同词性、同词尾形态（`-ing/-ed/-s/原形`）、词频接近、词长接近的常见词，且避开本篇出现的词；跳过句首大写词与同篇重复词；每篇最多 6 空。
+  3. **Part 5（开放完形）**：挖功能词（`FUNC` 表），答案为原词，`accept` 覆盖大小写；每篇最多 6 空。
+  4. **可复现**：确定性地按课文顺序生成（FNV 哈希排序选项），重跑结果一致；源数据/包版本不可变。
+  5. **质量边界**：自动生成、未人工逐题审定；作为专项练习可用，若质量验收不通过可整包下架，不影响原有真题包。需人工抽检后再决定是否扩大。
+  6. **授权**：课文源自 `UniversalCEFR/cambridge_exams_en`（CC BY-NC-SA 4.0，上游 Cambridge）与现有双语课文，依 D-107 仅家庭自用、不对外分发、不商业化。
+- **不改**：既有 `ket-reading-2026` / `a2key-2022-sample` 包、FSRS/学习逻辑、`quiz-source` 契约结构（仅追加常量条目）。
+- **关联**：D-107、D-176、D-242、D-243。
+- **验证**：`node content/scripts/build-cloze-from-passages.mjs` → 127 篇/901 对象；`build-quiz-pack` rawBytes 469,126 / warnings 0；`check-quiz-pack` 36 checks pass / 0 warnings；`quiz-source` 定向测试通过。
+
+#### D-246　统计页重构：全词库范围、真实学习日连续天数与 Anki 式指标（2026-12-22，实施中）
+
+- **状态**：已实施（2026-12-22，v0.1.48；2026-12-23 已部署生产 deployment `bfb374c3`；真实设备诊断待用户回填；T-193）。
+- **背景**：用户反馈“做了好多天，只有 1 天的统计”。已核实根因：`services/stats.ts` 与 `services/calendar.ts` 只统计当前词库（`cardKey` 前缀 `w:<packId>:`），切换/重装词库后旧包历史被整段过滤；连续天数取 `pet.dayStreak`（依赖当天结算）；“今日”与所选范围混用；“全部”范围仍只画 30 天趋势；缺少间隔重复应用最核心的到期预测、真实留存与答题结果分布。依据：`delivery/research/2026-12-22-统计诊断.md`。
+- **调研**：Anki 官方统计文档（<https://docs.ankiweb.net/stats.html>）与 `rslib/src/stats/graphs` 源码（AGPL-3.0，**只参考公开口径，不复制代码**）；Mnemosyne 统计页的多页签 + 懒加载结构；Chart.js 4.6.3（MIT）。
+- **决策**：
+  1. **统计范围**：默认**全部已安装词包**，`packId` 只作可选筛选；全部模式接受无 `w:` 前缀的旧 review，切库不丢历史。掌握度/薄弱/易忘/错题/间隔与稳定性按选中词包合并；单包筛选只返回该包。
+  2. **范围语义**：`today/7d/30d/all` 决定范围 KPI 与趋势分桶；今日条永远独立于范围；`all` 的汇总覆盖全部历史，趋势最多回看 12 个月并按月分桶（今日按小时、7/30 天按天）。
+  3. **连续学习天数**：由 `reviews` 首答日 + `quiz/submit`、`passage/complete`、`speaking/complete` 的日期并集推导；“今天还没学”不立刻归零（保留昨天以前的连续记录）。宠物 `pet.dayStreak` 行为不变，统计页不再用它冒充学习连续天数。
+  4. **新增指标**（全部可追溯到 `reviews/events/cards`）：
+     - 答题结果分布：Again/Good × 新学/复习/成熟；
+     - 真实留存率：今日/7 天/30 天/全部 × 年轻/成熟；同一卡同一天只算首答；成熟 = 复习后 `scheduled_days ≥ 21`，旧记录缺该字段时回退到卡片当前间隔；
+     - 未来 14 天到期预测：`cards.due` 按本地日分桶，逾期单独计；每日负载 = `Σ 1/max(1, scheduled_days)`；
+     - 间隔/稳定性直方图；
+     - 学习时长：只取 `words/session.dur` 与 `quiz/submit.payload.durationMs` 实测值，缺失不估算。
+  5. **图表库受控例外**：仅统计页引入 `chart.js@4`（MIT），按需注册 `BarController/BarElement/CategoryScale/LinearScale/Tooltip/Legend`；**不引入 vue-chartjs**；热力网格仍用 CSS；其他页面不得引入图表库。`ENGINEERING.md` 中“不用图表库”由一刀切改为“除统计页 `chart.js` 受控例外外不用图表库”。
+  6. **不复制 Anki 代码**：仅采用公开文档与算法口径；Anki 为 AGPL-3.0，本项目不引入其源码。
+  7. **空数据诚实**：不返回伪造零值图；`analytics` 用空数组/`null`，页面显示空态；`accuracy` 等无数据时为 `null` 而非 0。
+  8. **保留**：四模块 Tab、既有 Sheet、学习日历与宠物入口；统计数字可点击进入详情/专项训练。
+- **影响**：`src/services/stats.ts`、`src/services/calendar.ts`、`src/ui/pages/StatsPage.vue`、新增 `src/ui/components/StatsChart.vue`、`src/ui/components.css`、`package.json`、`docs/spec/09-统计与奖励.md`、`docs/spec/15-服务层UI契约.md`、`ENGINEERING.md`、`TASKS.md`、本文件。
+- **代价（如实）**：全量 `reviews` 读取在数万条量级需实测；旧记录缺 `scheduled_days` 时成熟度只能近似；引入 Chart.js 增加约一个图表库的包体。
+- **关联**：D-024、D-105、D-209、D-211、D-219、D-245；T-193。
+- **验证**（2026-12-22 实测）：`npm run check` **129 文件 / 763 项全过**（static + typecheck + test）；`npm run check:css` 通过；`node scripts/check-pages.mjs --page stats` **5 档 0 失败**（`tests/results/pages-2026-12-23.json`）；Playwright 夹具实测统计页 5 个 canvas、无 loading、0 console error，1024/768/375 布局正常；`NODE_OPTIONS= npm run build` 通过（v0.1.48）。未部署生产。
+
+#### D-248　阅读生词状态机 + 正文高亮 + 点词面板标记（LUTE 范式；R-1 借鉴开源阅读）（2026-12-22，已实施）
+
+- **状态**：已实施（2026-12-22）。新增 `src/core/reading-word-status.ts`（纯函数）与 `src/services/reading/word-status.ts`（`meta` 单条记录 `readingWordStatus` 持久化）；`ReadingWordCard.vue` 点词面板新增「学习中 / 已知 / 忽略」状态按钮（再点一次取消）；`ReadingReaderPage.vue` 载入状态并在正文给 token 加 `is-learning` / `is-ignored` class；`components.css` 新增两条状态样式；`reading-pages-wiring.test.ts` 新增 wiring 断言；`word-status.test.ts` 4 项。
+- **决策**：
+  1. **状态**：`learning`（正文高亮，主色实线底）/ `known`（不高亮）/ `ignored`（弱化划线）；无记录=未标注。按词形键（`readingWordKey`：去首尾空白、小写、弯撇号折 ASCII）存储，跨篇共用（同一个词全库生效）。
+  2. **持久化**：`meta` store 单条记录 `{k:'readingWordStatus', items:{[key]:{state,at}}}`；**不进 backup / sync 的 meta 白名单**（当前只导出 `wordDay:` / `partProgress:`），即只在本机保存；后续若要随导出/云同步，需另加决策并改白名单。
+  3. **交互**：「加入背词」沿用现有 `addPassageWordsToPack`（`w:` 卡）；状态标记只动 `readingWordStatus`，**不写 cards/reviews/events、不计 FSRS**。点词查词本身仍不写学习数据。
+  4. **不用新依赖、不改 DB 版本**（沿用 `meta` store）。
+- **关联**：D-107、D-187、D-242、LUTE v3（`LuteOrg/lute-v3`，MIT，只参考词状态机与高亮思路，不复制代码）；调研 `delivery/research/2026-12-22-KET阅读题库与开源方案调研.md` §2/§8。
+- **验证**（2026-12-22 实测）：见本轮 `npm run check`。
+
+#### D-249　课文词汇难度与高频未掌握清单（本地 CEFR + 词频算法）（2026-12-22，已实施）
+
+- **状态**：已实施（2026-12-22）：新增 `src/core/reading-difficulty.ts`（纯函数：词池覆盖率、生词密度、CEFR 估计难度、按词频升序的 topUnknown）、`src/services/reading/difficulty.ts`（查词池 `cefr`/`frq` + 读 D-248 生词状态）；阅读器侧栏新增「词汇难度」卡片（估计难度 / 词池覆盖 / 生词密度；高频未掌握词可点查词）；新增 `src/core/reading-difficulty.test.ts`（4 项）与 `src/services/reading/difficulty.test.ts`（2 项），`reading-pages-wiring.test.ts` 补 wiring 断言。
+- **决策**：
+  1. **本地算法，无外部 API / 新依赖**：词次按 `tokenizeSentence` 口径；生词 = 词池查不到或 CEFR 高于课文等级；估计难度 = 命中词 CEFR 均值四舍五入（A1…C2）；高频未掌握 = 词池有 `frq` 且未标 `known` / `ignored` 的词按词频升序取前 8。
+  2. **只读**：不写任何学习数据；不改变阅读进度与既有流程。
+  3. 数据来自当前词池 `entries` 的 `cefr` / `frq` 与 D-248 的 `readingWordStatus`（meta）。
+- **关联**：D-186、D-187、D-242、D-248；调研 `delivery/research/2026-12-22-KET阅读题库与开源方案调研.md` §6（P1「词覆盖率/难度统计」）。
+- **验证**（2026-12-22 实测）：见本轮 `npm run check`。
+
+#### D-250　Anki 互通：当前词库 / 错词本导出 CSV（2026-12-22，已实施）
+
+- **状态**：已实施（2026-12-22）：新增 `src/services/anki-csv.ts`（`toAnkiRows` / `csvField` / `buildAnkiCsv`）、`src/services/anki-csv.test.ts`（4 项）；`MePage.vue` 备份卡新增「导出当前词库 CSV」「导出错词 CSV」两个按钮（`doExportAnkiCsv`），调用现有 `listVocabulary(db)` / `listWrongBook(db)`，不在页面直接读 IDB；`me-storage-wiring.test.ts` 补 wiring 断言。
+- **决策**：
+  1. **先做 CSV**（`.apkg` 暂不做，留待需要时再评估）；文件头两行 `#separator:Comma` / `#columns:Word,Phonetic,Meaning,Example` 是 Anki 识别的注释，之后每行一条笔记；RFC 4180 转义（逗号 / 引号 / 换行）。
+  2. **只导词形·音标·释义·例句**：`w` / `ph` / `zh` /（例句优先 `examples[].en`，否则 `kidEx.en`）；**不含 FSRS / 学习进度 / 收藏状态**，不做学习数据迁移。
+  3. 导出**只读**：不改任何 IDB 记录、不写 events；不新增依赖。
+- **关联**：调研 `delivery/research/2026-12-22-KET阅读题库与开源方案调研.md` §2（Anki 互通 P2）、§6（P2「Anki CSV 导出互通」）。
+- **验证**（2026-12-22 实测）：见本轮 `npm run check`。
+
+#### D-251　统计页信息架构与可读性修正（2026-12-23，用户反馈 + ui-ux-pro-max 审计）
+
+- **状态**：已实施（2026-12-23，随 0.1.48 已部署生产 deployment `bfb374c3`）。
+- **背景**：用户反馈统计页「一看就很多问题」，并质疑「词汇表为什么放在统计页」。用 `ui-ux-pro-max` 逐项审计真实页面（375/768/1024）后确认：
+  1. 热力卡被同排「需要关注」拉扯 + `justify-content: space-between`，标题与格子间出现 478px 空白；12 个月格子固定 10px 且可点，触碰目标过小。
+  2. 侧栏遗留独立「词汇表」入口与 Lumi 宠物卡，属于导航/宠物而非统计；词汇掌握卡的 48% 无标签且与 KPI 数值同级，且被旧 `.content--stats .card--tint` 居中。
+  3. 用户可见文案混入 FSRS / Again / Good / scheduled_days / 成熟 等内部术语。
+  4. 到期预测全部逾期、未来 14 天无到期时仍画 0–1 空图；KPI 卡重复「所选范围」；趋势图上下各一套图例；空态横幅按钮被挤成两行。
+  5. 真题/读课文/口语模块页无侧栏，在 768/1024 落入词表 `grid-template-areas` 被挤成窄列。
+- **决策**：
+  1. **统计页只放统计与数据下钻**：移除独立「词汇表」入口与宠物卡/宠物小屋 Sheet（宠物入口保留首页/奖励）；错题本/词汇表只在「需要关注」Sheet 中出现；词汇掌握卡作为只读统计保留，文案为「掌握率 / 已掌握 / 学习中 / 未学习」，去掉「词汇表」导航语义。
+  2. **热力卡**：`justify-content: flex-start`；≥768 网格布局下 `align-self: start` 不再被同排卡片拉伸；12 个月网格改 53 列 `minmax(4px, 1fr)` 自适应；热力格改只读 `<span>`（不再承诺点击），每日详情统一由下方学习日历（`StatsDayDetail`，44px 格）承担；副标题显示「X 天有学习 · 单日最高 Y 次」。
+  3. **文案去技术化**：答错/答对、短期/熟练（mature）、新学/复习/熟练、日均（dailyLoad）、距离下次复习的天数、记忆稳定性；全页不出现 FSRS / Again / Good / scheduled_days；趋势卡只保留 Chart.js 底部图例，并显示日均/月均文字摘要。
+  4. **视觉层级与空态**：掌握率降为 `--fs-h2` 并带「掌握率」标签；旧 `.content--stats .card--tint` 居中只作用于 `.empty.card--tint`；旧 `.content--stats .stats .card` 的 132px 高/24px 内边距不再套用关注卡（`.content--stats .stats .card.stats-attention` 高 78px、2×2 紧凑，副说明在 ≥768 收起进 title/aria-label/Sheet）；KPI 去掉重复提示；到期预测无未来到期时显示文字提示（已逾期 X 张）不画空图；横幅 `flex-wrap` + 按钮不换行。
+  5. **非单词模块页**：`.content--stats--module` 在 ≥768 保持单列 flex 铺满，KPI 用 `auto-fit`，不再套词表栅格区域。
+  6. **测试同步**：`stats-page.test.ts` / `t105-wiring.test.ts` / `stats.test.ts` 按新信息架构与「熟练」标签更新；不删测试，只改期望。
+- **影响**：`src/ui/pages/StatsPage.vue`、`src/ui/components.css`、`src/ui/patterns.css`、`src/services/stats.ts`（mature 标签「成熟」→「熟练」）、`src/ui/pages/stats-page.test.ts`、`src/ui/pages/t105-wiring.test.ts`、`src/services/stats.test.ts`、`docs/spec/09`、`docs/spec/14`、`docs/spec/15`、`src/shell/changelog.ts`。
+- **代价（如实）**：统计页不再提供宠物小屋入口（改在首页/奖励），词汇表通过关注项 Sheet 或底部导航进入；热力格只读、每日详情改由日历打开。
+- **关联**：D-209、D-246；T-193、T-194。
+- **验证**（2026-12-23 实测）：`npm run check` **133 文件 / 781 项全过**；`node scripts/check-pages.mjs --page stats` **5 档 0 失败**（`tests/results/pages-2026-12-23.json`）；Playwright 真实页面 375/768/1024（words/exam/reading/speaking、空态、全部范围）0 溢出、0 console error，热力卡高 178px（原 597）、关注卡高 78px（原 132），无词汇表入口/宠物卡/FSRS/Again/Good。未部署生产。
+
 ## 3. 变更协议
 
 1. 新需求/修正先追加一条 D-xxx，注明“取代/补充 D-xxx”；不改写旧条目。

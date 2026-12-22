@@ -92,7 +92,8 @@ async function main() {
     ...(readPack ? [`${String(readPack.baseUrl).replace(/^\//, '')}/pack.json`] : []),
     'content/audio/w/available.mp3',
     'content/images/w/ball.svg',
-    'content/audio/e2/a_0.mp3',
+    // D-244：build 会裁剪非核心词音频，样例改用核心词 about（与 prune 后的 dist 一致）。
+    'content/audio/e2/about_0.mp3',
     // D-162：注册改为 shell/pwa.ts 原生注册（injectRegister: false），不再生成 registerSW.js
     'sw.js',
   ]

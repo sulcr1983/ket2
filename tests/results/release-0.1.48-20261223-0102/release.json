@@ -1,0 +1,43 @@
+{
+  "version": "0.1.48",
+  "date": "2026-12-23",
+  "candidate": {
+    "entry": "assets/index-ZF-PBZG0.js",
+    "style": "assets/index-DYh4IcyM.css",
+    "precacheEntries": 17,
+    "precacheKiB": 2068.12,
+    "distFiles": 16150,
+    "maxPoolGzBytes": 8630224
+  },
+  "gates": {
+    "check": "133 files / 781 tests passed",
+    "checkPwa": "passed",
+    "checkCss": "passed",
+    "checkProd": "12/12",
+    "prodSmoke": "28/28 (0 console error)"
+  },
+  "deployment": {
+    "provider": "Cloudflare Pages",
+    "project": "ket2",
+    "branch": "main",
+    "id": "bfb374c3-d89a-44e7-8fa5-1e580cfb4569",
+    "url": "https://bfb374c3.ket2.pages.dev",
+    "productionUrl": "https://ket2.pages.dev",
+    "uploadedFiles": 8,
+    "alreadyUploaded": 16141,
+    "rollback": {
+      "id": "fd5527ab-8076-46e9-8f86-ce2510045c8d",
+      "url": "https://fd5527ab.ket2.pages.dev"
+    }
+  },
+  "artifacts": {
+    "smoke": "tests/results/release-0.1.48-20261223-0102/smoke.json",
+    "checkProd": "tests/results/release-0.1.48-20261223-0102/check-prod.json"
+  },
+  "notVerified": [
+    "T-104c real two-device sync",
+    "T-106 real-device acceptance",
+    "real-device stats diagnostic console snippet",
+    "Worker/R2 deployment (not enabled)"
+  ]
+}

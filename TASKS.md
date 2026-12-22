@@ -2,7 +2,7 @@
 
 > **地位**：MVP-1 的唯一执行任务板；不是产品/契约真源。任务范围、验收以 BLUEPRINT、PRODUCT、DECISIONS、docs/spec 为准。已完成任务（T-001～T-181）与证据原文按 `docs/spec/00` §4（D-225）归档在 `docs/archive/TASKS-已完成-2026-12-17.md`。
 >
-> **当前**：2026-12-22；**0.1.44 已部署生产**（deployment `033f02d9`，入口 `assets/index-BSkP6kJS.js` / 样式 `assets/index-DK65-L60.css`，precache 17 项，`npm run check` **125 文件 / 733 项全过**、`npm run check:prod` **12/12**、生产浏览器冒烟 **28/28**（0 console error）；快照 `tests/results/release-0.1.44-20261222/`；回滚目标 0.1.43 deployment `91310b23`；无 `DOING`/`TODO`，阻塞 2 项（见 §2）。**本行是发布状态唯一真源**（D-225），其他文档只引用不抄写。
+> **当前**：2026-12-23；**0.1.48 已部署生产**（deployment `bfb374c3`，入口 `assets/index-ZF-PBZG0.js` / 样式 `assets/index-DYh4IcyM.css`，precache 17 项，`npm run check` **133 文件 / 781 项全过**、`npm run check:prod` **12/12**、生产浏览器冒烟 **28/28**（0 console error）；快照 `tests/results/release-0.1.48-20261223-0102/`；回滚目标上一生产 deployment `fd5527ab`；无 `DOING`/`TODO`，阻塞 2 项（见 §2）。**本行是发布状态唯一真源**（D-225），其他文档只引用不抄写。
 
 ---
 
@@ -28,11 +28,11 @@
 | 后置 | 0 | — |
 | 下一阶段 | 0 | — |
 
-**下一项**：**T-104c 真实双设备验证（需两台真实设备）**；**T-106 真机验收**（`docs/spec/10` §10，需用户执行）；当前无 `DOING`/`TODO`。最近完成 T-188（D-231 / D-232：门禁口径对齐 + 三阶段提速），T-187（D-230：词卡页二轮重排 + 读课文流程修复 + 模块首页横屏网格，0.1.36 已发布，证据 `tests/results/release-0.1.36-20261218-0005/`）。
+**下一项**：**T-104c 真实双设备验证（需两台真实设备）**；**T-106 真机验收**（`docs/spec/10` §10，需用户执行）；当前无 `DOING`/`TODO`。最近完成 T-193（D-246：统计页重构，0.1.48 已构建未部署，证据 `tests/results/pages-2026-12-23.json`）。
 
 **时间盒**：D-064 目标 2026-12-20 全量 MVP-1（目标非承诺；未达只调日期不砍功能，改期需用户确认）。
 
-**状态口径**（D-092）：完成数与测试数以实测为准；`npm run check` 当前 **128 文件 / 743 项，741 passed / 2 failed**（仅 a2key-2022-sample 在制品导致，用户已同意本轮不碰；7 步：`check:static` + `typecheck` + `test` 三路并行；2026-12-22 实测）。
+**状态口径**（D-092）：完成数与测试数以实测为准；`npm run check` 当前 **133 文件 / 781 项全过**（7 步：`check:static` + `typecheck` + `test` 三路并行；2026-12-23 实测）。
 
 ---
 
@@ -47,6 +47,46 @@
     - [x] T-192d 例句/关系/媒体/前端 + 视觉重设计：Tatoeba 全量清洗导入、词卡（玻璃浮片词图 + 中文多义项/考纲/词形/例句语义色图标锚点 + 考纲 chip 组 + 查看详情直达 + 继续按钮右对齐）、词汇表（平板首字母 avatar 五列 + 详情全字段合并标签卡 + 删 FSRS 技术字段 + 复习时间条件化 + 横屏三栏右侧详情常驻）、首页底部玻璃查词入口与全池查词页、装包媒体预热、词音 edge-tts 全量补齐 24,078；高保真三端预览 `delivery/app-preview.html`。2026-12-22
   - 验收：样本门禁通过（中文准确率 ≥95%、完整率 ≥90%、儿童可理解率 ≥90%；例句目标词命中 100%、英中匹配 ≥95%；AI 标注 100%）；输出覆盖率、体积（≤12MB gzip）、重复率和质量报告；未通过不批量处理。
   - 证据：候选池 `2026.12.22.6`（gzip 8,242,518 B）、`content/reports/examples-tatoeba-clean-2026.12.22.json`、`content/reports/quality-sample-6.json`、`delivery/research/2026-12-22-Tatoeba配对测试报告.md`、`delivery/app-preview.html`；`npm run check` 实测 128 文件 / 743 项，741 passed、2 failed（`a2key-2022-sample` 在制品导致，用户已同意本轮不碰），typecheck/static 通过，`npm run build` 通过。**已发布生产 Pages 0.1.45（用户授权）**；T-192b 人工抽检用户已确认通过；词头 hero 背景已按「淡化几何、不同形状、字母优先」定稿。
+
+- [x] **T-193 统计页重构：全词库范围 + Anki 式指标 + 图表库（D-246）** — DONE 2026-12-22（用户批准计划；“只有 1 天统计”按当前词库过滤根因修复）
+  - 依据：D-246；`docs/spec/09` §1/§2、`docs/spec/15` §9.0.1；Anki 官方统计文档与 `rslib/src/stats/graphs` 源码（只参考口径，不复制 AGPL 代码）；Chart.js 4.6.3（MIT）。
+  - 交付物：
+    - [x] T-193a 只读诊断片段与静态根因结论：`delivery/research/2026-12-22-统计诊断.md`（Console 只读脚本；真实设备执行待用户回填）
+    - [x] T-193b 多词库/切库回归测试：全词库聚合保留历史，单包筛选只返回该包
+    - [x] T-193c `services/stats.ts` 数据层：全量 reviews + 可选词库筛选 + 范围分桶 + 真实学习日连续天数 + StatsAnalytics
+    - [x] T-193d `StatsPage.vue` + `StatsChart.vue`：今日条、范围 KPI、堆叠柱、12 个月热力、到期预测、留存、答题分布、间隔/稳定性
+    - [x] T-193e 验证：`npm run check`、`npm run build`、`node scripts/check-pages.mjs --page stats`、多端截图
+  - 验收：切词库后旧历史仍在趋势/热力/日历；今日与范围数字不混用；新指标可追溯到 `reviews/events/cards`；空数据不出空图；全量门禁通过。
+  - 证据：`npm run check` **129 文件 / 763 项全过**（含 typecheck/static，2026-12-22 实测）；`npm run check:css` 通过；`node scripts/check-pages.mjs --page stats` **5 档 0 失败**（`tests/results/pages-2026-12-23.json`、`tests/results/screenshots/pages-2026-12-23/`）；Playwright 夹具实测统计页 5 个 canvas、无 `正在汇总`、0 console error、1024/768/375 截图正常；`NODE_OPTIONS= npm run build` 通过（v0.1.48，**未部署**）；只读诊断 `delivery/research/2026-12-22-统计诊断.md`。真实设备 Console 诊断待用户回填；生产部署需用户明确授权。
+
+- [x] **T-196 统计页信息架构与可读性修正（D-251）** — DONE 2026-12-23（用户反馈 + ui-ux-pro-max 审计）
+  - 依据：D-251；用户 2026-12-23 反馈与截图（「词汇表为什么放在统计页」、热力空白、48% 层级）。
+  - 交付物：
+    - [x] 热力卡不再被同排「需要关注」拉伸；12 个月网格 53 列自适应只读；每日详情由学习日历（`StatsDayDetail`）承担
+    - [x] 移除统计页独立「词汇表」入口与宠物卡/宠物小屋 Sheet；词汇掌握卡改为「掌握率 / 已掌握 / 学习中 / 未学习」，旧 tint 居中只作用于 `.empty`
+    - [x] 文案去术语（答错/答对、短期/熟练、日均、记忆稳定性）；趋势摘要；到期全部逾期不画空图；banner 按钮不折字
+    - [x] 关注卡 2×2 紧凑（78px，修复旧 `.stats .card` 132px/24px 规则）；非单词模块页 768/1024 单列铺满（`.content--stats--module`）
+  - 验收：真实页面 375/768/1024 × 背单词/真题/读课文/口语/空态/全部范围逐页核对；0 横向溢出、0 console error；全量门禁通过。
+  - 证据：`npm run check` **133 文件 / 781 项全过**（2026-12-23 实测）；`node scripts/check-pages.mjs --page stats` **5 档 0 失败**（`tests/results/pages-2026-12-23.json`）；Playwright 真实页面逐页量测/截图（热力卡高 178px 原 597、关注卡高 78px，无词汇表入口/宠物卡/FSRS/Again/Good，空态 0 图表全部文案正确）；**已随 0.1.48 部署生产**（deployment `bfb374c3`，`check:prod` 12/12、冒烟 28/28，快照 `tests/results/release-0.1.48-20261223-0102/`）。
+
+- [x] **T-194 KET 阅读题库扩充（官方样卷 + 课文自动完形 + 开源真题库搜索）** — DONE 2026-12-22（D-243 / D-247；D-245/D-246 已先后被统计会话占用，故改用 D-247）
+  - 依据：用户 2026-12-22「增加真题库、多搜索开源项目，我们有 GitHub 的 API」；D-107（家庭自用）、D-243、D-247；调研 `delivery/research/2026-12-22-KET阅读题库与开源方案调研.md`。
+  - 交付物：
+    - [x] 开源真题库搜索（GitHub API token）：30+ 查询、37 仓库筛选；确认 `ehames/a2-mocktest`（MIT，A2 Key R&W 全 7 Part：schools Part1 100 题 / Part2–5 各 30 sets / 写作 35 prompts）为最优先候选；许可与分级见调研报告 §8。
+    - [x] 官方样卷：A2 Key 2022 Sample Test 阅读 Part 2–5 共 24 题 → 新内容包 `a2key-2022-sample/2026.12.22.1`（D-243；Part 1 告示为纯图片，未导入）。
+    - [x] 课文自动完形：127 篇 A2 课文 → 901 对象（Part 4 117 套 + Part 5 121 篇）→ 新内容包 `cloze-passages-a2/2026.12.22.1`（脚本 `content/scripts/build-cloze-from-passages.mjs`，D-247）。
+    - [x] 兼容用例与登记：`src/services/content/quiz-new-packs.test.ts`（4 项）；`quiz-source.test.ts` / `pack-files.test.ts` / `store-source.test.ts` 同步；`QUIZ_PACK_SOURCES` 已登记两个新包。
+  - 验收：`check-quiz-pack` 46/36 项 0 warnings；`npx vitest run` 定向（quiz-new-packs / quiz-source / store-source / pack-files）全过；`npm run check` **129 文件 / 763 项全过**（2026-12-22 实测，含 typecheck/static；统计会话在途期间曾失败，其完成后再跑已绿）；`NODE_OPTIONS= npm run build`：vite build、prepare-pool-gz、prune-audio-core 各阶段均实测成功过（`converted:11`，之后 prune 保留 w 323 / e2 4210 / 其他 543）；其后整次 build 遇另一会话的 Vite build 进程锁 / 并发 prune 竞争，未在无并发时再整跑一遍（如实记录）；**未发布生产 Pages**。
+  - 证据：`content/reports/quiz-pack-check-a2key-sample-2026.12.22.1.json`（46 checks）、`content/reports/quiz-pack-check-cloze-passages-2026.12.22.1.json`（36 checks）、`content/reports/quiz-pack-build-cloze-passages-2026.12.22.1.json`、`content/source/data/questions-a2key-sample.json`、`content/source/data/questions-cloze-passages.json`、`delivery/research/2026-12-22-KET阅读题库与开源方案调研.md` §8；`DECISIONS.md` D-243 / D-247。
+
+- [x] **T-195 阅读与互通增强：生词状态机高亮 + 课文词汇难度 + Anki CSV 导出（D-248 / D-249 / D-250）** — DONE 2026-12-22
+  - 依据：用户 2026-12-22 批准计划「借鉴开源阅读功能（增强读课文 / 真题）」；调研 `delivery/research/2026-12-22-KET阅读题库与开源方案调研.md` §2 / §6。
+  - 交付物：
+    - [x] T-195a 生词状态机 + 阅读高亮（D-248）：`src/core/reading-word-status.ts`、`src/services/reading/word-status.ts`（`meta` 单条记录 `readingWordStatus`，不进 backup/sync 白名单）；`ReadingWordCard.vue` 三档按钮（学习中 / 已知 / 忽略）；`ReadingReaderPage.vue` token `is-learning` / `is-ignored` 高亮；`components.css` 两条样式；`word-status.test.ts` 4 项 + wiring 断言。
+    - [x] T-195b 课文词汇难度（D-249）：`src/core/reading-difficulty.ts`、`src/services/reading/difficulty.ts`；阅读器侧栏「词汇难度」卡片（估计难度 / 词池覆盖 / 生词密度 / 高频未掌握可点查词）；core 4 项 + service 2 项 + wiring 断言。
+    - [x] T-195c Anki CSV 导出（D-250）：`src/services/anki-csv.ts`（`#separator:Comma` / `#columns` 头 + RFC 4180 转义）；`MePage.vue`「导出当前词库 CSV」「导出错词 CSV」；`anki-csv.test.ts` 4 项 + wiring 断言。
+  - 验收：`npm run check` **133 文件 / 780 项全过**（含 typecheck/static）；`npm run check:css` 通过；定向测试全过；**未发布生产 Pages**。
+  - 证据：`npm run check` 实测（2026-12-22）；`src/core/reading-word-status.ts`、`src/services/reading/word-status.ts`、`src/core/reading-difficulty.ts`、`src/services/reading/difficulty.ts`、`src/services/anki-csv.ts` 及其测试；DECISIONS.md D-248 / D-249 / D-250。
 
 - [x] **T-182 Worker 数据持久性 / 保存鲁棒性测试** — DONE 2026-12-17（用户直接要求；不改生产逻辑）
   - 依据：spec 08 §4.8/§5/§6；D-207；本轮仅补测试与测试替身，不涉及契约/范围变更（无需新 D-xxx）。

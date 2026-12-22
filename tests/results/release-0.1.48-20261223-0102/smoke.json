@@ -1,0 +1,228 @@
+{
+  "startedAt": "2026-12-22T17:10:00.569Z",
+  "finishedAt": "2026-12-22T17:10:00.569Z",
+  "baseUrl": "https://ket2.pages.dev",
+  "scratch": "C:\\Users\\ADMINI~1\\AppData\\Local\\Temp\\reasonix-session-tmp-3011812585\\ket2-prod-smoke-mdn0T9",
+  "checks": [
+    {
+      "name": "首页渲染",
+      "ok": true,
+      "detail": "跳到主要内容 小S英语 我家的私人英语教练 背单词 强化词 · KET Part1 必背核心词 · 多 Part 82 词 · 2 个 Part 开始学习 更多模块 真题 去练习 读课文 去阅读 口语 去练习 词库 词库商店 换词书 词汇表 已学 0 词 错题本 查看错词 查单词 · 全词池 24,079 词 · 查词不写学习记录 首页 背单词 真题 读课文 口语 统计"
+    },
+    {
+      "name": "首启自动准备",
+      "ok": true,
+      "detail": {
+        "preparing": true
+      }
+    },
+    {
+      "name": "六项导航",
+      "ok": true,
+      "detail": {
+        "count": 6
+      }
+    },
+    {
+      "name": "安装默认词库",
+      "ok": true,
+      "detail": "首启已自动安装（搜索结果确认）"
+    },
+    {
+      "name": "四关串联到结果",
+      "ok": true,
+      "detail": "https://ket2.pages.dev/#/result"
+    },
+    {
+      "name": "结果页内容",
+      "ok": true,
+      "detail": "跳到主要内容 本轮完成 今天这 15 个词走完啦 想再稳一点，可以专项复习下面选中的词。 15 完成 27% 正确率 15 跳过 2:12 用时 本次薄弱词 薄弱度越高越需要再练；跳过的词不进这里，它们在错题本。 experience 薄弱度 2 再练一次 festival 薄弱度 2 再练一次 helpful 薄弱度 2 再练一次 newsletter 薄弱度 2 再练一次 performance 薄弱度 2 再练一次 delicious 薄弱度 2 再练一次 receptionist 薄弱度 2 再练一次 timetable 薄弱度 2 再练一次 information 薄弱度 2 再练一次 website 薄弱度 2 再练一次 practise 薄弱度 2 再练一次 查看收获 重新练习本次全部单词 专项复习薄弱词（11） 返回内容包"
+    },
+    {
+      "name": "奖励页",
+      "ok": true,
+      "detail": "跳到主要内容 收获 本次学习 · 15 个词 +1 颗星 能量 -8 宠物能量 0 本页不播放动画，也不会自动跳转。 本次表现 正确率 27% 用时 2 分 12 秒，跳过 15 个。 返回内容包"
+    },
+    {
+      "name": "路由 /words",
+      "ok": true,
+      "detail": {
+        "length": 300,
+        "newErrors": 0
+      }
+    },
+    {
+      "name": "路由 /packs",
+      "ok": true,
+      "detail": {
+        "length": 837,
+        "newErrors": 0
+      }
+    },
+    {
+      "name": "路由 /pack/ket-core-parts",
+      "ok": true,
+      "detail": {
+        "length": 248,
+        "newErrors": 0
+      }
+    },
+    {
+      "name": "路由 /pack/ket-core-parts/parts",
+      "ok": true,
+      "detail": {
+        "length": 409,
+        "newErrors": 0
+      }
+    },
+    {
+      "name": "路由 /words/settings",
+      "ok": true,
+      "detail": {
+        "length": 408,
+        "newErrors": 0
+      }
+    },
+    {
+      "name": "路由 /stats",
+      "ok": true,
+      "detail": {
+        "length": 827,
+        "newErrors": 0
+      }
+    },
+    {
+      "name": "路由 /me",
+      "ok": true,
+      "detail": {
+        "length": 401,
+        "newErrors": 0
+      }
+    },
+    {
+      "name": "路由 /words/list",
+      "ok": true,
+      "detail": {
+        "length": 488,
+        "newErrors": 0
+      }
+    },
+    {
+      "name": "路由 /words/wrong",
+      "ok": true,
+      "detail": {
+        "length": 594,
+        "newErrors": 0
+      }
+    },
+    {
+      "name": "路由 /me/xunfei",
+      "ok": true,
+      "detail": {
+        "length": 218,
+        "newErrors": 0
+      }
+    },
+    {
+      "name": "路由 /learn/ket-core-parts/quiz",
+      "ok": true,
+      "detail": {
+        "length": 125,
+        "newErrors": 0
+      }
+    },
+    {
+      "name": "路由 /exam",
+      "ok": true,
+      "detail": {
+        "length": 81,
+        "newErrors": 0
+      }
+    },
+    {
+      "name": "路由 /reading",
+      "ok": true,
+      "detail": {
+        "length": 94,
+        "newErrors": 0
+      }
+    },
+    {
+      "name": "路由 /speaking",
+      "ok": true,
+      "detail": {
+        "length": 115,
+        "newErrors": 0
+      }
+    },
+    {
+      "name": "无横向溢出 412",
+      "ok": true,
+      "detail": {
+        "overflow": 0
+      }
+    },
+    {
+      "name": "无横向溢出 768",
+      "ok": true,
+      "detail": {
+        "overflow": 0
+      }
+    },
+    {
+      "name": "无横向溢出 1024",
+      "ok": true,
+      "detail": {
+        "overflow": 0
+      }
+    },
+    {
+      "name": "静态资源 MIME",
+      "ok": true,
+      "detail": [
+        {
+          "url": "/content/audio/w/available.mp3",
+          "status": 200,
+          "type": "audio/mpeg"
+        },
+        {
+          "url": "/content/images/w/ball.svg",
+          "status": 200,
+          "type": "image/svg+xml"
+        }
+      ]
+    },
+    {
+      "name": "PWA manifest",
+      "ok": true,
+      "detail": {
+        "link": "https://ket2.pages.dev/manifest.webmanifest",
+        "manifest": {
+          "ok": true,
+          "type": "application/manifest+json"
+        },
+        "sw": {
+          "active": true,
+          "scope": "https://ket2.pages.dev/"
+        }
+      }
+    },
+    {
+      "name": "Service Worker",
+      "ok": true,
+      "detail": {
+        "active": true,
+        "scope": "https://ket2.pages.dev/"
+      }
+    },
+    {
+      "name": "全程 console error",
+      "ok": true,
+      "detail": []
+    }
+  ],
+  "errors": [],
+  "badResponses": [],
+  "ok": true,
+  "failed": []
+}
