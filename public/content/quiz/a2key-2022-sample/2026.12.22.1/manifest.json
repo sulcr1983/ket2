@@ -1,0 +1,12 @@
+{
+  "packId": "a2key-2022-sample",
+  "version": "2026.12.22.1",
+  "schemaVersion": 1,
+  "name": "A2 Key 2022 样卷 · 阅读 Part 2–5",
+  "count": 22,
+  "sha256": "db9a40b2178dffe1e383c113300cbea498e750f012764d9758223065bd41be66",
+  "rawBytes": 17597,
+  "path": "pack.json",
+  "source": "content/source/data/questions-a2key-sample.json",
+  "generatedAt": "2026-12-22T08:45:18.492Z"
+}

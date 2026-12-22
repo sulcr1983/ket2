@@ -11,7 +11,7 @@ import {
   type WordPack,
 } from '@/core/pack'
 import { idbRequest, txDone } from '@/platform/idb'
-import { fetchBytes, fetchJson, sha256Hex, type FetchProgress } from '@/platform/http'
+import { fetchBytes, fetchJson, gunzip, sha256Hex, type FetchProgress } from '@/platform/http'
 
 export interface InstallData {
   pack: WordPack
@@ -281,12 +281,15 @@ export async function installPackFromUrl(
 
   const poolManifest = await fetchJson<PoolManifest>(manifest.pool.manifestPath)
   assertPoolManifest(poolManifest)
-  const poolBytes = await fetchBytes(manifest.pool.path, (p) =>
+  // D-242：池以 gzip 发布（绕开 Pages 单文件 25MiB 上限）；下载 .gz 后透明解压，校验仍对原始字节
+  const gzipped = poolManifest.encoding === 'gzip'
+  const poolBytes = await fetchBytes(gzipped ? `${manifest.pool.path}.gz` : manifest.pool.path, (p) =>
     options.onProgress?.({ phase: 'pool', ...p }),
   )
-  if (poolBytes.byteLength !== poolManifest.rawBytes) throw new Error('pool rawBytes mismatch')
-  if ((await sha256Hex(poolBytes)) !== poolManifest.sha256) throw new Error('pool sha256 mismatch')
-  const pool = JSON.parse(new TextDecoder().decode(poolBytes)) as PoolData
+  const rawPoolBytes = gzipped ? await gunzip(poolBytes) : poolBytes
+  if (rawPoolBytes.byteLength !== poolManifest.rawBytes) throw new Error('pool rawBytes mismatch')
+  if ((await sha256Hex(rawPoolBytes)) !== poolManifest.sha256) throw new Error('pool sha256 mismatch')
+  const pool = JSON.parse(new TextDecoder().decode(rawPoolBytes)) as PoolData
   assertPool(pool)
 
   return installPackData(db, {
@@ -322,7 +325,7 @@ export interface InstallPoolOptions {
 }
 
 /** 首启基础池必须与当前商店目录引用的池版本一致，避免旧内容与重复下载。 */
-export const DEFAULT_POOL_MANIFEST = '/content/pool/2026.12.11.3.manifest.json'
+export const DEFAULT_POOL_MANIFEST = '/content/pool/2026.12.22.6.manifest.json'
 
 /**
  * 下载并安装基础词池：只写 `entries` + `meta.pool`，**不写 packs/settings**。
@@ -344,13 +347,19 @@ export async function installPoolFromUrl(
       ? explicitPath
       : manifestPath.replace(/\.manifest\.json$/, '.json')
 
-  const poolBytes = await fetchBytes(poolPath, (p) =>
-    options.onProgress?.({ loaded: p.loaded, total: poolManifest.rawBytes }),
+  // D-242：池以 gzip 发布（绕开 Pages 单文件 25MiB 上限）；下载 .gz 后透明解压，校验仍对原始字节
+  const gzipped = poolManifest.encoding === 'gzip'
+  const poolBytes = await fetchBytes(gzipped ? `${poolPath}.gz` : poolPath, (p) =>
+    options.onProgress?.({
+      loaded: p.loaded,
+      total: gzipped ? p.total || poolManifest.gzipBytes || poolManifest.rawBytes : poolManifest.rawBytes,
+    }),
   )
-  if (poolBytes.byteLength !== poolManifest.rawBytes) throw new Error('pool rawBytes mismatch')
-  if ((await sha256Hex(poolBytes)) !== poolManifest.sha256) throw new Error('pool sha256 mismatch')
+  const rawPoolBytes = gzipped ? await gunzip(poolBytes) : poolBytes
+  if (rawPoolBytes.byteLength !== poolManifest.rawBytes) throw new Error('pool rawBytes mismatch')
+  if ((await sha256Hex(rawPoolBytes)) !== poolManifest.sha256) throw new Error('pool sha256 mismatch')
 
-  const pool = JSON.parse(new TextDecoder().decode(poolBytes)) as PoolData
+  const pool = JSON.parse(new TextDecoder().decode(rawPoolBytes)) as PoolData
   assertPool(pool)
 
   const now = options.now ?? Date.now()

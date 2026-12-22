@@ -1,0 +1,20 @@
+{
+  "packId": "kaoyan-1",
+  "version": "2026.12.22.3",
+  "schemaVersion": 1,
+  "name": "考研必考词汇（正序版）",
+  "count": 1340,
+  "sha256": "be91b59fa63c03fb125072138e720d02f4c5b07f1d5cda6d184df13aca86e495",
+  "rawBytes": 44699,
+  "path": "pack.json",
+  "poolRef": {
+    "ver": "2026.12.22.3",
+    "sha256": "ea8fea5c9360d9376491351e9eec1ceac780000e4a4280321fdc6cfd33d68232"
+  },
+  "pool": {
+    "manifestPath": "/content/pool/2026.12.22.3.manifest.json",
+    "path": "/content/pool/2026.12.22.3.json"
+  },
+  "source": "content/source/packs-v1/p/kaoyan-1/2026.10.1/pack.json",
+  "generatedAt": "2026-12-22T06:34:13.046Z"
+}

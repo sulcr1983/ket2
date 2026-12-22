@@ -3,7 +3,7 @@ import { getAll, get } from '@/platform/idb'
 import { installPackFromUrl, type InstallResult } from './install'
 
 export const STARTER_PACK_ID = 'ket-core-parts'
-export const STARTER_VERSION = '2026.12.11.3'
+export const STARTER_VERSION = '2026.12.22.6'
 export const DEFAULT_STARTER_BASE_URL = `/content/packs/${STARTER_PACK_ID}/${STARTER_VERSION}`
 
 export interface StarterOptions {

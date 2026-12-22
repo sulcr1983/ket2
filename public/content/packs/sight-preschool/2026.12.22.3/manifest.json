@@ -1,0 +1,20 @@
+{
+  "packId": "sight-preschool",
+  "version": "2026.12.22.3",
+  "schemaVersion": 1,
+  "name": "幼儿高频词 · Sight Words 92",
+  "count": 92,
+  "sha256": "64dbd2e9fef2c6c03e2b7fae140f7980eaaf621e2961aa3661b1a779a4684a65",
+  "rawBytes": 3188,
+  "path": "pack.json",
+  "poolRef": {
+    "ver": "2026.12.22.3",
+    "sha256": "ea8fea5c9360d9376491351e9eec1ceac780000e4a4280321fdc6cfd33d68232"
+  },
+  "pool": {
+    "manifestPath": "/content/pool/2026.12.22.3.manifest.json",
+    "path": "/content/pool/2026.12.22.3.json"
+  },
+  "source": "content/source/teach/sight-preschool.json",
+  "generatedAt": "2026-12-22T06:34:10.249Z"
+}

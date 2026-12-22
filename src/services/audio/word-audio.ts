@@ -1,5 +1,6 @@
 import { createCacheStorageAudioCache, type AudioCache } from '@/platform/cache'
 import { get } from '@/platform/idb'
+import { loadMediaIndexFromPublic } from '@/services/content/media'
 
 export type WordAudioStatus = 'cached' | 'fetched' | 'missing' | 'failed' | 'offline'
 
@@ -64,7 +65,14 @@ export async function getWordAudio(
   options: WordAudioOptions = {},
 ): Promise<WordAudioResult> {
   const entry = await get<EntryRecord>(db, 'entries', eid)
-  const url = entry ? wordAudioUrl(entry, options.baseUrl) : undefined
+  if (!entry?.slug) return { eid, status: 'missing' }
+  // D-242：media-index 是「哪些词预存了音频」的权威——prune 只保留核心词音频并同步裁掉
+  // 索引里的 wordAudio 引用。播放器必须信它，否则会对已裁掉的词请求老 URL 产生 404。
+  // 仅当 media-index 不可用时，才回退到按 slug 拼 URL（保留无索引环境的旧行为）。
+  const index = await loadMediaIndexFromPublic().catch(() => undefined)
+  const url = index
+    ? index.entries?.[entry.slug]?.wordAudio
+    : wordAudioUrl(entry, options.baseUrl)
   if (!url) return { eid, status: 'missing' }
 
   const cache = options.cache ?? createCacheStorageAudioCache()

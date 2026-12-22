@@ -1,0 +1,20 @@
+{
+  "packId": "sat-3",
+  "version": "2026.12.22.4",
+  "schemaVersion": 1,
+  "name": "新东方SAT词汇",
+  "count": 4456,
+  "sha256": "ebc30df0c00b32231ba137d62bf02863fdf0d54e8d08f77e6433c93744f1e2f7",
+  "rawBytes": 150625,
+  "path": "pack.json",
+  "poolRef": {
+    "ver": "2026.12.22.4",
+    "sha256": "60163f3473aacf703a782d170d63108bfb0811749fe70e293f46d768d38ee4d9"
+  },
+  "pool": {
+    "manifestPath": "/content/pool/2026.12.22.4.manifest.json",
+    "path": "/content/pool/2026.12.22.4.json"
+  },
+  "source": "content/source/packs-v1/p/sat-3/2026.10.1/pack.json",
+  "generatedAt": "2026-12-22T06:40:03.811Z"
+}

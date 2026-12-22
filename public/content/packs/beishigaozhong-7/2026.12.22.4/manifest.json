@@ -1,0 +1,20 @@
+{
+  "packId": "beishigaozhong-7",
+  "version": "2026.12.22.4",
+  "schemaVersion": 1,
+  "name": "北师大版高中选修七",
+  "count": 333,
+  "sha256": "f276fced9d6740c9e5b76340f3f074a211a14aba625190ee9b3c0b79e19a6d4d",
+  "rawBytes": 11129,
+  "path": "pack.json",
+  "poolRef": {
+    "ver": "2026.12.22.4",
+    "sha256": "60163f3473aacf703a782d170d63108bfb0811749fe70e293f46d768d38ee4d9"
+  },
+  "pool": {
+    "manifestPath": "/content/pool/2026.12.22.4.manifest.json",
+    "path": "/content/pool/2026.12.22.4.json"
+  },
+  "source": "content/source/packs-v1/p/beishigaozhong-7/2026.10.1/pack.json",
+  "generatedAt": "2026-12-22T06:40:02.772Z"
+}

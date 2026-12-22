@@ -1,5 +1,5 @@
 import { assertPool, type PoolData } from '@/core/pack'
-import { fetchBytes, sha256Hex } from '@/platform/http'
+import { fetchBytes, gunzip, sha256Hex } from '@/platform/http'
 import { openDatabase, put } from '@/platform/idb'
 import { installPackData, installPoolFromUrl } from './install'
 import type { ContentWorkerRequest, ContentWorkerResponse } from './content-worker-client'
@@ -65,22 +65,29 @@ async function handleInstallPackWithPool(
   try {
     if (abortedIds.has(request.id)) throw new DOMException('Aborted', 'AbortError')
     const { pack, packManifest, poolManifest, poolPath, deferApply } = request
+    // D-242：池以 gzip 发布；下载 .gz 后透明解压，校验仍对解压后的原始字节
+    const gzipped = poolManifest.encoding === 'gzip'
     const poolBytes = await fetchBytes(
-      poolPath,
+      gzipped ? `${poolPath}.gz` : poolPath,
       (p) => {
         scope.postMessage({
           id: request.id,
           kind: 'download-progress',
-          progress: { phase: 'pool', received: p.loaded, total: poolManifest.rawBytes },
+          progress: {
+            phase: 'pool',
+            received: p.loaded,
+            total: gzipped ? p.total || poolManifest.gzipBytes || poolManifest.rawBytes : poolManifest.rawBytes,
+          },
         })
       },
       controller.signal,
     )
     throwIfAborted(controller.signal)
-    if (poolBytes.byteLength !== poolManifest.rawBytes) throw new Error('pool rawBytes mismatch')
-    if ((await sha256Hex(poolBytes)) !== poolManifest.sha256) throw new Error('pool sha256 mismatch')
+    const rawPoolBytes = gzipped ? await gunzip(poolBytes) : poolBytes
+    if (rawPoolBytes.byteLength !== poolManifest.rawBytes) throw new Error('pool rawBytes mismatch')
+    if ((await sha256Hex(rawPoolBytes)) !== poolManifest.sha256) throw new Error('pool sha256 mismatch')
     throwIfAborted(controller.signal)
-    const pool = JSON.parse(new TextDecoder().decode(poolBytes)) as PoolData
+    const pool = JSON.parse(new TextDecoder().decode(rawPoolBytes)) as PoolData
     assertPool(pool)
     throwIfAborted(controller.signal)
 

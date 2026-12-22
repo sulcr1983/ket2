@@ -12,6 +12,37 @@ import { QUIZ_SESSIONS, READING, READING_PASSAGES, SPEAKING, SPEAKING_SCENES, SP
 
 export const root = resolve(dirname(fileURLToPath(import.meta.url)), '../..')
 
+/**
+ * 定向过滤 helper（D-232）：--page / --device 逗号分隔；缺省返回 null = 全量。
+ * 未知 id 或过滤后为空必须退出 1，避免「0 项 0 失败」的假通过。
+ */
+export function readFilterArg(args, name) {
+  const idx = args.indexOf(name)
+  if (idx < 0) return null
+  const value = args[idx + 1]
+  if (!value || value.startsWith('--')) {
+    console.error(`[fail] ${name} 需要一个值（逗号分隔 id）`)
+    process.exit(1)
+  }
+  return value.split(',').map((s) => s.trim()).filter(Boolean)
+}
+
+export function filterTargets(all, wanted, label) {
+  if (!wanted) return all
+  const ids = all.map((item) => item.id ?? item[0])
+  const missing = wanted.filter((id) => !ids.includes(id))
+  if (missing.length) {
+    console.error(`[fail] 未知${label}：${missing.join(', ')}（可选：${ids.join(', ')}）`)
+    process.exit(1)
+  }
+  const selected = all.filter((item) => wanted.includes(item.id ?? item[0]))
+  if (!selected.length) {
+    console.error(`[fail] ${label}过滤后为空，拒绝空跑通过`)
+    process.exit(1)
+  }
+  return selected
+}
+
 /** 五档必测视口（docs/spec/10 §3 / spec 14 §8.2 第 11 条） */
 export const DEVICES = [
   { id: '375', w: 375, h: 667, label: '小屏手机' },

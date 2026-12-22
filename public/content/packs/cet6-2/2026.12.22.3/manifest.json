@@ -1,0 +1,20 @@
+{
+  "packId": "cet6-2",
+  "version": "2026.12.22.3",
+  "schemaVersion": 1,
+  "name": "六级英语词汇",
+  "count": 2077,
+  "sha256": "f38c66b26b714e232729b0d2e1f2b68083da8f2c1df157d78203970ef4921526",
+  "rawBytes": 69740,
+  "path": "pack.json",
+  "poolRef": {
+    "ver": "2026.12.22.3",
+    "sha256": "ea8fea5c9360d9376491351e9eec1ceac780000e4a4280321fdc6cfd33d68232"
+  },
+  "pool": {
+    "manifestPath": "/content/pool/2026.12.22.3.manifest.json",
+    "path": "/content/pool/2026.12.22.3.json"
+  },
+  "source": "content/source/packs-v1/p/cet6-2/2026.10.1/pack.json",
+  "generatedAt": "2026-12-22T06:34:12.302Z"
+}

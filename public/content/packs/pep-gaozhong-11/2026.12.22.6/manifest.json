@@ -1,0 +1,20 @@
+{
+  "packId": "pep-gaozhong-11",
+  "version": "2026.12.22.6",
+  "schemaVersion": 1,
+  "name": "人教版高中英语-选修11",
+  "count": 309,
+  "sha256": "dc0c3c37878a384ddeb9e2b30c0fdb004adfc575da64b6812c88490bc1df8bc1",
+  "rawBytes": 10339,
+  "path": "pack.json",
+  "poolRef": {
+    "ver": "2026.12.22.6",
+    "sha256": "bcc0ecde798d5a046eb95e35f97f9cba9af0a6d3e83e29f10502cf67e1561b34"
+  },
+  "pool": {
+    "manifestPath": "/content/pool/2026.12.22.6.manifest.json",
+    "path": "/content/pool/2026.12.22.6.json"
+  },
+  "source": "content/source/packs-v1/p/pep-gaozhong-11/2026.10.1/pack.json",
+  "generatedAt": "2026-12-22T07:29:21.597Z"
+}

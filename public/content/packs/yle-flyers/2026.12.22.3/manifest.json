@@ -1,0 +1,20 @@
+{
+  "packId": "yle-flyers",
+  "version": "2026.12.22.3",
+  "schemaVersion": 1,
+  "name": "YLE Flyers 词表（A2）",
+  "count": 504,
+  "sha256": "5ffdb304b45b6a34912cd7d1c6401d4a328d2b1bd2909e17f970b7f5b6937678",
+  "rawBytes": 16764,
+  "path": "pack.json",
+  "poolRef": {
+    "ver": "2026.12.22.3",
+    "sha256": "ea8fea5c9360d9376491351e9eec1ceac780000e4a4280321fdc6cfd33d68232"
+  },
+  "pool": {
+    "manifestPath": "/content/pool/2026.12.22.3.manifest.json",
+    "path": "/content/pool/2026.12.22.3.json"
+  },
+  "source": "content/source/teach/yle-flyers.json",
+  "generatedAt": "2026-12-22T06:34:10.277Z"
+}

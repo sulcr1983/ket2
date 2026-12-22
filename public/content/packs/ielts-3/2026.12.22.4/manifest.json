@@ -1,0 +1,20 @@
+{
+  "packId": "ielts-3",
+  "version": "2026.12.22.4",
+  "schemaVersion": 1,
+  "name": "新东方雅思词汇",
+  "count": 3572,
+  "sha256": "aef95e7b4f5cc46bc6e618f72c52861c10b8b6756efa444b76a09778813593e6",
+  "rawBytes": 120574,
+  "path": "pack.json",
+  "poolRef": {
+    "ver": "2026.12.22.4",
+    "sha256": "60163f3473aacf703a782d170d63108bfb0811749fe70e293f46d768d38ee4d9"
+  },
+  "pool": {
+    "manifestPath": "/content/pool/2026.12.22.4.manifest.json",
+    "path": "/content/pool/2026.12.22.4.json"
+  },
+  "source": "content/source/packs-v1/p/ielts-3/2026.10.1/pack.json",
+  "generatedAt": "2026-12-22T06:40:03.101Z"
+}

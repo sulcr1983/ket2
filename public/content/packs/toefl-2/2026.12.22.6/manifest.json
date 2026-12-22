@@ -1,0 +1,20 @@
+{
+  "packId": "toefl-2",
+  "version": "2026.12.22.6",
+  "schemaVersion": 1,
+  "name": "TOEFL词汇",
+  "count": 9211,
+  "sha256": "e409160c535c71a5374cd448b9609c920b20be65f46e98fec79a9e4ced4f5eff",
+  "rawBytes": 312290,
+  "path": "pack.json",
+  "poolRef": {
+    "ver": "2026.12.22.6",
+    "sha256": "bcc0ecde798d5a046eb95e35f97f9cba9af0a6d3e83e29f10502cf67e1561b34"
+  },
+  "pool": {
+    "manifestPath": "/content/pool/2026.12.22.6.manifest.json",
+    "path": "/content/pool/2026.12.22.6.json"
+  },
+  "source": "content/source/packs-v1/p/toefl-2/2026.10.1/pack.json",
+  "generatedAt": "2026-12-22T07:29:21.955Z"
+}

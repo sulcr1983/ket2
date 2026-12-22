@@ -1,0 +1,20 @@
+{
+  "packId": "waiyanshe-chuzhong-1",
+  "version": "2026.12.22.6",
+  "schemaVersion": 1,
+  "name": "外研社版初中英语-七年级上册",
+  "count": 591,
+  "sha256": "39bd1ea8f1ad5ae1c00c912123192a70583f1bc7fc528f1f60eaf20ef03003ef",
+  "rawBytes": 19660,
+  "path": "pack.json",
+  "poolRef": {
+    "ver": "2026.12.22.6",
+    "sha256": "bcc0ecde798d5a046eb95e35f97f9cba9af0a6d3e83e29f10502cf67e1561b34"
+  },
+  "pool": {
+    "manifestPath": "/content/pool/2026.12.22.6.manifest.json",
+    "path": "/content/pool/2026.12.22.6.json"
+  },
+  "source": "content/source/packs-v1/p/waiyanshe-chuzhong-1/2026.11.1/pack.json",
+  "generatedAt": "2026-12-22T07:29:22.034Z"
+}

@@ -1,0 +1,20 @@
+{
+  "packId": "pep-chuzhong-8-1",
+  "version": "2026.12.22.3",
+  "schemaVersion": 1,
+  "name": "人教版初中英语-八年级上册",
+  "count": 403,
+  "sha256": "6e0b6fcd7387f0b106ed5a31d20167c7a3409c6321a1565acc19b043a8028c6c",
+  "rawBytes": 13449,
+  "path": "pack.json",
+  "poolRef": {
+    "ver": "2026.12.22.3",
+    "sha256": "ea8fea5c9360d9376491351e9eec1ceac780000e4a4280321fdc6cfd33d68232"
+  },
+  "pool": {
+    "manifestPath": "/content/pool/2026.12.22.3.manifest.json",
+    "path": "/content/pool/2026.12.22.3.json"
+  },
+  "source": "content/source/packs-v1/p/pep-chuzhong-8-1/2026.11.1/pack.json",
+  "generatedAt": "2026-12-22T06:34:13.593Z"
+}

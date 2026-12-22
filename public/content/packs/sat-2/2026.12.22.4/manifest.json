@@ -1,0 +1,20 @@
+{
+  "packId": "sat-2",
+  "version": "2026.12.22.4",
+  "schemaVersion": 1,
+  "name": "SAT词汇",
+  "count": 4418,
+  "sha256": "9b22ae7d8227c4622691cfd1a7bb951d6671055f46dd94862f9f6382ebcca58c",
+  "rawBytes": 149324,
+  "path": "pack.json",
+  "poolRef": {
+    "ver": "2026.12.22.4",
+    "sha256": "60163f3473aacf703a782d170d63108bfb0811749fe70e293f46d768d38ee4d9"
+  },
+  "pool": {
+    "manifestPath": "/content/pool/2026.12.22.4.manifest.json",
+    "path": "/content/pool/2026.12.22.4.json"
+  },
+  "source": "content/source/packs-v1/p/sat-2/2026.10.1/pack.json",
+  "generatedAt": "2026-12-22T06:40:03.788Z"
+}

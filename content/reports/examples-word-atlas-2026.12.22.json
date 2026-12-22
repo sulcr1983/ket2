@@ -1,0 +1,43 @@
+{
+  "generatedAt": "2026-12-22T05:20:51.004Z",
+  "source": "word-atlas",
+  "license": "CC BY 4.0",
+  "attribution": "Word Atlas contributors — CC BY 4.0",
+  "aiGenerated": true,
+  "input": "D:/test/_refs/word-atlas/word-atlas.json",
+  "poolVer": "2026.12.11.3",
+  "sourceEntries": 7298,
+  "matched": 7039,
+  "withExamples": 7039,
+  "withCollocations": 7039,
+  "withCefr": 7039,
+  "withSynAnt": 4214,
+  "missingInput": false,
+  "samples": [
+    {
+      "w": "library",
+      "eid": "e_mwvllrs2",
+      "examples": 2
+    },
+    {
+      "w": "Thursday",
+      "eid": "e_4srmzm7m",
+      "examples": 2
+    },
+    {
+      "w": "bedroom",
+      "eid": "e_36d7hg6d",
+      "examples": 2
+    },
+    {
+      "w": "clothes",
+      "eid": "e_itu6mjp2",
+      "examples": 2
+    },
+    {
+      "w": "strong",
+      "eid": "e_ang3s6ys",
+      "examples": 2
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "packId": "chuzhong-3",
+  "version": "2026.12.22.6",
+  "schemaVersion": 1,
+  "name": "新东方初中词汇",
+  "count": 1799,
+  "sha256": "e7e1067d4efc9c0a760055e07b6a1d41276036eb931944163b98f18150a15a25",
+  "rawBytes": 60295,
+  "path": "pack.json",
+  "poolRef": {
+    "ver": "2026.12.22.6",
+    "sha256": "bcc0ecde798d5a046eb95e35f97f9cba9af0a6d3e83e29f10502cf67e1561b34"
+  },
+  "pool": {
+    "manifestPath": "/content/pool/2026.12.22.6.manifest.json",
+    "path": "/content/pool/2026.12.22.6.json"
+  },
+  "source": "content/source/packs-v1/p/chuzhong-3/2026.11.1/pack.json",
+  "generatedAt": "2026-12-22T07:29:20.933Z"
+}

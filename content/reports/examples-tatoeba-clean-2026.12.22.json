@@ -1,0 +1,48 @@
+{
+  "generatedAt": "2026-12-22T07:21:25.433Z",
+  "source": "Tatoeba",
+  "license": "CC BY 2.0 FR",
+  "poolVer": "2026.12.22.4",
+  "inputs": {
+    "en": "D:/test/_refs/tatoeba/eng_sentences.tsv",
+    "zh": "D:/test/_refs/tatoeba/cmn_simplified.tsv",
+    "links": "D:/test/_refs/tatoeba/links.csv"
+  },
+  "skipped": false,
+  "enSentences": 2043615,
+  "zhSentences": 89484,
+  "links": 28781310,
+  "pairs": 156336,
+  "matchedWords": 8236,
+  "examples": 13911,
+  "dropped": {
+    "noTarget": 0,
+    "tooShort": 15132,
+    "tooLong": 5170,
+    "template": 1032,
+    "dupZh": 4717
+  },
+  "samples": [
+    {
+      "en": "Let's have a try.",
+      "zh": "我们试试看！"
+    },
+    {
+      "en": "Let's give it a try.",
+      "zh": "我们试试看！"
+    },
+    {
+      "en": "Let's give it a try!",
+      "zh": "我们试试看！"
+    },
+    {
+      "en": "Let's try and see!",
+      "zh": "我们试试看！"
+    },
+    {
+      "en": "I have to go to sleep.",
+      "zh": "我该去睡觉了。"
+    }
+  ],
+  "reason": ""
+}

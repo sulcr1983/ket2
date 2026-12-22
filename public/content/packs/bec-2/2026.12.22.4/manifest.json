@@ -1,0 +1,20 @@
+{
+  "packId": "bec-2",
+  "version": "2026.12.22.4",
+  "schemaVersion": 1,
+  "name": "商务英语词汇",
+  "count": 2752,
+  "sha256": "824c28885faf66f6ca7001a103c5b651bae0ec2305be809118cd203960c94fc6",
+  "rawBytes": 92689,
+  "path": "pack.json",
+  "poolRef": {
+    "ver": "2026.12.22.4",
+    "sha256": "60163f3473aacf703a782d170d63108bfb0811749fe70e293f46d768d38ee4d9"
+  },
+  "pool": {
+    "manifestPath": "/content/pool/2026.12.22.4.manifest.json",
+    "path": "/content/pool/2026.12.22.4.json"
+  },
+  "source": "content/source/packs-v1/p/bec-2/2026.10.1/pack.json",
+  "generatedAt": "2026-12-22T06:40:02.697Z"
+}

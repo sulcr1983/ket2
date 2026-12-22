@@ -1,11 +1,27 @@
 {
-  "generatedAt": "2026-12-09T09:46:10.711Z",
+  "generatedAt": "2026-12-22T08:10:54.083Z",
   "path": "/content/pack-catalog.json",
   "taxonomy": "content/source/pack-taxonomy.json",
-  "scannedPacks": 83,
+  "scannedPacks": 86,
   "published": 83,
-  "skipped": 0,
-  "skippedDetail": [],
+  "skipped": 3,
+  "skippedDetail": [
+    {
+      "packId": "ket-passages-2026",
+      "version": "2026.12.15.2",
+      "reason": "invalid poolRef.ver"
+    },
+    {
+      "packId": "ket-reading-2026",
+      "version": "2026.12.14.1",
+      "reason": "invalid poolRef.ver"
+    },
+    {
+      "packId": "ket-speaking-2026",
+      "version": "2026.12.15.1",
+      "reason": "invalid poolRef.ver"
+    }
+  ],
   "withPartCount": 3,
   "withStage": 83,
   "withCategory": 83,

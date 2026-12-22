@@ -1,0 +1,20 @@
+{
+  "packId": "pet-b1",
+  "version": "2026.12.22.3",
+  "schemaVersion": 1,
+  "name": "PET 官方词库（B1）",
+  "count": 2851,
+  "sha256": "8e4c3138e46f40cc0a68e1e29804e285cf4511d76c24408925d3754e7b5daa45",
+  "rawBytes": 96062,
+  "path": "pack.json",
+  "poolRef": {
+    "ver": "2026.12.22.3",
+    "sha256": "ea8fea5c9360d9376491351e9eec1ceac780000e4a4280321fdc6cfd33d68232"
+  },
+  "pool": {
+    "manifestPath": "/content/pool/2026.12.22.3.manifest.json",
+    "path": "/content/pool/2026.12.22.3.json"
+  },
+  "source": "content/source/teach/pet-b1.json",
+  "generatedAt": "2026-12-22T06:34:10.112Z"
+}

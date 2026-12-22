@@ -1,0 +1,20 @@
+{
+  "packId": "yle-starters",
+  "version": "2026.12.22.3",
+  "schemaVersion": 1,
+  "name": "YLE Starters 词表（Pre A1）",
+  "count": 441,
+  "sha256": "407e43cb24f8ec97fa7b0855096fe8c6beb5d60147ce6e3674c8fe9c7c1b5884",
+  "rawBytes": 14693,
+  "path": "pack.json",
+  "poolRef": {
+    "ver": "2026.12.22.3",
+    "sha256": "ea8fea5c9360d9376491351e9eec1ceac780000e4a4280321fdc6cfd33d68232"
+  },
+  "pool": {
+    "manifestPath": "/content/pool/2026.12.22.3.manifest.json",
+    "path": "/content/pool/2026.12.22.3.json"
+  },
+  "source": "content/source/teach/yle-starters.json",
+  "generatedAt": "2026-12-22T06:34:10.301Z"
+}

@@ -1,0 +1,158 @@
+{
+  "ver": "2026.12.22.4",
+  "sourceVer": "2026.12.11.3",
+  "poolPath": "D:\\test\\ket2\\content\\pool\\2026.12.11.3.json",
+  "ecdictPath": "D:/test/_refs/ECDICT/ecdict.csv",
+  "wordAtlasIndex": "D:\\test\\ket2\\content\\source\\examples\\word-atlas.json",
+  "tatoebaIndex": "D:\\test\\ket2\\content\\source\\examples\\tatoeba.json",
+  "wordAtlasMatched": 7039,
+  "tatoebaEntries": 8472,
+  "samples": [
+    {
+      "w": "a",
+      "eid": "e_2ocryie5",
+      "zhMore": [
+        "一个",
+        "art. 加法器、地址、振幅、模拟、区域",
+        "n. 天主教徒、灵巧、机敏、第一流、学业成绩达最高标准的评价符号"
+      ],
+      "examples": 4,
+      "wa": false
+    },
+    {
+      "w": "a bit",
+      "eid": "e_zqshezzx",
+      "examples": 1,
+      "wa": false
+    },
+    {
+      "w": "a few",
+      "eid": "e_2zrxtywe",
+      "zhMore": [
+        "一些"
+      ],
+      "examples": 1,
+      "wa": false
+    },
+    {
+      "w": "a lot",
+      "eid": "e_rkon5hz7",
+      "zhMore": [
+        "n. (西)阿洛特、(法)阿洛",
+        "大量、非常"
+      ],
+      "examples": 0,
+      "wa": false
+    },
+    {
+      "w": "a.m.",
+      "eid": "e_r7eidx6o",
+      "zhMore": [
+        "adv. 午夜后至中午前",
+        "上午、午前"
+      ],
+      "examples": 3,
+      "wa": true,
+      "cefr": "A1"
+    },
+    {
+      "w": "abandon",
+      "eid": "e_wobgew2h",
+      "zhMore": [
+        "n. 狂热、放纵、纵情、无拘束、无拘无束",
+        "v. 遗弃、放弃、离弃、丢弃、抛弃"
+      ],
+      "examples": 4,
+      "wa": true,
+      "cefr": "B2"
+    },
+    {
+      "w": "abandonment",
+      "eid": "e_tyb6xsge",
+      "zhMore": [
+        "n. 抛弃、放纵"
+      ],
+      "examples": 1,
+      "wa": false
+    },
+    {
+      "w": "abask",
+      "eid": "e_jlsn6ust",
+      "zhMore": [
+        "adv. 在舒适的温暖中"
+      ],
+      "examples": 0,
+      "wa": false
+    },
+    {
+      "w": "abate",
+      "eid": "e_5yo65r3e",
+      "zhMore": [
+        "v. 减少、废除、减价、还价、使(数量",
+        "n. (英、埃塞)阿巴特"
+      ],
+      "examples": 1,
+      "wa": false
+    },
+    {
+      "w": "abbot",
+      "eid": "e_ybnblk6w",
+      "zhMore": [
+        "n. 大寺院男住持"
+      ],
+      "examples": 0,
+      "wa": false
+    },
+    {
+      "w": "abbreviation",
+      "eid": "e_c32b6bnj",
+      "zhMore": [
+        "n. 省略、节略、缩短、缩略语"
+      ],
+      "examples": 2,
+      "wa": false
+    },
+    {
+      "w": "abecedarian",
+      "eid": "e_wlufjjkn",
+      "zhMore": [
+        "n. 启蒙老师",
+        "adj. 字母、初步"
+      ],
+      "examples": 0,
+      "wa": false
+    }
+  ],
+  "output": {
+    "path": "D:\\test\\ket2\\content\\pool\\2026.12.22.4.json",
+    "manifestPath": "D:\\test\\ket2\\content\\pool\\2026.12.22.4.manifest.json",
+    "publicPath": "D:\\test\\ket2\\public\\content\\pool\\2026.12.22.4.json",
+    "sha256": "60163f3473aacf703a782d170d63108bfb0811749fe70e293f46d768d38ee4d9",
+    "rawBytes": 28510090,
+    "gzipBytes": 8630224,
+    "count": 24079
+  },
+  "before": {
+    "total": 24079,
+    "zhMore": 15750,
+    "defEn": 19759,
+    "forms": 2573,
+    "ph": 22705,
+    "examTags": 2790,
+    "examples": 0,
+    "collocations": 0,
+    "cefr": 0
+  },
+  "after": {
+    "total": 24079,
+    "zhMore": 20443,
+    "defEn": 22524,
+    "forms": 15187,
+    "ph": 22757,
+    "examTags": 14147,
+    "examples": 10565,
+    "collocations": 7039,
+    "cefr": 7039
+  },
+  "gzipOver12MB": false
+}

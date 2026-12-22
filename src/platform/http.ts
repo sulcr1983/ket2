@@ -52,3 +52,19 @@ export async function sha256Hex(bytes: Uint8Array): Promise<string> {
   const digest = await crypto.subtle.digest('SHA-256', bytes as unknown as BufferSource)
   return [...new Uint8Array(digest)].map((byte) => byte.toString(16).padStart(2, '0')).join('')
 }
+
+/**
+ * 透明解压 gzip 字节（D-242）。
+ * 全词池以 `<ver>.json.gz` 发布，绕开 Cloudflare Pages 单文件 25MiB 上限；
+ * 解压后得到与 manifest.rawBytes / sha256 完全一致的原始字节，校验语义不变。
+ * 依赖原生 DecompressionStream（Chrome 80+/Safari 16.4+/Firefox 113+，家庭自用设备满足）。
+ */
+export async function gunzip(bytes: Uint8Array): Promise<Uint8Array> {
+  if (typeof DecompressionStream === 'undefined') {
+    throw new Error('当前浏览器不支持 gzip 解压，请更新浏览器后重试')
+  }
+  const stream = new Blob([bytes as unknown as BlobPart])
+    .stream()
+    .pipeThrough(new DecompressionStream('gzip'))
+  return new Uint8Array(await new Response(stream).arrayBuffer())
+}

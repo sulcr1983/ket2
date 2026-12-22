@@ -1,0 +1,20 @@
+{
+  "packId": "cet4-2",
+  "version": "2026.12.22.3",
+  "schemaVersion": 1,
+  "name": "四级英语词汇（正序版）",
+  "count": 3739,
+  "sha256": "b61fa6cbbbf8febfd2873c5ff78070762952cc0fa50c0ab1cfc480d96621cfa8",
+  "rawBytes": 126263,
+  "path": "pack.json",
+  "poolRef": {
+    "ver": "2026.12.22.3",
+    "sha256": "ea8fea5c9360d9376491351e9eec1ceac780000e4a4280321fdc6cfd33d68232"
+  },
+  "pool": {
+    "manifestPath": "/content/pool/2026.12.22.3.manifest.json",
+    "path": "/content/pool/2026.12.22.3.json"
+  },
+  "source": "content/source/packs-v1/p/cet4-2/2026.10.1/pack.json",
+  "generatedAt": "2026-12-22T06:34:12.229Z"
+}

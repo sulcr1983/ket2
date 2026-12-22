@@ -18,6 +18,7 @@ import {
   isContentWorkerUnavailable,
 } from './content-worker-client'
 import { installPackData, type InstallResult } from './install'
+import { prefetchPackMedia } from './media-warm'
 
 export type NetworkKind = 'wifi' | 'cellular' | 'unknown'
 export type DownloadPhase = 'pack' | 'pool' | 'entries'
@@ -217,6 +218,7 @@ export async function downloadPack(
         ...(options.signal ? { signal: options.signal } : {}),
         ...(options.now !== undefined ? { now: options.now } : {}),
       })
+      if (result.installed) void prefetchPackMedia(db, result.packId).catch(() => {})
       return {
         installed: result.installed,
         skipped: false,
@@ -276,6 +278,7 @@ export async function downloadPack(
     onProgress: (p) =>
       options.onProgress?.({ phase: 'entries', received: p.done, total: p.total }),
   })
+  if (result.installed) void prefetchPackMedia(db, result.packId).catch(() => {})
   return {
     installed: result.installed,
     skipped: false,

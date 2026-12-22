@@ -1,0 +1,20 @@
+{
+  "packId": "chuzhong-2",
+  "version": "2026.12.22.6",
+  "schemaVersion": 1,
+  "name": "初中英语词汇（正序版）",
+  "count": 1413,
+  "sha256": "7f32f191491a23d81743e28e6d7e5c47a9ef5a532fe5aa1006398a98cf7f3abe",
+  "rawBytes": 47183,
+  "path": "pack.json",
+  "poolRef": {
+    "ver": "2026.12.22.6",
+    "sha256": "bcc0ecde798d5a046eb95e35f97f9cba9af0a6d3e83e29f10502cf67e1561b34"
+  },
+  "pool": {
+    "manifestPath": "/content/pool/2026.12.22.6.manifest.json",
+    "path": "/content/pool/2026.12.22.6.json"
+  },
+  "source": "content/source/packs-v1/p/chuzhong-2/2026.11.1/pack.json",
+  "generatedAt": "2026-12-22T07:29:20.909Z"
+}

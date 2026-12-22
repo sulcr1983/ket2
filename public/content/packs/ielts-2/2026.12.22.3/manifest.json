@@ -1,0 +1,20 @@
+{
+  "packId": "ielts-2",
+  "version": "2026.12.22.3",
+  "schemaVersion": 1,
+  "name": "雅思词汇（正序版）",
+  "count": 3421,
+  "sha256": "0604eef9be43f68cc88ce5be25e4f4c939668ccc2ffa92e509d4a62f4a31c844",
+  "rawBytes": 115446,
+  "path": "pack.json",
+  "poolRef": {
+    "ver": "2026.12.22.3",
+    "sha256": "ea8fea5c9360d9376491351e9eec1ceac780000e4a4280321fdc6cfd33d68232"
+  },
+  "pool": {
+    "manifestPath": "/content/pool/2026.12.22.3.manifest.json",
+    "path": "/content/pool/2026.12.22.3.json"
+  },
+  "source": "content/source/packs-v1/p/ielts-2/2026.10.1/pack.json",
+  "generatedAt": "2026-12-22T06:34:12.946Z"
+}

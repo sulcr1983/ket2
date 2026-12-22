@@ -10,7 +10,7 @@ let name: string
 let db: IDBDatabase
 let requests: string[]
 
-const POOL_PATH = '/content/pool/2026.12.11.3.json'
+const POOL_PATH = '/content/pool/2026.12.22.6.json'
 
 function stubPublicFetch(): void {
   requests = []
@@ -45,7 +45,7 @@ describe('first-run preparation (D-204)', () => {
       poolInstalled: true,
       packInstalled: true,
       packId: 'ket-core-parts',
-      version: '2026.12.11.3',
+      version: '2026.12.22.6',
     })
     // 词池只下载一次：装入门词包时复用已装词池，不再拉第二遍 13MB。
     expect(requests.filter((path) => path === POOL_PATH)).toHaveLength(1)
@@ -81,7 +81,7 @@ describe('first-run preparation (D-204)', () => {
     stubPublicFetch()
     await put(db, 'meta', {
       k: 'pool',
-      ver: '2026.12.11.3',
+      ver: '2026.12.22.6',
       sha256: 'a'.repeat(64),
       count: 24079,
       importedAt: 1,

@@ -58,3 +58,14 @@ KET_V1_POOL=content/source/pool/lex/2026.12.5.json node content/scripts/convert-
 7. `build-media-index.mjs`：生成 `public/content/media-index.json`，供应用按 eid→slug 取词图/词音/例句路径。
 
 > 媒体来源与许可：ECDICT（MIT，仅中文）、OpenMoji/Mulberry（CC BY-SA 4.0）、ARASAAC（CC BY-NC-SA 4.0，仅家庭自用），见 `content/source/NOTICE-*.md`。
+
+---
+
+## 3. 完整内容层与例句（D-242 需求定稿，未实施；暂停代码）
+
+1. `enrich-pool-full.mjs`：以现有 V3 池为基底，复用 `content/registry/identity-registry.json`；从 ECDICT（MIT）补 `zhMore/defEn/forms/ph/examTags/collins/frq/bnc`，并合并现有 V1 源包与教学层释义；只补缺失/规范化，不覆盖已有主释义。
+2. `import-tatoeba.mjs`：读取 Tatoeba 导出（sentences + links），按目标词/规则词形匹配、要求中文译文、长度与重复过滤，生成 `examples[]`（`src:'tatoeba'`、`license:'CC BY 2.0 FR'`、句子 id 作 attribution）。
+3. `import-word-atlas.mjs`：读取 word-atlas（CC BY 4.0，AI 生成，约 7,298 词）作为例句/搭配/同反义/CEFR 补充；优先 `ex[0]`，标注 `src:'word-atlas'` 与 `aiGenerated:true`。
+4. 现有 `tip/kidEx/senses[].ex` 与 KET/PET 教学层例句优先保留；无可靠例句留空，不伪造。
+5. `build-media-index.mjs` 继续生成媒体索引；`prefetchPackMedia` 在词库包安装/更新后按包后台预下载图片/词音/例句音（D-240/D-242）。
+6. 全字段池版本升级；实测 gzip 后记录 manifest/报告，硬上限 `12MB gzip`；旧池版本保留不可变。

@@ -1,0 +1,20 @@
+{
+  "packId": "kaoyan-2",
+  "version": "2026.12.22.4",
+  "schemaVersion": 1,
+  "name": "考研英语词汇",
+  "count": 4532,
+  "sha256": "c61740eb9779c6c63a8cbbef643dc594a9446dc30ae8fbe9549888559430315a",
+  "rawBytes": 153212,
+  "path": "pack.json",
+  "poolRef": {
+    "ver": "2026.12.22.4",
+    "sha256": "60163f3473aacf703a782d170d63108bfb0811749fe70e293f46d768d38ee4d9"
+  },
+  "pool": {
+    "manifestPath": "/content/pool/2026.12.22.4.manifest.json",
+    "path": "/content/pool/2026.12.22.4.json"
+  },
+  "source": "content/source/packs-v1/p/kaoyan-2/2026.10.1/pack.json",
+  "generatedAt": "2026-12-22T06:40:03.137Z"
+}

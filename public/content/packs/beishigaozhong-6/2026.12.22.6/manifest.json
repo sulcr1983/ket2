@@ -1,0 +1,20 @@
+{
+  "packId": "beishigaozhong-6",
+  "version": "2026.12.22.6",
+  "schemaVersion": 1,
+  "name": "北师大版高中选修六",
+  "count": 271,
+  "sha256": "b4f1a3a4e0fad759865de19231424dcde5f9df17716b34fc879dfe42158736e3",
+  "rawBytes": 9083,
+  "path": "pack.json",
+  "poolRef": {
+    "ver": "2026.12.22.6",
+    "sha256": "bcc0ecde798d5a046eb95e35f97f9cba9af0a6d3e83e29f10502cf67e1561b34"
+  },
+  "pool": {
+    "manifestPath": "/content/pool/2026.12.22.6.manifest.json",
+    "path": "/content/pool/2026.12.22.6.json"
+  },
+  "source": "content/source/packs-v1/p/beishigaozhong-6/2026.10.1/pack.json",
+  "generatedAt": "2026-12-22T07:29:20.656Z"
+}

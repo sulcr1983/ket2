@@ -1,0 +1,20 @@
+{
+  "packId": "yle-movers",
+  "version": "2026.12.22.6",
+  "schemaVersion": 1,
+  "name": "YLE Movers 词表（A1）",
+  "count": 353,
+  "sha256": "2a1dc1f575f239feedbce2e3d6c38fcc166e8cf709266a4d908384f291b97b4c",
+  "rawBytes": 11781,
+  "path": "pack.json",
+  "poolRef": {
+    "ver": "2026.12.22.6",
+    "sha256": "bcc0ecde798d5a046eb95e35f97f9cba9af0a6d3e83e29f10502cf67e1561b34"
+  },
+  "pool": {
+    "manifestPath": "/content/pool/2026.12.22.6.manifest.json",
+    "path": "/content/pool/2026.12.22.6.json"
+  },
+  "source": "content/source/teach/yle-movers.json",
+  "generatedAt": "2026-12-22T07:29:19.210Z"
+}

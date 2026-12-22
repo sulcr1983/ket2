@@ -1,0 +1,20 @@
+{
+  "packId": "cet4-3",
+  "version": "2026.12.22.3",
+  "schemaVersion": 1,
+  "name": "新东方四级词汇",
+  "count": 2607,
+  "sha256": "7cb905979e0eb86dea736931e2ec00ec20792be4188fc6d1fb5d13cd84ada802",
+  "rawBytes": 87763,
+  "path": "pack.json",
+  "poolRef": {
+    "ver": "2026.12.22.3",
+    "sha256": "ea8fea5c9360d9376491351e9eec1ceac780000e4a4280321fdc6cfd33d68232"
+  },
+  "pool": {
+    "manifestPath": "/content/pool/2026.12.22.3.manifest.json",
+    "path": "/content/pool/2026.12.22.3.json"
+  },
+  "source": "content/source/packs-v1/p/cet4-3/2026.10.1/pack.json",
+  "generatedAt": "2026-12-22T06:34:12.258Z"
+}

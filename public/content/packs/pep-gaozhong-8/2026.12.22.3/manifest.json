@@ -1,0 +1,20 @@
+{
+  "packId": "pep-gaozhong-8",
+  "version": "2026.12.22.3",
+  "schemaVersion": 1,
+  "name": "人教版高中英语-选修8",
+  "count": 420,
+  "sha256": "84cc0b414944516b9f1c82f6b50dc6356ec295461f4896252b831eb9aef5d73e",
+  "rawBytes": 14000,
+  "path": "pack.json",
+  "poolRef": {
+    "ver": "2026.12.22.3",
+    "sha256": "ea8fea5c9360d9376491351e9eec1ceac780000e4a4280321fdc6cfd33d68232"
+  },
+  "pool": {
+    "manifestPath": "/content/pool/2026.12.22.3.manifest.json",
+    "path": "/content/pool/2026.12.22.3.json"
+  },
+  "source": "content/source/packs-v1/p/pep-gaozhong-8/2026.10.1/pack.json",
+  "generatedAt": "2026-12-22T06:34:13.761Z"
+}

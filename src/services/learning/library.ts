@@ -17,13 +17,35 @@ export interface VocabularySense {
   ex?: { en?: string; zh?: string }
 }
 
+export interface VocabularyExample {
+  en: string
+  zh?: string
+  src?: string
+  license?: string
+  attribution?: string
+  aiGenerated?: boolean
+}
+
 export interface VocabularyItem {
   packId: string
   eid: string
+  slug?: string
   w: string
   ph?: string
   zh: string
+  zhMore?: string[]
   defEn?: string[]
+  forms?: string
+  examTags?: string[]
+  examples?: VocabularyExample[]
+  collocations?: string[]
+  cefr?: string
+  synonyms?: string[]
+  antonyms?: string[]
+  wordFamily?: string[]
+  frq?: string | number
+  collins?: string | number
+  bnc?: string | number
   /** 教学层补充字段（spec 05 §1.2；有则展示，不伪造） */
   kidZh?: string
   kidColl?: string
@@ -49,9 +71,22 @@ interface PackRecord {
 
 interface EntryRecord {
   eid?: string
+  slug?: string
   w?: string
   ph?: string
   zh?: string
+  zhMore?: string[]
+  forms?: string
+  examTags?: string[]
+  examples?: VocabularyExample[]
+  collocations?: string[]
+  cefr?: string
+  synonyms?: string[]
+  antonyms?: string[]
+  wordFamily?: string[]
+  frq?: string | number
+  collins?: string | number
+  bnc?: string | number
   kidZh?: string
   kidColl?: string
   kidScene?: string
@@ -180,10 +215,23 @@ export async function listVocabulary(
     items.push({
       packId,
       eid: candidate.eid,
+      slug: entry.slug,
       w: entry.w,
       ph: entry.ph,
       zh: entry.zh ?? entry.senses?.[0]?.zh ?? '',
+      zhMore: entry.zhMore,
       defEn: entry.defEn,
+      forms: entry.forms,
+      examTags: entry.examTags,
+      examples: entry.examples,
+      collocations: entry.collocations,
+      cefr: entry.cefr,
+      synonyms: entry.synonyms,
+      antonyms: entry.antonyms,
+      wordFamily: entry.wordFamily,
+      frq: entry.frq,
+      collins: entry.collins,
+      bnc: entry.bnc,
       kidZh: entry.kidZh,
       kidColl: entry.kidColl,
       kidScene: entry.kidScene,

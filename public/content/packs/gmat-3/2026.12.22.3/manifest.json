@@ -1,0 +1,20 @@
+{
+  "packId": "gmat-3",
+  "version": "2026.12.22.3",
+  "schemaVersion": 1,
+  "name": "新东方GMAT词汇",
+  "count": 3046,
+  "sha256": "987063fac6a01f48ac1311ea50a3bd7edbdec46055ee1321118c09a6c1b4c551",
+  "rawBytes": 102687,
+  "path": "pack.json",
+  "poolRef": {
+    "ver": "2026.12.22.3",
+    "sha256": "ea8fea5c9360d9376491351e9eec1ceac780000e4a4280321fdc6cfd33d68232"
+  },
+  "pool": {
+    "manifestPath": "/content/pool/2026.12.22.3.manifest.json",
+    "path": "/content/pool/2026.12.22.3.json"
+  },
+  "source": "content/source/packs-v1/p/gmat-3/2026.10.1/pack.json",
+  "generatedAt": "2026-12-22T06:34:12.731Z"
+}

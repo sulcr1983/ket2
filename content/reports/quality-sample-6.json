@@ -1,0 +1,61 @@
+{
+  "poolVer": "2026.12.22.6",
+  "samples": {
+    "common": 100,
+    "poly": 50,
+    "confuse": 30
+  },
+  "metrics": {
+    "total": 24079,
+    "exampleTargetHitRate": 95.9,
+    "exampleTotal": 28915,
+    "traditionalResidualWords": 0,
+    "dupZhMoreWords": 102,
+    "coverage": {
+      "zh": {
+        "n": 24079,
+        "pct": 100
+      },
+      "zhMore": {
+        "n": 20443,
+        "pct": 84.9
+      },
+      "defEn": {
+        "n": 22524,
+        "pct": 93.5
+      },
+      "forms": {
+        "n": 15187,
+        "pct": 63.1
+      },
+      "ph": {
+        "n": 22757,
+        "pct": 94.5
+      },
+      "examTags": {
+        "n": 14147,
+        "pct": 58.8
+      },
+      "examples": {
+        "n": 10337,
+        "pct": 42.9
+      },
+      "collocations": {
+        "n": 7039,
+        "pct": 29.2
+      },
+      "cefr": {
+        "n": 7039,
+        "pct": 29.2
+      },
+      "synonyms": {
+        "n": 3793,
+        "pct": 15.8
+      },
+      "antonyms": {
+        "n": 2216,
+        "pct": 9.2
+      }
+    }
+  }
+}

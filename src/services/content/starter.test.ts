@@ -46,7 +46,7 @@ describe('starter pack bootstrap', () => {
       installed: true,
       skipped: false,
       packId: 'ket-core-parts',
-      version: '2026.12.11.3',
+      version: '2026.12.22.6',
       entries: 24079,
     })
     const pack = await get<Record<string, unknown>>(db, 'packs', 'ket-core-parts')
@@ -98,7 +98,7 @@ describe('starter pack bootstrap', () => {
     const catalog = readJson<{ packs?: Array<{ packId: string; poolVer?: string }> }>(
       'public/content/pack-catalog.json',
     )
-    expect(manifest.ver).toBe('2026.12.11.3')
+    expect(manifest.ver).toBe('2026.12.22.6')
     expect(catalog.packs?.length).toBeGreaterThan(0)
     expect(catalog.packs?.every((pack) => pack.poolVer === manifest.ver)).toBe(true)
     const starterManifest = readJson<PackManifest>(`public${DEFAULT_STARTER_BASE_URL}/manifest.json`)

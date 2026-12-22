@@ -1,0 +1,18 @@
+{
+  "sourcePoolVer": "2026.12.22.5",
+  "requested": 8,
+  "alreadyPresent": 3,
+  "added": 5,
+  "addedWithEcdict": 3,
+  "addedNoData": 2,
+  "newSlugs": [
+    "defenestration",
+    "petrichor",
+    "quintessential",
+    "limerence",
+    "schadenfreud"
+  ],
+  "ver": null,
+  "apply": false,
+  "newTotal": 24084
+}

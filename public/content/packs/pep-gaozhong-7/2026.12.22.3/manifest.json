@@ -1,0 +1,20 @@
+{
+  "packId": "pep-gaozhong-7",
+  "version": "2026.12.22.3",
+  "schemaVersion": 1,
+  "name": "人教版高中英语-选修7",
+  "count": 384,
+  "sha256": "49d8dc850e33b2bcefaeee2c7b3408ada4f3226ae383379ec2ac3e987149435f",
+  "rawBytes": 12812,
+  "path": "pack.json",
+  "poolRef": {
+    "ver": "2026.12.22.3",
+    "sha256": "ea8fea5c9360d9376491351e9eec1ceac780000e4a4280321fdc6cfd33d68232"
+  },
+  "pool": {
+    "manifestPath": "/content/pool/2026.12.22.3.manifest.json",
+    "path": "/content/pool/2026.12.22.3.json"
+  },
+  "source": "content/source/packs-v1/p/pep-gaozhong-7/2026.10.1/pack.json",
+  "generatedAt": "2026-12-22T06:34:13.749Z"
+}

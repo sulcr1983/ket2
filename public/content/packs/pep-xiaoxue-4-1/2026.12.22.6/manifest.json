@@ -1,0 +1,20 @@
+{
+  "packId": "pep-xiaoxue-4-1",
+  "version": "2026.12.22.6",
+  "schemaVersion": 1,
+  "name": "人教版小学英语-四年级上册",
+  "count": 79,
+  "sha256": "10e7502d523ff038801a7a6f7770ce988108313f9983a06102c72db202b9f85e",
+  "rawBytes": 2776,
+  "path": "pack.json",
+  "poolRef": {
+    "ver": "2026.12.22.6",
+    "sha256": "bcc0ecde798d5a046eb95e35f97f9cba9af0a6d3e83e29f10502cf67e1561b34"
+  },
+  "pool": {
+    "manifestPath": "/content/pool/2026.12.22.6.manifest.json",
+    "path": "/content/pool/2026.12.22.6.json"
+  },
+  "source": "content/source/packs-v1/p/pep-xiaoxue-4-1/2026.11.1/pack.json",
+  "generatedAt": "2026-12-22T07:29:21.678Z"
+}

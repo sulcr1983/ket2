@@ -1,0 +1,41 @@
+{
+  "generatedAt": "2026-12-22T06:28:16.596Z",
+  "source": "Tatoeba",
+  "license": "CC BY 2.0 FR",
+  "poolVer": "2026.12.22.2",
+  "inputs": {
+    "en": "D:/test/_refs/tatoeba/eng_sentences.tsv",
+    "zh": "D:/test/_refs/tatoeba/cmn_sentences.tsv",
+    "links": "D:/test/_refs/tatoeba/links.csv"
+  },
+  "skipped": false,
+  "enSentences": 2043615,
+  "zhSentences": 89484,
+  "links": 3935317,
+  "pairs": 54779,
+  "matchedWords": 6183,
+  "examples": 10358,
+  "samples": [
+    {
+      "en": "Let's try it.",
+      "zh": "我們試試看！"
+    },
+    {
+      "en": "Let's have a try.",
+      "zh": "我們試試看！"
+    },
+    {
+      "en": "Let's give it a try.",
+      "zh": "我們試試看！"
+    },
+    {
+      "en": "Let's try!",
+      "zh": "我們試試看！"
+    },
+    {
+      "en": "Let's give it a try!",
+      "zh": "我們試試看！"
+    }
+  ],
+  "reason": ""
+}

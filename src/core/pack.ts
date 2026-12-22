@@ -77,6 +77,8 @@ export interface PoolManifest {
   sha256: string
   rawBytes: number
   gzipBytes?: number
+  /** D-242：池以 gzip 发布（绕开 Pages 单文件 25MiB 上限），前端下载后透明解压 */
+  encoding?: 'gzip'
   [key: string]: unknown
 }
 
