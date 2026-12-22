@@ -96,11 +96,16 @@ describe('available quiz packs', () => {
     })
 
     const list = await listAvailableQuizPacks(db)
-    expect(list.map((pack) => pack.packId)).toEqual(['ket-reading-2026', 'ket-reading-2025'])
-    expect(list[1]).toMatchObject({
+    expect(list.map((pack) => pack.packId)).toEqual([
+      'ket-reading-2026',
+      'a2key-2022-sample',
+      'cloze-passages-a2',
+      'ket-reading-2025',
+    ])
+    expect(list[3]).toMatchObject({
       state: 'installed',
       baseUrl: '/content/packs/ket-reading-2025/2025.12.1.1',
     })
-    expect(list[1]?.installed).toMatchObject({ questionCount: 1 })
+    expect(list[3]?.installed).toMatchObject({ questionCount: 1 })
   })
 })

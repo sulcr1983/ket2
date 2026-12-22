@@ -1,0 +1,923 @@
+{
+  "generatedAt": "2026-12-22T08:45:18.492Z",
+  "questionSource": "content/source/data/questions-a2key-sample.json",
+  "packSource": "content/source/packs-v1/p/ket-builtin-original/2026.11.17/pack.json",
+  "packSourceQuestionUnits": 226,
+  "jsonQuestionObjects": 22,
+  "delta": 204,
+  "contentDifferences": 231,
+  "deltaExplanation": [
+    "题库包按「题」计数：完形填空按空拆成多题（r5 6 题、l2 5 题），文本块不作为题目对象。",
+    "questions.json 按「对象」计数：set-stem 文本块各占 1 个对象，完形填空整篇占 1 个对象。",
+    "因此 226 − 22 = 204。",
+    "逐题比对发现 231 处差异，见 mapping[].problems / packOnly / jsonOnly。"
+  ],
+  "mapping": [
+    {
+      "packPartId": "r1",
+      "packNo": 1,
+      "partNo": 1,
+      "derivedBy": "section+no",
+      "packKind": "mc",
+      "packQuestions": 192,
+      "jsonObjects": 0,
+      "jsonUnits": 0,
+      "stemId": null,
+      "stemType": null,
+      "stemTextMatch": null,
+      "problems": []
+    },
+    {
+      "packPartId": "r2",
+      "packNo": 2,
+      "partNo": 2,
+      "derivedBy": "section+no",
+      "packKind": "match",
+      "packQuestions": 7,
+      "jsonObjects": 8,
+      "jsonUnits": 7,
+      "stemId": "a2k22r2s1",
+      "stemType": "set-stem",
+      "stemTextMatch": false,
+      "problems": [
+        "stem text differs from JSON blocks",
+        "r2#1: answer letter B vs Chrissie",
+        "r2#2: answer letter C vs Danni",
+        "r2#3: answer letter A vs Tasha",
+        "r2#4: answer letter C vs Danni",
+        "r2#5: answer letter B vs Chrissie",
+        "r2#6: answer letter A vs Chrissie",
+        "r2#7: answer letter C vs Tasha"
+      ]
+    },
+    {
+      "packPartId": "r3",
+      "packNo": 3,
+      "partNo": 3,
+      "derivedBy": "section+no",
+      "packKind": "mc",
+      "packQuestions": 5,
+      "jsonObjects": 6,
+      "jsonUnits": 5,
+      "stemId": "a2k22r3s1",
+      "stemType": "set-stem",
+      "stemTextMatch": false,
+      "problems": [
+        "stem text differs from JSON blocks",
+        "r3#1: options differ",
+        "r3#1: answer 0 vs 1",
+        "r3#2: options differ",
+        "r3#2: answer 1 vs 0",
+        "r3#3: options differ",
+        "r3#3: answer 1 vs 2",
+        "r3#4: options differ",
+        "r3#4: answer 0 vs 1",
+        "r3#5: options differ",
+        "r3#5: answer 2 vs 0"
+      ]
+    },
+    {
+      "packPartId": "r4",
+      "packNo": 4,
+      "partNo": 4,
+      "derivedBy": "section+no",
+      "packKind": "cloze-mc",
+      "packQuestions": 6,
+      "jsonObjects": 7,
+      "jsonUnits": 6,
+      "stemId": "a2k22r4s1",
+      "stemType": "set-stem",
+      "stemTextMatch": false,
+      "problems": [
+        "stem text differs from JSON blocks",
+        "r4#1: options differ",
+        "r4#1: answer 2 vs 1",
+        "r4#2: options differ",
+        "r4#2: answer 0 vs 1",
+        "r4#3: options differ",
+        "r4#3: answer 2 vs 0",
+        "r4#4: options differ",
+        "r4#5: options differ",
+        "r4#6: options differ",
+        "r4#6: answer 1 vs 2"
+      ]
+    },
+    {
+      "packPartId": "r5",
+      "packNo": 5,
+      "partNo": 5,
+      "derivedBy": "section+no",
+      "packKind": "cloze-open",
+      "packQuestions": 6,
+      "jsonObjects": 1,
+      "jsonUnits": 6,
+      "stemId": "a2k22r5s1",
+      "stemType": "cloze",
+      "stemTextMatch": false,
+      "problems": [
+        "stem text differs from JSON blocks",
+        "r5#1: accept differs",
+        "r5#2: accept differs",
+        "r5#3: accept differs",
+        "r5#4: accept differs",
+        "r5#5: accept differs",
+        "r5#6: accept differs"
+      ]
+    }
+  ],
+  "packOnly": [
+    {
+      "packPartId": "r1",
+      "no": 1
+    },
+    {
+      "packPartId": "r1",
+      "no": 2
+    },
+    {
+      "packPartId": "r1",
+      "no": 3
+    },
+    {
+      "packPartId": "r1",
+      "no": 4
+    },
+    {
+      "packPartId": "r1",
+      "no": 5
+    },
+    {
+      "packPartId": "r1",
+      "no": 6
+    },
+    {
+      "packPartId": "r1",
+      "no": 7
+    },
+    {
+      "packPartId": "r1",
+      "no": 8
+    },
+    {
+      "packPartId": "r1",
+      "no": 9
+    },
+    {
+      "packPartId": "r1",
+      "no": 10
+    },
+    {
+      "packPartId": "r1",
+      "no": 11
+    },
+    {
+      "packPartId": "r1",
+      "no": 12
+    },
+    {
+      "packPartId": "r1",
+      "no": 13
+    },
+    {
+      "packPartId": "r1",
+      "no": 14
+    },
+    {
+      "packPartId": "r1",
+      "no": 15
+    },
+    {
+      "packPartId": "r1",
+      "no": 16
+    },
+    {
+      "packPartId": "r1",
+      "no": 17
+    },
+    {
+      "packPartId": "r1",
+      "no": 18
+    },
+    {
+      "packPartId": "r1",
+      "no": 19
+    },
+    {
+      "packPartId": "r1",
+      "no": 20
+    },
+    {
+      "packPartId": "r1",
+      "no": 21
+    },
+    {
+      "packPartId": "r1",
+      "no": 22
+    },
+    {
+      "packPartId": "r1",
+      "no": 23
+    },
+    {
+      "packPartId": "r1",
+      "no": 24
+    },
+    {
+      "packPartId": "r1",
+      "no": 25
+    },
+    {
+      "packPartId": "r1",
+      "no": 26
+    },
+    {
+      "packPartId": "r1",
+      "no": 27
+    },
+    {
+      "packPartId": "r1",
+      "no": 28
+    },
+    {
+      "packPartId": "r1",
+      "no": 29
+    },
+    {
+      "packPartId": "r1",
+      "no": 30
+    },
+    {
+      "packPartId": "r1",
+      "no": 31
+    },
+    {
+      "packPartId": "r1",
+      "no": 32
+    },
+    {
+      "packPartId": "r1",
+      "no": 33
+    },
+    {
+      "packPartId": "r1",
+      "no": 34
+    },
+    {
+      "packPartId": "r1",
+      "no": 35
+    },
+    {
+      "packPartId": "r1",
+      "no": 36
+    },
+    {
+      "packPartId": "r1",
+      "no": 37
+    },
+    {
+      "packPartId": "r1",
+      "no": 38
+    },
+    {
+      "packPartId": "r1",
+      "no": 39
+    },
+    {
+      "packPartId": "r1",
+      "no": 40
+    },
+    {
+      "packPartId": "r1",
+      "no": 41
+    },
+    {
+      "packPartId": "r1",
+      "no": 42
+    },
+    {
+      "packPartId": "r1",
+      "no": 43
+    },
+    {
+      "packPartId": "r1",
+      "no": 44
+    },
+    {
+      "packPartId": "r1",
+      "no": 45
+    },
+    {
+      "packPartId": "r1",
+      "no": 46
+    },
+    {
+      "packPartId": "r1",
+      "no": 47
+    },
+    {
+      "packPartId": "r1",
+      "no": 48
+    },
+    {
+      "packPartId": "r1",
+      "no": 49
+    },
+    {
+      "packPartId": "r1",
+      "no": 50
+    },
+    {
+      "packPartId": "r1",
+      "no": 51
+    },
+    {
+      "packPartId": "r1",
+      "no": 52
+    },
+    {
+      "packPartId": "r1",
+      "no": 53
+    },
+    {
+      "packPartId": "r1",
+      "no": 54
+    },
+    {
+      "packPartId": "r1",
+      "no": 55
+    },
+    {
+      "packPartId": "r1",
+      "no": 56
+    },
+    {
+      "packPartId": "r1",
+      "no": 57
+    },
+    {
+      "packPartId": "r1",
+      "no": 58
+    },
+    {
+      "packPartId": "r1",
+      "no": 59
+    },
+    {
+      "packPartId": "r1",
+      "no": 60
+    },
+    {
+      "packPartId": "r1",
+      "no": 61
+    },
+    {
+      "packPartId": "r1",
+      "no": 62
+    },
+    {
+      "packPartId": "r1",
+      "no": 63
+    },
+    {
+      "packPartId": "r1",
+      "no": 64
+    },
+    {
+      "packPartId": "r1",
+      "no": 65
+    },
+    {
+      "packPartId": "r1",
+      "no": 66
+    },
+    {
+      "packPartId": "r1",
+      "no": 67
+    },
+    {
+      "packPartId": "r1",
+      "no": 68
+    },
+    {
+      "packPartId": "r1",
+      "no": 69
+    },
+    {
+      "packPartId": "r1",
+      "no": 70
+    },
+    {
+      "packPartId": "r1",
+      "no": 71
+    },
+    {
+      "packPartId": "r1",
+      "no": 72
+    },
+    {
+      "packPartId": "r1",
+      "no": 73
+    },
+    {
+      "packPartId": "r1",
+      "no": 74
+    },
+    {
+      "packPartId": "r1",
+      "no": 75
+    },
+    {
+      "packPartId": "r1",
+      "no": 76
+    },
+    {
+      "packPartId": "r1",
+      "no": 77
+    },
+    {
+      "packPartId": "r1",
+      "no": 78
+    },
+    {
+      "packPartId": "r1",
+      "no": 79
+    },
+    {
+      "packPartId": "r1",
+      "no": 80
+    },
+    {
+      "packPartId": "r1",
+      "no": 81
+    },
+    {
+      "packPartId": "r1",
+      "no": 82
+    },
+    {
+      "packPartId": "r1",
+      "no": 83
+    },
+    {
+      "packPartId": "r1",
+      "no": 84
+    },
+    {
+      "packPartId": "r1",
+      "no": 85
+    },
+    {
+      "packPartId": "r1",
+      "no": 86
+    },
+    {
+      "packPartId": "r1",
+      "no": 87
+    },
+    {
+      "packPartId": "r1",
+      "no": 88
+    },
+    {
+      "packPartId": "r1",
+      "no": 89
+    },
+    {
+      "packPartId": "r1",
+      "no": 90
+    },
+    {
+      "packPartId": "r1",
+      "no": 91
+    },
+    {
+      "packPartId": "r1",
+      "no": 92
+    },
+    {
+      "packPartId": "r1",
+      "no": 93
+    },
+    {
+      "packPartId": "r1",
+      "no": 94
+    },
+    {
+      "packPartId": "r1",
+      "no": 95
+    },
+    {
+      "packPartId": "r1",
+      "no": 96
+    },
+    {
+      "packPartId": "r1",
+      "no": 97
+    },
+    {
+      "packPartId": "r1",
+      "no": 98
+    },
+    {
+      "packPartId": "r1",
+      "no": 99
+    },
+    {
+      "packPartId": "r1",
+      "no": 100
+    },
+    {
+      "packPartId": "r1",
+      "no": 101
+    },
+    {
+      "packPartId": "r1",
+      "no": 102
+    },
+    {
+      "packPartId": "r1",
+      "no": 103
+    },
+    {
+      "packPartId": "r1",
+      "no": 104
+    },
+    {
+      "packPartId": "r1",
+      "no": 105
+    },
+    {
+      "packPartId": "r1",
+      "no": 106
+    },
+    {
+      "packPartId": "r1",
+      "no": 107
+    },
+    {
+      "packPartId": "r1",
+      "no": 108
+    },
+    {
+      "packPartId": "r1",
+      "no": 109
+    },
+    {
+      "packPartId": "r1",
+      "no": 110
+    },
+    {
+      "packPartId": "r1",
+      "no": 111
+    },
+    {
+      "packPartId": "r1",
+      "no": 112
+    },
+    {
+      "packPartId": "r1",
+      "no": 113
+    },
+    {
+      "packPartId": "r1",
+      "no": 114
+    },
+    {
+      "packPartId": "r1",
+      "no": 115
+    },
+    {
+      "packPartId": "r1",
+      "no": 116
+    },
+    {
+      "packPartId": "r1",
+      "no": 117
+    },
+    {
+      "packPartId": "r1",
+      "no": 118
+    },
+    {
+      "packPartId": "r1",
+      "no": 119
+    },
+    {
+      "packPartId": "r1",
+      "no": 120
+    },
+    {
+      "packPartId": "r1",
+      "no": 121
+    },
+    {
+      "packPartId": "r1",
+      "no": 122
+    },
+    {
+      "packPartId": "r1",
+      "no": 123
+    },
+    {
+      "packPartId": "r1",
+      "no": 124
+    },
+    {
+      "packPartId": "r1",
+      "no": 125
+    },
+    {
+      "packPartId": "r1",
+      "no": 126
+    },
+    {
+      "packPartId": "r1",
+      "no": 127
+    },
+    {
+      "packPartId": "r1",
+      "no": 128
+    },
+    {
+      "packPartId": "r1",
+      "no": 129
+    },
+    {
+      "packPartId": "r1",
+      "no": 130
+    },
+    {
+      "packPartId": "r1",
+      "no": 131
+    },
+    {
+      "packPartId": "r1",
+      "no": 132
+    },
+    {
+      "packPartId": "r1",
+      "no": 133
+    },
+    {
+      "packPartId": "r1",
+      "no": 134
+    },
+    {
+      "packPartId": "r1",
+      "no": 135
+    },
+    {
+      "packPartId": "r1",
+      "no": 136
+    },
+    {
+      "packPartId": "r1",
+      "no": 137
+    },
+    {
+      "packPartId": "r1",
+      "no": 138
+    },
+    {
+      "packPartId": "r1",
+      "no": 139
+    },
+    {
+      "packPartId": "r1",
+      "no": 140
+    },
+    {
+      "packPartId": "r1",
+      "no": 141
+    },
+    {
+      "packPartId": "r1",
+      "no": 142
+    },
+    {
+      "packPartId": "r1",
+      "no": 143
+    },
+    {
+      "packPartId": "r1",
+      "no": 144
+    },
+    {
+      "packPartId": "r1",
+      "no": 145
+    },
+    {
+      "packPartId": "r1",
+      "no": 146
+    },
+    {
+      "packPartId": "r1",
+      "no": 147
+    },
+    {
+      "packPartId": "r1",
+      "no": 148
+    },
+    {
+      "packPartId": "r1",
+      "no": 149
+    },
+    {
+      "packPartId": "r1",
+      "no": 150
+    },
+    {
+      "packPartId": "r1",
+      "no": 151
+    },
+    {
+      "packPartId": "r1",
+      "no": 152
+    },
+    {
+      "packPartId": "r1",
+      "no": 153
+    },
+    {
+      "packPartId": "r1",
+      "no": 154
+    },
+    {
+      "packPartId": "r1",
+      "no": 155
+    },
+    {
+      "packPartId": "r1",
+      "no": 156
+    },
+    {
+      "packPartId": "r1",
+      "no": 157
+    },
+    {
+      "packPartId": "r1",
+      "no": 158
+    },
+    {
+      "packPartId": "r1",
+      "no": 159
+    },
+    {
+      "packPartId": "r1",
+      "no": 160
+    },
+    {
+      "packPartId": "r1",
+      "no": 161
+    },
+    {
+      "packPartId": "r1",
+      "no": 162
+    },
+    {
+      "packPartId": "r1",
+      "no": 163
+    },
+    {
+      "packPartId": "r1",
+      "no": 164
+    },
+    {
+      "packPartId": "r1",
+      "no": 165
+    },
+    {
+      "packPartId": "r1",
+      "no": 166
+    },
+    {
+      "packPartId": "r1",
+      "no": 167
+    },
+    {
+      "packPartId": "r1",
+      "no": 168
+    },
+    {
+      "packPartId": "r1",
+      "no": 169
+    },
+    {
+      "packPartId": "r1",
+      "no": 170
+    },
+    {
+      "packPartId": "r1",
+      "no": 171
+    },
+    {
+      "packPartId": "r1",
+      "no": 172
+    },
+    {
+      "packPartId": "r1",
+      "no": 173
+    },
+    {
+      "packPartId": "r1",
+      "no": 174
+    },
+    {
+      "packPartId": "r1",
+      "no": 175
+    },
+    {
+      "packPartId": "r1",
+      "no": 176
+    },
+    {
+      "packPartId": "r1",
+      "no": 177
+    },
+    {
+      "packPartId": "r1",
+      "no": 178
+    },
+    {
+      "packPartId": "r1",
+      "no": 179
+    },
+    {
+      "packPartId": "r1",
+      "no": 180
+    },
+    {
+      "packPartId": "r1",
+      "no": 181
+    },
+    {
+      "packPartId": "r1",
+      "no": 182
+    },
+    {
+      "packPartId": "r1",
+      "no": 183
+    },
+    {
+      "packPartId": "r1",
+      "no": 184
+    },
+    {
+      "packPartId": "r1",
+      "no": 185
+    },
+    {
+      "packPartId": "r1",
+      "no": 186
+    },
+    {
+      "packPartId": "r1",
+      "no": 187
+    },
+    {
+      "packPartId": "r1",
+      "no": 188
+    },
+    {
+      "packPartId": "r1",
+      "no": 189
+    },
+    {
+      "packPartId": "r1",
+      "no": 190
+    },
+    {
+      "packPartId": "r1",
+      "no": 191
+    },
+    {
+      "packPartId": "r1",
+      "no": 192
+    }
+  ],
+  "jsonOnly": [],
+  "unmapped": [
+    {
+      "packPartId": "l1",
+      "packNo": 10,
+      "reason": "no audio and not a reading part"
+    },
+    {
+      "packPartId": "l2",
+      "packNo": 2,
+      "reason": "no audio and not a reading part"
+    }
+  ],
+  "sourceAnomalies": [],
+  "packQuestionsWithoutStemFields": 226,
+  "missingStem": [],
+  "missingStemInScope": [],
+  "excludedForMissingStem": 0,
+  "deferredListening": [],
+  "deferredListeningCount": 0,
+  "notes": [
+    "题库包内题目对象只有 no/opts/answer/img/accept/vocab，没有题干、id、解析；题干与解析全部来自 questions.json。",
+    "本轮入库 22 题（part 2–3–4–5），因缺题干剔除 0 题。",
+    "听力等后置对象共 0 个（D-176 第 2 条）；其中 set-stem 的 blocks 为空、题干在 script 里。"
+  ]
+}

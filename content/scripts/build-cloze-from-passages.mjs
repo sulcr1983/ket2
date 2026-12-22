@@ -28,7 +28,7 @@ const arg = (name, fallback) => {
 const readJson = (p) => JSON.parse(readFileSync(resolve(root, p), 'utf8'))
 
 const passagesDir = resolve(root, arg('passages', 'content/source/data/passages'))
-const poolPath = resolve(root, arg('pool', 'public/content/pool/2026.12.22.1.json'))
+const poolPath = resolve(root, arg('pool', 'public/content/pool/2026.12.22.6.json'))
 const outPath = resolve(root, arg('out', 'content/source/data/questions-cloze-passages.json'))
 const reportPath = resolve(root, arg('report', 'content/reports/cloze-passages-build.json'))
 const limit = Number(arg('limit', '24'))
@@ -40,19 +40,33 @@ const wordInfo = new Map() // lw -> { pos, frq }
 const byPos = { n: new Map(), v: new Map(), a: new Map() } // lw -> frq
 function posClass(pos) {
   if (!pos) return null
-  const p = String(pos).toLowerCase().trim()
-  if (/^(n|noun)\b/.test(p) || p.startsWith('n')) return 'n'
-  if (/^(v|verb)\b/.test(p) || p.startsWith('v')) return 'v'
-  if (/^(adj|a)\b/.test(p) || p.startsWith('a') || p.startsWith('j')) return 'a'
+  const p = String(pos).toLowerCase().trim().replace(/\.$/, '')
+  if (p === 'n' || p === 'noun') return 'n'
+  if (p === 'v' || p === 'vi' || p === 'vt' || p === 'verb') return 'v'
+  if (p === 'a' || p === 'adj' || p === 'adjective') return 'a'
   return null
+}
+/** 词池 senses[].pos 推断唯一词性（歧义词返回 null，不用于 Part 4 挖空）。 */
+function entryPos(e) {
+  const set = new Set()
+  for (const s of Array.isArray(e.senses) ? e.senses : []) {
+    const pc = posClass(s?.pos)
+    if (pc) set.add(pc)
+  }
+  if (set.size === 0) {
+    const pc = posClass(String(e.zh ?? '').trim().split(/\s/)[0])
+    if (pc) set.add(pc)
+  }
+  if (set.size !== 1) return null
+  return [...set][0]
 }
 for (const e of pool.entries ?? []) {
   const lw = String(e.w ?? '').toLowerCase()
   if (!/^[a-z]{3,15}$/.test(lw)) continue
-  const pc = posClass(e.pos)
+  const pc = entryPos(e)
   if (!pc) continue
   const frq = Number.isFinite(e.frq) ? e.frq : 999999
-  if (!wordInfo.has(lw)) wordInfo.set(lw, { pos: pc, frq })
+  if (!wordInfo.has(lw) || frq < wordInfo.get(lw).frq) wordInfo.set(lw, { pos: pc, frq })
   const bucket = byPos[pc]
   if (!bucket.has(lw) || frq < bucket.get(lw)) bucket.set(lw, frq)
 }
@@ -86,10 +100,26 @@ const fnv = (s) => {
 }
 const hashSort = (arr, seed) => [...arr].sort((a, b) => fnv(seed + a) - fnv(seed + b))
 
-function pickDistractors(pos, frq, correctLw, need) {
+/** 粗略词尾形态（-ing / -ed / -s / 原形），让干扰项与原词屈折形态一致。 */
+function suffixClass(w) {
+  if (w.endsWith('ing')) return 'ing'
+  if (w.endsWith('ed') && w.length > 4) return 'ed'
+  if (w.endsWith('s') && !w.endsWith('ss')) return 's'
+  return ''
+}
+
+function pickDistractors(pos, frq, correctLw, need, avoid = new Set()) {
   const arr = posArrays[pos]
   const L = correctLw.length
-  const near = arr.filter((x) => x.w !== correctLw && Math.abs(x.w.length - L) <= 3 && !STOP.has(x.w))
+  const sc = suffixClass(correctLw)
+  const near = arr.filter(
+    (x) =>
+      x.w !== correctLw &&
+      !avoid.has(x.w) &&
+      suffixClass(x.w) === sc &&
+      Math.abs(x.w.length - L) <= 3 &&
+      !STOP.has(x.w),
+  )
   near.sort((x, y) => Math.abs(x.frq - frq) - Math.abs(y.frq - frq) || x.w.localeCompare(y.w))
   const out = []
   for (const cand of near) {
@@ -142,12 +172,20 @@ for (const f of files) {
   for (const m of en.matchAll(/[A-Za-z][A-Za-z']*/g)) {
     tokens.push({ word: m[0], start: m.index, end: m.index + m[0].length })
   }
+  const textWords = new Set(tokens.map((t) => t.word.toLowerCase()))
+  const counts = new Map()
+  for (const t of tokens) {
+    const lw = t.word.toLowerCase()
+    counts.set(lw, (counts.get(lw) ?? 0) + 1)
+  }
 
   // Part 4：实词挖空
   const chosen4 = []
   const used4 = new Set()
   for (const tk of tokens) {
     const lw = tk.word.toLowerCase()
+    if (/^[A-Z]/.test(tk.word)) continue // 跳过标题/专名等大写词
+    if ((counts.get(lw) ?? 0) > 1) continue // 同篇重复词已泄露答案
     if (lw.length < 4 || lw.length > 12) continue
     if (STOP.has(lw) || FUNC.has(lw)) continue
     if (used4.has(lw)) continue
@@ -175,7 +213,7 @@ for (const f of files) {
     })
     picks.forEach((p, i) => {
       const correct = p.lw
-      const distractors = pickDistractors(p.pos, p.frq, correct, 2)
+      const distractors = pickDistractors(p.pos, p.frq, correct, 2, textWords)
       if (distractors.length < 2) return // 干扰项不足则跳过该空（极端情况）
       const options = hashSort([correct, ...distractors], `${setId4}#${i + 1}#${correct}`)
       const answer = options.indexOf(correct)
@@ -203,6 +241,8 @@ for (const f of files) {
   const used5 = new Set()
   for (const tk of tokens) {
     const lw = tk.word.toLowerCase()
+    if (/^[A-Z]/.test(tk.word)) continue
+    if ((counts.get(lw) ?? 0) > 1) continue
     if (!FUNC.has(lw)) continue
     if (lw.length > 5) continue
     if (used5.has(lw)) continue

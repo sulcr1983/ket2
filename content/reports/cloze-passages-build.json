@@ -1,0 +1,903 @@
+{
+  "generatedAt": "2026-12-22T15:26:58.789Z",
+  "level": "A2",
+  "limit": 1000,
+  "passages": [
+    {
+      "file": "cefr-a2-1-s1.json",
+      "id": "cefr-a2-1-s1",
+      "title": "1 (A2)（1/3）",
+      "part4Gaps": 6,
+      "part5Gaps": 6
+    },
+    {
+      "file": "cefr-a2-1-s2.json",
+      "id": "cefr-a2-1-s2",
+      "title": "1 (A2)（2/3）",
+      "part4Gaps": 6,
+      "part5Gaps": 6
+    },
+    {
+      "file": "cefr-a2-1-s3.json",
+      "id": "cefr-a2-1-s3",
+      "title": "1 (A2)（3/3）",
+      "part4Gaps": 0,
+      "part5Gaps": 6
+    },
+    {
+      "file": "cefr-a2-10-s1.json",
+      "id": "cefr-a2-10-s1",
+      "title": "10 (A2)（1/3）",
+      "part4Gaps": 6,
+      "part5Gaps": 6
+    },
+    {
+      "file": "cefr-a2-10-s2.json",
+      "id": "cefr-a2-10-s2",
+      "title": "10 (A2)（2/3）",
+      "part4Gaps": 0,
+      "part5Gaps": 6
+    },
+    {
+      "file": "cefr-a2-10-s3.json",
+      "id": "cefr-a2-10-s3",
+      "title": "10 (A2)（3/3）",
+      "part4Gaps": 0,
+      "part5Gaps": 6
+    },
+    {
+      "file": "cefr-a2-11-s1.json",
+      "id": "cefr-a2-11-s1",
+      "title": "11 (A2)（1/2）",
+      "part4Gaps": 4,
+      "part5Gaps": 6
+    },
+    {
+      "file": "cefr-a2-12-s1.json",
+      "id": "cefr-a2-12-s1",
+      "title": "12 (A2)（1/2）",
+      "part4Gaps": 4,
+      "part5Gaps": 6
+    },
+    {
+      "file": "cefr-a2-12-s2.json",
+      "id": "cefr-a2-12-s2",
+      "title": "12 (A2)（2/2）",
+      "part4Gaps": 0,
+      "part5Gaps": 6
+    },
+    {
+      "file": "cefr-a2-13-s1.json",
+      "id": "cefr-a2-13-s1",
+      "title": "13 (A2)（1/3）",
+      "part4Gaps": 6,
+      "part5Gaps": 6
+    },
+    {
+      "file": "cefr-a2-13-s2.json",
+      "id": "cefr-a2-13-s2",
+      "title": "13 (A2)（2/3）",
+      "part4Gaps": 4,
+      "part5Gaps": 6
+    },
+    {
+      "file": "cefr-a2-13-s3.json",
+      "id": "cefr-a2-13-s3",
+      "title": "13 (A2)（3/3）",
+      "part4Gaps": 0,
+      "part5Gaps": 4
+    },
+    {
+      "file": "cefr-a2-14-s1.json",
+      "id": "cefr-a2-14-s1",
+      "title": "14 (A2)（1/2）",
+      "part4Gaps": 6,
+      "part5Gaps": 6
+    },
+    {
+      "file": "cefr-a2-15-s1.json",
+      "id": "cefr-a2-15-s1",
+      "title": "15 (A2)（1/2）",
+      "part4Gaps": 6,
+      "part5Gaps": 5
+    },
+    {
+      "file": "cefr-a2-16-s1.json",
+      "id": "cefr-a2-16-s1",
+      "title": "16 (A2)（1/3）",
+      "part4Gaps": 6,
+      "part5Gaps": 0
+    },
+    {
+      "file": "cefr-a2-16-s2.json",
+      "id": "cefr-a2-16-s2",
+      "title": "16 (A2)（2/3）",
+      "part4Gaps": 6,
+      "part5Gaps": 6
+    },
+    {
+      "file": "cefr-a2-16-s3.json",
+      "id": "cefr-a2-16-s3",
+      "title": "16 (A2)（3/3）",
+      "part4Gaps": 6,
+      "part5Gaps": 6
+    },
+    {
+      "file": "cefr-a2-17-s1.json",
+      "id": "cefr-a2-17-s1",
+      "title": "17 (A2)（1/2）",
+      "part4Gaps": 5,
+      "part5Gaps": 6
+    },
+    {
+      "file": "cefr-a2-17-s2.json",
+      "id": "cefr-a2-17-s2",
+      "title": "17 (A2)（2/2）",
+      "part4Gaps": 6,
+      "part5Gaps": 6
+    },
+    {
+      "file": "cefr-a2-18-s1.json",
+      "id": "cefr-a2-18-s1",
+      "title": "18 (A2)",
+      "part4Gaps": 6,
+      "part5Gaps": 6
+    },
+    {
+      "file": "cefr-a2-19-s1.json",
+      "id": "cefr-a2-19-s1",
+      "title": "19 (A2)（1/3）",
+      "part4Gaps": 6,
+      "part5Gaps": 6
+    },
+    {
+      "file": "cefr-a2-19-s2.json",
+      "id": "cefr-a2-19-s2",
+      "title": "19 (A2)（2/3）",
+      "part4Gaps": 6,
+      "part5Gaps": 6
+    },
+    {
+      "file": "cefr-a2-19-s3.json",
+      "id": "cefr-a2-19-s3",
+      "title": "19 (A2)（3/3）",
+      "part4Gaps": 5,
+      "part5Gaps": 5
+    },
+    {
+      "file": "cefr-a2-2-s1.json",
+      "id": "cefr-a2-2-s1",
+      "title": "2 (A2)（1/2）",
+      "part4Gaps": 5,
+      "part5Gaps": 6
+    },
+    {
+      "file": "cefr-a2-2-s2.json",
+      "id": "cefr-a2-2-s2",
+      "title": "2 (A2)（2/2）",
+      "part4Gaps": 6,
+      "part5Gaps": 6
+    },
+    {
+      "file": "cefr-a2-20-s1.json",
+      "id": "cefr-a2-20-s1",
+      "title": "20 (A2)（1/2）",
+      "part4Gaps": 4,
+      "part5Gaps": 6
+    },
+    {
+      "file": "cefr-a2-21-s1.json",
+      "id": "cefr-a2-21-s1",
+      "title": "21 (A2)",
+      "part4Gaps": 6,
+      "part5Gaps": 6
+    },
+    {
+      "file": "cefr-a2-22-s1.json",
+      "id": "cefr-a2-22-s1",
+      "title": "22 (A2)（1/3）",
+      "part4Gaps": 6,
+      "part5Gaps": 6
+    },
+    {
+      "file": "cefr-a2-22-s2.json",
+      "id": "cefr-a2-22-s2",
+      "title": "22 (A2)（2/3）",
+      "part4Gaps": 6,
+      "part5Gaps": 6
+    },
+    {
+      "file": "cefr-a2-22-s3.json",
+      "id": "cefr-a2-22-s3",
+      "title": "22 (A2)（3/3）",
+      "part4Gaps": 6,
+      "part5Gaps": 6
+    },
+    {
+      "file": "cefr-a2-23-s1.json",
+      "id": "cefr-a2-23-s1",
+      "title": "23 (A2)（1/2）",
+      "part4Gaps": 6,
+      "part5Gaps": 5
+    },
+    {
+      "file": "cefr-a2-23-s2.json",
+      "id": "cefr-a2-23-s2",
+      "title": "23 (A2)（2/2）",
+      "part4Gaps": 6,
+      "part5Gaps": 6
+    },
+    {
+      "file": "cefr-a2-24-s1.json",
+      "id": "cefr-a2-24-s1",
+      "title": "24 (A2)",
+      "part4Gaps": 6,
+      "part5Gaps": 6
+    },
+    {
+      "file": "cefr-a2-25-s1.json",
+      "id": "cefr-a2-25-s1",
+      "title": "25 (A2)（1/3）",
+      "part4Gaps": 6,
+      "part5Gaps": 6
+    },
+    {
+      "file": "cefr-a2-25-s2.json",
+      "id": "cefr-a2-25-s2",
+      "title": "25 (A2)（2/3）",
+      "part4Gaps": 6,
+      "part5Gaps": 6
+    },
+    {
+      "file": "cefr-a2-26-s1.json",
+      "id": "cefr-a2-26-s1",
+      "title": "26 (A2)（1/2）",
+      "part4Gaps": 6,
+      "part5Gaps": 6
+    },
+    {
+      "file": "cefr-a2-26-s2.json",
+      "id": "cefr-a2-26-s2",
+      "title": "26 (A2)（2/2）",
+      "part4Gaps": 6,
+      "part5Gaps": 6
+    },
+    {
+      "file": "cefr-a2-27-s1.json",
+      "id": "cefr-a2-27-s1",
+      "title": "27 (A2)",
+      "part4Gaps": 6,
+      "part5Gaps": 6
+    },
+    {
+      "file": "cefr-a2-28-s1.json",
+      "id": "cefr-a2-28-s1",
+      "title": "28 (A2)（1/3）",
+      "part4Gaps": 6,
+      "part5Gaps": 6
+    },
+    {
+      "file": "cefr-a2-28-s2.json",
+      "id": "cefr-a2-28-s2",
+      "title": "28 (A2)（2/3）",
+      "part4Gaps": 6,
+      "part5Gaps": 6
+    },
+    {
+      "file": "cefr-a2-29-s1.json",
+      "id": "cefr-a2-29-s1",
+      "title": "29 (A2)（1/2）",
+      "part4Gaps": 6,
+      "part5Gaps": 6
+    },
+    {
+      "file": "cefr-a2-29-s2.json",
+      "id": "cefr-a2-29-s2",
+      "title": "29 (A2)（2/2）",
+      "part4Gaps": 5,
+      "part5Gaps": 6
+    },
+    {
+      "file": "cefr-a2-3-s1.json",
+      "id": "cefr-a2-3-s1",
+      "title": "3 (A2)（1/2）",
+      "part4Gaps": 6,
+      "part5Gaps": 6
+    },
+    {
+      "file": "cefr-a2-30-s1.json",
+      "id": "cefr-a2-30-s1",
+      "title": "30 (A2)",
+      "part4Gaps": 6,
+      "part5Gaps": 6
+    },
+    {
+      "file": "cefr-a2-31-s1.json",
+      "id": "cefr-a2-31-s1",
+      "title": "31 (A2)（1/3）",
+      "part4Gaps": 6,
+      "part5Gaps": 6
+    },
+    {
+      "file": "cefr-a2-31-s2.json",
+      "id": "cefr-a2-31-s2",
+      "title": "31 (A2)（2/3）",
+      "part4Gaps": 6,
+      "part5Gaps": 6
+    },
+    {
+      "file": "cefr-a2-31-s3.json",
+      "id": "cefr-a2-31-s3",
+      "title": "31 (A2)（3/3）",
+      "part4Gaps": 6,
+      "part5Gaps": 4
+    },
+    {
+      "file": "cefr-a2-32-s1.json",
+      "id": "cefr-a2-32-s1",
+      "title": "32 (A2)（1/2）",
+      "part4Gaps": 4,
+      "part5Gaps": 5
+    },
+    {
+      "file": "cefr-a2-32-s2.json",
+      "id": "cefr-a2-32-s2",
+      "title": "32 (A2)（2/2）",
+      "part4Gaps": 0,
+      "part5Gaps": 4
+    },
+    {
+      "file": "cefr-a2-33-s1.json",
+      "id": "cefr-a2-33-s1",
+      "title": "33 (A2)",
+      "part4Gaps": 6,
+      "part5Gaps": 6
+    },
+    {
+      "file": "cefr-a2-34-s1.json",
+      "id": "cefr-a2-34-s1",
+      "title": "34 (A2)（1/3）",
+      "part4Gaps": 6,
+      "part5Gaps": 6
+    },
+    {
+      "file": "cefr-a2-34-s2.json",
+      "id": "cefr-a2-34-s2",
+      "title": "34 (A2)（2/3）",
+      "part4Gaps": 6,
+      "part5Gaps": 6
+    },
+    {
+      "file": "cefr-a2-35-s1.json",
+      "id": "cefr-a2-35-s1",
+      "title": "35 (A2)（1/2）",
+      "part4Gaps": 6,
+      "part5Gaps": 6
+    },
+    {
+      "file": "cefr-a2-35-s2.json",
+      "id": "cefr-a2-35-s2",
+      "title": "35 (A2)（2/2）",
+      "part4Gaps": 6,
+      "part5Gaps": 6
+    },
+    {
+      "file": "cefr-a2-36-s1.json",
+      "id": "cefr-a2-36-s1",
+      "title": "36 (A2)（1/2）",
+      "part4Gaps": 6,
+      "part5Gaps": 6
+    },
+    {
+      "file": "cefr-a2-37-s1.json",
+      "id": "cefr-a2-37-s1",
+      "title": "37 (A2)（1/3）",
+      "part4Gaps": 6,
+      "part5Gaps": 6
+    },
+    {
+      "file": "cefr-a2-37-s2.json",
+      "id": "cefr-a2-37-s2",
+      "title": "37 (A2)（2/3）",
+      "part4Gaps": 5,
+      "part5Gaps": 6
+    },
+    {
+      "file": "cefr-a2-37-s3.json",
+      "id": "cefr-a2-37-s3",
+      "title": "37 (A2)（3/3）",
+      "part4Gaps": 5,
+      "part5Gaps": 0
+    },
+    {
+      "file": "cefr-a2-38-s1.json",
+      "id": "cefr-a2-38-s1",
+      "title": "38 (A2)（1/2）",
+      "part4Gaps": 6,
+      "part5Gaps": 6
+    },
+    {
+      "file": "cefr-a2-38-s2.json",
+      "id": "cefr-a2-38-s2",
+      "title": "38 (A2)（2/2）",
+      "part4Gaps": 0,
+      "part5Gaps": 5
+    },
+    {
+      "file": "cefr-a2-39-s1.json",
+      "id": "cefr-a2-39-s1",
+      "title": "39 (A2)（1/2）",
+      "part4Gaps": 6,
+      "part5Gaps": 6
+    },
+    {
+      "file": "cefr-a2-4-s1.json",
+      "id": "cefr-a2-4-s1",
+      "title": "4 (A2)（1/3）",
+      "part4Gaps": 6,
+      "part5Gaps": 6
+    },
+    {
+      "file": "cefr-a2-4-s2.json",
+      "id": "cefr-a2-4-s2",
+      "title": "4 (A2)（2/3）",
+      "part4Gaps": 6,
+      "part5Gaps": 5
+    },
+    {
+      "file": "cefr-a2-40-s1.json",
+      "id": "cefr-a2-40-s1",
+      "title": "40 (A2)（1/3）",
+      "part4Gaps": 6,
+      "part5Gaps": 6
+    },
+    {
+      "file": "cefr-a2-40-s2.json",
+      "id": "cefr-a2-40-s2",
+      "title": "40 (A2)（2/3）",
+      "part4Gaps": 6,
+      "part5Gaps": 6
+    },
+    {
+      "file": "cefr-a2-41-s1.json",
+      "id": "cefr-a2-41-s1",
+      "title": "41 (A2)（1/2）",
+      "part4Gaps": 6,
+      "part5Gaps": 5
+    },
+    {
+      "file": "cefr-a2-41-s2.json",
+      "id": "cefr-a2-41-s2",
+      "title": "41 (A2)（2/2）",
+      "part4Gaps": 6,
+      "part5Gaps": 6
+    },
+    {
+      "file": "cefr-a2-42-s1.json",
+      "id": "cefr-a2-42-s1",
+      "title": "42 (A2)（1/2）",
+      "part4Gaps": 6,
+      "part5Gaps": 6
+    },
+    {
+      "file": "cefr-a2-43-s1.json",
+      "id": "cefr-a2-43-s1",
+      "title": "43 (A2)（1/3）",
+      "part4Gaps": 4,
+      "part5Gaps": 6
+    },
+    {
+      "file": "cefr-a2-43-s2.json",
+      "id": "cefr-a2-43-s2",
+      "title": "43 (A2)（2/3）",
+      "part4Gaps": 6,
+      "part5Gaps": 6
+    },
+    {
+      "file": "cefr-a2-43-s3.json",
+      "id": "cefr-a2-43-s3",
+      "title": "43 (A2)（3/3）",
+      "part4Gaps": 4,
+      "part5Gaps": 6
+    },
+    {
+      "file": "cefr-a2-44-s1.json",
+      "id": "cefr-a2-44-s1",
+      "title": "44 (A2)（1/2）",
+      "part4Gaps": 6,
+      "part5Gaps": 6
+    },
+    {
+      "file": "cefr-a2-44-s2.json",
+      "id": "cefr-a2-44-s2",
+      "title": "44 (A2)（2/2）",
+      "part4Gaps": 6,
+      "part5Gaps": 6
+    },
+    {
+      "file": "cefr-a2-45-s1.json",
+      "id": "cefr-a2-45-s1",
+      "title": "45 (A2)（1/2）",
+      "part4Gaps": 0,
+      "part5Gaps": 6
+    },
+    {
+      "file": "cefr-a2-46-s1.json",
+      "id": "cefr-a2-46-s1",
+      "title": "46 (A2)（1/3）",
+      "part4Gaps": 6,
+      "part5Gaps": 6
+    },
+    {
+      "file": "cefr-a2-46-s2.json",
+      "id": "cefr-a2-46-s2",
+      "title": "46 (A2)（2/3）",
+      "part4Gaps": 6,
+      "part5Gaps": 6
+    },
+    {
+      "file": "cefr-a2-46-s3.json",
+      "id": "cefr-a2-46-s3",
+      "title": "46 (A2)（3/3）",
+      "part4Gaps": 4,
+      "part5Gaps": 5
+    },
+    {
+      "file": "cefr-a2-47-s1.json",
+      "id": "cefr-a2-47-s1",
+      "title": "47 (A2)（1/2）",
+      "part4Gaps": 6,
+      "part5Gaps": 6
+    },
+    {
+      "file": "cefr-a2-47-s2.json",
+      "id": "cefr-a2-47-s2",
+      "title": "47 (A2)（2/2）",
+      "part4Gaps": 6,
+      "part5Gaps": 6
+    },
+    {
+      "file": "cefr-a2-48-s1.json",
+      "id": "cefr-a2-48-s1",
+      "title": "48 (A2)",
+      "part4Gaps": 6,
+      "part5Gaps": 6
+    },
+    {
+      "file": "cefr-a2-49-s1.json",
+      "id": "cefr-a2-49-s1",
+      "title": "49 (A2)（1/3）",
+      "part4Gaps": 6,
+      "part5Gaps": 6
+    },
+    {
+      "file": "cefr-a2-49-s2.json",
+      "id": "cefr-a2-49-s2",
+      "title": "49 (A2)（2/3）",
+      "part4Gaps": 6,
+      "part5Gaps": 6
+    },
+    {
+      "file": "cefr-a2-49-s3.json",
+      "id": "cefr-a2-49-s3",
+      "title": "49 (A2)（3/3）",
+      "part4Gaps": 4,
+      "part5Gaps": 6
+    },
+    {
+      "file": "cefr-a2-5-s1.json",
+      "id": "cefr-a2-5-s1",
+      "title": "5 (A2)（1/2）",
+      "part4Gaps": 6,
+      "part5Gaps": 6
+    },
+    {
+      "file": "cefr-a2-50-s1.json",
+      "id": "cefr-a2-50-s1",
+      "title": "50 (A2)（1/2）",
+      "part4Gaps": 6,
+      "part5Gaps": 6
+    },
+    {
+      "file": "cefr-a2-50-s2.json",
+      "id": "cefr-a2-50-s2",
+      "title": "50 (A2)（2/2）",
+      "part4Gaps": 6,
+      "part5Gaps": 6
+    },
+    {
+      "file": "cefr-a2-51-s1.json",
+      "id": "cefr-a2-51-s1",
+      "title": "51 (A2)（1/2）",
+      "part4Gaps": 6,
+      "part5Gaps": 6
+    },
+    {
+      "file": "cefr-a2-52-s1.json",
+      "id": "cefr-a2-52-s1",
+      "title": "52 (A2)（1/3）",
+      "part4Gaps": 6,
+      "part5Gaps": 5
+    },
+    {
+      "file": "cefr-a2-52-s2.json",
+      "id": "cefr-a2-52-s2",
+      "title": "52 (A2)（2/3）",
+      "part4Gaps": 6,
+      "part5Gaps": 0
+    },
+    {
+      "file": "cefr-a2-52-s3.json",
+      "id": "cefr-a2-52-s3",
+      "title": "52 (A2)（3/3）",
+      "part4Gaps": 6,
+      "part5Gaps": 0
+    },
+    {
+      "file": "cefr-a2-53-s1.json",
+      "id": "cefr-a2-53-s1",
+      "title": "53 (A2)（1/2）",
+      "part4Gaps": 6,
+      "part5Gaps": 6
+    },
+    {
+      "file": "cefr-a2-53-s2.json",
+      "id": "cefr-a2-53-s2",
+      "title": "53 (A2)（2/2）",
+      "part4Gaps": 6,
+      "part5Gaps": 5
+    },
+    {
+      "file": "cefr-a2-54-s1.json",
+      "id": "cefr-a2-54-s1",
+      "title": "54 (A2)（1/2）",
+      "part4Gaps": 6,
+      "part5Gaps": 6
+    },
+    {
+      "file": "cefr-a2-55-s1.json",
+      "id": "cefr-a2-55-s1",
+      "title": "55 (A2)（1/3）",
+      "part4Gaps": 6,
+      "part5Gaps": 6
+    },
+    {
+      "file": "cefr-a2-55-s2.json",
+      "id": "cefr-a2-55-s2",
+      "title": "55 (A2)（2/3）",
+      "part4Gaps": 6,
+      "part5Gaps": 0
+    },
+    {
+      "file": "cefr-a2-55-s3.json",
+      "id": "cefr-a2-55-s3",
+      "title": "55 (A2)（3/3）",
+      "part4Gaps": 6,
+      "part5Gaps": 6
+    },
+    {
+      "file": "cefr-a2-56-s1.json",
+      "id": "cefr-a2-56-s1",
+      "title": "56 (A2)（1/2）",
+      "part4Gaps": 5,
+      "part5Gaps": 6
+    },
+    {
+      "file": "cefr-a2-56-s2.json",
+      "id": "cefr-a2-56-s2",
+      "title": "56 (A2)（2/2）",
+      "part4Gaps": 6,
+      "part5Gaps": 6
+    },
+    {
+      "file": "cefr-a2-57-s1.json",
+      "id": "cefr-a2-57-s1",
+      "title": "57 (A2)（1/2）",
+      "part4Gaps": 6,
+      "part5Gaps": 6
+    },
+    {
+      "file": "cefr-a2-58-s1.json",
+      "id": "cefr-a2-58-s1",
+      "title": "58 (A2)（1/3）",
+      "part4Gaps": 6,
+      "part5Gaps": 5
+    },
+    {
+      "file": "cefr-a2-58-s2.json",
+      "id": "cefr-a2-58-s2",
+      "title": "58 (A2)（2/3）",
+      "part4Gaps": 5,
+      "part5Gaps": 6
+    },
+    {
+      "file": "cefr-a2-58-s3.json",
+      "id": "cefr-a2-58-s3",
+      "title": "58 (A2)（3/3）",
+      "part4Gaps": 4,
+      "part5Gaps": 6
+    },
+    {
+      "file": "cefr-a2-59-s1.json",
+      "id": "cefr-a2-59-s1",
+      "title": "59 (A2)（1/2）",
+      "part4Gaps": 6,
+      "part5Gaps": 6
+    },
+    {
+      "file": "cefr-a2-59-s2.json",
+      "id": "cefr-a2-59-s2",
+      "title": "59 (A2)（2/2）",
+      "part4Gaps": 5,
+      "part5Gaps": 6
+    },
+    {
+      "file": "cefr-a2-6-s1.json",
+      "id": "cefr-a2-6-s1",
+      "title": "6 (A2)（1/2）",
+      "part4Gaps": 6,
+      "part5Gaps": 6
+    },
+    {
+      "file": "cefr-a2-60-s1.json",
+      "id": "cefr-a2-60-s1",
+      "title": "60 (A2)（1/2）",
+      "part4Gaps": 6,
+      "part5Gaps": 6
+    },
+    {
+      "file": "cefr-a2-61-s1.json",
+      "id": "cefr-a2-61-s1",
+      "title": "61 (A2)（1/3）",
+      "part4Gaps": 4,
+      "part5Gaps": 6
+    },
+    {
+      "file": "cefr-a2-61-s2.json",
+      "id": "cefr-a2-61-s2",
+      "title": "61 (A2)（2/3）",
+      "part4Gaps": 6,
+      "part5Gaps": 6
+    },
+    {
+      "file": "cefr-a2-61-s3.json",
+      "id": "cefr-a2-61-s3",
+      "title": "61 (A2)（3/3）",
+      "part4Gaps": 0,
+      "part5Gaps": 6
+    },
+    {
+      "file": "cefr-a2-62-s1.json",
+      "id": "cefr-a2-62-s1",
+      "title": "62 (A2)（1/2）",
+      "part4Gaps": 6,
+      "part5Gaps": 5
+    },
+    {
+      "file": "cefr-a2-62-s2.json",
+      "id": "cefr-a2-62-s2",
+      "title": "62 (A2)（2/2）",
+      "part4Gaps": 0,
+      "part5Gaps": 6
+    },
+    {
+      "file": "cefr-a2-63-s1.json",
+      "id": "cefr-a2-63-s1",
+      "title": "63 (A2)（1/3）",
+      "part4Gaps": 5,
+      "part5Gaps": 6
+    },
+    {
+      "file": "cefr-a2-63-s2.json",
+      "id": "cefr-a2-63-s2",
+      "title": "63 (A2)（2/3）",
+      "part4Gaps": 6,
+      "part5Gaps": 0
+    },
+    {
+      "file": "cefr-a2-63-s3.json",
+      "id": "cefr-a2-63-s3",
+      "title": "63 (A2)（3/3）",
+      "part4Gaps": 4,
+      "part5Gaps": 6
+    },
+    {
+      "file": "cefr-a2-64-s1.json",
+      "id": "cefr-a2-64-s1",
+      "title": "64 (A2)（1/2）",
+      "part4Gaps": 5,
+      "part5Gaps": 6
+    },
+    {
+      "file": "cefr-a2-64-s2.json",
+      "id": "cefr-a2-64-s2",
+      "title": "64 (A2)（2/2）",
+      "part4Gaps": 5,
+      "part5Gaps": 6
+    },
+    {
+      "file": "cefr-a2-7-s1.json",
+      "id": "cefr-a2-7-s1",
+      "title": "7 (A2)（1/3）",
+      "part4Gaps": 6,
+      "part5Gaps": 6
+    },
+    {
+      "file": "cefr-a2-7-s2.json",
+      "id": "cefr-a2-7-s2",
+      "title": "7 (A2)（2/3）",
+      "part4Gaps": 6,
+      "part5Gaps": 6
+    },
+    {
+      "file": "cefr-a2-8-s1.json",
+      "id": "cefr-a2-8-s1",
+      "title": "8 (A2)（1/2）",
+      "part4Gaps": 6,
+      "part5Gaps": 6
+    },
+    {
+      "file": "cefr-a2-8-s2.json",
+      "id": "cefr-a2-8-s2",
+      "title": "8 (A2)（2/2）",
+      "part4Gaps": 6,
+      "part5Gaps": 6
+    },
+    {
+      "file": "cefr-a2-9-s1.json",
+      "id": "cefr-a2-9-s1",
+      "title": "9 (A2)（1/2）",
+      "part4Gaps": 4,
+      "part5Gaps": 6
+    },
+    {
+      "file": "ket-official-sample-p3-s1.json",
+      "id": "ket-official-sample-p3-s1",
+      "title": "A family of dancers（1/3）",
+      "part4Gaps": 6,
+      "part5Gaps": 6
+    },
+    {
+      "file": "ket-official-sample-p3-s2.json",
+      "id": "ket-official-sample-p3-s2",
+      "title": "A family of dancers（2/3）",
+      "part4Gaps": 6,
+      "part5Gaps": 6
+    },
+    {
+      "file": "ket-official-sample-p3-s3.json",
+      "id": "ket-official-sample-p3-s3",
+      "title": "A family of dancers（3/3）",
+      "part4Gaps": 6,
+      "part5Gaps": 6
+    },
+    {
+      "file": "ket-schools-sample-p3-s1.json",
+      "id": "ket-schools-sample-p3-s1",
+      "title": "Starting at a new school (By Anna Gray, age 11)（1/3）",
+      "part4Gaps": 5,
+      "part5Gaps": 6
+    },
+    {
+      "file": "ket-schools-sample-p3-s2.json",
+      "id": "ket-schools-sample-p3-s2",
+      "title": "Starting at a new school (By Anna Gray, age 11)（2/3）",
+      "part4Gaps": 6,
+      "part5Gaps": 6
+    },
+    {
+      "file": "ket-schools-sample-p3-s3.json",
+      "id": "ket-schools-sample-p3-s3",
+      "title": "Starting at a new school (By Anna Gray, age 11)（3/3）",
+      "part4Gaps": 6,
+      "part5Gaps": 6
+    }
+  ],
+  "skipped": [],
+  "summary": {
+    "passagesProcessed": 127,
+    "objects": 901,
+    "part4Sets": 117,
+    "part5Sets": 121
+  }
+}

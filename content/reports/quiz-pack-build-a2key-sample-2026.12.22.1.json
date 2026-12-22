@@ -1,0 +1,97 @@
+{
+  "generatedAt": "2026-12-22T08:45:18.492Z",
+  "bankId": "a2key-2022-sample",
+  "version": "2026.12.22.1",
+  "title": "A2 Key 2022 样卷 · 阅读 Part 2–5",
+  "level": "A2",
+  "outDir": "public/content/quiz/a2key-2022-sample/2026.12.22.1",
+  "inputs": {
+    "questions": {
+      "path": "content/source/data/questions-a2key-sample.json",
+      "sha256": "57f0f4a405ac17ed17e9c76ce94f290de07ec901b1be6c876f054b6bf42e779e",
+      "questions": 22
+    },
+    "media": {
+      "path": "content/source/packs-v1/p/ket-builtin-original/2026.11.17/pack.json",
+      "sha256": "e65c37a2de04a96c9fa0940908b1a39b8182f559d1815a6fe4675b1f634d7131"
+    }
+  },
+  "output": {
+    "pack": {
+      "path": "pack.json",
+      "sha256": "db9a40b2178dffe1e383c113300cbea498e750f012764d9758223065bd41be66",
+      "rawBytes": 17597
+    },
+    "manifest": {
+      "path": "manifest.json"
+    },
+    "mediaCount": 0,
+    "mediaBytes": 0
+  },
+  "parts": [
+    {
+      "partId": "p2",
+      "name": "Part 2 · 匹配",
+      "type": "set-stem",
+      "count": 8
+    },
+    {
+      "partId": "p3",
+      "name": "Part 3 · 长文阅读",
+      "type": "set-stem",
+      "count": 6
+    },
+    {
+      "partId": "p4",
+      "name": "Part 4 · 选词填空",
+      "type": "set-stem",
+      "count": 7
+    },
+    {
+      "partId": "p5",
+      "name": "Part 5 · 完形填空",
+      "type": "cloze",
+      "count": 1
+    }
+  ],
+  "counts": {
+    "questions": 22,
+    "byType": {
+      "set-stem": 3,
+      "mc3": 18,
+      "cloze": 1
+    },
+    "byPart": [
+      {
+        "partId": "p2",
+        "count": 8
+      },
+      {
+        "partId": "p3",
+        "count": 6
+      },
+      {
+        "partId": "p4",
+        "count": 7
+      },
+      {
+        "partId": "p5",
+        "count": 1
+      }
+    ],
+    "withImage": 0,
+    "uniqueImages": 0
+  },
+  "quoteNormalization": {
+    "stringsChanged": 8,
+    "replaced": {
+      "‘": 0,
+      "’": 0,
+      "“": 26,
+      "”": 26
+    }
+  },
+  "answerTextEmpty": [],
+  "warnings": [],
+  "media": []
+}

@@ -1,0 +1,203 @@
+{
+  "generatedAt": "2026-12-22T15:27:16.253Z",
+  "dir": "public/content/packs/cloze-passages-a2/2026.12.22.1",
+  "manifest": {
+    "packId": "cloze-passages-a2",
+    "version": "2026.12.22.1",
+    "schemaVersion": 1,
+    "count": 901,
+    "rawBytes": 469126,
+    "sha256": "e4eaf54002035a187b3d94538b92df009589b4fa6bdcdb911450e174cfed1910",
+    "path": "pack.json"
+  },
+  "installChainRead": {
+    "manifestOk": true,
+    "packBytesOk": true,
+    "identityOk": true,
+    "note": "模块专属契约断言（assertPack / assertPackManifest 的 quiz 分支）由 T-151 实现，本脚本只复核读取顺序与内容规则。"
+  },
+  "counts": {
+    "questions": 901,
+    "parts": 2,
+    "mediaKeys": 0,
+    "mediaFiles": 0,
+    "byType": {
+      "set-stem": 117,
+      "mc3": 663,
+      "cloze": 121
+    }
+  },
+  "checks": [
+    {
+      "name": "manifest.packId shape",
+      "ok": true,
+      "detail": "cloze-passages-a2"
+    },
+    {
+      "name": "manifest.version numeric",
+      "ok": true,
+      "detail": "2026.12.22.1"
+    },
+    {
+      "name": "manifest.schemaVersion positive integer",
+      "ok": true,
+      "detail": 1
+    },
+    {
+      "name": "manifest.name non-empty",
+      "ok": true
+    },
+    {
+      "name": "manifest.count positive integer",
+      "ok": true,
+      "detail": 901
+    },
+    {
+      "name": "manifest.sha256 hex",
+      "ok": true
+    },
+    {
+      "name": "manifest.rawBytes integer",
+      "ok": true,
+      "detail": 469126
+    },
+    {
+      "name": "manifest.path non-empty",
+      "ok": true,
+      "detail": "pack.json"
+    },
+    {
+      "name": "pack file exists",
+      "ok": true,
+      "detail": "public\\content\\packs\\cloze-passages-a2\\2026.12.22.1\\pack.json"
+    },
+    {
+      "name": "pack rawBytes matches manifest",
+      "ok": true,
+      "detail": 469126
+    },
+    {
+      "name": "pack sha256 matches manifest",
+      "ok": true
+    },
+    {
+      "name": "pack.bankId === manifest.packId",
+      "ok": true,
+      "detail": "cloze-passages-a2"
+    },
+    {
+      "name": "pack.version === manifest.version",
+      "ok": true,
+      "detail": "2026.12.22.1"
+    },
+    {
+      "name": "pack.schemaVersion === manifest.schemaVersion",
+      "ok": true
+    },
+    {
+      "name": "pack.title === manifest.name",
+      "ok": true,
+      "detail": "课文自动完形 · KET 阅读 Part 4–5"
+    },
+    {
+      "name": "pack.level non-empty",
+      "ok": true,
+      "detail": "A2"
+    },
+    {
+      "name": "pack.modules includes quiz",
+      "ok": true,
+      "detail": [
+        "quiz"
+      ]
+    },
+    {
+      "name": "pack.questions is array",
+      "ok": true
+    },
+    {
+      "name": "pack.questions length === manifest.count",
+      "ok": true,
+      "detail": 901
+    },
+    {
+      "name": "pack.parts is non-empty array",
+      "ok": true
+    },
+    {
+      "name": "pack.media is object",
+      "ok": true
+    },
+    {
+      "name": "part p4 id shape",
+      "ok": true,
+      "detail": "p4"
+    },
+    {
+      "name": "part p4 unique",
+      "ok": true
+    },
+    {
+      "name": "part p4 name non-empty",
+      "ok": true
+    },
+    {
+      "name": "part p4 type known",
+      "ok": true,
+      "detail": "set-stem"
+    },
+    {
+      "name": "part p4 count matches questions",
+      "ok": true,
+      "detail": "780 vs 780"
+    },
+    {
+      "name": "part p5 id shape",
+      "ok": true,
+      "detail": "p5"
+    },
+    {
+      "name": "part p5 unique",
+      "ok": true
+    },
+    {
+      "name": "part p5 name non-empty",
+      "ok": true
+    },
+    {
+      "name": "part p5 type known",
+      "ok": true,
+      "detail": "cloze"
+    },
+    {
+      "name": "part p5 count matches questions",
+      "ok": true,
+      "detail": "121 vs 121"
+    },
+    {
+      "name": "sum of part counts === manifest.count",
+      "ok": true
+    },
+    {
+      "name": "no curly quotes left",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "every declared media file exists",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "no orphan media files",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "every media key is used by a question",
+      "ok": true
+    }
+  ],
+  "warnings": [],
+  "errors": []
+}

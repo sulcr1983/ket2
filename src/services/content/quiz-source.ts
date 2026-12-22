@@ -26,6 +26,20 @@ export const QUIZ_PACK_SOURCES: readonly QuizPackSource[] = [
     level: 'A2',
     baseUrl: '/content/packs/ket-reading-2026/2026.12.14.1',
   },
+  {
+    packId: 'a2key-2022-sample',
+    version: '2026.12.22.1',
+    name: 'A2 Key 2022 样卷 · 阅读 Part 2–5',
+    level: 'A2',
+    baseUrl: '/content/packs/a2key-2022-sample/2026.12.22.1',
+  },
+  {
+    packId: 'cloze-passages-a2',
+    version: '2026.12.22.1',
+    name: '课文自动完形 · KET 阅读 Part 4–5',
+    level: 'A2',
+    baseUrl: '/content/packs/cloze-passages-a2/2026.12.22.1',
+  },
 ]
 
 export type AvailableQuizPackState = 'available' | 'installed' | 'needsUpdate'

@@ -79,10 +79,9 @@ describe('shipped content packs', () => {
       assertPack(pack)
       assertPackMatchesManifest(pack, manifest)
 
-      // 真题包（D-175）：没有词池，只核对包内图片是否齐全
+      // 真题包（D-175）：没有词池；纯文本包（无配图）media 可为空，有 media 时逐个核对文件存在
       if (hasQuizModule(pack)) {
         const quiz = pack as QuizPack
-        expect(Object.keys(quiz.media).length).toBeGreaterThan(0)
         for (const path of Object.values(quiz.media)) {
           expect(existsSync(join(dir, path)), `${manifest.packId} is missing media ${path}`).toBe(true)
         }

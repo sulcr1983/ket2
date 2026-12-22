@@ -81,10 +81,19 @@ describe('store packs across modules', () => {
     expect(word?.module).toBeUndefined()
 
     const modules = list.filter((pack) => pack.module)
-    expect(modules.map((pack) => pack.module).sort()).toEqual(['quiz', 'reading', 'speaking'])
+    expect(modules.map((pack) => pack.module).sort()).toEqual([
+      'quiz',
+      'quiz',
+      'quiz',
+      'reading',
+      'speaking',
+    ])
     expect(modules.every((pack) => pack.group === 'modules')).toBe(true)
-    expect(modules.find((pack) => pack.module === 'quiz')).toMatchObject({
-      packId: 'ket-reading-2026',
+    expect(
+      modules.filter((pack) => pack.module === 'quiz').map((pack) => pack.packId),
+    ).toEqual(['ket-reading-2026', 'a2key-2022-sample', 'cloze-passages-a2'])
+    expect(modules.find((pack) => pack.packId === 'ket-reading-2026')).toMatchObject({
+      module: 'quiz',
       state: 'available',
       baseUrl: '/content/packs/ket-reading-2026/2026.12.14.1',
     })

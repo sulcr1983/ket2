@@ -1,0 +1,77 @@
+{
+  "generatedAt": "2026-12-22T15:27:15.119Z",
+  "bankId": "cloze-passages-a2",
+  "version": "2026.12.22.1",
+  "title": "课文自动完形 · KET 阅读 Part 4–5",
+  "level": "A2",
+  "outDir": "public/content/quiz/cloze-passages-a2/2026.12.22.1",
+  "inputs": {
+    "questions": {
+      "path": "content/source/data/questions-cloze-passages.json",
+      "sha256": "d67326b248d4dd0a4ecf0e86663c125a8f2d1887b5859ac1b630de1bdede4ae7",
+      "questions": 901
+    },
+    "media": {
+      "path": "content/source/packs-v1/p/ket-builtin-original/2026.11.17/pack.json",
+      "sha256": "e65c37a2de04a96c9fa0940908b1a39b8182f559d1815a6fe4675b1f634d7131"
+    }
+  },
+  "output": {
+    "pack": {
+      "path": "pack.json",
+      "sha256": "e4eaf54002035a187b3d94538b92df009589b4fa6bdcdb911450e174cfed1910",
+      "rawBytes": 469126
+    },
+    "manifest": {
+      "path": "manifest.json"
+    },
+    "mediaCount": 0,
+    "mediaBytes": 0
+  },
+  "parts": [
+    {
+      "partId": "p4",
+      "name": "Part 4 · 选词填空",
+      "type": "set-stem",
+      "count": 780
+    },
+    {
+      "partId": "p5",
+      "name": "Part 5 · 完形填空",
+      "type": "cloze",
+      "count": 121
+    }
+  ],
+  "counts": {
+    "questions": 901,
+    "byType": {
+      "set-stem": 117,
+      "mc3": 663,
+      "cloze": 121
+    },
+    "byPart": [
+      {
+        "partId": "p4",
+        "count": 780
+      },
+      {
+        "partId": "p5",
+        "count": 121
+      }
+    ],
+    "withImage": 0,
+    "uniqueImages": 0
+  },
+  "quoteNormalization": {
+    "stringsChanged": 663,
+    "replaced": {
+      "‘": 0,
+      "’": 0,
+      "“": 663,
+      "”": 663
+    }
+  },
+  "answerTextEmpty": [],
+  "warnings": [],
+  "media": []
+}
