@@ -541,6 +541,7 @@
   background-repeat: no-repeat;
   border-color: transparent;
   color: var(--color-on-primary);
+  padding: var(--space-5);
   gap: var(--space-2);
 }
 
@@ -770,7 +771,7 @@
 }
 /* 详情紧凑化（D-242）：信息卡收紧内边距与行距，词头卡保留呼吸、例句卡保留组间留白 */
 .word-detail__body .card:not(.word-detail__head) {
-  padding: var(--space-3);
+  padding: var(--space-4);
 }
 .word-detail__body .card:not(.word-detail__head):not(.word-detail__quote) {
   gap: var(--space-1);
@@ -1391,6 +1392,7 @@ button.chip:disabled {
 /* ---------- 反馈 / 提示 ---------- */
 .banner {
   display: flex;
+  flex-wrap: wrap;
   align-items: flex-start;
   gap: 10px;
   padding: 13px 14px;
@@ -1399,6 +1401,12 @@ button.chip:disabled {
   font-weight: 600;
   background: var(--color-surface-muted);
   color: var(--color-primary-deep);
+}
+
+/* 横幅里的操作按钮保持单行，空间不够时换到下一行而不是把文字挤成两行（D-251）。 */
+.banner > .btn {
+  flex: 0 0 auto;
+  white-space: nowrap;
 }
 
 .banner--warn {
@@ -3620,7 +3628,8 @@ button.slot {
   font-size: var(--fs-num);
 }
 
-.content--stats .card--tint {
+/* 仅空态卡居中；掌握卡等数据卡保持左对齐的仪表盘排版（D-251）。 */
+.content--stats .empty.card--tint {
   display: flex;
   align-items: center;
   justify-content: center;
@@ -4018,9 +4027,9 @@ button.slot {
   border-radius: 3px 3px 1px 1px;
 }
 
-/* 30 天热力 */
+/* 12 个月热力（D-246）：53 列自适应，格子保持正方形；不再依赖固定 10px 与横向滚动。 */
 .stats-heat {
-  justify-content: space-between;
+  justify-content: flex-start;
 }
 
 .stats-heat__legend {
@@ -4080,6 +4089,115 @@ button.slot {
 
 .stats-heat__cell[data-level="4"] {
   background: var(--color-heat-4);
+}
+
+/* ---------- D-246 统计页：词库筛选 / 图表 / 年热力 / 留存表 ---------- */
+.stats-pack {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin-top: var(--space-2);
+}
+
+.stats-pack__select {
+  flex: 1;
+  min-width: 0;
+  min-height: 36px;
+  padding: 0 var(--space-3);
+  border: 1px solid var(--color-line);
+  border-radius: 999px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+}
+
+.stats-chart {
+  position: relative;
+  width: 100%;
+  min-height: 60px;
+  height: var(--stats-chart-h, 160px);
+}
+
+/* D-246：图表卡语义钩子（布局沿用 .card，仅保证网格不撑破）。 */
+.stats-forecast,
+.stats-retention,
+.stats-answers {
+  min-width: 0;
+}
+
+.stats-more {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-3);
+  min-width: 0;
+}
+
+.stats-chart canvas {
+  display: block;
+}
+
+.stats-chart-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-3);
+}
+
+@media (min-width: 768px) {
+  .stats-chart-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.stats-heat__scroll {
+  padding-bottom: 2px;
+}
+
+.stats-heat__grid--year {
+  grid-template-columns: repeat(53, minmax(4px, 1fr));
+  grid-template-rows: repeat(7, auto);
+  grid-auto-flow: column;
+  gap: 2px;
+  width: 100%;
+  min-width: 0;
+}
+
+.stats-heat__blank,
+.stats-heat__grid--year .stats-heat__cell {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1;
+  border-radius: 2px;
+}
+
+.stats-heat__grid--year .stats-heat__cell {
+  padding: 0;
+  border: 0;
+  appearance: none;
+}
+
+.stats-retention__table {
+  display: grid;
+  gap: 2px;
+}
+
+.stats-retention__row {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr 1fr;
+  gap: var(--space-2);
+  align-items: center;
+  padding: 6px 0;
+  border-top: 1px solid var(--color-line);
+  font-size: var(--fs-meta);
+}
+
+.stats-retention__row--head {
+  border-top: 0;
+  color: var(--color-text-subtle);
+}
+
+.stats-retention__row span:not(:first-child) {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
 }
 
 /* ---------- 学习日历（D-209 / T-105，2026-12-15） ---------- */
@@ -4267,8 +4385,16 @@ button.slot {
   gap: var(--space-2);
 }
 
+/* 掌握率降为二级数字（与 KPI 数值拉开层级），并显式带标签。 */
+.stats-mastery__head {
+  display: flex;
+  align-items: baseline;
+  gap: 4px;
+  flex: 0 0 auto;
+}
+
 .stats-mastery__rate {
-  font-size: var(--fs-num);
+  font-size: var(--fs-h2);
   line-height: var(--lh-flat);
   color: var(--color-primary);
   letter-spacing: -0.03em;
@@ -4322,6 +4448,13 @@ button.slot {
   gap: var(--space-1);
   overflow: hidden;
   border-radius: var(--radius-card);
+}
+
+/* D-251：关注卡不是数字卡，不继承旧规则 `.content--stats .stats .card` 的 132px 高度与 24px 内边距。 */
+.content--stats .stats .card.stats-attention {
+  min-height: 0;
+  padding: 12px;
+  justify-content: flex-start;
 }
 
 .stats-attention__head {
@@ -5418,6 +5551,18 @@ button.slot {
   font-weight: var(--fw-semibold);
   color: var(--color-primary);
   border-bottom: var(--border-w) dashed var(--color-primary-container);
+}
+
+/* 阅读生词状态（D-248 / LUTE 范式）：学习中=主色实线底；忽略=弱化划线；已知与未标注不强调。 */
+.sent__w.is-learning {
+  color: var(--color-primary);
+  font-weight: var(--fw-semibold);
+  border-bottom: var(--border-w) solid var(--color-primary);
+}
+
+.sent__w.is-ignored {
+  color: var(--color-text-muted);
+  text-decoration: line-through;
 }
 
 /* ---------- 阅读：播放条（容器 + 状态；按钮用既有 .btn / .iconbtn） ---------- */

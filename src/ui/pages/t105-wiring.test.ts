@@ -9,6 +9,7 @@ describe('T-105 stats and rewards wiring (D-209)', () => {
   const stats = read('src/ui/pages/StatsPage.vue')
   const home = read('src/ui/pages/HomePage.vue')
   const calendar = read('src/ui/components/StatsCalendar.vue')
+  const dayDetail = read('src/ui/components/StatsDayDetail.vue')
   const petHouse = read('src/ui/components/PetHouse.vue')
   const examSession = read('src/ui/pages/ExamSessionPage.vue')
   const examReport = read('src/ui/pages/ExamReportPage.vue')
@@ -23,18 +24,20 @@ describe('T-105 stats and rewards wiring (D-209)', () => {
   })
 
   it('shows the month calendar with a daily detail on every tab', () => {
-    expect(stats).toContain('<StatsCalendar />')
+    expect(stats).toContain('<StatsCalendar :pack-id="selectedPackId" />')
     expect(calendar).toContain('getMonthCalendar')
-    expect(calendar).toContain('getDayDetail')
-    expect(calendar).toContain('未计时')
+    expect(calendar).toContain('<StatsDayDetail')
+    // 每日详情独立成 StatsDayDetail，由学习日历打开（年热力图只读，D-251）。
+    expect(dayDetail).toContain('getDayDetail')
+    expect(dayDetail).toContain('未计时')
   })
 
-  it('opens the pet house from home and stats and applies unlocks before reading', () => {
-    for (const page of [home, stats]) {
-      expect(page).toContain('<PetHouse')
-      expect(page).toContain('applyPetUnlocks')
-      expect(page).toContain('宠物小屋')
-    }
+  it('opens the pet house from home; stats stays focused on statistics (D-251)', () => {
+    expect(home).toContain('<PetHouse')
+    expect(home).toContain('applyPetUnlocks')
+    expect(home).toContain('宠物小屋')
+    expect(stats).not.toContain('<PetHouse')
+    expect(stats).not.toContain('宠物小屋')
     expect(petHouse).toContain('equipPetItem')
     expect(petHouse).toContain('getPetShop')
   })

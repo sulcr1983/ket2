@@ -1328,15 +1328,10 @@
   }
 }
 
-/* D-242 修订：独立单词详情页三端限宽（手机全宽、竖屏 --content-max、横屏 --content-max-wide），详情独占整页居中 */
-@container app (min-width: 768px) and (max-width: 1023px) {
+/* D-242 修订：独立单词详情页三端限宽（手机全宽、竖屏/横屏统一 --content-max 舒适阅读行宽），详情独占整页居中 */
+@container app (min-width: 768px) {
   .content--word-detail > .word-detail {
     max-width: var(--content-max);
-  }
-}
-@container app (min-width: 1024px) {
-  .content--word-detail > .word-detail {
-    max-width: var(--content-max-wide);
   }
 }
 
@@ -1470,6 +1465,7 @@
       "kpis kpis"
       "trend trend"
       "heat attention"
+      "more more"
       "mastery side"
       "calendar calendar";
     gap: var(--space-4);
@@ -1518,12 +1514,32 @@
     grid-area: trend;
   }
 
+  /* D-246：到期预测 / 真实留存 / 答题分布 / 间隔与稳定性单独成区，避免自动落入隐式列。 */
+  .content--stats .stats-more {
+    grid-area: more;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-3);
+    min-width: 0;
+  }
+
   .content--stats .stats-mastery {
     grid-area: mastery;
   }
 
+  /* 掌握卡头部保持标题 + 掌握率同一行；元信息可在左侧折行（D-251）。 */
+  .content--stats .stats-mastery .stats-card__head {
+    flex-wrap: nowrap;
+  }
+
+  .content--stats .stats-mastery .stats-card__head > div:first-child {
+    min-width: 0;
+  }
+
   .content--stats .stats-heat {
     grid-area: heat;
+    /* 不再被同一行的「需要关注」卡片拉伸：卡片高度按内容，避免标题与热力格之间出现大块空白。 */
+    align-self: start;
   }
 
   .content--stats .stats-attention-block {
@@ -1532,8 +1548,26 @@
 
   .content--stats .stats-attention-block > .stats {
     display: grid;
-    grid-template-columns: minmax(0, 1fr);
-    gap: var(--space-3);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-2);
+  }
+
+  .content--stats .stats .card.stats-attention {
+    padding: 10px;
+  }
+
+  .content--stats .stats-attention__value {
+    font-size: var(--fs-h2);
+  }
+
+  /* 2×2 紧凑布局下收起副说明（完整口径在 title/aria-label 与点开的 Sheet 里），
+     避免右侧列比左侧热力卡高出一大截。 */
+  .content--stats .stats-attention .meta {
+    display: none;
+  }
+
+  .content--stats .stats-attention__chevron {
+    display: none;
   }
 
   .content--stats .stats-cal {
@@ -1559,7 +1593,28 @@
       "kpis kpis kpis kpis kpis kpis kpis kpis kpis kpis kpis kpis"
       "trend trend trend trend trend trend trend trend mastery mastery mastery mastery"
       "heat heat heat heat heat heat heat heat attention attention attention attention"
+      "more more more more more more more more side side side side"
       "calendar calendar calendar calendar calendar calendar calendar calendar side side side side";
+  }
+}
+
+/* D-251：非单词模块页（真题/读课文/口语）没有侧栏，平板/桌面保持单列铺满，
+   避免落入词表的栅格区域被挤成窄列。 */
+@container app (min-width: 768px) {
+  .content--stats.content--stats--module {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+  }
+
+  .content--stats--module > .stats-main {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+  }
+
+  .content--stats--module .stats-kpis {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 150px), 1fr));
   }
 }
 

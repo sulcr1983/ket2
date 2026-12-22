@@ -7,15 +7,13 @@
  * 样式全部来自 `src/ui/components.css`，本组件不写 scoped（spec 14 §8.2 第 9 条）。
  */
 import { computed, onMounted, ref, shallowRef, watch } from 'vue'
-import SheetShell from '@/ui/components/SheetShell.vue'
+import StatsDayDetail from '@/ui/components/StatsDayDetail.vue'
 import { useApp } from '@/ui/composables/useApp'
 import { userText } from '@/ui/composables/errorText'
 import {
-  getDayDetail,
   getMonthCalendar,
   type CalendarDay,
   type CalendarModuleId,
-  type DayDetail,
   type MonthCalendar,
 } from '@/services/calendar'
 
@@ -27,6 +25,11 @@ const MODULE_NAMES: Record<CalendarModuleId, string> = {
   speaking: '口语',
 }
 
+const props = defineProps<{
+  /** 词库筛选；不传 = 全部已安装词库（D-246）。 */
+  packId?: string
+}>()
+
 const app = useApp()
 
 const now = new Date()
@@ -36,9 +39,8 @@ const month = ref(now.getMonth() + 1)
 const calendar = shallowRef<MonthCalendar>()
 const loading = ref(true)
 const error = ref('')
-const detail = shallowRef<DayDetail>()
 const detailOpen = ref(false)
-const detailLoading = ref(false)
+const selectedDayKey = ref('')
 
 const todayKey = computed(() => {
   const date = new Date()
@@ -51,8 +53,6 @@ const summary = computed(() => {
   return `${calendar.value.activeDays} 天有学习 · 点一天看详情`
 })
 
-const detailTitle = computed(() => detail.value?.label ?? '当天详情')
-
 async function load(): Promise<void> {
   const db = app.db.value
   if (!db) return
@@ -62,7 +62,7 @@ async function load(): Promise<void> {
     calendar.value = await getMonthCalendar(db, {
       year: year.value,
       month: month.value,
-      packId: app.currentPackId.value,
+      ...(props.packId ? { packId: props.packId } : {}),
       now: Date.now(),
     })
   } catch (e) {
@@ -79,19 +79,9 @@ function shift(delta: number): void {
   void load()
 }
 
-async function openDay(dayKey: string): Promise<void> {
-  const db = app.db.value
-  if (!db) return
+function openDay(dayKey: string): void {
+  selectedDayKey.value = dayKey
   detailOpen.value = true
-  detailLoading.value = true
-  try {
-    detail.value = await getDayDetail(db, { dayKey, packId: app.currentPackId.value })
-  } catch (e) {
-    detail.value = undefined
-    error.value = userText(e, '这一天的详情没能加载。')
-  } finally {
-    detailLoading.value = false
-  }
 }
 
 function dayLabel(day: CalendarDay): string {
@@ -99,22 +89,8 @@ function dayLabel(day: CalendarDay): string {
   return `${day.day} 日，${day.actions > 0 ? `学习 ${day.actions} 次（${modules}）` : '没有学习'}${day.dayKey === todayKey.value ? '，今天' : ''}`
 }
 
-function moduleName(id: CalendarModuleId): string {
-  return MODULE_NAMES[id]
-}
-
-function percent(value: number | null): string {
-  return value === null ? '—' : `${Math.round(value * 100)}%`
-}
-
-function duration(ms: number | null): string {
-  if (ms === null) return '未计时'
-  const minutes = Math.floor(ms / 60_000)
-  return minutes <= 0 ? '不到 1 分钟' : `${minutes} 分钟`
-}
-
 watch(
-  () => app.currentPackId.value,
+  () => props.packId,
   () => {
     void load()
   },
@@ -204,57 +180,10 @@ onMounted(() => {
     </div>
   </section>
 
-  <SheetShell v-model:open="detailOpen" :title="detailTitle">
-    <p class="card__title">{{ detailTitle }}</p>
-    <p v-if="detailLoading" class="meta">正在汇总…</p>
-    <template v-else-if="detail">
-      <p class="meta">
-        {{
-          detail.modules.length
-            ? `完成模块：${detail.modules.map(moduleName).join('、')}`
-            : '这一天没有学习记录。'
-        }}
-      </p>
-      <div v-if="detail.modules.length" class="stats-sheet">
-        <div v-if="detail.modules.includes('words')" class="stats-sheet__row">
-          <span class="grow">
-            <b class="entry__name">背单词</b>
-            <span class="entry__sub">
-              新学 {{ detail.words.newLearned }} · 复习 {{ detail.words.reviewed }} · 正确率
-              {{ percent(detail.words.accuracy) }}
-            </span>
-          </span>
-          <span class="chip chip--mint">{{ duration(detail.durationMs.words) }}</span>
-        </div>
-        <div v-if="detail.modules.includes('exam')" class="stats-sheet__row">
-          <span class="grow">
-            <b class="entry__name">真题</b>
-            <span class="entry__sub">
-              {{ detail.quiz.sessions }} 套 · 得分 {{ detail.quiz.score }}/{{ detail.quiz.total }} · 正确率
-              {{ percent(detail.quiz.accuracy) }}
-            </span>
-          </span>
-          <span class="chip chip--mint">{{ duration(detail.durationMs.exam) }}</span>
-        </div>
-        <div v-if="detail.modules.includes('reading')" class="stats-sheet__row">
-          <span class="grow">
-            <b class="entry__name">读课文</b>
-            <span class="entry__sub">读完 {{ detail.reading.completed }} 篇</span>
-          </span>
-          <span class="chip chip--mint">{{ duration(detail.durationMs.reading) }}</span>
-        </div>
-        <div v-if="detail.modules.includes('speaking')" class="stats-sheet__row">
-          <span class="grow">
-            <b class="entry__name">口语</b>
-            <span class="entry__sub">
-              完成 {{ detail.speaking.completed }} 次 · {{ detail.speaking.turns }} 轮 · 平均分
-              {{ detail.speaking.avgScore === null ? '—' : Math.round(detail.speaking.avgScore) }}
-            </span>
-          </span>
-          <span class="chip chip--mint">{{ duration(detail.durationMs.speaking) }}</span>
-        </div>
-      </div>
-      <p class="meta">时长只显示实测值；阅读与口语暂未计时，不估算。</p>
-    </template>
-  </SheetShell>
+  <StatsDayDetail
+    :open="detailOpen"
+    :day-key="selectedDayKey"
+    :pack-id="props.packId"
+    @update:open="(value) => (detailOpen = value)"
+  />
 </template>

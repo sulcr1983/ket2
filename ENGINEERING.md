@@ -12,7 +12,7 @@
 - IndexedDB `xiaos3`；Cache Storage；PWA 壳：vite-plugin-pwa 2.0.0 + Workbox 7.4.1（generateSW/prompt，D-083）。
 - Cloudflare Pages + 1 Worker（L7/S5）+ R2 内容/备份桶；服务端只存/转发，不计算 FSRS/不判分。
 - 同步为普通云存储、不做端到端加密（D-074）；产品文案不得宣称 E2E。
-- 不用 Pinia、图表库、CRDT；页面不直写 IDB/FSRS/Cache。
+- 不用 Pinia、CRDT；除统计页 `chart.js@4` 受控例外（D-246，按需注册、仅统计页）外不用图表库；页面不直写 IDB/FSRS/Cache。
 
 **实际锁定版本**：Vue `3.5.47`、Vite `8.4.1`、`@vitejs/plugin-vue` `6.1.1`、Tailwind CSS `4.3.5`、`@tailwindcss/vite` `4.3.5`、Nuxt UI `4.13.1`、Vue Router `5.6.1`、TypeScript `5.9.3`、Vitest `5.1.2`、ts-fsrs `5.4.2`。TypeScript 7 与 vue-tsc 3.4 不兼容，暂锁 5.9。
 

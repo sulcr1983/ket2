@@ -58,7 +58,9 @@ describe('stats page module tabs', () => {
     expect(page).toContain('v-for="card in attentionCards"')
     expect(page).toContain('class="card stats-attention"')
     expect(page).toContain('v-for="row in masteryRows"')
-    expect(page).toContain('class="card card--row pet-card"')
+    // D-251：统计页不再放入口型卡片（词汇表 / 宠物）；动作卡只保留数据下钻。
+    expect(page).not.toContain('pet-card')
+    expect(page).not.toContain('entry__name">词汇表')
     expect(page).not.toContain('@click="kpiCards"')
   })
 
@@ -67,6 +69,57 @@ describe('stats page module tabs', () => {
     expect(page).toContain('用时缺失不估算')
     expect(page).toContain('统计截至 {{ generatedTime }}')
     expect(page).toContain('数据仅存本机')
+  })
+
+  it('keeps the today bar independent of the selected range (D-246)', () => {
+    expect(page).toContain('今日新学')
+    expect(page).toContain('今日复习')
+    expect(page).toContain('今日正确率')
+    expect(page).toContain('今日用时')
+    expect(page).toContain('todayStudyTimeMs')
+    expect(page).toContain('dashboard?.dayStreak')
+  })
+
+  it('renders Anki-style analytics and a 12-month heatmap (D-246)', () => {
+    expect(page).toContain('activeDays')
+    expect(page).toContain('trendDatasets')
+    expect(page).toContain('stats-heat__grid--year')
+    // D-251：热力格改为只读（避免 10px 按钮触碰目标），日详情由下方学习日历承担。
+    expect(page).not.toContain('openDay(cell.dayKey)')
+    expect(page).not.toContain('<StatsDayDetail')
+    expect(page).toContain('单日最高')
+    expect(page).toContain('未来 14 天待复习')
+    expect(page).toContain('forecastDayHasData')
+    expect(page).toContain('未来 14 天没有新到期的卡片')
+    expect(page).toContain('日均')
+    expect(page).toContain('复习留存率')
+    expect(page).toContain('答题结果')
+    expect(page).toContain('复习间隔分布')
+    expect(page).toContain('记忆稳定性')
+    expect(page).toContain('<StatsChart')
+  })
+
+  it('keeps the side column focused on statistics (D-251)', () => {
+    expect(page).toContain('class="stats-side"')
+    expect(page).toContain('<StatsCalendar :pack-id="selectedPackId" />')
+    expect(page).toContain('词汇掌握')
+    expect(page).toContain('掌握率')
+    expect(page).toContain('未学习')
+    expect(page).toContain('需要关注')
+    expect(page).not.toContain('pet-card')
+    expect(page).not.toContain('<PetHouse')
+    expect(page).not.toContain('entry__name">词汇表')
+  })
+
+  it('uses user-facing copy instead of internal FSRS/English jargon (D-251)', () => {
+    expect(page).not.toContain('FSRS')
+    expect(page).not.toContain('Again')
+    expect(page).not.toContain('Good')
+    expect(page).not.toContain('scheduled_days')
+    expect(page).toContain('答对')
+    expect(page).toContain('答错')
+    expect(page).toContain('熟练')
+    expect(page).toContain('短期')
   })
 
   it('keeps the six-item nav clickable now that all four modules are online (D-179)', () => {

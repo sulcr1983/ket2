@@ -1,6 +1,6 @@
 {
   "name": "ket2",
-  "version": "0.1.45",
+  "version": "0.1.48",
   "private": true,
   "type": "module",
   "description": "小S英语 V3 · 家庭自用英语学习 PWA",
@@ -36,6 +36,7 @@
   "dependencies": {
     "@nuxt/ui": "4.13.1",
     "@tanstack/vue-virtual": "3.14.1",
+    "chart.js": "^4.6.3",
     "tailwindcss": "4.3.5",
     "ts-fsrs": "5.4.2",
     "vue": "3.5.47",

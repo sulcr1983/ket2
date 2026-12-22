@@ -1,11 +1,12 @@
 <script setup lang="ts">
 /**
- * 统计页（BLUEPRINT §8.1 / docs/spec/09 / 契约 §9.0）
+ * 统计页（D-246 / BLUEPRINT §8.1 / docs/spec/09 / 契约 §9.0.1）
  *
  * 口径：
- * - 只算 reviews 的 new/review 首答；drill/browse 不计入。
- * - 当前词库范围；连续天数取 pet.dayStreak（全应用）。
- * - 四模块 Tab 全部开放（D-209）；另有学习日历（整月 + 每日详情）与宠物小屋入口。
+ * - 默认全部已安装词包，可筛选单个词库；切库不丢历史（D-246）。
+ * - 今日条独立于范围；范围 KPI 与趋势按范围分桶（今日按小时、7/30 天按天、全部按月）。
+ * - 连续天数由真实学习日推导；Anki 式指标全部可追溯到 reviews/events/cards。
+ * - 图表仅本页使用 chart.js@4（按需注册），热力网格仍用 CSS。
  *
  * 样式全部来自 `src/ui/components.css`，本页不写 scoped（spec 14 §8.2 第 9 条）。
  */
@@ -14,21 +15,20 @@ import { useRouter } from 'vue-router'
 import {
   getStatsDashboard,
   STATS_MODULES,
+  type DailyPoint,
   type ModuleStats,
   type StatsDashboard,
   type StatsKpiKey,
   type StatsModuleId,
   type StatsRange,
+  type StatsRetentionBucket,
   type StatsWordItem,
 } from '@/services/stats'
-import { getPetView, type PetView } from '@/services/pet/read'
-import { applyPetUnlocks } from '@/services/pet/unlocks'
-import { itemById } from '@/core/pet-unlocks'
 import { useApp } from '@/ui/composables/useApp'
 import { useVocabFilters, type VocabBucket } from '@/ui/composables/vocabFilters'
 import SheetShell from '@/ui/components/SheetShell.vue'
 import StatsCalendar from '@/ui/components/StatsCalendar.vue'
-import PetHouse from '@/ui/components/PetHouse.vue'
+import StatsChart from '@/ui/components/StatsChart.vue'
 import { userText } from '@/ui/composables/errorText'
 
 type SheetMode = 'weak' | 'forget' | 'wrong' | 'spell'
@@ -64,24 +64,23 @@ const loading = ref(true)
 const error = ref('')
 // D-211：整份仪表盘（四模块趋势/列表）只整体替换，shallowRef 避免深度代理数百个嵌套对象
 const dashboard = shallowRef<StatsDashboard>()
-const pet = shallowRef<PetView>()
 const moduleId = ref<StatsModuleId>('words')
 const range = ref<StatsRange>('7d')
+/** 词库筛选；undefined = 全部已安装词库（D-246）。 */
+const selectedPackId = ref<string | undefined>(undefined)
 
 const sheetOpen = ref(false)
 const sheetMode = ref<SheetMode>('weak')
-const petHouseOpen = ref(false)
 
 const modules = computed<ModuleStats[]>(() => {
   if (dashboard.value) return dashboard.value.modules
   return STATS_MODULES.map((meta) => ({ id: meta.id, label: meta.label, available: true }))
 })
 
-const equippedItem = computed(() => itemById(pet.value?.state.equipped))
-
 const activeModule = computed(() => modules.value.find((item) => item.id === moduleId.value))
 const words = computed(() => modules.value.find((item) => item.id === 'words'))
 const isWords = computed(() => moduleId.value === 'words')
+const analytics = computed(() => dashboard.value?.analytics)
 
 const summary = computed(
   () =>
@@ -106,14 +105,15 @@ const today = computed(
     },
 )
 
+const todayStudyTimeMs = computed(() => dashboard.value?.todayStudyTimeMs ?? null)
+const studyTimeTotal = computed(() => analytics.value?.studyTime.total ?? null)
+
 const heroMeta = computed(() => {
-  if (!isWords.value) {
-    return activeModule.value?.label ?? ''
-  }
-  if (!dashboard.value?.packId) return '还没有选词库 · 去词库商店选一个'
-  const pack = dashboard.value.packName ?? app.packMeta.value?.name ?? '当前词库'
-  // 范围由页内范围选择器承担，hero 不重复（D-214）
-  return `当前词库：${pack}`
+  if (!isWords.value) return activeModule.value?.label ?? ''
+  if (!dashboard.value?.packOptions?.length) return '还没有选词库 · 去词库商店选一个'
+  if (!dashboard.value.packId) return '当前范围：全部词库'
+  const pack = dashboard.value.packName ?? '当前词库'
+  return `当前范围：${pack}`
 })
 
 /** 真题 / 阅读 / 口语 Tab 的 KPI 卡（全部来自 `events` 的真实事实）。 */
@@ -141,8 +141,48 @@ const moduleEmpty = computed(() =>
   (activeModule.value?.kpis ?? []).every((item) => item.value === null || item.value === 0),
 )
 
+const trend = computed(() => words.value?.trend ?? [])
+const activity = computed(() => words.value?.activity ?? [])
+
+const rangeLabelText = computed(() => dashboard.value?.rangeLabel ?? '近 7 天')
+const trendLabel = computed(() => {
+  const prefix = range.value === 'today' ? '今日 24 小时' : range.value === 'all' ? '最近 12 个月' : `最近 ${trend.value.length} 天`
+  return `${prefix}学习趋势：深色为新学，浅色为复习`
+})
+const rangeFootLabel = computed(() => {
+  if (range.value === 'all') return '最近 12 个月按月'
+  if (range.value === 'today') return '今日按小时'
+  return '每日 0 点按本地时间重置'
+})
+
+const trendDatasets = computed(() => [
+  { label: '新学', data: trend.value.map((point) => point.newLearned), color: 'primary', stack: 'total' },
+  { label: '复习', data: trend.value.map((point) => point.reviewed), color: 'mint', stack: 'total' },
+])
+
+/** 图表文字摘要：不依赖颜色/悬浮也能读出量级（ui-ux 可访问性）。 */
+const trendSummary = computed(() => {
+  const totalNew = trend.value.reduce((sum, point) => sum + point.newLearned, 0)
+  const totalReview = trend.value.reduce((sum, point) => sum + point.reviewed, 0)
+  if (range.value === 'today') return `今日合计：新学 ${totalNew} · 复习 ${totalReview}`
+  const count = Math.max(1, trend.value.length)
+  const unit = range.value === 'all' ? '月均' : '日均'
+  const avg = (value: number) => Number(value.toFixed(1)).toString()
+  return `${unit}新学 ${avg(totalNew / count)} · 复习 ${avg(totalReview / count)}`
+})
+
+const activeDays = computed(() => {
+  const points = activity.value
+  const take = range.value === 'today' ? 1 : range.value === '7d' ? 7 : range.value === '30d' ? 30 : 365
+  return points.slice(-take).filter((point) => point.active).length
+})
+
+const activeDaysHint = computed(() =>
+  range.value === 'all' ? '最近 12 个月' : rangeLabelText.value,
+)
+
 const kpiCards = computed(() => {
-  const label = dashboard.value?.rangeLabel ?? '近 7 天'
+  const label = rangeLabelText.value
   const byKey = new Map((words.value?.kpis ?? []).map((item) => [item.key, item]))
   const valueOf = (key: StatsKpiKey): number | null => byKey.get(key)?.value ?? null
   return [
@@ -152,7 +192,7 @@ const kpiCards = computed(() => {
       value: String(valueOf('new') ?? 0),
       tone: 'sky',
       icon: 'i-ph-plus',
-      hint: byKey.get('new')?.hint ?? '所选范围',
+      hint: '',
     },
     {
       key: 'review',
@@ -160,7 +200,7 @@ const kpiCards = computed(() => {
       value: String(valueOf('review') ?? 0),
       tone: 'violet',
       icon: 'i-ph-arrows-clockwise',
-      hint: byKey.get('review')?.hint ?? '所选范围',
+      hint: '',
     },
     {
       key: 'accuracy',
@@ -168,18 +208,70 @@ const kpiCards = computed(() => {
       value: accuracyText(valueOf('accuracy')),
       tone: 'amber',
       icon: 'i-ph-target',
-      hint: byKey.get('accuracy')?.hint ?? '所选范围',
+      hint: label,
     },
     {
-      key: 'streak',
-      label: '连续学习天数',
-      value: `${valueOf('streak') ?? 0} 天`,
+      key: 'active',
+      label: '活跃天数',
+      value: `${activeDays.value} 天`,
       tone: 'tint',
-      icon: 'i-ph-lightning-fill',
-      hint: byKey.get('streak')?.hint ?? '全应用',
+      icon: 'i-ph-calendar-blank',
+      hint: activeDaysHint.value,
     },
   ]
 })
+
+const hasActivity = computed(() => activity.value.some((point) => point.active))
+const activityMax = computed(() => Math.max(1, ...activity.value.map((point) => point.total)))
+const activeDayCount12 = computed(() => activity.value.filter((point) => point.active).length)
+const heatMeta = computed(() =>
+  hasActivity.value
+    ? `${activeDayCount12.value} 天有学习 · 单日最高 ${activityMax.value} 次`
+    : '还没有学习记录',
+)
+
+const heatCells = computed<Array<DailyPoint | null>>(() => {
+  const points = activity.value
+  if (points.length === 0) return []
+  const leading = (parseDayKey(points[0].dayKey).getDay() + 6) % 7
+  return [...Array.from({ length: leading }, () => null), ...points]
+})
+
+const forecast = computed(
+  () => analytics.value?.forecast ?? { days: [], overdue: 0, dailyLoad: 0 },
+)
+const forecastDayHasData = computed(() => forecast.value.days.some((day) => day.count > 0))
+const forecastDatasets = computed(() => [
+  { label: '待复习', data: forecast.value.days.map((day) => day.count), color: 'sky' },
+])
+
+const retentionRows = computed(() => analytics.value?.retention ?? [])
+
+const answers = computed(() => analytics.value?.answers ?? [])
+const answerHasData = computed(() => answers.value.some((row) => row.total > 0))
+const answerDatasets = computed(() => [
+  { label: '答错', data: answers.value.map((row) => row.again), color: 'coral', stack: 'total' },
+  { label: '答对', data: answers.value.map((row) => row.good), color: 'mint', stack: 'total' },
+])
+
+const intervals = computed(() => analytics.value?.intervals ?? [])
+const stability = computed(() => analytics.value?.stability ?? [])
+const intervalDatasets = computed(() => [
+  { label: '卡片数', data: intervals.value.map((bucket) => bucket.count), color: 'violet' },
+])
+const stabilityDatasets = computed(() => [
+  { label: '卡片数', data: stability.value.map((bucket) => bucket.count), color: 'mint' },
+])
+
+const moduleTrend = computed(() => activeModule.value?.trend ?? [])
+const moduleTrendHasData = computed(() => moduleTrend.value.some((point) => point.total > 0))
+const moduleTrendDatasets = computed(() => [
+  {
+    label: activeModule.value?.label ?? '数量',
+    data: moduleTrend.value.map((point) => point.total),
+    color: 'sky',
+  },
+])
 
 const masteryRows = computed(() => {
   const mastery = words.value?.mastery
@@ -198,7 +290,7 @@ const masteryRows = computed(() => {
       bucket: 'learning' as VocabBucket,
     },
     {
-      label: '未掌握',
+      label: '未学习',
       count: mastery.newCount,
       pct: Math.round((mastery.newCount / mastery.total) * 100),
       bucket: 'new' as VocabBucket,
@@ -214,7 +306,7 @@ const attentionCards = computed(() => {
       mode: 'weak' as SheetMode,
       label: '薄弱词',
       value: String(value.weakCount ?? 0),
-      sub: '错误 ≥ 2 次，优先重练',
+      sub: '答错 ≥ 2 次',
       tone: 'sky',
       icon: 'i-ph-warning-circle',
     },
@@ -222,7 +314,7 @@ const attentionCards = computed(() => {
       mode: 'forget' as SheetMode,
       label: '易忘词',
       value: String(value.forgetfulCount ?? 0),
-      sub: 'FSRS 遗忘 ≥ 2 次',
+      sub: '遗忘 ≥ 2 次',
       tone: 'amber',
       icon: 'i-ph-brain',
     },
@@ -230,7 +322,7 @@ const attentionCards = computed(() => {
       mode: 'wrong' as SheetMode,
       label: '错题',
       value: String(value.wrongCount ?? 0),
-      sub: '错题本中的全部词',
+      sub: '错题本中的词',
       tone: 'violet',
       icon: 'i-ph-books',
     },
@@ -238,27 +330,11 @@ const attentionCards = computed(() => {
       mode: 'spell' as SheetMode,
       label: '拼写错误',
       value: String(value.spellingErrorCount ?? 0),
-      sub: '按所选范围统计次数',
+      sub: '按所选范围统计',
       tone: 'coral',
       icon: 'i-ph-keyboard',
     },
   ]
-})
-
-const trend = computed(() => words.value?.trend ?? [])
-const activity = computed(() => words.value?.activity ?? [])
-
-const isDenseTrend = computed(() => range.value === '30d' || range.value === 'all')
-const trendMax = computed(() =>
-  Math.max(1, ...trend.value.map((point) => Math.max(point.newLearned, point.reviewed))),
-)
-const activityMax = computed(() =>
-  Math.max(1, ...activity.value.map((point) => point.total)),
-)
-
-const trendLabel = computed(() => {
-  const count = trend.value.length
-  return `最近 ${count} 天学习趋势：深色为新学，浅色为复习`
 })
 
 const sheetTitle = computed(() => {
@@ -281,9 +357,9 @@ const sheetTitle = computed(() => {
 })
 
 const sheetSub = computed(() => {
-  if (sheetMode.value === 'weak') return '当前词库 · 错题中错误 ≥ 2 次的词，按错误次数排序'
-  if (sheetMode.value === 'forget') return '当前词库 · FSRS 遗忘 ≥ 2 次的词，按遗忘次数排序'
-  if (sheetMode.value === 'wrong') return '当前词库 · 错题本中的全部词，按最近错误时间排序'
+  if (sheetMode.value === 'weak') return '当前筛选范围 · 答错 ≥ 2 次的词，按错误次数排序'
+  if (sheetMode.value === 'forget') return '当前筛选范围 · 遗忘 ≥ 2 次的词，按遗忘次数排序'
+  if (sheetMode.value === 'wrong') return '当前筛选范围 · 错题本中的词，按最近错误时间排序'
   return `所选范围（${dashboard.value?.rangeLabel ?? '近 7 天'}）· 拼写提交错误次数`
 })
 
@@ -302,13 +378,32 @@ const generatedTime = computed(() => {
   })
 })
 
+function pad(value: number): string {
+  return String(value).padStart(2, '0')
+}
+
+function parseDayKey(key: string): Date {
+  const [year, month, day] = key.split('-').map(Number)
+  return new Date(year, month - 1, day)
+}
+
 function accuracyText(value: number | null): string {
   return value === null ? '—' : `${Math.round(value * 100)}%`
 }
 
-function barHeight(value: number): string {
-  if (value <= 0) return '0%'
-  return `${Math.max(4, Math.round((value / trendMax.value) * 100))}%`
+function durationText(ms: number | null): string {
+  if (ms === null) return '未计时'
+  const minutes = Math.floor(ms / 60_000)
+  if (minutes < 1) return '不到 1 分钟'
+  if (minutes < 60) return `${minutes} 分钟`
+  const hours = Math.floor(minutes / 60)
+  const rest = minutes % 60
+  return rest > 0 ? `${hours} 小时 ${rest} 分` : `${hours} 小时`
+}
+
+function retentionText(bucket: StatsRetentionBucket): string {
+  if (bucket.rate === null) return '—'
+  return `${Math.round(bucket.rate * 100)}%（${bucket.passed}/${bucket.passed + bucket.failed}）`
 }
 
 function heatLevel(total: number): number {
@@ -331,16 +426,14 @@ async function load() {
     await app.boot()
     const db = app.db.value
     if (!db) throw new Error('数据库还没准备好')
-    const [next, petView] = await Promise.all([
-      getStatsDashboard(db, {
-        range: range.value,
-        packId: app.currentPackId.value,
-        now: Date.now(),
-      }),
-      applyPetUnlocks(db).then(() => getPetView(db)),
-    ])
+    const next = await getStatsDashboard(db, {
+      range: range.value,
+      ...(selectedPackId.value ? { packId: selectedPackId.value } : {}),
+      now: Date.now(),
+    })
     dashboard.value = next
-    pet.value = petView
+    // 词库被卸载/无效时服务回退到全部词库，筛选器同步回一致状态。
+    selectedPackId.value = next.packId
   } catch (e) {
     error.value = userText(e)
   } finally {
@@ -351,6 +444,12 @@ async function load() {
 async function selectRange(id: StatsRange) {
   if (range.value === id) return
   range.value = id
+  await load()
+}
+
+async function onPackChange(event: Event) {
+  const value = (event.target as HTMLSelectElement).value
+  selectedPackId.value = value || undefined
   await load()
 }
 
@@ -406,7 +505,11 @@ onMounted(load)
     </div>
 
     <!-- D-122：去掉自造类 stats-page（原只设 gap，覆盖了 .content--stats 的 16px 行间距） -->
-    <div v-else class="content content--float content--stats">
+    <div
+      v-else
+      class="content content--float content--stats"
+      :class="{ 'content--stats--module': !isWords }"
+    >
       <div class="card card--float stats-control" data-reveal style="--i: 0">
         <div class="stats-modules" role="tablist" aria-label="学习模块">
           <button
@@ -437,11 +540,30 @@ onMounted(load)
             {{ item.label }}
           </button>
         </div>
+
+        <label class="stats-pack">
+          <span class="meta">词库</span>
+          <select
+            class="stats-pack__select"
+            :value="selectedPackId ?? ''"
+            aria-label="词库筛选"
+            @change="onPackChange"
+          >
+            <option value="">全部词库</option>
+            <option
+              v-for="pack in dashboard?.packOptions ?? []"
+              :key="pack.packId"
+              :value="pack.packId"
+            >
+              {{ pack.name }}
+            </option>
+          </select>
+        </label>
       </div>
 
       <template v-if="isWords">
-        <div v-if="!dashboard?.packId" class="empty card card--tint">
-          <p class="empty__title">还没有选词库</p>
+        <div v-if="!dashboard?.packOptions?.length" class="empty card card--tint">
+          <p class="empty__title">还没有安装词库</p>
           <p class="meta">先去词库商店选一个词库，统计才有归属。</p>
           <button class="btn btn--primary" type="button" @click="router.push({ name: 'packs' })">
             去词库商店
@@ -454,6 +576,7 @@ onMounted(load)
               <span><b>{{ today.newLearned }}</b> 今日新学</span>
               <span><b>{{ today.reviewed }}</b> 今日复习</span>
               <span><b>{{ accuracyText(today.accuracy) }}</b> 今日正确率</span>
+              <span><b>{{ durationText(todayStudyTimeMs) }}</b> 今日用时</span>
               <span class="stats-streak">
                 <UIcon name="i-ph-lightning-fill" />
                 连续 {{ dashboard?.dayStreak ?? 0 }} 天
@@ -464,7 +587,7 @@ onMounted(load)
               <div v-for="card in kpiCards" :key="card.key" class="card" :class="['card--stat', `card--${card.tone}`]">
                 <div class="stats-kpi__head">
                   <span class="stats-kpi__icon"><UIcon :name="card.icon" /></span>
-                  <span class="stats-kpi__hint">{{ card.hint }}</span>
+                  <span v-if="card.hint" class="stats-kpi__hint">{{ card.hint }}</span>
                 </div>
                 <div class="stat__value">{{ card.value }}</div>
                 <div class="stat__label">{{ card.label }}</div>
@@ -481,183 +604,240 @@ onMounted(load)
 
             <div class="stats-insights">
               <section class="card stats-trend-card">
-              <div class="stats-card__head">
-                <div>
-                  <div class="card__title">学习趋势</div>
-                  <p class="meta">今日新学 {{ today.newLearned }} · 复习 {{ today.reviewed }}</p>
+                <div class="stats-card__head">
+                  <div>
+                    <div class="card__title">学习趋势</div>
+                    <p class="meta">{{ rangeLabelText }} · 新学与复习</p>
+                  </div>
                 </div>
-                <div class="stats-legend" aria-hidden="true">
-                  <span><i class="stats-legend__dot stats-legend__dot--new" />新学</span>
-                  <span><i class="stats-legend__dot stats-legend__dot--review" />复习</span>
-                </div>
-              </div>
 
-              <div class="stats-trend" :class="{ 'is-dense': isDenseTrend }" role="img" :aria-label="trendLabel">
-                <div
-                  v-for="point in trend"
-                  :key="point.dayKey"
-                  class="stats-trend__group"
-                  :title="`${point.label}：新学 ${point.newLearned}，复习 ${point.reviewed}`"
-                >
-                  <span class="stats-trend__bar" :style="{ '--h': barHeight(point.newLearned) }" />
-                  <span
-                    class="stats-trend__bar stats-trend__bar--review"
-                    :style="{ '--h': barHeight(point.reviewed) }"
-                  />
-                </div>
-              </div>
-
-              <div class="stats-trend__labels" :class="{ 'is-dense': isDenseTrend }" aria-hidden="true">
-                <span
-                  v-for="(point, index) in trend"
-                  :key="point.dayKey"
-                >
-                  {{
-                    isDenseTrend && index % 5 !== 0 && index !== trend.length - 1
-                      ? ''
-                      : point.label
-                  }}
-                </span>
-              </div>
-
-              <div class="stats-card__foot">
-                <span>{{ isDenseTrend ? '最近 30 天' : '最近 7 天' }}</span>
-                <span>每日 0 点按本地时间重置</span>
-              </div>
-            </section>
-
-            <section class="card stats-heat">
-              <div class="stats-card__head">
-                <div>
-                  <div class="card__title">最近 30 天</div>
-                  <p class="meta">
-                    {{ activity.filter((point) => point.total > 0).length }} 天有学习
-                  </p>
-                </div>
-                <div
-                  class="stats-heat__legend"
-                  role="img"
-                  aria-label="图例：格子颜色越深，当天学习动作越多"
-                >
-                  <span>少</span>
-                  <i data-level="1" /><i data-level="2" /><i data-level="3" /><i data-level="4" />
-                  <span>多</span>
-                </div>
-              </div>
-              <div class="stats-heat__grid" role="img" aria-label="最近 30 天学习活跃度">
-                <span
-                  v-for="point in activity"
-                  :key="point.dayKey"
-                  class="stats-heat__cell"
-                  :data-level="heatLevel(point.total)"
-                  :title="heatLabel(point.dayKey, point.total)"
-                  :aria-label="heatLabel(point.dayKey, point.total)"
+                <StatsChart
+                  v-if="summary.total > 0"
+                  :labels="trend.map((point) => point.label)"
+                  :datasets="trendDatasets"
+                  stacked
+                  legend
+                  :height="176"
+                  :chart-label="trendLabel"
                 />
+                <p v-else class="meta">这段时间还没有学习记录。</p>
+                <p v-if="summary.total > 0" class="meta">{{ trendSummary }}</p>
+
+                <div class="stats-card__foot">
+                  <span>{{ rangeFootLabel }}</span>
+                  <span>本范围实测用时 {{ durationText(studyTimeTotal) }}</span>
+                </div>
+              </section>
+
+              <section class="card stats-heat">
+                <div class="stats-card__head">
+                  <div>
+                    <div class="card__title">最近 12 个月</div>
+                    <p class="meta">{{ heatMeta }}</p>
+                  </div>
+                  <div
+                    class="stats-heat__legend"
+                    role="img"
+                    aria-label="图例：格子颜色越深，当天学习动作越多"
+                  >
+                    <span>少</span>
+                    <i data-level="1" /><i data-level="2" /><i data-level="3" /><i data-level="4" />
+                    <span>多</span>
+                  </div>
+                </div>
+                <div v-if="hasActivity" class="stats-heat__scroll">
+                  <div
+                    class="stats-heat__grid stats-heat__grid--year"
+                    role="img"
+                    aria-label="最近 12 个月学习活跃度"
+                  >
+                    <template
+                      v-for="(cell, index) in heatCells"
+                      :key="cell?.dayKey ?? `blank-${index}`"
+                    >
+                      <span v-if="!cell" class="stats-heat__blank" aria-hidden="true" />
+                      <span
+                        v-else
+                        class="stats-heat__cell"
+                        :data-level="heatLevel(cell.total)"
+                        :title="heatLabel(cell.dayKey, cell.total)"
+                        :aria-label="heatLabel(cell.dayKey, cell.total)"
+                      />
+                    </template>
+                  </div>
+                </div>
+                <p v-else class="meta">完成一轮学习后这里会出现热力图。</p>
+              </section>
+
+              <div class="stats-more">
+              <section class="card stats-forecast">
+                <div class="stats-card__head">
+                  <div>
+                    <div class="card__title">未来 14 天待复习</div>
+                    <p class="meta">
+                      按到期日分桶 · 已逾期 {{ forecast.overdue }} 张 · 日均
+                      {{ forecast.dailyLoad }} 张
+                    </p>
+                  </div>
+                </div>
+                <StatsChart
+                  v-if="forecastDayHasData"
+                  :labels="forecast.days.map((day) => day.label)"
+                  :datasets="forecastDatasets"
+                  :height="140"
+                  :chart-label="`未来 14 天待复习预测，已逾期 ${forecast.overdue} 张，日均 ${forecast.dailyLoad} 张`"
+                />
+                <p v-else-if="forecast.overdue > 0" class="meta">
+                  未来 14 天没有新到期的卡片；当前已逾期 {{ forecast.overdue }} 张，建议先完成复习。
+                </p>
+                <p v-else class="meta">还没有可预测的复习卡。</p>
+              </section>
+
+              <section class="card stats-retention">
+                <div class="stats-card__head">
+                  <div>
+                    <div class="card__title">复习留存率</div>
+                    <p class="meta">同一天只算第一次作答；熟练 = 复习间隔 ≥ 21 天</p>
+                  </div>
+                </div>
+                <div class="stats-retention__table" role="table" aria-label="复习留存率">
+                  <div class="stats-retention__row stats-retention__row--head" role="row">
+                    <span role="columnheader">窗口</span>
+                    <span role="columnheader">短期</span>
+                    <span role="columnheader">熟练</span>
+                  </div>
+                  <div
+                    v-for="row in retentionRows"
+                    :key="row.window"
+                    class="stats-retention__row"
+                    role="row"
+                  >
+                    <span role="cell">{{ row.label }}</span>
+                    <span role="cell">{{ retentionText(row.young) }}</span>
+                    <span role="cell">{{ retentionText(row.mature) }}</span>
+                  </div>
+                </div>
+              </section>
+
+              <section class="card stats-answers">
+                <div class="stats-card__head">
+                  <div>
+                    <div class="card__title">答题结果</div>
+                    <p class="meta">答错 / 答对 × 新学 / 复习 / 熟练</p>
+                  </div>
+                </div>
+                <StatsChart
+                  v-if="answerHasData"
+                  :labels="answers.map((row) => row.label)"
+                  :datasets="answerDatasets"
+                  stacked
+                  legend
+                  :height="150"
+                  chart-label="答题结果"
+                />
+                <p v-else class="meta">这段时间还没有答题记录。</p>
+              </section>
+
+              <div class="stats-chart-grid">
+                <section class="card">
+                  <div class="stats-card__head">
+                    <div>
+                      <div class="card__title">复习间隔分布</div>
+                      <p class="meta">距离下次复习的天数</p>
+                    </div>
+                  </div>
+                  <StatsChart
+                    v-if="intervals.length"
+                    :labels="intervals.map((bucket) => bucket.label)"
+                    :datasets="intervalDatasets"
+                    :height="130"
+                    chart-label="复习间隔分布"
+                  />
+                  <p v-else class="meta">暂无卡片间隔数据。</p>
+                </section>
+                <section class="card">
+                  <div class="stats-card__head">
+                    <div>
+                      <div class="card__title">记忆稳定性</div>
+                      <p class="meta">数值越高，记得越久</p>
+                    </div>
+                  </div>
+                  <StatsChart
+                    v-if="stability.length"
+                    :labels="stability.map((bucket) => bucket.label)"
+                    :datasets="stabilityDatasets"
+                    :height="130"
+                    chart-label="记忆稳定性"
+                  />
+                  <p v-else class="meta">暂无记忆稳定性数据。</p>
+                </section>
               </div>
-            </section>
-          </div>
+              </div>
+            </div>
           </div>
 
           <div class="stats-side">
-          <section v-if="words?.mastery" class="card card--tint stats-mastery">
-            <div class="stats-card__head">
-              <div>
-                <div class="card__title">词汇掌握</div>
-                <p class="meta">
-                  当前词库 {{ words.mastery.total }} 词 · 按 FSRS 状态
-                </p>
+            <section v-if="words?.mastery" class="card card--tint stats-mastery">
+              <div class="stats-card__head">
+                <div>
+                  <div class="card__title">词汇掌握</div>
+                  <p class="meta">{{ words.mastery.total }} 词 · 按学习状态</p>
+                </div>
+                <div class="stats-mastery__head">
+                  <span class="meta">掌握率</span>
+                  <b class="stats-mastery__rate">{{ accuracyText(words.mastery.masteryRate) }}</b>
+                </div>
               </div>
-              <b class="stats-mastery__rate">{{ accuracyText(words.mastery.masteryRate) }}</b>
+
+              <div class="stats-meters">
+                <button
+                  v-for="row in masteryRows"
+                  :key="row.label"
+                  class="stats-meter"
+                  type="button"
+                  @click="goVocab(row.bucket)"
+                >
+                  <span>{{ row.label }}</span>
+                  <span class="stats-meter__track">
+                    <span class="stats-meter__fill" :style="{ '--p': `${row.pct}%` }" />
+                  </span>
+                  <b>{{ row.count }}</b>
+                </button>
+              </div>
+              <p class="meta">点一行查看对应词；已掌握 = 能稳定回忆的词。</p>
+            </section>
+
+            <div class="stats-attention-block">
+              <p class="section-title">需要关注 <span class="meta">点开看详情</span></p>
+              <div class="stats">
+                <button
+                  v-for="card in attentionCards"
+                  :key="card.mode"
+                  type="button"
+                  class="card stats-attention"
+                  :class="`card--${card.tone}`"
+                  :title="card.sub"
+                  :aria-label="`${card.label}：${card.sub}`"
+                  @click="openSheet(card.mode)"
+                >
+                  <div class="stats-attention__head">
+                    <span class="stats-attention__icon"><UIcon :name="card.icon" /></span>
+                    <b class="stats-attention__value">{{ card.value }}</b>
+                  </div>
+                  <span class="stats-attention__label">{{ card.label }}</span>
+                  <span class="meta">{{ card.sub }}</span>
+                  <UIcon class="stats-attention__chevron" name="i-ph-caret-right" />
+                </button>
+              </div>
             </div>
 
-            <div class="stats-meters">
-              <button
-                v-for="row in masteryRows"
-                :key="row.label"
-                class="stats-meter"
-                type="button"
-                @click="goVocab(row.bucket)"
-              >
-                <span>{{ row.label }}</span>
-                <span class="stats-meter__track">
-                  <span class="stats-meter__fill" :style="{ '--p': `${row.pct}%` }" />
-                </span>
-                <b>{{ row.count }}</b>
-              </button>
+            <StatsCalendar :pack-id="selectedPackId" />
+
+            <div class="stats-side-stack">
+              <p class="meta stats-footnote">
+                统计只算正常学习与复习，刷题和浏览不计入。薄弱词＝答错≥2次；易忘词＝遗忘≥2次；拼写错误按所选范围统计。用时缺失不估算。统计截至 {{ generatedTime }}，数据仅存本机。
+              </p>
             </div>
-            <p class="meta">点一行查看词汇表里的对应词；掌握 = FSRS 复习状态。</p>
-          </section>
-
-          <div class="stats-attention-block">
-          <p class="section-title">需要关注 <span class="meta">点开看 Top 20</span></p>
-          <div class="stats">
-            <button
-              v-for="card in attentionCards"
-              :key="card.mode"
-              type="button"
-              class="card stats-attention"
-              :class="`card--${card.tone}`"
-              @click="openSheet(card.mode)"
-            >
-              <div class="stats-attention__head">
-                <span class="stats-attention__icon"><UIcon :name="card.icon" /></span>
-                <b class="stats-attention__value">{{ card.value }}</b>
-              </div>
-              <span class="stats-attention__label">{{ card.label }}</span>
-              <span class="meta">{{ card.sub }}</span>
-              <UIcon class="stats-attention__chevron" name="i-ph-caret-right" />
-            </button>
-          </div>
-          </div>
-
-          <StatsCalendar />
-
-          <div class="stats-side-stack">
-          <button
-            class="card card--row"
-            type="button"
-            @click="goVocab('all')"
-          >
-            <span class="tileicon tileicon--sky"><UIcon name="i-ph-book-open-fill" /></span>
-            <span class="grow">
-              <span class="entry__name">词汇表</span>
-              <span class="entry__sub">{{ words?.mastery?.total ?? 0 }} 词 · {{ words?.mastery?.mastered ?? 0 }} 已掌握</span>
-            </span>
-            <UIcon name="i-ph-caret-right" />
-          </button>
-
-          <section v-if="pet?.enabled" class="card card--row pet-card" aria-label="宠物状态">
-            <div class="pet-house__stage">
-              <img class="pet__img" src="/assets/generated/lumi-idle@2x.webp" alt="宠物 Lumi" width="64" height="64" loading="lazy" decoding="async" />
-              <span
-                v-if="equippedItem"
-                class="pet-house__badge"
-                :class="`pet-house__badge--${equippedItem.tone ?? 'mint'}`"
-                :aria-label="`已装扮：${equippedItem.label}`"
-              >
-                <UIcon :name="equippedItem.icon" />
-              </span>
-            </div>
-            <span class="grow">
-              <span class="entry__name">Lumi 的状态</span>
-              <span class="entry__sub">
-                能量 {{ Math.round(pet.state.energy) }} · 星星 {{ pet.state.totalStars }} · 连签
-                {{ pet.state.dayStreak }} 天
-              </span>
-              <div class="progress">
-                <div class="progress__fill" :style="{ '--p': Math.round(pet.state.energy) + '%' }" />
-              </div>
-              <button class="btn btn--secondary btn--sm" type="button" @click="petHouseOpen = true">
-                宠物小屋
-              </button>
-            </span>
-          </section>
-
-          <p class="meta stats-footnote">
-            统计只算正常学习与复习，刷题和浏览不计入。薄弱词＝错题中错误≥2次；易忘词＝FSRS
-            遗忘≥2次；拼写错误按所选范围统计。用时缺失不估算。统计截至 {{ generatedTime }}，数据仅存本机。
-          </p>
-          </div>
           </div>
         </template>
       </template>
@@ -684,6 +864,21 @@ onMounted(load)
           <span>这段时间还没有{{ activeModule?.label }}记录。去学一轮，统计就会长出来。</span>
         </div>
 
+        <section v-if="moduleTrendHasData" class="card">
+          <div class="stats-card__head">
+            <div>
+              <div class="card__title">{{ activeModule?.label }}趋势</div>
+              <p class="meta">{{ rangeLabelText }}</p>
+            </div>
+          </div>
+          <StatsChart
+            :labels="moduleTrend.map((point) => point.label)"
+            :datasets="moduleTrendDatasets"
+            :height="150"
+            :chart-label="`${activeModule?.label}趋势`"
+          />
+        </section>
+
         <section v-if="moduleId === 'exam' && activeModule?.parts?.length" class="card">
           <div class="stats-card__head">
             <div>
@@ -705,7 +900,7 @@ onMounted(load)
           </p>
         </section>
 
-        <StatsCalendar />
+        <StatsCalendar :pack-id="selectedPackId" />
       </div>
     </div>
 
@@ -729,9 +924,5 @@ onMounted(load)
       </div>
     </SheetShell>
 
-    <SheetShell v-model:open="petHouseOpen" title="宠物小屋">
-      <p class="card__title">宠物小屋</p>
-      <PetHouse @changed="load" />
-    </SheetShell>
   </section>
 </template>
