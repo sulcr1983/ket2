@@ -1,0 +1,126 @@
+{
+  "base": "http://localhost:5199",
+  "date": "2026-12-21",
+  "baseline": "design/baseline-412.json",
+  "viewport": "412×915（原型基线为 phone 档，屏幕 392×895）",
+  "fixture": {
+    "answers": 20,
+    "skipped": 3,
+    "favorites": 2,
+    "seeded": 24,
+    "totalWords": 82,
+    "deviceId": "dev-0c116666",
+    "wordPerDay": 80,
+    "currentPackId": "ket-core-parts",
+    "quiz": {
+      "packId": "ket-reading-2026",
+      "version": "2026.12.14.1",
+      "sessions": {
+        "practice": "qs_fixture_quiz_p1",
+        "matching": "qs_fixture_quiz_p2",
+        "cloze": "qs_fixture_quiz_p5",
+        "mock": "qs_fixture_quiz_mock",
+        "report": "qs_fixture_quiz_report"
+      },
+      "totals": {
+        "p1": 192,
+        "p2": 7,
+        "p5": 1,
+        "mock": 20,
+        "report": 7
+      },
+      "report": {
+        "score": 9,
+        "total": 12,
+        "wrongs": 3
+      }
+    },
+    "reading": {
+      "packId": "ket-passages-2026",
+      "version": "2026.12.15.2",
+      "passages": {
+        "audio": "cefr-a2-1-s2",
+        "noaudio": "cefr-a2-1-s1",
+        "done": "cefr-a2-1-s3",
+        "fresh": "cefr-a2-10-s2"
+      },
+      "passageCount": 348,
+      "audioOkCount": 312,
+      "progress": [
+        {
+          "passageId": "cefr-a2-1-s2",
+          "sentenceIndex": 2,
+          "completed": false
+        },
+        {
+          "passageId": "cefr-a2-1-s3",
+          "sentenceIndex": 0,
+          "completed": true
+        },
+        {
+          "passageId": "cefr-a2-1-s1",
+          "sentenceIndex": 0,
+          "completed": false
+        }
+      ]
+    },
+    "speaking": {
+      "packId": "ket-speaking-2026",
+      "version": "2026.12.15.1",
+      "sessions": {
+        "active": "sp_fixture_speaking_active",
+        "done": "sp_fixture_speaking_done"
+      },
+      "scenes": {
+        "part1": "sp-p1-01",
+        "part2": "sp-p2-01"
+      },
+      "sceneCount": 51,
+      "turnCount": 120,
+      "activeTurns": 3,
+      "result": {
+        "score": 92,
+        "total": 2,
+        "scoredCount": 1
+      }
+    }
+  },
+  "tolerance": "高度/间距类 ±2px；颜色/字号/字重/圆角/背景类型精确",
+  "rows": [
+    {
+      "page": "quiz",
+      "protoScreen": "quiz",
+      "compared": 14,
+      "issues": [],
+      "invariants": {
+        "primary": {
+          "count": 0,
+          "texts": []
+        },
+        "tappableChip": {
+          "total": 1,
+          "small": 0,
+          "sizes": []
+        },
+        "centering": null,
+        "statCard": {
+          "total": 0,
+          "bad": 0,
+          "maxCls": []
+        }
+      }
+    }
+  ],
+  "failures": [],
+  "invariantFailures": [],
+  "skipped": [],
+  "notCompared": [
+    "quiz.btnPrimary：原型不可见，跳过",
+    "quiz.card：探针取到不同元素（原型 `card card--stem card--stem-photo` / 生产 `card card--stem card--stem-photo card--stem--quiz`），跳过"
+  ],
+  "exempted": [
+    "quiz.app.fontSize：16px → 15px（豁免：D-150（移动端字号档））",
+    "quiz.opt.fontSize：17px → 15px（豁免：D-143（删除 --fs-strong 17px 档））"
+  ],
+  "runtimeErrors": []
+}
