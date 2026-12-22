@@ -20,4 +20,12 @@ describe('settings storage and information architecture', () => {
     expect(source).not.toContain("router.push({ name: 'wrongbook' })")
     expect(source).toContain("router.push({ name: 'xunfei' })")
   })
+
+  it('offers Anki CSV export for the current word pack and the wrong book (D-250)', () => {
+    expect(source).toContain('buildAnkiCsv')
+    expect(source).toContain('listVocabulary(db)')
+    expect(source).toContain('listWrongBook(db)')
+    expect(source).toContain("doExportAnkiCsv('words')")
+    expect(source).toContain("doExportAnkiCsv('wrong')")
+  })
 })

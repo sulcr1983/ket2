@@ -36,6 +36,14 @@ import {
 } from '@/services/reading/progress'
 import { getWordEntries, lookupWord } from '@/services/reading/lookup'
 import { addPassageWordsToPack, setPassageWordFavorite } from '@/services/reading/words'
+import { getReadingWordStatuses, setReadingWordStatus } from '@/services/reading/word-status'
+import {
+  readingWordStateOf,
+  type ReadingWordState,
+  type ReadingWordStatusMap,
+} from '@/core/reading-word-status'
+import { analyzePassageDifficulty } from '@/services/reading/difficulty'
+import type { ReadingDifficultyReport } from '@/core/reading-difficulty'
 import { getPassageSentenceAudio, type PassageAudioStatus } from '@/services/reading/audio'
 import type { AddWordsToPackResult } from '@/services/learning/add-words'
 import { listFavorites } from '@/services/learning/library'
@@ -83,6 +91,8 @@ const lookupOpen = ref(false)
 const lookupBusy = ref(false)
 const lookupMessage = ref('')
 const favEids = ref<Set<string>>(new Set())
+const wordStatusMap = ref<ReadingWordStatusMap>({})
+const difficulty = ref<ReadingDifficultyReport>()
 
 const readPhase = ref<ReadPhase>('idle')
 const readScore = ref<number | null>(null)
@@ -119,6 +129,12 @@ const energyDelta = computed(() => (firstTime.value ? (settle.value?.energyDelta
 const energy = computed(() => pet.value?.state.energy ?? 0)
 const streak = computed(() => pet.value?.state.dayStreak ?? 0)
 const lookupFav = computed(() => (lookupEntry.value ? favEids.value.has(lookupEntry.value.eid) : false))
+const lookupWordState = computed<ReadingWordState | ''>(() =>
+  lookupWordText.value ? (readingWordStateOf(wordStatusMap.value, lookupWordText.value) ?? '') : '',
+)
+function tokenWordState(token: ReadingToken): ReadingWordState | undefined {
+  return readingWordStateOf(wordStatusMap.value, token.text)
+}
 const readLabel = computed(() => {
   if (readPhase.value === 'recording') return '停止并评分'
   if (readPhase.value === 'submitting') return '评分中…'
@@ -300,6 +316,30 @@ function openKeyWord(row: { eid: string; entry: PoolEntry }): void {
   if (!wide.value) lookupOpen.value = true
 }
 
+function pct(ratio: number): string {
+  return `${Math.round(Math.max(0, Math.min(1, ratio)) * 100)}%`
+}
+
+async function openDifficultyWord(word: string): Promise<void> {
+  const db = app.db.value
+  if (!db) return
+  lookupWordText.value = word
+  lookupMessage.value = ''
+  lookupBusy.value = true
+  try {
+    const result = await lookupWord(db, word)
+    lookupStatus.value = result.status
+    lookupEntry.value = result.entry
+  } catch (e) {
+    lookupStatus.value = 'missing'
+    lookupEntry.value = undefined
+    lookupMessage.value = `查词失败：${userText(e)}`
+  } finally {
+    lookupBusy.value = false
+  }
+  if (!wide.value) lookupOpen.value = true
+}
+
 async function toggleFavorite(): Promise<void> {
   const db = app.db.value
   const entry = lookupEntry.value
@@ -346,6 +386,23 @@ async function addWords(words: string[]): Promise<void> {
     lookupMessage.value = addResultText(result)
   } catch (e) {
     lookupMessage.value = `没能加入背词：${userText(e)}`
+  } finally {
+    lookupBusy.value = false
+  }
+}
+
+async function markWordState(state: ReadingWordState | null): Promise<void> {
+  const db = app.db.value
+  if (!db || !lookupWordText.value || lookupBusy.value) return
+  lookupBusy.value = true
+  lookupMessage.value = ''
+  try {
+    wordStatusMap.value = await setReadingWordStatus(db, { word: lookupWordText.value, state })
+    const label =
+      state === 'learning' ? '学习中' : state === 'known' ? '已知' : state === 'ignored' ? '忽略' : '未标注'
+    lookupMessage.value = `已标记为「${label}」。`
+  } catch (e) {
+    lookupMessage.value = `没能记录生词状态：${userText(e)}`
   } finally {
     lookupBusy.value = false
   }
@@ -537,6 +594,7 @@ async function load(): Promise<void> {
   lookupEntry.value = undefined
   lookupOpen.value = false
   lookupMessage.value = ''
+  difficulty.value = undefined
   audioHint.value = ''
   actionError.value = ''
   readHint.value = ''
@@ -572,6 +630,8 @@ async function load(): Promise<void> {
       .map((ref, index) => ({ eid: ref.eid, entry: entries[index] }))
       .filter((row): row is { eid: string; entry: PoolEntry } => Boolean(row.entry))
     favEids.value = new Set((await listFavorites(db).catch(() => [])).map((item) => item.eid))
+    wordStatusMap.value = await getReadingWordStatuses(db).catch(() => ({}))
+    difficulty.value = await analyzePassageDifficulty(db, p).catch(() => undefined)
 
     // D-222：进入页面从正文顶部开始（D-159 贴顶），不再自动滚到「当前句」——
     // 大字体 / 长文下会把标题滚到吸顶栏后面，读者也从中间开始看。切句 / 播放时的跟随保留。
@@ -660,7 +720,11 @@ onBeforeUnmount(() => {
                       <button
                         v-if="token.word"
                         class="sent__w"
-                        :class="{ kw: Boolean(token.eid) }"
+                        :class="{
+                          kw: Boolean(token.eid),
+                          'is-learning': tokenWordState(token) === 'learning',
+                          'is-ignored': tokenWordState(token) === 'ignored',
+                        }"
                         type="button"
                         @click="tapToken(token, sentence.sid)"
                       >{{ token.text }}</button>
@@ -732,6 +796,27 @@ onBeforeUnmount(() => {
             </button>
             <p v-if="lookupMessage" class="meta">{{ lookupMessage }}</p>
           </section>
+
+          <section v-if="difficulty" class="card">
+            <span class="card__title">词汇难度</span>
+            <p class="meta">
+              估计难度 {{ difficulty.level || '—' }} · 词池覆盖 {{ pct(difficulty.coverage) }} · 生词密度
+              {{ pct(difficulty.newWordRatio) }}
+            </p>
+            <div v-if="difficulty.topUnknown.length" class="list">
+              <button
+                v-for="word in difficulty.topUnknown"
+                :key="word"
+                class="list__item"
+                type="button"
+                @click="openDifficultyWord(word)"
+              >
+                <span class="grow"><span class="entry__name">{{ word }}</span></span>
+                <UIcon name="i-ph-caret-right" />
+              </button>
+            </div>
+            <p v-else class="meta">没有待补的高频词。</p>
+          </section>
         </div>
 
         <aside class="col-b--detail" aria-label="查词">
@@ -744,9 +829,11 @@ onBeforeUnmount(() => {
             :busy="lookupBusy"
             :message="lookupMessage"
             :pool-ver="app.pool.value?.ver ?? ''"
+            :word-state="lookupWordState"
             @favorite="toggleFavorite"
             @add="addWords(lookupEntry ? [lookupEntry.w] : [])"
             @speak="speakWord"
+            @status="markWordState"
             @close="lookupStatus = ''"
           />
           <section v-else class="card">
@@ -937,9 +1024,11 @@ onBeforeUnmount(() => {
         :busy="lookupBusy"
         :message="lookupMessage"
         :pool-ver="app.pool.value?.ver ?? ''"
+        :word-state="lookupWordState"
         @favorite="toggleFavorite"
         @add="addWords(lookupEntry ? [lookupEntry.w] : [])"
         @speak="speakWord"
+        @status="markWordState"
         @close="lookupOpen = false"
       />
     </SheetShell>

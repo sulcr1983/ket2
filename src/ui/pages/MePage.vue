@@ -43,6 +43,8 @@ import {
   type BackupDocument,
 } from '@/services/backup'
 import { userText } from '@/ui/composables/errorText'
+import { listVocabulary, listWrongBook } from '@/services/learning/library'
+import { buildAnkiCsv } from '@/services/anki-csv'
 
 const router = useRouter()
 const app = useApp()
@@ -249,6 +251,29 @@ async function doExport() {
   await markBackupExported(db).catch(() => undefined)
   lastBackupAt.value = Date.now()
   showMessage('备份已导出', 'ok', 2000)
+}
+
+/** D-250：Anki CSV 导出——当前词库 / 错词本（只导词形·音标·释义·例句，不含 FSRS）。 */
+async function doExportAnkiCsv(kind: 'words' | 'wrong'): Promise<void> {
+  const db = app.db.value
+  if (!db) return
+  try {
+    const items = kind === 'wrong' ? await listWrongBook(db) : await listVocabulary(db)
+    if (items.length === 0) {
+      showMessage(kind === 'wrong' ? '错词本还是空的。' : '当前词库还没有词。', 'error', 2000)
+      return
+    }
+    const blob = new Blob([buildAnkiCsv(items)], { type: 'text/csv;charset=utf-8' })
+    const url = URL.createObjectURL(blob)
+    const a = document.createElement('a')
+    a.href = url
+    a.download = kind === 'wrong' ? 'ket2-wrong-words-anki.csv' : 'ket2-words-anki.csv'
+    a.click()
+    URL.revokeObjectURL(url)
+    showMessage(`已导出 ${items.length} 个词的 CSV`, 'ok', 2000)
+  } catch (e) {
+    showMessage(`导出 CSV 失败：${userText(e)}`, 'error', 2000)
+  }
 }
 
 function back(): void {
@@ -470,6 +495,15 @@ onMounted(load)
               导入备份文件
             </button>
           </div>
+          <div class="row">
+            <button class="btn btn--secondary btn--sm" type="button" @click="doExportAnkiCsv('words')">
+              导出当前词库 CSV
+            </button>
+            <button class="btn btn--secondary btn--sm" type="button" @click="doExportAnkiCsv('wrong')">
+              导出错词 CSV
+            </button>
+          </div>
+          <p class="meta">CSV 可导入 Anki（列：Word / Phonetic / Meaning / Example；不含学习进度）。</p>
           <input
             ref="importInput"
             type="file"

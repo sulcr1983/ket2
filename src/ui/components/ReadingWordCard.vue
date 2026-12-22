@@ -10,6 +10,7 @@
  */
 import { computed } from 'vue'
 import type { PoolEntry } from '@/core/pack'
+import type { ReadingWordState } from '@/core/reading-word-status'
 
 const props = defineProps<{
   /** 用户点到的原词。 */
@@ -21,6 +22,8 @@ const props = defineProps<{
   message: string
   /** 词池版本（折叠的来源里显示）。 */
   poolVer: string
+  /** 当前生词状态（D-248）；未标注为 ''。 */
+  wordState?: ReadingWordState | ''
 }>()
 
 const emit = defineEmits<{
@@ -28,7 +31,12 @@ const emit = defineEmits<{
   (e: 'add'): void
   (e: 'speak'): void
   (e: 'close'): void
+  (e: 'status', state: ReadingWordState | null): void
 }>()
+
+function toggleStatus(state: ReadingWordState): void {
+  emit('status', props.wordState === state ? null : state)
+}
 
 const zh = computed(() => props.entry?.zh ?? props.entry?.senses?.[0]?.zh ?? '')
 const kidZh = computed(() => (typeof props.entry?.kidZh === 'string' ? props.entry.kidZh : ''))
@@ -71,6 +79,39 @@ const example = computed(() => {
         <p class="ex__en">{{ example.en }}</p>
         <p v-if="example.zh" class="muted">{{ example.zh }}</p>
       </section>
+
+      <div class="row row--between">
+        <span class="meta">生词状态</span>
+        <span class="row">
+          <button
+            class="chip chip--outline"
+            type="button"
+            :disabled="busy"
+            :aria-pressed="wordState === 'learning'"
+            @click="toggleStatus('learning')"
+          >
+            学习中
+          </button>
+          <button
+            class="chip chip--outline"
+            type="button"
+            :disabled="busy"
+            :aria-pressed="wordState === 'known'"
+            @click="toggleStatus('known')"
+          >
+            已知
+          </button>
+          <button
+            class="chip chip--outline"
+            type="button"
+            :disabled="busy"
+            :aria-pressed="wordState === 'ignored'"
+            @click="toggleStatus('ignored')"
+          >
+            忽略
+          </button>
+        </span>
+      </div>
 
       <button class="btn btn--list btn--block" type="button" :disabled="busy" @click="emit('add')">
         加入背词

@@ -60,4 +60,26 @@ describe('reading module pages wiring (T-156)', () => {
     }
     expect(read('src/ui/patterns.css')).toContain('.reader-bar')
   })
+
+  it('reader persists passage word states and highlights learning/ignored words (D-248)', () => {
+    const reader = read('src/ui/pages/ReadingReaderPage.vue')
+    expect(reader).toContain('getReadingWordStatuses(db)')
+    expect(reader).toContain('setReadingWordStatus(db,')
+    expect(reader).toContain("'is-learning': tokenWordState(token) === 'learning'")
+    expect(reader).toContain('@status="markWordState"')
+    const card = read('src/ui/components/ReadingWordCard.vue')
+    expect(card).toContain("emit('status'")
+    expect(card).toContain("toggleStatus('known')")
+    const css = read('src/ui/components.css')
+    expect(css).toContain('.sent__w.is-learning')
+    expect(css).toContain('.sent__w.is-ignored')
+  })
+
+  it('reader shows passage vocabulary difficulty through the service (D-249)', () => {
+    const reader = read('src/ui/pages/ReadingReaderPage.vue')
+    expect(reader).toContain('analyzePassageDifficulty(db, p)')
+    expect(reader).toContain('词汇难度')
+    expect(reader).toContain('openDifficultyWord(word)')
+    expect(read('src/core/reading-difficulty.ts')).toContain('analyzeReadingDifficulty')
+  })
 })
