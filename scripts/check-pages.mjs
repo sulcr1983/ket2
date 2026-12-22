@@ -19,6 +19,7 @@
  * 用法：
  *   node scripts/check-pages.mjs                      # 需先起 dev server
  *   node scripts/check-pages.mjs --base http://localhost:5173
+ *   node scripts/check-pages.mjs --page card --device 1024   # 定向：--page/--device 逗号分隔（D-232）
  *   node scripts/check-pages.mjs --devices            # 只跑五档矩阵（默认即是）
  *   node scripts/check-pages.mjs --json               # 机器可读
  *   node scripts/check-pages.mjs --headed             # 有头，人工观察
@@ -33,8 +34,10 @@ import {
   PAGES,
   SETTLE_MS,
   findChrome,
+  filterTargets,
   loadChromium,
   measure,
+  readFilterArg,
   root,
   runPrepare,
 } from './lib/page-audit.mjs'
@@ -45,6 +48,9 @@ const JSON_OUT = args.includes('--json')
 const HEADED = args.includes('--headed')
 const baseArg = args.indexOf('--base')
 const BASE = baseArg >= 0 ? args[baseArg + 1] : process.env.PAGE_BASE || 'http://localhost:5173'
+/** 定向过滤（D-232）：--page / --device 逗号分隔；缺省 = 全量；未知 id 或空选集退出 1 */
+const TARGET_PAGES = filterTargets(PAGES, readFilterArg(args, '--page'), '页面')
+const TARGET_DEVICES = filterTargets(DEVICES, readFilterArg(args, '--device'), '档位')
 
 // 本地日期命名（sv-SE 输出 YYYY-MM-DD）；用 UTC 会在凌晨把结果写到前一天
 const today = new Date().toLocaleDateString('sv-SE')
@@ -85,10 +91,10 @@ async function run() {
   }
 
   const browser = await chromium.launch({ executablePath, headless: !HEADED })
-  const report = { base: BASE, date: today, devices: DEVICES.length, pages: PAGES.length, rows: [], failures: [] }
+  const report = { base: BASE, date: today, devices: TARGET_DEVICES.length, pages: TARGET_PAGES.length, rows: [], failures: [] }
 
   try {
-    for (const device of DEVICES) {
+    for (const device of TARGET_DEVICES) {
       const ctx = await browser.newContext({
         viewport: { width: device.w, height: device.h },
         deviceScaleFactor: 1,
@@ -96,7 +102,7 @@ async function run() {
       const page = await ctx.newPage()
       mkdirSync(resolve(shotsDir, device.id), { recursive: true })
 
-      for (const target of PAGES) {
+      for (const target of TARGET_PAGES) {
         const runtimeErrors = []
         const onErr = (e) => runtimeErrors.push(`PAGEERROR ${e.message}`)
         const onConsole = (m) => {
@@ -206,7 +212,7 @@ async function run() {
     console.log(JSON.stringify(report, null, 2))
   } else {
     console.log(`生产页面五档门禁：${report.devices} 档 × ${report.pages} 页 = ${report.rows.length} 组合`)
-    for (const d of DEVICES) {
+    for (const d of TARGET_DEVICES) {
       const rows = report.rows.filter((r) => r.device === d.id)
       const fails = report.failures.filter((f) => f.device === d.id)
       console.log(`  ${d.id.padEnd(5)}（${d.label}）${rows.length} 页 · 失败 ${fails.length}`)

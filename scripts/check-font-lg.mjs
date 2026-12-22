@@ -8,15 +8,20 @@
  * 3. 主按钮/分段按钮/底栏文字不截断
  *
  * 用法：npm run check:font-lg（先 npm run dev）
+ *       定向：node scripts/check-font-lg.mjs --page card --device 412,1024（D-232）
  * 输出：tests/results/font-lg-<date>.json + screenshots/font-lg-<date>/
  */
 import { mkdirSync, writeFileSync } from 'node:fs'
 import { resolve } from 'node:path'
-import { DEVICES, PAGES, SETTLE_MS, findChrome, loadChromium, measure, root, runPrepare } from './lib/page-audit.mjs'
+import { DEVICES, PAGES, SETTLE_MS, filterTargets, findChrome, loadChromium, measure, readFilterArg, root, runPrepare } from './lib/page-audit.mjs'
 import { seedQuiz, seedReading, seedSpeaking } from './lib/fixture-seed.mjs'
 
 const BASE = process.env.PAGE_BASE || 'http://localhost:5173'
 const HEADED = process.argv.includes('--headed')
+const args = process.argv.slice(2)
+/** 定向过滤（D-232）：--page / --device 逗号分隔；缺省 = 全量；未知 id 或空选集退出 1 */
+const TARGET_PAGES = filterTargets(PAGES, readFilterArg(args, '--page'), '页面')
+const TARGET_DEVICES = filterTargets(DEVICES, readFilterArg(args, '--device'), '档位')
 const today = new Date().toLocaleDateString('sv-SE')
 const shotsDir = resolve(root, 'tests', 'results', 'screenshots', `font-lg-${today}`)
 const outFile = resolve(root, 'tests', 'results', `font-lg-${today}.json`)
@@ -32,7 +37,7 @@ if (!executablePath) {
   process.exit(0)
 }
 
-const report = { base: BASE, date: today, devices: DEVICES.length, pages: PAGES.length, rows: [], failures: [] }
+const report = { base: BASE, date: today, devices: TARGET_DEVICES.length, pages: TARGET_PAGES.length, rows: [], failures: [] }
 const browser = await chromium.launch({ executablePath, headless: !HEADED })
 
 /**
@@ -57,7 +62,7 @@ async function openTarget(page, target) {
 }
 
 try {
-  for (const device of DEVICES) {
+  for (const device of TARGET_DEVICES) {
     const ctx = await browser.newContext({ viewport: { width: device.w, height: device.h } })
     const page = await ctx.newPage()
     const runtimeErrors = []
@@ -68,7 +73,7 @@ try {
     page.on('pageerror', onErr)
     page.on('console', onConsole)
 
-    for (const target of PAGES) {
+    for (const target of TARGET_PAGES) {
       runtimeErrors.length = 0
       // 真题 / 阅读 / 口语页面依赖题库 / 课文包 / 口语包与会话夹具；其余页面保持「不注入夹具」的既有口径不变。
       if (target.fixture === 'quiz') await seedQuiz(page)
@@ -167,7 +172,7 @@ mkdirSync(shotsDir, { recursive: true })
 writeFileSync(outFile, `${JSON.stringify(report, null, 2)}\n`)
 
 console.log(`大字体档：${report.devices} 档 × ${report.pages} 页 = ${report.rows.length} 组合`)
-for (const d of DEVICES) {
+for (const d of TARGET_DEVICES) {
   const rows = report.rows.filter((r) => r.device === d.id)
   const fails = report.failures.filter((f) => f.device === d.id)
   console.log(`  ${d.id.padEnd(5)}（${d.label}）${rows.length} 页 · 失败 ${fails.length}`)

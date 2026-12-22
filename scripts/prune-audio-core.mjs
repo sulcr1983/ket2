@@ -1,7 +1,6 @@
 // D-242：只预存「核心高频词」的音频，绕开 Cloudflare Pages Free 单部署 20,000 文件上限。
 //
-// 核心口径（可复现）：词池条目满足任一即为核心——
-//   有 collins 星级（柯林斯常用标注）∪ 有 frq（COCA 词频）∪ cefr ∈ {A1,A2,B1}（基础级）。
+// 核心口径（可复现）：词池条目 cefr ∈ {A1,A2,B1,B2} 即为核心（约 5,278 词，见 scripts/lib/audio-core-policy.mjs）。
 // 词音 w/ 与例句音 e2/ 只保留核心词；课文 passage/、口语 s/、e/ 全留（内容包功能必需）。
 // 同步更新 dist/content/media-index.json：裁掉非核心词的 wordAudio/exampleAudio，避免线上 404。
 //

@@ -243,6 +243,20 @@ export default defineConfig({
         // 页面侧由 applyAppUpdate() 决定何时 reload。
         clientsClaim: true,
         skipWaiting: true,
+        // D-239：图片 / 音频首次访问后本地 CacheFirst 缓存，重复访问秒开。
+        // 仅运行时缓存**已实际访问**的资源，不进预缓存、不影响 SW 安装体积；
+        // 修订 D-083「content 不进 Workbox」口径——该条只约束预缓存，图片/音频允许运行时缓存。
+        runtimeCaching: [
+          {
+            urlPattern: /\/content\/(images|audio)\//,
+            handler: 'CacheFirst',
+            options: {
+              cacheName: 'content-media-v1',
+              expiration: { maxEntries: 8000, maxAgeSeconds: 60 * 60 * 24 * 30 },
+              cacheableResponse: { statuses: [0, 200] },
+            },
+          },
+        ],
       },
     }),
   ],

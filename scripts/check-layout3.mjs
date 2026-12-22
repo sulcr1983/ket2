@@ -14,10 +14,11 @@
  * 用法：
  *   npm run dev                         # 必须先起 dev server（夹具依赖 /src 动态 import）
  *   node scripts/check-layout3.mjs
+ *   node scripts/check-layout3.mjs --page card   # 定向单页（三端仍齐全，不提供 --device；D-232）
  *
  * 失败：任一页三端结构同构，或页面未正常加载，退出码 1。
  */
-import { findChrome, loadChromium, root, runPrepare, SETTLE_MS, visibleSkeletonCount } from './lib/page-audit.mjs'
+import { filterTargets, findChrome, loadChromium, readFilterArg, root, runPrepare, SETTLE_MS, visibleSkeletonCount } from './lib/page-audit.mjs'
 import {
   QUIZ_SESSIONS,
   READING,
@@ -95,6 +96,9 @@ const DEVICES = [
   { id: '1024', w: 1024, h: 768 },
 ]
 
+/** 定向过滤（D-232）：只允许按页；三端 375/768/1024 必须齐全，不提供 --device */
+const TARGET_PAGES = filterTargets(PAGES, readFilterArg(process.argv.slice(2), '--page'), '页面')
+
 const chromium = loadChromium()
 const executablePath = findChrome()
 if (!chromium || !executablePath) {
@@ -124,7 +128,7 @@ let fatal = ''
 
 for (const device of DEVICES) {
   await page.setViewportSize({ width: device.w, height: device.h })
-  for (const target of PAGES) {
+  for (const target of TARGET_PAGES) {
     const expectedHash = `#${target.path.split('?')[0]}`
     await page.goto(`${BASE}/#${target.path}`, { waitUntil: 'networkidle', timeout: 30000 }).catch(() => null)
 
@@ -265,7 +269,7 @@ console.log('=== 三端页面级结构门禁（D-167）===')
 console.log('只看页面主内容区，排除全局 rail/tabbar；比较结构签名，不比较具体 px。\n')
 
 const failures = []
-for (const target of PAGES) {
+for (const target of TARGET_PAGES) {
   const byDevice = Object.fromEntries(
     DEVICES.map((d) => [d.id, rows.find((r) => r.page === target.id && r.device === d.id)]),
   )

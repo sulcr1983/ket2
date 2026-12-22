@@ -12,13 +12,13 @@
  *   npm run dev                       # 必须先起 dev server（夹具依赖 /src 动态 import）
  *   node scripts/check-ui.mjs
  *   node scripts/check-ui.mjs --json
- *   node scripts/check-ui.mjs --page home     # 只跑一页
+ *   node scripts/check-ui.mjs --page home     # 只跑指定页（--page 可逗号分隔；D-232）
  *
  * 退出码：任一属性不符即 1。skip/unrun 不计通过（缺 Chromium / dev server 时退出 1）。
  */
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { resolve } from 'node:path'
-import { findChrome, loadChromium, root, runPrepare } from './lib/page-audit.mjs'
+import { filterTargets, findChrome, loadChromium, readFilterArg, root, runPrepare } from './lib/page-audit.mjs'
 import {
   QUIZ_SESSIONS,
   READING,
@@ -36,8 +36,6 @@ const JSON_OUT = args.includes('--json')
 const REBASELINE = args.includes('--rebaseline')
 const baseArg = args.indexOf('--base')
 const BASE = baseArg >= 0 ? args[baseArg + 1] : process.env.PAGE_BASE || 'http://localhost:5173'
-const pageArg = args.indexOf('--page')
-const ONLY_PAGE = pageArg >= 0 ? args[pageArg + 1] : ''
 
 /**
  * 读取豁免登记（D-122 决策 5）。
@@ -124,6 +122,9 @@ const PAGES = [
   ['speaking-session', `/speaking/session/${SPEAKING_SESSIONS.active}`, '.bubble--peer'],
   ['speaking-result', `/speaking/result/${SPEAKING_SESSIONS.done}`, '.card--center'],
 ]
+
+/** 定向过滤（D-232）：--page 逗号分隔，兼容原单值；缺省 = 全量；未知 id 或空选集退出 1 */
+const TARGETS = filterTargets(PAGES, readFilterArg(args, '--page'), '页面')
 
 /**
  * 允许 ±N px 容差的属性。
@@ -461,9 +462,7 @@ const exempted = []
 /** D-127 页面级不变量失败（主焦点 / 可点 chip / 短内容页贴顶 / 数值卡字号），与比对失败分开统计 */
 const invariantFailures = []
 
-for (const [id, path, selector, prepare] of PAGES) {
-  if (ONLY_PAGE && id !== ONLY_PAGE) continue
-
+for (const [id, path, selector, prepare] of TARGETS) {
   const base = baseline.screens[id]
   if (!base) {
     skipped.push(`${id}：baseline 无此屏`)

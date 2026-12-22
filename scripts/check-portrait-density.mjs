@@ -9,10 +9,11 @@
  * - 隐藏的 `.col-b--detail` 被误计入竖屏布局，造成右侧空白 > 96px。
  *
  * 用法：npm run dev 后 `node scripts/check-portrait-density.mjs`
+ *       定向：`node scripts/check-portrait-density.mjs --page home`（仅 --page；D-232）
  */
 import { readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
-import { findChrome, loadChromium, root, SETTLE_MS, visibleSkeletonCount } from './lib/page-audit.mjs'
+import { filterTargets, findChrome, loadChromium, readFilterArg, root, SETTLE_MS, visibleSkeletonCount } from './lib/page-audit.mjs'
 import {
   QUIZ_SESSIONS,
   READING,
@@ -91,6 +92,9 @@ const PAGES = [
   },
 ]
 
+/** 定向过滤（D-232）：仅 --page（固定 768 竖屏，无档位参数） */
+const TARGET_PAGES = filterTargets(PAGES, readFilterArg(process.argv.slice(2), '--page'), '页面')
+
 const chromium = loadChromium()
 const executablePath = findChrome()
 if (!chromium || !executablePath) {
@@ -141,7 +145,7 @@ const rows = []
 const failures = []
 /** 命中已登记豁免的项：不计失败，但仍列出供人工复核。 */
 const exemptedRows = []
-for (const target of PAGES) {
+for (const target of TARGET_PAGES) {
   // 每个页面都从 about:blank 完整加载，避免 hash-only 导航继承上一页状态或残留 skeleton
   await page.goto('about:blank').catch(() => null)
   await goto(target.path)
