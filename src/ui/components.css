@@ -525,7 +525,20 @@
    原来是一串平铺的 p 标签，没有层次。现在拆成「词头卡 → 例句卡 → KPI 小卡 → 折叠数据」。
    词头卡用墨玉底反白，让单词本身成为唯一主角；例句卡用左侧竖线做成引用块。 */
 .word-detail__head {
-  background: linear-gradient(150deg, var(--color-primary) 0%, var(--color-primary-deep) 100%);
+  position: relative;
+  overflow: hidden;
+  background-color: var(--color-primary);
+  background-image:
+    linear-gradient(
+      90deg,
+      var(--hero-scrim-strong) 0%,
+      var(--hero-scrim-medium) 45%,
+      var(--hero-scrim-subtle) 100%
+    ),
+    var(--wd-hero-img, url('/assets/generated/hero-word-detail@2x.webp'));
+  background-size: cover;
+  background-position: right center;
+  background-repeat: no-repeat;
   border-color: transparent;
   color: var(--color-on-primary);
   gap: var(--space-2);
@@ -556,41 +569,13 @@
   background: rgba(255, 255, 255, 0.12);
 }
 
-/* D-242 详情页词头 hero 化：单词图作右侧半透明底层（复用 hero 的 mask 向左淡出），
-   文字浮在上层，消除深绿卡右侧空荡；无图时 figure 不渲染，退回纯渐变。全令牌无硬编码。 */
-.word-detail__head {
-  position: relative;
-  overflow: hidden;
-}
+/* D-242 详情页词头 hero 同款：单词图作整图 cover 铺底 + 同款 scrim 渐变遮罩（见 .word-detail__head），
+   文字浮上层；无图时 background-image 回退墨玉渐变。此处仅提升文字层级。 */
 .word-detail__head > .row,
 .word-detail__head > .stem__zh,
 .word-detail__head > .muted {
   position: relative;
   z-index: var(--z-content);
-}
-.word-detail__head .wordcard__figure {
-  position: absolute;
-  z-index: var(--z-deco);
-  top: 50%;
-  right: -12px;
-  width: clamp(140px, 46%, 240px);
-  height: auto;
-  aspect-ratio: 1;
-  transform: translateY(-50%);
-  background: none;
-  border: none;
-  box-shadow: none;
-  opacity: 0.26;
-  -webkit-mask-image: linear-gradient(90deg, transparent, var(--color-on-primary) 62%);
-  mask-image: linear-gradient(90deg, transparent, var(--color-on-primary) 62%);
-  pointer-events: none;
-}
-.word-detail__head .wordcard__figure::after {
-  display: none;
-}
-.word-detail__head .wordcard__figure .scene {
-  width: 100%;
-  height: auto;
 }
 
 /* 例句卡：左侧竖线做引用块，与其它正文区分开 */

@@ -89,9 +89,6 @@ function fmtDate(value: unknown): string {
           {{ item.fav ? '取消收藏' : '收藏' }}
         </button>
       </div>
-      <div v-if="image" class="wordcard__figure">
-        <img class="scene" :src="image" :alt="item.w" loading="lazy" decoding="async" />
-      </div>
       <p class="stem__zh">{{ item.zh }}</p>
       <p v-if="item.kidZh" class="muted">{{ item.kidZh }}</p>
     </section>
