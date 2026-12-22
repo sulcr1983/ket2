@@ -75,8 +75,9 @@ describe('learning queue service', () => {
     const plan = await buildNewSessionPlan(db, 'queue-test', { partId: 'p1', now })
     expect(plan.kind).toBe('new')
     expect(plan.remainingQuota).toBe(2)
-    expect(plan.items.map((item) => item.word.eid)).toEqual(['e_aaaaaaaa', 'e_aaaaaaab'])
-    expect(plan.items[0].entry?.w).toBe('apple')
+    // D-242：新词队列确定性乱序，服务层只断言集合与 entry 映射（乱序算法由 session.test 覆盖）
+    expect([...plan.items.map((item) => item.word.eid)].sort()).toEqual(['e_aaaaaaaa', 'e_aaaaaaab'])
+    expect(plan.items.find((item) => item.word.eid === 'e_aaaaaaaa')?.entry?.w).toBe('apple')
   })
 
   it('respects the daily quota after an answer', async () => {

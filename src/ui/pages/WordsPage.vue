@@ -23,6 +23,7 @@ import { getGateConfig, getLearningSettings, updateLearningSettings } from '@/se
 import { listAvailablePacks, type AvailablePack } from '@/services/content/catalog-source'
 import { setCurrentPack } from '@/services/content/catalog'
 import { downloadPack } from '@/services/content/download'
+import { prefetchPackMedia } from '@/services/content/media-warm'
 import { wordsPrimaryAction, wordsPrimaryLabel } from '@/ui/composables/wordsCta'
 import { partGapReason } from '@/core/part'
 import type { LearningGate } from '@/core/gates'
@@ -164,13 +165,6 @@ const currentPartGap = computed(() => {
   if (reason === 'done') return null
   return { reason, unseen: part.unseen }
 })
-const currentPartGapText = computed(() => {
-  const gap = currentPartGap.value
-  if (!gap) return ''
-  return gap.reason === 'quota'
-    ? `今日新词额度已用完，${currentPart.value?.name ?? '本 Part'}还剩 ${gap.unseen} 个新词。`
-    : `${currentPart.value?.name ?? '本 Part'}还剩 ${gap.unseen} 个新词没学。`
-})
 const addQuotaCount = computed(() => Math.min(5, currentPartGap.value?.unseen ?? 0))
 const addingQuota = ref(false)
 
@@ -192,17 +186,6 @@ async function addTodayQuota(): Promise<void> {
     addingQuota.value = false
   }
 }
-
-/**
- * D-168（2026-12-11）：竖屏右列实测空洞 378px（内容止于 581，tabbar 在 960）。
- * 填充用真实增量信息——Part 进度：主卡只有当前 Part 一条进度，这里列出未完成
- * 的前几个，既不重复数字（D-148），也是选段学习的真实决策信息。
- */
-const partRows = computed(() => {
-  const parts = packDetail.value?.parts ?? []
-  const undone = parts.filter((p) => !p.done)
-  return (undone.length ? undone : parts).slice(0, 6)
-})
 
 const quotaText = computed(() => {
   if (remaining.value === null) return '额度未知'
@@ -273,6 +256,14 @@ async function load() {
       reading: config.modules.reading === 'on',
       spelling: config.modules.spelling === 'on',
     }
+    // D-240：进入词库后，空闲时后台分批把该词库全部词图/词音/例句音预下载到 content-media-v1 缓存（离线/秒开）
+    const idle: (cb: () => void) => void =
+      typeof window !== 'undefined' && 'requestIdleCallback' in window
+        ? (cb) => (window as unknown as { requestIdleCallback: (cb: () => void) => void }).requestIdleCallback(cb)
+        : (cb) => {
+            setTimeout(cb, 1500)
+          }
+    idle(() => void prefetchPackMedia(db, packId))
   } catch (e) {
     error.value = userText(e)
   } finally {
@@ -441,8 +432,6 @@ onMounted(load)
             </template>
             <span class="sr-only">额度是每天最多学几个新词，可以在背词设置里改。</span>
           </p>
-          <!-- D-202：没到 100% 必须说清原因（额度用完 / 还有词没学），不能只给一个百分比。 -->
-          <p v-if="currentPartGapText" class="meta" role="status">{{ currentPartGapText }}</p>
           <button class="btn btn--primary btn--block" type="button" @click="startPrimary">
             {{ primaryLabel }}
           </button>
@@ -465,6 +454,14 @@ onMounted(load)
             选择 Part（{{ packMeta.partCount }}）
             <UIcon name="i-ph-caret-right" />
           </button>
+          <button
+            v-if="resume?.status === 'ok'"
+            class="btn btn--secondary btn--block"
+            type="button"
+            @click="continueLast"
+          >
+            继续上次学到一半的进度
+          </button>
           <!-- D-148：复习并入主卡底部。它和学习新词是同一件事的两个分支，不该分居两栏。
                这里复用已登记的 .row/.meta/.btn 组合，不新增组件类（D-142 只减不增）。 -->
           <div class="row row--between">
@@ -474,62 +471,9 @@ onMounted(load)
             </button>
           </div>
         </section>
-
-        <section class="card card--tint stack stack--sm">
-          <div class="row row--between">
-            <span class="card__title">本次关卡</span>
-            <button
-              class="link"
-              type="button"
-              :aria-expanded="gatesOpen"
-              @click="gatesOpen = !gatesOpen"
-            >
-              {{ gatesOpen ? '收起' : '调整' }}
-            </button>
-          </div>
-          <!-- D-148：默认折叠成一行摘要。关卡开关是会话级低频设置，
-               常驻四个芯片会与主卡 CTA 争注意力；展开后仍可页内切换。 -->
-          <p v-if="!gatesOpen" class="meta">{{ gatesSummary }}</p>
-          <template v-else>
-            <div class="row row--wrap">
-              <button
-                v-for="gate in GATES"
-                :key="gate.id"
-                type="button"
-                class="chip chip--outline"
-                :class="{ 'is-on': gatesOn[gate.id], 'is-fixed': gate.fixed }"
-                :disabled="gate.fixed"
-                :aria-pressed="gatesOn[gate.id]"
-                @click="toggleGate(gate.id)"
-              >
-                <UIcon v-if="gate.fixed" name="i-ph-lock-simple" />
-                {{ gate.label }}
-                <template v-if="!gate.fixed && !gatesOn[gate.id]"> · 关</template>
-              </button>
-            </div>
-            <p class="meta">识别关必开；关闭的关卡本次不出现。</p>
-          </template>
-        </section>
-
-        <button
-          v-if="resume?.status === 'ok'"
-          class="btn btn--secondary btn--block"
-          type="button"
-          @click="continueLast"
-        >
-          继续上次学到一半的进度
-        </button>
       </div>
 
       <div class="col-b">
-        <div class="row row--between">
-          <p class="section-title">词库</p>
-          <button class="link" type="button" @click="router.push({ name: 'packs' })">
-            全部词库
-            <UIcon name="i-ph-caret-right" />
-          </button>
-        </div>
-
         <button class="card card--row card--current" type="button" @click="openLibPicker">
           <img class="pack__cover" src="/assets/generated/pack-64@2x.webp" alt="" width="64" height="64" loading="lazy" decoding="async" />
           <span class="grow">
@@ -552,43 +496,39 @@ onMounted(load)
           </button>
         </div>
 
-        <!-- D-168：竖屏右列空洞 378px。主卡只有当前 Part 一条进度，这里列出未完成
-             的 Part，是选段学习的真实决策信息，不与主卡重复数字（D-148）。 -->
-        <section v-if="partRows.length" class="card list list--compact">
-          <p class="section-title">Part 进度</p>
-          <button
-            v-for="p in partRows"
-            :key="p.partId"
-            class="list__item"
-            type="button"
-            :aria-label="`${p.name}，已学 ${p.seen} / ${p.total} 词`"
-            @click="router.push({ name: 'parts', params: { packId: current.packId } })"
-          >
-            <span class="tileicon tileicon--mint"><UIcon name="i-ph-book-open-fill" /></span>
-            <span class="grow">
-              <span class="entry__name">{{ p.name }}</span>
-              <span class="entry__sub">
-                已学 {{ p.seen }}/{{ p.total }}<template v-if="p.unseen > 0"> · 还差 {{ p.unseen }} 个</template>
-              </span>
-            </span>
-            <span class="chip chip--outline">{{ Math.round(p.ratio * 100) }}%</span>
-          </button>
-        </section>
-
-        <!-- D-168：竖屏右列仍剩 198px 空洞，根因是一个真实可用性缺陷——
-             「背词设置」入口只写在 .col-b--detail（横屏专用，竖屏隐藏），
-             于是平板竖屏没有任何入口改额度/拼写方式/自动发音。
-             补回入口既修可用性，也填掉空洞；不重复主卡数字（D-148）。 -->
-        <section class="card list list--compact">
-          <p class="section-title">本关设置</p>
-          <button class="list__item" type="button" @click="router.push({ name: 'wordSettings' })">
-            <span class="tileicon tileicon--amber"><UIcon name="i-ph-sliders-horizontal" /></span>
-            <span class="grow">
-              <span class="entry__name">背词设置</span>
-              <span class="entry__sub">拼写方式 · 自动发音 · 每日额度</span>
-            </span>
-            <UIcon name="i-ph-caret-right" />
-          </button>
+        <section class="card card--tint stack stack--sm">
+          <div class="row row--between">
+            <span class="card__title">本次关卡</span>
+            <button
+              class="link"
+              type="button"
+              :aria-expanded="gatesOpen"
+              @click="gatesOpen = !gatesOpen"
+            >
+              {{ gatesOpen ? '收起' : '调整' }}
+            </button>
+          </div>
+          <!-- D-148：默认折叠成一行摘要。关卡开关是会话级低频设置。 -->
+          <p v-if="!gatesOpen" class="meta">{{ gatesSummary }}</p>
+          <template v-else>
+            <div class="row row--wrap">
+              <button
+                v-for="gate in GATES"
+                :key="gate.id"
+                type="button"
+                class="chip chip--outline"
+                :class="{ 'is-on': gatesOn[gate.id], 'is-fixed': gate.fixed }"
+                :disabled="gate.fixed"
+                :aria-pressed="gatesOn[gate.id]"
+                @click="toggleGate(gate.id)"
+              >
+                <UIcon v-if="gate.fixed" name="i-ph-lock-simple" />
+                {{ gate.label }}
+                <template v-if="!gate.fixed && !gatesOn[gate.id]"> · 关</template>
+              </button>
+            </div>
+            <p class="meta">识别关必开；关闭的关卡本次不出现。</p>
+          </template>
         </section>
       </div>
 

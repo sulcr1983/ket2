@@ -124,6 +124,28 @@ function openPart(partId: string) {
   })
 }
 
+/**
+ * 已完成 Part 的「重学这个 Part」：整段按 `drill` 走一遍。
+ *
+ * 走 drill 而非 new：drill 只写 `events(words/drill)`，**零 FSRS、不结算**，
+ * 因此可从头重练而不动既有掌握度与复习排期（这正是用户要的「重头再来」且安全）。
+ */
+function openRestart(partId: string) {
+  const pack = detail.value?.pack
+  if (!pack) return
+  const eids = partWords(pack, partId).map((word) => word.eid)
+  if (!eids.length) return
+  router.push({
+    name: 'quiz',
+    params: { packId: packId.value },
+    query: {
+      kind: 'drill',
+      eids: eids.join(','),
+      ...(route.query.skip ? { skip: String(route.query.skip) } : {}),
+    },
+  })
+}
+
 function back(): void {
   // D-119：Part 列表的返回目标是背单词首页（不是内容包详情）
   router.push({ name: 'words' })
@@ -147,7 +169,7 @@ watch(packId, () => void load(), { immediate: true })
       </div>
     </div>
 
-    <div class="content content--split content--col-b-plain content--col-b content--detail">
+    <div class="content content--split content--col-b-plain content--col-b content--detail content--parts">
       <div v-if="loading" class="stack" role="status" aria-live="polite" aria-busy="true">
         <div v-for="i in 3" :key="i" class="skeleton" />
         <p class="meta">正在准备 Part…</p>
@@ -183,32 +205,45 @@ watch(packId, () => void load(), { immediate: true })
             <p class="meta">已学 {{ detail.overall.seen }}/{{ detail.overall.total }} 词</p>
           </section>
 
-          <div class="parts-grid">
-            <button
+          <div class="parts-grid parts-grid--restart">
+            <div
               v-for="p in detail.parts"
               :key="p.partId"
-              class="card"
-              :class="{ 'card--current': p.partId === currentPartId }"
-              type="button"
-              @click="openPart(p.partId)"
+              class="part-item"
             >
-              <span class="row row--between">
-                <b>{{ p.name }}</b>
-                <span class="chip" :class="{ 'chip--mint': p.done || p.seen > 0 }">
-                  {{ partStatus(p) }}
+              <button
+                class="card"
+                :class="{ 'card--current': p.partId === currentPartId }"
+                type="button"
+                @click="openPart(p.partId)"
+              >
+                <span class="row row--between">
+                  <b>{{ p.name }}</b>
+                  <span class="chip" :class="{ 'chip--mint': p.done || p.seen > 0 }">
+                    {{ partStatus(p) }}
+                  </span>
                 </span>
-              </span>
-              <span class="part__theme">{{ partTheme(p.theme) }}</span>
-              <div class="progress">
-                <div class="progress__fill" :style="{ '--p': Math.round(p.ratio * 100) + '%' }" />
-              </div>
-              <span class="row row--between">
-                <span class="meta">
-                  已学 {{ p.seen }}/{{ p.total }}<template v-if="p.unseen > 0"> · 还差 {{ p.unseen }} 个</template>
+                <span class="part__theme">{{ partTheme(p.theme) }}</span>
+                <div class="progress">
+                  <div class="progress__fill" :style="{ '--p': Math.round(p.ratio * 100) + '%' }" />
+                </div>
+                <span class="row row--between">
+                  <span class="meta">
+                    已学 {{ p.seen }}/{{ p.total }}<template v-if="p.unseen > 0"> · 还差 {{ p.unseen }} 个</template>
+                  </span>
+                  <span class="part__pct">{{ Math.round(p.ratio * 100) }}%</span>
                 </span>
-                <span class="part__pct">{{ Math.round(p.ratio * 100) }}%</span>
-              </span>
-            </button>
+              </button>
+              <!-- 已完成 Part 才给「重学」：整段 drill 重练，零 FSRS -->
+              <button
+                v-if="p.done"
+                class="btn btn--secondary btn--sm btn--block"
+                type="button"
+                @click="openRestart(p.partId)"
+              >
+                重学这个 Part
+              </button>
+            </div>
           </div>
         </div>
 
@@ -229,7 +264,11 @@ watch(packId, () => void load(), { immediate: true })
                 {{ word.w }}
               </span>
             </div>
-            <button class="btn btn--primary btn--block" type="button" @click="openPart(focusPart.partId)">
+            <button
+              class="btn btn--primary btn--block"
+              type="button"
+              @click="focusPart.done ? openRestart(focusPart.partId) : openPart(focusPart.partId)"
+            >
               {{ focusPart.done ? '重学这个 Part' : '学这个 Part' }}
             </button>
           </section>

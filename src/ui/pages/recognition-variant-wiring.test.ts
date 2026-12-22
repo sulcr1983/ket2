@@ -46,3 +46,18 @@ describe('识别关答对直接进入下一关（D-221）', () => {
     expect(quizPage).toContain('void goNext()')
   })
 })
+
+describe('识别关体验（D-233：去词图 / 中英随机 / 答对提示音）', () => {
+  it('新词变体用稳定 seedKey 在会话内随机', () => {
+    expect(quizPage).toContain('seedKey: it.key')
+  })
+
+  it('识别关不再渲染词图', () => {
+    expect(quizPage).not.toContain('ill ill--stem')
+  })
+
+  it('答对时播放提示音（点击同步栈内解锁音频）', () => {
+    expect(quizPage).toContain('playCorrectSound()')
+    expect(quizPage).toContain('primeFeedbackSound()')
+  })
+})

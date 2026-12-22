@@ -242,7 +242,7 @@ watch(packId, () => void load(), { immediate: true })
       </div>
     </div>
 
-    <div v-else-if="detail" class="content content--split content--col-b-plain content--col-b">
+    <div v-else-if="detail" class="content content--split content--col-b-plain content--col-b content--pack">
       <div class="col-a">
         <section class="card card--row">
           <img class="ill--packcover" src="/assets/generated/pack@2x.webp" alt="" width="96" height="96" loading="lazy" decoding="async" />
@@ -377,7 +377,7 @@ watch(packId, () => void load(), { immediate: true })
     </div>
 
     <!-- 未安装：从在线目录展示元信息并允许直接安装（FE-010） -->
-    <div v-else-if="isAvailable && available" class="content content--split content--col-b-plain content--col-b">
+    <div v-else-if="isAvailable && available" class="content content--split content--col-b-plain content--col-b content--pack">
       <div class="col-a">
         <section class="card card--row">
           <img class="ill--packcover" src="/assets/generated/pack@2x.webp" alt="" width="96" height="96" loading="lazy" decoding="async" />

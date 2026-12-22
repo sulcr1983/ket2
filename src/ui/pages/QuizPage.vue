@@ -34,6 +34,7 @@ import type { PoolEntry } from '@/core/pack'
 import { getGateConfig, getLearningSettings } from '@/services/settings'
 import { useWordAudioPlayer, type PlayAudioOptions } from '@/ui/composables/useWordAudioPlayer'
 import { userText } from '@/ui/composables/errorText'
+import { primeFeedbackSound, playCorrectSound } from '@/ui/composables/feedbackSound'
 import type { ResolvedGateConfig } from '@/core/gates'
 
 const route = useRoute()
@@ -94,6 +95,8 @@ const variant = computed<RecognitionVariant>(() => {
     index: session.index.value,
     // D-170：复习变体按真实 reps 奇偶切换；此前未传 reps，zh2en 实际从未生效。
     reps: item.value?.card?.reps,
+    // 新词中英随机：用词的稳定 key 做种子，同一词同一次会话内保持稳定。
+    seedKey: it.key,
   })
   const chosen = variantForItem(sys, overrides.value, it.key)
   const fallback = applyListeningFallback(chosen, audioAvailable.value)
@@ -256,6 +259,8 @@ async function commitAnswer(correct: boolean, opt: string): Promise<boolean> {
 
 function applyCorrect(): void {
   pickedCorrect.value = true
+  // 答对提示音：短促「叮」，先响再自动跳关（用户反馈，独立于词音/结束音）。
+  playCorrectSound()
   // D-203：中文→英文答对后播一次发音做强化；缺资源时静默，不打扰。
   if (audioPolicy.value === 'reinforce' && entry.value?.slug) playAudio({}, true)
   // D-221：答对不显示正确提示，直接进入下一关。
@@ -263,6 +268,8 @@ function applyCorrect(): void {
 }
 
 async function pick(opt: string) {
+  // 在点击的同步调用栈内解锁音频上下文（iOS 必需），保证答对提示音能发声。
+  primeFeedbackSound()
   if (!item.value || pickedCorrect.value || submitting.value) return
   const db = app.db.value
   if (!db) return
@@ -283,6 +290,7 @@ async function pick(opt: string) {
 
 /** 保存失败后的显式重试：只重发同一答案，不改变首答内容。 */
 async function retryAnswer() {
+  primeFeedbackSound()
   const pending = pendingPick.value
   if (!pending || submitting.value) return
   submitting.value = true
@@ -408,8 +416,8 @@ onMounted(load)
       @primary="goNext"
       @right="playAudio({})"
     >
-      <!-- 题干卡（原型 .card--stem） -->
-      <section class="card card--stem card--stem-photo">
+      <!-- 题干卡（原型 .card--stem）；识别关不再显示词图（用户反馈：图会让孩子猜义） -->
+      <section class="card card--stem card--stem-photo card--stem--quiz">
         <div class="row row--between">
           <div class="row row--wrap">
             <span class="chip">{{ VARIANT_LABEL[variant] }}</span>
@@ -445,9 +453,6 @@ onMounted(load)
           <p class="stem__word">{{ entry?.w }}</p>
           <p v-if="entry?.ph" class="stem__ph">{{ entry.ph }}</p>
         </div>
-
-        <!-- D-138：当前词真实图片；无图直接收起 -->
-        <img v-if="media?.image" class="ill ill--stem" :src="media.image" alt="" width="112" height="112" loading="lazy" decoding="async" />
       </section>
 
       <div v-if="degraded" class="banner banner--warn" role="status">

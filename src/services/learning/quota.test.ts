@@ -104,7 +104,8 @@ describe('mid-task new quota adjustment', () => {
     })
     expect(up.settings.wordPerDay).toBe(8)
     expect(up.plan.remainingQuota).toBe(6)
-    expect(up.plan.items.map((item) => item.word.eid)).toEqual([
+    // D-244：新词队列确定性乱序，断言补充了这三个未学词（集合），不锁具体顺序
+    expect([...up.plan.items.map((item) => item.word.eid)].sort()).toEqual([
       'e_aaaaaaad',
       'e_aaaaaaae',
       'e_aaaaaaaf',
@@ -118,7 +119,9 @@ describe('mid-task new quota adjustment', () => {
     })
     expect(down.settings.wordPerDay).toBe(3)
     expect(down.plan.remainingQuota).toBe(1)
-    expect(down.plan.items.map((item) => item.word.eid)).toEqual(['e_aaaaaaad'])
+    const downEids = down.plan.items.map((item) => item.word.eid)
+    expect(downEids).toHaveLength(1)
+    expect(['e_aaaaaaad', 'e_aaaaaaae', 'e_aaaaaaaf']).toContain(downEids[0])
 
     const exhausted = await adjustNewSessionQuota(db, {
       packId: 'quota-test',

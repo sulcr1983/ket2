@@ -125,7 +125,7 @@ function goLearning() {
       <!-- D-119：首页 hero 整图铺底（hero-home-m/t），不再叠加 .hero__art 单体插画 -->
     </div>
 
-    <div class="content content--split content--home content--col-b-plain content--col-b content--detail">
+    <div class="content content--home content--bento">
       <div class="col-a" data-reveal style="--i: 0">
         <!-- D-204：首启自动准备（基础词池 + 入门词包），只给真实进度，不让用户点按钮 -->
         <div v-if="preparing" class="card card--primary mod-main" role="status" aria-live="polite">
@@ -138,7 +138,7 @@ function goLearning() {
           </div>
 
           <div class="mod-main__stats">
-            <span class="mod-main__meta">基础词池 24,079 词 · 约 3.7MB（已压缩）</span>
+            <span class="mod-main__meta">全词池 24,079 词 · 约 7.9MB（已压缩）</span>
             <span class="mod-main__meta">只需准备一次，之后离线也能学</span>
           </div>
 
@@ -173,7 +173,7 @@ function goLearning() {
 
           <div class="mod-main__stats">
             <span class="mod-main__meta">
-              基础词池 {{ pool?.count?.toLocaleString() ?? '24,079' }} 词
+              全词池 {{ pool?.count?.toLocaleString() ?? '24,079' }} 词
             </span>
             <span class="mod-main__meta">商店里有 83 个词库可选</span>
           </div>
@@ -312,6 +312,19 @@ function goLearning() {
             <UIcon v-for="n in 3" :key="n" name="i-ph-star-fill" />
           </span>
         </section>
+
+        <button
+          class="lookup-dock card card--float card--sky"
+          type="button"
+          @click="router.push({ name: 'lookup' })"
+        >
+          <span class="tileicon tileicon--sky"><UIcon name="i-ph-magnifying-glass" /></span>
+          <span class="grow">
+            <span class="entry__name">查单词 · 全词池</span>
+            <span class="entry__sub">{{ pool?.count?.toLocaleString() ?? '24,079' }} 词 · 查词不写学习记录</span>
+          </span>
+          <UIcon name="i-ph-caret-right" />
+        </button>
 
       </div>
 

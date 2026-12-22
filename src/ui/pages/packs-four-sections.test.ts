@@ -29,8 +29,9 @@ describe('packs page four module sections (D-226)', () => {
     expect(packs).toContain("desc: 'KET 场景对话 · 录音回答 · 逐轮反馈'")
   })
 
-  it('keeps section state page-local so each visit restores the default', () => {
-    expect(packs).toContain('const section = ref<StoreSection>(\'words\')')
+  it('keeps section state page-local and can start from ?section=', () => {
+    expect(packs).toContain('route.query.section')
+    expect(packs).toContain(": 'words',")
     expect(packs).not.toContain('localStorage')
     expect(packs).not.toContain('sessionStorage')
   })

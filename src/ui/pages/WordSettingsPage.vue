@@ -267,12 +267,11 @@ onMounted(load)
     <!-- D-122 决策 2：顶栏改 lightbar 后去掉 content--float（margin-top:-20px 是给 hero
          上浮卡片用的，lightbar 页保留会把首块压进顶栏）；content--split 仅横屏两栏，
          属 §3.3 允许的生产扩展，其余 lightbar 页（PackPage/ResultPage）同样口径。 -->
-    <div v-else class="content content--split content--col-b-plain content--col-b">
+    <div v-else class="content content--settings">
       <div class="col-a">
         <!-- D-122：原型 word-settings 首卡为纯 card（jade-v3.html:1239），不用 card--tint -->
         <section class="card">
           <span class="card__title">作用范围</span>
-          <p class="meta">选择这次修改是全局生效，还是只作用于当前词库。</p>
           <div class="segmented segmented--full">
             <button
               type="button"
@@ -482,7 +481,7 @@ onMounted(load)
               {{ option.label }}
             </button>
           </div>
-          <p class="meta">改完立即生效。可以直接填任意正整数（不设上限）；复习上限留空 = 不限。</p>
+          <p class="meta">可填任意正整数（不设上限）；复习上限留空 = 不限。</p>
         </section>
 
         <section class="card">
@@ -511,33 +510,6 @@ onMounted(load)
           <UIcon name="i-ph-warning-circle-fill" />
           <span>{{ error }}</span>
         </div>
-      </div>
-
-      <div class="col-b">
-        <section class="card list">
-          <button class="list__item" type="button" @click="router.push({ name: 'packs' })">
-            <span class="tileicon tileicon--sky"><UIcon name="i-ph-package-fill" /></span>
-            <span class="grow">词库商店</span>
-            <UIcon name="i-ph-caret-right" />
-          </button>
-          <button class="list__item" type="button" @click="router.push({ name: 'vocab' })">
-            <span class="tileicon tileicon--violet"><UIcon name="i-ph-book-open-fill" /></span>
-            <span class="grow">词汇表</span>
-            <UIcon name="i-ph-caret-right" />
-          </button>
-          <button class="list__item" type="button" @click="router.push({ name: 'wrongbook' })">
-            <span class="tileicon tileicon--amber"><UIcon name="i-ph-warning-circle-fill" /></span>
-            <span class="grow">错题本</span>
-            <UIcon name="i-ph-caret-right" />
-          </button>
-        </section>
-
-        <section class="card">
-          <span class="card__title">设置怎么生效</span>
-          <p class="meta">
-            临时改动只在这次学习有效，下一个词会回到这里的设置；其他改动按「当前词库 &gt; 全局 &gt; 默认」生效。
-          </p>
-        </section>
       </div>
     </div>
   </section>

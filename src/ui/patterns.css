@@ -28,7 +28,7 @@
    做法：**卡片按内容高度整体贴底**（margin-top:auto），而不是把卡片撑满
    再把作答区推到底——后者实测在卡片中间留下 276px 死白，比原来的居中更难看。
    贴底后卡片是一块完整的「作答卡」，留白落在页面背景上，视觉成立。 */
-.learn-col > .card--stem:has(.spell-input) {
+.learn-col .card--stem:has(.spell-input) {
   margin-top: auto;
 }
 
@@ -507,6 +507,43 @@
   /* Part 卡是纵向 `<button>`：按钮默认居中，主题与计数必须回到左对齐。 */
   text-align: left;
 }
+
+/* D-233：PartsPage 的 Part 卡外层容器（避免 button 内嵌 button），
+   仅在 parts-grid--restart 生效；其它页面的 parts-grid 结构不变。 */
+.parts-grid--restart > .part-item {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+.parts-grid--restart > .part-item > .card {
+  width: 100%;
+  text-align: left;
+}
+
+/* D-234（问题 5）：平板端 Part 列表不再挤在 1.35fr 左栏、右栏留白过高。
+   改为整宽单列：Part 网格用整页宽度自动多列铺满，侧栏信息（接下来学 / 今日额度）
+   自然落到下方通栏。只用 4 类名提特异性，覆盖既有两栏 / 三栏规则。 */
+@container app (min-width: 768px) {
+  /* 5 个类名（比 1024 横屏三栏规则的 4 类高一级），确保单列覆盖各档 */
+  .content--split.content--col-b.content--col-b-plain.content--detail.content--parts {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+  }
+
+  .content--split.content--col-b.content--col-b-plain.content--detail.content--parts > .col-a,
+  .content--split.content--col-b.content--col-b-plain.content--detail.content--parts > .col-b {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+  }
+
+  /* 单列后横屏第三列「今日额度」成为底部通栏，不再吸顶 */
+  .content--split.content--col-b.content--col-b-plain.content--detail.content--parts > .col-b--detail {
+    position: static;
+  }
+}
 @container app (min-width: 768px) {
   .parts-grid {
     display: grid;
@@ -531,9 +568,42 @@
   flex: 1 1 auto;
   min-height: 0;
 }
+
+/* 学习状态栏（紧凑，替代原左侧三张大统计卡）：本轮/已完成/已跳过 + 今日新词额度 */
+.learn-status {
+  align-items: center;
+  gap: var(--space-2);
+  flex: 0 0 auto;
+}
+.learn-status__count {
+  color: var(--color-text-muted);
+}
+.learn-quota {
+  align-items: center;
+  gap: var(--space-1);
+}
+
+/* 学习内容区：状态栏贴顶，五关内容（slot）在此区域内居中/填充 */
+.learn-body {
+  flex: 1 1 auto;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  /* safe center：内容不溢出时垂直居中（消除底部大空白），超高时自动退回贴顶可滚，不裁切（D-159） */
+  justify-content: safe center;
+  gap: var(--space-3);
+}
 @container app (min-width: 1024px) and (orientation: landscape) {
   .learn-main > .learn-wrap {
     display: grid;
+  }
+}
+
+/* 平板（≥768）：内容区已在 .learn-body 用 safe center 居中；这里只解除拼写关贴底 */
+@container app (min-width: 768px) {
+  /* 拼写关平板上不再强制贴底（D-165 拇指口径针对窄屏手机） */
+  .learn-main > .learn-wrap > .learn-col > .learn-body .card--stem:has(.spell-input) {
+    margin-top: 0;
   }
 }
 
@@ -548,6 +618,21 @@
 .content--center > .parts-grid {
   width: 100%;
   align-self: stretch;
+}
+
+/* 24) 背词设置页（D-237）：平板/桌面用多列承载设置卡，充分利用宽度，不回退窄单列。
+   手机（<768）保持单列。 */
+@container app (min-width: 768px) {
+  .content--settings > .col-a {
+    display: block;
+    column-count: 2;
+    column-gap: var(--space-4);
+  }
+  .content--settings > .col-a > section {
+    break-inside: avoid;
+    -webkit-column-break-inside: avoid;
+    margin-bottom: var(--space-4);
+  }
 }
 
 /* 24) 统计：数字卡内容居中；手机端不让右侧单卡列撑出空带 */
@@ -606,6 +691,30 @@
 .content--vcenter > :last-child {
   margin-block-end: 0;
 }
+
+/* D-238：平板/桌面短内容页（错题本 / 讯飞 / 结果 / 奖励等 content--vcenter）
+   垂直居中，消除「内容贴顶、下半屏空白」；内容超高时 safe 自动退回贴顶可滚。 */
+@container app (min-width: 768px) {
+  .content--vcenter {
+    justify-content: safe center;
+  }
+  /* 内容包详情：两栏内容较少时整体垂直居中，不留半屏空白 */
+  .content--split.content--col-b-plain.content--col-b.content--pack {
+    grid-template-rows: min-content;
+    align-content: safe center;
+  }
+  /* 两列等高后让左列末卡贴底，与右列「卸载内容包」按钮底部对齐，消除左列下方死白 */
+  .content--split.content--col-b-plain.content--col-b.content--pack > .col-a {
+    display: flex;
+    flex-direction: column;
+  }
+  .content--split.content--col-b-plain.content--col-b.content--pack > .col-a > section:last-child {
+    margin-top: auto;
+  }
+}
+
+
+
 
 /* 27) 统计：数字卡保持适中高度，扩展位卡片承担剩余空间 */
 .content--stats .stats {
@@ -814,10 +923,9 @@
 @container app (min-width: 768px) {
   .learn-main > .learn-wrap {
     display: grid;
-    grid-template-columns: 168px minmax(0, 1fr);
+    grid-template-columns: minmax(0, 1fr);
     gap: var(--space-4);
-    /* D-223：列必须占满高度，回应区（.respond margin-top:auto）才能贴底；
-       内容本身仍按 .learn-col justify-content:flex-start 贴顶（D-159）。 */
+    /* 单列：左侧独立统计卡已移除（改为顶部紧凑状态栏），学习区占满宽度 */
     align-items: stretch;
   }
 
@@ -1203,9 +1311,32 @@
   }
 }
 
+/* D-242 词汇表：平板起列表区够宽，显示首字母图标锚点（掌握度上色，spec14 §2.11）；手机保持四列紧凑不破密度 */
+@container app (min-width: 768px) {
+  .vlist--rows .vlist__row {
+    grid-template-columns: auto minmax(100px, 1.1fr) minmax(0, 1.3fr) auto auto;
+    gap: var(--space-2);
+  }
+  .vlist__avatar {
+    display: grid;
+  }
+}
+
 @container app (min-width: 1024px) and (orientation: landscape) {
   .content--split.content--col-b.content--detail.content--vocab {
     grid-template-columns: minmax(180px, 220px) minmax(0, 1fr) minmax(220px, 240px);
+  }
+}
+
+/* D-242 修订：独立单词详情页三端限宽（手机全宽、竖屏 --content-max、横屏 --content-max-wide），详情独占整页居中 */
+@container app (min-width: 768px) and (max-width: 1023px) {
+  .content--word-detail > .word-detail {
+    max-width: var(--content-max);
+  }
+}
+@container app (min-width: 1024px) {
+  .content--word-detail > .word-detail {
+    max-width: var(--content-max-wide);
   }
 }
 
@@ -1465,8 +1596,7 @@
    - 各信息块独立成卡、标签与正文分层、块间距拉开，文字不再挤成一团
    ============================================================ */
 .card--word {
-  flex: 1 1 auto;
-  padding: var(--space-5) var(--space-4);
+  padding: var(--space-4) var(--space-4) var(--space-5);
   gap: var(--space-3);
 }
 
@@ -1506,8 +1636,8 @@
 
 .card--word .scene,
 .card--word .scene--empty {
-  width: 108px;
-  height: 108px;
+  width: 104px;
+  height: 104px;
   max-width: none;
   max-height: none;
   margin: 0;
@@ -1516,7 +1646,6 @@
 
 .card--word .scene {
   object-fit: contain;
-  background: var(--color-accent-mint-container);
 }
 
 .wordcard__side {
@@ -1534,18 +1663,12 @@
   text-align: center;
 }
 
-.wordcard__block {
+.wordcard__block,
+.wordcard__senses,
+.wordcard__example {
   padding: var(--space-3) var(--space-4);
   gap: var(--space-2);
   border-radius: var(--radius-row);
-}
-
-.wordcard__senses {
-  gap: var(--space-2);
-}
-
-.wordcard__example {
-  gap: var(--space-2);
 }
 
 .wordcard__block-head {
@@ -1625,32 +1748,9 @@
   flex: 0 0 auto;
 }
 
-@container app (max-width: 767px) {
-  .card--word {
-    padding: var(--space-4) var(--space-4) var(--space-5);
-    gap: var(--space-3);
-  }
-
-  .card--word .scene,
-  .card--word .scene--empty {
-    width: 104px;
-    height: 104px;
-  }
-}
-
 @container app (min-width: 768px) {
   .card--word {
     padding: var(--space-5);
-    gap: var(--space-3);
-  }
-
-  /* 平板：卡片内左右两栏，两栏各自垂直居中，整体占满卡片高度 */
-  .card--word .wordcard__body {
-    display: grid;
-    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
-    align-items: center;
-    align-content: center;
-    gap: var(--space-6);
   }
 
   .card--word .wordcard__main {
@@ -1661,6 +1761,18 @@
   .card--word .scene--empty {
     width: 136px;
     height: 136px;
+  }
+}
+
+/* 词卡关两栏仅在平板横屏（≥1024 landscape）。竖屏宽度不足，两栏会把单词硬断成
+   availabl / e，且词图占位尴尬（D-235）——竖屏保持单列，单词完整、图文上下排布。 */
+@container app (min-width: 1024px) and (orientation: landscape) {
+  .card--word .wordcard__body {
+    display: grid;
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+    align-items: center;
+    align-content: center;
+    gap: var(--space-6);
   }
 
   .card--word .stem__zh {
@@ -1837,9 +1949,12 @@
   .content--split.content--module-home .col-a > .packs,
   .content--split.content--module-home .col-a > .parts-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
     gap: var(--space-3);
     align-items: stretch;
+  }
+
+  .content--split.content--module-home .col-a > .parts-grid {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
   }
 
   /* 真题的题库卡（带封面）保持整行，不挤成两列 */
@@ -1857,5 +1972,60 @@
 
   .content--split.content--module-home .detail-inline > section + section {
     display: none;
+  }
+}
+
+/* D-238 首页 Bento 卡片网格（模板结构改版：content--bento）。
+   手机单列；平板/桌面 2 列网格：主卡跨整宽、模块行跨整宽、词库+宠物并排。 */
+.content--bento {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+@container app (min-width: 768px) {
+  .content--bento {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-4);
+    align-content: start;
+    align-items: stretch;
+  }
+  .content--bento > .col-a,
+  .content--bento > .col-b {
+    display: contents;
+  }
+  .content--bento .mod-main,
+  .content--bento .card--float {
+    grid-column: 1 / -1;
+  }
+  .content--bento .section-title {
+    grid-column: 1 / -1;
+  }
+  .content--bento .mods-locked {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--space-3);
+  }
+  .content--bento > .col-b--detail {
+    display: none;
+  }
+}
+
+/* 背单词页右列「词库 / 全部词库」压在深绿 hero 上，用浅色保证对比（content--float 全档负 margin） */
+.content--float .col-b > .row.row--between.wordlib-head .section-title,
+.content--float .col-b > .row.row--between.wordlib-head .link {
+  color: var(--color-on-dark-base);
+}
+
+/* 背单词页（content--float + content--home + content--split）：右列最后一张「本次关卡」贴底，
+   与左列主卡底部对齐。行高改 min-content（不撑满整页），右列与主卡等高后再 margin-top:auto 贴底。 */
+@container app (min-width: 768px) {
+  .content--float.content--home.content--split {
+    grid-template-rows: min-content;
+    align-content: start;
+  }
+  .content--float.content--home.content--split > .col-b > section:last-child {
+    margin-top: auto;
   }
 }

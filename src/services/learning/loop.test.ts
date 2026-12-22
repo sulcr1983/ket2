@@ -72,7 +72,8 @@ afterEach(async () => {
 describe('service-level learning loop', () => {
   it('runs install -> new session -> settlement -> stats -> export coherently', async () => {
     const plan = await buildNewSessionPlan(db, 'loop-test', { partId: 'p1', now })
-    expect(plan.items.map((item) => item.word.eid)).toEqual(['e_aaaaaaaa', 'e_aaaaaaab'])
+    // D-244：新词队列确定性乱序，断言集合与长度，不锁 a→z 顺序
+    expect([...plan.items.map((item) => item.word.eid)].sort()).toEqual(['e_aaaaaaaa', 'e_aaaaaaab'])
 
     await submitFirstAnswer(db, {
       packId: 'loop-test',

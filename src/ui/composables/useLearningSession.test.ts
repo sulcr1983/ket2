@@ -75,7 +75,10 @@ describe('useLearningSession quota adjustment', () => {
   it('adds words on increase and removes unseen words on decrease then finishes', async () => {
     const session = useLearningSession()
     await session.open(db, { packId: 'quota-ui-test', kind: 'new' })
-    expect(session.items.value.map((item) => item.word.eid)).toEqual(eids.slice(0, 3))
+    // D-244：新词队列确定性乱序，用实际队列位置断言（不锁 a→z）
+    const order = session.items.value.map((item) => item.word.eid)
+    expect(order).toHaveLength(3)
+    expect(order.every((eid) => eids.includes(eid))).toBe(true)
     expect(session.wordPerDay.value).toBe(3)
     expect(session.remainingQuota.value).toBe(3)
 
@@ -83,14 +86,16 @@ describe('useLearningSession quota adjustment', () => {
     session.next()
     await session.answer(db, 'dev-test', true)
     session.next()
-    expect(session.current.value?.word.eid).toBe(eids[2])
+    expect(session.current.value?.word.eid).toBe(order[2])
 
     const increased = await session.adjustQuota(db, 'dev-test', 5)
     expect(increased.wordPerDay).toBe(5)
     expect(increased.outcome).toBeUndefined()
-    expect(session.items.value.map((item) => item.word.eid)).toEqual(eids.slice(0, 5))
+    const grown = session.items.value.map((item) => item.word.eid)
+    expect(grown).toHaveLength(5)
+    expect(grown.slice(0, 3)).toEqual(order) // 确定性：扩容后原队列前缀不变
     expect(session.remainingQuota.value).toBe(3)
-    expect(session.current.value?.word.eid).toBe(eids[2])
+    expect(session.current.value?.word.eid).toBe(order[2])
 
     const decreased = await session.adjustQuota(db, 'dev-test', 2)
     expect(decreased.wordPerDay).toBe(2)
@@ -101,17 +106,19 @@ describe('useLearningSession quota adjustment', () => {
   it('persists remaining words and active time, and resumes them after a reset', async () => {
     const session = useLearningSession()
     await session.open(db, { packId: 'quota-ui-test', kind: 'new' })
+    // D-244：确定性乱序，答完第一个后续学应剩队列第 2、3 个（相对位置，不锁具体 eid）
+    const order = session.items.value.map((item) => item.word.eid)
     await new Promise((resolve) => setTimeout(resolve, 12))
     await session.answer(db, 'dev-test', true)
     const saved = await loadDrillSession(db)
-    expect(saved?.items.map((item) => item.eid)).toEqual(eids.slice(1, 3))
+    expect(saved?.items.map((item) => item.eid)).toEqual(order.slice(1, 3))
     expect(saved?.activeMs).toBeGreaterThan(0)
 
     resetLearningSession()
     const resumed = useLearningSession()
     await resumed.open(db, { packId: 'quota-ui-test', kind: 'new', resume: true })
-    expect(resumed.items.value.map((item) => item.word.eid)).toEqual(eids.slice(1, 3))
-    expect(resumed.current.value?.word.eid).toBe(eids[1])
+    expect(resumed.items.value.map((item) => item.word.eid)).toEqual(order.slice(1, 3))
+    expect(resumed.current.value?.word.eid).toBe(order[1])
   })
 
   it('resumes a drill with only its saved remaining words, not the whole pack', async () => {

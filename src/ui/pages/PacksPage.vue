@@ -11,7 +11,7 @@
  * 下载：词包使用 createDownloadQueue，允许多个包排队；模块包走各自安装函数。
  */
 import { computed, onMounted, ref } from 'vue'
-import { useRouter } from 'vue-router'
+import { useRoute, useRouter } from 'vue-router'
 import { listStorePacks, type StoreModuleKind, type StorePack } from '@/services/content/store-source'
 import { setCurrentPack } from '@/services/content/catalog'
 import { installQuizPackFromUrl } from '@/services/content/quiz'
@@ -23,6 +23,7 @@ import { useBackNav } from '@/ui/composables/useBackNav'
 import { userText } from '@/ui/composables/errorText'
 
 const router = useRouter()
+const route = useRoute()
 const app = useApp()
 const backNav = useBackNav()
 const queue = createDownloadQueue()
@@ -35,7 +36,13 @@ const tab = ref<'all' | 'installed' | 'available'>('all')
 const sort = ref<'default' | 'name' | 'recent'>('default')
 /** D-226：四分区切换（背单词 / 真题 / 读课文 / 口语），页内 ref，重进商店恢复默认。 */
 type StoreSection = 'words' | 'quiz' | 'reading' | 'speaking'
-const section = ref<StoreSection>('words')
+const STORE_SECTIONS: StoreSection[] = ['words', 'quiz', 'reading', 'speaking']
+/** 支持从 ?section= 进入指定分区（真题/读课文/口语首页「去词库商店」跳来时定位对应分区）。 */
+const section = ref<StoreSection>(
+  STORE_SECTIONS.includes(String(route.query.section ?? '') as StoreSection)
+    ? (String(route.query.section) as StoreSection)
+    : 'words',
+)
 const busyId = ref('')
 const moduleBusy = ref('')
 const notice = ref('')

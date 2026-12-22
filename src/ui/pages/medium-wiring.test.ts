@@ -13,9 +13,12 @@ describe('MVP-1 medium fixes wiring', () => {
   })
 
   it('vocabulary detail offers 加入复习 as a drill route', () => {
-    const vocab = read('src/ui/pages/VocabPage.vue')
-    expect(vocab).toContain('加入复习')
-    expect(vocab).toContain("kind: 'drill', eids: v.eid")
+    // D-242 修订：详情抽成 WordDetailPanel，由独立单词详情页承载；drill 路由在详情页
+    const panel = read('src/ui/components/WordDetailPanel.vue')
+    const detail = read('src/ui/pages/WordDetailPage.vue')
+    expect(panel).toContain('加入复习')
+    expect(detail).toContain("kind: 'drill', eids: v.eid")
+    expect(detail).toContain('<WordDetailPanel')
   })
 
   it('wrongbook copy matches 3-strike threshold and packs default to catalog order', () => {

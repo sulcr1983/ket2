@@ -375,12 +375,6 @@ async function uninstall(): Promise<void> {
             查看
           </button>
         </section>
-
-        <section class="card">
-          <p class="section-title">读完就算完成</p>
-          <p class="meta">读完一篇即完成任务；跟读可选，不影响完成。</p>
-          <p class="meta">阅读不写 FSRS；重点词可收藏或加入背词。</p>
-        </section>
       </div>
 
 
@@ -397,10 +391,9 @@ async function uninstall(): Promise<void> {
           <button
             class="btn btn--primary"
             type="button"
-            :disabled="!installable || installing"
-            @click="install"
+            @click="router.push({ name: 'packs', query: { section: 'reading' } })"
           >
-            {{ installing ? '安装中…' : installable?.state === 'needsUpdate' ? '更新课文包' : '安装课文包' }}
+            去词库商店选课文包
           </button>
           <p v-if="!installable" class="meta">暂时没有可安装的课文包。</p>
           <p v-if="installError" class="banner banner--error" role="alert">

@@ -467,12 +467,6 @@ async function uninstall(): Promise<void> {
               <p class="meta">提交一次练习或模拟考后，这里会显示最近一次得分。</p>
             </template>
           </section>
-
-          <section class="card">
-            <p class="section-title">两种模式</p>
-            <p class="meta"><b>练习</b>：一题一页，可改答案、跳过、标记，每题后看解析。</p>
-            <p class="meta"><b>模拟考</b>：倒计时、暂停停表、自动保存，提交后不能改答案。</p>
-          </section>
         </div>
       </div>
 
@@ -553,10 +547,9 @@ async function uninstall(): Promise<void> {
           <button
             class="btn btn--primary"
             type="button"
-            :disabled="!packs.length || !!installing"
-            @click="packs[0] && install(packs[0])"
+            @click="router.push({ name: 'packs', query: { section: 'quiz' } })"
           >
-            {{ installing ? '安装中…' : '安装 KET 阅读题库' }}
+            去词库商店选题库
           </button>
           <p v-if="installError" class="banner banner--error" role="alert">
             <UIcon name="i-ph-warning-circle-fill" />

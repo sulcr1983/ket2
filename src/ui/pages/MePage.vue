@@ -81,6 +81,7 @@ const version = computed(() => getAppInfo().version ?? '0.0.0')
 
 const checking = ref(false)
 const logsOpen = ref(false)
+const cloudOpen = ref(false)
 const persisting = ref(false)
 const storageNote = ref('')
 const storageNoteTone = ref<'ok' | 'warn'>('ok')
@@ -330,11 +331,6 @@ onMounted(load)
         </button>
         <div class="topbar__title">我的</div>
       </div>
-      <div class="hero__body">
-        <div class="hero__text">
-          <p class="hero__meta">学习节奏与数据</p>
-        </div>
-      </div>
     </div>
 
     <div v-if="loading" class="content">
@@ -408,7 +404,7 @@ onMounted(load)
             </button>
           </div>
 
-          <p class="meta">改完立即生效。可以直接填任意正整数（不设上限）；复习上限留空 = 不限。</p>
+          <p class="meta">复习上限留空 = 不限。</p>
           <p
             v-if="message"
             class="banner"
@@ -454,7 +450,7 @@ onMounted(load)
 
         <section class="card">
           <span class="card__title">备份</span>
-          <p class="meta">导出一份本机学习数据，换设备时再导回来。导入前会自动在本机留一份快照。</p>
+          <p class="meta">换设备时导出再导入；导入前会自动在本机留一份快照。</p>
           <p v-if="backupStale" class="banner banner--warn" role="status">
             <UIcon name="i-ph-warning-circle-fill" />
             <span>
@@ -536,19 +532,17 @@ onMounted(load)
           <div v-if="importError" class="banner banner--error" role="alert">{{ importError }}</div>
           <div v-if="importSummary" class="banner banner--ok" role="status">{{ importSummary }}</div>
         </section>
-
-        <CloudSyncCard @restored="onCloudRestored" />
       </div>
 
       <div class="col-b" data-reveal style="--i: 1">
         <section class="card list">
-          <span class="card__title">语音评分（可选）</span>
+          <span class="card__title">口语评分（讯飞 · 可选）</span>
           <button class="list__item" type="button" @click="router.push({ name: 'xunfei' })">
-            <span class="tileicon tileicon--violet"><UIcon name="i-ph-speaker-high-fill" /></span>
-            <span class="grow">口语语音评分</span>
+            <span class="tileicon tileicon--violet"><UIcon name="i-ph-microphone" /></span>
+            <span class="grow">配置讯飞语音评测</span>
             <UIcon name="i-ph-caret-right" />
           </button>
-          <p class="meta">口语打分用讯飞语音；不配置也能正常学，只是口语不计分。</p>
+          <p class="meta">填写讯飞 AppID / APIKey / APISecret 后口语才计分；不配置也能正常学。</p>
         </section>
 
         <section class="card">
@@ -573,18 +567,22 @@ onMounted(load)
               更新记录
             </button>
           </div>
-          <p class="meta">v{{ version }} · 发现新版本会自动更新，不需要再点按钮。</p>
         </section>
 
-        <!-- D-168：竖屏右列空洞 330px。更新摘要是已加载但未渲染的真实数据
-             （APP_CHANGELOG / latestLog），只在 Sheet 里出现过，不是编造的填充内容。 -->
-        <section v-if="latestLog" class="card">
-          <p class="section-title">本次更新</p>
-          <p class="card__title">{{ latestLog.title }}</p>
-          <p v-for="item in latestLog.items.slice(0, 4)" :key="item" class="meta">· {{ item }}</p>
+        <section class="card list">
+          <span class="card__title">云同步</span>
+          <button class="list__item" type="button" @click="cloudOpen = true">
+            <span class="tileicon tileicon--sky"><UIcon name="i-ph-cloud-arrow-up" /></span>
+            <span class="grow">两台设备同步学习进度</span>
+            <UIcon name="i-ph-caret-right" />
+          </button>
         </section>
       </div>
     </div>
+
+    <SheetShell v-model:open="cloudOpen" title="云同步">
+      <CloudSyncCard @restored="onCloudRestored" />
+    </SheetShell>
 
     <SheetShell v-model:open="logsOpen" title="更新记录">
       <div v-if="latestLog" class="update-log">

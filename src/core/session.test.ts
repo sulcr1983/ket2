@@ -35,26 +35,27 @@ function card(eid: string, overrides: Partial<SessionCard> = {}): SessionCard {
 }
 
 describe('session queues', () => {
-  it('builds a new-word queue in pack order and respects quota', () => {
-    expect(buildNewQueue(pack, [], { quota: 2 }).map((word) => word.eid)).toEqual([
-      'e_aaaaaaaa',
-      'e_aaaaaaab',
-    ])
+  it('builds a new-word queue in a deterministic shuffled order (not pack order) and respects quota', () => {
+    const q = buildNewQueue(pack, [], { quota: 2 }).map((word) => word.eid)
+    const again = buildNewQueue(pack, [], { quota: 2 }).map((word) => word.eid)
+    const allNew = ['e_aaaaaaaa', 'e_aaaaaaab', 'e_aaaaaaac', 'e_aaaaaaad']
+    expect(q).toHaveLength(2)
+    expect(q).toEqual(again) // 确定性：同包每次顺序一致，可中断续学
+    expect(q.every((eid) => allNew.includes(eid))).toBe(true) // 只取新词
+    expect(q).not.toEqual(['e_aaaaaaaa', 'e_aaaaaaab']) // 不再是 a→z 的 pack 原序
   })
 
-  it('excludes seen/review cards and filters by part', () => {
+  it('excludes seen/review cards and filters by part (shuffled, stable set)', () => {
     const cards = [
       card('e_aaaaaaaa', { state: 0, seen: 1 }),
       card('e_aaaaaaab', { state: 0, seen: 0 }),
       card('e_aaaaaaac', { state: 2, seen: 1 }),
     ]
-    expect(buildNewQueue(pack, cards, { quota: 10 }).map((word) => word.eid)).toEqual([
-      'e_aaaaaaab',
-      'e_aaaaaaad',
-    ])
-    expect(buildNewQueue(pack, cards, { quota: 10, partId: 'p2' }).map((word) => word.eid)).toEqual([
-      'e_aaaaaaad',
-    ])
+    const q = buildNewQueue(pack, cards, { quota: 10 }).map((word) => word.eid)
+    expect([...q].sort()).toEqual(['e_aaaaaaab', 'e_aaaaaaad']) // 新词集合不变
+    expect(q).not.toEqual(['e_aaaaaaab', 'e_aaaaaaad']) // 乱序后非原顺序
+    const p2 = buildNewQueue(pack, cards, { quota: 10, partId: 'p2' }).map((word) => word.eid)
+    expect(p2).toEqual(['e_aaaaaaad']) // 单元素 part 不受乱序影响
   })
 
   it('builds a due review queue with stable sort, limit and more count', () => {

@@ -384,14 +384,6 @@ async function uninstall(): Promise<void> {
           </template>
           <p v-else class="meta">完成一次对话后，这里会显示评分与问题位置。</p>
         </section>
-
-        <section class="card card--row card--sky">
-          <span class="tileicon tileicon--sky"><UIcon name="i-ph-lock-simple" /></span>
-          <span class="grow">
-            <span class="entry__name">录音不留存</span>
-            <span class="entry__sub">离开结果页就删除；只保留评分汇总</span>
-          </span>
-        </section>
       </div>
 
 
@@ -408,10 +400,9 @@ async function uninstall(): Promise<void> {
           <button
             class="btn btn--primary"
             type="button"
-            :disabled="!installable || installing"
-            @click="install"
+            @click="router.push({ name: 'packs', query: { section: 'speaking' } })"
           >
-            {{ installing ? '安装中…' : installable?.state === 'needsUpdate' ? '更新口语包' : '安装口语包' }}
+            去词库商店选口语包
           </button>
           <p v-if="!installable" class="meta">暂时没有可安装的口语包。</p>
           <p v-if="installError" class="banner banner--error" role="alert">

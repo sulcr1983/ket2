@@ -18,6 +18,8 @@ const routes: RouteRecordRaw[] = [
 
   // ---- 词汇 / 错题 ----
   { path: '/words/list', name: 'vocab', component: () => import('@/ui/pages/VocabPage.vue') },
+  { path: '/words/detail', name: 'wordDetail', component: () => import('@/ui/pages/WordDetailPage.vue') },
+  { path: '/words/lookup', name: 'lookup', component: () => import('@/ui/pages/LookupPage.vue') },
   { path: '/words/wrong', name: 'wrongbook', component: () => import('@/ui/pages/WrongbookPage.vue') },
   { path: '/words/settings', name: 'wordSettings', component: () => import('@/ui/pages/WordSettingsPage.vue') },
 

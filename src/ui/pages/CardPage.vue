@@ -48,6 +48,9 @@ const detail = computed(() => {
     kidZh: str(raw.kidZh),
     kidColl: str(raw.kidColl),
     kidScene: str(raw.kidScene),
+    forms: str(raw.forms),
+    zhMore: Array.isArray(raw.zhMore) ? raw.zhMore.filter((x): x is string => typeof x === 'string') : [],
+    examTags: Array.isArray(raw.examTags) ? raw.examTags.filter((x): x is string => typeof x === 'string') : [],
     defEn: Array.isArray(raw.defEn)
       ? raw.defEn.filter((item): item is string => typeof item === 'string').slice(0, 3)
       : [],
@@ -120,6 +123,20 @@ const moreSenses = extraSenses
  * 原因：折叠行本身占 44px，而 375 档词卡已超可用区 105px；且义项是低频深层信息，
  * 不该占主屏空间。改成右上角图标按钮 + SheetShell，主屏省 44px。
  */
+/** D-242：词卡中文多义项（zhMore 去重主释义，比 senses 更实用） */
+const zhKey = (s: unknown): string =>
+  String(s ?? '')
+    .toLowerCase()
+    .replace(/^\s*[a-z]{1,4}\.\s*/, '')
+    .replace(/[\s，,、;；.。:：'"（）()]/g, '')
+const zhMoreList = computed(() => {
+  const primary = zhKey(entry.value?.zh)
+  return (detail.value.zhMore || []).filter((z) => {
+    const k = zhKey(z)
+    return k && k !== primary && !primary.includes(k)
+  }).slice(0, 6)
+})
+
 const sensesOpen = ref(false)
 
 async function load() {
@@ -197,6 +214,13 @@ async function playExample(): Promise<void> {
 /** 继续 → 下一关（词卡零写入） */
 async function next() {
   await advanceGate()
+}
+
+/** 词卡只展示精简内容，直达独立单词详情页看完整资料（D-242 修订） */
+function openFullDetail(): void {
+  const eid = entry.value?.eid
+  if (!eid) return
+  void router.push({ name: 'wordDetail', query: { eid } })
 }
 
 async function exit() {
@@ -291,6 +315,16 @@ onMounted(load)
         <div class="row row--between wordcard__head">
           <span class="chip">词卡</span>
           <div class="row">
+            <!-- D-242：词卡是精简视图，直达词汇表看完整详情；继续按钮在底栏右侧 -->
+            <button
+              v-if="entry?.eid"
+              class="iconbtn"
+              type="button"
+              aria-label="查看详情"
+              @click="openFullDetail"
+            >
+              <UIcon name="i-ph-info" />
+            </button>
             <!-- 更多义项弹窗入口 -->
             <button
               v-if="extraSenses.length"
@@ -315,25 +349,41 @@ onMounted(load)
               <p v-if="entry?.ph" class="stem__ph">{{ entry.ph }}</p>
             </div>
 
-            <!-- 词图完整展示（contain），不再用 cover 裁切 -->
-            <img v-if="media?.image" class="scene" :src="media.image" :alt="entry?.w" loading="lazy" decoding="async" />
-            <div v-else class="scene scene--empty" aria-hidden="true" />
+            <!-- D-242：词图包进玻璃浮片（立体），无图则不占位 -->
+            <div v-if="media?.image" class="wordcard__figure">
+              <img class="scene" :src="media.image" :alt="entry?.w" loading="lazy" decoding="async" />
+            </div>
           </div>
 
           <div class="wordcard__side">
             <p v-if="entry?.zh" class="stem__zh">{{ entry.zh }}</p>
 
-            <!-- 多个释义直接列在主卡内：手机允许下拉，平板在右栏收纳 -->
-            <section v-if="extraSenses.length" class="card card--tint wordcard__block wordcard__senses">
+            <!-- D-242：中文多义项（zhMore 去重主释义）+ 语义图标锚点；senses 例句仍在弹窗 -->
+            <section v-if="zhMoreList.length" class="card card--tint wordcard__block wordcard__senses">
               <div class="wordcard__block-head">
-                <span class="wordcard__label">其他义项</span>
-                <button class="link" type="button" @click="sensesOpen = true">看例句</button>
+                <span class="wordcard__block-title">
+                  <span class="wordcard__icon wordcard__icon--mint"><UIcon name="i-ph-book-open-text" /></span>
+                  <span class="wordcard__label">中文多义项</span>
+                </span>
+                <button v-if="extraSenses.length" class="link" type="button" @click="sensesOpen = true">看例句</button>
               </div>
-              <p v-for="(sense, index) in extraSenses" :key="index" class="wordcard__sense">
-                <span v-if="sense.pos" class="wordcard__pos">{{ sense.pos }}</span>
-                <span>{{ sense.zh }}</span>
+              <p v-for="(z, index) in zhMoreList" :key="index" class="wordcard__sense">
+                <span>{{ z }}</span>
               </p>
             </section>
+
+            <!-- D-242：考纲改 chip 组 + 学士帽图标 -->
+            <div v-if="detail.examTags.length" class="wordcard__block">
+              <div class="wordcard__block-head">
+                <span class="wordcard__block-title">
+                  <span class="wordcard__icon wordcard__icon--sky"><UIcon name="i-ph-graduation-cap" /></span>
+                  <span class="wordcard__label">考纲</span>
+                </span>
+              </div>
+              <div class="wordcard__tags">
+                <span v-for="t in detail.examTags" :key="t" class="chip chip--outline">{{ t }}</span>
+              </div>
+            </div>
 
             <!-- D-113：儿童白话升级为“孩子说”气泡，不再是一行灰字 -->
             <div v-if="detail.kidZh" class="kid-say">
@@ -341,9 +391,21 @@ onMounted(load)
               <p class="kid-say__text">{{ detail.kidZh }}</p>
             </div>
 
+            <!-- D-242：词形补语义图标，方便背词时认变形（无则隐藏） -->
+            <div v-if="detail.forms" class="wordcard__meta">
+              <p>
+                <span class="wordcard__icon wordcard__icon--violet"><UIcon name="i-ph-subscript" /></span>
+                <span class="wordcard__label">词形</span>
+                <span>{{ detail.forms }}</span>
+              </p>
+            </div>
+
             <section v-if="example.en" class="card card--tint wordcard__block wordcard__example">
               <div class="wordcard__block-head">
-                <span class="wordcard__label">例句</span>
+                <span class="wordcard__block-title">
+                  <span class="wordcard__icon wordcard__icon--amber"><UIcon name="i-ph-quotes" /></span>
+                  <span class="wordcard__label">例句</span>
+                </span>
                 <button
                   v-if="media?.exampleAudio && exampleAudioTrusted"
                   class="btn btn--secondary btn--sm"

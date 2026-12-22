@@ -43,11 +43,15 @@ const page = context.pages()[0] ?? await context.newPage()
 
 const checks = []
 const errors = []
+const badResponses = []
 let routeErrors = 0
 page.on('console', (m) => {
   if (m.type() === 'error') errors.push(m.text())
 })
 page.on('pageerror', (e) => errors.push(String(e)))
+page.on('response', (r) => {
+  if (r.status() >= 400) badResponses.push(`${r.status()} ${r.url()}`)
+})
 
 const add = (name, ok, detail) => checks.push({ name, ok: Boolean(ok), detail })
 const body = async () => (await page.locator('body').innerText()).replace(/\s+/g, ' ')
@@ -275,6 +279,7 @@ try {
     scratch,
     checks,
     errors,
+    badResponses: [...new Set(badResponses)],
     ok: failed.length === 0,
     failed: failed.map((c) => c.name),
   }

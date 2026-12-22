@@ -35,7 +35,6 @@ describe('ux interaction audit fixes (D-222 / T-180)', () => {
     }
     expect(wordSettings).toContain('必开；只有这一关判对错')
     expect(wordSettings).toContain('语音打分；打不了分会自动跳过')
-    expect(wordSettings).toContain('设置怎么生效')
 
     const me = read('src/ui/pages/MePage.vue')
     for (const jargon of ['申请持久化', '尚未持久化', '持久化已开启', '持久化状态未知', '自检', '讯飞密钥', '朗读降级']) {
@@ -44,8 +43,8 @@ describe('ux interaction audit fixes (D-222 / T-180)', () => {
     expect(me).toContain('检查本机数据')
     expect(me).toContain('开启长期保留')
     expect(me).toContain('长期保留已开启')
-    expect(me).toContain('口语语音评分')
-    expect(me).toContain('不配置也能正常学，只是口语不计分')
+    expect(me).toContain('配置讯飞语音评测')
+    expect(me).toContain('填写讯飞 AppID / APIKey / APISecret 后口语才计分；不配置也能正常学。')
   })
 
   it('unifies the skip hint and keeps the no-confirmation contract', () => {
@@ -62,9 +61,9 @@ describe('ux interaction audit fixes (D-222 / T-180)', () => {
 
   it('labels the quota buttons and lets the row wrap on narrow screens', () => {
     const shell = read('src/ui/components/LearnShell.vue')
-    expect(shell).toContain('class="row row--between row--wrap"')
-    expect(shell).toContain('今日新词 −1')
-    expect(shell).toContain('今日新词 +1')
+    expect(shell).toContain('class="learn-status row row--between row--wrap"')
+    expect(shell).toContain('−1')
+    expect(shell).toContain('+1')
     expect(shell).not.toMatch(/>\s*减 1\s*</)
     expect(shell).not.toMatch(/>\s*加 1\s*</)
     expect(shell).toContain('aria-label="减少今日新词额度"')

@@ -53,6 +53,24 @@ function wordsForPart(pack: WordPack, partId: string): PackWord[] {
   return partWords(pack, partId)
 }
 
+/**
+ * D-242：首次背新词按 eid 的 FNV-1a 哈希做**确定性乱序**（tie-break 用 eid 字典序），
+ * 不再按 pack.words 的 a→z 顺序。同一词库每次顺序一致，可中断续学；只是打散学习起点。
+ * 仅用于新词队列；复习（按 due）与 drill（用户指定 eids）不受影响。
+ */
+function hashEid(s: string): number {
+  let h = 0x811c9dc5
+  for (let i = 0; i < s.length; i += 1) {
+    h ^= s.charCodeAt(i)
+    h = Math.imul(h, 0x01000193)
+  }
+  return h >>> 0
+}
+
+export function orderForLearning<T extends { eid: string }>(words: readonly T[]): T[] {
+  return [...words].sort((a, b) => hashEid(a.eid) - hashEid(b.eid) || (a.eid < b.eid ? -1 : a.eid > b.eid ? 1 : 0))
+}
+
 export function buildNewQueue(
   pack: WordPack,
   cards: Iterable<SessionCard>,
@@ -61,9 +79,11 @@ export function buildNewQueue(
   const words = options.partId ? wordsForPart(pack, options.partId) : pack.words
   const byKey = new Map([...cards].map((card) => [card.key, card]))
   const excluded = new Set(options.exclude ?? [])
-  const fresh = words.filter(
-    (word) =>
-      !excluded.has(word.eid) && isNewWord(byKey.get(cardKeyFor(pack.packId, word))),
+  const fresh = orderForLearning(
+    words.filter(
+      (word) =>
+        !excluded.has(word.eid) && isNewWord(byKey.get(cardKeyFor(pack.packId, word))),
+    ),
   )
   if (!Number.isFinite(options.quota)) return fresh
   return fresh.slice(0, Math.max(0, Math.floor(options.quota)))

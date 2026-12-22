@@ -129,65 +129,42 @@ async function changeQuota(delta: number): Promise<void> {
 
     <div class="learn-main">
       <div class="learn-wrap">
-        <aside class="learn-rail card">
-          <span class="card__title">本轮</span>
-          <div class="stat stat--mint">
-            <div class="stat__value">{{ total }}</div>
-            <div class="stat__label">个词</div>
-          </div>
-          <div class="stat stat--sky">
-            <div class="stat__value">{{ session.completedCount.value }}</div>
-            <div class="stat__label">已完成</div>
-          </div>
-          <div class="stat stat--amber">
-            <div class="stat__value">{{ session.skippedCount.value }}</div>
-            <div class="stat__label">已跳过</div>
-          </div>
-        </aside>
         <div class="learn-col">
-          <div v-if="isNewSession && session.plan.value" class="row row--between row--wrap">
-            <span class="meta">
-              今日新词 剩余 {{ session.remainingQuota.value ?? 0 }} / 目标
-              {{ session.wordPerDay.value ?? 0 }}
+          <div class="learn-status row row--between row--wrap">
+            <span class="meta learn-status__count">
+              共 {{ total }} 词 · 已完成 {{ session.completedCount.value }} · 已跳过 {{ session.skippedCount.value }}
             </span>
-            <span class="row">
+            <span v-if="isNewSession && session.plan.value" class="row learn-quota">
+              <span class="meta">今日新词 剩 {{ session.remainingQuota.value ?? 0 }}/{{ session.wordPerDay.value ?? 0 }}</span>
               <button
-                class="btn btn--secondary btn--sm"
+                class="btn btn--ghost btn--sm"
                 type="button"
                 aria-label="减少今日新词额度"
                 :disabled="adjustingQuota || (session.wordPerDay.value ?? 0) <= 1"
                 @click="changeQuota(-1)"
               >
-                今日新词 −1
+                −1
               </button>
               <button
-                class="btn btn--secondary btn--sm"
+                class="btn btn--ghost btn--sm"
                 type="button"
                 aria-label="增加今日新词额度"
                 :disabled="adjustingQuota"
                 @click="changeQuota(1)"
               >
-                今日新词 +1
+                +1
               </button>
             </span>
           </div>
           <p v-if="quotaNote" class="meta" role="status">{{ quotaNote }}</p>
           <p v-if="quotaError" class="meta" role="alert">{{ quotaError }}</p>
-          <slot />
+          <div class="learn-body">
+            <slot />
+          </div>
         </div>
 
-        <!-- 横屏专用步骤辅助栏：竖屏隐藏；横屏提供本题操作说明，不重复本轮数字 -->
-        <aside v-if="showAside" class="col-b--detail" aria-label="横屏操作辅助">
-          <section class="card card--tint">
-            <p class="section-title">{{ stage }}关</p>
-            <p class="card__title">按步完成</p>
-            <p class="meta">听发音、看提示、按顺序作答；不确定可以先跳过，稍后进错题本。</p>
-          </section>
-          <section class="card">
-            <p class="section-title">操作提示</p>
-            <p class="meta">点已填字母可退回。切换拼写方式在右上角，属于本词设置。</p>
-          </section>
-        </aside>
+        <!-- 旧的「按步完成 / 操作提示」横屏说明栏已移除：app 不做文档式说明堆砌（用户反馈）。
+             showAside prop 仅为调用方兼容保留，不再渲染任何内容。 -->
       </div>
     </div>
 
@@ -205,9 +182,10 @@ async function changeQuota(delta: number): Promise<void> {
       <span id="learn-skip-hint" class="sr-only">
         跳过会把这个词放进错题本，先不算答错；不影响本次进度。
       </span>
+      <span class="learn-foot__spacer" aria-hidden="true"></span>
       <button
         v-if="primaryLabel"
-        class="btn btn--primary btn--block"
+        class="btn btn--primary"
         :class="{ 'is-loading': primaryBusy }"
         type="button"
         :disabled="primaryDisabled || primaryBusy"

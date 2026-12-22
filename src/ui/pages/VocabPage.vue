@@ -14,9 +14,10 @@ import { useRouter } from 'vue-router'
 import { useVirtualizer, type VirtualItem } from '@tanstack/vue-virtual'
 import { useApp } from '@/ui/composables/useApp'
 import { useBackNav } from '@/ui/composables/useBackNav'
-import SheetShell from '@/ui/components/SheetShell.vue'
 import { resetVocabFilters, useVocabFilters } from '@/ui/composables/vocabFilters'
 import { listVocabulary, setFavorite, type VocabularyItem } from '@/services/learning/library'
+import { lookupWord } from '@/services/reading/lookup'
+import type { PoolEntry } from '@/core/pack'
 import {
   canUseVocabWorker,
   listVocabularyInWorker,
@@ -42,8 +43,6 @@ function pickLetter(next: string): void {
   alphaOpen.value = false
 }
 const busy = ref('')
-/** D-111：详情统一走底部 Sheet，不再行内展开整页 */
-const sheetOpen = ref(false)
 /** D-212：虚拟滚动以页面 .content 为滚动容器，listRef/filterRef 用于测列表偏移 */
 const contentRef = ref<HTMLElement | null>(null)
 const listRef = ref<HTMLElement | null>(null)
@@ -74,7 +73,13 @@ const filtered = computed(() => {
   if (bucket.value !== 'all') rows = rows.filter((i) => i.bucket === bucket.value)
   if (letter.value) rows = rows.filter((i) => i.w[0]?.toUpperCase() === letter.value)
   const kw = keyword.value.trim().toLowerCase()
-  if (kw) rows = rows.filter((i) => i.w.toLowerCase().includes(kw) || i.zh.includes(kw))
+  if (kw)
+    rows = rows.filter(
+      (i) =>
+        i.w.toLowerCase().includes(kw) ||
+        i.zh.includes(kw) ||
+        (i.zhMore ?? []).some((z) => z.toLowerCase().includes(kw)),
+    )
   return rows
 })
 
@@ -171,27 +176,59 @@ watch([keyword, bucket, letter], async () => {
   }
 })
 
+/**
+ * D-242：全池查词。当前词库包没匹配、但完整基础词池里有这个词时，只读展示。
+ * entries 表装的是完整池（install.ts 全量写入），lookupWord 直接命中全池；查词不写学习数据。
+ */
+const poolHit = ref<PoolEntry | null>(null)
+const poolSearching = ref(false)
+watch(keyword, async () => {
+  poolHit.value = null
+  const kw = keyword.value.trim()
+  if (!kw || filtered.value.length) return
+  const db = app.db.value
+  if (!db) return
+  poolSearching.value = true
+  try {
+    const result = await lookupWord(db, kw)
+    if (result.status === 'found' && result.entry) poolHit.value = result.entry
+  } catch {
+    poolHit.value = null
+  } finally {
+    poolSearching.value = false
+  }
+})
+
+const poolView = computed(() => {
+  const e = poolHit.value
+  if (!e) return null
+  const strs = (v: unknown): string[] =>
+    Array.isArray(v) ? v.filter((x): x is string => typeof x === 'string') : []
+  const rawEx = Array.isArray(e.examples) ? (e.examples as Array<Record<string, unknown>>) : []
+  return {
+    w: e.w,
+    ph: typeof e.ph === 'string' ? e.ph : '',
+    zh: e.zh ?? e.senses?.[0]?.zh ?? '',
+    kidZh: typeof e.kidZh === 'string' ? e.kidZh : '',
+    zhMore: strs(e.zhMore),
+    forms: typeof e.forms === 'string' ? e.forms : '',
+    examTags: strs(e.examTags),
+    cefr: typeof e.cefr === 'string' ? e.cefr : '',
+    examples: rawEx
+      .map((x) => ({
+        en: typeof x.en === 'string' ? x.en : '',
+        zh: typeof x.zh === 'string' ? x.zh : '',
+        ai: x.aiGenerated === true,
+      }))
+      .filter((x) => x.en)
+      .slice(0, 3),
+  }
+})
+
 const masteredCount = computed(() => items.value.filter((i) => i.bucket === 'mastered').length)
-const expandedItem = computed(() => items.value.find((i) => i.eid === expanded.value))
 const hasFilters = computed(
   () => Boolean(keyword.value.trim()) || bucket.value !== 'all' || Boolean(letter.value),
 )
-const sourceName = computed(
-  () => app.current.value?.meta.name ?? expandedItem.value?.packId ?? '当前词库',
-)
-
-const CARD_STATES = ['新词', '学习中', '复习中', '重学中']
-function cardState(card?: Record<string, unknown>): string {
-  const state = Number(card?.state ?? 0)
-  return CARD_STATES[state] ?? '学习中'
-}
-
-function fmtDate(value: unknown): string {
-  if (typeof value !== 'string' && typeof value !== 'number') return '—'
-  const date = new Date(value)
-  if (Number.isNaN(date.getTime())) return '—'
-  return `${String(date.getMonth() + 1).padStart(2, '0')}-${String(date.getDate()).padStart(2, '0')}`
-}
 
 /** D-217：虚拟行是 role=button，聚合可读标签（词 + 释义 + 状态 + 收藏） */
 function rowLabel(item: VocabularyItem): string {
@@ -224,32 +261,9 @@ async function load(): Promise<void> {
   }
 }
 
-/** 打开详情 Sheet（D-111） */
+/** 点词跳独立单词详情页（D-242 修订：词汇表只留列表，详情独占整页，根治横屏左空右满） */
 function openDetail(eid: string): void {
-  expanded.value = eid
-  sheetOpen.value = true
-}
-
-watch(sheetOpen, (open) => {
-  if (!open) expanded.value = null
-})
-
-/** 主例句只取一条，避免同一句在义项与 kidEx 里重复出现（D-111） */
-const primaryExample = computed(() => {
-  const item = expandedItem.value
-  if (!item) return null
-  if (item.kidEx?.en) return { en: item.kidEx.en, zh: item.kidEx.zh }
-  for (const sense of item.senses ?? []) {
-    if (sense.ex?.en) return { en: sense.ex.en, zh: sense.ex.zh }
-  }
-  return null
-})
-
-function drillWord(v: VocabularyItem): void {
-  const packId = app.currentPackId.value ?? v.packId
-  if (!packId) return
-  sheetOpen.value = false
-  router.push({ name: 'quiz', params: { packId }, query: { kind: 'drill', eids: v.eid } })
+  router.push({ name: 'wordDetail', query: { eid } })
 }
 
 async function toggleFav(v: VocabularyItem): Promise<void> {
@@ -372,18 +386,61 @@ onMounted(load)
         <button class="btn btn--primary" type="button" @click="load">重试</button>
       </div>
 
-      <div v-else-if="!filtered.length" class="empty" data-reveal style="--i: 0">
-        <img class="empty__art" src="/assets/generated/emptyshelf-96@2x.webp" alt="" width="96" height="96" loading="lazy" decoding="async" />
-        <p class="empty__title">{{ hasFilters ? '没有匹配的单词' : '这个词库还没有单词' }}</p>
-        <p class="meta">{{ hasFilters ? '换个筛选或关键词试试。' : '先学一轮，词汇表就会有内容。' }}</p>
-        <button
-          v-if="hasFilters"
-          class="btn btn--secondary"
-          type="button"
-          @click="resetVocabFilters()"
-        >
-          清空筛选
-        </button>
+      <div v-else-if="!filtered.length" class="stack" data-reveal style="--i: 0">
+        <template v-if="poolView">
+          <p class="meta" role="status">
+            不在当前词库 · 全词池查词（只读，不写学习数据）
+          </p>
+          <section class="card word-detail__head">
+            <div class="row row--between">
+              <span class="stack stack--sm">
+                <b class="stem__word">{{ poolView.w }}</b>
+                <span v-if="poolView.ph" class="stem__ph">{{ poolView.ph }}</span>
+              </span>
+            </div>
+            <p class="stem__zh">{{ poolView.zh }}</p>
+            <p v-if="poolView.kidZh" class="muted">{{ poolView.kidZh }}</p>
+          </section>
+          <section v-if="poolView.zhMore.length" class="card card--tint">
+            <p class="section-title">中文多义项</p>
+            <p v-for="(z, index) in poolView.zhMore" :key="index" class="meta">{{ z }}</p>
+          </section>
+          <section
+            v-if="poolView.examTags.length || poolView.cefr || poolView.forms"
+            class="card card--tint"
+          >
+            <p class="section-title">考纲与词形</p>
+            <div v-if="poolView.examTags.length || poolView.cefr" class="row row--wrap">
+              <span v-for="tag in poolView.examTags" :key="tag" class="chip chip--outline">
+                {{ tag }}
+              </span>
+              <span v-if="poolView.cefr" class="chip chip--outline">{{ poolView.cefr }}</span>
+            </div>
+            <p v-if="poolView.forms" class="meta">词形：{{ poolView.forms }}</p>
+          </section>
+          <section v-if="poolView.examples.length" class="card word-detail__quote">
+            <p class="section-title">例句</p>
+            <template v-for="(ex, index) in poolView.examples" :key="index">
+              <p class="ex__en">{{ ex.en }}</p>
+              <p v-if="ex.zh" class="muted">
+                {{ ex.zh }}<span v-if="ex.ai" class="meta"> · AI</span>
+              </p>
+            </template>
+          </section>
+        </template>
+        <div v-else class="empty">
+          <img class="empty__art" src="/assets/generated/emptyshelf-96@2x.webp" alt="" width="96" height="96" loading="lazy" decoding="async" />
+          <p class="empty__title">{{ hasFilters ? '没有匹配的单词' : '这个词库还没有单词' }}</p>
+          <p class="meta">{{ hasFilters ? '换个筛选或关键词试试。' : '先学一轮，词汇表就会有内容。' }}</p>
+          <button
+            v-if="hasFilters"
+            class="btn btn--secondary"
+            type="button"
+            @click="resetVocabFilters()"
+          >
+            清空筛选
+          </button>
+        </div>
       </div>
 
       <template v-else>
@@ -407,7 +464,7 @@ onMounted(load)
           </button>
         </div>
 
-        <p v-if="actionError && !sheetOpen" class="banner banner--error" role="alert">
+        <p v-if="actionError" class="banner banner--error" role="alert">
           <UIcon name="i-ph-warning-circle-fill" />
           <span>{{ actionError }}</span>
         </p>
@@ -436,6 +493,9 @@ onMounted(load)
               @keydown.enter.prevent="openDetail(row.item.eid)"
               @keydown.space.prevent="openDetail(row.item.eid)"
             >
+              <span class="vlist__avatar" :class="`vlist__avatar--${row.item.bucket}`">
+                {{ (row.item.w[0] || '').toUpperCase() }}
+              </span>
               <span class="vlist__word">
                 <b>{{ row.item.w }}</b>
                 <span v-if="row.item.ph" class="vlist__ph">{{ row.item.ph }}</span>
@@ -464,104 +524,19 @@ onMounted(load)
       </template>
       </div>
 
-      <!-- D-167：横屏专用词汇概览区；竖屏与手机隐藏，不参与主列表滚动 -->
-      <aside class="col-b--detail" aria-label="横屏词汇概览">
+      <!-- D-242 修订：横屏第三栏是词汇概览统计（不是详情）；点词跳独立详情页，根治左空右满 -->
+      <aside class="col-b--detail" aria-label="词汇概览">
         <section class="card card--tint">
           <p class="section-title">词汇概览</p>
           <p class="card__title">{{ items.length }} 词</p>
-          <p class="meta">已掌握 {{ masteredCount }} · {{ sourceName }}</p>
-        </section>
-
-        <section class="card">
-          <p class="section-title">筛选提示</p>
-          <p class="meta">按状态或首字母缩小范围；点击词条查看详情。</p>
+          <div class="wd-overview">
+            <span class="wd-overview__row"><span>未掌握</span><b>{{ bucketCounts.new }}</b></span>
+            <span class="wd-overview__row"><span>学习中</span><b>{{ bucketCounts.learning }}</b></span>
+            <span class="wd-overview__row"><span>已掌握</span><b>{{ bucketCounts.mastered }}</b></span>
+          </div>
+          <p class="meta">点单词查看完整详情</p>
         </section>
       </aside>
     </div>
-
-    <!-- 词汇详情（D-111）：概览 → 例句与搭配 → 学习状态 → 操作 -->
-    <SheetShell v-model:open="sheetOpen" :title="expandedItem ? expandedItem.w : '单词详情'">
-      <div v-if="expandedItem" class="stack">
-        <p v-if="actionError" class="banner banner--error" role="alert">
-          <UIcon name="i-ph-warning-circle-fill" />
-          <span>{{ actionError }}</span>
-        </p>
-        <!-- D-157：把原来平铺的「一堆 p 标签」重做成四段式层次。
-             词头卡（大字+音标+释义+孩子话）→ 例句卡（引用式）→ 状态 KPI 小卡 → 折叠的原始数据。 -->
-        <section class="card word-detail__head">
-          <div class="row row--between">
-            <span class="stack stack--sm">
-              <b class="stem__word">{{ expandedItem.w }}</b>
-              <span v-if="expandedItem.ph" class="stem__ph">{{ expandedItem.ph }}</span>
-            </span>
-            <button
-              class="chip chip--outline"
-              type="button"
-              :disabled="busy === expandedItem.eid"
-              @click="toggleFav(expandedItem)"
-            >
-              {{ expandedItem.fav ? '取消收藏' : '收藏' }}
-            </button>
-          </div>
-          <p class="stem__zh">{{ expandedItem.zh }}</p>
-          <p v-if="expandedItem.kidZh" class="muted">{{ expandedItem.kidZh }}</p>
-        </section>
-
-        <section v-if="primaryExample || expandedItem.kidColl || expandedItem.kidScene" class="card word-detail__quote">
-          <p class="section-title">例句与搭配</p>
-          <template v-if="primaryExample">
-            <p class="ex__en">{{ primaryExample.en }}</p>
-            <p v-if="primaryExample.zh" class="muted">{{ primaryExample.zh }}</p>
-          </template>
-          <p v-if="expandedItem.kidColl" class="meta">常用搭配：{{ expandedItem.kidColl }}</p>
-          <p v-if="expandedItem.kidScene" class="meta">什么时候用：{{ expandedItem.kidScene }}</p>
-        </section>
-
-        <!-- 状态改成两个 KPI 小卡：数值比一行「错 2 次 · 复习 5 次」更易读 -->
-        <div class="stats word-detail__stats">
-          <div class="card card--stat card--amber">
-            <div class="stat__value">{{ expandedItem.wrongCount }}</div>
-            <div class="stat__label">错误次数</div>
-          </div>
-          <div class="card card--stat card--sky">
-            <div class="stat__value">{{ Number(expandedItem.card?.reps ?? 0) }}</div>
-            <div class="stat__label">复习次数</div>
-          </div>
-        </div>
-
-        <section class="stack stack--sm">
-          <p class="meta">
-            来源：{{ sourceName }} · {{ BUCKET_LABEL[expandedItem.bucket] }}
-          </p>
-          <p class="meta">
-            最近复习：{{ fmtDate(expandedItem.card?.last_review) }} · 下次复习：
-            {{ fmtDate(expandedItem.card?.due) }}
-          </p>
-          <details v-if="expandedItem.defEn?.length" class="details">
-            <summary>英文释义</summary>
-            <p v-for="(line, index) in expandedItem.defEn.slice(0, 2)" :key="index" class="muted">
-              {{ line }}
-            </p>
-          </details>
-          <details class="details">
-            <summary>FSRS 技术字段</summary>
-            <p class="meta">
-              状态 {{ cardState(expandedItem.card) }} · 复习
-              {{ Number(expandedItem.card?.reps ?? 0) }} 次 · 稳定度
-              {{ Number(expandedItem.card?.stability ?? 0).toFixed(1) }}
-            </p>
-          </details>
-        </section>
-        <div class="row">
-          <button
-            class="btn btn--primary btn--sm grow"
-            type="button"
-            @click="drillWord(expandedItem)"
-          >
-            加入复习
-          </button>
-        </div>
-      </div>
-    </SheetShell>
   </section>
 </template>

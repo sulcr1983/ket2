@@ -768,19 +768,19 @@ onBeforeUnmount(() => {
             </div>
           </section>
 
-            <div class="row">
-              <button
-                v-if="nextPassageId"
-                class="btn btn--primary grow"
-                type="button"
-                @click="goNext"
-              >
-                继续下一篇
-              </button>
-              <button class="btn btn--secondary grow" type="button" @click="goList">
-                回课文列表
-              </button>
-            </div>
+          <div class="row">
+            <button
+              v-if="nextPassageId"
+              class="btn btn--primary grow"
+              type="button"
+              @click="goNext"
+            >
+              继续下一篇
+            </button>
+            <button class="btn btn--secondary grow" type="button" @click="goList">
+              回课文列表
+            </button>
+          </div>
 
           <section class="card">
             <span class="card__title">重点词复习</span>
