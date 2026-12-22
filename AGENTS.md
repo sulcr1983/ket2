@@ -54,7 +54,8 @@
 
 ## 六、测试与交付
 
-- 结束前 `npm run check`（layout + typecheck + 生产测试）必须通过；不得删测试、跳检查或放宽 manifest 变绿。
+- 改完一处后，先跑 `npm run test:affected`（`vitest run --sinceLastRun`，只跑受本次改动影响的测试）做快速反馈；它仅用于本地迭代，不能当作验收。
+- 结束前 `npm run check`（7 步：version/layout/classes/inline/css/typecheck/test）必须完整通过；不得用 `test:affected` 代替全量，不得删测试、跳检查或放宽 manifest 变绿。
 - 构建用 `NODE_OPTIONS= npm run build`；真实池冒烟只在改内容/安装链路时运行，不默认跑。
 - 生产测试直接 import 生产代码；`tests/fixtures/` 期望值只读，`tests/helpers/` 只是 oracle。
 - 没有实际执行的操作不得声称完成；未验证必须说明；skip/unrun 不计 pass。

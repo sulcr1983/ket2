@@ -876,6 +876,218 @@
 
 ---
 
+#### D-231　门禁调用口径对齐与浏览器门禁分级（2026-12-18，用户要求「先做文档」）
+
+- **状态**：文档层已实施（2026-12-18）；脚本层未实施（待用户确认后另开任务）
+- **问题**（2026-12-18 实测）：
+  1. `npm run check` 实测 7 步串行 **1m46s**（version 3s / layout 2s / classes 4s / inline 5s / css 5s / typecheck 36s / test 48s），**124 文件 / 725 项全过**，`check:layout` 5098 paths OK——`check` 本身不是「几十分钟」的瓶颈。
+  2. 文档与代码口径不一致，执行者只能「全跑保险」：
+     - `ENGINEERING.md` §3/§5 把 `npm run check` 写成「layout + typecheck + test」三步，实际 `package.json` 为 7 步（另有 `check:version` / `check:classes` / `check:inline` / `check:css`）。
+     - `docs/spec/14` §8.5 写「四道自动门禁（缺一不可，全部在 `npm run check` 链内）」，但表中第 4 道 `check:pages` 实际不在 `check` 链内：它属 `check:browser`，需先 `npm run dev` 且有 playwright-core + Chromium；缺环境时脚本 `skip` 并以 0 退出（skip 不计通过）。
+     - `ENGINEERING.md` §4 写「生产测试 46 文件 / 171 项」、`TASKS.md` §1 状态口径写「当前 121 文件 / 713 项」，实际为 124 文件 / 725 项。
+  3. 成本结构：`check:browser` 五项（`check:pages` 5 档 × 32 页 = 160 组合；`check:font-lg` 160 组合；`check:ui` 30 页逐属性；`check:layout3`；`check:portrait-density`）每页含 networkidle + `SETTLE_MS=1800ms` + 多次 8s 等待 + 截图；历史 signoff 记「三项约 8 分钟」（当时 85 组合），当前 160 组合的耗时**本轮未实测**。发布轮次另加 build / `check:pwa` / `check:prod` / 生产冒烟 28 项 / Worker 冒烟 19 项 / 快照落盘。仓库体量（`tests/results/` 大量 png）不影响 `npm run check`（layout 2s、vitest 只 include `*.test.ts`），只影响 git 操作与快照复制。
+  4. 判断：门禁本体各有 D 编号与踩坑依据，不判「过度设计」；错配在**触发粒度**（改文案 / 单页样式也全量 160×2）与**文档口径**（check 链成员写错），不在阈值。
+- **决策**：
+  1. **门禁执行分级（不改任何阈值 / 判定，只定触发范围）**：写入 `docs/spec/11` §3.6。
+     - A 级（每次改动提交前必跑）：`npm run check` 7 步。
+     - B 级：仅改文档 / 纯逻辑（不碰 `.vue`、CSS、令牌、路由结构）→ 浏览器门禁可跳过，证据注明「未运行」；只改某页文案 / 非布局样式 → 仅跑该页相关项（定向参数待脚本层实施）。
+     - C 级（发布前；页面结构 / 布局 / 断点 / 令牌变更；新增页面）：`check:browser` 五项全量。
+     - 硬约束：不得下调阈值；skip/unrun 不计 pass；新页面仍必须五档全量（spec14 §8.2 第 11 条、§8.5 不放松）。
+  2. **文档口径对齐**：`ENGINEERING.md` §3/§4/§5 改正 check 7 步、测试数 124/725、补 `check:browser` 不在 check 链内与分级指针；`docs/spec/14` §8.5 改正四道门禁归属（前 3 道在 check 链内，`check:pages` 在 `check:browser`）并指向 §3.6；`docs/spec/11` §3.1 补实际 7 步与 `check:browser` 说明、新增 §3.6；`TASKS.md` §1 状态口径改 124/725 并登记 T-188。
+  3. **脚本层（阶段 B，未实施）**：为 `check:browser` 增加按项 / 按页 / 按档的定向参数与分档输出，不改判定与阈值；是否并行提速另行评估。实施前另开任务，不随本条直接改脚本。
+  4. **不改**：不改任何门禁阈值、脚本判定逻辑、基线、豁免；不改业务代码 / 依赖 / 测试；不新增流程 / 治理类文档（D-080 治理冻结；本条按用户 2026-12-18 明确指令，仅新增决策 + 修订既有规范条款）。
+- **影响**：`DECISIONS.md`、`docs/spec/11-工程运行规范.md`、`docs/spec/14-UI设计规范.md`、`ENGINEERING.md`、`TASKS.md`（§1 状态口径、§2 T-188）。
+- **关联**：D-066 / D-080（治理冻结）/ D-117 / D-127 / D-163 / D-225（状态单一真源）；用户 2026-12-18 指令；T-188。
+- **验证**（2026-12-18，实际执行）：修改前实测 `npm run check` 7 步 1m46s、124 文件 / 725 项全过、`check:layout` 5098 paths OK；文档修改后复跑 `npm run check` 全过。`check:browser` 本轮**未实测**（需 dev server + 真浏览器），不标「已验证」。
+
+---
+
+#### D-232　门禁提速阶段 2/3：typecheck 增量 + 浏览器门禁定向参数 + check 并行（2026-12-18，用户拍板按推荐执行）
+
+- **状态**：已实施（2026-12-18；用户拍板按推荐执行，文档先行、按本条范围实施）
+- **背景**：D-231 + `delivery/research/2026-12-18-门禁提速与轻量方案调研.md` 给出阶段 2（typecheck 增量 + `check:browser` 定向）与阶段 3（`check` 并行）；阶段 1（`test:affected` + AGENTS 两句）已落地。本条为阶段 2/3 的文档化范围，实施严格限定于本条所列文件与行为。
+- **决策**（不改阈值 / 判定 / 基线 / 豁免；无参数时行为与原来完全一致）：
+  1. **typecheck 增量**：`tsconfig.json` 的 `compilerOptions` 增 `"incremental": true`（`npm run typecheck` 仍为 `vue-tsc --noEmit`，不加新命令；`*.tsbuildinfo` 已在 `.gitignore`）。不改 `include` / `paths` / `strict` 等任何既有配置。
+  2. **浏览器门禁定向参数**（仅用于 D-231 的 B 级；C 级仍全量；仍需先 `npm run dev`）：
+     - `scripts/lib/page-audit.mjs` 新增共享 helper：`readFilterArg(args, name)`（`--page` / `--device`，逗号分隔，缺值退出 1）与 `filterTargets(all, wanted, label)`（未知 id 或过滤后为空 → 退出 1，禁止「0 项 0 失败」假通过）。
+     - `scripts/check-pages.mjs`、`scripts/check-font-lg.mjs`：支持 `--page <id[,id]>` 与 `--device <id[,id]>`；只遍历选中组合；报告的 devices/pages 计数与汇总行按选中数输出。
+     - `scripts/check-ui.mjs`：`--page` 由单值扩展为逗号分隔（原单值用法向后兼容）。
+     - `scripts/check-layout3.mjs`：只加 `--page <id[,id]>`，**不提供 `--device`**（三端 375/768/1024 结构比较必须齐全，裁设备会破坏判定）；仍遍历全部三档。
+     - `scripts/check-portrait-density.mjs`：只加 `--page <id[,id]>`（固定 768 竖屏）。
+     - 以上 5 个脚本头部「用法」注释补定向参数示例。
+  3. **check 并行**（D-231 A 级 7 步一个不少）：
+     - 新增 devDependency `concurrently@10.1.0`（MIT；npm 2026-12-14 更新；精确版本，`package-lock.json` 同步）。
+     - `package.json` 新增 `"check:static": "npm run check:version && npm run check:layout && npm run check:classes && npm run check:inline && npm run check:css"`。
+     - `"check"` 改为 `concurrently` 三路并行：`check:static` / `typecheck` / `test`；任一路失败即非 0 退出并终止其余，默认全部成功才算成功；输出带路名前缀。
+  4. **文档同步**：`docs/spec/11` §3.6 补定向参数用法与「空选集拒绝」口径；`ENGINEERING.md` §3 补 `check:static` 与定向命令示例；`TASKS.md` T-188 记阶段 2/3 交付与证据。
+- **不改**：所有门禁阈值 / 判定逻辑 / 基线 / 豁免；`src/**` 业务代码与测试；`AGENTS.md`；其他脚本；`docs/layout.manifest.json`（未新增文件）。
+- **影响**：`DECISIONS.md`、`tsconfig.json`、`scripts/lib/page-audit.mjs`、`scripts/check-pages.mjs`、`scripts/check-font-lg.mjs`、`scripts/check-ui.mjs`、`scripts/check-layout3.mjs`、`scripts/check-portrait-density.mjs`、`package.json`、`package-lock.json`、`docs/spec/11-工程运行规范.md`、`ENGINEERING.md`、`TASKS.md`。
+- **关联**：D-231、T-188；调研 `delivery/research/2026-12-18-门禁提速与轻量方案调研.md`。
+- **验证**（2026-12-18，实际执行）：
+  1. `npm run check` 并行 **49s** rc=0（原串行 1m46s）：`check:static` / `typecheck` / `test` 三路均 exit 0；124 文件 / 725 项全过；`check:layout` 5160 paths OK。
+  2. `typecheck` 增量：首轮 32s → 二轮 **11s**（`tsconfig.tsbuildinfo` 217KB，`git check-ignore` 命中 `.gitignore:30`）。
+  3. `concurrently` 失败语义：一败（exit 1）一千睡 8s → rc=1、耗时 7s（终止其余生效）。
+  4. 浏览器门禁定向冒烟（先 `npm run dev`，完成后已停服务并清理产物）：`check-pages --page home --device 412` 1 组合失败 0；`check-font-lg --page home --device 412` 1 组合失败 0；`check-ui --page home` 不变量通过；`check-layout3 --page home` 三端结构均不同；`check-portrait-density --page home` 通过；`check-pages --page nope` rc=1（未知页面拒绝）。完整 `check:browser` 全量本轮未跑。
+
+#### D-233　识别关体验调整：去词图 + 新词中英随机 + 答对提示音（2026-12-21，用户反馈 6 项 bug 审核后修复）
+
+- **状态**：已实施（2026-12-21）
+- **背景**：用户反馈识别关三点体验问题——① 答对后无声、跳转突兀；② 识别卡显示词图，孩子可看图猜义；③ 新词全是「英文→中文」，缺少中英双向。
+- **决策**：
+  1. **答对提示音**：识别关答对时播放一声 WebAudio 合成的短促上行「叮」（约 200ms、音量克制），不依赖音频素材；随后仍按 D-221 直接进入下一关。音频上下文在点击同步栈内解锁（iOS 必需），无 AudioContext 时静默降级、不报错。实现见 `src/ui/composables/feedbackSound.ts`。
+  2. **识别关去词图**：移除识别题干卡的词图 `<img>`，避免看图猜义；题干单词/中文放大（`--fs-word` / `--fs-h1` 各约 1.16–1.18 倍）并垂直居中。**本条取代 D-138（识别卡显示词图）**；词卡关的词图（`.ill--stem`）不受影响。
+  3. **新词中英随机**：`new` 会话不再恒为 `en2zh`，改为按词的稳定 key + 序号做 FNV-1a 哈希、在 `en2zh` / `zh2en` 间确定性二选一（约各半、同词同次会话内稳定）。`review`（reps 奇偶 + 听音）与 `drill` 逻辑不变；无 `seedKey` 时回退 `en2zh`。
+- **不改**：识别关其余交互（答错柔和红、无跳过、答对不显示正确提示、zh2en 作答前静音等）与四关串联、FSRS/写入链路。
+- **影响**：`src/core/recognition.ts`、`src/ui/pages/QuizPage.vue`、`src/ui/composables/feedbackSound.ts`（新增）、`src/ui/components.css`、`src/core/recognition.test.ts`、`src/ui/pages/recognition-variant-wiring.test.ts`、`docs/spec/12-前端UI设计.md` §4.7。
+- **关联**：D-133、D-138（被取代）、D-170、D-203、D-221。
+- **验证**：recognition 单测 + 识别关 wiring 测试 + `npm run check` 全量（证据记入 TASKS 本轮任务）。
+
+#### D-234　已完成 Part 的「重学这个 Part」：drill 重练、零 FSRS（2026-12-21，用户选择「只在已完成 Part 增加按钮」）
+
+- **状态**：已实施（2026-12-21）
+- **背景**：用户反馈「已学过 Part 点进去只能复习，想从头再来很麻烦」。根因：`PartsPage.openPart()` 固定 `kind:'new'`，而 new 队列会过滤已学词 → 已完成 Part 队列为空、落到空态引导复习。
+- **决策**（用户选「只在已完成 Part 上增加『重学这个 Part』按钮」，不弹窗）：
+  1. 已完成 Part（`p.done`）卡片增加「重学这个 Part」按钮；点击取该 Part `partWords` 全量 eids，路由 `quiz?kind=drill&eids=...`。
+  2. 走 `drill` 而非 `new`：drill 只写 `events(words/drill)`，**零 FSRS、不结算、不改掌握度/复习排期**，实现安全可逆的「从头重练一遍」。
+  3. 未完成 Part 行为不变（进入走 `new` 学新词）；侧栏「接下来学」在 `focusPart.done` 时同走重学。
+  4. 卡片结构改为「外层 `div.part-item` + 主点击 `button.card` + 重学 `button`」以避免 button 嵌套；用 `parts-grid--restart` 限定，ExamPack / ReadingHome / Speaking 的 parts-grid 不受影响。
+- **不改**：new/review 队列与 FSRS 语义、Part 进度口径（D-202）、四关串联。
+- **影响**：`src/ui/pages/PartsPage.vue`、`src/ui/patterns.css`、`src/ui/pages/parts-restart.test.ts`（新增）、`docs/spec/12-前端UI设计.md` §4.5。
+- **关联**：D-202、D-119、D-095；问题 4。
+- **验证**：`parts-restart.test.ts` + `npm run check`。
+
+#### D-235　平板学习四关布局：去说明栏堆砌 + 内容居中 + 词卡竖屏单列（2026-12-21，用户反馈，0.1.38）
+
+- **状态**：已实施（2026-12-21）
+- **背景**：用户反馈平板学习页「四个关卡下面一大片空白」「右侧两个说明卡毫无意义、是文档式堆砌，app 不是说明文档」。根因：四关共用 `.learn-col { justify-content: flex-start }` 贴顶（D-159 / D-165 为手机窄屏），平板高度充裕就露半屏空白；`LearnShell` 的 `showAside` 默认渲染横屏 `.col-b--detail` 两张写死说明卡（且文案是拼写关的，套在识别关文不对题）；词卡关竖屏强制 0.8fr/1.2fr 两栏，`available` 被硬断、词图占位尴尬。
+- **决策**：
+  1. 删除 `LearnShell` 横屏 `.col-b--detail` 说明栏（两张写死说明卡）；`showAside` prop 仅兼容保留、不再渲染。
+  2. 学习页左侧三张大统计卡改为顶部一行紧凑状态栏（本轮 / 已完成 / 已跳过 + 今日新词额度），今日新词增减降为 ghost 小按钮；`slot` 包入 `.learn-body`。
+  3. `.learn-body` 用 `justify-content: safe center`：内容不溢出时垂直居中（消除上方 / 底部大空白），超高时自动退回贴顶可滚（不裁切，保留 D-159）。平板与手机一致。
+  4. 拼写关平板取消强制贴底（D-165 拇指口径仅针对窄屏手机）；手机仍贴底。
+  5. 词卡关两栏仅限平板横屏（≥1024 landscape）；竖屏单列，单词完整、图文上下排布。
+  6. 词卡关无配图的词不再渲染空占位框（有图 `<img v-if="media?.image">` 保留，图功能不丢）。
+- **取代/修订**：D-223「学习页内容贴顶」口径由本条修订为平板居中；spec14 §2.6.1「学习四关」横屏结构去掉「右侧步骤提示/操作辅助栏」。
+- **不改**：手机端布局（贴顶）、四关业务逻辑、FSRS/写入链路、`.learn-rail` 本轮信息栏（保留，有用）。
+- **影响**：`src/ui/components/LearnShell.vue`、`src/ui/patterns.css`、`src/ui/pages/CardPage.vue`、`src/shell/changelog.ts`（0.1.38）、`docs/spec/14-UI设计规范.md`。
+- **关联**：D-159、D-165、D-223（修订）、D-233、D-234。
+- **验证**：`npm run check` 125 文件 / 733 项全过；dev 下 768 竖屏 / 1024 横屏逐关截图核对；发布时 `check-pages` / `check-ui` 定向。
+
+#### D-236　词卡关无图隐藏图片框 + 背单词首页设置去重（2026-12-21，用户反馈，0.1.39）
+
+- **状态**：已实施（2026-12-21）
+- **背景**：① 用户反馈词卡关「没图片」——实为约 12% 词（如 available / possible）本身无配图，用户希望「无图就隐藏，避免误以为图片没导入」；② 背单词首页「本次关卡」与「背词设置」两块都带「关 / 设置」字样，易被当成重复。
+- **决策**：
+  1. 词卡关无配图时**直接隐藏图片区**（不渲染任何占位框或兜底插画）；有配图 `media.image` 仍正常显示，不做统一假图。
+  2. 删除背单词首页侧栏重复的「本关设置」卡，把「更多背词设置（拼写方式 · 自动发音 · 每日额度）」入口并入「本次关卡」卡底部；顶部 hero 设置图标入口保留。
+- **不改**：图片 / 音频数据与 media-index；学习流程 / FSRS；四关业务。
+- **影响**：`src/ui/pages/CardPage.vue`、`src/ui/pages/WordsPage.vue`、`src/shell/changelog.ts`（0.1.39）。
+- **关联**：D-233、D-235；问题「词卡要图 / 首页重复」。
+- **验证**：`npm run check` 125/733；768 实机截图（available 无图隐藏、project 有图显示、首页无重复卡）；`check:prod` 12/12；生产浏览器冒烟 28/28。
+
+---
+
+#### D-237　背词设置页去无关导航 + 平板两列铺满（2026-12-21，用户反馈，0.1.40）
+
+- **状态**：已实施（2026-12-21）
+- **背景**：用户反馈设置页右栏放了「词库商店 / 词汇表 / 错题本」等无关导航和「设置怎么生效」说明卡，属说明文档式堆砌。
+- **决策**：删除整块右栏（无关导航 + 说明卡）；平板/桌面 ≥768 用 `column-count: 2` 两列铺满，`section { break-inside: avoid }`。
+- **影响**：`src/ui/pages/WordSettingsPage.vue`、`src/ui/patterns.css`（`content--settings`）。
+- **关联**：D-236、D-238。
+
+#### D-238　首页 Bento 卡片网格（2026-12-21，用户反馈，0.1.40）
+
+- **状态**：已实施（2026-12-21）
+- **背景**：用户反馈平板首页右侧大片空白、布局不均衡；要求参考 2026 主流做法（Bento Box Grid），不要拍脑袋。
+- **决策**：HomePage 容器改 `content content--home content--bento`，≥768 用 grid 两列：主卡 / 分区标题跨整宽，模块卡自适应，词库｜宠物并排，`col-b--detail` 隐藏。**纯 CSS `display:contents` 方案已验证失败并回退**，改为调整模板结构。
+- **影响**：`src/ui/pages/HomePage.vue`、`src/ui/patterns.css`（`.content--bento`）。
+- **关联**：D-236、D-237。
+
+#### D-239　识别关新词偏「英→中」+ 图片/音频运行时缓存（2026-12-22，用户反馈，0.1.42）
+
+- **状态**：已实施（2026-12-22）
+- **背景**：用户反馈识别关「很多词没自动发音」——因新词中英随机约一半是「中文→英文」，该变体作答前不发音（D-203 防报答案）；另反馈图片加载变慢。
+- **决策**：
+  1. 识别关 `new` 新词变体由 50/50 改为**「英文→中文」为主（约 3/4，进入自动发音），偶尔「中文→英文」（约 1/4）**做双向练习。
+  2. Workbox 新增**运行时缓存** `/content/(images|audio)/`（CacheFirst，cacheName `content-media-v1`，maxEntries 8000、30 天）：图片/音频首次访问后本地缓存、重复访问秒开。**修订 D-083**：「content 不进 Workbox」只约束**预缓存**，允许对已访问的图片/音频做运行时缓存（不进预缓存、不影响 SW 安装体积）。
+- **影响**：`src/core/recognition.ts`、`vite.config.ts`、`src/shell/changelog.ts`。
+- **关联**：D-083、D-203、D-233。
+- **验证**：`npm run check` 125/733；`check:prod` 12/12；生产浏览器冒烟 28/28。
+
+#### D-240　词库图片/音频后台预下载（2026-12-22，用户反馈，0.1.43）
+
+- **状态**：已实施（2026-12-22）
+- **背景**：D-239 的 CacheFirst 只在「访问过」时缓存，用户要求装完词库后**后台把整库图片/音频预下载**、离线秒开。
+- **调研**（research 子代理，官方文档）：`generateSW` 下 `warmStrategyCache` / 动态 precache 都需切 `injectManifest` 在 SW 内执行；Background Fetch 非 Baseline（实验性）。**官方推荐的最小可行做法 = 页面侧标准 Cache Storage API**（`caches.open('content-media-v1')` + 逐条 `fetch`/`cache.put`），与现有 CacheFirst 同 cacheName 即命中。
+- **决策**：
+  1. 新增 `src/services/content/media-warm.ts`：`prefetchPackMedia(db, packId)` 取该词库全部词的 `image / wordAudio / exampleAudio` URL，去重后并发 5、分批（每批后 `setTimeout` 让出）、只存 `status 200`、逐条 `match` 后 `put`（**不用 `cache.addAll`**），离线跳过；同 packId 幂等。
+  2. WordsPage `load()` 完成后用 `requestIdleCallback`（无则 `setTimeout`）后台触发。
+  3. 沿用 D-239 的 `content-media-v1` 缓存与 `maxEntries 8000`；当前词库约 82 词 × ≤3 媒体 ≈ 246 条，远低于上限。
+- **不改**：SW 构建策略（仍 generateSW）、学习流程 / FSRS / 数据。
+- **局限**：页面侧预取在 App 打开期间进行，关闭页面会中断（需关页续传才上 injectManifest，本次不做）。
+- **影响**：`src/services/content/media-warm.ts`（新增）、`src/ui/pages/WordsPage.vue`、`package.json`、`src/shell/changelog.ts`。
+- **关联**：D-083、D-239。
+- **验证**：`npm run check` 125/733；`check:prod` 12/12；生产浏览器冒烟 28/28。
+
+#### D-241　模块首页未装包改跳词库商店 + 词汇表 / 内容包详情 / 口语去冗余（2026-12-22，用户反馈，0.1.44）
+
+- **状态**：已实施（2026-12-22）
+- **背景**：用户反馈① 新用户进真题 / 读课文 / 口语，未装包时点进去就直接安装了一个默认包，应跳词库商店自选；② 词汇表「筛选提示」是废话卡；③ 内容包详情平板左列下方死白；④ 口语首页重复「录音不留存」块。
+- **决策**：
+  1. 三页未装包空态按钮由「安装第一个默认包」改为 `router.push({ name: 'packs', query: { section: 'quiz' | 'reading' | 'speaking' } })` 跳商店；PacksPage 用 `useRoute` 按 `?section=` 初始化分区（默认仍 `words`）。
+  2. 词汇表删横屏「筛选提示」说明卡。
+  3. 内容包详情 `content--pack > .col-a` 改 flex column + 末卡 `margin-top: auto`，与右列底部对齐。
+  4. 口语首页删重复「录音不留存」块（隐私说明仍在「模块说明」弹层）。
+- **不改**：装包 / 学习业务逻辑、FSRS、数据。
+- **影响**：`src/ui/pages/ExamHomePage.vue`、`ReadingHomePage.vue`、`SpeakingHomePage.vue`、`PacksPage.vue`、`VocabPage.vue`、`src/ui/patterns.css`、`src/shell/changelog.ts`。
+- **关联**：D-236、D-237、D-238、D-109。
+- **验证**：`npm run check` 125/733；`check:prod` 12/12；生产浏览器冒烟 28/28。
+
+#### D-242　基础词汇知识库：中文优先、多源融合与展示分层（2026-12-22，需求定稿；已实施候选池与前端，未发布）
+
+- **状态**：已实施（2026-12-22）：候选池 `2026.12.22.6`（24,079 条，gzip 8.24MB）已生成（ECDICT 中文 + Tatoeba 全量清洗例句 + word-atlas + 全池 opencc 简体统一，繁简残留 0），词库包已重建、应用默认池与 starter 版本已切到 `2026.12.22.6`，词卡（玻璃浮片词图 + 中文多义项/考纲/词形/例句语义色图标锚点 + 考纲 chip 组）、词汇表（平板首字母 avatar 五列 + 详情全字段合并标签卡 + 删 FSRS 技术字段 + 复习时间条件化）、全池查词前端已实施，缺词按需补池脚本 `content/scripts/pool-add-words.mjs` 已实现并 dry-run 验证，音频已用 edge-tts 生成词音 24,078 条；发布时**只预存核心高频词（CEFR A1–B2 约 5,278 词）的发音**（受 Pages 单部署 20,000 文件上限约束，见 D-244），非核心词运行时优雅降级为「暂无发音」，不进 precache；`npm run check` 全绿、`npm run build` 通过。**已发布到生产 Pages（0.1.45，用户授权）**：池以 gzip 分发绕 Pages 单文件 25MiB 上限、音频剪核心词绕 20,000 文件上限（见 D-244），生产 bundle 已验证含 0.1.45 更新记录；100/50/30 人工准确率门禁样本表已生成并经用户确认通过。
+- **背景**：用户确认保留现有 24,079 词条和 eid/sid，建设本地优先的基础词汇知识库；中文释义优先、英文辅助；例句、音频、图片、词汇关系按可用性逐步补全，不以字段覆盖率牺牲质量。
+- **决策（定稿）**：
+  1. **词库范围（不倒退 + 按需扩容）**：保留现有全部 24,079 词条，**只增不减**（不缩小为 Oxford 3000/KET 子集，也不删除已有词条）；核心高频词建全（实测 Oxford 3000 覆盖 95.8%、Collins 5 星 98.3%）；**新词按真实需求补入**——当某词库包/阅读遇到池中不存在的词时，自动补进池、发新 eid、升池版本（见第 7 条），不预先无脑收录 ECDICT 全量（77 万词 gzip 92–276MB，PWA 装不下且长尾质量差）；扩容受体积门禁约束（第一阶段 gzip ≤12MB，超出需另行评估）；保留 eid/sid 与既有学习记录兼容；新版本不可变，旧版本可回退。
+  2. **中文释义（最高优先级）**：现有人工教学层 > ECDICT 中文词典 > 其他补充。完整保留有学习价值的多义项，按词性与常用程度排列；**不机械限制 5–6 个义项**；只清理明确重复、乱码、无效标记，禁止过度归并或误删不同词义；英文释义仅辅助。
+  3. **例句**：**下载 Tatoeba 完整 links 与英中句子文件并实际测试导入**；真实英中配对优先；现有可信 KET/PET 教学例句保留；word-atlas 仅辅助且 AI 内容必须标注；例句必须匹配具体词义，目标词/合理词形命中；无可靠中文翻译或无法确认词义的不进入正式数据。
+  4. **音频/图片**：优先复用现有 4,500 词媒体（图片 3,211、词音 3,704、例句音 3,343）；**不追求全部词都有**；保留 `prefetchPackMedia` 按词库包预热，评估触发时机与缓存上限；TTS/开放图片资源后续再做。
+  5. **词汇关系**：保留词形、词族、搭配、同义词、反义词；同反义必须尽量绑定具体词义/词性，无法可靠匹配的不显示。
+  6. **数据源与溯源**：ECDICT、现有教学层、Tatoeba 为优先；Kaikki/OEWN 经实际字段抽样后再定；word-atlas 不作权威主源；每条数据保留来源，区分真实语料与 AI 生成。
+  7. **体积/架构**：第一阶段接受 gzip **≤12MB** 候选池；媒体不入池；继续 JSON 池 + IndexedDB + media-index，不引入 SQLite 或额外复杂架构；不为理论完整性增加工程。
+  8. **前端展示**：词卡 = 中文主释义 + 多义项 + 考纲 + **词形** + 可信例句；词汇表列表简洁、详情完整；查词支持整个基础池，未收录于当前学习包的词只读；空字段隐藏；不改变原有学习流程。
+  9. **质量**：字段覆盖率 ≠ 准确率；必须先做小样本人工对照再批量处理：**100 个常见词 + 50 个多义词 + 30 个容易混淆词**，检查中文准确性、完整性、儿童可理解性、英中例句匹配；AI 数据不得冒充真实词典/语料；不得为提高覆盖率填低质内容；输出覆盖率、体积、重复率与质量抽检报告。未通过样本门禁前，不批量生成剩余词库。
+  10. **当前工作**：本轮只更新文档和规格，先完成**数据资源下载与样本验证方案**，再拆分实施任务；**不改应用代码、不切换默认池、不重建正式词库包、不发布**。
+- **不改**：学习/FSRS、eid/sid 身份、单当前池与版本不可变、内容操作不写 cards/reviews/events。
+- **关联**：D-028、D-058、D-098、D-107、D-239、D-240、D-241；详细调研见 `delivery/research/2026-12-22-数据资源调研报告.md`，审计见 `delivery/audit/2026-12-22-现有词库与半成品审计报告.md`。
+- **下一步**：数据资源下载与样本验证方案（T-192a），通过前不进入词库生成/重建/前端开发。
+
+#### D-243　KET 阅读题库扩充：剑桥 A2 Key 2022 官方样卷导入与题源授权边界（2026-12-22，已实施未发布）
+
+- **状态**：已实施（2026-12-22）：新增独立真题内容包 `a2key-2022-sample` / `2026.12.22.1`（阅读 Part 2–5 共 **24 题**），源数据 `content/source/data/questions-a2key-sample.json`，产物落 `public/content/quiz/a2key-2022-sample/2026.12.22.1` 与 `public/content/packs/a2key-2022-sample/2026.12.22.1`；`check-quiz-pack` **46 项检查全部通过 / 0 警告**；已登记 `src/services/content/quiz-source.ts` 的 `QUIZ_PACK_SOURCES`。**未发布到生产 Pages**。
+- **背景**：用户 2026-12-22 要求「更多真题库内容」，扩充 KET 阅读题库；调研见 `delivery/research/2026-12-22-KET阅读题库与开源方案调研.md`。
+- **决策**：
+  1. **题源**：剑桥官方 *A2 Key 2022 Sample Test*（paper-based sample tests `504342-a2-key-2020-sample-tests.zip`）中的 Reading and Writing 试卷 + 官方 answer key；**仅取阅读 Part 2–5**（Part 6/7 属写作，不属真题阅读范围）。Part 1（6 题）告示为纯图片、pdftotext 无文本层，且本机无 OCR/图片渲染工具，本轮**未导入**，后续可补图或人工对照。
+  2. **授权边界**：依 **D-107** 家庭自用、不对外分发、不商业化；剑桥材料版权归剑桥，仅限家庭内部学习使用；若未来对外分发需重新评估授权。
+  3. **质量**：每题保留 `src` / `sourceUrl`；答案经官方 answer key 逐题校核（`answerVerified: true`）；Part 2 姓名↔段落对应经语义与 key 双重核对。
+  4. **不可变版本**：新包为不可变版本；后续扩充另起 `version`。
+- **不改**：现有 `ket-reading-2026` 包、FSRS/学习逻辑、`quiz-source` 契约结构（仅追加一个常量条目）。
+- **关联**：D-107、D-176、D-242；T-192。
+- **验证**：`build-quiz-pack` 输出 22 对象（24 可答题）/warnings 0；`check-quiz-pack` 46 checks pass / 0 warnings。
+
+#### D-244　Pages Free 限制下的词池与音频分发架构（2026-12-22，已实施）
+
+- **状态**：已实施（2026-12-22，随 0.1.45 发布到生产 Pages）。
+- **背景**：完整基础词池 `.6` 原始 JSON 26.66MiB，超过 Cloudflare Pages Free 单文件 25MiB 上限；且 dist 含 31,108 个音频文件，超过 Pages Free 单部署 20,000 文件上限。二者都会让 `wrangler pages deploy` 直接失败。
+- **决策**：
+  1. **池 gzip 分发**：build 后置脚本 `scripts/prepare-pool-gz.mjs` 把 `dist/content/pool/*.json` 压成 `.json.gz`（最大 8.23MiB）并删除原始 `.json`，对应 manifest 加 `encoding:"gzip"`。前端 `install.ts` / `content.worker.ts` 池下载按 `encoding` 取 `.gz`，用原生 `DecompressionStream('gzip')`（`http.ts` 的 `gunzip`）透明解压，**校验仍对解压后的原始字节**（rawBytes/sha256 语义不变）。public 保留原始 `.json`（无 encoding），dev 与测试走原路径不受影响。
+  2. **只预存核心词音频**：`scripts/prune-audio-core.mjs` 按 CEFR A1–B2（约 5,278 词）裁剪 dist 词音/例句音并同步裁 media-index 引用，使 dist 降到 16,144 文件（< 20,000）。非核心词运行时 `getWordAudio` 以 media-index 为权威，无音频直接返回 missing、不 fetch，优雅降级为「暂无发音」，不产生 404。
+  3. **media-index 为音频权威**：`word-audio.ts` 的 `getWordAudio` 先查 media-index，仅当索引不可用才回退按 slug 拼 URL。
+  4. **build 链**：`npm run build` = sync → vite build → prepare-pool-gz → prune-audio-core --apply，产物一致、可复现。
+- **预留迁移**：`prepare-pool-gz.mjs` 含体积告警（`.gz` > 20MiB 时提示原始池接近 ~250MiB，应迁 R2 + Pages Function）；`prune-audio-core.mjs` 核心口径可复现可调。全量音频恢复的可行变体是按字母/哈希把全局音频切成几个 <25MiB 的 zip（需前端 zip 解压库），列为后续单独任务。
+- **代价（如实）**：CEFR C1/C2 及无分级词线上无发音——这是 Pages Free 文件数限制下的取舍，家庭自用可接受，未来迁 R2 可恢复。
+- **关联**：D-242、D-240、D-243；spec 11 §发布、spec 16 §4.4。
+
 ## 3. 变更协议
 
 1. 新需求/修正先追加一条 D-xxx，注明“取代/补充 D-xxx”；不改写旧条目。

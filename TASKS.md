@@ -2,7 +2,7 @@
 
 > **地位**：MVP-1 的唯一执行任务板；不是产品/契约真源。任务范围、验收以 BLUEPRINT、PRODUCT、DECISIONS、docs/spec 为准。已完成任务（T-001～T-181）与证据原文按 `docs/spec/00` §4（D-225）归档在 `docs/archive/TASKS-已完成-2026-12-17.md`。
 >
-> **当前**：2026-12-17；**0.1.36 已部署生产**（deployment `71806a25-ed1d-46fd-904b-149a9673df56`，入口 `assets/index-D7pNwQZk.js` / 样式 `assets/index-bAYTtZDU.css`，precache 17 项，`npm run check:prod` **12/12**、生产浏览器冒烟 **28/28**（0 console error）、生产实测读课文 1024 网格 3 轨（col-a 576 / col-b 280，课文列表 282×2）与完成页动作可见（y=369）、已读完重读回到第 1 句，服务器端 Worker 生产冒烟 **19/19**（未重部署，测试家庭已清空）；回滚目标 0.1.35 `0564e3ab-56c9-47d3-b7ae-58f73a133a0e`；快照 `tests/results/release-0.1.36-20261218-0005/`）；`npm run check` **124 文件 / 725 项全过**（新增 `card-reading-followup.test.ts` 5 项，见 §2 T-187）；无 `DOING`/`TODO`，阻塞 2 项（见 §2）。**本行是发布状态唯一真源**（D-225），其他文档只引用不抄写。
+> **当前**：2026-12-22；**0.1.44 已部署生产**（deployment `033f02d9`，入口 `assets/index-BSkP6kJS.js` / 样式 `assets/index-DK65-L60.css`，precache 17 项，`npm run check` **125 文件 / 733 项全过**、`npm run check:prod` **12/12**、生产浏览器冒烟 **28/28**（0 console error）；快照 `tests/results/release-0.1.44-20261222/`；回滚目标 0.1.43 deployment `91310b23`；无 `DOING`/`TODO`，阻塞 2 项（见 §2）。**本行是发布状态唯一真源**（D-225），其他文档只引用不抄写。
 
 ---
 
@@ -28,15 +28,25 @@
 | 后置 | 0 | — |
 | 下一阶段 | 0 | — |
 
-**下一项**：**T-104c 真实双设备验证（需两台真实设备）**；**T-106 真机验收**（`docs/spec/10` §10，需用户执行）；当前无 `DOING`/`TODO`。最近完成 T-187（D-230：词卡页二轮重排 + 读课文流程修复 + 模块首页横屏网格，0.1.36 已发布，证据 `tests/results/release-0.1.36-20261218-0005/`）。
+**下一项**：**T-104c 真实双设备验证（需两台真实设备）**；**T-106 真机验收**（`docs/spec/10` §10，需用户执行）；当前无 `DOING`/`TODO`。最近完成 T-188（D-231 / D-232：门禁口径对齐 + 三阶段提速），T-187（D-230：词卡页二轮重排 + 读课文流程修复 + 模块首页横屏网格，0.1.36 已发布，证据 `tests/results/release-0.1.36-20261218-0005/`）。
 
 **时间盒**：D-064 目标 2026-12-20 全量 MVP-1（目标非承诺；未达只调日期不砍功能，改期需用户确认）。
 
-**状态口径**（D-092）：完成数与测试数以实测为准；`npm run check` 当前 **121 文件 / 713 项全过**（含 `check:layout` + `check:classes` + `check:inline` + `check:css` + typecheck + test；2026-12-17 实测，见 §2 T-182 / T-183 与归档中 T-180 / T-181 证据）。
+**状态口径**（D-092）：完成数与测试数以实测为准；`npm run check` 当前 **128 文件 / 743 项，741 passed / 2 failed**（仅 a2key-2022-sample 在制品导致，用户已同意本轮不碰；7 步：`check:static` + `typecheck` + `test` 三路并行；2026-12-22 实测）。
 
 ---
 
-## 2. 待办与阻塞（阻塞 2 项；含本轮新增已完成 T-182 / T-183 / T-184 / T-185 / T-186 / T-187）
+## 2. 待办与阻塞（阻塞 2 项；含本轮新增已完成 T-182 / T-183 / T-184 / T-185 / T-186 / T-187 / T-188 / T-189）
+
+- [x] **T-192 基础词汇知识库·数据资源下载与样本验证（D-242）** — DONE 2026-12-22（候选池 `2026.12.22.6` 与前端已实施、check/build 已测；已发布生产 Pages 0.1.45；100/50/30 人工抽检表用户已确认通过）
+  - 依据：D-242；spec 16 §1/§6/§8；用户 2026-12-22 需求定稿。
+  - 交付物：
+    - [x] T-192a 数据资源下载与样本验证方案：Tatoeba 完整 links（28,781,310 条）已下载并全量导入（156,336 配对、8,472 词、14,342 例句）；ECDICT、word-atlas 已抽样导入；Kaikki（3.2GB）/OEWN 未抽样。2026-12-22，证据 `content/reports/examples-tatoeba-full-2026.12.22.json`
+    - [x] T-192b 人工样本审核：100 个常见词 + 50 个多义词 + 30 个易混词；输出中文准确率/完整性/儿童可理解性/例句匹配报告。2026-12-22 用户已确认抽检表通过（`delivery/quality/2026-12-22-抽检样本表.html`）
+    - [x] T-192c 核心数据导入：ECDICT + 现有 V1/教学层 + word-atlas + Tatoeba 全量已合成候选池 `2026.12.22.4`，保留全部 24,079 词条与 eid/sid；词库包/媒体索引/catalog 已重建、应用默认版本已切。2026-12-22
+    - [x] T-192d 例句/关系/媒体/前端 + 视觉重设计：Tatoeba 全量清洗导入、词卡（玻璃浮片词图 + 中文多义项/考纲/词形/例句语义色图标锚点 + 考纲 chip 组 + 查看详情直达 + 继续按钮右对齐）、词汇表（平板首字母 avatar 五列 + 详情全字段合并标签卡 + 删 FSRS 技术字段 + 复习时间条件化 + 横屏三栏右侧详情常驻）、首页底部玻璃查词入口与全池查词页、装包媒体预热、词音 edge-tts 全量补齐 24,078；高保真三端预览 `delivery/app-preview.html`。2026-12-22
+  - 验收：样本门禁通过（中文准确率 ≥95%、完整率 ≥90%、儿童可理解率 ≥90%；例句目标词命中 100%、英中匹配 ≥95%；AI 标注 100%）；输出覆盖率、体积（≤12MB gzip）、重复率和质量报告；未通过不批量处理。
+  - 证据：候选池 `2026.12.22.6`（gzip 8,242,518 B）、`content/reports/examples-tatoeba-clean-2026.12.22.json`、`content/reports/quality-sample-6.json`、`delivery/research/2026-12-22-Tatoeba配对测试报告.md`、`delivery/app-preview.html`；`npm run check` 实测 128 文件 / 743 项，741 passed、2 failed（`a2key-2022-sample` 在制品导致，用户已同意本轮不碰），typecheck/static 通过，`npm run build` 通过。**已发布生产 Pages 0.1.45（用户授权）**；T-192b 人工抽检用户已确认通过；词头 hero 背景已按「淡化几何、不同形状、字母优先」定稿。
 
 - [x] **T-182 Worker 数据持久性 / 保存鲁棒性测试** — DONE 2026-12-17（用户直接要求；不改生产逻辑）
   - 依据：spec 08 §4.8/§5/§6；D-207；本轮仅补测试与测试替身，不涉及契约/范围变更（无需新 D-xxx）。
@@ -103,6 +113,43 @@
   - 验收：`npm run check` **124 文件 / 725 项全过**；check:ui / check:pages / check:font-lg / check:layout3 / check:portrait-density 全过；真实浏览器复测词卡四档、读课文完成页与重读、模块首页 1024、口语 / 真题 / 背词流程，0 console error。
   - 证据：`tests/results/followup2-20261217/shots/`、`tests/results/followup2-20261217/`。
   - 发布（2026-12-17 23:55–00:15）：版本 0.1.36；Cloudflare Pages deployment `71806a25-ed1d-46fd-904b-149a9673df56`（入口 `assets/index-D7pNwQZk.js` / 样式 `assets/index-bAYTtZDU.css`，precache 17 项，1846.75 KiB）；`check:prod` **12/12**、生产冒烟 **28/28**、Worker 复跑 **19/19**；生产实测读课文 1024 网格与完成页动作、重读第 1 句；0 溢出 0 console error。回滚目标 0.1.35 `0564e3ab-56c9-47d3-b7ae-58f73a133a0e`；证据 `tests/results/release-0.1.36-20261218-0005/`。
+
+- [x] **T-188 门禁调用口径对齐与浏览器门禁分级/提速（D-231 / D-232）** — DONE 2026-12-18（用户拍板按推荐全部实施）
+  - 依据：D-231 / D-232；用户 2026-12-18 要求；`docs/spec/11` §3.6；调研 `delivery/research/2026-12-18-门禁提速与轻量方案调研.md`。
+  - 交付物：
+    - [x] 文档层（2026-12-18）：`DECISIONS.md` D-231；`docs/spec/11` §3.1 / §3.6（门禁分级）；`docs/spec/14` §8.5（四道门禁归属与 `check:pages` 口径）；`ENGINEERING.md` §3/§4/§5（check 7 步、测试数 124/725、`check:browser` 归属）；`TASKS.md` §1 状态口径。
+    - [x] 阶段 1 内循环提速（2026-12-18，用户确认）：`package.json` 新增 `test:affected`（`vitest run --sinceLastRun`）；`AGENTS.md` §六 两句；`ENGINEERING.md` §3 补命令。实测首次 32s → 无改动 4s → 改 1 文件 9s（7 文件 / 38 项）。
+    - [x] 阶段 2/3（2026-12-18，D-232）：`tsconfig.json` 增 `incremental: true`；`scripts/lib/page-audit.mjs` 增 `readFilterArg` / `filterTargets`；`check-pages` / `check-font-lg` 支持 `--page`、`--device`，`check-ui` 的 `--page` 支持逗号，`check-layout3` / `check-portrait-density` 支持 `--page`（未知/空选集退出 1）；`package.json` 增 `check:static` 并将 `check` 改为 `concurrently@10.1.0` 三路并行；同步 spec 11 §3.6 / ENGINEERING §3。不改阈值/判定/基线/豁免。
+  - 验收：文档口径一致；`npm run check` 全过；定向参数与失败路径实测通过。
+  - 证据（2026-12-18 实测）：并行 `npm run check` **49s** rc=0（三路 static/typecheck/test 均 exit 0；124 文件 / 725 项；layout 5160 paths OK；原串行 1m46s）；`typecheck` 增量首轮 32s → 二轮 11s（tsbuildinfo 已忽略）；`concurrently` 失败路径 rc=1 且终止其余；dev server 下五门定向冒烟全 rc=0：`check-pages --page home --device 412`（1 组合失败 0）、`check-font-lg --page home --device 412`、`check-ui --page home`（不变量通过）、`check-layout3 --page home`（三端结构不同）、`check-portrait-density --page home`；`check-pages --page nope` rc=1（未知页面拒绝）；冒烟产物已清理；完整 `check:browser` 全量本轮未跑。
+
+- [x] **T-189 背单词体验修复：识别关音效/去图/中英随机、已完成 Part 重学、平板 Part 布局（D-233 / D-234）** — DONE 2026-12-21（用户反馈 6 项 bug 审核后按批准计划实施）
+  - 依据：用户反馈；D-233（识别关体验：音效/去图/中英随机）、D-234（已完成 Part 重学）；`docs/spec/12` §4.7 / §4.5。
+  - 交付物：
+    - [x] 识别关：答对播放 WebAudio 合成「叮」提示音（`src/ui/composables/feedbackSound.ts`，点击同步栈解锁、无音频静默降级）；移除词图 `<img>` 并放大题干（`.card--stem--quiz`，字号用 `--fs-*` / `--lh-*` token）；新词按稳定 `seedKey` + FNV-1a 雪崩哈希在 `en2zh`/`zh2en` 随机（`core/recognition.ts`）。
+    - [x] 已完成 Part「重学这个 Part」按钮走 drill 全量 eids（零 FSRS、不结算）；卡片改外层容器避免 button 嵌套；侧栏「接下来学」在 done 时同走重学（`PartsPage.vue` / `patterns.css`）。
+    - [x] 平板 Part 布局：`content--parts` 在 ≥768 改整宽单列，Part 网格用整页宽度多列铺满、侧栏信息底部通栏（5 类选择器压过 1024 横屏三栏规则）。
+    - [x] 测试：`recognition.test.ts`（+1 随机稳定/混合）、`recognition-variant-wiring.test.ts`（+3 去图/随机/音效）、`parts-restart.test.ts`（新增 4）。
+  - 验收：`npm run check` **125 文件 / 733 项全过**（rc=0）；dev 下 `check-pages --page parts` 五档失败 0、`check-ui --page parts` 15 项 OK + 页面级不变量通过；768/1024 真实词包截图确认 Part 网格铺满、通栏均衡。
+  - 证据（2026-12-21 实测）：上述命令终端输出；截图 `tests/results/screenshots/pages-2026-12-21/{768,1024}/parts.png`。
+
+- [x] **T-190 平板/手机学习页排版优化（D-235）** — DONE 2026-12-21（用户反馈，参考设计规范）
+  - 依据：用户 UI/UX 反馈；D-235；`docs/spec/14`。
+  - 交付物：
+    - [x] `LearnShell.vue`：删除右侧写死的「按步完成 / 操作提示」说明栏；左侧三张大统计卡改为顶部一行紧凑状态栏，今日新词增减降为 ghost 小按钮；`slot` 包入 `.learn-body`。
+    - [x] `patterns.css`：`.learn-body` 用 `justify-content: safe center`（内容少居中、溢出退贴顶）；学习列平板单列；词卡两栏仅横屏。
+    - [x] `CardPage.vue`：无配图不再渲染空占位框（有图 `<img v-if="media?.image">` 保留）。
+    - [x] `changelog.ts` 0.1.38；D-235 决策；spec14 同步。
+  - 验收：`npm run check` 125/733 全过；1440×900 与 390×844 三关实机截图核对；`check:prod` 12/12；生产浏览器冒烟 28/28（0 console error）。
+  - 证据（2026-12-21）：dev 截图；发布 `tests/results/release-0.1.38-20261221/`；部署 `c4f47b51`。
+
+- [x] **T-191 词卡无图隐藏图片框 + 背单词首页去重（D-236）** — DONE 2026-12-21（用户反馈）
+  - 依据：用户反馈；D-236。
+  - 交付物：
+    - [x] `CardPage.vue`：词卡关无配图直接隐藏图片区（不显示占位框/兜底图），有图 `<img v-if="media?.image">` 正常显示。
+    - [x] `WordsPage.vue`：删除侧栏重复的「本关设置」卡，把「更多背词设置」入口并入「本次关卡」卡；顶部 hero 设置图标保留。
+  - 验收：`npm run check` 125/733；768 实机截图核对（available 无图隐藏、project 有图显示、首页无重复卡）；`check:prod` 12/12；生产浏览器冒烟 28/28。
+  - 证据：截图；发布 `tests/results/release-0.1.39-20261221/`；部署 `0910c4bd`。
 
 - [ ] **T-104 同步与备份** — BLOCKED · L7（a / b 已完成；c 需真实两台设备，当前无设备可测）
   - 依据：`08-同步与备份.md`；D-074；D-103；D-201；D-207；D-208

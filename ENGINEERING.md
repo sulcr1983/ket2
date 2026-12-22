@@ -108,11 +108,17 @@ src/                 生产代码
 ```bash
 npm install
 npm run dev
-NODE_OPTIONS= npm run build          # 本机必须清空 NODE_OPTIONS
+NODE_OPTIONS= npm run build          # 本机必须清空 NODE_OPTIONS；链含 sync→vite build→prepare-pool-gz（dist 池转 .json.gz，见 D-244）→prune-audio-core（只预存核心词音频）
 npm run typecheck
-npm test                             # 生产测试（当前 171/171，46 文件）
+npm test                             # 生产测试（当前 725/725，124 文件）
+npm run test:affected                # 只跑受影响测试（本地内循环，不替代收尾全量；D-231）
 npm run check:layout                 # 目录/命名/白名单/脚本标记检查
-npm run check                        # layout + typecheck + test
+npm run check:static                 # version/layout/classes/inline/css（check 的第一路；D-232）
+npm run check                        # 7 步：check:static / typecheck / test 三路并行（D-231 / D-232）
+npm run check:browser                # 浏览器五门（需先 npm run dev；不在 check 链内，D-231）
+node scripts/check-pages.mjs --page card --device 1024   # 浏览器门禁定向（D-232；font-lg 同）
+node scripts/deep-click.mjs --base <preview-url>          # 线上深度点击冒烟：四模块一路点到底 + 词库/词汇表/详情页/各按钮（D-244）
+node scripts/prepare-pool-gz.mjs                          # 手动重跑池 gz 化（build 已自动含）；核心口径纯函数见 scripts/lib/audio-core-policy.mjs（已单测）
 
 cd tests && npm test                 # S2.1 参考基线 83: 82 pass / 1 skip / 0 fail
 cd tests && node scripts/real-pool-smoke.mjs
@@ -189,7 +195,7 @@ ES="C:/Users/Administrator/AppData/Local/Microsoft/WindowsApps/es.exe"
 
 ## 4. 测试入口
 
-- 生产测试：`src/**/*.test.ts` 直接 import 生产代码；当前 **46 文件 / 171 项全过**。
+- 生产测试：`src/**/*.test.ts` 直接 import 生产代码；当前 **124 文件 / 725 项全过**（2026-12-18 实测，状态以 `TASKS.md` 顶部为准）。
 - 参考模型：`cd tests && npm test`，83/82/1；`tests/helpers` 冻结为 oracle（D-066）。
 - FSRS 期望值：`tests/fixtures/fsrs/expected-cards.json` 只读；生成脚本只在决策/版本变更时运行（D-067）。
 - 测试层、夹具清单、未运行项、证据规则：见 `docs/spec/11-工程运行规范.md` §2。
@@ -198,7 +204,8 @@ ES="C:/Users/Administrator/AppData/Local/Microsoft/WindowsApps/es.exe"
 
 ## 5. 门禁入口
 
-- 自动门禁（D-066，表述经 D-080 修正）：`npm run check` = 目录检查 + typecheck + 生产测试；目录检查含顶层白名单、命名、front matter、脚本标记、密钥文件/生成物/备份工件禁止路径。
+- 自动门禁（D-066，表述经 D-080 / D-231 修正）：`npm run check` 7 步 = `check:version` + 目录检查 + `check:classes` + `check:inline` + `check:css` + typecheck + 生产测试；目录检查含顶层白名单、命名、front matter、脚本标记、密钥文件/生成物/备份工件禁止路径。
+- 浏览器门禁 `npm run check:browser`（pages / font-lg / ui / layout3 / portrait-density）**不在 `npm run check` 链内**，需先 `npm run dev`；按触发分级执行（D-231，`docs/spec/11` §3.6）：A 级每次必跑 `npm run check`；B 级按变更范围定向或跳过并注明未运行；C 级（发布前 / 布局结构 / 断点 / 令牌 / 新页面）五项全量。
 - 依赖方向：**人工门禁 G-02，未自动化**；不得写成自动门禁。
 - 备份白名单：行为级（secrets/deviceId/媒体/池/录音不导出）由参考模型 `tests/backup.test.mjs` 与人工 G-09 覆盖，不在 `npm run check` 内。
 - 人工/发布：G-01～G-12、开工/阶段/发布门禁见 `docs/spec/11-工程运行规范.md` §3。
