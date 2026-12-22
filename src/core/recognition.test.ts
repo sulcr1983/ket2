@@ -14,6 +14,21 @@ describe('recognition variant policy', () => {
     expect(systemRecognitionVariant({ kind: 'new', index: 5, reps: 7 })).toBe('en2zh')
   })
 
+  it('randomizes new-session variant between en2zh and zh2en when a seed key is given (D-233)', () => {
+    // 稳定：同一 seedKey + index 结果不变（同词同次会话内不闪变）
+    const key = 'w:pack:e_abcdef01'
+    expect(systemRecognitionVariant({ kind: 'new', index: 0, seedKey: key })).toBe(
+      systemRecognitionVariant({ kind: 'new', index: 0, seedKey: key }),
+    )
+    // 混合：足够多不同词时两种变体都出现，不再全是英→中
+    const seen = new Set<string>()
+    for (let i = 0; i < 64; i += 1) {
+      seen.add(systemRecognitionVariant({ kind: 'new', index: i, seedKey: `w:pack:e_${i}` }))
+    }
+    expect(seen.has('en2zh')).toBe(true)
+    expect(seen.has('zh2en')).toBe(true)
+  })
+
   it('uses listening on every second review item and alternates by reps parity', () => {
     expect(systemRecognitionVariant({ kind: 'review', index: 0, reps: 0 })).toBe('en2zh')
     expect(systemRecognitionVariant({ kind: 'review', index: 0, reps: 1 })).toBe('zh2en')
