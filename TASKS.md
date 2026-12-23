@@ -2,7 +2,7 @@
 
 > **地位**：MVP-1 的唯一执行任务板；不是产品/契约真源。任务范围、验收以 BLUEPRINT、PRODUCT、DECISIONS、docs/spec 为准。已完成任务（T-001～T-181）与证据原文按 `docs/spec/00` §4（D-225）归档在 `docs/archive/TASKS-已完成-2026-12-17.md`。
 >
-> **当前**：2026-12-23；**0.1.50 已部署生产**（deployment `01bf1120`，入口 `assets/index-K4q0HKEe.js` / 样式 `assets/index-DBNK5Zr1.css`，precache 17 项，`npm run check` **133 文件 / 784 项全过**、`npm run check:prod` **12/12**、生产浏览器冒烟 **28/28**（0 console error，版本显示 `v0.1.50`）；快照 `tests/results/release-0.1.50-20261223-1220/`；回滚目标上一生产 deployment `ec5affab`；无 `DOING`/`TODO`，阻塞 2 项（见 §2）。**本行是发布状态唯一真源**（D-225），其他文档只引用不抄写。
+> **当前**：2026-12-23；**0.1.51 已部署生产**（deployment `fed07b15-b41d-445b-8fef-ae8dcb052c89`，入口 `assets/index-BVnQR56w.js` / 样式 `assets/index-DBNK5Zr1.css`，precache 17 项，`npm run check` **133 文件 / 785 项全过**、`npm run check:prod` **12/12**、生产浏览器冒烟 **28/28**（0 console error，版本显示 `v0.1.51`）；快照 `tests/results/release-0.1.51-20261223-1430/`；回滚目标上一生产 deployment `01bf1120`（0.1.50）；无 `DOING`/`TODO`，阻塞 2 项（见 §2）。**本行是发布状态唯一真源**（D-225），其他文档只引用不抄写。
 
 ---
 
@@ -28,11 +28,11 @@
 | 后置 | 0 | — |
 | 下一阶段 | 0 | — |
 
-**下一项**：**T-104c 真实双设备验证（需两台真实设备）**；**T-106 真机验收**（`docs/spec/10` §10，需用户执行）；当前无 `DOING`/`TODO`。最近完成并已部署 T-198（D-254：拼写「看一眼」改为按住显示、松手隐藏，版本 0.1.50，deployment `01bf1120`，证据 `tests/results/release-0.1.50-20261223-1220/`）；上一发布为 T-197（D-252 / D-253：全站响应式密度分档与学习页额度入口收敛，版本 0.1.49，deployment `ec5affab`）。
+**下一项**：**T-104c 真实双设备验证（需两台真实设备）**；**T-106 真机验收**（`docs/spec/10` §10，需用户执行）；当前无 `DOING`/`TODO`。最近完成并已部署 T-199（D-255：KET 阅读题库扩充 a2-mocktest 1048 题，版本 0.1.51，deployment `fed07b15`，证据 `tests/results/release-0.1.51-20261223-1430/`）；上一发布为 T-198（D-254：拼写按住看拼写，版本 0.1.50，deployment `01bf1120`）。
 
 **时间盒**：D-064 目标 2026-12-20 全量 MVP-1（目标非承诺；未达只调日期不砍功能，改期需用户确认）。
 
-**状态口径**（D-092）：完成数与测试数以实测为准；`npm run check` 当前 **133 文件 / 784 项全过**（7 步：`check:static` + `typecheck` + `test` 三路并行；2026-12-23 实测）。
+**状态口径**（D-092）：完成数与测试数以实测为准；`npm run check` 当前 **133 文件 / 785 项全过**（7 步：`check:static` + `typecheck` + `test` 三路并行；2026-12-23 实测）。
 
 ---
 
@@ -66,8 +66,8 @@
     - [x] 内容包 `a2-mocktest` / `2026.12.23.1`：`public/content/quiz/a2-mocktest/2026.12.23.1` 与 `public/content/packs/a2-mocktest/2026.12.23.1`（`pack.json` 608,102 B，无 media）；`check-quiz-pack` **51 项 0 警告**。
     - [x] 登记 `QUIZ_PACK_SOURCES`（quiz-source.ts）并同步 `quiz-source.test.ts` / `store-source.test.ts` / `quiz-new-packs.test.ts`；`content/source/NOTICE-a2mocktest.md`（MIT 原文 + 署名）；`DECISIONS.md` D-255。
     - [x] Cloudflare Pages 限制评估：新增 4 文件；dist 16,150 → 约 16,154 文件（< 20,000）；pack.json 608KB（< 25MiB）；最大单文件 8.63MB（pool gz）→ **无需 R2**。
-  - 验收：`check-quiz-pack` 全过；`npx vitest run` **133 文件 / 785 项全过**；`npm run typecheck` 通过；定向 11/11；**未发布生产 Pages**（部署需用户明确授权）。
-  - 证据：`content/reports/quiz-source-a2mocktest.json`、`content/reports/quiz-pack-build-a2-mocktest-2026.12.23.1.json`、`content/reports/quiz-pack-check-a2-mocktest-2026.12.23.1.json`；`npx vitest run` 实测 133/785（2026-12-23）；全量 `npm run check` 的 static layout 暂被另一会话的 `design/preview/2026-12-23-prompt-audit/shots/*.png`（未跟踪、不在 manifest allow 规则内）阻塞，非本改动。
+  - 验收：`check-quiz-pack` 全过；`npm run check` **133 文件 / 785 项全过**；`npm run typecheck` 通过；定向 11/11；**已发布生产 Pages 0.1.51**（deployment `fed07b15-b41d-445b-8fef-ae8dcb052c89`，`check:prod` 12/12、生产冒烟 28/28、线上新包 manifest/pack 200）。
+  - 证据：`content/reports/quiz-source-a2mocktest.json`、`content/reports/quiz-pack-build-a2-mocktest-2026.12.23.1.json`、`content/reports/quiz-pack-check-a2-mocktest-2026.12.23.1.json`；`npm run check` 133/785（2026-12-23）；发布快照 `tests/results/release-0.1.51-20261223-1430/`（`RELEASE.md` / `release.json` / `smoke.json` 28/28 / `check-prod.json` 12/12）；回滚目标 0.1.50 `01bf1120-808d-4f16-b22c-cf895a4fa3ca`。
 
 - [x] **T-198 拼写「看一眼」改为按住显示、松手隐藏（D-254）** — DONE 2026-12-23（用户反馈「应该是按住就显示字母，放开手就消失」）
   - 依据：D-254（取代 D-166 的限时显示形态）；`docs/spec/01` §3.5、`docs/spec/12` §4.10、`docs/spec/14` 拼写关。

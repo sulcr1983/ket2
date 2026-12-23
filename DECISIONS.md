@@ -1218,9 +1218,9 @@
 - **关联**：D-115、D-143、D-166；T-198。
 - **验证**（2026-12-23 实测）：`npm run typecheck` 通过；`npx vitest run src/ui/pages/spelling-tile-wiring.test.ts` **6/6**（新增 D-254 用例断言指针 + 键盘双向路径、无 `PEEK_MS`/`clearPeekTimer`、无 `:disabled="peeked"`、`.btn--hold` 含 `-webkit-touch-callout: none` 与 `touch-action: manipulation`）；`npm run check:classes` 43 文件 / 447 类名未定义 0；`npm run check:css` 通过（裸 px 0、未登记 `!important` 0、跨层覆盖 0、非标准断点 0）。
 
-#### D-255　KET 阅读题库扩充：导入开源题库 ehames/a2-mocktest（MIT，1048 题）（2026-12-23，已实施未发布）
+#### D-255　KET 阅读题库扩充：导入开源题库 ehames/a2-mocktest（MIT，1048 题）（2026-12-23，已实施并发布 0.1.51）
 
-- **状态**：已实施（2026-12-23）：新增内容包 `a2-mocktest` / `2026.12.23.1`（**991 个对象 / 1048 道可答题**，Part 1–5）；源 `content/source/data/questions-a2mocktest.json`（784,323 B，脚本 `content/scripts/build-quiz-source-a2mocktest.mjs`）；产物 `public/content/quiz/a2-mocktest/2026.12.23.1` 与 `public/content/packs/a2-mocktest/2026.12.23.1`（`pack.json` 608,102 B，无 media）；`check-quiz-pack` **51 项检查全部通过 / 0 警告**；已登记 `src/services/content/quiz-source.ts` 的 `QUIZ_PACK_SOURCES`；`content/source/NOTICE-a2mocktest.md` 记录来源、映射、MIT 许可原文与署名。**未发布到生产 Pages**。
+- **状态**：已实施并发布（2026-12-23，**0.1.51 部署生产** deployment `fed07b15-b41d-445b-8fef-ae8dcb052c89`）：新增内容包 `a2-mocktest` / `2026.12.23.1`（**991 个对象 / 1048 道可答题**，Part 1–5）；源 `content/source/data/questions-a2mocktest.json`（784,323 B，脚本 `content/scripts/build-quiz-source-a2mocktest.mjs`）；产物 `public/content/quiz/a2-mocktest/2026.12.23.1` 与 `public/content/packs/a2-mocktest/2026.12.23.1`（`pack.json` 608,102 B，无 media）；`check-quiz-pack` **51 项检查全部通过 / 0 警告**；已登记 `src/services/content/quiz-source.ts` 的 `QUIZ_PACK_SOURCES`；`content/source/NOTICE-a2mocktest.md` 记录来源、映射、MIT 许可原文与署名。
 - **背景**：用户 2026-12-23 要求把调研列出的 GitHub 真题库全部下载评估（见 `delivery/research/2026-12-23-GitHub真题库下载评估.md`，38 个仓库约 758MB）；`ehames/a2-mocktest`（MIT）被评估为最推荐的可直接用题库。用户进一步要求按 Cloudflare Pages 限制（单文件 25MiB、单部署 20,000 文件）评估：**符合就直接做，不符合再考虑 R2**。
 - **决策**：
   1. **题源**：`ehames/a2-mocktest`（MIT，Copyright (c) 2026 Edgardo Hames）的 `public/questions/schools/part1–5.json`（820 题）与 `docs/question-banks/general/part1–5.json`（228 题），**仅阅读 Part 1–5**（写作 Part 6/7 不做）。Part 1 131、Part 2 35 套×7=245、Part 3 36 套×5=180、Part 4 47 套×6=282、Part 5 35 篇×6=210。
@@ -1229,7 +1229,7 @@
   4. **Cloudflare Pages 限制（D-244）**：新增仅 **4 个文件**（`quiz/` 与 `packs/` 各 `pack.json` + `manifest.json`），`pack.json` 608,102 B（< 25MiB）；构建后 `dist` 文件数 16,150 → **约 16,154**（< 20,000 上限）；最大单文件 8.63MB（pool `.json.gz`）< 25MiB。**完全符合 Pages 限制，无需 R2**。
 - **不改**：现有 `ket-reading-2026` / `a2key-2022-sample` / `cloze-passages-a2` 包、FSRS/学习逻辑、`quiz-source` 契约结构（仅追加一个常量条目）。
 - **关联**：D-107、D-176、D-243、D-244、D-247；T-194、T-199；评估 `delivery/research/2026-12-23-GitHub真题库下载评估.md`。
-- **验证**（2026-12-23 实测）：`node content/scripts/check-quiz-pack.mjs --dir=public/content/packs/a2-mocktest/2026.12.23.1` **51 项 0 警告**；`npx vitest run` **133 文件 / 785 项全过**（新增 `a2-mocktest` 兼容断言）；`npm run typecheck` 通过；定向 `quiz-source` / `store-source` / `quiz-new-packs` 11/11。全量 `npm run check` 的 static layout 暂被另一会话在写的 `design/preview/2026-12-23-prompt-audit/shots/*.png`（不在 manifest allow 规则内）阻塞，非本改动（如实记录）。
+- **验证**（2026-12-23 实测）：`node content/scripts/check-quiz-pack.mjs --dir=public/content/packs/a2-mocktest/2026.12.23.1` **51 项 0 警告**；`npm run check` **133 文件 / 785 项全过**（含新增 `a2-mocktest` 兼容断言）；`npm run typecheck` 通过；定向 `quiz-source` / `store-source` / `quiz-new-packs` 11/11；`NODE_OPTIONS= npm run build` 通过（`dist` 16,154 文件、最大单文件 8.63MB）；**0.1.51 已部署生产**（`check:prod` **12/12**、生产浏览器冒烟 **28/28** 0 console error、线上 `a2-mocktest` manifest/pack 200；快照 `tests/results/release-0.1.51-20261223-1430/`，回滚目标 0.1.50 `01bf1120`）。另：另一会话遗留在 `design/preview/2026-12-23-prompt-audit/` 的 30 张截图已原样移至 `delivery/research/2026-12-23-prompt-audit/`（不进 Git）。
 
 ## 3. 变更协议
 

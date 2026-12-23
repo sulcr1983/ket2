@@ -1,0 +1,55 @@
+{
+  "version": "0.1.51",
+  "date": "2026-12-23",
+  "candidate": {
+    "entry": "assets/index-BVnQR56w.js",
+    "style": "assets/index-DBNK5Zr1.css",
+    "precacheEntries": 17,
+    "maxPoolGzBytes": 8630224,
+    "distFiles": 16154,
+    "distMaxFileBytes": 8630224
+  },
+  "gates": {
+    "check": "133 files / 785 tests passed",
+    "checkPwa": "passed",
+    "checkCss": "passed",
+    "checkProd": "12/12",
+    "prodSmoke": "28/28 (0 console error, 0 bad response)"
+  },
+  "deployment": {
+    "provider": "Cloudflare Pages",
+    "project": "ket2",
+    "branch": "main",
+    "id": "fed07b15-b41d-445b-8fef-ae8dcb052c89",
+    "url": "https://fed07b15.ket2.pages.dev",
+    "productionUrl": "https://ket2.pages.dev",
+    "uploadedFiles": 7,
+    "alreadyUploadedFiles": 16146,
+    "rollback": {
+      "version": "0.1.50",
+      "id": "01bf1120-808d-4f16-b22c-cf895a4fa3ca",
+      "url": "https://01bf1120.ket2.pages.dev"
+    }
+  },
+  "onlineContent": {
+    "a2-mocktest-manifest": "200 (392 B) https://ket2.pages.dev/content/packs/a2-mocktest/2026.12.23.1/manifest.json",
+    "a2-mocktest-pack": "200 (608102 B) https://ket2.pages.dev/content/packs/a2-mocktest/2026.12.23.1/pack.json",
+    "a2-mocktest-quiz-manifest": "200 (392 B) https://ket2.pages.dev/content/quiz/a2-mocktest/2026.12.23.1/manifest.json"
+  },
+  "artifacts": {
+    "smoke": "tests/results/release-0.1.51-20261223-1430/smoke.json",
+    "checkProd": "tests/results/release-0.1.51-20261223-1430/check-prod.json"
+  },
+  "changes": [
+    "D-255 / T-199: new quiz pack a2-mocktest / 2026.12.23.1 — 1048 KET reading questions (991 objects) from ehames/a2-mocktest (MIT): Part 1 131, Part 2 35 sets x7=245, Part 3 36 sets x5=180, Part 4 47 sets x6=282, Part 5 35 x6=210",
+    "quiz-source.ts QUIZ_PACK_SOURCES adds a2-mocktest; tests updated (quiz-source / store-source / quiz-new-packs)",
+    "Cloudflare Pages limits checked (D-244): dist 16,154 files (< 20,000), max file 8.63 MB (< 25 MiB), pack.json 608 KB; no R2 needed",
+    "changelog 0.1.51 added (KET reading bank expansion)"
+  ],
+  "notVerified": [
+    "T-104c real two-device sync",
+    "T-106 real-device acceptance",
+    "check-ui full visual gate has no complete passing report",
+    "Worker/R2 not deployed"
+  ]
+}
