@@ -1,0 +1,45 @@
+{
+  "version": "0.1.48",
+  "date": "2026-12-23",
+  "candidate": {
+    "entry": "assets/index-CNwtYhNE.js",
+    "style": "assets/index-C6J4CxzV.css",
+    "precacheEntries": 17,
+    "precacheKiB": 2069.50,
+    "maxPoolGzBytes": 8630224
+  },
+  "gates": {
+    "check": "133 files / 783 tests passed",
+    "checkPwa": "passed",
+    "checkCss": "passed",
+    "checkProd": "12/12",
+    "prodSmoke": "28/28 (0 console error)",
+    "deepClick": "22/23 (results->reward step conditional on hasReward; same as historical deep-click.json; prodSmoke reward page passed)"
+  },
+  "deployment": {
+    "provider": "Cloudflare Pages",
+    "project": "ket2",
+    "branch": "main",
+    "id": "5de3ecaf-db1f-4add-8212-513665ea57dc",
+    "url": "https://5de3ecaf.ket2.pages.dev",
+    "productionUrl": "https://ket2.pages.dev",
+    "uploadedFiles": 4,
+    "alreadyUploaded": 16145,
+    "rollback": {
+      "id": "bfb374c3-d89a-44e7-8fa5-1e580cfb4569",
+      "url": "https://bfb374c3.ket2.pages.dev"
+    }
+  },
+  "artifacts": {
+    "smoke": "tests/results/release-0.1.48-20261223-d252-253/smoke.json",
+    "checkProd": "tests/results/release-0.1.48-20261223-d252-253/check-prod.json",
+    "deepClick": "tests/results/release-0.1.48-20261223-d252-253/deep-click.json"
+  },
+  "notVerified": [
+    "T-104c real two-device sync",
+    "T-106 real-device acceptance",
+    "full check-ui browser visual gate",
+    "IPA glyph real-device review",
+    "Worker/R2 deployment (not enabled)"
+  ]
+}

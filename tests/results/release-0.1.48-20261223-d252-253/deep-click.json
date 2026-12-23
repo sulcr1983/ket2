@@ -1,0 +1,127 @@
+{
+  "startedAt": "2026-12-23T03:46:28.708Z",
+  "baseUrl": "https://ket2.pages.dev",
+  "steps": [
+    {
+      "name": "首启完成·首页",
+      "ok": true,
+      "detail": "跳到主要内容 小S英语 我家的私人英语教练 背单词 强化词 · KET Part1 必背核心词 · 多 Part 82 词 · 2 个 Part 今日新词 0/15 复习已清空 开始学习 更多模块 真题 去练习 读课文 去阅读 口语 去练习"
+    },
+    {
+      "name": "背单词·进入识别关",
+      "ok": true,
+      "detail": "https://ket2.pages.dev/#/learn/ket-core-parts/quiz?kind=new&part=p1"
+    },
+    {
+      "name": "识别关→词卡关",
+      "ok": true,
+      "detail": "https://ket2.pages.dev/#/learn/ket-core-parts/card?kind=new&part=p1"
+    },
+    {
+      "name": "词卡·查看详情→独立详情页",
+      "ok": true,
+      "detail": "https://ket2.pages.dev/#/words/detail?eid=e_xugfwtn3"
+    },
+    {
+      "name": "详情页·渲染完整字段",
+      "ok": true,
+      "detail": "跳到主要内容 单词详情 强化词 · KET Part1 必背核心词 · 多 Part website 'websait 收藏 n. 网站 在手机或电脑上能点开的网页。 考纲 中考 高考 雅思 A1 词频 COCA 4950 · BNC 0 例句与搭配 I found the details on their websi"
+    },
+    {
+      "name": "详情页·收藏按钮",
+      "ok": true,
+      "detail": "点收藏"
+    },
+    {
+      "name": "详情页·加入复习按钮",
+      "ok": true,
+      "detail": "https://ket2.pages.dev/#/learn/ket-core-parts/quiz?kind=drill&eids=e_xugfwtn3"
+    },
+    {
+      "name": "详情页·返回",
+      "ok": true,
+      "detail": "https://ket2.pages.dev/#/learn/ket-core-parts/quiz?kind=drill&eids=e_xugfwtn3"
+    },
+    {
+      "name": "背单词·四关到结果页",
+      "ok": true,
+      "detail": "https://ket2.pages.dev/#/result"
+    },
+    {
+      "name": "结果页内容",
+      "ok": true,
+      "detail": "跳到主要内容 本轮完成 这次复习了 1 个词 想再稳一点，可以专项复习下面选中的词。 1 完成 0% 正确率 1 跳过 10 秒 用时 重新练习本次全部单词 返回内容包"
+    },
+    {
+      "name": "结果页→奖励",
+      "ok": false,
+      "detail": "https://ket2.pages.dev/#/result"
+    },
+    {
+      "name": "背单词首页·词汇表入口",
+      "ok": true,
+      "detail": "跳到主要内容 背单词 强化词 · KET Part1 必背核心词 · 多 Part · 82 词 · 2 个 Part 今日新词 继续学习 多 Part 今日还剩 14 个新词 · Part 1 已学 0/41（0%） 额度是每天最多学几个"
+    },
+    {
+      "name": "进入词汇表",
+      "ok": true,
+      "detail": "https://ket2.pages.dev/#/words/list"
+    },
+    {
+      "name": "词汇表·点词→独立详情页",
+      "ok": true,
+      "detail": "https://ket2.pages.dev/#/words/detail?eid=e_m37btsob"
+    },
+    {
+      "name": "词汇表·筛选切换",
+      "ok": true,
+      "detail": "已点筛选"
+    },
+    {
+      "name": "词库商店渲染",
+      "ok": true,
+      "detail": "跳到主要内容 词库商店 官方与拓展学习包 · 离线可用 背单词 真题 读课文 口语 全部 已安装 未安装 默认排序 名称 最近更新 剑桥考级 YLE · KET · PET 已安装 1/10 强化词 · KET Part1 必背核心词 · "
+    },
+    {
+      "name": "词库详情可进",
+      "ok": true,
+      "detail": "https://ket2.pages.dev/#/pack/ket-core-parts"
+    },
+    {
+      "name": "真题模块首页",
+      "ok": true,
+      "detail": "跳到主要内容 真题 KET 阅读 还没有题库 还没有题库 装一个 KET 真题包，题目下载后离线也能练。 去词库商店选题库 首页 背单词 真题 读课文 口语 统计"
+    },
+    {
+      "name": "读课文模块首页",
+      "ok": true,
+      "detail": "跳到主要内容 读课文 KET 阅读课文 今天读了 0 篇 装一个课文包，离线也能读 还没有课文 装一个课文包，下载后离线也能读。 去词库商店选课文包 首页 背单词 真题 读课文 口语 统计"
+    },
+    {
+      "name": "口语模块首页",
+      "ok": true,
+      "detail": "跳到主要内容 口语 KET 口语 Part 1 · Part 2 选一个场景开始说 装一个口语包，离线也能练文本流程 还没有场景 装一个口语包，下载后离线也能练文本流程。 去词库商店选口语包 首页 背单词 真题 读课文 口语 统计"
+    },
+    {
+      "name": "查词·命中详情",
+      "ok": true,
+      "detail": "跳到主要内容 查单词 全词池 24,079 词 查词 absence 'æbsəns 收藏 n. 没有 没有 中文多义项 n. 缺乏、缺席、不注意、不在、不存在 考纲 高考 CET4 CET6 考研 托福 B2 词形 复数 absences 词频 柯林斯 C3 · COCA 2524 · BNC 1585 例句与搭配 "
+    },
+    {
+      "name": "查词·收藏按钮",
+      "ok": true,
+      "detail": "点收藏"
+    },
+    {
+      "name": "查词·无结果提示",
+      "ok": true,
+      "detail": "zzqqxx"
+    }
+  ],
+  "errors": [],
+  "badResponses": [],
+  "ok": false,
+  "failed": [
+    "结果页→奖励"
+  ]
+}
