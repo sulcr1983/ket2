@@ -2,7 +2,7 @@
 
 > **地位**：MVP-1 的唯一执行任务板；不是产品/契约真源。任务范围、验收以 BLUEPRINT、PRODUCT、DECISIONS、docs/spec 为准。已完成任务（T-001～T-181）与证据原文按 `docs/spec/00` §4（D-225）归档在 `docs/archive/TASKS-已完成-2026-12-17.md`。
 >
-> **当前**：2026-12-23；**0.1.56 已部署生产**（deployment `b62974ea-ed90-42f1-a754-3af035f511ab`，入口 `assets/index-CdBkYohq.js` / 样式 `assets/index-BMQypkdH.css`，precache 17 项 2084.31 KiB，`npm run check` **137 文件 / 807 项全过**、`npm run check:release` 通过、`npm run check:pwa` 通过、`npm run check:prod` **14/14**、生产浏览器冒烟 **28/28**（0 console error，版本显示 `v0.1.56`）；快照 `tests/results/release-0.1.56-20261223-2350/`；回滚目标上一生产 deployment `2be7c4e6`（0.1.54）；无 `DOING`/`TODO`，阻塞 2 项（见 §2）。**本行是发布状态唯一真源**（D-225），其他文档只引用不抄写。
+> **当前**：2026-12-24；**0.1.57 已部署生产**（deployment `1fb3b4d3-0370-48d9-bdb7-192d1c273bd0`，入口 `assets/index-DPZkqmqC.js` / 样式 `assets/index-DS3dD1-_.css`，precache 17 项 2090.62 KiB，`npm run check` **137 文件 / 807 项全过**、`npm run check:release` 通过、`npm run check:pwa` 通过、`npm run check:prod` **14/14**、生产浏览器冒烟 **28/28**（0 console error，版本显示 `v0.1.57`）；快照 `tests/results/release-0.1.57-20261224/`；回滚目标上一生产 deployment `b62974ea`（0.1.56）；无 `DOING`/`TODO`，阻塞 2 项（见 §2）。**本行是发布状态唯一真源**（D-225），其他文档只引用不抄写。
 
 ---
 
@@ -21,22 +21,42 @@
 
 | 状态 | 数量 | 说明 |
 |---|---:|---|
-| 已完成 | 166 | T-001～T-181 归档 141 项（`docs/archive/TASKS-已完成-2026-12-17.md`）+ TASKS.md 当前 25 项（含 2026-12-23 T-201 / T-202 / T-204 / T-205 / T-206 / T-207） |
+| 已完成 | 168 | T-001～T-181 归档 141 项（`docs/archive/TASKS-已完成-2026-12-17.md`）+ TASKS.md 当前 27 项（含 2026-12-23～24 T-201 / T-202 / T-204 / T-205 / T-206 / T-207 / T-208 / T-209） |
 | 待办 | 0 | — |
 | 阻塞 | 2 | T-104（仅缺 T-104c 真实双设备验证）、T-106（真机验收待用户执行） |
 | 末位验收 | 0 | — |
 | 后置 | 0 | — |
 | 下一阶段 | 0 | — |
 
-**下一项**：**T-104c 真实双设备验证（需两台真实设备）**；**T-106 真机验收**（`docs/spec/10` §10，需用户执行）；当前无 `DOING`/`TODO`。最近完成并已部署 T-201 / T-202（词库商店首屏筛选压缩 + Part 列表进度去重，版本 0.1.53，deployment `ed8d5a94`，证据 `tests/results/release-0.1.53-20261223-2021/`）；上一发布为 T-200（D-256：三模块任务页统一设计，版本 0.1.52，deployment `95695e0a`）。2026-12-23 完成 T-205（更新记录服务器化 + 独立页面 + 检查更新提速，D-258）与 T-206（部署强制写更新记录门禁，D-259），已部署 **0.1.54**（deployment `2be7c4e6`，`check:prod` 14/14、生产冒烟 28/28）。最近完成并已部署 **T-207**（D-260：平板横屏背词四关恢复「本轮信息栏」learn-rail、单词详情定点读取提速、详情底部「接下一个」按钮、check-prod 音频检查走 R2；版本 0.1.56，deployment `b62974ea`，证据 `tests/results/release-0.1.56-20261223-2350/`）。
+**下一项**：**T-104c 真实双设备验证（需两台真实设备）**；**T-106 真机验收**（`docs/spec/10` §10，需用户执行）；当前无 `DOING`/`TODO`。最近完成并已部署 T-201 / T-202（词库商店首屏筛选压缩 + Part 列表进度去重，版本 0.1.53，deployment `ed8d5a94`，证据 `tests/results/release-0.1.53-20261223-2021/`）；上一发布为 T-200（D-256：三模块任务页统一设计，版本 0.1.52，deployment `95695e0a`）。2026-12-23 完成 T-205（更新记录服务器化 + 独立页面 + 检查更新提速，D-258）与 T-206（部署强制写更新记录门禁，D-259），已部署 **0.1.54**（deployment `2be7c4e6`，`check:prod` 14/14、生产冒烟 28/28）。最近完成并已部署 **T-207**（D-260：平板横屏背词四关恢复「本轮信息栏」learn-rail、单词详情定点读取提速、详情底部「接下一个」按钮、check-prod 音频检查走 R2；版本 0.1.56，deployment `b62974ea`，证据 `tests/results/release-0.1.56-20261223-2350/`）。2026-12-24 完成并部署 **T-208 / T-209**（D-261 / D-262：平板横屏四关复刻参考布局 + 词卡「详情」按钮 + 本次关卡落库；平板竖屏贴顶与词卡紧凑；版本 0.1.57，deployment `1fb3b4d3`，证据 `tests/results/release-0.1.57-20261224/`）。
 
 **时间盒**：D-064 目标 2026-12-20 全量 MVP-1（目标非承诺；未达只调日期不砍功能，改期需用户确认）。
 
-**状态口径**（D-092）：完成数与测试数以实测为准；`npm run check` 当前 **137 文件 / 807 项全过**（7 步：`check:static` + `typecheck` + `test` 三路并行；2026-12-23 实测，含 T-205/T-206/T-207）。
+**状态口径**（D-092）：完成数与测试数以实测为准；`npm run check` 当前 **137 文件 / 807 项全过**（7 步：`check:static` + `typecheck` + `test` 三路并行；2026-12-24 实测，含 T-207/T-208/T-209）。
 
 ---
 
-## 2. 待办与阻塞（阻塞 2 项；含本轮新增已完成 T-182 / T-183 / T-184 / T-185 / T-186 / T-187 / T-188 / T-189 / T-201 / T-202 / T-204 / T-205 / T-206）
+## 2. 待办与阻塞（阻塞 2 项；含本轮新增已完成 T-182 / T-183 / T-184 / T-185 / T-186 / T-187 / T-188 / T-189 / T-201 / T-202 / T-204 / T-205 / T-206 / T-207 / T-208 / T-209）
+
+### 2026-12-24 平板横竖屏学习页布局与词卡详情/关卡落库（T-208 / T-209，D-261 / D-262，DONE）
+
+- [x] **T-208 平板横屏学习页复刻参考布局 + 词卡「详情」按钮 + 本次关卡落库（D-261）** — DONE 2026-12-24（已部署 0.1.57）
+  - 依据：D-261；用户 2026-12-24 反馈：1024 横屏学习页布局不对（参考图二识别关：左栏「本轮学习」统计 + 右大卡题型 chip、居中大喇叭、2×2 选项；参考图一 词卡关左右两栏）；词卡「查看详情」只剩 ⓘ 图标太隐蔽被以为丢了；背单词首页「本次关卡」调整了没反应。
+  - 交付物：
+    - [x] `src/ui/patterns.css`：1024 landscape 块内识别关 `.learn-body:has(> .card--stem--quiz)` 玻璃大卡 + `.card--stem--quiz` 去壳 flex 列（chips 顶 / 题干大喇叭居中 / 2×2 选项底）、喇叭 132px + mint 环、`.opt` 84px / `--fs-h2` / 字母徽标 44px 圆形、当前题型 chip 实心主色；词卡关 `.learn-wrap:has(.card--word)` 单列隐藏 rail、`.learn-body > .card--word` 两栏（左 `.wordcard__main` 玻璃卡、右 `.wordcard__side` 纯文本分节）；`.learn-rail` 玻璃圆角卡、三项统计改淡彩玻璃块（`--glass-fill-mint/sky/amber` + `--shadow-tint-*`）、`.stat--quota` 隐藏。
+    - [x] `src/ui/components.css` + `src/ui/App.vue`：`.rail` 按 spec14 §2.5/§3.11 恢复贴边玻璃（`border-right` 玻璃边 + 内高光 + 实时模糊），图标改 `var(--icon-md)`、宽度 `calc(var(--rail-w) - var(--space-3) * 2)`，补 `@media (hover:hover)` 悬停与 `:focus-visible` 焦点环；`App.vue` rail 改 `<template v-for>` + `.rail__gap` 分隔令「我的」沉底。
+    - [x] `src/ui/pages/CardPage.vue`：词卡 head 重排入左卡（chip「第 N 个单词」居中、图标靠右）；「查看详情」由纯 ⓘ `iconbtn` 改 `btn btn--secondary btn--sm` 带文字「详情」（保留 `aria-label="查看详情"` 与 `openFullDetail`，`card-detail-shortcut.test.ts` 2/2 通过）。
+    - [x] `src/ui/pages/WordsPage.vue`：`toggleGate` 落库 `updatePackGateModules(db, packId, { ...byPack[packId], [gate]: 'on'|'off' })`（仅当前词库覆盖、不改全局），失败回滚 + `gateNote` 提示；`startReview()` / `continueLast()` 补 `...skipQuery()`。
+    - [x] `src/ui/components/LearnShell.vue`：rail 标题「本轮学习」；`stat--quota` 加类；左栏统计 `.stat` 结构。
+  - 验收：四关横屏按参考图结构重排且不丢原功能入口；词卡「详情」显眼可点并能跳词汇详情；本次关卡开关保存后刷新仍生效；`npm run check` / `check-ui` / `check-layout3` 全过。
+  - 证据（2026-12-24 实测）：`npx vitest run src/ui/pages/card-detail-shortcut.test.ts` 2/2 通过；`npm run check` **137 文件 / 807 项全过**（EXIT=0）；`node scripts/check-ui.mjs --base http://[::1]:5210 --page card,quiz,read,spell` 通过（5 项已登记豁免）；`PAGE_BASE=http://[::1]:5210 node scripts/check-layout3.mjs --page learn,exam-practice,exam-mock,reading-passage,speaking-session` 通过；Playwright 实测 `button[aria-label="查看详情"]` 1024×768 宽 86px / 412×915 宽 83px、高 44px、`found:true` 在视口内；1024 横屏截图 `delivery/ux-tablet-2026-12-23/{quiz,card,read,spell}.png`。
+
+- [x] **T-209 平板竖屏学习页贴顶排布与词卡紧凑（D-262）** — DONE 2026-12-24（已部署 0.1.57）
+  - 依据：D-262；用户 2026-12-24 要求「平板竖屏也顺便看看有没有可优化，不要只有平板横屏是这样、其他完全不同」。有头实测 768×1024：识别关卡片 top=366（上方空白 261px）、朗读关 328、拼写关 245（`.learn-body` `justify-content: safe center` 垂直居中）；词卡关整卡 1028px 超出容器 818px。
+  - 交付物：
+    - [x] `src/ui/patterns.css`：新增 `@container app (min-width: 768px) and (orientation: portrait)` 块——`.learn-body { justify-content: flex-start }`；`.learn-main .card--word .wordcard__figure` 128px、`.scene` 104px、`.wordcard__main` gap `--space-3`（`.learn-main` 前缀提权覆盖后段 ≥768 平板放大档）。
+  - 验收：768 竖屏四关贴顶无大片上下空白；词卡更紧凑；375/412 手机与 1024 横屏不受影响（不碰 412 视觉基线与三端结构）。
+  - 证据（2026-12-24 实测）：有头 Chromium 768×1024 复拍：quiz card top 366→105、read 328→105、spell 245→105；wordcard 1028→984px（仍可从 `.learn-main` 滚动区完整查看）；`npm run check` 全过、`check-ui` 通过、`check-layout3` 通过。
 
 ### 2026-12-23 更新记录服务器化与检查更新提速（T-205，D-258，DONE）
 

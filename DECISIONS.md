@@ -4,7 +4,7 @@
 >
 > **冲突**：按 `ENGINEERING.md` §2 冲突优先级（D-080 单一真源）；归档只读，仅用于追溯。
 >
-> **日期**：2026-12-23　**总数**：D-001～D-260（活跃正文 D-190～D-260；D-001～D-189 索引见 §1）。
+> **日期**：2026-12-24　**总数**：D-001～D-262（活跃正文 D-190～D-262；D-001～D-189 索引见 §1）。
 
 ---
 
@@ -1310,6 +1310,33 @@
 - **关联**：D-167、D-242、D-252、D-256、D-257、D-259；T-200、T-207。
 - **验证**（2026-12-23 实测）：`NODE_OPTIONS= npm run deploy` 过 check-release（本地 0.1.56 > 线上 0.1.54）+ `npm run check` **137 文件 / 807 项全过** + build（入口 `index-CdBkYohq.js` / 样式 `index-BMQypkdH.css`，precache 17 项 2084.31 KiB）+ wrangler 部署（deployment `b62974ea-ed90-42f1-a754-3af035f511ab`，经 Clash 代理）；`check:prod` **14/14**、生产浏览器冒烟 **28/28**（0 console error）；`check-layout3 --page learn,exam-practice,speaking-session` 三页通过（learn 1024 `learnRail:1`）；1024 横屏实拍确认四关左侧本轮信息栏饱满、内容不再被压窄。
 - **补记（0.1.55）**：工作区在 0.1.54 之后由其他会话升到 0.1.55 并提交（`312d8c1`）；本 0.1.56 部署按 D-259 直接以 0.1.56 为版本（线上仍 0.1.54，check-release 通过）。
+
+#### D-261　平板横屏学习页复刻参考布局 + 词卡「详情」按钮 + 本次关卡落库（2026-12-24，用户反馈）
+
+- **状态**：已实施并部署生产（2026-12-24，版本 0.1.57，deployment `1fb3b4d3-0370-48d9-bdb7-192d1c273bd0`）。
+- **背景**：用户反馈 1024 横屏学习页布局不对（给出两张参考图：识别关 = 左栏「本轮学习」统计 + 右大卡含题型 chip、居中大喇叭、2×2 选项；词卡关 = 左词卡 + 右文本列）；词卡「查看详情」只有 ⓘ 图标太隐蔽易被以为没了；背单词首页「本次关卡」调整后没反应、没保存。
+- **决策**：
+  1. **识别关横屏**（仅 `@container app (min-width:1024px) and (orientation:landscape)`）：`.learn-body:has(> .card--stem--quiz)` 作玻璃卡外壳，`.learn-body > .card--stem--quiz` 去壳改 `flex` 列（chips 贴顶、题干与喇叭 `margin-block:auto` 居中、`.opts` 2×2 落底）；喇叭 132px + mint 环；`.opt` min-height 84 / `--fs-h2` / 字母徽标 44px 圆；当前题型 chip 实心主色。
+  2. **词卡关横屏**：`.learn-main > .learn-wrap:has(.card--word)` 单列 + 隐藏 `.learn-rail`；`.learn-body > .card--word` 两栏 grid（左 `.wordcard__main` 玻璃卡、head chip 居中图标靠右；右 `.wordcard__side` 纯文本分节、细分隔线、去彩色底块）。
+  3. **横屏 rail**：`.learn-rail` 改白玻璃圆角卡；三项统计（词/已完成/已跳过）改淡彩玻璃块（`--glass-fill-mint/sky/amber` + `--shadow-tint-*`），`.stat--quota`（今日新词）不在 rail 展示（横屏块内用更高优先 `display:none` 覆盖）。
+  4. **rail 回退规范**：按 spec14 §2.5/§3.11 恢复贴边玻璃（`border-right` + 内高光 + 实时模糊）；图标改 `var(--icon-md)`；宽度 `calc(var(--rail-w) - var(--space-3) * 2)`；补 `@media (hover:hover)` 悬停与 `:focus-visible` 焦点环；`App.vue` 用 `rail__gap` 让「我的」沉底（`<template v-for>` + 分隔节点）。
+  5. **词卡「详情」入口**：`CardPage.vue` 由纯 ⓘ `iconbtn` 改 `btn btn--secondary btn--sm` 带文字「详情」（保留 `aria-label="查看详情"` 与 `@click="openFullDetail"`，单测断言不变）。
+  6. **本次关卡落库**：`WordsPage.toggleGate` 改为写 `updatePackGateModules(db, packId, { ...(settings.byPack[packId] ?? {}), [gate]: next ? 'on' : 'off' })`（仅当前词库覆盖、不改全局），失败回滚并提示；`startReview()` / `continueLast()` 补 `...skipQuery()`。
+- **影响**：`src/ui/patterns.css`、`src/ui/components.css`、`src/ui/App.vue`、`src/ui/components/LearnShell.vue`、`src/ui/pages/CardPage.vue`、`src/ui/pages/WordsPage.vue`、`package.json`、`src/shell/changelog.ts`、`public/content/changelog.json`、`DECISIONS.md`、`TASKS.md`。
+- **关联**：D-096、D-151、D-227、D-253、D-260；T-208。
+- **验证**（2026-12-24 实测）：`npm run check` 137 文件 / 807 项全过；`check-ui --page card,quiz,read,spell` 通过（5 项已登记豁免）；`check-layout3 --page learn,exam-practice,exam-mock,reading-passage,speaking-session` 通过（三端结构均不同）；有头 Chromium 1024×768 与 768×1024 截图复核（详情按钮 1024 宽 86px / 412 宽 83px、高 44px 可见可点）。
+
+#### D-262　平板竖屏学习页贴顶排布与词卡紧凑（2026-12-24，用户要求）
+
+- **状态**：已实施并部署生产（2026-12-24，版本 0.1.57，deployment `1fb3b4d3-0370-48d9-bdb7-192d1c273bd0`）。
+- **背景**：用户要求平板竖屏也要检查与优化，不要只有横屏按参考图设计、其他尺寸完全不同。768×1024 有头实测：识别关卡片 `top=366`（上方空白 261px）、朗读关 `top=328`、拼写关 `top=245`（`.learn-body { justify-content: safe center }` 令内容垂直居中）；词卡关整卡高 1028px、超出容器 818px。其余页面（三模块首页/会话、背词首页、统计、我的、词汇表）无横向溢出。
+- **决策**：
+  1. 新增 `@container app (min-width:768px) and (orientation:portrait)` 块：`.learn-body { justify-content: flex-start }`，学习内容贴顶起排。
+  2. 同断点竖屏词卡收紧：`.learn-main .card--word .wordcard__figure` 128px（内图 `.scene` 104px）、`.wordcard__main` gap `--space-3`；选择器加 `.learn-main` 前缀提高特异度，以覆盖文件后段 `≥768` 的平板放大档（160/136）。
+  3. 375/412 手机与 1024 横屏不受影响（不碰 412 视觉基线与三端结构门禁）。
+- **影响**：`src/ui/patterns.css`。
+- **关联**：D-167、D-235、D-252、D-261。
+- **验证**（2026-12-24 实测）：复拍 768 竖屏四关：卡片 top 由 366/328/245 变为 105/105/105；词卡整卡 1028→984px（仍可从 `.learn-main` 滚动区完整查看）；`npm run check` 全过、`check-ui` / `check-layout3` 通过。
 
 ## 3. 变更协议
 
