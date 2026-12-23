@@ -68,6 +68,10 @@ const SORTS = [
   ['recent', '最近更新'],
 ] as const
 
+/** T-201：排序收进单一「排序」按钮 + 下拉菜单，默认收起——原首屏 4 层筛选把包卡挤出首屏。 */
+const sortOpen = ref(false)
+const sortLabel = computed(() => SORTS.find(([key]) => key === sort.value)?.[1] ?? '默认排序')
+
 /** D-226：四个模块分区，每个有独立名称与功能说明；模块包来自 listStorePacks 的 module 字段。 */
 interface SectionDef {
   id: StoreSection
@@ -433,6 +437,12 @@ function openPack(p: StorePack): void {
   router.push({ name: 'pack', params: { packId: p.packId } })
 }
 
+/** T-201：选中排序方式后收起下拉菜单。 */
+function pickSort(value: 'default' | 'name' | 'recent'): void {
+  sort.value = value
+  sortOpen.value = false
+}
+
 function openParts(p: StorePack): void {
   router.push({ name: 'parts', params: { packId: p.packId } })
 }
@@ -475,16 +485,44 @@ onMounted(load)
           </button>
         </div>
 
-        <label class="search">
-          <UIcon name="i-ph-magnifying-glass" />
-          <input
-            v-model="keyword"
-            class="input"
-            type="search"
-            placeholder="搜索词库 / 分类 / 简介"
-            aria-label="搜索词库名称、分类或简介"
-          />
-        </label>
+        <div class="pack-toolbar">
+          <label class="search">
+            <UIcon name="i-ph-magnifying-glass" />
+            <input
+              v-model="keyword"
+              class="input"
+              type="search"
+              placeholder="搜索词库 / 分类 / 简介"
+              aria-label="搜索词库名称、分类或简介"
+            />
+          </label>
+          <div class="pack-sort">
+            <button
+              type="button"
+              class="chip chip--outline"
+              :class="{ 'is-on': sortOpen }"
+              aria-haspopup="true"
+              :aria-expanded="sortOpen"
+              aria-label="排序方式"
+              @click="sortOpen = !sortOpen"
+            >
+              {{ sortLabel }}
+            </button>
+            <div v-if="sortOpen" class="pack-sort__menu" role="group" aria-label="排序方式">
+              <button
+                v-for="s in SORTS"
+                :key="s[0]"
+                type="button"
+                class="chip chip--outline"
+                :class="{ 'is-on': sort === s[0] }"
+                :aria-pressed="sort === s[0]"
+                @click="pickSort(s[0])"
+              >
+                {{ s[1] }}
+              </button>
+            </div>
+          </div>
+        </div>
 
         <div class="segmented segmented--full" role="tablist" aria-label="筛选">
           <button
@@ -497,20 +535,6 @@ onMounted(load)
             @click="tab = t[0]"
           >
             {{ t[1] }}
-          </button>
-        </div>
-
-        <div class="row row--wrap" role="group" aria-label="排序">
-          <button
-            v-for="s in SORTS"
-            :key="s[0]"
-            type="button"
-            class="chip chip--outline"
-            :class="{ 'is-on': sort === s[0] }"
-            :aria-pressed="sort === s[0]"
-            @click="sort = s[0]"
-          >
-            {{ s[1] }}
           </button>
         </div>
 

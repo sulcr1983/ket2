@@ -15,7 +15,6 @@ import { useRoute, useRouter } from 'vue-router'
 import { useApp } from '@/ui/composables/useApp'
 import { partTheme } from '@/ui/composables/partTheme'
 import { getPackDetail, type PackDetailView } from '@/services/content/catalog'
-import { getEntry } from '@/services/content/read'
 import { remainingNewQuota } from '@/services/learning/queue'
 import { getLearningSettings } from '@/services/settings'
 import { partGapReason, partWords, type PartProgress } from '@/core/part'
@@ -31,8 +30,6 @@ const error = ref('')
 const detail = ref<PackDetailView>()
 const remaining = ref<number | null>(null)
 const wordPerDay = ref<number | null>(null)
-/** 当前 Part 的前几个词（真实词条），帮用户判断这一段学什么。 */
-const preview = ref<Array<{ eid: string; w: string; zh: string }>>([])
 
 const packName = computed(() => detail.value?.pack.name ?? '')
 
@@ -50,7 +47,6 @@ const focusPart = computed(() => {
   const parts = detail.value?.parts ?? []
   return parts.find((p) => p.partId === currentPartId.value) ?? parts[0]
 })
-const focusPct = computed(() => (focusPart.value ? Math.round(focusPart.value.ratio * 100) : 0))
 const focusGapText = computed(() => {
   const part = focusPart.value
   if (!part) return ''
@@ -60,7 +56,6 @@ const focusGapText = computed(() => {
   return `还剩 ${part.unseen} 个新词没学。`
 })
 
-const overallPct = computed(() => Math.round((detail.value?.overall.ratio ?? 0) * 100))
 const quotaText = computed(() => {
   if (remaining.value === null) return '今日额度稍后可见'
   if (remaining.value <= 0) return '今日新词额度已用完'
@@ -72,21 +67,9 @@ function partStatus(part: PartProgress): string {
   return part.seen > 0 ? '进行中' : '未开始'
 }
 
-async function loadPreview(): Promise<void> {
-  const db = app.db.value
-  const pack = detail.value?.pack
-  const part = focusPart.value
-  if (!db || !pack || !part) {
-    preview.value = []
-    return
-  }
-  const words = partWords(pack, part.partId).slice(0, 8)
-  const entries = await Promise.all(words.map((word) => getEntry(db, word.eid)))
-  preview.value = entries
-    .map((entry, index) =>
-      entry ? { eid: words[index]!.eid, w: entry.w ?? '', zh: entry.zh ?? '' } : null,
-    )
-    .filter((item): item is { eid: string; w: string; zh: string } => Boolean(item && item.w))
+/** 查看词表：跳到词汇表页（按当前词库筛选），替代在侧栏平铺词 chip。 */
+function viewWords(): void {
+  router.push({ name: 'vocab' })
 }
 
 async function load() {
@@ -104,7 +87,6 @@ async function load() {
     const settings = await getLearningSettings(db)
     wordPerDay.value = settings.wordPerDay
     remaining.value = await remainingNewQuota(db, packId.value, settings.wordPerDay)
-    await loadPreview()
   } catch (e) {
     error.value = userText(e)
   } finally {
@@ -164,7 +146,7 @@ watch(packId, () => void load(), { immediate: true })
         </button>
         <div class="topbar__title">
           Part 列表
-          <span class="topbar__sub">{{ packName }}</span>
+          <span class="topbar__sub">{{ packName }}<template v-if="detail"> · 已学 {{ detail.overall.seen }}/{{ detail.overall.total }} 词</template></span>
         </div>
       </div>
     </div>
@@ -192,17 +174,6 @@ watch(packId, () => void load(), { immediate: true })
                 进度 = 这个 Part 里已经首答过的新词数 ÷ 全部词数；答对答错都算，复习不重复计。
               </span>
             </span>
-          </section>
-
-          <section class="card">
-            <div class="row row--between">
-              <span class="card__title">整体进度</span>
-              <span class="part__pct">{{ overallPct }}%</span>
-            </div>
-            <div class="progress">
-              <div class="progress__fill" :style="{ '--p': overallPct + '%' }" />
-            </div>
-            <p class="meta">已学 {{ detail.overall.seen }}/{{ detail.overall.total }} 词</p>
           </section>
 
           <div class="parts-grid parts-grid--restart">
@@ -252,18 +223,11 @@ watch(packId, () => void load(), { immediate: true })
           <section v-if="focusPart" class="card card--tint">
             <p class="section-title">接下来学</p>
             <p class="card__title">{{ focusPart.name }}</p>
-            <p class="meta">
-              {{ partTheme(focusPart.theme) }} · 已学 {{ focusPart.seen }}/{{ focusPart.total }}
-            </p>
-            <div class="progress">
-              <div class="progress__fill" :style="{ '--p': focusPct + '%' }" />
-            </div>
+            <p class="meta">{{ partTheme(focusPart.theme) }}</p>
             <p class="meta">{{ focusGapText }}</p>
-            <div v-if="preview.length" class="row row--wrap">
-              <span v-for="word in preview" :key="word.eid" class="chip chip--outline">
-                {{ word.w }}
-              </span>
-            </div>
+            <button class="btn btn--secondary btn--block btn--sm" type="button" @click="viewWords">
+              查看词表
+            </button>
             <button
               class="btn btn--primary btn--block"
               type="button"

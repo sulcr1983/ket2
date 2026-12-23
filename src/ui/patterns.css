@@ -818,6 +818,41 @@
   text-align: left;
 }
 
+/* T-201：词库商店首屏筛选压缩——搜索与排序合并为一行（grid 1fr + auto），
+   排序默认收起为「排序」按钮 + 下拉菜单（v-if 才显示，不占首屏高度）。
+   原首屏四层筛选（分区切换 → 搜索 → 状态分段 → 排序 chips）把包卡挤出首屏。 */
+.pack-toolbar {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.pack-toolbar > * {
+  min-width: 0;
+}
+
+.pack-sort {
+  position: relative;
+}
+
+.pack-sort__menu {
+  position: absolute;
+  right: 0;
+  top: calc(100% + var(--space-1));
+  z-index: var(--z-sticky);
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: var(--space-1);
+  width: max-content;
+  padding: var(--space-2);
+  background: var(--color-surface);
+  border: var(--border-w) solid var(--color-line);
+  border-radius: var(--radius-ctl);
+  box-shadow: var(--shadow-float);
+}
+
 .row--wrap {
   flex-wrap: wrap;
 }
