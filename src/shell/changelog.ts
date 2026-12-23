@@ -13,6 +13,16 @@ export interface ChangelogEntry {
  */
 export const APP_CHANGELOG: ChangelogEntry[] = [
   {
+    version: '0.1.51',
+    date: '2026-12-23',
+    title: 'KET 阅读题库扩充：新增 1048 道阅读题',
+    items: [
+      '新增「A2 Key 阅读题库 · a2-mocktest」内容包：Part 1–5 共 1048 道阅读题（告示三选一、三人匹配、长文阅读、选词填空、开放完形），每题带解析',
+      '题目来自开源题库 ehames/a2-mocktest（MIT 许可），在真题模块的题库列表里可直接安装练习',
+      '纯文本内容包只增加约 600KB，不增加图片或音频，装好后离线也能练',
+    ],
+  },
+  {
     version: '0.1.50',
     date: '2026-12-23',
     title: '拼写提示改为按住看拼写',
