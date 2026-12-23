@@ -6,7 +6,7 @@
  *   词头卡（墨玉渐变反白）→ 中文多义项 → 标签卡（考纲/CEFR/词形/词频合并）→ 例句 → 词汇关系 → 学习状态（仅已学）→ 英文释义折叠。
  * 纯展示：详情数据与交互回调由父级传入/emit，不直接读写 IDB/路由。
  */
-import { computed } from 'vue'
+import { computed, ref } from 'vue'
 import type { VocabularyItem } from '@/services/learning/library'
 
 interface Example {
@@ -19,18 +19,51 @@ const props = withDefaults(
   defineProps<{
     item: VocabularyItem
     image?: string
+    wordAudio?: string
+    exampleAudio?: string
     examples?: Example[]
     sourceName?: string
     bucketLabel?: string
     isLearned?: boolean
   }>(),
-  { image: '', examples: () => [], sourceName: '', bucketLabel: '', isLearned: false },
+  { image: '', wordAudio: '', exampleAudio: '', examples: () => [], sourceName: '', bucketLabel: '', isLearned: false },
 )
 
 const emit = defineEmits<{
   (e: 'favorite', item: VocabularyItem): void
   (e: 'drill', item: VocabularyItem): void
 }>()
+
+const examplePlaying = ref(false)
+const audioMsg = ref('')
+
+async function playWord(): Promise<void> {
+  if (!props.wordAudio) return
+  try {
+    audioMsg.value = '正在播放单词…'
+    const a = new Audio(props.wordAudio)
+    a.onended = () => { audioMsg.value = '' }
+    a.onerror = () => { audioMsg.value = '单词音频放不出来' }
+    await a.play()
+  } catch {
+    audioMsg.value = '单词音频放不出来'
+  }
+}
+
+async function playExample(): Promise<void> {
+  if (!props.exampleAudio) return
+  examplePlaying.value = true
+  audioMsg.value = '正在播放例句…'
+  try {
+    const a = new Audio(props.exampleAudio)
+    a.onended = () => { examplePlaying.value = false; audioMsg.value = '' }
+    a.onerror = () => { examplePlaying.value = false; audioMsg.value = '例句音频放不出来' }
+    await a.play()
+  } catch {
+    examplePlaying.value = false
+    audioMsg.value = '例句音频放不出来'
+  }
+}
 
 const zhKey = (s: unknown): string =>
   String(s ?? '')
@@ -85,13 +118,21 @@ function fmtDate(value: unknown): string {
           <b class="stem__word">{{ item.w }}</b>
           <span v-if="item.ph" class="stem__ph">{{ item.ph }}</span>
         </span>
-        <button class="chip chip--outline" type="button" @click="emit('favorite', item)">
-          {{ item.fav ? '取消收藏' : '收藏' }}
-        </button>
+        <span class="row">
+          <button v-if="wordAudio" class="chip chip--outline" type="button" @click="playWord">听发音</button>
+          <button class="chip chip--outline" type="button" @click="emit('favorite', item)">
+            {{ item.fav ? '取消收藏' : '收藏' }}
+          </button>
+        </span>
+      </div>
+      <div v-if="image" class="wordcard__figure">
+        <img class="scene" :src="image" :alt="item.w" loading="lazy" decoding="async" />
       </div>
       <p class="stem__zh">{{ item.zh }}</p>
       <p v-if="item.kidZh" class="muted">{{ item.kidZh }}</p>
     </section>
+
+    <p v-if="audioMsg" class="meta">{{ audioMsg }}</p>
 
     <section v-if="zhMoreList.length" class="card card--tint">
       <p class="section-title detail__title">
@@ -124,9 +165,20 @@ function fmtDate(value: unknown): string {
     </section>
 
     <section v-if="examples.length || item.collocations?.length" class="card word-detail__quote">
-      <p class="section-title detail__title">
-        <span class="wordcard__icon wordcard__icon--amber"><UIcon name="i-ph-quotes" /></span>例句与搭配
-      </p>
+      <div class="row row--between">
+        <p class="section-title detail__title">
+          <span class="wordcard__icon wordcard__icon--amber"><UIcon name="i-ph-quotes" /></span>例句与搭配
+        </p>
+        <button
+          v-if="exampleAudio && examples.length"
+          class="btn btn--secondary btn--sm"
+          type="button"
+          :disabled="examplePlaying"
+          @click="playExample"
+        >
+          {{ examplePlaying ? '播放中…' : '听例句' }}
+        </button>
+      </div>
       <div v-for="(ex, index) in examples" :key="index" class="wd-ex">
         <p class="ex__en">{{ ex.en }}</p>
         <p v-if="ex.zh" class="muted">{{ ex.zh }}<span v-if="ex.ai" class="meta"> · AI</span></p>

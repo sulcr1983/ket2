@@ -96,6 +96,8 @@ async function main() {
     'content/audio/e2/about_0.mp3',
     // D-162：注册改为 shell/pwa.ts 原生注册（injectRegister: false），不再生成 registerSW.js
     'sw.js',
+    // D-258：更新记录由服务器分发
+    'content/changelog.json',
   ]
   if (!poolVer) bad('目录池版本', 'pack-catalog.json 里读不到 poolVer')
   if (!readPack) bad('目录词包', 'pack-catalog.json 里没有可用的 pack')
@@ -103,6 +105,21 @@ async function main() {
     const r = await head(`${BASE}/${path}`)
     if (r.status === 200) ok(path, r.type || '200')
     else bad(path, `HTTP ${r.status}`)
+  }
+
+  // 2.5) 更新记录服务器分发数据（D-258）：必须 200 且内容版本与 package.json 一致
+  const remoteChangelog = await getText(`${BASE}/content/changelog.json`)
+  if (remoteChangelog.status !== 200) {
+    bad('更新记录', `HTTP ${remoteChangelog.status}`)
+  } else {
+    try {
+      const list = JSON.parse(remoteChangelog.text)
+      const latestVer = Array.isArray(list) && list[0] ? String(list[0].version ?? '') : ''
+      if (latestVer === pkg.version) ok('更新记录', `v${latestVer} · ${list.length} 条`)
+      else bad('更新记录', `线上最新 v${latestVer || '未找到'}，package.json 为 v${pkg.version}`)
+    } catch (error) {
+      bad('更新记录', `解析失败：${error instanceof Error ? error.message : String(error)}`)
+    }
   }
 
   // 3) 缺失资源必须 404

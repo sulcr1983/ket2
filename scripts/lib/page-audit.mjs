@@ -75,6 +75,8 @@ export const PAGES = [
   { id: 'spell', path: '/learn/ket-core-parts/spell?kind=new' },
   { id: 'stats', path: '/stats' },
   { id: 'me', path: '/me' },
+  // D-258：更新记录独立页（服务器分发数据）
+  { id: 'changelog', path: '/me/changelog', ready: '.changelog-latest' },
   { id: 'vocab', path: '/words/list' },
   { id: 'wrongbook', path: '/words/wrong' },
   { id: 'word-settings', path: '/words/settings' },

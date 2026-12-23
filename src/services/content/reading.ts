@@ -49,7 +49,9 @@ export interface ReadingPassageRecord {
 }
 
 /** 逐句音频地址：`audio` 字段是音频根下的相对路径（`passage/<passageId>/<i>.mp3`）。 */
-export function readingAudioUrl(path: string, baseUrl = '/content/audio'): string {
+import { AUDIO_BASE } from '@/platform/audio-base'
+
+export function readingAudioUrl(path: string, baseUrl = AUDIO_BASE): string {
   return `${baseUrl.replace(/\/$/, '')}/${path.replace(/^\//, '')}`
 }
 

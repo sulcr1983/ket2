@@ -17,9 +17,10 @@ const root = resolve(__dirname, '../..')
 const arg = (name, fallback) =>
   process.argv.find((value) => value.startsWith(`--${name}=`))?.split('=')[1] ?? fallback
 const readJson = (path) => JSON.parse(readFileSync(resolve(root, path), 'utf8'))
+const audioBase = (arg('audio-base', process.env.VITE_AUDIO_BASE || '/content/audio')).replace(/\/$/, '')
 
 const pool = readJson(arg('pool', 'content/pool/2026.12.5.1.json'))
-const audioDir = resolve(root, arg('audio', 'content/source/audio'))
+const audioDir = resolve(root, arg('audio', existsSync(resolve(root, 'public/content/audio')) ? 'public/content/audio' : 'content/source/audio'))
 const imagesDir = resolve(root, arg('images', 'public/content/images/w'))
 const outPath = arg('out', 'public/content/media-index.json')
 const reportPath = arg('report', 'content/reports/media-index-2026.12.7.json')
@@ -41,7 +42,7 @@ function exampleFor(slug) {
     ['e', `${slug}.mp3`],
   ]
   for (const [dir, file] of candidates) {
-    if (hasFile(audioDir, dir, file)) return `/content/audio/${dir}/${file}`
+    if (hasFile(audioDir, dir, file)) return `${audioBase}/${dir}/${file}`
   }
   return undefined
 }
@@ -69,7 +70,7 @@ for (const entry of pool.entries) {
   if (!slug) continue
   const image = imageFor(slug)
   const wordAudio = hasFile(audioDir, 'w', `${slug}.mp3`)
-    ? `/content/audio/w/${slug}.mp3`
+    ? `${audioBase}/w/${slug}.mp3`
     : undefined
   const foundExample = exampleFor(slug)
   const exampleAudio = foundExample && exampleAudioTrusted(entry) ? foundExample : undefined

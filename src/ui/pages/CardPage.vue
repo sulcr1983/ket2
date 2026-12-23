@@ -21,6 +21,7 @@ import { useApp } from '@/ui/composables/useApp'
 import { useLearningSession, setLastOutcome } from '@/ui/composables/useLearningSession'
 import { getGateConfig } from '@/services/settings'
 import { useWordAudioPlayer } from '@/ui/composables/useWordAudioPlayer'
+import { prefetchWordAudio } from '@/services/audio/word-audio'
 import { getWordMedia, type WordMedia } from '@/services/content/media'
 import type { ResolvedGateConfig } from '@/core/gates'
 
@@ -32,6 +33,7 @@ const session = useLearningSession()
 const packId = computed(() => String(route.params.packId ?? ''))
 const audioPlayer = useWordAudioPlayer(() => app.db.value)
 let exampleAudio: HTMLAudioElement | null = null
+const examplePlaying = ref(false)
 const audioHint = audioPlayer.hint
 const media = ref<WordMedia | null>(null)
 
@@ -103,11 +105,10 @@ const example = computed(() => {
   return first ? { en: first.example, zh: first.exampleZh } : { en: '', zh: '' }
 })
 
-/** 例句音来自 V1 真实录音，只对 tip / 人工例句可信；模板句场景不显示按钮（D-137） */
+/** 例句音来自 e2（仅 kidEx 例句有录音）；只有当前展示的例句与 kidEx 完全一致才显示按钮，避免播错句（D-137 / D-257） */
 const exampleAudioTrusted = computed(() => {
-  const raw = (entry.value ?? {}) as Record<string, unknown>
-  if (str(raw.tip)) return true
-  return Boolean(kidExTrusted.value)
+  const k = kidExTrusted.value
+  return Boolean(k && k.en && example.value.en === k.en)
 })
 
 /** 去掉与主释义重复的条目：「服务」不应再作为「更多义项」出现一次。 */
@@ -153,6 +154,8 @@ async function load() {
     ...(eids ? { eids } : {}),
     ...(resume ? { resume: true } : {}),
   })
+  // 后台预热本轮单词音频，点击发音直接命中缓存（D-257）
+  void prefetchWordAudio(db, session.items.value.map((i) => i.word.eid)).catch(() => {})
   gates.value = await getGateConfig(db, packId.value, modulesFromSkip(route.query.skip))
   media.value = entry.value
     ? await getWordMedia(db, entry.value.eid).catch(() => null)
@@ -196,17 +199,32 @@ function playAudio(): void {
   })
 }
 
-/** 例句音（媒体索引里有才显示按钮） */
+/** 例句音（媒体索引里有、且与当前例句一致才显示按钮；点击给出明确反馈） */
 async function playExample(): Promise<void> {
   const url = media.value?.exampleAudio
-  if (!url) return
+  if (!url) {
+    audioHint.value = '这句暂时没有例句音频'
+    return
+  }
   audioPlayer.stop()
   exampleAudio?.pause()
   audioHint.value = ''
+  examplePlaying.value = true
   try {
     exampleAudio = new Audio(url)
+    exampleAudio.onended = () => {
+      examplePlaying.value = false
+      audioHint.value = ''
+      exampleAudio = null
+    }
+    exampleAudio.onerror = () => {
+      examplePlaying.value = false
+      audioHint.value = '例句音频放不出来'
+    }
     await exampleAudio.play()
+    audioHint.value = '正在播放例句…'
   } catch {
+    examplePlaying.value = false
     audioHint.value = '例句音频暂时放不出来'
   }
 }
@@ -430,9 +448,10 @@ onMounted(load)
                   v-if="media?.exampleAudio && exampleAudioTrusted"
                   class="btn btn--secondary btn--sm"
                   type="button"
+                  :disabled="examplePlaying"
                   @click="playExample"
                 >
-                  听例句
+                  {{ examplePlaying ? '播放中…' : '听例句' }}
                 </button>
               </div>
               <p class="ex__en">{{ example.en }}</p>

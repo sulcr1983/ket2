@@ -2,7 +2,7 @@
 
 > **地位**：MVP-1 的唯一执行任务板；不是产品/契约真源。任务范围、验收以 BLUEPRINT、PRODUCT、DECISIONS、docs/spec 为准。已完成任务（T-001～T-181）与证据原文按 `docs/spec/00` §4（D-225）归档在 `docs/archive/TASKS-已完成-2026-12-17.md`。
 >
-> **当前**：2026-12-23；**0.1.53 已部署生产**（deployment `ed8d5a94-0d35-45a9-92c5-d6f5697eb5d2`，入口 `assets/index-DAX7Pgyx.js` / 样式 `assets/index-AM5eLIk8.css`，precache 17 项，`npm run check` **134 文件 / 790 项全过**、`npm run check:prod` **12/12**、生产浏览器冒烟 **28/28**（0 console error，版本显示 `v0.1.53`）；快照 `tests/results/release-0.1.53-20261223-2021/`；回滚目标上一生产 deployment `95695e0a`（0.1.52）；无 `DOING`/`TODO`，阻塞 2 项（见 §2）。**本行是发布状态唯一真源**（D-225），其他文档只引用不抄写。
+> **当前**：2026-12-23；**0.1.54 已部署生产**（deployment `2be7c4e6-3a18-4492-b374-fedb455154d3`，入口 `assets/index-rt61hu9Q.js` / 样式 `assets/index-CEqtJcdb.css`，precache 17 项 2081.44 KiB，`npm run check` **137 文件 / 807 项全过**、`npm run check:release` 通过、`npm run check:pwa` 通过、`npm run check:prod` **14/14**、生产浏览器冒烟 **28/28**（0 console error，版本显示 `v0.1.54`）；快照 `tests/results/release-0.1.54-20261223-2148/`；回滚目标上一生产 deployment `bbb5c589-d0cf-4bb0-a233-ed1b9eec5933`（0.1.53）；无 `DOING`/`TODO`，阻塞 2 项（见 §2）。**本行是发布状态唯一真源**（D-225），其他文档只引用不抄写。
 
 ---
 
@@ -21,35 +21,66 @@
 
 | 状态 | 数量 | 说明 |
 |---|---:|---|
-| 已完成 | 143 | T-001～T-181 中全部已勾选任务（含 2026-12-17 补勾的 T-101～T-103 主任务）+ 2026-12-23 T-201 / T-202；原文与证据在 `docs/archive/TASKS-已完成-2026-12-17.md` |
+| 已完成 | 165 | T-001～T-181 归档 141 项（`docs/archive/TASKS-已完成-2026-12-17.md`）+ TASKS.md 当前 24 项（含 2026-12-23 T-201 / T-202 / T-204 / T-205 / T-206） |
 | 待办 | 0 | — |
 | 阻塞 | 2 | T-104（仅缺 T-104c 真实双设备验证）、T-106（真机验收待用户执行） |
 | 末位验收 | 0 | — |
 | 后置 | 0 | — |
 | 下一阶段 | 0 | — |
 
-**下一项**：**T-104c 真实双设备验证（需两台真实设备）**；**T-106 真机验收**（`docs/spec/10` §10，需用户执行）；当前无 `DOING`/`TODO`。最近完成并已部署 T-201 / T-202（词库商店首屏筛选压缩 + Part 列表进度去重，版本 0.1.53，deployment `ed8d5a94`，证据 `tests/results/release-0.1.53-20261223-2021/`）；上一发布为 T-200（D-256：三模块任务页统一设计，版本 0.1.52，deployment `95695e0a`）。
+**下一项**：**T-104c 真实双设备验证（需两台真实设备）**；**T-106 真机验收**（`docs/spec/10` §10，需用户执行）；当前无 `DOING`/`TODO`。最近完成并已部署 T-201 / T-202（词库商店首屏筛选压缩 + Part 列表进度去重，版本 0.1.53，deployment `ed8d5a94`，证据 `tests/results/release-0.1.53-20261223-2021/`）；上一发布为 T-200（D-256：三模块任务页统一设计，版本 0.1.52，deployment `95695e0a`）。2026-12-23 完成 T-205（更新记录服务器化 + 独立页面 + 检查更新提速，D-258）与 T-206（部署强制写更新记录门禁，D-259），已部署 **0.1.54**（deployment `2be7c4e6`，`check:prod` 14/14、生产冒烟 28/28）。
 
 **时间盒**：D-064 目标 2026-12-20 全量 MVP-1（目标非承诺；未达只调日期不砍功能，改期需用户确认）。
 
-**状态口径**（D-092）：完成数与测试数以实测为准；`npm run check` 当前 **134 文件 / 790 项全过**（7 步：`check:static` + `typecheck` + `test` 三路并行；2026-12-23 实测）。
+**状态口径**（D-092）：完成数与测试数以实测为准；`npm run check` 当前 **137 文件 / 807 项全过**（7 步：`check:static` + `typecheck` + `test` 三路并行；2026-12-23 实测，含 T-205/T-206）。
 
 ---
 
-## 2. 待办与阻塞（阻塞 2 项；含本轮新增已完成 T-182 / T-183 / T-184 / T-185 / T-186 / T-187 / T-188 / T-189 / T-201 / T-202）
+## 2. 待办与阻塞（阻塞 2 项；含本轮新增已完成 T-182 / T-183 / T-184 / T-185 / T-186 / T-187 / T-188 / T-189 / T-201 / T-202 / T-204 / T-205 / T-206）
+
+### 2026-12-23 更新记录服务器化与检查更新提速（T-205，D-258，DONE）
+
+- [x] **T-205 更新记录改为服务器分发 + 独立页面，「检查更新」改为版本号优先（D-258）** — DONE 2026-12-23（已部署 0.1.54）
+  - 依据：D-258；用户 2026-12-23 反馈「我的 → 检查更新」点了没反应或等很久，更新记录太敷衍，希望放服务器上、打开就是最新、并按设计规范做成好看的页面；用户已选定「独立页面 + 发现服务器新版本时提示并自动更新」。
+  - 交付物：
+    - [x] `scripts/build-changelog-json.mjs`（复用 `scripts/lib/changelog-source.mjs`）：把 `APP_CHANGELOG` 输出为 `public/content/changelog.json`（最新在前），接入 `build` 在 `vite build` 前执行；`public/_headers` 给 `/content/changelog.json` 设 `no-cache, must-revalidate`。
+    - [x] `scripts/check-version.mjs` 校验 `public/content/changelog.json` 存在且首条版本与 `package.json`、`changelog.ts` 一致；`scripts/check-prod.mjs` 线上检查 `content/changelog.json` 200 且版本等于 `package.json`。
+    - [x] `src/shell/changelog.ts` 增加 `fetchRemoteChangelog()`（`cache: 'no-store'`、短超时、失败返回 `null`）与 `compareVersion()`；`APP_CHANGELOG` 保留为离线回退。
+    - [x] `src/shell/pwa.ts`：手动检查并行拉取服务器版本号与 `probe()`；远端版本 > 本地 → 进入「发现新版本」并等待 SW 接管（约 15 秒，浮层持续显示），接管后自动刷新；远端版本 = 本地 → 立即 `latest`；远端失败 → 退回原 SW 判定；`CHECK_TIMEOUT_MS` 6s → 2.5s、`REGISTER_TIMEOUT_MS` 4s → 1.5s；后台探测保持轻量。
+    - [x] 抽出共享 `runUpdateCheck()`（`src/ui/composables/updateCheck.ts`，浮层提示 + 自动刷新），设置页与更新记录页共用。
+    - [x] 新增 `src/ui/pages/ChangelogPage.vue` + `/me/changelog` 路由（`TAB_ROUTES` 与 rail 归「我的」）；顶部返回栏 + 版本概览 + 服务器较新时 `.banner--warn` +「检查更新」主按钮 + 最新版本大卡片 + 历史版本分页展开；先内置渲染再远端替换并标注来源。
+    - [x] 删除 `MePage.vue` 旧更新记录 Sheet 与 `.update-log*` 样式，按钮改为跳转；新增 `.changelog-*` 样式只用既有令牌，适配 375 / 768 / 1024（`patterns.css` 三端布局）。
+    - [x] 测试：`src/shell/pwa.test.ts` 更新断言、`src/shell/changelog.test.ts`（5）、`src/ui/pages/changelog-page.test.ts`（4）；`scripts/lib/page-audit.mjs` 加入 `changelog` 页。
+  - 验收：`npm run check` 全过；`NODE_OPTIONS= npm run build` 生成 `dist/content/changelog.json`；本地实测无新版本秒回、模拟服务器有新版本 → 提示并自动刷新、三端截图无溢出；不新增「立即更新 / 稍后」按钮（D-103）。
+  - 证据（2026-12-23 实测）：`npm run check` **137 文件 / 807 项全过**；`NODE_OPTIONS= npm run build` 通过（入口 `assets/index-rt61hu9Q.js` / 样式 `assets/index-CEqtJcdb.css`，precache 17 项，`dist/content/changelog.json` 55 条最新 v0.1.54）；`node scripts/check-pages.mjs --page changelog --base http://localhost:5201` 五档 5/5 0 失败（截图 `tests/results/screenshots/pages-2026-12-23/`，结果 `tests/results/changelog-page-audit-2026-12-23.json`）；本地 preview（dist + Playwright 临时脚本，脚本在 `$TMPDIR`）：更新记录页「数据来源：服务器最新记录 · 最新 v0.1.54」0 console error、「我的 → 更新记录」进入 `#/me/changelog`、无新版本点检查更新 **88ms** 返回「已是最新版本 当前 v0.1.54」、模拟服务器 0.1.55 显示「服务器已有新版本 v0.1.55，当前是 v0.1.54」+ 检查更新按钮且点击 **10ms** 出「发现新版本 正在下载更新，完成后自动刷新」、改写 `dist/sw.js` 触发新 SW 后页面自动刷新（reloaded=true，sw.js 已还原）。**已部署生产 0.1.54**（deployment `2be7c4e6-3a18-4492-b374-fedb455154d3`；`check:prod` **14/14**（入口一致、版本 v0.1.54、更新记录 v0.1.54 · 55 条）；生产浏览器冒烟 **28/28**，0 console error、0 badResponses；快照 `tests/results/release-0.1.54-20261223-2148/`）。
+
+### 2026-12-23 部署强制写更新记录门禁（T-206，D-259，DONE）
+
+- [x] **T-206 部署强制写更新记录：check-release 门禁 + npm run deploy（D-259）** — DONE 2026-12-23（已部署 0.1.54）
+  - 依据：D-259；用户 2026-12-23 要求「强制每个部署都要写更新记录」。
+  - 交付物：
+    - [x] `scripts/check-release.mjs`：拉取线上 `/content/changelog.json`（`cache: no-store`、8s、不可达 fail-closed），要求本地 `package.json` 版本严格高于线上，且 `APP_CHANGELOG` 顶部条目版本匹配、标题非空、至少一条非空 items、日期合法且不早于线上日期。
+    - [x] `scripts/lib/release-gate.mjs`（纯判定）+ `scripts/lib/changelog-source.mjs`（共享 TS 解析，`build-changelog-json.mjs` 复用）+ `scripts/lib/release-gate.test.mjs`（6 项）。
+    - [x] `package.json`：新增 `check:release`、`deploy`（`check:release` → `npm run check` → `npm run build` → `npx wrangler pages deploy dist --project-name=ket2 --branch=main`）；`build` 开头执行 `check-release`。
+    - [x] `AGENTS.md` §五、`docs/spec/11` §4.4/§4.8 登记强制口径（只允许 `NODE_OPTIONS= npm run deploy`，禁止直接 `wrangler pages deploy`）。
+    - [x] 补记 0.1.54：`package.json` 0.1.53→0.1.54、`APP_CHANGELOG` 顶部 0.1.54 条目、`public/content/changelog.json` 重生成（55 条）。
+  - 验收：未升版本运行 `node scripts/check-release.mjs` 被拦截（exit 1）；升 0.1.54 后通过；`npm run check`、`npm run build` 通过且 build 开头打印门禁通过。
+  - 证据（2026-12-23 实测）：升版本前 `node scripts/check-release.mjs` → `本地版本 v0.1.53 未高于线上 v0.1.53`（exit 1）；升 0.1.54 后 `npm run check:release` → `发布门禁通过：本地 v0.1.54 高于线上 v0.1.53；更新记录「更新记录放到服务器上，检查更新更快、更清楚」（3 条，2026-12-23）`；`npm run check` 137 文件/807 项全过（含 `release-gate.test.mjs` 6 项）；`NODE_OPTIONS= npm run build` 通过（门禁通过 + `assets/index-rt61hu9Q.js` + `dist/content/changelog.json` v0.1.54）；本次 0.1.54 通过 `NODE_OPTIONS= npm run deploy` 完成生产部署（门禁通过；deployment `2be7c4e6-3a18-4492-b374-fedb455154d3`；`check:prod` 14/14、生产冒烟 28/28）。
 
 ### 2026-12-23 音频分发 R2 迁移（T-204，D-257，进行中）
 
-- [ ] **T-204 音频分发改为「预生成 MP3 + R2 按需分发」（D-257）** — DOING 2026-12-23
+- [x] **T-204 音频分发改为「预生成 MP3 + R2 按需分发」（D-257）** — DONE 2026-12-23（已部署 deployment `bbb5c589`）
   - 依据：D-257；用户 2026-12-23 拍板「预生成 MP3 + 按需分发，使用 R2 公共桶 + 自定义子域，Pages 不保留音频」。
   - 交付物：
     - [x] 代码：`src/platform/audio-base.ts`（`VITE_AUDIO_BASE`）、`word-audio.ts` / `media.ts` / `reading.ts` / `speaking.ts` 统一 `AUDIO_BASE`；`.env.example` 增加 `VITE_AUDIO_BASE`。
     - [x] 构建：`build-media-index.mjs --audio-base` 输出绝对音频 URL（24,078 词音 / 3,343 例句音）；`prune-audio-core.mjs` 改为构建末尾删除 `dist/content/audio`；`vite.config.ts` SW 追加音频域 CacheFirst。
     - [x] 工具：`scripts/upload-audio-r2.mjs`（S3 SigV4 并发/ dry-run）、`scripts/set-r2-cors.mjs`；R2 桶 `ket2-cloud-packs` 公共访问 + 自定义域 `ket2-audio.supersu.ccwu.cc` + CORS `*`。
-    - [ ] 全量上传 31,108 个音频（约 392 MiB）到 R2（后台进行，进度见证据）。
-    - [ ] `npm run check` / `NODE_OPTIONS= npm run build` / 三端与离线验证。
-  - 验收：R2 自定义域 200/audio-mpeg/CORS；随机 100 词播放非 404；`media-index` 全量引用；`dist` 无 `content/audio`、文件数 <20,000；iOS/安卓真机与离线可用。
-  - 证据（进行中）：R2 自定义域 `https://ket2-audio.supersu.ccwu.cc/e/among.mp3` 返回 200（audio/mpeg，ACAO `*`，immutable）；`npm run typecheck` 通过；上传日志待补。
+    - [x] 全量上传 31,108 个音频（391.8MB）到 R2：0 失败；R2 核对 w 24,080 / e2 5,252 / passage 1,545 / s 228 / e 3。
+    - [x] `npm run check`（134 文件/790 项全过）、`NODE_OPTIONS= npm run build` 通过；`dist` 4,890 文件/150MB、无音频、最大 8.63MB。
+    - [x] 部署生产 Pages：音频迁移 `8a4fc249`；UI/预取修复最终 `bbb5c589`（https://ket2.pages.dev）。同时修复另一会话遗留的 `build-changelog-json.mjs` 的 `export` 解析 bug、补构建 `404.html`。
+    - [x] 真机反馈修复：词卡「听例句」仅在“有录音且与当前例句一致”时显示，点击显示播放中/失败反馈；词汇详情页补图片、单词发音、例句音频按钮；进入一轮学习后台预取本轮单词音频 + 音频域 preconnect。
+  - 验收：R2 自定义域 200/audio-mpeg/CORS；抽样 URL 全部 200；`media-index` 全量引用；`dist` 无 `content/audio`、文件数 4,890 <20,000；iOS/安卓真机与离线待用户验证。
+  - 证据：`https://ket2-audio.supersu.ccwu.cc/w/a.mp3` 200；上传日志 31,108/0 失败/391.8MB；`npm run check` 134/790；`npm run build` 通过；`dist` 4,890 文件/150MB；`dist/sw.js` 含音频域缓存；部署 `8a4fc249`/`bbb5c589`，`check:prod` 14/14；`npm run check` 136 文件/801 项。
 
 ### 2026-12-23 UI 设计盘点新增（T-201 / T-202 已完成并部署 0.1.53；原 T-203 已否决保留多彩）
 

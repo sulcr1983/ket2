@@ -2331,3 +2331,46 @@
     gap: var(--space-4);
   }
 }
+
+/* ---------- 更新记录页（D-258）：三端布局 ----------
+   手机单列满宽；竖屏（≥768）单列 760 居中、历史条目摘要单行化；
+   横屏（≥1024 landscape）版本概览侧置吸顶 + 右侧最新/历史两段，避免 980 宽单列拉散。 */
+@container app (min-width: 768px) {
+  .content--changelog {
+    width: 100%;
+    max-width: var(--content-max);
+    margin-inline: auto;
+  }
+
+  .changelog-entry__summary {
+    grid-template-columns: auto minmax(0, 1fr) auto auto;
+    grid-template-areas: "chip title date chevron";
+    gap: var(--space-3);
+  }
+}
+
+@container app (min-width: 1024px) and (orientation: landscape) {
+  .content--changelog {
+    max-width: var(--content-max-wide);
+    display: grid;
+    grid-template-columns: minmax(220px, 280px) minmax(0, 1fr);
+    grid-template-areas:
+      "overview latest"
+      "overview history";
+    align-items: start;
+  }
+
+  .changelog-overview {
+    grid-area: overview;
+    position: sticky;
+    top: 0;
+  }
+
+  .changelog-latest {
+    grid-area: latest;
+  }
+
+  .changelog-history {
+    grid-area: history;
+  }
+}

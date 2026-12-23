@@ -13,6 +13,16 @@ export interface ChangelogEntry {
  */
 export const APP_CHANGELOG: ChangelogEntry[] = [
   {
+    version: '0.1.54',
+    date: '2026-12-23',
+    title: '更新记录放到服务器上，检查更新更快、更清楚',
+    items: [
+      '「我的 → 更新记录」改为独立页面：最新版本用大卡片展示，历史版本可展开查看完整内容，打开就能看到最新记录',
+      '更新记录改为从服务器实时读取：即使本机还是旧版本，也能看到最新发布的更新内容；离线时自动使用内置记录',
+      '「检查更新」先比对版本号：没有新版本会立即提示「已是最新版本」；有新版本会马上显示正在下载，完成后自动刷新',
+    ],
+  },
+  {
     version: '0.1.53',
     date: '2026-12-23',
     title: '词库商店和 Part 列表更清爽：排序收进按钮，进度不再重复',
@@ -617,3 +627,60 @@ export const APP_CHANGELOG: ChangelogEntry[] = [
     ],
   },
 ]
+
+/** 服务器分发的更新记录地址（D-258，构建时由 scripts/build-changelog-json.mjs 生成） */
+export const CHANGELOG_URL = '/content/changelog.json'
+
+/** 比较两个 x.y.z 版本号：a > b 返回正数，a < b 返回负数，相等返回 0 */
+export function compareVersion(a: string, b: string): number {
+  const pa = a.split('.').map((part) => Number(part) || 0)
+  const pb = b.split('.').map((part) => Number(part) || 0)
+  for (let i = 0; i < Math.max(pa.length, pb.length); i += 1) {
+    const diff = (pa[i] ?? 0) - (pb[i] ?? 0)
+    if (diff !== 0) return diff
+  }
+  return 0
+}
+
+function normalizeEntries(value: unknown): ChangelogEntry[] | null {
+  if (!Array.isArray(value) || value.length === 0) return null
+  const entries: ChangelogEntry[] = []
+  for (const raw of value) {
+    if (!raw || typeof raw !== 'object') return null
+    const item = raw as Record<string, unknown>
+    const version = typeof item.version === 'string' ? item.version : ''
+    const date = typeof item.date === 'string' ? item.date : ''
+    const title = typeof item.title === 'string' ? item.title : ''
+    const items = Array.isArray(item.items) ? item.items.map((text) => String(text)) : []
+    if (!version || !date || !title || items.length === 0) return null
+    entries.push({ version, date, title, items })
+  }
+  return entries
+}
+
+/**
+ * 拉取服务器上的最新更新记录（D-258）。
+ * 失败、超时或数据格式不对时返回 null，由调用方回退到内置 APP_CHANGELOG。
+ */
+export async function fetchRemoteChangelog(
+  timeoutMs = 2500,
+  url = CHANGELOG_URL,
+): Promise<ChangelogEntry[] | null> {
+  if (typeof fetch !== 'function') return null
+  const controller = typeof AbortController === 'function' ? new AbortController() : undefined
+  const timer = controller
+    ? setTimeout(() => controller.abort(), timeoutMs)
+    : undefined
+  try {
+    const response = await fetch(url, {
+      cache: 'no-store',
+      signal: controller?.signal,
+    })
+    if (!response.ok) return null
+    return normalizeEntries(await response.json())
+  } catch {
+    return null
+  } finally {
+    if (timer) clearTimeout(timer)
+  }
+}

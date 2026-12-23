@@ -1,4 +1,5 @@
 import { get } from '@/platform/idb'
+import { AUDIO_BASE } from '@/platform/audio-base'
 
 export interface MediaEntry {
   image?: string
@@ -42,7 +43,7 @@ export function createWordMediaResolver(loadIndex: MediaIndexLoader = loadMediaI
     return {
       slug: entry.slug,
       image: media?.image,
-      wordAudio: media?.wordAudio ?? (index ? undefined : `/content/audio/w/${entry.slug}.mp3`),
+      wordAudio: media?.wordAudio ?? (index ? undefined : `${AUDIO_BASE}/w/${entry.slug}.mp3`),
       exampleAudio: media?.exampleAudio,
     }
   }

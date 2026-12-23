@@ -83,7 +83,8 @@
 ### 2.4 媒体索引（资源清单实现）
 
 - `public/content/media-index.json`：由 `content/scripts/build-media-index.mjs` 从池与本地媒体生成，按 slug 记录词图/词音/例句音路径；只作资源清单，不写包正文。
-- 索引缺失或加载失败时，词音回退到 `/content/audio/w/<slug>.mp3` 约定；词图不猜扩展名，缺失即无图。
+- **音频托管 R2（D-257）**：词音/例句音等音频由 Cloudflare R2 提供（公共桶 + 自定义域 `ket2-audio.supersu.ccwu.cc`），构建时通过 `VITE_AUDIO_BASE` 注入；`build-media-index.mjs --audio-base` 输出绝对音频 URL。音频不再进入 Pages `dist`。
+- 索引缺失或加载失败时，词音回退到 `${AUDIO_BASE}/w/<slug>.mp3` 约定；词图不猜扩展名，缺失即无图。
 - 索引随池/媒体重建，与池版本关联；媒体文件仍本地/部署资源，不进 Git。
 - **按包后台预热（D-242 / D-240）**：保留 `prefetchPackMedia` 能力，评估合理触发时机与缓存上限；词库包安装/更新后可在后台预下载该包图片/词音/例句音，不整池推送；本阶段只做策略，不改应用代码；媒体缺失不阻塞安装。
 

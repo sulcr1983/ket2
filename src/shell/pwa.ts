@@ -13,10 +13,27 @@
  * 以及设置页「检查更新」的结果口径。
  */
 import { registerSW } from 'virtual:pwa-register'
+import { compareVersion, fetchRemoteChangelog } from './changelog'
+import { getAppInfo } from '@/services/system/app-info'
 
 type UpdateApplier = (apply: () => Promise<void>) => void
 
-export type UpdateCheckResult = 'updated' | 'latest' | 'offline' | 'error' | 'pending'
+/**
+ * D-258：`downloading` = 服务器已有新版本，但新 SW 超过等待时间仍未接管
+ * （构建传播期间可能出现；后台接管后仍会自动刷新）。
+ */
+export type UpdateCheckResult =
+  | 'updated'
+  | 'latest'
+  | 'offline'
+  | 'error'
+  | 'pending'
+  | 'downloading'
+
+export interface CheckForUpdateOptions {
+  /** 服务器版本高于本地时立即回调：调用方切到「发现新版本，正在下载更新」 */
+  onFound?: () => void
+}
 
 let updateHandler: UpdateApplier | null = null
 let registration: ServiceWorkerRegistration | undefined
@@ -34,9 +51,12 @@ let lastCheckAt = 0
 
 const PERIODIC_CHECK_MS = 60 * 1000
 const VISIBLE_CHECK_GAP_MS = 5 * 1000
-const CHECK_TIMEOUT_MS = 6000
-const REGISTER_TIMEOUT_MS = 4000
+/** D-258：检查更新改为版本号优先后缩短等待，避免点了“没反应” */
+const CHECK_TIMEOUT_MS = 2500
+const REGISTER_TIMEOUT_MS = 1500
 const ACTIVATE_TIMEOUT_MS = 4000
+/** 服务器已有新版本时，等新 SW 下载并接管的最长时间（D-258） */
+const DOWNLOAD_WAIT_MS = 15 * 1000
 
 function notifyReady(): void {
   if (pendingUpdate) return
@@ -199,10 +219,19 @@ export async function applyAppUpdate(): Promise<void> {
 }
 
 /**
- * 主动检查更新：设置页「检查更新」、回到前台、周期检查共用。
- * 返回口径保持 'updated' | 'latest' | 'offline' | 'error' | 'pending'。
+ * 主动检查更新：设置页「检查更新」、更新记录页、回到前台、周期检查共用。
+ * 返回口径 'updated' | 'latest' | 'offline' | 'error' | 'pending' | 'downloading'。
+ *
+ * D-258：手动检查（force=true）并行做两件事——拉取服务器 changelog 拿最新版本号 + 原有 SW probe；
+ * - 远端版本 > 本地：立即回调 onFound，等待新 SW 接管（最长 15s），接管后自动刷新；
+ * - 远端版本 = 本地：立即返回 latest，不再等 SW 安装；
+ * - 远端获取失败：退回原 SW 判定。
+ * 后台探测（force=false）保持原有轻量逻辑。
  */
-export async function checkForUpdate(force = false): Promise<UpdateCheckResult> {
+export async function checkForUpdate(
+  force = false,
+  options: CheckForUpdateOptions = {},
+): Promise<UpdateCheckResult> {
   if (typeof navigator !== 'undefined' && !navigator.onLine) return 'offline'
   if (pendingUpdate) return 'updated'
 
@@ -213,7 +242,25 @@ export async function checkForUpdate(force = false): Promise<UpdateCheckResult> 
   lastCheckAt = Date.now()
 
   const foundBefore = updateFoundSeq
-  const outcome = await probe(reg)
+  const probePromise = probe(reg)
+
+  if (force) {
+    const remote = await fetchRemoteChangelog()
+    const localVersion = getAppInfo().version ?? ''
+    if (remote && remote.length > 0 && localVersion) {
+      const remoteLatest = remote[0].version
+      const cmp = compareVersion(remoteLatest, localVersion)
+      if (cmp > 0) {
+        options.onFound?.()
+        const ok = await waitPending(DOWNLOAD_WAIT_MS)
+        return ok ? 'updated' : 'downloading'
+      }
+      if (pendingUpdate) return 'updated'
+      return 'latest'
+    }
+  }
+
+  const outcome = await probePromise
   if (pendingUpdate) return 'updated'
   if (outcome === 'error') return 'error'
 

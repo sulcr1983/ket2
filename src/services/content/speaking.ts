@@ -50,7 +50,9 @@ export interface SpeakingSceneRecord {
 }
 
 /** 轮次音频地址：`audio` / `sampleAudio` 是音频根下的相对路径（`s/<题目 id>.mp3`）。 */
-export function speakingAudioUrl(path: string, baseUrl = '/content/audio'): string {
+import { AUDIO_BASE } from '@/platform/audio-base'
+
+export function speakingAudioUrl(path: string, baseUrl = AUDIO_BASE): string {
   return `${baseUrl.replace(/\/$/, '')}/${path.replace(/^\//, '')}`
 }
 

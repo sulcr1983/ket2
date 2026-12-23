@@ -1,12 +1,13 @@
 {
   "name": "ket2",
-  "version": "0.1.53",
+  "version": "0.1.54",
   "private": true,
   "type": "module",
   "description": "小S英语 V3 · 家庭自用英语学习 PWA",
   "scripts": {
     "dev": "vite",
-    "build": "node scripts/sync-public-assets.mjs && vite build && node scripts/prepare-pool-gz.mjs && node scripts/prune-audio-core.mjs --apply",
+    "build": "node scripts/check-release.mjs && node scripts/build-changelog-json.mjs && node scripts/sync-public-assets.mjs && vite build && node scripts/prepare-pool-gz.mjs && node scripts/prune-audio-core.mjs --apply",
+    "deploy": "node scripts/check-release.mjs && npm run check && npm run build && npx wrangler pages deploy dist --project-name=ket2 --branch=main",
     "preview": "vite preview",
     "test": "vitest run",
     "test:watch": "vitest",
@@ -17,6 +18,7 @@
     "check:portrait-density": "node scripts/check-portrait-density.mjs",
     "content:catalog": "node content/scripts/build-pack-catalog.mjs",
     "check:version": "node scripts/check-version.mjs",
+    "check:release": "node scripts/check-release.mjs",
     "check:prod": "node scripts/check-prod.mjs",
     "check:static": "npm run check:version && npm run check:layout && npm run check:classes && npm run check:inline && npm run check:css",
     "check": "concurrently --kill-others-on-fail --names static,typecheck,test \"npm:check:static\" \"npm:typecheck\" \"npm:test\"",

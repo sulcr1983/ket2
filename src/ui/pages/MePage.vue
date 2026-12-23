@@ -22,11 +22,9 @@ import {
   parseRevLimitInput,
 } from '@/ui/composables/learningOptions'
 import { applyFontSize } from '@/ui/composables/useFontSize'
-import { showUpdateNotice } from '@/ui/composables/updateNotice'
+import { runUpdateCheck, useUpdateCheck } from '@/ui/composables/updateCheck'
 import SheetShell from '@/ui/components/SheetShell.vue'
 import CloudSyncCard from '@/ui/components/CloudSyncCard.vue'
-import { checkForUpdate, applyAppUpdate } from '@/shell/pwa'
-import { APP_CHANGELOG } from '@/shell/changelog'
 import { getLearningSettings, updateLearningSettings, type LearningSettings } from '@/services/settings'
 import { getStorageInfo, requestPersistentStorage, type StorageInfo } from '@/services/system/storage'
 import { readStorageStatus } from '@/services/system/status'
@@ -81,8 +79,7 @@ const importSummary = ref('')
 
 const version = computed(() => getAppInfo().version ?? '0.0.0')
 
-const checking = ref(false)
-const logsOpen = ref(false)
+const { checking } = useUpdateCheck()
 const cloudOpen = ref(false)
 const persisting = ref(false)
 const storageNote = ref('')
@@ -107,33 +104,10 @@ const backupHint = computed(() => {
   return `上次导出：${days} 天前。`
 })
 const backupStale = computed(() => backupDays.value === null || backupDays.value >= 7)
-const latestLog = computed(() => APP_CHANGELOG[0])
-const historyLogs = computed(() => APP_CHANGELOG.slice(1))
 
-/** 设置页「检查更新」（spec 10 §4.3）：检查后自动更新，不再让用户点“立即更新” */
+/** 设置页「检查更新」走共享入口（D-258）：版本号优先，发现新版本自动更新 */
 async function checkUpdate(): Promise<void> {
-  if (checking.value) return
-  checking.value = true
-  showUpdateNotice('checking', '正在检查更新', '通常几秒内完成', { persist: true })
-  try {
-    const result = await checkForUpdate(true)
-    if (result === 'updated') {
-      showUpdateNotice('found', '发现新版本', '正在为你更新，不需要操作', { persist: true })
-      await applyAppUpdate()
-    } else if (result === 'latest') {
-      showUpdateNotice('latest', '已是最新版本', `当前 v${version.value}`)
-    } else if (result === 'pending') {
-      showUpdateNotice('checking', '正在后台检查', '如果有新版本会自动更新', { durationMs: 3200 })
-    } else if (result === 'offline') {
-      showUpdateNotice('offline', '当前离线', '联网后再检查就好')
-    } else {
-      showUpdateNotice('error', '检查失败', '稍后再试一次就好')
-    }
-  } catch {
-    showUpdateNotice('error', '更新失败', '稍后再试一次就好')
-  } finally {
-    checking.value = false
-  }
+  await runUpdateCheck()
 }
 
 /** 空间大小：超过 1 GB 用 GB 显示，避免家长读到「6144.0 MB」这种数字 */
@@ -597,7 +571,7 @@ onMounted(load)
             >
               {{ checking ? '正在检查…' : '检查更新' }}
             </button>
-            <button class="btn btn--secondary btn--sm" type="button" @click="logsOpen = true">
+            <button class="btn btn--secondary btn--sm" type="button" @click="router.push({ name: 'changelog' })">
               更新记录
             </button>
           </div>
@@ -616,24 +590,6 @@ onMounted(load)
 
     <SheetShell v-model:open="cloudOpen" title="云同步">
       <CloudSyncCard @restored="onCloudRestored" />
-    </SheetShell>
-
-    <SheetShell v-model:open="logsOpen" title="更新记录">
-      <div v-if="latestLog" class="update-log">
-        <div class="row row--between">
-          <span class="chip chip--mint">v{{ latestLog.version }}</span>
-          <span class="meta">{{ latestLog.date }}</span>
-        </div>
-        <p class="card__title">{{ latestLog.title }}</p>
-        <p v-for="item in latestLog.items" :key="item" class="meta">· {{ item }}</p>
-      </div>
-      <details v-if="historyLogs.length" class="update-log__history">
-        <summary>历史版本（{{ historyLogs.length }}）</summary>
-        <div v-for="entry in historyLogs" :key="entry.version" class="row row--between">
-          <span class="meta">v{{ entry.version }} · {{ entry.title }}</span>
-          <span class="meta">{{ entry.date }}</span>
-        </div>
-      </details>
     </SheetShell>
   </section>
 </template>

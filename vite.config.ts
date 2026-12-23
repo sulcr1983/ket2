@@ -1,5 +1,5 @@
 import { fileURLToPath, URL } from 'node:url'
-import { defineConfig } from 'vite'
+import { defineConfig, loadEnv } from 'vite'
 import vue from '@vitejs/plugin-vue'
 import ui from '@nuxt/ui/vite'
 import { VitePWA } from 'vite-plugin-pwa'
@@ -107,7 +107,10 @@ const uiTheme = {
 
 console.log('[VITE-CONFIG] uiTheme.button 传入了吗 =', !!uiTheme.button, '| colors =', JSON.stringify(uiTheme.colors))
 
-export default defineConfig({
+export default defineConfig(({ mode }) => {
+  const env = loadEnv(mode, process.cwd(), '')
+  const audioBase = String(env.VITE_AUDIO_BASE || '').replace(/\/+$/, '')
+  return {
   plugins: [
     vue(),
     ui({
@@ -256,6 +259,19 @@ export default defineConfig({
               cacheableResponse: { statuses: [0, 200] },
             },
           },
+          ...(audioBase
+            ? [
+                {
+                  urlPattern: new RegExp(audioBase.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')),
+                  handler: 'CacheFirst' as const,
+                  options: {
+                    cacheName: 'content-media-v1',
+                    expiration: { maxEntries: 20000, maxAgeSeconds: 60 * 60 * 24 * 90 },
+                    cacheableResponse: { statuses: [0, 200] },
+                  },
+                },
+              ]
+            : []),
         ],
       },
     }),
@@ -279,4 +295,5 @@ export default defineConfig({
       },
     },
   },
+  }
 })

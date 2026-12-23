@@ -4,7 +4,7 @@
 >
 > **冲突**：按 `ENGINEERING.md` §2 冲突优先级（D-080 单一真源）；归档只读，仅用于追溯。
 >
-> **日期**：2026-12-23　**总数**：D-001～D-256（活跃正文 D-190～D-256；D-001～D-189 索引见 §1）。
+> **日期**：2026-12-23　**总数**：D-001～D-259（活跃正文 D-190～D-259；D-001～D-189 索引见 §1）。
 
 ---
 
@@ -1246,6 +1246,55 @@
 - **影响**：`src/ui/pages/ExamSessionPage.vue`、`src/ui/pages/SpeakingSessionPage.vue`、`src/ui/pages/ReadingReaderPage.vue`、`src/ui/patterns.css`、`src/ui/components.css`、`scripts/check-layout3.mjs`、`src/ui/pages/ux-interaction-audit-fixes.test.ts`、新增回归测试、`DECISIONS.md`、`docs/spec/14`、`TASKS.md`。
 - **关联**：D-122、D-143、D-150、D-167、D-222、D-223、D-252、D-253；T-200。
 - **验证**（2026-12-23 实测）：`npm run check` **134 文件 / 790 项全过**（v0.1.52；含 check:static 7 步与 typecheck）；新增 `src/ui/pages/exam-reading-speaking-unify.test.ts` 5/5；`ux-interaction-audit-fixes.test.ts` 10/10（旧 `.learn-rail` 断言改为 `:has(> .col-b--detail)` 两栏断言）。复查清理：删除 `SpeakingSessionPage.vue` 中已无引用的 `lastScore` computed（去掉临时 `void` hack）。**浏览器门禁本轮全部跑通**（清理 `delivery/` 1.2GB / 2 万文件后 dev server 恢复）：`check-layout3` 五页三端结构两两不同、`check-ui` 七页全 OK、`check-pages` 4 档 × 14 页 = 56 组合 0 失败。跑门禁时修掉两处遗留：① D-252 移除 `learn-rail` 后背词四关 `learn` 页 768/1024 结构同构 → 横屏把 `learn-status` 侧置为左栏（`check-layout3` 签名新增 `learnColTracks`）；② D-252 的 `<640` 段误给通用 `.card` 设 `padding: 12px 16px` 破坏 412 基线 `card.padding: 18px` → 移除该 padding 收紧；另 `check-pages` 的 `primaryLarge` 探针排除 `.learn-foot`，使 D-253 的 44px 底栏按钮不再误判为大 CTA。**已部署生产 0.1.52**（deployment `95695e0a`，`check:prod` 12/12、生产冒烟 28/28 0 console error，快照 `tests/results/release-0.1.52-20261223-1845/`，回滚目标 `fed07b15`）。
+
+#### D-257　音频分发改为「预生成 MP3 + Cloudflare R2 按需分发」，全量词音/例句音迁出 Pages（2026-12-23，用户拍板）
+
+- **状态**：已实施并**已部署生产**（2026-12-23；音频迁移 deployment `8a4fc249`，UI/预取修复最终 deployment `bbb5c589`，入口 `assets/index-D4ubblhs.js`，生产 https://ket2.pages.dev；同时修复了另一会话遗留的 `build-changelog-json.mjs` 的 `export` 解析 bug）。
+- **背景**：Pages Free 单部署 20,000 文件 / 单文件 25MiB；全量音频约 31,108 个文件 / 约 392 MiB（`w/` 24,080、`e2/` 5,252、`passage/` 312、`s/` 228、`e/` 3），远超文件数上限，此前靠 `prune-audio-core.mjs` 只保留核心词音频，导致大量词/短句无发音。
+- **决策**：
+  1. **生产音频方案 = edge-tts 预生成 MP3 + R2 对象存储 + 按需单文件拉取**；不再在端上跑神经 TTS（Chotu 在 iOS 无法完成 WASM 初始化；Piper 89MB 且每次首点初始化慢，均仅留原型，不用于生产）。
+  2. **访问方式 A：R2 公共桶 + 自定义子域**。桶 `ket2-cloud-packs`，自定义域 `ket2-audio.supersu.ccwu.cc`（zone `supersu.ccwu.cc`；**不改 V1 `tizifree.ccwu.cc/*`**）。CORS 允许 `GET/HEAD`、`Access-Control-Allow-Origin: *`，`Cache-Control: immutable`。
+  3. **Pages 不再发布音频**：`dist/content/audio` 构建末尾整目录删除（`scripts/prune-audio-core.mjs` 改语义为「从 dist 移除音频」）；`public/content/audio` 只作上传源。
+  4. **media-index 全量**：`build-media-index.mjs` 支持 `--audio-base`，输出绝对音频 URL（24,078 词音、3,343 例句音）；客户端 `wordAudioUrl` /`media.ts` / `readingAudioUrl` /`speakingAudioUrl` 统一走 `AUDIO_BASE`（`src/platform/audio-base.ts`，来自 `VITE_AUDIO_BASE`）。
+  5. **SW 缓存**：`vite.config.ts` 的 `runtimeCaching` 在配置了 `VITE_AUDIO_BASE` 时追加对音频域的 CacheFirst（长缓存），保证离线与秒开。
+  6. **上传工具**：`scripts/upload-audio-r2.mjs`（S3 SigV4、并发、dry-run）、`scripts/set-r2-cors.mjs`。
+- **影响**：`DECISIONS.md`、`docs/spec/06` §2.4、`docs/spec/15` §8、`content/scripts/build-media-index.mjs`、`scripts/prune-audio-core.mjs`、新增 `scripts/upload-audio-r2.mjs` / `scripts/set-r2-cors.mjs`、`src/platform/audio-base.ts`、`src/services/audio/word-audio.ts`、`src/services/content/media.ts` / `reading.ts` / `speaking.ts`、`vite.config.ts`、`.env.example`、`TASKS.md`。
+- **关联**：D-107、D-242、D-244、D-240、D-083、D-239。
+- **验证**（2026-12-23 实测）：R2 桶 `ket2-cloud-packs` 自定义域 `https://ket2-audio.supersu.ccwu.cc` 返回 **200 / audio/mpeg / CORS `*` / immutable**；全量上传 **31,108 个、0 失败、410,796,598 B（391.8MB）**，R2 核对 `w 24,080 / e2 5,252 / passage 1,545 / s 228 / e 3`；抽样 `w/a.mp3`、`e2/a_0.mp3`、`passage/.../0.mp3`、`s/p1-01.mp3` 全部 200；`npm run check` **134 文件/790 项全过**；`NODE_OPTIONS= npm run build` 通过，`dist` **4,890 文件/150MB、无 `content/audio`**，最大单文件 8.63MB（pool gz）；`dist/content/media-index.json` 全量 24,078 词音 + 3,343 例句音指向 R2；`dist/sw.js` 含音频域 CacheFirst 规则；**已部署生产**（deployment `8a4fc249`，https://ket2.pages.dev）：生产 `content/media-index.json` 24,078 词音指向 R2、新入口 `assets/index-BQm5Uh-l.js` 200、`content/changelog.json` 200、`https://ket2-audio.supersu.ccwu.cc/w/apple.mp3` 200；`check:prod` 14/14；补充修复（词卡「听例句」仅在有匹配录音时显示并给播放反馈、词汇详情页补图片/发音/例句音频、本轮音频后台预取 + 音频域 preconnect、构建补 `404.html`）；`npm run check` **136 文件/801 项**；最终部署 `bbb5c589`（入口 `assets/index-D4ubblhs.js`）。
+
+#### D-258　更新记录改为服务器分发 + 独立页面，「检查更新」改为版本号优先（2026-12-23，用户反馈）
+
+- **状态**：已实施并部署生产（0.1.54，deployment `2be7c4e6-3a18-4492-b374-fedb455154d3`）。
+- **背景**：用户 2026-12-23 反馈「我的 → 检查更新」点了没反应或等很久；更新记录太敷衍，希望放服务器上、打开就是最新、并按设计规范做成好看的页面。
+- **根因**：
+  1. 手动检查串行等待 `registration`（4s）、`probe()`（6s：先 `fetch(sw.js, no-store)` 再 `reg.update()`）、`updatefound` 窗口（450ms）、SW 激活（4s）；即使没有新版本也要走完整套 SW 探测。
+  2. 新版本安装需要下载约 1.8MB precache，超过 4s 即返回 `pending`；`MePage.vue` 用 `durationMs: 3200` 提示「正在后台检查」，浮层很快消失 → 用户感知为没反应。
+  3. 更新记录是打包进 JS 的静态数组 `APP_CHANGELOG`（`src/shell/changelog.ts`），旧客户端不升级就看不到新版本记录；版式仅为一段文字 + `<details>` 折叠的历史版本列表。
+- **决策**：
+  1. **服务器数据源**：新增 `scripts/build-changelog-json.mjs`，在 `vite build` 前把 `APP_CHANGELOG` 输出为 `public/content/changelog.json`（版本从新到旧）；真源仍是 `src/shell/changelog.ts`，`APP_CHANGELOG` 保留为离线回退；`/content/changelog.json` 在 `public/_headers` 设 `no-cache, must-revalidate`。
+  2. **一致性校验**：`scripts/check-version.mjs` 校验 `public/content/changelog.json` 存在且首条版本与 `package.json`、`changelog.ts` 一致；`scripts/check-prod.mjs` 线上检查 `content/changelog.json` 200 且内容版本等于 `package.json`。
+  3. **客户端取数**：`src/shell/changelog.ts` 增加 `fetchRemoteChangelog()`（`cache: 'no-store'`、短超时；失败返回 `null`，由调用方回退内置数据）与 `compareVersion()`。
+  4. **检查更新提速**：手动检查（`force = true`）并行执行「拉取服务器 changelog 取最新版本号」与原有 `probe()`；判定优先级：远端版本 > 本地 → 立即进入「发现新版本，正在下载更新」并等待 SW 接管（激活等待放宽到约 15 秒，浮层持续显示，不再 3.2 秒消失），接管后自动刷新；远端版本 = 本地 → 立即返回 `latest`，不再等待 SW 安装；远端获取失败 → 退回原 SW 判定。`CHECK_TIMEOUT_MS` 6s → 2.5s、`REGISTER_TIMEOUT_MS` 4s → 1.5s。后台自动探测保持原有轻量逻辑不变。不新增「立即更新 / 稍后」按钮（D-103）。
+  5. **共享检查入口**：从 `MePage.vue` 抽出 `runUpdateCheck()`（浮层提示 + 自动刷新），设置页与更新记录页共用。
+  6. **更新记录独立页面**：新增 `src/ui/pages/ChangelogPage.vue` + 路由 `/me/changelog`（name `changelog`，`TAB_ROUTES` 与 rail 归属「我的」，与 `xunfei` 一致）；顶部 `.topbar` 返回「我的」+ 标题「更新记录」；版本概览显示本地当前版本与服务器最新版本，服务器较新时用 `.banner--warn`（新版本属 amber「待办/注意」，不是错误）+「检查更新」主按钮，沿用自动更新流程；最新版本大卡片（版本 chip、日期、标题、带图标条目），历史版本卡片列表分页展开；先用内置数据即时渲染，再以远端替换，并标注数据来源（服务器最新 / 内置回退）。
+  7. **移除旧入口**：删除 `MePage.vue` 旧更新记录 Sheet、`logsOpen/latestLog/historyLogs` 与 `.update-log*` 样式，「更新记录」按钮改为跳转 `/me/changelog`；新样式只用 `components.css` 登记的 `.changelog-*` 类与既有令牌（不写 scoped），适配 375 / 768 / 1024。
+- **影响**：`DECISIONS.md`、`docs/spec/14` §3.9、`docs/spec/10` §4.1/§4.3、`docs/spec/00`、`scripts/build-changelog-json.mjs`（新增）、`scripts/check-version.mjs`、`scripts/check-prod.mjs`、`scripts/lib/page-audit.mjs`、`public/_headers`、`public/content/changelog.json`（生成物）、`package.json`、`src/shell/changelog.ts`、`src/shell/changelog.test.ts`（新增）、`src/shell/pwa.ts`、`src/shell/pwa.test.ts`、`src/ui/composables/updateNotice.ts`（或新增 `useUpdateCheck`）、`src/ui/pages/MePage.vue`、`src/ui/pages/ChangelogPage.vue`（新增）、`src/shell/router.ts`、`src/ui/App.vue`、`src/ui/components.css`、`TASKS.md`。
+- **关联**：D-103、D-106、D-160、D-217、D-224；T-205。
+- **验证**（2026-12-23 实测）：`npm run check` **137 文件 / 807 项全过**（含 `changelog.test.ts` 5、`changelog-page.test.ts` 4、`pwa.test.ts` 6、`release-gate.test.mjs` 6）；`NODE_OPTIONS= npm run build` 通过（入口 `assets/index-rt61hu9Q.js` / 样式 `assets/index-CEqtJcdb.css`，precache 17 项，`dist/content/changelog.json` 55 条最新 v0.1.54）；`node scripts/check-pages.mjs --page changelog --base http://localhost:5201` 五档 5/5 0 失败（截图 `tests/results/screenshots/pages-2026-12-23/`，结果 `tests/results/changelog-page-audit-2026-12-23.json`）；本地 preview（dist + Playwright 临时脚本）：更新记录页「数据来源：服务器最新记录 · 最新 v0.1.54」0 console error、「我的 → 更新记录」进 `#/me/changelog`、无新版本点检查更新 **88ms** 返回「已是最新版本 当前 v0.1.54」、模拟服务器 0.1.55 显示「服务器已有新版本 v0.1.55，当前是 v0.1.54」+ 检查更新按钮且点击 **10ms** 出「发现新版本 正在下载更新，完成后自动刷新」、改写 `dist/sw.js` 触发新 SW 后页面自动刷新（reloaded=true，sw.js 已还原）。**已部署生产 0.1.54**（deployment `2be7c4e6-3a18-4492-b374-fedb455154d3`；`check:prod` **14/14**、生产浏览器冒烟 **28/28**，0 console error、0 badResponses；快照 `tests/results/release-0.1.54-20261223-2148/`）。
+
+#### D-259　部署强制写更新记录：check-release 门禁与 npm run deploy（2026-12-23，用户要求）
+
+- **状态**：已实施并部署生产（0.1.54，deployment `2be7c4e6-3a18-4492-b374-fedb455154d3`）。
+- **背景**：用户 2026-12-23 指出很多会话部署不写更新记录。实测线上 `https://ket2.pages.dev` 当前入口 `assets/index-D4ubblhs.js` 与 `content/changelog.json` 顶部仍是 0.1.53（T-201/T-202 的旧记录），而部署已包含 T-205/D-258 代码——`check:version` 只校验版本/更新记录一致性，不检查「相比线上是否为新版本且写了新记录」。
+- **决策**：
+  1. 新增 `scripts/check-release.mjs`（npm `check:release`）：拉取线上 `${BASE}/content/changelog.json`（默认 `https://ket2.pages.dev`，`cache: no-store`、8s 超时，线上不可达即 fail-closed），要求：① `package.json` 版本严格高于线上顶部版本；② `APP_CHANGELOG` 顶部条目版本等于 `package.json`，标题非空、至少一条非空 items、日期合法且不早于线上顶部日期。不满足退出码 1 并打印修复步骤。
+  2. 共享解析 `scripts/lib/changelog-source.mjs`（TS 转译读取 `APP_CHANGELOG`），`scripts/build-changelog-json.mjs` 改用同一实现；判定纯函数放 `scripts/lib/release-gate.mjs`，配单测 `scripts/lib/release-gate.test.mjs`。
+  3. `package.json`：`build` 开头执行 `node scripts/check-release.mjs`（生产构建必须过门禁）；新增 `check:release` 与 `deploy`（`check:release` → `npm run check` → `npm run build` → `npx wrangler pages deploy dist --project-name=ket2 --branch=main`）。禁止直接 `wrangler pages deploy` 绕过。
+  4. 文档：`docs/spec/11` §4.4/§4.8 部署命令改为 `NODE_OPTIONS= npm run deploy` 并登记门禁口径；`AGENTS.md` §五加入部署门禁硬约束。
+  5. 本次把 T-205/D-258 补记为 0.1.54 候选（`package.json` 0.1.53→0.1.54、`APP_CHANGELOG` 顶部新增 0.1.54 条目、重新生成 `public/content/changelog.json`），本地验证通过后待用户授权再部署。
+- **影响**：`package.json`、`scripts/check-release.mjs`（新增）、`scripts/lib/changelog-source.mjs`（新增）、`scripts/lib/release-gate.mjs`（新增）、`scripts/lib/release-gate.test.mjs`（新增）、`scripts/build-changelog-json.mjs`、`src/shell/changelog.ts`、`public/content/changelog.json`、`AGENTS.md`、`docs/spec/11`、`DECISIONS.md`、`TASKS.md`。
+- **关联**：D-135、D-224、D-258；T-205、T-206。
+- **验证**（2026-12-23 实测）：升版本前 `node scripts/check-release.mjs` 退出码 1（「本地版本 v0.1.53 未高于线上 v0.1.53」）；升 0.1.54 后 `npm run check:release` 通过（本地 v0.1.54 > 线上 v0.1.53）；`scripts/lib/release-gate.test.mjs` 6/6；`npm run check` 137 文件/807 项全过；`NODE_OPTIONS= npm run build` 开头门禁通过并成功构建（`dist/content/changelog.json` 55 条最新 v0.1.54）。本次 0.1.54 通过 `NODE_OPTIONS= npm run deploy` 完成生产部署（门禁通过；deployment `2be7c4e6-3a18-4492-b374-fedb455154d3`；`check:prod` 14/14、生产浏览器冒烟 28/28 0 console error）。
 
 ## 3. 变更协议
 

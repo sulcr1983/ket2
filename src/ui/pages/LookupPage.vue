@@ -27,6 +27,7 @@ const busy = ref(false)
 const message = ref('')
 const result = ref<WordLookupResult | null>(null)
 const image = ref('')
+const media = ref<WordMedia | null>(null)
 const fav = ref(false)
 /** 命中词是否属于当前词库包：决定「加入复习」可用还是提示先添加（D-242） */
 const inPack = ref(false)
@@ -86,6 +87,7 @@ async function search(): Promise<void> {
   message.value = ''
   result.value = null
   image.value = ''
+  media.value = null
   fav.value = false
   if (!kw) return
   const db = app.db.value
@@ -96,8 +98,9 @@ async function search(): Promise<void> {
     result.value = r
     if (r.status === 'missing') return
     const e = r.entry as PoolEntry
-    const media: WordMedia | null = await getWordMedia(db, e.eid).catch(() => null)
-    image.value = media?.image ?? ''
+    const mediaData: WordMedia | null = await getWordMedia(db, e.eid).catch(() => null)
+    media.value = mediaData
+    image.value = mediaData?.image ?? ''
     // 命中词是否属于当前词库包：决定「加入复习」可用还是提示先添加（D-242）
     const currentId = app.currentPackId.value
     inPack.value = false
@@ -187,6 +190,8 @@ onMounted(() => app.boot())
         v-if="detailItem"
         :item="detailItem"
         :image="image"
+        :word-audio="media?.wordAudio"
+        :example-audio="media?.exampleAudio"
         :examples="examples"
         :source-name="sourceName"
         bucket-label="只读查询"

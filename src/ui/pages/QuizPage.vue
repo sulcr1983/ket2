@@ -33,6 +33,7 @@ import { getWordMedia, type WordMedia } from '@/services/content/media'
 import type { PoolEntry } from '@/core/pack'
 import { getGateConfig, getLearningSettings } from '@/services/settings'
 import { useWordAudioPlayer, type PlayAudioOptions } from '@/ui/composables/useWordAudioPlayer'
+import { prefetchWordAudio } from '@/services/audio/word-audio'
 import { userText } from '@/ui/composables/errorText'
 import { primeFeedbackSound, playCorrectSound } from '@/ui/composables/feedbackSound'
 import type { ResolvedGateConfig } from '@/core/gates'
@@ -175,6 +176,8 @@ async function load() {
     ...(eids ? { eids } : {}),
     ...(resume ? { resume: true } : {}),
   })
+  // 后台预热本轮单词音频，点击发音直接命中缓存（D-257）
+  void prefetchWordAudio(db, session.items.value.map((i) => i.word.eid)).catch(() => {})
   gates.value = await getGateConfig(db, packId.value, modulesFromSkip(route.query.skip))
   await refreshMedia()
 

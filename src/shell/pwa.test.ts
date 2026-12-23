@@ -82,3 +82,25 @@ describe('PWA update via official virtual:pwa-register (D-224)', () => {
     expect(app).toContain('if (AUTO_APPLY_BLOCK.has(activeName.value)) return')
   })
 })
+
+describe('manual update check prefers the server version (D-258)', () => {
+  const pwa = read('src/shell/pwa.ts')
+  const check = read('src/ui/composables/updateCheck.ts')
+
+  it('uses shorter waits and checks the remote changelog version first', () => {
+    expect(pwa).toContain('const CHECK_TIMEOUT_MS = 2500')
+    expect(pwa).toContain('const REGISTER_TIMEOUT_MS = 1500')
+    expect(pwa).toContain('const DOWNLOAD_WAIT_MS = 15 * 1000')
+    expect(pwa).toContain('fetchRemoteChangelog')
+    expect(pwa).toContain('compareVersion')
+    expect(pwa).toContain("'downloading'")
+    expect(pwa).toContain('onFound')
+  })
+
+  it('shares one update-check flow between Me and Changelog pages', () => {
+    expect(check).toContain('export async function runUpdateCheck')
+    expect(check).toContain("showUpdateNotice('found', '发现新版本'")
+    expect(read('src/ui/pages/MePage.vue')).toContain('runUpdateCheck')
+    expect(read('src/ui/pages/ChangelogPage.vue')).toContain('runUpdateCheck')
+  })
+})

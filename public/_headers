@@ -8,3 +8,7 @@
 
 /sw.js
   Cache-Control: no-cache, must-revalidate
+
+# D-258：更新记录由服务器分发，必须每次回源校验，保证旧客户端也能立刻看到最新记录
+/content/changelog.json
+  Cache-Control: no-cache, must-revalidate

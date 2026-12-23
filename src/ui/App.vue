@@ -29,6 +29,8 @@ const TAB_ROUTES = new Set([
   // 一旦 back() 回不到首页就彻底死锁（用户实测）。补齐主入口。
   'me',
   'xunfei',
+  // D-258：更新记录独立页归属「我的」子页
+  'changelog',
   // D-110：内容包与词库相关子页显示底栏，归属「背单词」
   'packs',
   'pack',
@@ -85,6 +87,8 @@ const RAIL_EXAM_ROUTES = new Set(['examPack', 'examPractice', 'examMock', 'examR
 const RAIL_READING_ROUTES = new Set(['readingPassage'])
 /** 口语子页归属「口语」（T-160） */
 const RAIL_SPEAKING_ROUTES = new Set(['speakingScene', 'speakingSession', 'speakingResult'])
+/** 「我的」子页归属「我的」（D-258；更新记录页） */
+const RAIL_ME_ROUTES = new Set(['changelog'])
 const railActive = computed(() =>
   RAIL_WORDS_ROUTES.has(activeName.value)
     ? 'words'
@@ -94,7 +98,9 @@ const railActive = computed(() =>
         ? 'reading'
         : RAIL_SPEAKING_ROUTES.has(activeName.value)
           ? 'speaking'
-          : activeName.value,
+          : RAIL_ME_ROUTES.has(activeName.value)
+            ? 'me'
+            : activeName.value,
 )
 
 /** 学习会话中离开需要确认；当前项不跳转（D-117 决策 4-B） */

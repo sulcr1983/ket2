@@ -33,6 +33,7 @@ const actionError = ref('')
 const busy = ref('')
 const item = ref<VocabularyItem | null>(null)
 const image = ref('')
+const media = ref<WordMedia | null>(null)
 
 const eid = computed(() => String(route.query.eid ?? ''))
 const sourceName = computed(() => app.current.value?.meta.name ?? item.value?.packId ?? '当前词库')
@@ -109,6 +110,7 @@ async function load(): Promise<void> {
   actionError.value = ''
   item.value = null
   image.value = ''
+  media.value = null
   try {
     await app.boot()
     const db = app.db.value
@@ -133,8 +135,9 @@ async function load(): Promise<void> {
       return
     }
     item.value = found
-    const media: WordMedia | null = await getWordMedia(db, id).catch(() => null)
-    image.value = media?.image ?? ''
+    const mediaData: WordMedia | null = await getWordMedia(db, id).catch(() => null)
+    media.value = mediaData
+    image.value = mediaData?.image ?? ''
   } catch (e) {
     error.value = userText(e)
   } finally {
@@ -209,6 +212,8 @@ watch(() => route.query.eid, (id) => { if (id) void load() })
         <WordDetailPanel
           :item="item"
           :image="image"
+          :word-audio="media?.wordAudio"
+          :example-audio="media?.exampleAudio"
           :examples="examples"
           :source-name="sourceName"
           :bucket-label="BUCKET_LABEL[item.bucket]"

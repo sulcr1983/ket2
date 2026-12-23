@@ -1,6 +1,7 @@
 import { createCacheStorageAudioCache, type AudioCache } from '@/platform/cache'
 import { get } from '@/platform/idb'
 import { loadMediaIndexFromPublic } from '@/services/content/media'
+import { AUDIO_BASE } from '@/platform/audio-base'
 
 export type WordAudioStatus = 'cached' | 'fetched' | 'missing' | 'failed' | 'offline'
 
@@ -32,7 +33,7 @@ interface EntryRecord {
 
 const SLUG = /^[a-z0-9_-]+$/
 
-export function wordAudioUrl(entry: EntryRecord, baseUrl = '/content/audio'): string | undefined {
+export function wordAudioUrl(entry: EntryRecord, baseUrl = AUDIO_BASE): string | undefined {
   if (!entry.slug || !SLUG.test(entry.slug)) return undefined
   return `${baseUrl.replace(/\/$/, '')}/w/${entry.slug}.mp3`
 }

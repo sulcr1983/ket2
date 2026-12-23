@@ -81,6 +81,8 @@ const routes: RouteRecordRaw[] = [
   // ---- 设置 ----
   { path: '/me', name: 'me', component: () => import('@/ui/pages/MePage.vue') },
   { path: '/me/xunfei', name: 'xunfei', component: () => import('@/ui/pages/XunfeiPage.vue') },
+  // D-258：更新记录独立页（服务器分发数据，最新在前）
+  { path: '/me/changelog', name: 'changelog', component: () => import('@/ui/pages/ChangelogPage.vue') },
 
   { path: '/:pathMatch(.*)*', redirect: { name: 'home' } },
 ]
