@@ -507,6 +507,28 @@
   border-radius: 12px;
 }
 
+/* D-254：按住才生效的按钮（拼写「看一眼」→「按住看拼写」）。
+   长按必须先屏蔽系统手势，否则移动端长按会触发文本选择 / 复制气泡 / 双击缩放，
+   「按住看」就变成了「长按选中」。`touch-action: manipulation` 保留滚动：
+   手指滑走时浏览器发 pointercancel，页面据此隐藏拼写，是期望行为。 */
+.btn--hold {
+  touch-action: manipulation;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+
+.btn--hold:active {
+  background: var(--color-primary-container);
+  color: var(--color-primary);
+}
+
+/* 按住期间揭示的完整拼写是当下唯一焦点，按 D-143 强调档处理（主色 + 粗体，不放大字号） */
+.meta.is-peeked {
+  color: var(--color-primary);
+  font-weight: var(--fw-bold);
+}
+
 .link {
   display: inline-flex;
   align-items: center;

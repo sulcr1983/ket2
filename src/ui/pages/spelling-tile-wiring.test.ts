@@ -35,6 +35,29 @@ describe('spelling page tile wiring', () => {
     expect(spellPage).toContain('function peek()')
   })
 
+  it('reveals the spelling only while the hint button is held (D-254)', () => {
+    // 按住显示 / 松手隐藏：指针与键盘两条路径都必须齐备，缺一边就变成「只给鼠标用」
+    expect(spellPage).toContain('function unpeek(')
+    expect(spellPage).toContain('@pointerdown="peek"')
+    expect(spellPage).toContain('@pointerup="unpeek"')
+    expect(spellPage).toContain('@pointercancel="unpeek"')
+    expect(spellPage).toContain('@pointerleave="unpeek"')
+    expect(spellPage).toContain('@keydown.space.prevent="peek"')
+    expect(spellPage).toContain('@keyup.space="unpeek"')
+    expect(spellPage).toContain('@keydown.enter.prevent="peek"')
+    expect(spellPage).toContain('@keyup.enter="unpeek"')
+    // D-166 的定时器形态必须彻底移除：留着松手仍会被定时器延后隐藏
+    expect(spellPage).not.toContain('PEEK_MS')
+    expect(spellPage).not.toContain('clearPeekTimer')
+    // disabled 会吞掉 pointerup，按住期间绝不能禁用按钮
+    expect(spellPage).not.toContain(':disabled="peeked"')
+    // 移动端长按要屏蔽系统手势，否则「按住看」变成「长按选中 / 复制气泡」
+    expect(spellPage).toContain('btn--hold')
+    const css = readFileSync(resolve(process.cwd(), 'src/ui/components.css'), 'utf8')
+    expect(css).toMatch(/\.btn--hold\s*\{[^}]*-webkit-touch-callout:\s*none/)
+    expect(css).toMatch(/\.btn--hold\s*\{[^}]*touch-action:\s*manipulation/)
+  })
+
   it('persists the user choice so the next word keeps it (D-162)', () => {
     expect(spellPage).toContain('const modeOverride = ref')
     expect(spellPage).toContain('const effectiveMode = computed')

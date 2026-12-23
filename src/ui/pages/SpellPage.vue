@@ -15,7 +15,7 @@
  * - 跳过：无确认，立即下一个，入错词本
  * - 拼写完全不碰 FSRS 字段
  */
-import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue'
+import { computed, onMounted, ref, watch } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { eidsFromQuery, modulesFromSkip } from '@/ui/composables/useGateQuery'
 import { emptyActionRoute, emptySessionCopy } from '@/ui/composables/sessionEmpty'
@@ -258,8 +258,7 @@ function resetPerWord() {
   revealed.value = false
   revealText.value = ''
   feedback.value = ''
-  // D-165：换词必须清掉 peek 定时器，否则上一词的定时器会把新词的 peeked 关掉
-  clearPeekTimer()
+  // D-254：换词必须回到隐藏态，否则上一词按住的状态会带到下一词
   peeked.value = false
   audioHint.value = ''
   submitError.value = ''
@@ -304,33 +303,28 @@ function unfill(index: number): void {
   }
 }
 
-/** 看一眼：短暂显示完整拼写，到点自动隐藏（契约 §3.3） */
-const PEEK_MS = 2500
-let peekTimer: number | null = null
-
-function clearPeekTimer() {
-  if (peekTimer !== null) {
-    window.clearTimeout(peekTimer)
-    peekTimer = null
-  }
-}
-
 /**
- * 看一眼（2026-12-11 修正语义）。
+ * 看一眼（D-254：按住显示、松手隐藏）。
  *
- * 原实现点一次就 `peeked = true` 直到下一词——那是「看一直」，不是「看一眼」。
- * 现在只在 `PEEK_MS` 内显示完整拼写，到点自动回到隐藏态，按钮恢复可点。
- * 不计错次、不评 FSRS（规范 §3.3）。
+ * 语义演进：点一次「看一直」→ 限时 2.5 秒自动消失 → **按住才显示、松手立即消失**。
+ * 定时器是替孩子决定「能看多久」，手一慢就错过；按住把时长交回用户手上，
+ * 也天然杜绝「看一眼」变成「一直看」。
+ * 不计错次、不评 FSRS（规范 §3.5）；每次按下记一次 hint，供结果页薄弱词判断。
  */
 function peek() {
   if (revealed.value || peeked.value) return
   peeked.value = true
   if (entry.value) session.recordHint(entry.value.eid)
-  clearPeekTimer()
-  peekTimer = window.setTimeout(() => {
-    peeked.value = false
-    peekTimer = null
-  }, PEEK_MS)
+}
+
+/**
+ * 松手 / 手指拖出 / 系统手势打断 / 失焦：一律回到隐藏态（契约 §3.5）。
+ *
+ * 键盘走 Space/Enter 的 keydown/keyup，与 pointer 两条路径等价；
+ * `preventDefault` 掉 Enter 的 keydown，避免按钮默认 click 抢先触发。
+ */
+function unpeek() {
+  peeked.value = false
 }
 
 async function submit() {
@@ -481,9 +475,6 @@ async function setMode(next: Mode) {
 }
 
 onMounted(load)
-
-// D-165：peek 定时器必须在卸载时清掉，否则离开页面后仍会触发 setState
-onBeforeUnmount(clearPeekTimer)
 </script>
 
 <template>
@@ -568,8 +559,10 @@ onBeforeUnmount(clearPeekTimer)
           </button>
         </div>
 
-        <!-- 提示：只显示首字母与长度；看一眼后显示完整拼写 -->
-        <p class="meta center">{{ peeked ? entry?.w : answerPreview }}</p>
+        <!-- 提示：默认只给首字母与长度；D-254 按住「按住看拼写」期间显示完整拼写 -->
+        <p class="meta center" :class="{ 'is-peeked': peeked }">
+          {{ peeked ? entry?.w : answerPreview }}
+        </p>
 
         <!-- ② 作答区 -->
         <div class="spell-input">
@@ -631,18 +624,26 @@ onBeforeUnmount(clearPeekTimer)
 
         <!-- ④ 看一眼 / 跳过：白底描边按钮（D-165）。
              `.btn--ghost` 是透明底，实测看起来像纯文本、不像按钮，且长标签在 375 档折行。
-             改用 `.btn--secondary`（白底 + 描边），标签缩短到 4 字以内，
-             完整含义由 aria-label 承载。
-             「看一眼」常驻不消失：显示期间只禁用，避免按钮消失导致「跳过」变全宽、布局跳动。 -->
+             改用 `.btn--secondary`（白底 + 描边），完整含义由 aria-label 承载。
+             D-254：提示改为「按住看拼写」——按住期间显示完整拼写，松手立即隐藏。
+             按钮常驻不消失、不再用 disabled 表达状态，避免「跳过」变全宽导致布局跳动。 -->
         <div v-if="!revealed" class="row">
           <button
-            class="btn btn--secondary btn--sm grow"
+            class="btn btn--secondary btn--sm btn--hold grow"
             type="button"
-            aria-label="看一眼提示，不计错次"
-            :disabled="peeked"
-            @click="peek"
+            aria-label="按住显示完整拼写，松手隐藏；不计错次"
+            @pointerdown="peek"
+            @pointerup="unpeek"
+            @pointerleave="unpeek"
+            @pointercancel="unpeek"
+            @blur="unpeek"
+            @contextmenu.prevent
+            @keydown.space.prevent="peek"
+            @keydown.enter.prevent="peek"
+            @keyup.space="unpeek"
+            @keyup.enter="unpeek"
           >
-            看一眼
+            按住看拼写
           </button>
           <button
             class="btn btn--secondary btn--sm grow"
