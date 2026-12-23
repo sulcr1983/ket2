@@ -85,13 +85,14 @@ describe('store packs across modules', () => {
       'quiz',
       'quiz',
       'quiz',
+      'quiz',
       'reading',
       'speaking',
     ])
     expect(modules.every((pack) => pack.group === 'modules')).toBe(true)
     expect(
       modules.filter((pack) => pack.module === 'quiz').map((pack) => pack.packId),
-    ).toEqual(['ket-reading-2026', 'a2key-2022-sample', 'cloze-passages-a2'])
+    ).toEqual(['ket-reading-2026', 'a2key-2022-sample', 'cloze-passages-a2', 'a2-mocktest'])
     expect(modules.find((pack) => pack.packId === 'ket-reading-2026')).toMatchObject({
       module: 'quiz',
       state: 'available',

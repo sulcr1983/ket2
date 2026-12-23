@@ -1,0 +1,12 @@
+{
+  "packId": "a2-mocktest",
+  "version": "2026.12.23.1",
+  "schemaVersion": 1,
+  "name": "A2 Key 阅读题库 · a2-mocktest（Part 1–5）",
+  "count": 991,
+  "sha256": "d5fa8d1e9894db031d5920cda281a0b91a5ffb7263f6c066cd45ba45597f146c",
+  "rawBytes": 608102,
+  "path": "pack.json",
+  "source": "content/source/data/questions-a2mocktest.json",
+  "generatedAt": "2026-12-23T05:44:00.664Z"
+}

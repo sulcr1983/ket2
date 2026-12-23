@@ -1,0 +1,46 @@
+{
+  "generatedAt": "2026-12-23T05:44:00.049Z",
+  "source": {
+    "name": "a2-mocktest (MIT)",
+    "url": "https://github.com/ehames/a2-mocktest",
+    "dir": "delivery/research/2026-12-23-github-ket-sources/ehames__a2-mocktest"
+  },
+  "objects": 991,
+  "answerable": 1048,
+  "counts": {
+    "p1": 131,
+    "p2": 245,
+    "p3": 180,
+    "p4": 282,
+    "p5": 210
+  },
+  "sets": {
+    "p2": 35,
+    "p3": 36,
+    "p4": 47,
+    "p5": 35
+  },
+  "byPart": [
+    {
+      "part": 1,
+      "objects": 131
+    },
+    {
+      "part": 2,
+      "objects": 280
+    },
+    {
+      "part": 3,
+      "objects": 216
+    },
+    {
+      "part": 4,
+      "objects": 329
+    },
+    {
+      "part": 5,
+      "objects": 35
+    }
+  ],
+  "warnings": []
+}

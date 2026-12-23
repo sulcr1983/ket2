@@ -59,6 +59,16 @@
   - 验收：切词库后旧历史仍在趋势/热力/日历；今日与范围数字不混用；新指标可追溯到 `reviews/events/cards`；空数据不出空图；全量门禁通过。
   - 证据：`npm run check` **129 文件 / 763 项全过**（含 typecheck/static，2026-12-22 实测）；`npm run check:css` 通过；`node scripts/check-pages.mjs --page stats` **5 档 0 失败**（`tests/results/pages-2026-12-23.json`、`tests/results/screenshots/pages-2026-12-23/`）；Playwright 夹具实测统计页 5 个 canvas、无 `正在汇总`、0 console error、1024/768/375 截图正常；`NODE_OPTIONS= npm run build` 通过（v0.1.48，**未部署**）；只读诊断 `delivery/research/2026-12-22-统计诊断.md`。真实设备 Console 诊断待用户回填；生产部署需用户明确授权。
 
+- [x] **T-199 KET 阅读题库扩充：导入开源题库 ehames/a2-mocktest（MIT，1048 题，D-255）** — DONE 2026-12-23
+  - 依据：用户 2026-12-23「全部下载 GitHub 真题库看能不能用」+「考虑 Cloudflare 限制（单文件 25MiB、单部署 20,000 文件），符合就直接做」；D-107、D-243、D-244；评估 `delivery/research/2026-12-23-GitHub真题库下载评估.md`（38 仓库下载约 758MB）。
+  - 交付物：
+    - [x] `content/scripts/build-quiz-source-a2mocktest.mjs`：a2-mocktest Part 1–5 → 我们的 `mc3`/`set-stem`/`cloze` schema（P4/P5 `(n) ___`→`[[n]]`，带占位符/答案/选项校验）；生成 `content/source/data/questions-a2mocktest.json`（784,323 B，991 对象 / 1048 可答题）。
+    - [x] 内容包 `a2-mocktest` / `2026.12.23.1`：`public/content/quiz/a2-mocktest/2026.12.23.1` 与 `public/content/packs/a2-mocktest/2026.12.23.1`（`pack.json` 608,102 B，无 media）；`check-quiz-pack` **51 项 0 警告**。
+    - [x] 登记 `QUIZ_PACK_SOURCES`（quiz-source.ts）并同步 `quiz-source.test.ts` / `store-source.test.ts` / `quiz-new-packs.test.ts`；`content/source/NOTICE-a2mocktest.md`（MIT 原文 + 署名）；`DECISIONS.md` D-255。
+    - [x] Cloudflare Pages 限制评估：新增 4 文件；dist 16,150 → 约 16,154 文件（< 20,000）；pack.json 608KB（< 25MiB）；最大单文件 8.63MB（pool gz）→ **无需 R2**。
+  - 验收：`check-quiz-pack` 全过；`npx vitest run` **133 文件 / 785 项全过**；`npm run typecheck` 通过；定向 11/11；**未发布生产 Pages**（部署需用户明确授权）。
+  - 证据：`content/reports/quiz-source-a2mocktest.json`、`content/reports/quiz-pack-build-a2-mocktest-2026.12.23.1.json`、`content/reports/quiz-pack-check-a2-mocktest-2026.12.23.1.json`；`npx vitest run` 实测 133/785（2026-12-23）；全量 `npm run check` 的 static layout 暂被另一会话的 `design/preview/2026-12-23-prompt-audit/shots/*.png`（未跟踪、不在 manifest allow 规则内）阻塞，非本改动。
+
 - [x] **T-198 拼写「看一眼」改为按住显示、松手隐藏（D-254）** — DONE 2026-12-23（用户反馈「应该是按住就显示字母，放开手就消失」）
   - 依据：D-254（取代 D-166 的限时显示形态）；`docs/spec/01` §3.5、`docs/spec/12` §4.10、`docs/spec/14` 拼写关。
   - 交付物：

@@ -100,12 +100,13 @@ describe('available quiz packs', () => {
       'ket-reading-2026',
       'a2key-2022-sample',
       'cloze-passages-a2',
+      'a2-mocktest',
       'ket-reading-2025',
     ])
-    expect(list[3]).toMatchObject({
+    expect(list[4]).toMatchObject({
       state: 'installed',
       baseUrl: '/content/packs/ket-reading-2025/2025.12.1.1',
     })
-    expect(list[3]?.installed).toMatchObject({ questionCount: 1 })
+    expect(list[4]?.installed).toMatchObject({ questionCount: 1 })
   })
 })

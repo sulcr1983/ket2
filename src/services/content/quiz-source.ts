@@ -40,6 +40,13 @@ export const QUIZ_PACK_SOURCES: readonly QuizPackSource[] = [
     level: 'A2',
     baseUrl: '/content/packs/cloze-passages-a2/2026.12.22.1',
   },
+  {
+    packId: 'a2-mocktest',
+    version: '2026.12.23.1',
+    name: 'A2 Key 阅读题库 · a2-mocktest（Part 1–5）',
+    level: 'A2',
+    baseUrl: '/content/packs/a2-mocktest/2026.12.23.1',
+  },
 ]
 
 export type AvailableQuizPackState = 'available' | 'installed' | 'needsUpdate'

@@ -17,6 +17,7 @@ function readJson<T>(rel: string): T {
 const NEW_PACKS = [
   { packId: 'a2key-2022-sample', version: '2026.12.22.1', partIds: ['p2', 'p3', 'p4', 'p5'] },
   { packId: 'cloze-passages-a2', version: '2026.12.22.1', partIds: ['p4', 'p5'] },
+  { packId: 'a2-mocktest', version: '2026.12.23.1', partIds: ['p1', 'p2', 'p3', 'p4', 'p5'] },
 ] as const
 
 describe('new quiz packs compatibility', () => {
