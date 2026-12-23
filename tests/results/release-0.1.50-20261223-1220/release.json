@@ -35,7 +35,7 @@
   },
   "artifacts": {
     "smoke": "tests/results/release-0.1.50-20261223-1220/smoke.json",
-    "checkProd": "tests/results/prod-smoke/2026-12-23-1797999880670.json",
+    "checkProd": "tests/results/release-0.1.50-20261223-1220/check-prod.json",
     "deepClick": "tests/results/release-0.1.50-20261223-1220/deep-click.json"
   },
   "browserVerified": {
