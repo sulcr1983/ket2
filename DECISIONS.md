@@ -4,7 +4,7 @@
 >
 > **冲突**：按 `ENGINEERING.md` §2 冲突优先级（D-080 单一真源）；归档只读，仅用于追溯。
 >
-> **日期**：2026-12-23　**总数**：D-001～D-259（活跃正文 D-190～D-259；D-001～D-189 索引见 §1）。
+> **日期**：2026-12-23　**总数**：D-001～D-260（活跃正文 D-190～D-260；D-001～D-189 索引见 §1）。
 
 ---
 
@@ -1295,6 +1295,21 @@
 - **影响**：`package.json`、`scripts/check-release.mjs`（新增）、`scripts/lib/changelog-source.mjs`（新增）、`scripts/lib/release-gate.mjs`（新增）、`scripts/lib/release-gate.test.mjs`（新增）、`scripts/build-changelog-json.mjs`、`src/shell/changelog.ts`、`public/content/changelog.json`、`AGENTS.md`、`docs/spec/11`、`DECISIONS.md`、`TASKS.md`。
 - **关联**：D-135、D-224、D-258；T-205、T-206。
 - **验证**（2026-12-23 实测）：升版本前 `node scripts/check-release.mjs` 退出码 1（「本地版本 v0.1.53 未高于线上 v0.1.53」）；升 0.1.54 后 `npm run check:release` 通过（本地 v0.1.54 > 线上 v0.1.53）；`scripts/lib/release-gate.test.mjs` 6/6；`npm run check` 137 文件/807 项全过；`NODE_OPTIONS= npm run build` 开头门禁通过并成功构建（`dist/content/changelog.json` 55 条最新 v0.1.54）。本次 0.1.54 通过 `NODE_OPTIONS= npm run deploy` 完成生产部署（门禁通过；deployment `2be7c4e6-3a18-4492-b374-fedb455154d3`；`check:prod` 14/14、生产浏览器冒烟 28/28 0 console error）。
+
+#### D-260　平板横屏背词四关恢复「本轮信息栏」+ 单词详情定点读取与「接下一个」按钮（2026-12-23，用户反馈）
+
+- **状态**：已实施并部署生产（2026-12-23，版本 0.1.56，deployment `b62974ea`）。
+- **背景**：用户反馈三点：① 平板横屏页面有问题（竖屏/移动端还行）；② 从背单词-词卡关进单词详情有时卡 1–2 秒；③ 详情底部除「加入复习」外应同一行加「接下一个」，直接进入下一关或下一个单词。实测 1024 横屏四关 `.learn-col` 被 D-256 的 `.learn-col:has(> .learn-status)` 两栏规则变成 `220px 644px`——左栏只有一行 40px 高状态文字、下方大片空白，内容被压窄到 644px（D-256 为过 `check-layout3` 同构判定硬塞的，设计失误），根因确认是 0.1.52 这部分。
+- **决策**：
+  1. **横屏背词四关恢复真正的「本轮信息栏」**：`LearnShell.vue` 加回 `aside.learn-rail`（本轮 / 已完成 / 已跳过 / 今日新词 竖排 4 项，仅 1024 landscape 显示）；`patterns.css` 删 `.learn-col:has(> .learn-status)` 两栏规则，改 `.learn-main > .learn-wrap:has(> .learn-rail)` 两栏（`minmax(160px, 200px) minmax(0, 1fr)`）+ 横屏隐藏顶部 `.learn-status`；手机 / 竖屏不变（仍用顶部一行 learn-status）。`check-layout3` 三端差异靠 `.learn-rail` 可见性（1024 `learnRail:1`，768/375 为 0）。
+  2. **单词详情提速**：`listVocabulary(db, { eid })` 新增 `eid` 定点选项（candidates 循环按 eid 过滤，只 getMany 1 条 entry）；`WordDetailPage.load()` 改 `listVocabulary(db, { eid: id })` + `list[0]`，从词卡关进详情不再全量扫词库。
+  3. **详情「接下一个」**：`CardPage.openFullDetail()` 传 `from=learn` + `packId` + 原 query（kind/part/skip/eids/resume）；`WordDetailPanel` 加 `showNext` prop 与 `next` emit，`showNext` 时底部 `.row` 两按钮（加入复习 + 接下一个）；`WordDetailPage` 加 `fromLearn` 与 `goNext()`（`router.push` 回 `card` 带 `autoNext=1` + 原 query）；`CardPage.load()` 末尾 `route.query.autoNext === '1'` 时 `await next()`（advanceGate 推进下一关 / 下一词）。从词汇表 / 查词进入不显示「接下一个」。
+  4. **check-prod 音频检查走 R2**：0.1.54 音频迁 R2 后 `check:prod` 仍查站内 `content/audio/...` → 404；`scripts/check-prod.mjs` 改按 `VITE_AUDIO_BASE`（环境变量 → `.env.local` → 回退站内）拼音频 URL，缺失资源 404 也查音频域。
+  5. 升版本 0.1.56（`package.json` + `changelog.ts` 顶部 0.1.56 条目 + 重新生成 `public/content/changelog.json` 57 条）。
+- **影响**：`src/ui/components/LearnShell.vue`、`src/ui/components/WordDetailPanel.vue`、`src/ui/pages/CardPage.vue`、`src/ui/pages/WordDetailPage.vue`、`src/services/learning/library.ts`、`src/ui/patterns.css`、`scripts/check-prod.mjs`、`src/ui/pages/card-detail-shortcut.test.ts`、`src/ui/pages/exam-reading-speaking-unify.test.ts`、`package.json`、`src/shell/changelog.ts`、`public/content/changelog.json`、`DECISIONS.md`、`TASKS.md`。
+- **关联**：D-167、D-242、D-252、D-256、D-257、D-259；T-200、T-207。
+- **验证**（2026-12-23 实测）：`NODE_OPTIONS= npm run deploy` 过 check-release（本地 0.1.56 > 线上 0.1.54）+ `npm run check` **137 文件 / 807 项全过** + build（入口 `index-CdBkYohq.js` / 样式 `index-BMQypkdH.css`，precache 17 项 2084.31 KiB）+ wrangler 部署（deployment `b62974ea-ed90-42f1-a754-3af035f511ab`，经 Clash 代理）；`check:prod` **14/14**、生产浏览器冒烟 **28/28**（0 console error）；`check-layout3 --page learn,exam-practice,speaking-session` 三页通过（learn 1024 `learnRail:1`）；1024 横屏实拍确认四关左侧本轮信息栏饱满、内容不再被压窄。
+- **补记（0.1.55）**：工作区在 0.1.54 之后由其他会话升到 0.1.55 并提交（`312d8c1`）；本 0.1.56 部署按 D-259 直接以 0.1.56 为版本（线上仍 0.1.54，check-release 通过）。
 
 ## 3. 变更协议
 

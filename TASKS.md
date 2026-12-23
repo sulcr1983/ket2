@@ -2,7 +2,7 @@
 
 > **地位**：MVP-1 的唯一执行任务板；不是产品/契约真源。任务范围、验收以 BLUEPRINT、PRODUCT、DECISIONS、docs/spec 为准。已完成任务（T-001～T-181）与证据原文按 `docs/spec/00` §4（D-225）归档在 `docs/archive/TASKS-已完成-2026-12-17.md`。
 >
-> **当前**：2026-12-23；**0.1.54 已部署生产**（deployment `2be7c4e6-3a18-4492-b374-fedb455154d3`，入口 `assets/index-rt61hu9Q.js` / 样式 `assets/index-CEqtJcdb.css`，precache 17 项 2081.44 KiB，`npm run check` **137 文件 / 807 项全过**、`npm run check:release` 通过、`npm run check:pwa` 通过、`npm run check:prod` **14/14**、生产浏览器冒烟 **28/28**（0 console error，版本显示 `v0.1.54`）；快照 `tests/results/release-0.1.54-20261223-2148/`；回滚目标上一生产 deployment `bbb5c589-d0cf-4bb0-a233-ed1b9eec5933`（0.1.53）；无 `DOING`/`TODO`，阻塞 2 项（见 §2）。**本行是发布状态唯一真源**（D-225），其他文档只引用不抄写。
+> **当前**：2026-12-23；**0.1.56 已部署生产**（deployment `b62974ea-ed90-42f1-a754-3af035f511ab`，入口 `assets/index-CdBkYohq.js` / 样式 `assets/index-BMQypkdH.css`，precache 17 项 2084.31 KiB，`npm run check` **137 文件 / 807 项全过**、`npm run check:release` 通过、`npm run check:pwa` 通过、`npm run check:prod` **14/14**、生产浏览器冒烟 **28/28**（0 console error，版本显示 `v0.1.56`）；快照 `tests/results/release-0.1.56-20261223-2350/`；回滚目标上一生产 deployment `2be7c4e6`（0.1.54）；无 `DOING`/`TODO`，阻塞 2 项（见 §2）。**本行是发布状态唯一真源**（D-225），其他文档只引用不抄写。
 
 ---
 
@@ -21,18 +21,18 @@
 
 | 状态 | 数量 | 说明 |
 |---|---:|---|
-| 已完成 | 165 | T-001～T-181 归档 141 项（`docs/archive/TASKS-已完成-2026-12-17.md`）+ TASKS.md 当前 24 项（含 2026-12-23 T-201 / T-202 / T-204 / T-205 / T-206） |
+| 已完成 | 166 | T-001～T-181 归档 141 项（`docs/archive/TASKS-已完成-2026-12-17.md`）+ TASKS.md 当前 25 项（含 2026-12-23 T-201 / T-202 / T-204 / T-205 / T-206 / T-207） |
 | 待办 | 0 | — |
 | 阻塞 | 2 | T-104（仅缺 T-104c 真实双设备验证）、T-106（真机验收待用户执行） |
 | 末位验收 | 0 | — |
 | 后置 | 0 | — |
 | 下一阶段 | 0 | — |
 
-**下一项**：**T-104c 真实双设备验证（需两台真实设备）**；**T-106 真机验收**（`docs/spec/10` §10，需用户执行）；当前无 `DOING`/`TODO`。最近完成并已部署 T-201 / T-202（词库商店首屏筛选压缩 + Part 列表进度去重，版本 0.1.53，deployment `ed8d5a94`，证据 `tests/results/release-0.1.53-20261223-2021/`）；上一发布为 T-200（D-256：三模块任务页统一设计，版本 0.1.52，deployment `95695e0a`）。2026-12-23 完成 T-205（更新记录服务器化 + 独立页面 + 检查更新提速，D-258）与 T-206（部署强制写更新记录门禁，D-259），已部署 **0.1.54**（deployment `2be7c4e6`，`check:prod` 14/14、生产冒烟 28/28）。
+**下一项**：**T-104c 真实双设备验证（需两台真实设备）**；**T-106 真机验收**（`docs/spec/10` §10，需用户执行）；当前无 `DOING`/`TODO`。最近完成并已部署 T-201 / T-202（词库商店首屏筛选压缩 + Part 列表进度去重，版本 0.1.53，deployment `ed8d5a94`，证据 `tests/results/release-0.1.53-20261223-2021/`）；上一发布为 T-200（D-256：三模块任务页统一设计，版本 0.1.52，deployment `95695e0a`）。2026-12-23 完成 T-205（更新记录服务器化 + 独立页面 + 检查更新提速，D-258）与 T-206（部署强制写更新记录门禁，D-259），已部署 **0.1.54**（deployment `2be7c4e6`，`check:prod` 14/14、生产冒烟 28/28）。最近完成并已部署 **T-207**（D-260：平板横屏背词四关恢复「本轮信息栏」learn-rail、单词详情定点读取提速、详情底部「接下一个」按钮、check-prod 音频检查走 R2；版本 0.1.56，deployment `b62974ea`，证据 `tests/results/release-0.1.56-20261223-2350/`）。
 
 **时间盒**：D-064 目标 2026-12-20 全量 MVP-1（目标非承诺；未达只调日期不砍功能，改期需用户确认）。
 
-**状态口径**（D-092）：完成数与测试数以实测为准；`npm run check` 当前 **137 文件 / 807 项全过**（7 步：`check:static` + `typecheck` + `test` 三路并行；2026-12-23 实测，含 T-205/T-206）。
+**状态口径**（D-092）：完成数与测试数以实测为准；`npm run check` 当前 **137 文件 / 807 项全过**（7 步：`check:static` + `typecheck` + `test` 三路并行；2026-12-23 实测，含 T-205/T-206/T-207）。
 
 ---
 
