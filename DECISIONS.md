@@ -4,7 +4,7 @@
 >
 > **冲突**：按 `ENGINEERING.md` §2 冲突优先级（D-080 单一真源）；归档只读，仅用于追溯。
 >
-> **日期**：2026-12-23　**总数**：D-001～D-253（活跃正文 D-190～D-253；D-001～D-189 索引见 §1）。
+> **日期**：2026-12-23　**总数**：D-001～D-254（活跃正文 D-190～D-254；D-001～D-189 索引见 §1）。
 
 ---
 
@@ -1201,6 +1201,22 @@
 - **代价与门禁**：412 原型基线档视口 412 会命中 `<640`，`check-ui` 中受检学习页 `btnPrimary.minHeight` 由 52→44px（差 8px，超出 ±2px 容差），按 D-122 决策 5 在 `design/ui-exemptions.json` 逐页登记有意差异（reason/decision 齐全），不修改 `design/baseline-412.json`。
 - **影响**：`src/ui/patterns.css`、`design/ui-exemptions.json`、`DECISIONS.md`、`docs/spec/12-前端UI设计.md`、`docs/spec/14-UI设计规范.md`、`TASKS.md`、回归测试。
 - **关联**：D-122、D-143、D-150、D-252；T-197。
+
+#### D-254　拼写「看一眼」改为按住显示、松手隐藏（2026-12-23，用户反馈）
+
+- **状态**：已实施并部署生产（2026-12-23，版本 0.1.50，deployment `01bf1120`）。
+- **背景**：用户反馈背词最后一关的「看一眼」交互不对——「应该是按住就显示字母，放开手就消失」。D-166 曾把它从「点一次看到下一词」改成「点击后限时 2.5 秒自动隐藏」，但定时显示仍是**系统替孩子决定能看多久**：手一慢答案就消失，孩子反而不敢边看边拼；按住不放又能一直看，等于绕过限制。交互的可预测性比「防作弊式限时」更重要。
+- **决策**：拼写提示按钮改为「按住看拼写」，**按住期间显示完整拼写、松手立即隐藏**：
+  1. **指针路径**：`@pointerdown` 显示；`@pointerup`（松手）、`@pointerleave`（拖出按钮）、`@pointercancel`（系统手势打断）、`@blur`（失焦）一律隐藏。
+  2. **键盘路径等价**：Space / Enter 的 `keydown`（带 `.prevent` 屏蔽按钮默认 click）显示、`keyup` 隐藏；不允许做成只有鼠标可用的交互。
+  3. **删除定时器**：移除 `PEEK_MS` / `peekTimer` / `clearPeekTimer` 与 `onBeforeUnmount`；换词 `resetPerWord()` 直接复位 `peeked`。
+  4. **不用 `disabled` 表达状态**：`.btn:disabled` 带 `pointer-events: none`，按住时禁用会吞掉 `pointerup`，导致拼写永不消失；改用 `.btn--hold:active`（主色容器底）与 `.meta.is-peeked`（主色 + 粗体，D-143 强调档）表达。
+  5. **屏蔽长按系统手势**：新增 `.btn--hold`（`touch-action: manipulation` + `user-select` / `-webkit-user-select: none` + `-webkit-touch-callout: none`），否则移动端长按会变成选中文字 / 弹复制气泡；保留 `manipulation` 而非 `none`，让页面仍可滚动，手指滑走触发 `pointercancel` 顺带隐藏属期望行为。
+  6. **契约不变**：不计错次、不评 FSRS；每次按下 `recordHint` 一次，供结果页薄弱词判断。
+- **取代**：D-166 中「看一眼改为限时 2.5 秒显示」的交互形态；D-166 其余内容（dev 环境不注册 Service Worker）不变。
+- **影响**：`src/ui/pages/SpellPage.vue`、`src/ui/components.css`、`src/ui/pages/spelling-tile-wiring.test.ts`、`docs/spec/01` §3.5、`docs/spec/12` §4.10、`docs/spec/14` 拼写关、`DECISIONS.md`、`TASKS.md`。
+- **关联**：D-115、D-143、D-166；T-198。
+- **验证**（2026-12-23 实测）：`npm run typecheck` 通过；`npx vitest run src/ui/pages/spelling-tile-wiring.test.ts` **6/6**（新增 D-254 用例断言指针 + 键盘双向路径、无 `PEEK_MS`/`clearPeekTimer`、无 `:disabled="peeked"`、`.btn--hold` 含 `-webkit-touch-callout: none` 与 `touch-action: manipulation`）；`npm run check:classes` 43 文件 / 447 类名未定义 0；`npm run check:css` 通过（裸 px 0、未登记 `!important` 0、跨层覆盖 0、非标准断点 0）。
 
 ## 3. 变更协议
 

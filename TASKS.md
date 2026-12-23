@@ -2,7 +2,7 @@
 
 > **地位**：MVP-1 的唯一执行任务板；不是产品/契约真源。任务范围、验收以 BLUEPRINT、PRODUCT、DECISIONS、docs/spec 为准。已完成任务（T-001～T-181）与证据原文按 `docs/spec/00` §4（D-225）归档在 `docs/archive/TASKS-已完成-2026-12-17.md`。
 >
-> **当前**：2026-12-23；**0.1.49 已部署生产**（deployment `ec5affab`，入口 `assets/index-CULo-Jgy.js` / 样式 `assets/index-C6J4CxzV.css`，precache 17 项，`npm run check` **133 文件 / 783 项全过**、`npm run check:prod` **12/12**、生产浏览器冒烟 **28/28**（0 console error，版本显示 `v0.1.49`）；快照 `tests/results/release-0.1.49-20261223-1155/`；回滚目标上一生产 deployment `5de3ecaf`；无 `DOING`/`TODO`，阻塞 2 项（见 §2）。**本行是发布状态唯一真源**（D-225），其他文档只引用不抄写。
+> **当前**：2026-12-23；**0.1.50 已部署生产**（deployment `01bf1120`，入口 `assets/index-K4q0HKEe.js` / 样式 `assets/index-DBNK5Zr1.css`，precache 17 项，`npm run check` **133 文件 / 784 项全过**、`npm run check:prod` **12/12**、生产浏览器冒烟 **28/28**（0 console error，版本显示 `v0.1.50`）；快照 `tests/results/release-0.1.50-20261223-1220/`；回滚目标上一生产 deployment `ec5affab`；无 `DOING`/`TODO`，阻塞 2 项（见 §2）。**本行是发布状态唯一真源**（D-225），其他文档只引用不抄写。
 
 ---
 
@@ -28,7 +28,7 @@
 | 后置 | 0 | — |
 | 下一阶段 | 0 | — |
 
-**下一项**：**T-104c 真实双设备验证（需两台真实设备）**；**T-106 真机验收**（`docs/spec/10` §10，需用户执行）；当前无 `DOING`/`TODO`。最近完成并已部署 T-197（D-252 / D-253：全站响应式密度分档、学习页额度入口收敛与窄手机底栏 44px，版本 0.1.49，deployment `ec5affab`，证据 `tests/results/release-0.1.49-20261223-1155/`）；上一发布为 T-196（D-251：统计页信息架构与可读性修正，随 0.1.48 的 `bfb374c3` 部署）。
+**下一项**：**T-104c 真实双设备验证（需两台真实设备）**；**T-106 真机验收**（`docs/spec/10` §10，需用户执行）；当前无 `DOING`/`TODO`。最近完成并已部署 T-198（D-254：拼写「看一眼」改为按住显示、松手隐藏，版本 0.1.50，deployment `01bf1120`，证据 `tests/results/release-0.1.50-20261223-1220/`）；上一发布为 T-197（D-252 / D-253：全站响应式密度分档与学习页额度入口收敛，版本 0.1.49，deployment `ec5affab`）。
 
 **时间盒**：D-064 目标 2026-12-20 全量 MVP-1（目标非承诺；未达只调日期不砍功能，改期需用户确认）。
 
@@ -58,6 +58,17 @@
     - [x] T-193e 验证：`npm run check`、`npm run build`、`node scripts/check-pages.mjs --page stats`、多端截图
   - 验收：切词库后旧历史仍在趋势/热力/日历；今日与范围数字不混用；新指标可追溯到 `reviews/events/cards`；空数据不出空图；全量门禁通过。
   - 证据：`npm run check` **129 文件 / 763 项全过**（含 typecheck/static，2026-12-22 实测）；`npm run check:css` 通过；`node scripts/check-pages.mjs --page stats` **5 档 0 失败**（`tests/results/pages-2026-12-23.json`、`tests/results/screenshots/pages-2026-12-23/`）；Playwright 夹具实测统计页 5 个 canvas、无 `正在汇总`、0 console error、1024/768/375 截图正常；`NODE_OPTIONS= npm run build` 通过（v0.1.48，**未部署**）；只读诊断 `delivery/research/2026-12-22-统计诊断.md`。真实设备 Console 诊断待用户回填；生产部署需用户明确授权。
+
+- [x] **T-198 拼写「看一眼」改为按住显示、松手隐藏（D-254）** — DONE 2026-12-23（用户反馈「应该是按住就显示字母，放开手就消失」）
+  - 依据：D-254（取代 D-166 的限时显示形态）；`docs/spec/01` §3.5、`docs/spec/12` §4.10、`docs/spec/14` 拼写关。
+  - 交付物：
+    - [x] `SpellPage.vue`：`peek` / `unpeek` 改为按住显示；指针路径 `@pointerdown` 显示，`@pointerup` / `@pointerleave` / `@pointercancel` / `@blur` 隐藏；键盘路径 Space / Enter 的 `keydown`（`.prevent`）显示、`keyup` 隐藏
+    - [x] 删除 `PEEK_MS` / `peekTimer` / `clearPeekTimer` 与 `onBeforeUnmount`；换词 `resetPerWord()` 直接复位 `peeked`
+    - [x] 去掉 `:disabled="peeked"`（`.btn:disabled` 带 `pointer-events: none`，会吞掉 `pointerup` 导致拼写永不消失），按钮文案改「按住看拼写」
+    - [x] `components.css` 新增 `.btn--hold`（`touch-action: manipulation` + `user-select` / `-webkit-touch-callout: none`）屏蔽移动端长按选词与复制气泡；`.btn--hold:active` 与 `.meta.is-peeked` 表达按住态
+    - [x] 同步 `spelling-tile-wiring.test.ts`（新增 D-254 用例，不删既有断言）、`DECISIONS.md` D-254、`docs/spec/01` / `12` / `14`
+  - 验收：按住期间显示完整拼写、松手/拖出/失焦立即隐藏；不计错次、不评 FSRS；移动端长按不触发系统选词；全量门禁通过。
+  - 证据：`npm run typecheck` 通过；`npx vitest run src/ui/pages/spelling-tile-wiring.test.ts` **6/6**；`npm run check:classes` 43 文件 / 447 类名未定义 0；`npm run check:css` 通过（裸 px 0、未登记 `!important` 0、跨层覆盖 0、非标准断点 0）；全量 `npm run check` **133 文件 / 784 项全过**；`NODE_OPTIONS= npm run build` 通过（入口 `index-K4q0HKEe.js`）；**先经 preview 分支 `preview-0150`（`3d1f647c`）真实浏览器实测**：默认 `w······` → `pointerdown` 后 `website`（类 `meta center is-peeked`、色 `rgb(13, 59, 46)`）→ `pointerup` 后回 `w······`，`showsFullWordWhileHeld` 与 `hiddenAfterRelease` 均为 true，`.btn--hold` 计算样式 `touch-action: manipulation` / `user-select: none`；已部署生产 deployment `01bf1120`，`npm run check:prod` **12/12**、生产冒烟 **28/28**（0 console error，奖励页通过），深度点击 22/23（唯一失败「结果页→奖励」与 `release-0.1.49` 同名同因，`errors: 0`、`badResponses: []`，非本次回归），快照 `tests/results/release-0.1.50-20261223-1220/`。
 
 - [x] **T-197 全站响应式密度分档与学习页额度入口收敛（D-252 / D-253）** — DONE 2026-12-23（用户反馈 + ui-ux-pro-max / M3 / Apple HIG 调研；已随 0.1.49 部署生产 `ec5affab`）
   - 依据：D-252；用户 2026-12-23 截图反馈「顶部两行字乱堆、下方高度太大」，并明确 +1/−1 不应在每个单词里显示、应归到背词设置；随后要求全站逐页盘点，移动端收紧行高、平板端放宽且左右上下都考虑到。
