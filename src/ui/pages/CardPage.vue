@@ -160,6 +160,8 @@ async function load() {
   media.value = entry.value
     ? await getWordMedia(db, entry.value.eid).catch(() => null)
     : null
+  // 从详情页「接下一个」返回：载入完成后自动推进到下一关 / 下一个单词（D-260）
+  if (route.query.autoNext === '1') await next()
 }
 
 const gates = ref<ResolvedGateConfig>()
@@ -238,7 +240,12 @@ async function next() {
 function openFullDetail(): void {
   const eid = entry.value?.eid
   if (!eid) return
-  void router.push({ name: 'wordDetail', query: { eid } })
+  // 带上来源信息：详情页据此显示「接下一个」，并回到学习流自动继续下一关/下一个单词（D-260）
+  const q: Record<string, string> = { eid, from: 'learn', packId: packId.value }
+  for (const key of ['kind', 'part', 'skip', 'eids', 'resume'] as const) {
+    if (route.query[key]) q[key] = String(route.query[key])
+  }
+  void router.push({ name: 'wordDetail', query: q })
 }
 
 async function exit() {

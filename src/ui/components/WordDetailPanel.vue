@@ -25,13 +25,16 @@ const props = withDefaults(
     sourceName?: string
     bucketLabel?: string
     isLearned?: boolean
+    /** 从学习流（词卡关）进入时为 true：底部显示「加入复习 + 接下一个」两按钮 */
+    showNext?: boolean
   }>(),
-  { image: '', wordAudio: '', exampleAudio: '', examples: () => [], sourceName: '', bucketLabel: '', isLearned: false },
+  { image: '', wordAudio: '', exampleAudio: '', examples: () => [], sourceName: '', bucketLabel: '', isLearned: false, showNext: false },
 )
 
 const emit = defineEmits<{
   (e: 'favorite', item: VocabularyItem): void
   (e: 'drill', item: VocabularyItem): void
+  (e: 'next'): void
 }>()
 
 const examplePlaying = ref(false)
@@ -220,7 +223,15 @@ function fmtDate(value: unknown): string {
       </details>
     </section>
 
-    <button class="btn btn--primary btn--sm grow" type="button" @click="emit('drill', item)">
+    <div v-if="showNext" class="row">
+      <button class="btn btn--secondary btn--sm grow" type="button" @click="emit('drill', item)">
+        加入复习
+      </button>
+      <button class="btn btn--primary btn--sm grow" type="button" @click="emit('next')">
+        接下一个
+      </button>
+    </div>
+    <button v-else class="btn btn--primary btn--sm grow" type="button" @click="emit('drill', item)">
       加入复习
     </button>
   </div>

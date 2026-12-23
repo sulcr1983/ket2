@@ -582,6 +582,11 @@
   flex: 0 0 auto;
 }
 
+/* 横屏「本轮信息栏」：仅 1024 landscape 显示（横屏块里 display:flex）；手机 / 竖屏隐藏。 */
+.learn-rail {
+  display: none;
+}
+
 /* 学习内容区：状态栏贴顶，五关内容（slot）在平板居中/填充；
    手机屏高度有限，不强制撑满与垂直居中，避免卡片上下堆出大块空白（D-252）。 */
 .learn-body {
@@ -1249,19 +1254,26 @@
     grid-column: 1 / -1;
   }
 
-  /* D-256 补：修复 D-252 移除 learn-rail 后背词四关（LearnShell）768/1024 结构同构。
-     横屏把「进度信息栏」learn-status 侧置为左栏 + 主区（spec 14 学习四关横屏骨架）。
-     仅匹配含 learn-status 的 LearnShell 页，不误伤 exam（qcard）/ speaking（自定义 learn-col）。 */
-  .learn-col:has(> .learn-status) {
-    display: grid;
-    grid-template-columns: minmax(180px, 220px) minmax(0, 1fr);
-    align-items: start;
-    gap: var(--space-4);
+  /* D-256 修订：背词四关（LearnShell）横屏用真正的「本轮信息栏」learn-rail（竖排 4 项）+ 主区，
+     替代原先把一行 learn-status 硬塞左栏（220px 只有 40px 高文字、左栏大片空白、内容被挤 644px）。
+     手机 / 竖屏不显示 learn-rail，仍用顶部一行 .learn-status（D-252）。
+     check-layout3 三端结构差异靠 .learn-rail 可见性（1024 显示 / 768、375 隐藏）。 */
+  .learn-main > .learn-wrap:has(> .learn-rail) {
+    grid-template-columns: minmax(160px, 200px) minmax(0, 1fr);
   }
 
-  .learn-col:has(> .learn-status) > .learn-status {
-    white-space: normal;
+  .learn-main > .learn-wrap > .learn-rail {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
     align-self: start;
+    position: sticky;
+    top: 0;
+  }
+
+  /* 横屏信息已在 learn-rail，隐藏顶部一行状态 */
+  .learn-main .learn-status {
+    display: none;
   }
 }
 

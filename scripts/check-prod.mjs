@@ -27,6 +27,22 @@ const baseArg = args.indexOf('--base')
 const BASE = (baseArg >= 0 ? args[baseArg + 1] : process.env.PROD_BASE || 'https://ket2.pages.dev').replace(/\/$/, '')
 const SKIP_VERSION = args.includes('--skip-version')
 
+/**
+ * 音频根地址（0.1.54 / D-259 起音频迁到 R2）：优先环境变量，其次 .env.local 的 VITE_AUDIO_BASE，
+ * 都没有时回退到站内 `/content/audio`（旧部署形态）。
+ */
+function readAudioBase() {
+  const fromEnv = (process.env.VITE_AUDIO_BASE || '').trim()
+  if (fromEnv) return fromEnv.replace(/\/+$/, '')
+  const envFile = resolve(root, '.env.local')
+  if (existsSync(envFile)) {
+    const m = readFileSync(envFile, 'utf8').match(/^\s*VITE_AUDIO_BASE\s*=\s*(.+?)\s*$/m)
+    if (m && m[1]) return m[1].trim().replace(/\/+$/, '')
+  }
+  return `${BASE}/content/audio`
+}
+const AUDIO_BASE = readAudioBase()
+
 const pkg = JSON.parse(readFileSync(resolve(root, 'package.json'), 'utf8'))
 const localHtml = readFileSync(resolve(root, 'dist/index.html'), 'utf8')
 const localEntry = localHtml.match(/assets\/index-[A-Za-z0-9_-]+\.js/)?.[0] ?? ''
@@ -90,10 +106,10 @@ async function main() {
     'content/pack-catalog.json',
     ...(poolVer ? [`content/pool/${poolVer}.manifest.json`] : []),
     ...(readPack ? [`${String(readPack.baseUrl).replace(/^\//, '')}/pack.json`] : []),
-    'content/audio/w/available.mp3',
+    `${AUDIO_BASE}/w/available.mp3`,
     'content/images/w/ball.svg',
     // D-244：build 会裁剪非核心词音频，样例改用核心词 about（与 prune 后的 dist 一致）。
-    'content/audio/e2/about_0.mp3',
+    `${AUDIO_BASE}/e2/about_0.mp3`,
     // D-162：注册改为 shell/pwa.ts 原生注册（injectRegister: false），不再生成 registerSW.js
     'sw.js',
     // D-258：更新记录由服务器分发
@@ -102,9 +118,11 @@ async function main() {
   if (!poolVer) bad('目录池版本', 'pack-catalog.json 里读不到 poolVer')
   if (!readPack) bad('目录词包', 'pack-catalog.json 里没有可用的 pack')
   for (const path of assets) {
-    const r = await head(`${BASE}/${path}`)
-    if (r.status === 200) ok(path, r.type || '200')
-    else bad(path, `HTTP ${r.status}`)
+    const url = path.startsWith('http') ? path : `${BASE}/${path}`
+    const label = path.startsWith('http') ? path.replace(/^https?:\/\//, '') : path
+    const r = await head(url)
+    if (r.status === 200) ok(label, r.type || '200')
+    else bad(label, `HTTP ${r.status}`)
   }
 
   // 2.5) 更新记录服务器分发数据（D-258）：必须 200 且内容版本与 package.json 一致
@@ -123,7 +141,7 @@ async function main() {
   }
 
   // 3) 缺失资源必须 404
-  const missing = await head(`${BASE}/content/audio/w/zzzz-not-a-word.mp3`)
+  const missing = await head(`${AUDIO_BASE}/w/zzzz-not-a-word.mp3`)
   if (missing.status === 404) ok('缺失资源 404', '正确')
   else bad('缺失资源 404', `期望 404，实际 ${missing.status}`)
 

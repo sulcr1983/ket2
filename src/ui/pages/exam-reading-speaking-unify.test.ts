@@ -15,7 +15,8 @@ describe('exam / reading / speaking task pages unify (D-256)', () => {
   it('drops the 本轮 number card from exam and speaking task pages', () => {
     expect(exam).not.toContain('class="learn-rail')
     expect(speaking).not.toContain('class="learn-rail')
-    expect(patterns).not.toContain('.learn-rail')
+    // LearnShell 四关横屏恢复真正的「本轮信息栏」learn-rail（D-256 修订）；exam / speaking 仍无该侧栏
+    expect(patterns).toContain('.learn-rail')
     expect(components).not.toContain('.learn-rail')
   })
 

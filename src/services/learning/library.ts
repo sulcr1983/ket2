@@ -4,6 +4,8 @@ import { getAll, get, getMany, idbRequest, txDone } from '@/platform/idb'
 
 export interface LibraryOptions {
   packId?: string
+  /** 只取指定 eid 的词（详情页定点读取，避免全量扫当前词库造成卡顿） */
+  eid?: string
   masteredMinStability?: number
   wrongOnly?: boolean
   favOnly?: boolean
@@ -174,6 +176,7 @@ export async function listVocabulary(
   const candidates: Array<{ eid: string; task?: string; card?: CardRecord; bucket: MasteryBucket }> = []
 
   for (const word of pack.words ?? []) {
+    if (options.eid && word.eid !== options.eid) continue
     const card = byKey.get(cardKeyFor(packId, word))
     if (options.wrongOnly && card?.wrong !== true) continue
     if (options.favOnly && card?.fav !== true) continue

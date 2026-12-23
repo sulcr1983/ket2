@@ -10,10 +10,11 @@ describe('word card full-detail shortcut (D-242)', () => {
     const card = read('src/ui/pages/CardPage.vue')
     const vocab = read('src/ui/pages/VocabPage.vue')
     const detail = read('src/ui/pages/WordDetailPage.vue')
-    // 词卡「查看详情」跳独立详情页
+    // 词卡「查看详情」跳独立详情页（D-260：带 from=learn + packId，详情页据此显示「接下一个」）
     expect(card).toContain('aria-label="查看详情"')
     expect(card).toContain('@click="openFullDetail"')
-    expect(card).toContain("router.push({ name: 'wordDetail', query: { eid } })")
+    expect(card).toContain("router.push({ name: 'wordDetail', query: q })")
+    expect(card).toContain("from: 'learn'")
     // 词汇表点词跳同一独立详情页，且不再内嵌 Sheet / 右侧详情栏
     expect(vocab).toContain("router.push({ name: 'wordDetail', query: { eid } })")
     expect(vocab).not.toContain('SheetShell')

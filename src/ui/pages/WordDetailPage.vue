@@ -123,8 +123,8 @@ async function load(): Promise<void> {
       error.value = '缺少单词标识'
       return
     }
-    const list = await listVocabulary(db)
-    let found = list.find((i) => i.eid === id) ?? null
+    const list = await listVocabulary(db, { eid: id })
+    let found = list[0] ?? null
     if (!found) {
       // 词不在当前包（跨包学习 / 复习 / 旧池迁移）：回退全池 entries，详情页不空
       const entry = await get<PoolEntry>(db, 'entries', id)
@@ -170,6 +170,23 @@ function drill(v: VocabularyItem): void {
 function back(): void {
   // 有应用内历史就回真实来路（从词汇表或词卡进来都能正确返回）
   backNav.back({ name: 'vocab' })
+}
+
+/** 是否从学习流（词卡关「查看详情」）进入：只有这里才显示「接下一个」 */
+const fromLearn = computed(() => route.query.from === 'learn')
+
+/** 详情页底部「接下一个」：回到学习流并自动继续（进入下一关 / 下一个单词）。 */
+function goNext(): void {
+  const packIdParam = String(route.query.packId ?? '')
+  if (!packIdParam) {
+    router.back()
+    return
+  }
+  const q: Record<string, string> = { autoNext: '1' }
+  for (const key of ['kind', 'part', 'skip', 'eids', 'resume'] as const) {
+    if (route.query[key]) q[key] = String(route.query[key])
+  }
+  void router.push({ name: 'card', params: { packId: packIdParam }, query: q })
 }
 
 onMounted(load)
@@ -218,8 +235,10 @@ watch(() => route.query.eid, (id) => { if (id) void load() })
           :source-name="sourceName"
           :bucket-label="BUCKET_LABEL[item.bucket]"
           :is-learned="isLearned"
+          :show-next="fromLearn"
           @favorite="toggleFav"
           @drill="drill"
+          @next="goNext"
         />
       </div>
     </div>
