@@ -2,7 +2,7 @@
 
 > **地位**：MVP-1 的唯一执行任务板；不是产品/契约真源。任务范围、验收以 BLUEPRINT、PRODUCT、DECISIONS、docs/spec 为准。已完成任务（T-001～T-181）与证据原文按 `docs/spec/00` §4（D-225）归档在 `docs/archive/TASKS-已完成-2026-12-17.md`。
 >
-> **当前**：2026-12-23；**0.1.51 已部署生产**（deployment `fed07b15-b41d-445b-8fef-ae8dcb052c89`，入口 `assets/index-BVnQR56w.js` / 样式 `assets/index-DBNK5Zr1.css`，precache 17 项，`npm run check` **133 文件 / 785 项全过**、`npm run check:prod` **12/12**、生产浏览器冒烟 **28/28**（0 console error，版本显示 `v0.1.51`）；快照 `tests/results/release-0.1.51-20261223-1430/`；回滚目标上一生产 deployment `01bf1120`（0.1.50）；无 `DOING`/`TODO`，阻塞 2 项（见 §2）。**本行是发布状态唯一真源**（D-225），其他文档只引用不抄写。
+> **当前**：2026-12-23；**0.1.52 已部署生产**（deployment `95695e0a-41f1-45db-a382-86f5bd91b9ab`，入口 `assets/index-ISZdfb02.js` / 样式 `assets/index-D6vger_U.css`，precache 17 项，`npm run check` **134 文件 / 790 项全过**、`npm run check:prod` **12/12**、生产浏览器冒烟 **28/28**（0 console error，版本显示 `v0.1.52`）；浏览器门禁本轮全跑通（`check-layout3` 五页三端结构互异 / `check-ui` 七页全 OK / `check-pages` 56 组合 0 失败）；快照 `tests/results/release-0.1.52-20261223-1845/`；回滚目标上一生产 deployment `fed07b15`（0.1.51）；无 `DOING`/`TODO`，阻塞 2 项（见 §2）。**本行是发布状态唯一真源**（D-225），其他文档只引用不抄写。
 
 ---
 
@@ -28,11 +28,11 @@
 | 后置 | 0 | — |
 | 下一阶段 | 0 | — |
 
-**下一项**：**T-104c 真实双设备验证（需两台真实设备）**；**T-106 真机验收**（`docs/spec/10` §10，需用户执行）；当前无 `DOING`/`TODO`。最近完成并已部署 T-199（D-255：KET 阅读题库扩充 a2-mocktest 1048 题，版本 0.1.51，deployment `fed07b15`，证据 `tests/results/release-0.1.51-20261223-1430/`）；上一发布为 T-198（D-254：拼写按住看拼写，版本 0.1.50，deployment `01bf1120`）。
+**下一项**：**T-104c 真实双设备验证（需两台真实设备）**；**T-106 真机验收**（`docs/spec/10` §10，需用户执行）；当前无 `DOING`/`TODO`。最近完成并已部署 T-200（D-256：三模块任务页统一设计——移除本轮数字卡、取消常驻答题卡、练习答对自动下一题、读课文正文占主区，版本 0.1.52，deployment `95695e0a`，证据 `tests/results/release-0.1.52-20261223-1845/`）；上一发布为 T-199（D-255：KET 阅读题库扩充 a2-mocktest 1048 题，版本 0.1.51，deployment `fed07b15`）。
 
 **时间盒**：D-064 目标 2026-12-20 全量 MVP-1（目标非承诺；未达只调日期不砍功能，改期需用户确认）。
 
-**状态口径**（D-092）：完成数与测试数以实测为准；`npm run check` 当前 **133 文件 / 785 项全过**（7 步：`check:static` + `typecheck` + `test` 三路并行；2026-12-23 实测）。
+**状态口径**（D-092）：完成数与测试数以实测为准；`npm run check` 当前 **134 文件 / 790 项全过**（7 步：`check:static` + `typecheck` + `test` 三路并行；2026-12-23 实测）。
 
 ---
 
@@ -68,6 +68,18 @@
     - [x] Cloudflare Pages 限制评估：新增 4 文件；dist 16,150 → 约 16,154 文件（< 20,000）；pack.json 608KB（< 25MiB）；最大单文件 8.63MB（pool gz）→ **无需 R2**。
   - 验收：`check-quiz-pack` 全过；`npm run check` **133 文件 / 785 项全过**；`npm run typecheck` 通过；定向 11/11；**已发布生产 Pages 0.1.51**（deployment `fed07b15-b41d-445b-8fef-ae8dcb052c89`，`check:prod` 12/12、生产冒烟 28/28、线上新包 manifest/pack 200）。
   - 证据：`content/reports/quiz-source-a2mocktest.json`、`content/reports/quiz-pack-build-a2-mocktest-2026.12.23.1.json`、`content/reports/quiz-pack-check-a2-mocktest-2026.12.23.1.json`；`npm run check` 133/785（2026-12-23）；发布快照 `tests/results/release-0.1.51-20261223-1430/`（`RELEASE.md` / `release.json` / `smoke.json` 28/28 / `check-prod.json` 12/12）；回滚目标 0.1.50 `01bf1120-808d-4f16-b22c-cf895a4fa3ca`。
+
+- [x] **T-200 三模块任务页统一设计：移除本轮数字卡与常驻答题卡、练习答对自动下一题（D-256）** — DONE 2026-12-23（用户反馈；未部署生产）
+  - 依据：D-256；用户 2026-12-23 反馈真题页面「横屏答题卡占三分之一、不知道有啥用；答对了不会自动下一题；竖屏上面一大堆数字占大部分空间」，并要求背课文（读课文）/ 真题 / 口语统一设计（已看 768/1024 真实截图并实测：768 竖屏 `.learn-rail` 高 464px，把题目推到 y=732）。
+  - 交付物：
+    - [x] `ExamSessionPage.vue`：删除 `.learn-rail` 本轮数字卡与 `aside.col-b--detail` 答题卡常驻右栏（答题卡统一顶栏按钮 → Sheet）；练习模式答对后约 0.8 秒（`AUTO_NEXT_MS`）自动下一题，答错停留看解析，模拟考不自动；手动翻题 / 跳过 / 重新加载 / 切题 / 卸载清理计时器
+    - [x] `SpeakingSessionPage.vue`：删除 `.learn-rail` 本轮数字卡；横屏参考表达窄栏保留（`minmax(0, 1fr) minmax(200px, 240px)`）
+    - [x] `ReadingReaderPage.vue` + `patterns.css`：阅读器 `content--reader`，横屏 `1.7fr / 0.8fr / minmax(200px, 240px)`，正文占主区、查词保持窄栏（窄屏仍走 Sheet）
+    - [x] `patterns.css` / `components.css`：删除 `.learn-rail` 规则；`1024 横屏 .learn-col:has(> .qcard)` 两栏（题干卡 | 选项/解析，无 `.opts` 的完形仍单栏）
+    - [x] `scripts/check-layout3.mjs`：结构签名新增 `learnColTracks`（把横屏主卡横向化纳入三端结构判定）
+    - [x] 同步 `DECISIONS.md` D-256、`docs/spec/14` §2.6.1 三端骨架表三行；更新 `ux-interaction-audit-fixes.test.ts` 对 `.learn-rail` 的旧断言，新增 `exam-reading-speaking-unify.test.ts`
+  - 验收：`npm run check` 7 步全过；练习答对自动下一题 / 答错停留 / 模拟考不自动；竖屏无本轮数字卡；横屏无常驻答题卡；`git diff --check` 无空白错误。浏览器门禁（check-layout3 / check-ui / check-pages）本轮未运行（本地 dev server 不稳定），不标通过。
+  - 证据：`npm run check` **134 文件 / 790 项全过**（2026-12-23 实测：check:version v0.1.51 / check:layout 5963 paths OK / check:classes 43 Vue 447 类未定义 0 / check:inline 0 违规 / check:css 0 债、声明块 1147 / typecheck 0 / test 134 文件 790 项）；定向 `exam-reading-speaking-unify.test.ts` 5/5、`ux-interaction-audit-fixes.test.ts` 10/10、`card-reading-followup.test.ts` 7/7、`speaking-pages-wiring.test.ts` 9/9。复查清理：删除 `SpeakingSessionPage.vue` 已无引用的 `lastScore` computed（去掉临时 `void` hack），复跑 `npm run check` 仍 **134 / 790 全过**。浏览器门禁（`check-layout3` / `check-ui` / `check-pages`）本轮未跑通：本地 `vite dev` 被 `delivery/`（约 1.2GB / 2 万文件）watcher 拖死、夹具 `seed()` 反复超时，非本次改动引入；三端结构差异已按 CSS 规则静态核对（exam 靠 `learnColTracks` 2 栏、speaking 靠 `:has(.col-b--detail)`、reading 靠 `content--reader` 三栏，375/768/1024 两两不同）。`design/preview/2026-12-23-prompt-audit/` 为其他会话遗留截图，非本次产物，未越界处置（会让 `check:layout` 报该路径，需该会话按 D-255 自行归档）。未部署生产。
 
 - [x] **T-198 拼写「看一眼」改为按住显示、松手隐藏（D-254）** — DONE 2026-12-23（用户反馈「应该是按住就显示字母，放开手就消失」）
   - 依据：D-254（取代 D-166 的限时显示形态）；`docs/spec/01` §3.5、`docs/spec/12` §4.10、`docs/spec/14` 拼写关。

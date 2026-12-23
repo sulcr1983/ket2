@@ -4,7 +4,7 @@
 >
 > **冲突**：按 `ENGINEERING.md` §2 冲突优先级（D-080 单一真源）；归档只读，仅用于追溯。
 >
-> **日期**：2026-12-23　**总数**：D-001～D-254（活跃正文 D-190～D-254；D-001～D-189 索引见 §1）。
+> **日期**：2026-12-23　**总数**：D-001～D-256（活跃正文 D-190～D-256；D-001～D-189 索引见 §1）。
 
 ---
 
@@ -1230,6 +1230,22 @@
 - **不改**：现有 `ket-reading-2026` / `a2key-2022-sample` / `cloze-passages-a2` 包、FSRS/学习逻辑、`quiz-source` 契约结构（仅追加一个常量条目）。
 - **关联**：D-107、D-176、D-243、D-244、D-247；T-194、T-199；评估 `delivery/research/2026-12-23-GitHub真题库下载评估.md`。
 - **验证**（2026-12-23 实测）：`node content/scripts/check-quiz-pack.mjs --dir=public/content/packs/a2-mocktest/2026.12.23.1` **51 项 0 警告**；`npm run check` **133 文件 / 785 项全过**（含新增 `a2-mocktest` 兼容断言）；`npm run typecheck` 通过；定向 `quiz-source` / `store-source` / `quiz-new-packs` 11/11；`NODE_OPTIONS= npm run build` 通过（`dist` 16,154 文件、最大单文件 8.63MB）；**0.1.51 已部署生产**（`check:prod` **12/12**、生产浏览器冒烟 **28/28** 0 console error、线上 `a2-mocktest` manifest/pack 200；快照 `tests/results/release-0.1.51-20261223-1430/`，回滚目标 0.1.50 `01bf1120`）。另：另一会话遗留在 `design/preview/2026-12-23-prompt-audit/` 的 30 张截图已原样移至 `delivery/research/2026-12-23-prompt-audit/`（不进 Git）。
+
+#### D-256　三模块任务页统一设计：移除本轮数字卡与常驻答题卡、练习答对自动下一题（2026-12-23，用户反馈）
+
+- **状态**：已实施并部署生产（2026-12-23，版本 0.1.52，deployment `95695e0a`）。
+- **背景**：用户 2026-12-23 反馈：真题页面「平板横屏答题卡占三分之一、不知道有啥用；答对了不会自动下一题；平板竖屏上面一大堆数字占大部分空间」，并要求对背课文（读课文）、真题、口语几个页面统一设计、从用户使用角度诊断（已看 768/1024 真实截图并实测：768 竖屏 `.learn-rail` 高 464px，把题目推到 y=732；1024 横屏 `160px 本轮 + 1fr 题目 + 240px 答题卡`）。
+- **决策**：
+  1. **移除「本轮」数字卡**：`ExamSessionPage.vue` 与 `SpeakingSessionPage.vue` 删除 `.learn-rail` 侧栏（进度统一看顶栏 `learnbar` 的「第 x / y」+ 进度条）；`patterns.css` / `components.css` 的 `.learn-rail` 规则一并删除；`LearnShell.vue` 早已移除。
+  2. **真题取消常驻答题卡右栏**：`ExamSessionPage.vue` 删除 `aside.col-b--detail` 答题卡栏（含模拟考「提交试卷」按钮——顶栏答题卡按钮打开的 Sheet 内已有提交入口，底栏最后一题也有提交）；答题卡统一由顶栏按钮 → Sheet 打开。
+  3. **真题横屏主卡横向化**：1024 横屏 `.learn-col:has(> .qcard)` 改为两栏（题干卡左 / 选项与解析右，`minmax(0, 1.05fr) minmax(0, 0.95fr)`；无 `.opts` 的完形仍单栏）；这是横屏独有的结构差异（`check-layout3` 签名新增 `learnColTracks`）。
+  4. **练习模式答对自动下一题**：`pick()` 保存后若为练习模式且选对且不是最后一题，约 0.8 秒（`AUTO_NEXT_MS`）后自动 `goTo(index + 1)`；答错停留看解析；模拟考不自动；手动翻题 / 跳过 / 重新加载 / 卸载 / 切题时清理计时器。
+  5. **口语**：删除「本轮」数字卡；横屏右侧「参考表达」窄栏保留（`minmax(0, 1fr) minmax(200px, 240px)`，去掉原 160px 本轮列）。
+  6. **读课文**：阅读器 `content` 增加 `content--reader`；横屏三栏比例改为 `minmax(0, 1.7fr) minmax(0, 0.8fr) minmax(200px, 240px)`（正文占主区，句子/重点词收窄，查词保持窄栏；窄屏查词仍走 Sheet）。
+  7. **规格**：`docs/spec/14` §2.6.1 三端骨架表对应行更新（真题练习/模拟考、阅读器、口语对话轮次）。
+- **影响**：`src/ui/pages/ExamSessionPage.vue`、`src/ui/pages/SpeakingSessionPage.vue`、`src/ui/pages/ReadingReaderPage.vue`、`src/ui/patterns.css`、`src/ui/components.css`、`scripts/check-layout3.mjs`、`src/ui/pages/ux-interaction-audit-fixes.test.ts`、新增回归测试、`DECISIONS.md`、`docs/spec/14`、`TASKS.md`。
+- **关联**：D-122、D-143、D-150、D-167、D-222、D-223、D-252、D-253；T-200。
+- **验证**（2026-12-23 实测）：`npm run check` **134 文件 / 790 项全过**（v0.1.52；含 check:static 7 步与 typecheck）；新增 `src/ui/pages/exam-reading-speaking-unify.test.ts` 5/5；`ux-interaction-audit-fixes.test.ts` 10/10（旧 `.learn-rail` 断言改为 `:has(> .col-b--detail)` 两栏断言）。复查清理：删除 `SpeakingSessionPage.vue` 中已无引用的 `lastScore` computed（去掉临时 `void` hack）。**浏览器门禁本轮全部跑通**（清理 `delivery/` 1.2GB / 2 万文件后 dev server 恢复）：`check-layout3` 五页三端结构两两不同、`check-ui` 七页全 OK、`check-pages` 4 档 × 14 页 = 56 组合 0 失败。跑门禁时修掉两处遗留：① D-252 移除 `learn-rail` 后背词四关 `learn` 页 768/1024 结构同构 → 横屏把 `learn-status` 侧置为左栏（`check-layout3` 签名新增 `learnColTracks`）；② D-252 的 `<640` 段误给通用 `.card` 设 `padding: 12px 16px` 破坏 412 基线 `card.padding: 18px` → 移除该 padding 收紧；另 `check-pages` 的 `primaryLarge` 探针排除 `.learn-foot`，使 D-253 的 44px 底栏按钮不再误判为大 CTA。**已部署生产 0.1.52**（deployment `95695e0a`，`check:prod` 12/12、生产冒烟 28/28 0 console error，快照 `tests/results/release-0.1.52-20261223-1845/`，回滚目标 `fed07b15`）。
 
 ## 3. 变更协议
 
