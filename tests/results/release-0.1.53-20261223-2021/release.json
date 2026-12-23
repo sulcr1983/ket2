@@ -1,0 +1,47 @@
+{
+  "version": "0.1.53",
+  "date": "2026-12-23",
+  "candidate": {
+    "entry": "assets/index-DAX7Pgyx.js",
+    "style": "assets/index-AM5eLIk8.css",
+    "precacheEntries": 17,
+    "precacheKiB": 2071.49,
+    "maxPoolGzBytes": 8630224
+  },
+  "gates": {
+    "check": "134 files / 790 tests passed",
+    "checkPwa": "passed",
+    "checkCss": "passed (1153 blocks, 0 bare-px, 0 !important, 0 cross-layer, 0 non-standard breakpoint)",
+    "checkLayout3": "not run this round (local dev server unstable)",
+    "checkUi": "not run this round (local dev server unstable)",
+    "checkPages": "not run this round (local dev server unstable)",
+    "checkProd": "12/12",
+    "prodSmoke": "28/28 (0 console error)"
+  },
+  "deployment": {
+    "provider": "Cloudflare Pages",
+    "project": "ket2",
+    "branch": "main",
+    "id": "ed8d5a94-0d35-45a9-92c5-d6f5697eb5d2",
+    "url": "https://ed8d5a94.ket2.pages.dev",
+    "productionUrl": "https://ket2.pages.dev",
+    "uploadedFiles": 4,
+    "alreadyUploaded": 16149,
+    "rollback": {
+      "id": "95695e0a-41f1-45db-a382-86f5bd91b9ab",
+      "url": "https://95695e0a.ket2.pages.dev",
+      "version": "0.1.52"
+    }
+  },
+  "artifacts": {
+    "smoke": "tests/results/release-0.1.53-20261223-2021/smoke.json",
+    "checkProd": "tests/results/release-0.1.53-20261223-2021/check-prod.json"
+  },
+  "notVerified": [
+    "T-104c real two-device sync",
+    "T-106 real-device acceptance",
+    "IPA glyph real-device review",
+    "Worker/R2 deployment (not enabled)",
+    "browser gates check-layout3 / check-ui / check-pages (dev server unstable; first-screen packs / parts progress verified on isolated build via vite preview + persisted fixture profile)"
+  ]
+}

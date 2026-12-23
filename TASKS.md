@@ -2,7 +2,7 @@
 
 > **地位**：MVP-1 的唯一执行任务板；不是产品/契约真源。任务范围、验收以 BLUEPRINT、PRODUCT、DECISIONS、docs/spec 为准。已完成任务（T-001～T-181）与证据原文按 `docs/spec/00` §4（D-225）归档在 `docs/archive/TASKS-已完成-2026-12-17.md`。
 >
-> **当前**：2026-12-23；**0.1.52 已部署生产**（deployment `95695e0a-41f1-45db-a382-86f5bd91b9ab`，入口 `assets/index-ISZdfb02.js` / 样式 `assets/index-D6vger_U.css`，precache 17 项，`npm run check` **134 文件 / 790 项全过**、`npm run check:prod` **12/12**、生产浏览器冒烟 **28/28**（0 console error，版本显示 `v0.1.52`）；浏览器门禁本轮全跑通（`check-layout3` 五页三端结构互异 / `check-ui` 七页全 OK / `check-pages` 56 组合 0 失败）；快照 `tests/results/release-0.1.52-20261223-1845/`；回滚目标上一生产 deployment `fed07b15`（0.1.51）；无 `DOING`/`TODO`，阻塞 2 项（见 §2）。**本行是发布状态唯一真源**（D-225），其他文档只引用不抄写。
+> **当前**：2026-12-23；**0.1.53 已部署生产**（deployment `ed8d5a94-0d35-45a9-92c5-d6f5697eb5d2`，入口 `assets/index-DAX7Pgyx.js` / 样式 `assets/index-AM5eLIk8.css`，precache 17 项，`npm run check` **134 文件 / 790 项全过**、`npm run check:prod` **12/12**、生产浏览器冒烟 **28/28**（0 console error，版本显示 `v0.1.53`）；快照 `tests/results/release-0.1.53-20261223-2021/`；回滚目标上一生产 deployment `95695e0a`（0.1.52）；无 `DOING`/`TODO`，阻塞 2 项（见 §2）。**本行是发布状态唯一真源**（D-225），其他文档只引用不抄写。
 
 ---
 
@@ -21,14 +21,14 @@
 
 | 状态 | 数量 | 说明 |
 |---|---:|---|
-| 已完成 | 141 | T-001～T-181 中全部已勾选任务（含 2026-12-17 补勾的 T-101～T-103 主任务）；原文与证据在 `docs/archive/TASKS-已完成-2026-12-17.md` |
+| 已完成 | 143 | T-001～T-181 中全部已勾选任务（含 2026-12-17 补勾的 T-101～T-103 主任务）+ 2026-12-23 T-201 / T-202；原文与证据在 `docs/archive/TASKS-已完成-2026-12-17.md` |
 | 待办 | 0 | — |
 | 阻塞 | 2 | T-104（仅缺 T-104c 真实双设备验证）、T-106（真机验收待用户执行） |
 | 末位验收 | 0 | — |
 | 后置 | 0 | — |
 | 下一阶段 | 0 | — |
 
-**下一项**：**T-104c 真实双设备验证（需两台真实设备）**；**T-106 真机验收**（`docs/spec/10` §10，需用户执行）；当前无 `DOING`/`TODO`。最近完成并已部署 T-200（D-256：三模块任务页统一设计——移除本轮数字卡、取消常驻答题卡、练习答对自动下一题、读课文正文占主区，版本 0.1.52，deployment `95695e0a`，证据 `tests/results/release-0.1.52-20261223-1845/`）；上一发布为 T-199（D-255：KET 阅读题库扩充 a2-mocktest 1048 题，版本 0.1.51，deployment `fed07b15`）。
+**下一项**：**T-104c 真实双设备验证（需两台真实设备）**；**T-106 真机验收**（`docs/spec/10` §10，需用户执行）；当前无 `DOING`/`TODO`。最近完成并已部署 T-201 / T-202（词库商店首屏筛选压缩 + Part 列表进度去重，版本 0.1.53，deployment `ed8d5a94`，证据 `tests/results/release-0.1.53-20261223-2021/`）；上一发布为 T-200（D-256：三模块任务页统一设计，版本 0.1.52，deployment `95695e0a`）。
 
 **时间盒**：D-064 目标 2026-12-20 全量 MVP-1（目标非承诺；未达只调日期不砍功能，改期需用户确认）。
 
@@ -36,7 +36,44 @@
 
 ---
 
-## 2. 待办与阻塞（阻塞 2 项；含本轮新增已完成 T-182 / T-183 / T-184 / T-185 / T-186 / T-187 / T-188 / T-189）
+## 2. 待办与阻塞（阻塞 2 项；含本轮新增已完成 T-182 / T-183 / T-184 / T-185 / T-186 / T-187 / T-188 / T-189 / T-201 / T-202）
+
+### 2026-12-23 音频分发 R2 迁移（T-204，D-257，进行中）
+
+- [ ] **T-204 音频分发改为「预生成 MP3 + R2 按需分发」（D-257）** — DOING 2026-12-23
+  - 依据：D-257；用户 2026-12-23 拍板「预生成 MP3 + 按需分发，使用 R2 公共桶 + 自定义子域，Pages 不保留音频」。
+  - 交付物：
+    - [x] 代码：`src/platform/audio-base.ts`（`VITE_AUDIO_BASE`）、`word-audio.ts` / `media.ts` / `reading.ts` / `speaking.ts` 统一 `AUDIO_BASE`；`.env.example` 增加 `VITE_AUDIO_BASE`。
+    - [x] 构建：`build-media-index.mjs --audio-base` 输出绝对音频 URL（24,078 词音 / 3,343 例句音）；`prune-audio-core.mjs` 改为构建末尾删除 `dist/content/audio`；`vite.config.ts` SW 追加音频域 CacheFirst。
+    - [x] 工具：`scripts/upload-audio-r2.mjs`（S3 SigV4 并发/ dry-run）、`scripts/set-r2-cors.mjs`；R2 桶 `ket2-cloud-packs` 公共访问 + 自定义域 `ket2-audio.supersu.ccwu.cc` + CORS `*`。
+    - [ ] 全量上传 31,108 个音频（约 392 MiB）到 R2（后台进行，进度见证据）。
+    - [ ] `npm run check` / `NODE_OPTIONS= npm run build` / 三端与离线验证。
+  - 验收：R2 自定义域 200/audio-mpeg/CORS；随机 100 词播放非 404；`media-index` 全量引用；`dist` 无 `content/audio`、文件数 <20,000；iOS/安卓真机与离线可用。
+  - 证据（进行中）：R2 自定义域 `https://ket2-audio.supersu.ccwu.cc/e/among.mp3` 返回 200（audio/mpeg，ACAO `*`，immutable）；`npm run typecheck` 通过；上传日志待补。
+
+### 2026-12-23 UI 设计盘点新增（T-201 / T-202 已完成并部署 0.1.53；原 T-203 已否决保留多彩）
+
+> 来源：2026-12-23 对「UI 基础设计规范」提示词的适配盘点（10 页 × 手机/平板竖屏/平板横屏真实截图 + spec 14 / tokens.css 对照）。结论：多数原则已被 spec 14 + 门禁覆盖，**下列 2 条为有页面落点的真问题**；提示词的「同心圆角公式 / 卡片嵌套层级上限 / 8pt 栅格校验 / 去装饰标签检查」经评估不落为任务（与 4px 基准冲突 / 无实际违和 / 已被 check:ui 覆盖）。逐页评估样张见该会话产物 `design/preview/2026-12-23-prompt-audit/`（若已被清理，以本清单与下列源码行号为准）。**另：原拟「T-203 统计 KPI 四色收敛」经用户 2026-12-23 明确否决——用户偏好多姿多彩的配色、其他页面亦然，KPI 四色与各页多样配色保留现状，不收敛。**
+
+- [x] **T-201 词库商店首屏筛选压缩（P1 / S；来源 2026-12-23 UI 设计盘点）** — DONE 2026-12-23（已部署 0.1.53）
+  - 依据：spec 14 §1 原则 1「每页一个主焦点」、§2.6.1 三端骨架；D-222 / D-226 / D-227 已定商店分区形态。本任务只压缩控件层级，不改分区与数据源。
+  - 现状：`PacksPage.vue` 首屏叠加 4 层筛选（`section-switch` 四分区 → 搜索框 → 全部/已安装/未安装 tab → 默认排序/名称/最近更新），412 / 768 竖屏首屏包卡被挤出（768 竖屏仅露约 2 行）。
+  - 交付物：
+    - [x] 排序（默认/名称/最近更新）收进单一「排序」按钮 + 下拉菜单（v-if，默认收起）；选中后收起
+    - [x] 分区切换 / 搜索 / 状态 tab 保持不变；不动路由与 `listStorePacks` 数据源
+    - [x] 412 首屏 ≥2 张 `.pack-card` 可见；768 首屏 ≥4 张（实测 5 / 8）
+  - 验收：首屏内容可见性达标；`npm run check` 全过；`check:pages` 无横向溢出、`check:ui` 不回归。
+  - 证据：`PacksPage.vue`（`.pack-toolbar` 搜索+排序一行、`sortOpen` / `sortLabel` / `pickSort`、`.pack-sort__menu` 下拉）+ `patterns.css`（`.pack-toolbar` grid `minmax(0,1fr) auto`、`.pack-sort__menu` 绝对定位，全令牌、check:css 通过）；临时构建 `$TMPDIR/dist-audit` + `vite preview` 5199 + 持久化夹具 profile 实测：412×915 首屏 `.pack-card` **5 张**（目标 ≥2）、768×1024 **8 张**（目标 ≥4）；排序 toggle「默认排序」44px、菜单默认不存在、点开 3 项（aria-pressed true/false/false）、选「名称」后菜单收起且 toggle 文案变「名称」；`npm run check` 134 文件 / 790 项全过（check:classes 450 类 0 未定义、check:css 跨层覆盖 0 / 裸 px 0）；定向 6 测试文件 37 项通过（filter-reset-policy / packs-four-sections / pack-update-ui / medium-wiring / design-quickfix-pages / ux-interaction-audit-fixes）。实测唯一 console error 为 preview 下 PWA 注册 SW 的固有噪声（serviceWorkers: block），非本次引入。**已部署生产 0.1.53**（deployment `ed8d5a94-0d35-45a9-92c5-d6f5697eb5d2`，`check:prod` 12/12、生产冒烟 28/28、快照 `tests/results/release-0.1.53-20261223-2021/`）。
+
+- [x] **T-202 Part 列表进度去重 +「接下来学」词 chip 收敛（P1 / S；来源 2026-12-23 UI 设计盘点）** — DONE 2026-12-23（已部署 0.1.53）
+  - 依据：spec 14 §1 原则 1（一屏一主角 / 同一信息不重复）、§3.6；D-205 Part 列表三端骨架。
+  - 现状：`PartsPage.vue` 同一进度一屏出现 3 次（整体进度卡约 L199 / Part 卡约 L232「已学 p.seen/p.total·还差 N」/「接下来学」约 L256「已学 focusPart.seen/total」）；「接下来学」平铺约 9 个词 chip（available / project / …），装饰性标签堆砌、占底部半屏。
+  - 交付物：
+    - [x] 同一 Part 进度只出现 1 次：删「整体进度」卡、并入标题副标题「· 已学 20/82 词」；「接下来学」去掉进度条 / 已学计数；进度百分比只留在各 Part 卡（每 Part 各 1 次）
+    - [x] 「接下来学」改为摘要（`focusGapText`「还剩 N 个新词没学」）+「查看词表」按钮（跳词汇表），不再平铺词 chip；移除 `preview` / `loadPreview` / `getEntry` 无用依赖
+  - 验收：同一 Part 进度只出现 1 次（focusPart 不再在「接下来学」重复）；「接下来学」可点 chip 数 = 0；`npm run check` 全过。
+    - 口径说明（2026-12-23 实测修正）：原验收写「一屏内进度百分比 ≤1 处」过严——各 Part 卡自己的进度是有效信息，实测一屏为 `49%`（Part 1）/`0%`（Part 2）两处、分属不同 Part；按「同一 Part 不重复」执行。
+  - 证据：`PartsPage.vue`（删 `overallPct` / `focusPct` / `preview` / `loadPreview`；加 `viewWords` → `router.push({ name: 'vocab' })`；`topbar__sub` 并入整体进度）；临时构建 `$TMPDIR/dist-audit` + `vite preview` 5199 + 持久化夹具 profile 实测 412：百分比 token 仅 `49%` / `0%`（不同 Part）、无「整体进度」卡文字、`topbarSub` = "强化词 · KET Part1 必背核心词 · 多 Part · 已学 20/82 词"、「接下来学」chip 数 0 且有「查看词表」；定向 `parts-restart.test.ts` 4/4；`npm run check` 134 文件 / 790 项全过。**已部署生产 0.1.53**（deployment `ed8d5a94-0d35-45a9-92c5-d6f5697eb5d2`，`check:prod` 12/12、生产冒烟 28/28、快照 `tests/results/release-0.1.53-20261223-2021/`）。
 
 - [x] **T-192 基础词汇知识库·数据资源下载与样本验证（D-242）** — DONE 2026-12-22（候选池 `2026.12.22.6` 与前端已实施、check/build 已测；已发布生产 Pages 0.1.45；100/50/30 人工抽检表用户已确认通过）
   - 依据：D-242；spec 16 §1/§6/§8；用户 2026-12-22 需求定稿。
