@@ -4,7 +4,7 @@
 >
 > **冲突**：按 `ENGINEERING.md` §2 冲突优先级（D-080 单一真源）；归档只读，仅用于追溯。
 >
-> **日期**：2026-12-17　**总数**：D-001～D-230（活跃正文 D-190～D-230；D-001～D-189 索引见 §1）。
+> **日期**：2026-12-23　**总数**：D-001～D-253（活跃正文 D-190～D-253；D-001～D-189 索引见 §1）。
 
 ---
 
@@ -1178,6 +1178,29 @@
 - **代价（如实）**：统计页不再提供宠物小屋入口（改在首页/奖励），词汇表通过关注项 Sheet 或底部导航进入；热力格只读、每日详情改由日历打开。
 - **关联**：D-209、D-246；T-193、T-194。
 - **验证**（2026-12-23 实测）：`npm run check` **133 文件 / 781 项全过**；`node scripts/check-pages.mjs --page stats` **5 档 0 失败**（`tests/results/pages-2026-12-23.json`）；Playwright 真实页面 375/768/1024（words/exam/reading/speaking、空态、全部范围）0 溢出、0 console error，热力卡高 178px（原 597）、关注卡高 78px（原 132），无词汇表入口/宠物卡/FSRS/Again/Good。未部署生产。
+
+#### D-252　全站响应式密度分档与学习页额度入口收敛（2026-12-23，用户反馈 + ui-ux-pro-max / M3 / Apple HIG 调研）
+
+- **状态**：已实施并部署生产（2026-12-23，版本 0.1.49，deployment `ec5affab`）。
+- **背景**：用户给出词卡关手机截图并反馈「顶部两行字乱堆、行距高、挤压空间；下方高度太大」，并明确 +1/−1 不该在每个单词里显示，应归到背词设置；随后要求「全站逐页盘点，移动端收紧行高、紧凑页面，平板端相反且左右上下都考虑到」。
+- **方法依据**：参考 Material 3 / Android 窗口尺寸类（compact `<600dp` / medium `600–839dp` / expanded `≥840dp`，宽高分别判定）、Apple HIG size class 与 ≥44pt 命中区、`ui-ux-pro-max` 的 4/8dp 节奏与「行高由 `min-height`/`padding` 主导、降字号换不来密度」结论。项目已有 `@container app` 与标准断点 640/768/1024/1280（D-143 / `check:css`），按此分档而非新增断点。
+- **决策**：
+  1. **额度入口彻底移出学习页**：删除 `LearnShell.vue` 的 `−1/+1` 与 `SheetShell` 弹层、`.learnbar__quota-btn`、`.learn-quota`；学习页只保留一行只读 `.learn-status`（「共 N 词 · 已完成 x · 已跳过 y · 今日新词 剩 a/b」）。每日额度调整统一在背词设置页；服务层 `adjustQuota` / `adjustNewSessionQuota` 保留不改。代价：中途加词需退出→设置改额度→重新开始本轮；48h 续练按已保存 `session.items` 还原，不自动补词/裁词。
+  2. **移动端（`<768`）紧凑档**：8px 节奏；收紧 `.learn-main` / `.learn-col` / `.learn-body` / `.learn-foot` / `.card--word` / `.wordcard__*` 的 gap 与内边距，解除手机档 `.learn-body` 与 `.card--word` 的撑满和垂直居中（贴顶、按内容高度）；词图框 132→104、内图 104→80；中文多义项默认前 2 条 +「看全部 N 条」复用「更多义项」弹窗，修正原「看例句」文案；通用顶栏 `.lightbar` 与 `.content` 底边距、`.learn-status` 行高同步收紧。412 原型基线受检属性（`.learnbar minHeight:60px`、`.btn--primary minHeight:52px`、`.card padding:18px`、`.hero` 高度与内边距、`.content rowGap:14px`、`.opt minHeight:62px`、`.chip padding:4px 10px`、`.tabbar minHeight:64px`）不动；触控下限 `--tap-min:44px`、主按钮 `--tap-btn:52px`、选项 `--tap-opt:62px`、阅读正文 `--lh-prose:2.2`（D-222）不动。
+  3. **平板端（`≥768`）舒展且铺满**：不沿用手机紧凑值；词图框放大到 160px / 内图 136px，卡片/列表/学习区内边距与 gap 按 8px 节奏放宽，`.content` 底部留足安全区；同时按 D-168 / D-223 保持多列拉伸、侧栏不塌缩、右侧空白带 ≤96px、栏轨空洞 ≤160px（`check-portrait-density`），避免「放松」变成半屏留白。
+  4. **规格与测试**：`docs/spec/01` §2.1/§5.2、`docs/spec/15` §5.2、`docs/spec/12` §4.6/§4.8、`docs/spec/14` §2.6.1/§3.6.3/§4.2 同步；额度 UI 测试与词卡密度测试按新口径更新，不删既有断言。
+- **影响**：`src/ui/components/LearnShell.vue`、`src/ui/pages/CardPage.vue`、`src/ui/components.css`、`src/ui/patterns.css`、`src/ui/pages/quota-ui-wiring.test.ts`、`src/ui/pages/ux-interaction-audit-fixes.test.ts`、`DECISIONS.md`、`docs/spec/01`、`docs/spec/12`、`docs/spec/14`、`docs/spec/15`、`TASKS.md`。
+- **关联**：D-143、D-150、D-159、D-168、D-206、D-222、D-223、D-235、D-251；T-197。
+- **验证**（2026-12-23 实测）：`npm run check` **133 文件 / 782 项全过**（新增词卡密度回归 1 项；7 步 `check:static` + `typecheck` + `test` 全过）；定向 `card-reading-followup.test.ts` 6/6 通过；音标 `əˈvəʊ` 截图疑见倒置：代码侧 `.stem__ph` 无翻转变换、`--font-ipa` 为常规 IPA 回退栈，未能复现，按「证据不足、不改代码」记录真机复核项。
+
+#### D-253　窄手机学习页底部主按钮 44px（2026-12-23，用户反馈）
+
+- **状态**：已实施并部署生产（2026-12-23，版本 0.1.49，deployment `ec5affab`）。
+- **背景**：用户指出移动端「继续」按钮仍过高（截图红标），明确「平板无所谓」。D-252 已把主按钮守在 `--tap-btn: 52px`，但窄手机底部操作区仍有继续压缩空间。
+- **决策**：补充 D-252 第 2 条，仅对 `@container app (max-width: 639px)` 的学习页底栏 `.learn-foot > .btn` 设 `min-height: var(--tap-min)`（44px），底栏上下 padding 由 `8px / 12px` 收到 `4px / 4px`；学习页底栏整体约 73→53px（不含安全区），仍满足 Apple HIG ≥44pt 与 `--tap-min: 44px` 触控下限。平板 `≥768` 与 412 原型基线档之外保持 52px；`body.font-lg` 大字体档仍保持 `--tap-btn: 58px`。
+- **代价与门禁**：412 原型基线档视口 412 会命中 `<640`，`check-ui` 中受检学习页 `btnPrimary.minHeight` 由 52→44px（差 8px，超出 ±2px 容差），按 D-122 决策 5 在 `design/ui-exemptions.json` 逐页登记有意差异（reason/decision 齐全），不修改 `design/baseline-412.json`。
+- **影响**：`src/ui/patterns.css`、`design/ui-exemptions.json`、`DECISIONS.md`、`docs/spec/12-前端UI设计.md`、`docs/spec/14-UI设计规范.md`、`TASKS.md`、回归测试。
+- **关联**：D-122、D-143、D-150、D-252；T-197。
 
 ## 3. 变更协议
 

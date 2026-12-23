@@ -2,7 +2,7 @@
 
 > **地位**：MVP-1 的唯一执行任务板；不是产品/契约真源。任务范围、验收以 BLUEPRINT、PRODUCT、DECISIONS、docs/spec 为准。已完成任务（T-001～T-181）与证据原文按 `docs/spec/00` §4（D-225）归档在 `docs/archive/TASKS-已完成-2026-12-17.md`。
 >
-> **当前**：2026-12-23；**0.1.48 已部署生产**（deployment `bfb374c3`，入口 `assets/index-ZF-PBZG0.js` / 样式 `assets/index-DYh4IcyM.css`，precache 17 项，`npm run check` **133 文件 / 781 项全过**、`npm run check:prod` **12/12**、生产浏览器冒烟 **28/28**（0 console error）；快照 `tests/results/release-0.1.48-20261223-0102/`；回滚目标上一生产 deployment `fd5527ab`；无 `DOING`/`TODO`，阻塞 2 项（见 §2）。**本行是发布状态唯一真源**（D-225），其他文档只引用不抄写。
+> **当前**：2026-12-23；**0.1.49 已部署生产**（deployment `ec5affab`，入口 `assets/index-CULo-Jgy.js` / 样式 `assets/index-C6J4CxzV.css`，precache 17 项，`npm run check` **133 文件 / 783 项全过**、`npm run check:prod` **12/12**、生产浏览器冒烟 **28/28**（0 console error，版本显示 `v0.1.49`）；快照 `tests/results/release-0.1.49-20261223-1155/`；回滚目标上一生产 deployment `5de3ecaf`；无 `DOING`/`TODO`，阻塞 2 项（见 §2）。**本行是发布状态唯一真源**（D-225），其他文档只引用不抄写。
 
 ---
 
@@ -28,11 +28,11 @@
 | 后置 | 0 | — |
 | 下一阶段 | 0 | — |
 
-**下一项**：**T-104c 真实双设备验证（需两台真实设备）**；**T-106 真机验收**（`docs/spec/10` §10，需用户执行）；当前无 `DOING`/`TODO`。最近完成 T-196（D-251：统计页信息架构与可读性修正）并随 0.1.48 部署生产（deployment `bfb374c3`，证据 `tests/results/release-0.1.48-20261223-0102/`）。
+**下一项**：**T-104c 真实双设备验证（需两台真实设备）**；**T-106 真机验收**（`docs/spec/10` §10，需用户执行）；当前无 `DOING`/`TODO`。最近完成并已部署 T-197（D-252 / D-253：全站响应式密度分档、学习页额度入口收敛与窄手机底栏 44px，版本 0.1.49，deployment `ec5affab`，证据 `tests/results/release-0.1.49-20261223-1155/`）；上一发布为 T-196（D-251：统计页信息架构与可读性修正，随 0.1.48 的 `bfb374c3` 部署）。
 
 **时间盒**：D-064 目标 2026-12-20 全量 MVP-1（目标非承诺；未达只调日期不砍功能，改期需用户确认）。
 
-**状态口径**（D-092）：完成数与测试数以实测为准；`npm run check` 当前 **133 文件 / 781 项全过**（7 步：`check:static` + `typecheck` + `test` 三路并行；2026-12-23 实测）。
+**状态口径**（D-092）：完成数与测试数以实测为准；`npm run check` 当前 **133 文件 / 783 项全过**（7 步：`check:static` + `typecheck` + `test` 三路并行；2026-12-23 实测）。
 
 ---
 
@@ -58,6 +58,18 @@
     - [x] T-193e 验证：`npm run check`、`npm run build`、`node scripts/check-pages.mjs --page stats`、多端截图
   - 验收：切词库后旧历史仍在趋势/热力/日历；今日与范围数字不混用；新指标可追溯到 `reviews/events/cards`；空数据不出空图；全量门禁通过。
   - 证据：`npm run check` **129 文件 / 763 项全过**（含 typecheck/static，2026-12-22 实测）；`npm run check:css` 通过；`node scripts/check-pages.mjs --page stats` **5 档 0 失败**（`tests/results/pages-2026-12-23.json`、`tests/results/screenshots/pages-2026-12-23/`）；Playwright 夹具实测统计页 5 个 canvas、无 `正在汇总`、0 console error、1024/768/375 截图正常；`NODE_OPTIONS= npm run build` 通过（v0.1.48，**未部署**）；只读诊断 `delivery/research/2026-12-22-统计诊断.md`。真实设备 Console 诊断待用户回填；生产部署需用户明确授权。
+
+- [x] **T-197 全站响应式密度分档与学习页额度入口收敛（D-252 / D-253）** — DONE 2026-12-23（用户反馈 + ui-ux-pro-max / M3 / Apple HIG 调研；已随 0.1.49 部署生产 `ec5affab`）
+  - 依据：D-252；用户 2026-12-23 截图反馈「顶部两行字乱堆、下方高度太大」，并明确 +1/−1 不应在每个单词里显示、应归到背词设置；随后要求全站逐页盘点，移动端收紧行高、平板端放宽且左右上下都考虑到。
+  - 交付物：
+    - [x] 学习壳彻底移除 `−1/+1` 与额度弹层，改为单行只读 `.learn-status`；额度调整统一归背词设置；服务层 `adjustQuota` 保留不改
+    - [x] 学习壳顶部状态条与底部操作区收紧，手机档解除 `.learn-body` / `.card--word` 撑满与垂直居中，保留 412 原型受检属性与 44/52/62px 触控下限
+    - [x] 词卡手机档词图 104/80、内边距与 gap 收紧，中文多义项默认前 2 条 +「看全部 N 条」复用「更多义项」弹窗，修正「看例句」文案；平板 ≥768 词图 160/136、展示完整义项列表
+    - [x] 全站 `<640` 窄手机 8px 节奏收紧 `.content` / `.card` / `.list__item` / `.lightbar` / 学习壳，≥768 平板放宽内边距与行距并继续用多列/侧栏铺满上下左右
+    - [x] 追加 D-253：窄手机学习页底栏 `.learn-foot > .btn` 52→44px（仍达 `--tap-min`）、上下 padding 8/12→4/4px；平板与大字体档不变；412 基线按 D-122 决策 5 逐页登记豁免
+    - [x] 同步 `DECISIONS.md` D-252 / D-253、`docs/spec/01` §2.1/§5.2、`docs/spec/12` §4.8、`docs/spec/14` §2.6.1/§3.6.3/§4.2、`docs/spec/15` §5.2；更新额度 UI 测试与词卡密度/底栏按钮回归测试
+  - 验收：`npm run check` 7 步全过、0 横向溢出、0 console error；412 原型基线除 D-253 登记豁免外不动；真机音标倒置疑点单独记录待复核。
+  - 证据：`npm run check` **133 文件 / 783 项全过**（2026-12-23 实测，含 static/typecheck/test；新增词卡密度与 D-253 底栏按钮回归 2 项）；`npx vitest run src/ui/pages/card-reading-followup.test.ts` 7/7；`NODE_OPTIONS= npm run build` 通过；`npm run check:pwa` 通过；`npm run check:prod` **12/12**；生产浏览器冒烟 **28/28**（0 console error，412/768/1024 零横向溢出）；深度点击冒烟 22/23，唯一失败「结果页→奖励」与历史记录相同（`hasReward=false` 条件分支，非本次回归）。已部署生产 deployment `ec5affab`（版本 0.1.49），快照 `tests/results/release-0.1.49-20261223-1155/`，回滚目标 `5de3ecaf`。音标 `əˈvəʊ` 截图疑见倒置但代码侧 `.stem__ph` 无翻转变换、`--font-ipa` 字体栈正常，证据不足不改代码；浏览器视觉门禁 `check-ui` 全量未取得完整通过报告，不标通过。
 
 - [x] **T-196 统计页信息架构与可读性修正（D-251）** — DONE 2026-12-23（用户反馈 + ui-ux-pro-max 审计）
   - 依据：D-251；用户 2026-12-23 反馈与截图（「词汇表为什么放在统计页」、热力空白、48% 层级）。
