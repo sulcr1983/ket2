@@ -19,7 +19,7 @@ import SheetShell from '@/ui/components/SheetShell.vue'
 import { resetLearningSession } from '@/ui/composables/useLearningSession'
 import { buildReviewSessionPlan, remainingNewQuota } from '@/services/learning/queue'
 import { evaluateResume, type ResumeEvaluation } from '@/services/learning/resume'
-import { getGateConfig, getLearningSettings, updateLearningSettings } from '@/services/settings'
+import { getGateConfig, getLearningSettings, updateLearningSettings, updatePackGateModules } from '@/services/settings'
 import { listAvailablePacks, type AvailablePack } from '@/services/content/catalog-source'
 import { setCurrentPack } from '@/services/content/catalog'
 import { downloadPack } from '@/services/content/download'
@@ -96,7 +96,7 @@ async function autoUpdateInstalledPacks(): Promise<void> {
   }
 }
 
-/** 本次关卡（D-096）：识别固定开启，其余可关；只影响本次会话，不改全局设置。 */
+/** 本次关卡（D-096 修订）：识别固定开启，其余可关；落库到「仅当前词库」的关卡覆盖（不改全局设置）。 */
 const GATES: Array<{ id: LearningGate; label: string; fixed?: boolean }> = [
   { id: 'recognition', label: '识别', fixed: true },
   { id: 'card', label: '词卡' },
@@ -109,10 +109,31 @@ const gatesOn = ref<Record<LearningGate, boolean>>({
   reading: true,
   spelling: true,
 })
+/** 关卡设置保存失败提示（不改全局，落库到当前词库） */
+const gateNote = ref('')
 
-function toggleGate(gate: LearningGate): void {
+/**
+ * 切换本次关卡（D-096 修订）：落库到「仅当前词库」的关卡覆盖（byPack），
+ * 刷新/下次进入仍然生效；识别关固定开启，不改全局设置。
+ */
+async function toggleGate(gate: LearningGate): Promise<void> {
   if (gate === 'recognition') return
-  gatesOn.value = { ...gatesOn.value, [gate]: !gatesOn.value[gate] }
+  const next = !gatesOn.value[gate]
+  gatesOn.value = { ...gatesOn.value, [gate]: next }
+  const db = app.db.value
+  const packId = current.value?.packId
+  if (!db || !packId) return
+  try {
+    const settings = await getLearningSettings(db)
+    await updatePackGateModules(db, packId, {
+      ...(settings.byPack[packId] ?? {}),
+      [gate]: next ? 'on' : 'off',
+    })
+    gateNote.value = ''
+  } catch (e) {
+    gatesOn.value = { ...gatesOn.value, [gate]: !next }
+    gateNote.value = userText(e, '关卡设置保存失败')
+  }
 }
 
 /** D-148：本次关卡默认折叠成一行摘要——关卡开关是会话级低频设置，常驻四个芯片会与主卡 CTA 争注意力。 */
@@ -288,7 +309,7 @@ function startNew() {
 function startReview() {
   const packId = current.value?.packId
   if (!packId) return
-  router.push({ name: 'quiz', params: { packId }, query: { kind: 'review' } })
+  router.push({ name: 'quiz', params: { packId }, query: { kind: 'review', ...skipQuery() } })
 }
 
 function continueLast() {
@@ -307,6 +328,7 @@ function continueLast() {
       ...(rec?.partId ? { part: rec.partId } : {}),
       ...(eids ? { eids } : {}),
       resume: '1',
+      ...skipQuery(),
     },
   })
 }
@@ -529,6 +551,7 @@ onMounted(load)
             </div>
             <p class="meta">识别关必开；关闭的关卡本次不出现。</p>
           </template>
+          <p v-if="gateNote" class="banner banner--error" role="alert">{{ gateNote }}</p>
         </section>
       </div>
 

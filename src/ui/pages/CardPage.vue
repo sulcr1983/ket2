@@ -337,38 +337,39 @@ onMounted(load)
       @primary="next"
     >
       <section class="card card--stem card--stem-photo stack card--word">
-        <div class="row row--between wordcard__head">
-          <span class="chip">词卡</span>
-          <div class="row">
-            <!-- D-242：词卡是精简视图，直达词汇表看完整详情；继续按钮在底栏右侧 -->
-            <button
-              v-if="entry?.eid"
-              class="iconbtn"
-              type="button"
-              aria-label="查看详情"
-              @click="openFullDetail"
-            >
-              <UIcon name="i-ph-info" />
-            </button>
-            <!-- 更多义项弹窗入口 -->
-            <button
-              v-if="extraSenses.length"
-              class="iconbtn"
-              type="button"
-              aria-label="更多义项"
-              @click="sensesOpen = true"
-            >
-              <UIcon name="i-ph-list-dashes" />
-            </button>
-            <button class="audio" type="button" aria-label="听单词发音" @click="playAudio">
-              <UIcon name="i-ph-speaker-high" />
-            </button>
-          </div>
-        </div>
-
         <!-- 手机单列纵向（词/音标/图 → 释义与信息块）；平板左右分栏，卡片吃满学习区高度 -->
         <div class="wordcard__body">
           <div class="wordcard__main">
+            <div class="row row--between wordcard__head">
+              <span class="chip">第 {{ session.index.value + 1 }} 个单词</span>
+              <div class="row">
+                <!-- D-242：词卡是精简视图，直达词汇表看完整详情；继续按钮在底栏右侧 -->
+                <button
+                  v-if="entry?.eid"
+                  class="btn btn--secondary btn--sm"
+                  type="button"
+                  aria-label="查看详情"
+                  @click="openFullDetail"
+                >
+                  <UIcon name="i-ph-info" />
+                  详情
+                </button>
+                <!-- 更多义项弹窗入口 -->
+                <button
+                  v-if="extraSenses.length"
+                  class="iconbtn"
+                  type="button"
+                  aria-label="更多义项"
+                  @click="sensesOpen = true"
+                >
+                  <UIcon name="i-ph-list-dashes" />
+                </button>
+                <button class="audio" type="button" aria-label="听单词发音" @click="playAudio">
+                  <UIcon name="i-ph-speaker-high" />
+                </button>
+              </div>
+            </div>
+
             <div class="stem">
               <p class="stem__word">{{ entry?.w }}</p>
               <p v-if="entry?.ph" class="stem__ph">{{ entry.ph }}</p>
@@ -378,11 +379,11 @@ onMounted(load)
             <div v-if="media?.image" class="wordcard__figure">
               <img class="scene" :src="media.image" :alt="entry?.w" loading="lazy" decoding="async" />
             </div>
+
+            <p v-if="entry?.zh" class="stem__zh">{{ entry.zh }}</p>
           </div>
 
           <div class="wordcard__side">
-            <p v-if="entry?.zh" class="stem__zh">{{ entry.zh }}</p>
-
             <!-- D-242：中文多义项（zhMore 去重主释义）+ 语义图标锚点；senses 例句仍在弹窗 -->
             <section v-if="zhMoreList.length" class="card card--tint wordcard__block wordcard__senses">
               <div class="wordcard__block-head">

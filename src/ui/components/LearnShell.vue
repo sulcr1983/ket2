@@ -109,7 +109,7 @@ const compactStatus = computed(() =>
         <!-- 横屏（≥1024 landscape）的「本轮信息栏」：本轮 / 已完成 / 已跳过 / 今日新词 竖排 4 项
              （spec 14 学习四关横屏骨架：进度信息栏 + 主区）。手机 / 竖屏隐藏，改由顶部一行 .learn-status 承担。 -->
         <aside class="learn-rail" aria-label="本轮信息">
-          <span class="card__title">本轮</span>
+          <span class="card__title">本轮学习</span>
           <div class="stat stat--mint">
             <div class="stat__value">{{ total }}</div>
             <div class="stat__label">词</div>
@@ -122,7 +122,7 @@ const compactStatus = computed(() =>
             <div class="stat__value">{{ session.skippedCount.value }}</div>
             <div class="stat__label">已跳过</div>
           </div>
-          <div v-if="isNewSession" class="stat">
+          <div v-if="isNewSession" class="stat stat--quota">
             <div class="stat__value">{{ session.remainingQuota.value ?? 0 }}/{{ session.wordPerDay.value ?? 0 }}</div>
             <div class="stat__label">今日新词</div>
           </div>

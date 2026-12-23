@@ -288,18 +288,19 @@ onMounted(async () => {
   <div class="app">
     <a class="skip-link" href="#main" @click.prevent="skipToMain">跳到主要内容</a>
     <nav class="rail" :class="{ 'rail--learning': isLearningRoute }" aria-label="侧边主导航">
-      <button
-        v-for="item in RAIL_ITEMS"
-        :key="item.name"
-        class="rail__item"
-        :class="{ 'is-on': railActive === item.name }"
-        type="button"
-        :aria-current="railActive === item.name ? 'page' : undefined"
-        @click="railGo(item.name)"
-      >
-        <UIcon :name="item.icon" />
-        <span>{{ item.label }}</span>
-      </button>
+      <template v-for="item in RAIL_ITEMS" :key="item.name">
+        <div v-if="item.name === 'me'" class="rail__gap" aria-hidden="true" />
+        <button
+          class="rail__item"
+          :class="{ 'is-on': railActive === item.name }"
+          type="button"
+          :aria-current="railActive === item.name ? 'page' : undefined"
+          @click="railGo(item.name)"
+        >
+          <UIcon :name="item.icon" />
+          <span>{{ item.label }}</span>
+        </button>
+      </template>
     </nav>
 
     <div class="app__body">

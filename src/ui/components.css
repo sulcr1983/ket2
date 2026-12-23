@@ -3686,36 +3686,59 @@ button.slot {
   }
 
   .rail__item {
+    position: relative;
     display: flex;
     flex-direction: column;
     align-items: center;
     gap: var(--space-1);
-    width: 64px;
+    width: calc(var(--rail-w) - var(--space-3) * 2);
     min-height: var(--tap-btn);
-    border-radius: var(--radius-ctl);
+    padding: var(--space-2) 0;
+    border-radius: var(--radius-row);
+    border: 1px solid transparent;
     font-size: var(--fs-meta);
     color: var(--color-text-subtle);
     transition:
       color var(--dur-fast) var(--ease-out),
-      background var(--dur-fast) var(--ease-out);
+      background var(--dur-fast) var(--ease-out),
+      box-shadow var(--dur-fast) var(--ease-out);
   }
 
   .rail__item svg {
-    width: 22px;
-    height: 22px;
+    width: var(--icon-md);
+    height: var(--icon-md);
     transition: transform var(--dur-fast) var(--ease-out);
   }
 
-  /* D-151：当前页 = 薄荷渐变块 + 内高光，与底部胶囊同一语言 */
+  @media (hover: hover) {
+    .rail__item:not(.is-on):hover {
+      background: var(--glass-gloss), var(--color-surface-muted);
+      color: var(--color-text);
+    }
+  }
+
+  .rail__item:focus-visible {
+    outline: var(--focus-ring);
+    outline-offset: var(--focus-ring-offset);
+  }
+
+  /* D-151：当前页 = 薄荷渐变块 + 内高光，与底部胶囊同一语言（玻璃 token 化） */
   .rail__item.is-on {
-    background: linear-gradient(
-      160deg,
-      var(--color-accent-mint-container) 0%,
-      var(--color-primary-container) 100%
-    );
+    background:
+      var(--glass-gloss),
+      linear-gradient(
+        160deg,
+        var(--color-accent-mint-container) 0%,
+        var(--color-primary-container) 100%
+      );
+    border-color: var(--glass-border);
+    border-top-color: var(--glass-border-strong);
     color: var(--color-primary);
     font-weight: var(--fw-bold);
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.8);
+    box-shadow:
+      inset 0 1px 0 var(--glass-highlight),
+      inset 0 -1px 0 var(--glass-shade),
+      var(--shadow-card);
   }
 
   .rail__item.is-on svg {
@@ -3728,9 +3751,13 @@ button.slot {
   }
 
   .rail--learning .rail__item.is-on {
-    background: var(--color-surface-muted);
+    background: var(--glass-gloss), var(--color-surface-muted);
+    border-color: var(--glass-border);
     color: var(--color-text-muted);
     font-weight: var(--fw-regular);
+    box-shadow:
+      inset 0 1px 0 var(--glass-highlight),
+      inset 0 -1px 0 var(--glass-shade);
   }
 
   .rail__gap {

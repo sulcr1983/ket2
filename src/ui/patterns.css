@@ -587,6 +587,11 @@
   display: none;
 }
 
+/* 横屏左栏只保留参考图的 三项统计（词 / 已完成 / 已跳过），今日新词不在 rail 展示 */
+.learn-rail .stat--quota {
+  display: none;
+}
+
 /* 学习内容区：状态栏贴顶，五关内容（slot）在平板居中/填充；
    手机屏高度有限，不强制撑满与垂直居中，避免卡片上下堆出大块空白（D-252）。 */
 .learn-body {
@@ -618,6 +623,30 @@
   /* 拼写关平板上不再强制贴底（D-165 拇指口径针对窄屏手机） */
   .learn-main > .learn-wrap > .learn-col > .learn-body .card--stem:has(.spell-input) {
     margin-top: 0;
+  }
+}
+
+/* 平板竖屏（D-262）：学习内容贴顶起排，不再垂直居中在上下留出大片空白（768 竖屏核查）。 */
+@container app (min-width: 768px) and (orientation: portrait) {
+  .learn-body {
+    justify-content: flex-start;
+  }
+
+  /* 竖屏词卡：收紧词图浮片与间距，整屏更紧凑、减轻纵向溢出
+     （用 .learn-main 前缀提高特异度，覆盖文件后段 ≥768 的平板放大档）。 */
+  .learn-main .card--word .wordcard__figure {
+    width: 128px;
+    height: 128px;
+  }
+
+  .learn-main .card--word .scene,
+  .learn-main .card--word .scene--empty {
+    width: 104px;
+    height: 104px;
+  }
+
+  .learn-main .card--word .wordcard__main {
+    gap: var(--space-3);
   }
 }
 
@@ -1265,15 +1294,231 @@
   .learn-main > .learn-wrap > .learn-rail {
     display: flex;
     flex-direction: column;
-    gap: var(--space-3);
-    align-self: start;
+    gap: 0;
+    align-self: stretch;
     position: sticky;
     top: 0;
+    padding: var(--space-4);
+    background: var(--glass-gloss), var(--glass-fill);
+    border: var(--border-w) solid var(--glass-border);
+    border-top-color: var(--glass-border-strong);
+    border-radius: var(--radius-card);
+    box-shadow:
+      inset 0 1px 0 var(--glass-highlight),
+      inset 0 -1px 0 var(--glass-shade),
+      var(--shadow-card);
+  }
+
+  /* 左栏统计：玻璃淡彩块（mint / sky / amber），数字用各自强调色，保持 3D 质感 */
+  .learn-main > .learn-wrap > .learn-rail .stat {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-1);
+    padding: var(--space-3);
+    border-radius: var(--radius-row);
+    border: var(--border-w) solid var(--glass-border);
+    box-shadow:
+      inset 0 1px 0 var(--glass-highlight),
+      inset 0 -1px 0 var(--glass-shade),
+      var(--shadow-tint-mint);
+  }
+
+  /* 今日新词不在 rail 展示（覆盖上面的 display:flex） */
+  .learn-main > .learn-wrap > .learn-rail .stat--quota {
+    display: none;
+  }
+
+  .learn-main > .learn-wrap > .learn-rail .stat--mint {
+    background: var(--glass-gloss), var(--glass-fill-mint);
+  }
+
+  .learn-main > .learn-wrap > .learn-rail .stat--sky {
+    background: var(--glass-gloss), var(--glass-fill-sky);
+    box-shadow:
+      inset 0 1px 0 var(--glass-highlight),
+      inset 0 -1px 0 var(--glass-shade),
+      var(--shadow-tint-sky);
+  }
+
+  .learn-main > .learn-wrap > .learn-rail .stat--amber {
+    background: var(--glass-gloss), var(--glass-fill-amber);
+    box-shadow:
+      inset 0 1px 0 var(--glass-highlight),
+      inset 0 -1px 0 var(--glass-shade),
+      var(--shadow-tint-amber);
+  }
+
+  /* 词卡关参考图一：无左侧 rail，整块左右两栏 */
+  .learn-main > .learn-wrap:has(.card--word) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .learn-main > .learn-wrap:has(.card--word) > .learn-rail {
+    display: none;
   }
 
   /* 横屏信息已在 learn-rail，隐藏顶部一行状态 */
   .learn-main .learn-status {
     display: none;
+  }
+}
+
+/* D-261：平板横屏学习页布局（参考用户提供的两张布局图，仅 1024 landscape；
+   不改手机 / 竖屏，也不改 412 视觉基线）。
+   - 识别关：主卡 + 选项合并成一张大卡（图二），chips 顶部、题干居中、选项底部；
+   - 词卡关：外卡去壳，左词卡独立成卡（竖向居中）、右信息列（图一）。
+   外层 .learn-body 用 :has 精确命中，朗读 / 拼写关不受影响。 */
+@container app (min-width: 1024px) and (orientation: landscape) {
+  .learn-body:has(> .card--stem--quiz) {
+    background: var(--glass-gloss), var(--glass-fill);
+    border: var(--border-w) solid var(--glass-border);
+    border-top-color: var(--glass-border-strong);
+    border-radius: var(--radius-card);
+    box-shadow:
+      inset 0 1px 0 var(--glass-highlight),
+      inset 0 -1px 0 var(--glass-shade),
+      var(--shadow-card);
+    padding: var(--space-5);
+    gap: var(--space-4);
+    justify-content: flex-start;
+  }
+
+  /* 题干卡撑满卡片中间区域：chips 行贴顶，题干/大喇叭在剩余空间垂直居中，选项落底 */
+  .learn-body > .card--stem--quiz {
+    flex: 1 1 auto;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    background: transparent;
+    border-color: transparent;
+    box-shadow: none;
+    padding: 0;
+  }
+
+  .learn-body > .card--stem--quiz > .row {
+    flex: 0 0 auto;
+  }
+
+  .learn-body > .card--stem--quiz > .stem,
+  .learn-body > .card--stem--quiz > .stack {
+    margin-block: auto;
+  }
+
+  .learn-body > .card--stem--quiz .audio--lg {
+    width: 120px;
+    height: 120px;
+  }
+
+  /* 词卡关：外卡透明，左列独立成卡（垂直居中），右列信息块自顶部排布 */
+  .learn-body > .card--word {
+    display: grid;
+    grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+    column-gap: var(--space-5);
+    align-items: stretch;
+    align-content: center;
+    background: transparent;
+    border-color: transparent;
+    box-shadow: none;
+    padding: 0;
+  }
+
+  .learn-body > .card--word .wordcard__body {
+    display: contents;
+  }
+
+  .learn-body > .card--word .wordcard__main {
+    grid-column: 1;
+    align-self: stretch;
+    background: var(--glass-gloss), var(--glass-fill);
+    border: var(--border-w) solid var(--glass-border);
+    border-top-color: var(--glass-border-strong);
+    border-radius: var(--radius-card);
+    box-shadow:
+      inset 0 1px 0 var(--glass-highlight),
+      inset 0 -1px 0 var(--glass-shade),
+      var(--shadow-card);
+    padding: var(--space-5);
+    justify-content: center;
+  }
+
+  .learn-body > .card--word .wordcard__head {
+    align-self: stretch;
+  }
+
+  .learn-body > .card--word .wordcard__side {
+    grid-column: 2;
+    align-self: start;
+    gap: var(--space-2);
+  }
+
+  /* 参考图一：右列是纯文本分节（无彩色底块），节间细分隔线、标题带语义图标 */
+  .learn-body > .card--word .wordcard__side .card--tint {
+    background: transparent;
+    border-color: transparent;
+    box-shadow: none;
+    padding: 0;
+  }
+
+  .learn-body > .card--word .wordcard__side > * + * {
+    border-top: var(--border-w) solid var(--color-line);
+    padding-top: var(--space-3);
+  }
+
+  /* 左卡头部 chip 居中（参考图一：第 N 个单词 居中，操作图标靠右） */
+  .learn-body > .card--word .wordcard__head {
+    justify-content: center;
+    position: relative;
+  }
+
+  .learn-body > .card--word .wordcard__head > .row {
+    position: absolute;
+    right: 0;
+    top: 50%;
+    transform: translateY(-50%);
+  }
+
+  /* 识别关：选项字母徽标改圆形（参考图二：直径约 44px 的浅绿圆） */
+  .learn-body:has(> .card--stem--quiz) .opt__key {
+    border-radius: var(--radius-pill);
+    width: 44px;
+    height: 44px;
+    font-size: var(--fs-h2);
+  }
+
+  .learn-body:has(> .card--stem--quiz) .opts {
+    gap: var(--space-4);
+  }
+
+  .learn-body:has(> .card--stem--quiz) .opt {
+    min-height: 84px;
+    padding: var(--space-3) var(--space-4);
+    font-size: var(--fs-h2);
+  }
+
+  /* 参考图二：当前题型 chip 用实心主色，切换题型 chip 保持描边 */
+  .learn-body:has(> .card--stem--quiz) .card--stem--quiz .chip:not(.chip--outline) {
+    background: var(--color-primary);
+    color: var(--color-on-primary);
+  }
+
+  /* 参考图二：居中大圆喇叭（约 132px） */
+  .learn-body > .card--stem--quiz .audio--lg {
+    width: 132px;
+    height: 132px;
+    box-shadow: 0 0 0 var(--space-2) var(--color-accent-mint-container);
+  }
+
+  /* 参考图二：提示语字号放大到副标题档 */
+  .learn-body > .card--stem--quiz .stem__ph {
+    font-size: var(--fs-h2);
+    color: var(--color-text-muted);
+  }
+
+  /* 参考图二：顶部栏是带外边距的圆角白条 */
+  .learnbar {
+    margin: var(--space-3) var(--space-4) 0;
+    border-radius: var(--radius-card);
   }
 }
 
