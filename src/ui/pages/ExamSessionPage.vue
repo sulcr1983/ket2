@@ -2,7 +2,7 @@
 /**
  * 真题练习 / 模拟考（原型 04–07 / spec 02 §3.2 §4 / spec 14 §4.2；T-152）
  *
- * 两种模式共用一个学习壳（learnbar / learn-main / learn-rail / learn-col / col-b--detail / learn-foot），
+ * 两种模式共用一个学习壳（learnbar / learn-main / learn-col / col-b--detail / learn-foot），
  * 差别只在：模拟考有倒计时按钮、提交前不出解析、提交前二次确认。
  *
  * 规则：

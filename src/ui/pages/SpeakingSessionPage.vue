@@ -2,7 +2,7 @@
 /**
  * 口语对话轮次（原型 20–24 屏 / spec 03 §3 §4 §5 §7 / spec 14 §4.2；T-160）
  *
- * 学习壳（learnbar / learn-main / learn-rail / learn-col / col-b--detail / learn-foot），
+ * 学习壳（learnbar / learn-main / learn-col / col-b--detail / learn-foot），
  * 气泡列表（`.bubbles`，页内滚动）+ 贴底回应区（`.respond`，固定在拇指区）。
  * 状态：空闲 / 录音中 / 评分中 / 文字替代 / 麦克风拒绝 / 评测不可用 / 离线——
  * **失败降级不阻断**，「跳过 / 继续」始终可用（§10.4）。

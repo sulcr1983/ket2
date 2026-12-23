@@ -28,7 +28,7 @@ const BASE = (baseArg >= 0 ? args[baseArg + 1] : process.env.PROD_BASE || 'https
 const SKIP_VERSION = args.includes('--skip-version')
 
 /**
- * 音频根地址（0.1.54 / D-259 起音频迁到 R2）：优先环境变量，其次 .env.local 的 VITE_AUDIO_BASE，
+ * 音频根地址（0.1.54 / D-257 起音频迁到 R2）：优先环境变量，其次 .env.local 的 VITE_AUDIO_BASE，
  * 都没有时回退到站内 `/content/audio`（旧部署形态）。
  */
 function readAudioBase() {
