@@ -1136,7 +1136,7 @@
   3. **交互**：「加入背词」沿用现有 `addPassageWordsToPack`（`w:` 卡）；状态标记只动 `readingWordStatus`，**不写 cards/reviews/events、不计 FSRS**。点词查词本身仍不写学习数据。
   4. **不用新依赖、不改 DB 版本**（沿用 `meta` store）。
 - **关联**：D-107、D-187、D-242、LUTE v3（`LuteOrg/lute-v3`，MIT，只参考词状态机与高亮思路，不复制代码）；调研 `delivery/research/2026-12-22-KET阅读题库与开源方案调研.md` §2/§8。
-- **验证**（2026-12-22 实测）：见本轮 `npm run check`。
+- **验证**（2026-12-23 实测）：`npm run check` **133 文件 / 781 项全过**（含 typecheck/static）；`word-status.test.ts` 4 项 + `reading-pages-wiring.test.ts` 7 项 + `design-quickfix-pages.test.ts` 6 项定向 17/17 通过；已随 0.1.48 部署生产（deployment `bfb374c3`）。
 
 #### D-249　课文词汇难度与高频未掌握清单（本地 CEFR + 词频算法）（2026-12-22，已实施）
 
@@ -1146,7 +1146,7 @@
   2. **只读**：不写任何学习数据；不改变阅读进度与既有流程。
   3. 数据来自当前词池 `entries` 的 `cefr` / `frq` 与 D-248 的 `readingWordStatus`（meta）。
 - **关联**：D-186、D-187、D-242、D-248；调研 `delivery/research/2026-12-22-KET阅读题库与开源方案调研.md` §6（P1「词覆盖率/难度统计」）。
-- **验证**（2026-12-22 实测）：见本轮 `npm run check`。
+- **验证**（2026-12-23 实测）：`npm run check` **133 文件 / 781 项全过**；`reading-difficulty.test.ts` 4 项 + `difficulty.test.ts` 2 项 + wiring 定向 14/14 通过；已随 0.1.48 部署生产（deployment `bfb374c3`）。
 
 #### D-250　Anki 互通：当前词库 / 错词本导出 CSV（2026-12-22，已实施）
 
@@ -1156,7 +1156,7 @@
   2. **只导词形·音标·释义·例句**：`w` / `ph` / `zh` /（例句优先 `examples[].en`，否则 `kidEx.en`）；**不含 FSRS / 学习进度 / 收藏状态**，不做学习数据迁移。
   3. 导出**只读**：不改任何 IDB 记录、不写 events；不新增依赖。
 - **关联**：调研 `delivery/research/2026-12-22-KET阅读题库与开源方案调研.md` §2（Anki 互通 P2）、§6（P2「Anki CSV 导出互通」）。
-- **验证**（2026-12-22 实测）：见本轮 `npm run check`。
+- **验证**（2026-12-23 实测）：`npm run check` **133 文件 / 781 项全过**；`anki-csv.test.ts` 4 项 + `me-storage-wiring.test.ts` 3 项定向 7/7 通过；已随 0.1.48 部署生产（deployment `bfb374c3`）。
 
 #### D-251　统计页信息架构与可读性修正（2026-12-23，用户反馈 + ui-ux-pro-max 审计）
 
