@@ -2659,13 +2659,7 @@ button.slot {
   opacity: 0.5;
 }
 
-/* ---------- 修复：横屏才出现的侧栏与详情面板，默认必须隐藏 ---------- */
-.learn-rail {
-  display: none;
-  flex-direction: column;
-  gap: var(--space-3);
-}
-
+/* ---------- 修复：横屏才出现的详情面板，默认必须隐藏 ---------- */
 .col-b--detail {
   display: none;
 }

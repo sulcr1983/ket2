@@ -259,8 +259,11 @@ export function measure() {
   const primaryToken = getComputedStyle(probe).backgroundColor
   probe.remove()
 
+  // D-253：学习页底栏主按钮（.learn-foot > .btn）在窄手机有意收到 44px（仍达 --tap-min 触控下限，
+  // 由 primaryH ≥44 与 minTap ≥44 覆盖）。primaryLarge 只测「非底栏的大 CTA」（应 ≥52px），
+  // 故排除 .learn-foot 内的按钮，避免把 D-253 的有意收窄误判为违规。
   const primaryLarge = [...document.querySelectorAll('.btn--primary:not(.btn--sm)')].find(
-    (el) => visible(el) && !el.disabled && el.getAttribute('aria-disabled') !== 'true',
+    (el) => visible(el) && !el.disabled && el.getAttribute('aria-disabled') !== 'true' && !el.closest('.learn-foot'),
   )
   const primary =
     primaryLarge ||

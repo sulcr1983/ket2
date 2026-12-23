@@ -186,6 +186,26 @@ const prevLabel = computed(() => (isCloze.value && !atFirstGap.value ? '上一�
 let ticker: number | undefined
 let chain: Promise<void> = Promise.resolve()
 
+/** 练习模式答对后短暂反馈再自动下一题（D-256）；模拟考不自动。 */
+const AUTO_NEXT_MS = 800
+let autoNextTimer: number | undefined
+
+function clearAutoNext(): void {
+  if (autoNextTimer !== undefined) {
+    window.clearTimeout(autoNextTimer)
+    autoNextTimer = undefined
+  }
+}
+
+function scheduleAutoNext(): void {
+  clearAutoNext()
+  if (isMock.value || isLast.value) return
+  autoNextTimer = window.setTimeout(() => {
+    autoNextTimer = undefined
+    if (session.value?.status === 'draft') goTo(index.value + 1)
+  }, AUTO_NEXT_MS)
+}
+
 /** 串行执行写库动作：作答、标记、位置按点击顺序落库，互不覆盖。 */
 function enqueue(task: (db: IDBDatabase) => Promise<void>): Promise<void> {
   const next = chain.then(async () => {
@@ -262,6 +282,7 @@ async function load(): Promise<void> {
   confirmOpen.value = false
   actionError.value = ''
   brokenImages.value = {}
+  clearAutoNext()
   try {
     await app.boot()
     const db = app.db.value
@@ -338,6 +359,7 @@ function pick(optionIndex: number): void {
   const q = current.value
   const s = session.value
   if (!q || q.type !== 'mc3' || !s || s.status !== 'draft') return
+  clearAutoNext()
   void enqueue(async (db) => {
     const result = await saveQuizAnswer(db, {
       sessionId: s.sessionId,
@@ -347,6 +369,7 @@ function pick(optionIndex: number): void {
       deviceId: app.deviceId.value,
     })
     apply(result.session)
+    if (optionIndex === q.answer) scheduleAutoNext()
   })
 }
 
@@ -383,6 +406,7 @@ function moveGap(delta: number): void {
 function goTo(position: number): void {
   const s = session.value
   if (!s || s.status !== 'draft') return
+  clearAutoNext()
   const next = Math.min(Math.max(0, position), Math.max(0, total.value - 1))
   sheetOpen.value = false
   if (next === index.value) return
@@ -412,6 +436,7 @@ function skip(): void {
   const q = current.value
   const s = session.value
   if (!q || !s || s.status !== 'draft') return
+  clearAutoNext()
   const next = Math.min(index.value + 1, Math.max(0, total.value - 1))
   void enqueue(async (db) => {
     const result = await skipQuizQuestion(db, {
@@ -496,7 +521,10 @@ function exit(): void {
   backNav.back({ name: 'exam' })
 }
 
-watch(current, syncGapDraft)
+watch(current, () => {
+  clearAutoNext()
+  syncGapDraft()
+})
 
 // 时间到自动提交（spec 02 §4.1）
 watch(timeUp, (up) => {
@@ -520,6 +548,7 @@ onMounted(() => {
 
 onUnmounted(() => {
   window.clearInterval(ticker)
+  clearAutoNext()
   document.removeEventListener('visibilitychange', onVisibility)
   const s = session.value
   const db = app.db.value
@@ -570,30 +599,6 @@ onUnmounted(() => {
 
     <div class="learn-main">
       <div class="learn-wrap">
-        <aside class="learn-rail card">
-          <span class="card__title">本轮</span>
-          <div class="stat stat--mint">
-            <div class="stat__value">{{ progress.total }}</div>
-            <div class="stat__label">题</div>
-          </div>
-          <div class="stat stat--sky">
-            <div class="stat__value">{{ progress.answered }}</div>
-            <div class="stat__label">已答</div>
-          </div>
-          <div v-if="isMock" class="stat stat--amber">
-            <div class="stat__value">{{ progress.unanswered }}</div>
-            <div class="stat__label">未答</div>
-          </div>
-          <div v-else class="stat stat--amber">
-            <div class="stat__value">{{ progress.skipped }}</div>
-            <div class="stat__label">跳过</div>
-          </div>
-          <div class="stat">
-            <div class="stat__value">{{ progress.flagged }}</div>
-            <div class="stat__label">标记</div>
-          </div>
-        </aside>
-
         <div class="learn-col">
           <div v-if="loading" class="stack" role="status" aria-live="polite" aria-busy="true">
             <div v-for="i in 3" :key="i" class="skeleton" />
@@ -709,39 +714,6 @@ onUnmounted(() => {
             </div>
           </template>
         </div>
-
-        <aside class="col-b--detail" aria-label="答题卡">
-          <section class="card">
-            <span class="card__title">答题卡</span>
-            <div class="asheet">
-              <button
-                v-for="(question, i) in questions"
-                :key="question.id"
-                class="asheet__no"
-                :class="sheetClass(question.id, i)"
-                type="button"
-                :aria-label="sheetLabel(question.id, i)"
-                @click="goTo(i)"
-              >
-                {{ i + 1 }}
-              </button>
-            </div>
-            <div class="asheet__legend">
-              <span><i class="is-done" />已答 {{ progress.answered }}</span>
-              <span><i />未答 {{ progress.unanswered }}</span>
-              <span><i class="is-flag" />标记 {{ progress.flagged }}</span>
-            </div>
-          </section>
-          <button
-            v-if="isMock"
-            class="btn btn--secondary btn--block"
-            type="button"
-            :disabled="submitting"
-            @click="confirmOpen = true"
-          >
-            提交试卷
-          </button>
-        </aside>
       </div>
     </div>
 

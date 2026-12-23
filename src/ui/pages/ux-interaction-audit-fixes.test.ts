@@ -140,7 +140,7 @@ describe('ux interaction audit fixes (D-222 / T-180)', () => {
     expect(patterns).toMatch(/\.content--split\.content--col-b-plain\.content--vocab \{[\s\S]*?minmax\(220px, 250px\) minmax\(0, 1fr\)/)
     expect(patterns).toMatch(/\.content--split\.content--col-b\.content--detail\.content--vocab \{[\s\S]*?minmax\(180px, 220px\) minmax\(0, 1fr\) minmax\(220px, 240px\)/)
     expect(patterns).toContain('.content--split.content--col-b.content--detail.content--packs {')
-    expect(patterns).toMatch(/align-items: stretch;[\s\S]{0,300}\.learn-rail \{[\s\S]{0,80}align-self: start/)
+    expect(patterns).toMatch(/\.learn-main > \.learn-wrap:has\(> \.col-b--detail\) \{[\s\S]{0,120}minmax\(0, 1fr\) minmax\(200px, 240px\)/)
     const vocab = read('src/ui/pages/VocabPage.vue')
     expect(vocab).toContain('content--vocab')
     expect(vocab).toContain('<div class="row row--wrap" role="group" aria-label="筛选">')

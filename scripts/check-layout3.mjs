@@ -227,12 +227,23 @@ for (const device of DEVICES) {
         statsControl: visible(document.querySelector('.stats-control')) ? 1 : 0,
       }
 
+      // D-256：学习页主区内部轨道数——真题横屏「主卡横向化」是横屏独有的结构差异。
+      const learnColEl = document.querySelector('.learn-col')
+      let learnColTracks = 0
+      if (learnColEl) {
+        const lcs = getComputedStyle(learnColEl)
+        if (lcs.display.includes('grid') && lcs.gridTemplateColumns && lcs.gridTemplateColumns !== 'none') {
+          learnColTracks = lcs.gridTemplateColumns.split(/\s+/).filter(Boolean).length
+        }
+      }
+
       return {
         compileError,
         ready,
         mainDisplay: cs.display,
         tracks: trackCount(),
         zones,
+        learnColTracks,
         zoneDisplay: {
           statsMain: displayOf('.stats-main'),
           statsSide: displayOf('.stats-side'),
@@ -262,6 +273,7 @@ const signature = (row) => JSON.stringify({
   mainDisplay: row.mainDisplay,
   tracks: row.tracks,
   zones: row.zones,
+  learnColTracks: row.learnColTracks,
   zoneDisplay: row.zoneDisplay,
 })
 

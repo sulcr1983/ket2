@@ -686,7 +686,7 @@ onBeforeUnmount(() => {
       </div>
     </div>
 
-    <div class="content content--split content--col-b-plain content--col-b content--detail">
+    <div class="content content--split content--col-b-plain content--col-b content--detail content--reader">
       <!-- 阅读器 -->
       <template v-if="passage && !done">
         <div class="col-a">

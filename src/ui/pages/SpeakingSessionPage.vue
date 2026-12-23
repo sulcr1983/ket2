@@ -103,11 +103,7 @@ const headerCount = computed(() =>
 const headerPct = computed(() =>
   total.value > 0 ? Math.round((index.value / total.value) * 100) : 0,
 )
-const lastScore = computed(() => {
-  const scored = (session.value?.answers ?? []).filter((answer) => answer.scored)
-  const last = scored[scored.length - 1]
-  return typeof last?.score === 'number' ? last.score : null
-})
+// 上轮评分不再单列（D-256 移除「本轮」数字卡）：进度看顶栏「第 x / y 轮」+ 进度条，评分看气泡反馈。
 const timerText = computed(() => {
   const seconds = Math.floor(elapsedMs.value / 1000)
   return `00:${String(seconds).padStart(2, '0')}`
@@ -546,22 +542,6 @@ onBeforeUnmount(() => {
 
     <div class="learn-main">
       <div class="learn-wrap">
-        <aside class="learn-rail card">
-          <span class="card__title">本轮</span>
-          <div class="stat stat--mint">
-            <div class="stat__value">{{ total }}</div>
-            <div class="stat__label">轮</div>
-          </div>
-          <div class="stat stat--sky">
-            <div class="stat__value">{{ index }}</div>
-            <div class="stat__label">已完成</div>
-          </div>
-          <div class="stat stat--amber">
-            <div class="stat__value">{{ lastScore === null ? '—' : lastScore }}</div>
-            <div class="stat__label">上轮评分</div>
-          </div>
-        </aside>
-
         <div class="learn-col">
           <div v-if="actionError" class="banner banner--error" role="alert">
             <UIcon name="i-ph-warning-circle-fill" />
