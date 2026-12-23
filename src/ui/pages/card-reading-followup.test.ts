@@ -18,6 +18,40 @@ describe('word card / reading follow-up (T-187)', () => {
     expect(card).toContain('class="wordcard__meta"')
     expect(card).toContain('class="wordcard__label">搭配</span>')
     expect(card).toContain('class="wordcard__label">场景</span>')
+    // D-252：手机档多义项前 2 条 +「看全部」，不再误写「看例句」
+    expect(card).toContain('wordcard__more--count')
+    expect(card).toContain('看全部 {{ moreSenses.length }} 条')
+    expect(card).toContain("'wordcard__sense--extra': index >= 2")
+    expect(card).not.toContain('>看例句</button>')
+  })
+
+  it('uses compact mobile card density and expands on tablet (D-252)', () => {
+    const comp = read('src/ui/components.css')
+    expect(comp).toContain('width: 104px;\n  height: 104px;')
+    expect(comp).toContain('width: 80px;\n  height: 80px;')
+
+    const css = read('src/ui/patterns.css')
+    expect(css).toContain('@container app (max-width: 639px)')
+    expect(css).toContain('@container app (min-width: 768px)')
+    const phoneAt = css.indexOf('@container app (max-width: 767px) {\n  .card--word')
+    const phone = css.slice(phoneAt, css.indexOf('\n}\n', phoneAt))
+    expect(phone).toContain('.wordcard__sense--extra')
+    expect(phone).toContain('display: none;')
+    const tablet = css.slice(css.indexOf('.card--word .wordcard__figure {\n    width: 160px;'))
+    expect(tablet.slice(0, 200)).toContain('width: 160px;')
+    expect(css).toContain('@container app (min-width: 768px) {\n  .wordcard__more--count')
+  })
+
+  it('uses a 44px primary button only in narrow phone learning footers (D-253)', () => {
+    const css = read('src/ui/patterns.css')
+    const at = css.indexOf('@container app (max-width: 639px) {')
+    const narrow = css.slice(at, css.indexOf('\n}\n', at))
+    expect(narrow).toContain('padding-top: var(--space-1);')
+    expect(narrow).toContain('padding-bottom: var(--space-1);')
+    expect(narrow).toContain('.learn-foot > .btn {\n    min-height: var(--tap-min);')
+    expect(narrow).toContain('body.font-lg .learn-foot > .btn {\n    min-height: var(--tap-btn);')
+    const tablet = css.slice(css.indexOf('@container app (min-width: 768px) {'))
+    expect(tablet.slice(0, 500)).not.toContain('.learn-foot > .btn')
   })
 
   it('fills the learning area with the card and uses two columns on tablet', () => {

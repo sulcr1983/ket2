@@ -43,9 +43,11 @@
    2026-12-11（D-165）：删除 `> :first-child { margin-top: auto }` 与
    `> :last-child { margin-bottom: auto }`——这两条等价于垂直居中，
    实测让拼写页卡片顶部空出 110px、输入区悬在屏幕中部（拇指够不到）。
-   与 D-159「内容一律贴顶」一致：学习页也从顶部开始排。 */
+   与 D-159「内容一律贴顶」一致：学习页也从顶部开始排。
+   2026-12-23（D-252）：手机档 gap 14px→8px，收紧顶部状态条与卡片之间的空档。 */
 .learn-col {
   justify-content: flex-start;
+  gap: var(--space-2);
 }
 
 .learn-main > .learn-wrap {
@@ -569,29 +571,36 @@
   min-height: 0;
 }
 
-/* 学习状态栏（紧凑，替代原左侧三张大统计卡）：本轮/已完成/已跳过 + 今日新词额度 */
+/* 学习状态栏（D-252）：本轮统计与今日新词余量压进一行，不折行堆高；
+   额度调整统一归背词设置，学习页只读展示剩余额度。 */
 .learn-status {
-  align-items: center;
-  gap: var(--space-2);
+  color: var(--color-text-muted);
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
   flex: 0 0 auto;
 }
-.learn-status__count {
-  color: var(--color-text-muted);
-}
-.learn-quota {
-  align-items: center;
-  gap: var(--space-1);
-}
 
-/* 学习内容区：状态栏贴顶，五关内容（slot）在此区域内居中/填充 */
+/* 学习内容区：状态栏贴顶，五关内容（slot）在平板居中/填充；
+   手机屏高度有限，不强制撑满与垂直居中，避免卡片上下堆出大块空白（D-252）。 */
 .learn-body {
   flex: 1 1 auto;
   min-height: 0;
   display: flex;
   flex-direction: column;
-  /* safe center：内容不溢出时垂直居中（消除底部大空白），超高时自动退回贴顶可滚，不裁切（D-159） */
   justify-content: safe center;
   gap: var(--space-3);
+}
+@container app (max-width: 767px) {
+  .learn-body {
+    flex: 0 0 auto;
+    justify-content: flex-start;
+    gap: var(--space-2);
+  }
+  .learn-col > .card--word {
+    flex: 0 0 auto;
+  }
 }
 @container app (min-width: 1024px) and (orientation: landscape) {
   .learn-main > .learn-wrap {
@@ -912,7 +921,7 @@
   }
   .learn-foot {
     padding-right: calc(var(--page-pad) + env(safe-area-inset-right, 0px));
-    padding-bottom: calc(18px + env(safe-area-inset-bottom, 0px));
+    padding-bottom: calc(var(--space-3) + env(safe-area-inset-bottom, 0px));
   }
 }
 
@@ -1667,6 +1676,40 @@
   gap: var(--space-4);
   min-width: 0;
 }
+@container app (max-width: 767px) {
+  .card--word {
+    padding: var(--space-4) var(--space-4) var(--space-4);
+    gap: var(--space-2);
+  }
+  .wordcard__body {
+    flex: 0 0 auto;
+    justify-content: flex-start;
+    gap: var(--space-2);
+  }
+  .wordcard__main {
+    gap: var(--space-2);
+  }
+  .wordcard__side {
+    gap: var(--space-2);
+  }
+  .wordcard__block,
+  .wordcard__senses,
+  .wordcard__example {
+    padding: var(--space-2) var(--space-3);
+  }
+  .wordcard__block-head {
+    min-height: 28px;
+  }
+  /* 手机档多义项默认前 2 条 +「看全部 N 条」入口；平板显示完整列表 */
+  .wordcard__sense--extra {
+    display: none;
+  }
+}
+@container app (min-width: 768px) {
+  .wordcard__more--count {
+    display: none;
+  }
+}
 
 .wordcard__main {
   display: flex;
@@ -1810,6 +1853,13 @@
 
   .card--word .wordcard__main {
     gap: var(--space-4);
+  }
+
+  /* 平板档放大玻璃浮片与内图，避免沿用手机档 104/80 后在宽屏显小 */
+  .card--word .wordcard__figure {
+    width: 160px;
+    height: 160px;
+    border-radius: var(--radius-card);
   }
 
   .card--word .scene,
@@ -2082,5 +2132,118 @@
   }
   .content--float.content--home.content--split > .col-b > section:last-child {
     margin-top: auto;
+  }
+}
+
+/* ---------- D-252 全站响应式密度分档 ----------
+   成熟方法参考 Material 3 / Android 窗口尺寸类（按窗口而非设备判断）、
+   Apple HIG size class 与 ≥44pt 命中区、ui-ux-pro-max 4/8dp 节奏：
+   「行高由 min-height / padding 主导，降字号换不来密度」。
+   - <640 窄手机：8px 节奏收紧行高、卡片内边距与学习壳留白，触控 44/52/62px 不削；
+   - 412 原型基线档：保留 check-ui 受检属性（hero/content/card/lightbar/learnbar/opt/chip/tabbar）；
+   - ≥768 平板：放宽内边距与行距，配合既有两栏/侧栏骨架铺满上下左右，
+     不让「宽松」变成空洞（check-portrait-density 右侧空白 ≤96px、栏轨空洞 ≤160px）。 */
+@container app (max-width: 639px) {
+  .content {
+    gap: var(--space-2);
+    padding-left: var(--space-4);
+    padding-right: var(--space-4);
+    padding-bottom: var(--space-4);
+  }
+  .content__body {
+    gap: var(--space-2);
+    padding-left: var(--space-4);
+    padding-right: var(--space-4);
+    padding-bottom: var(--space-4);
+  }
+  .hero__eyebrow {
+    margin-top: var(--space-2);
+  }
+  .lightbar {
+    padding: var(--space-1) var(--space-4);
+  }
+  .meta,
+  .topbar__sub,
+  .learn-status {
+    line-height: var(--lh-tight);
+  }
+  .card {
+    gap: var(--space-2);
+    padding: var(--space-3) var(--space-4);
+  }
+  .card--row {
+    gap: var(--space-2);
+    padding: var(--space-2) var(--space-3);
+  }
+  .list__item {
+    min-height: 56px;
+    gap: var(--space-2);
+    padding: var(--space-2) var(--space-1);
+  }
+  .list__sub {
+    line-height: var(--lh-tight);
+  }
+  .banner {
+    gap: var(--space-2);
+    padding: var(--space-2) var(--space-3);
+  }
+  .learn-main {
+    padding-left: var(--space-4);
+    padding-right: var(--space-4);
+    padding-bottom: var(--space-2);
+  }
+  .learn-foot {
+    padding-left: var(--space-4);
+    padding-right: var(--space-4);
+    padding-top: var(--space-1);
+    padding-bottom: var(--space-1);
+  }
+  /* D-253：窄手机学习页底部主按钮 52→44px（仍达 --tap-min 44px 触控下限），
+     配合上下 4px padding 把底栏从 73px 压到 53px；平板与大字体档不受影响。 */
+  .learn-foot > .btn {
+    min-height: var(--tap-min);
+  }
+  body.font-lg .learn-foot > .btn {
+    min-height: var(--tap-btn);
+  }
+}
+
+@container app (min-width: 768px) {
+  .content {
+    gap: var(--space-4);
+    padding-bottom: var(--space-6);
+  }
+  .content__body {
+    gap: var(--space-4);
+    padding-bottom: var(--space-6);
+  }
+  .lightbar {
+    padding: var(--space-3) var(--page-pad);
+  }
+  .meta,
+  .topbar__sub,
+  .learn-status {
+    line-height: var(--lh-body);
+  }
+  .card {
+    gap: var(--space-4);
+  }
+  .card--row {
+    gap: var(--space-4);
+    padding: var(--space-3) var(--space-5);
+  }
+  .list__item {
+    min-height: 64px;
+    gap: var(--space-4);
+    padding: var(--space-3) var(--space-2);
+  }
+  .learn-main {
+    padding: var(--space-3) 28px var(--space-5);
+  }
+  .learn-foot {
+    padding: var(--space-3) 28px var(--space-4);
+  }
+  .learn-body {
+    gap: var(--space-4);
   }
 }

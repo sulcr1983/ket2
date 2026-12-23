@@ -59,15 +59,15 @@ describe('ux interaction audit fixes (D-222 / T-180)', () => {
     expect(spell).toContain('aria-describedby="spell-skip-hint"')
   })
 
-  it('labels the quota buttons and lets the row wrap on narrow screens', () => {
+  it('shows a single read-only status line without in-session quota buttons', () => {
     const shell = read('src/ui/components/LearnShell.vue')
-    expect(shell).toContain('class="learn-status row row--between row--wrap"')
-    expect(shell).toContain('−1')
-    expect(shell).toContain('+1')
-    expect(shell).not.toMatch(/>\s*减 1\s*</)
-    expect(shell).not.toMatch(/>\s*加 1\s*</)
-    expect(shell).toContain('aria-label="减少今日新词额度"')
-    expect(shell).toContain('aria-label="增加今日新词额度"')
+    expect(shell).toContain('class="meta learn-status"')
+    expect(shell).toContain('今日新词 剩')
+    expect(shell).not.toContain('−1')
+    expect(shell).not.toContain('+1')
+    expect(shell).not.toContain('adjustQuota')
+    expect(shell).not.toContain('learn-quota')
+    expect(shell).not.toContain('quotaOpen')
   })
 
   it('enlarges the reading word hit area without breaking inline layout', () => {

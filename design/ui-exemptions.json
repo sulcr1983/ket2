@@ -616,6 +616,36 @@
       "reason": "同 quiz.opt.borderTopColor：D-214 把交互选项描边统一到 --color-control-border（#87948D，白底 3.16:1，满足 WCAG 1.4.11 ≥3:1）。",
       "decision": "D-214（控件描边 ≥3:1）",
       "verified": "2026-12-16 实跑 check-ui 确认（仅该属性差异）"
+    },
+    {
+      "page": "exam-practice",
+      "probe": "btnPrimary",
+      "property": "minHeight",
+      "expected": "52px",
+      "actual": "44px",
+      "reason": "同 quiz.btnPrimary.minHeight：D-253 对真题练习页 .learn-foot > .btn 同样生效，44px 仍达 --tap-min。",
+      "decision": "D-253（窄手机学习页底部主按钮 44px）",
+      "verified": "按 D-253 代码路径登记；check-ui 全量未取得完整通过报告，待复核"
+    },
+    {
+      "page": "exam-mock",
+      "probe": "btnPrimary",
+      "property": "minHeight",
+      "expected": "52px",
+      "actual": "44px",
+      "reason": "同 exam-practice.btnPrimary.minHeight：D-253 对真题模拟页 .learn-foot > .btn 同样生效，44px 仍达 --tap-min。",
+      "decision": "D-253（窄手机学习页底部主按钮 44px）",
+      "verified": "按 D-253 代码路径登记；check-ui 全量未取得完整通过报告，待复核"
+    },
+    {
+      "page": "speaking-session",
+      "probe": "btnPrimary",
+      "property": "minHeight",
+      "expected": "52px",
+      "actual": "44px",
+      "reason": "同 quiz.btnPrimary.minHeight：D-253 对口语会话页 .learn-foot > .btn 同样生效，44px 仍达 --tap-min；大字体档仍 58px。",
+      "decision": "D-253（窄手机学习页底部主按钮 44px）",
+      "verified": "按 D-253 代码路径登记；check-ui 全量未取得完整通过报告，待复核"
     }
   ]
 }

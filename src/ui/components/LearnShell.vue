@@ -9,11 +9,8 @@
  * 业务按钮统一用 `.btn`（D-117：UButton 不再承载业务按钮）；
  * 尺寸/圆角来自 `components.css`，不再依赖 Nuxt 主题变体。
  */
-import { computed, ref } from 'vue'
-import { useRouter } from 'vue-router'
-import { useLearningSession, setLastOutcome } from '@/ui/composables/useLearningSession'
-import { useApp } from '@/ui/composables/useApp'
-import { userText } from '@/ui/composables/errorText'
+import { computed } from 'vue'
+import { useLearningSession } from '@/ui/composables/useLearningSession'
 
 const props = withDefaults(
   defineProps<{
@@ -65,34 +62,14 @@ const countText = computed(() =>
 
 /** 横屏 learn-rail 的本轮统计（原型 aside.learn-rail） */
 const session = useLearningSession()
-const app = useApp()
-const router = useRouter()
-const adjustingQuota = ref(false)
-const quotaNote = ref('')
-const quotaError = ref('')
 const isNewSession = computed(() => session.plan.value?.kind === 'new')
 
-/** 任务内增减额度（spec 01 §5.2）：只对 new 会话可见。 */
-async function changeQuota(delta: number): Promise<void> {
-  const db = app.db.value
-  const current = session.wordPerDay.value
-  if (!db || typeof current !== 'number' || adjustingQuota.value) return
-  adjustingQuota.value = true
-  quotaNote.value = ''
-  quotaError.value = ''
-  try {
-    const result = await session.adjustQuota(db, app.deviceId.value, current + delta)
-    quotaNote.value = result.note ?? ''
-    if (result.outcome) {
-      setLastOutcome(result.outcome)
-      await router.replace({ name: 'result' })
-    }
-  } catch (e) {
-    quotaError.value = userText(e, '调整额度失败')
-  } finally {
-    adjustingQuota.value = false
-  }
-}
+/** 手机窄屏状态栏：本轮统计与今日新词余量压进一行，不折行堆高（D-252） */
+const compactStatus = computed(() =>
+  isNewSession.value && session.plan.value
+    ? `共 ${props.total} 词 · 已完成 ${session.completedCount.value} · 已跳过 ${session.skippedCount.value} · 今日新词 剩 ${session.remainingQuota.value ?? 0}/${session.wordPerDay.value ?? 0}`
+    : `共 ${props.total} 词 · 已完成 ${session.completedCount.value} · 已跳过 ${session.skippedCount.value}`,
+)
 </script>
 
 <template>
@@ -130,34 +107,7 @@ async function changeQuota(delta: number): Promise<void> {
     <div class="learn-main">
       <div class="learn-wrap">
         <div class="learn-col">
-          <div class="learn-status row row--between row--wrap">
-            <span class="meta learn-status__count">
-              共 {{ total }} 词 · 已完成 {{ session.completedCount.value }} · 已跳过 {{ session.skippedCount.value }}
-            </span>
-            <span v-if="isNewSession && session.plan.value" class="row learn-quota">
-              <span class="meta">今日新词 剩 {{ session.remainingQuota.value ?? 0 }}/{{ session.wordPerDay.value ?? 0 }}</span>
-              <button
-                class="btn btn--ghost btn--sm"
-                type="button"
-                aria-label="减少今日新词额度"
-                :disabled="adjustingQuota || (session.wordPerDay.value ?? 0) <= 1"
-                @click="changeQuota(-1)"
-              >
-                −1
-              </button>
-              <button
-                class="btn btn--ghost btn--sm"
-                type="button"
-                aria-label="增加今日新词额度"
-                :disabled="adjustingQuota"
-                @click="changeQuota(1)"
-              >
-                +1
-              </button>
-            </span>
-          </div>
-          <p v-if="quotaNote" class="meta" role="status">{{ quotaNote }}</p>
-          <p v-if="quotaError" class="meta" role="alert">{{ quotaError }}</p>
+          <p class="meta learn-status" role="status">{{ compactStatus }}</p>
           <div class="learn-body">
             <slot />
           </div>

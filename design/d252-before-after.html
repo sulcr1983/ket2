@@ -1,0 +1,262 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>D-252 前后对比｜小S英语 V3 移动端紧凑 · 平板舒展</title>
+<style>
+  :root{
+    --bg:#f3f5f4; --surface:#fff; --surface-tint:#eaf6f0; --line:#e2e9e5;
+    --text:#17332c; --muted:#6a7f77; --brand:#0f5c46; --mint:#d8f1e4; --mint-line:#bfe4d2;
+    --page-pad:20px; --space-1:4px; --space-2:8px; --space-3:12px; --space-4:16px;
+    --space-5:20px; --space-6:24px; --lh-tight:1.25; --lh-body:1.55;
+    --fs-meta:13px; --fs-body:16px; --fs-h2:20px; --fs-h1:26px;
+    --tap-min:44px; --tap-btn:52px; --tap-opt:62px;
+    --radius-row:16px; --radius-card:24px;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;line-height:1.5}
+  .wrap{max-width:1440px;margin:0 auto;padding:24px 20px 64px}
+  header.page{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:flex-end;justify-content:space-between;margin-bottom:20px}
+  h1{margin:0;font-size:24px;letter-spacing:-.01em}
+  .sub{color:var(--muted);font-size:14px;margin-top:6px}
+  .tag{display:inline-flex;align-items:center;gap:6px;font-size:12px;color:var(--brand);background:var(--mint);border-radius:999px;padding:5px 12px;font-weight:600}
+  .controls{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+  button.seg{border:1px solid var(--line);background:var(--surface);color:var(--text);border-radius:12px;padding:9px 14px;font-size:13px;font-weight:600;cursor:pointer;min-height:40px}
+  button.seg[aria-pressed="true"]{background:var(--brand);border-color:var(--brand);color:#fff}
+  .hint{font-size:12px;color:var(--muted)}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:start}
+  .panel{background:#e9eeeb;border:1px solid var(--line);border-radius:20px;padding:16px;min-width:0;overflow-x:auto}
+  .panel-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px}
+  .panel-head strong{font-size:15px}
+  .pill{font-size:11px;font-weight:700;padding:4px 9px;border-radius:999px}
+  .pill.before{background:#fdece7;color:#a63d27}
+  .pill.after{background:var(--mint);color:var(--brand)}
+  .device{width:375px;max-width:100%;margin:0 auto;background:#f6f8f7;border:1px solid #d6e0da;border-radius:26px;overflow:hidden;box-shadow:0 12px 32px rgba(20,50,40,.08)}
+  body.mode-tablet .device{width:768px}
+  .learnbar{background:var(--surface);border-bottom:1px solid var(--line);padding:10px 14px;min-height:60px;display:flex;align-items:center;gap:10px}
+  .icon{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;color:var(--muted);font-size:18px;background:#fff;flex:0 0 auto}
+  .learnbar__mid{flex:1;min-width:0;display:flex;flex-direction:column;gap:6px}
+  .learnbar__count{font-size:var(--fs-meta);font-weight:600;color:var(--muted)}
+  .progress{height:8px;background:#dff0e7;border-radius:99px;overflow:hidden}
+  .progress__fill{display:block;height:100%;width:6.7%;background:#1f7a5c;border-radius:99px}
+  .chip{background:var(--mint);color:var(--brand);font-size:13px;font-weight:600;padding:4px 10px;border-radius:999px;white-space:nowrap}
+  .status-zone{background:var(--surface-tint);padding:12px 16px 14px}
+  .before .status-zone{padding:16px 16px 20px}
+  .learn-status{color:var(--muted);font-size:var(--fs-meta);line-height:var(--lh-body)}
+  .status-row1{margin-bottom:16px}
+  .status-row2{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+  .status-row2 .meta{font-size:var(--fs-meta)}
+  .qbtn{min-height:44px;min-width:44px;padding:0 14px;border:0;background:transparent;color:#29443c;font-size:16px;font-weight:600;border-radius:12px;cursor:default}
+  .after .learn-status{line-height:var(--lh-tight);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .app-bg{padding:8px 16px 12px;background:#f6f8f7}
+  body.mode-tablet .app-bg{padding:12px 28px 16px}
+  .card--word{background:#fff;border:1px solid var(--line);border-radius:var(--radius-card);padding:16px;display:flex;flex-direction:column;gap:8px}
+  body.mode-tablet .card--word{padding:20px;gap:16px}
+  .card-head{display:flex;align-items:center;justify-content:space-between;gap:8px}
+  .mini-chip{background:var(--mint);color:var(--brand);font-size:13px;font-weight:600;padding:4px 10px;border-radius:999px}
+  .mini-icon{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;color:var(--brand);background:var(--surface-tint);font-size:15px}
+  .wordcard__body{display:flex;flex-direction:column;align-items:center;gap:8px}
+  body.mode-tablet .wordcard__body{gap:16px}
+  .stem{font-size:var(--fs-h1);font-weight:800;letter-spacing:-.02em;line-height:1.1;margin-top:8px}
+  .ph{font-size:var(--fs-h2);color:#6c837a;line-height:1.4;margin-top:4px}
+  .wordcard__figure{display:grid;place-items:center;border-radius:var(--radius-row);background:linear-gradient(145deg,#eaf6ef,#f8fbf9);box-shadow:inset 0 1px 0 #fff,0 4px 14px rgba(20,60,45,.06)}
+  .before .wordcard__figure{width:132px;height:132px;border-radius:var(--radius-card)}
+  .after .wordcard__figure{width:104px;height:104px}
+  body.mode-tablet .after .wordcard__figure{width:160px;height:160px;border-radius:var(--radius-card)}
+  .scene{display:grid;place-items:center;border-radius:18px;background:#d7efe2;color:#19332c;font-size:28px;font-weight:700}
+  .before .scene{width:104px;height:104px}
+  .after .scene{width:80px;height:80px}
+  body.mode-tablet .after .scene{width:136px;height:136px}
+  .meaning{font-size:23px;font-weight:800;color:var(--brand);letter-spacing:-.01em;margin:2px 0 4px;text-align:center}
+  .block{background:var(--surface-tint);border-radius:var(--radius-row);padding:8px 12px;display:flex;flex-direction:column;gap:6px;width:100%}
+  .before .block{padding:12px 12px;gap:10px}
+  body.mode-tablet .block{padding:12px 16px;gap:8px}
+  .block-head{display:flex;align-items:center;justify-content:space-between;min-height:28px}
+  .block-title{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:700;color:#2b4a40}
+  .block-icon{width:26px;height:26px;border-radius:8px;background:var(--mint);display:grid;place-items:center;font-size:13px}
+  .link{border:0;background:none;color:var(--brand);font-size:13px;font-weight:600;cursor:default;padding:4px 0}
+  .sense{font-size:15px;line-height:var(--lh-body);margin:0}
+  .sense.extra{color:var(--muted)}
+  .learn-foot{background:#fff;border-top:1px solid var(--line);display:flex;align-items:center;gap:12px;padding:8px 16px 12px}
+  .before .learn-foot{padding:12px 16px 18px}
+  body.mode-tablet .learn-foot{padding:12px 28px 16px}
+  .foot-spacer{flex:1}
+  .btn-primary{min-height:var(--tap-btn);border-radius:16px;background:var(--brand);color:#fff;font-size:16px;font-weight:700;padding:0 26px;border:0;display:grid;place-items:center}
+  body:not(.mode-tablet) .after .learn-foot{padding:4px 16px}
+  body:not(.mode-tablet) .after .learn-foot>.btn-primary{min-height:44px}
+  .bottom-bar{background:#fff;border-top:1px solid var(--line);height:64px;display:flex;align-items:center;justify-content:space-around;color:#4b5d56;font-size:20px}
+  .metrics{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+  .metric{font-size:12px;color:var(--muted);background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:6px 10px}
+  .metric b{color:var(--text)}
+  table{width:100%;border-collapse:collapse;background:var(--surface);border:1px solid var(--line);border-radius:16px;overflow:hidden;margin-top:24px;font-size:14px}
+  th,td{text-align:left;padding:12px 14px;border-bottom:1px solid var(--line);vertical-align:top;overflow-wrap:anywhere}
+  th{background:#f0f5f2;font-size:13px;color:var(--muted);font-weight:700}
+  tr:last-child td{border-bottom:0}
+  code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12px;background:#f0f4f2;padding:2px 5px;border-radius:5px;overflow-wrap:anywhere}
+  .section-title{font-size:18px;margin:30px 0 10px}
+  .notes{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
+  .note{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px 16px;font-size:13px;color:var(--muted)}
+  .note strong{display:block;color:var(--text);margin-bottom:6px;font-size:14px}
+  .legend{font-size:12px;color:var(--muted);margin-top:8px}
+  @media (max-width:900px){.grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="page">
+    <div>
+      <div class="tag">D-252 · 2026-12-23 · 未部署生产</div>
+      <h1>全站响应式密度整改：修改前 / 修改后对照</h1>
+      <div class="sub">按真实 CSS 与模板结构复刻「词卡关」手机 375 / 平板 768 两档；所有尺寸取自 git HEAD 与当前工作区。</div>
+    </div>
+    <div class="controls">
+      <button class="seg" id="btn-phone" aria-pressed="true">手机 375</button>
+      <button class="seg" id="btn-tablet" aria-pressed="false">平板 768</button>
+      <span class="hint">切换查看平板放宽 + 铺满</span>
+    </div>
+  </header>
+
+  <div class="grid">
+    <section class="panel before">
+      <div class="panel-head"><strong>修改前 · git HEAD (0.1.48)</strong><span class="pill before">两行状态 · −1/+1 · 词图 132</span></div>
+      <div class="device">
+        <div class="learnbar">
+          <span class="icon">×</span>
+          <div class="learnbar__mid"><span class="learnbar__count">第 1 / 15 词</span><div class="progress"><span class="progress__fill"></span></div></div>
+          <span class="chip">词卡关</span>
+        </div>
+        <div class="status-zone">
+          <div class="learn-status status-row1">共 15 词 · 已完成 1 · 已跳过 0</div>
+          <div class="status-row2">
+            <span class="meta">今日新词 剩 20/21</span>
+            <button class="qbtn">−1</button>
+            <button class="qbtn">+1</button>
+          </div>
+        </div>
+        <div class="app-bg">
+          <div class="card--word">
+            <div class="card-head"><span class="mini-chip">词卡</span><span style="display:flex;gap:10px"><span class="mini-icon">ⓘ</span><span class="mini-icon">☰</span><span class="mini-icon">🔊</span></span></div>
+            <div class="wordcard__body">
+              <div class="stem">over</div>
+              <div class="ph">əˈvəʊ</div>
+              <div class="wordcard__figure"><div class="scene">↪</div></div>
+              <div class="meaning">adv. 结束；在上方</div>
+              <div class="block">
+                <div class="block-head"><span class="block-title"><span class="block-icon">▤</span>中文多义项</span><button class="link">看例句</button></div>
+                <p class="sense">adv. 越过、从头到尾</p>
+                <p class="sense">prep. 在…之上、遍于…之上、越过、在…上方、在…上方</p>
+                <p class="sense extra">prep. 关于、在…期间</p>
+                <p class="sense extra">adv. 倒下、翻倒</p>
+                <p class="sense extra">adj. 结束的、完结的</p>
+                <p class="sense extra">n. 越过、飞跃</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="learn-foot"><span class="foot-spacer"></span><button class="btn-primary">继续</button></div>
+        <div class="bottom-bar"><span>‹</span><span>›</span><span>⌂</span><span>▣</span><span>☰</span></div>
+      </div>
+      <div class="metrics">
+        <span class="metric">状态区 <b>2 行 + 44px ±按钮</b></span>
+        <span class="metric">词图 <b>132 / 104px</b></span>
+        <span class="metric">多义项 <b>最多 6 条 ·「看例句」</b></span>
+        <span class="metric">底栏 <b>8+12px padding · 52px 按钮</b></span>
+      </div>
+    </section>
+
+    <section class="panel after">
+      <div class="panel-head"><strong>修改后 · 当前工作区</strong><span class="pill after">单行只读 · 104/80 · 前 2 条 + 看全部</span></div>
+      <div class="device">
+        <div class="learnbar">
+          <span class="icon">×</span>
+          <div class="learnbar__mid"><span class="learnbar__count">第 1 / 15 词</span><div class="progress"><span class="progress__fill"></span></div></div>
+          <span class="chip">词卡关</span>
+        </div>
+        <div class="status-zone">
+          <div class="learn-status">共 15 词 · 已完成 1 · 已跳过 0 · 今日新词 剩 20/21</div>
+        </div>
+        <div class="app-bg">
+          <div class="card--word">
+            <div class="card-head"><span class="mini-chip">词卡</span><span style="display:flex;gap:10px"><span class="mini-icon">ⓘ</span><span class="mini-icon">☰</span><span class="mini-icon">🔊</span></span></div>
+            <div class="wordcard__body">
+              <div class="stem">over</div>
+              <div class="ph">əˈvəʊ</div>
+              <div class="wordcard__figure"><div class="scene">↪</div></div>
+              <div class="meaning">adv. 结束；在上方</div>
+              <div class="block">
+                <div class="block-head"><span class="block-title"><span class="block-icon">▤</span>中文多义项</span><button class="link">看全部 6 条</button></div>
+                <p class="sense">adv. 越过、从头到尾</p>
+                <p class="sense">prep. 在…之上、遍于…之上、越过、在…上方、在…上方</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="learn-foot"><span class="foot-spacer"></span><button class="btn-primary">继续</button></div>
+        <div class="bottom-bar"><span>‹</span><span>›</span><span>⌂</span><span>▣</span><span>☰</span></div>
+      </div>
+      <div class="metrics">
+        <span class="metric">状态区 <b>单行只读 · 无 ±</b></span>
+        <span class="metric">词图 <b>手机 104/80 · 平板 160/136</b></span>
+        <span class="metric">多义项 <b>手机前 2 条 + 弹窗</b></span>
+        <span class="metric">底栏 <b>手机 4+4px · 44px 按钮（D-253）</b></span>
+      </div>
+    </section>
+  </div>
+  <div class="legend">注：这是按 CSS 数值复刻的结构对照，不是运行时的像素截图；字号与触控下限未削（13/16/20/26px、44/52/62px）。</div>
+
+  <h2 class="section-title">逐项改动（真实代码值）</h2>
+  <table>
+    <thead><tr><th>位置</th><th>修改前</th><th>修改后</th><th>依据 / 约束</th></tr></thead>
+    <tbody>
+      <tr><td><code>LearnShell.vue</code> 额度</td><td>两行状态 + <code>−1/+1</code> 44px 按钮</td><td>单行只读 <code>.learn-status</code>；额度统一到背词设置</td><td>用户选择 A；D-252</td></tr>
+      <tr><td><code>.learnbar</code></td><td><code>min-height 60px</code></td><td>不变 60px</td><td>412 原型受检属性</td></tr>
+      <tr><td><code>.learn-main</code> gap / padding</td><td><code>14px</code> / <code>18px 20px 20px</code></td><td><code>8px</code> / <code>8px 20px 20px</code>（&lt;640 左右 16px、底 8px；≥768 <code>12px 28px 20px</code>）</td><td>8px 节奏；平板铺满</td></tr>
+      <tr><td><code>.learn-foot</code> padding</td><td><code>12px 20px 18px</code></td><td><code>8px 20px 12px</code>；&lt;640 为 <code>4px 16px</code>；≥768 <code>12px 28px 16px</code></td><td>主按钮 52px 不削（D-252）</td></tr>
+      <tr><td>学习页底栏主按钮</td><td><code>52px</code>（大字体 58px）</td><td>&lt;640 <code>44px</code>（<code>--tap-min</code>）；平板 <code>52px</code>；大字体档仍 <code>58px</code></td><td>D-253；412 基线逐页登记豁免</td></tr>
+      <tr><td><code>.learn-col</code> / <code>.learn-body</code></td><td><code>gap 14px</code>；手机也 <code>flex:1 1 auto; safe center</code></td><td><code>gap 8px</code>；&lt;768 <code>flex:0 0 auto; flex-start</code>，平板保留居中填充</td><td>消除手机端垂直居中大空白</td></tr>
+      <tr><td><code>.wordcard__figure</code> / <code>.scene</code></td><td><code>132/104px</code>，radius 24px</td><td>手机 <code>104/80px</code>，radius 16px；平板 <code>160/136px</code>，radius 24px</td><td>手机紧凑、平板舒展</td></tr>
+      <tr><td><code>.card--word</code></td><td><code>padding 16px 16px 20px; gap 12px</code></td><td>&lt;768 <code>16px; gap 8px</code>；≥768 <code>20px; gap 16px</code></td><td>412 卡 padding 18px 仍守基线</td></tr>
+      <tr><td>中文多义项</td><td>最多 6 条常显，按钮误写「看例句」</td><td>手机前 2 条 +「看全部 N 条」复用「更多义项」弹窗；平板全显</td><td>修正文案与内容一致</td></tr>
+      <tr><td>全站 &lt;640</td><td>统一 <code>--page-pad 20px</code>、<code>.card gap 12px</code></td><td><code>8px</code> 节奏收紧 <code>.content/.card/.list__item/.lightbar/.hero__eyebrow</code>；<code>line-height 1.25</code></td><td>M3 / Apple HIG / ui-ux-pro-max</td></tr>
+      <tr><td>全站 ≥768</td><td>同档内边距相对偏紧</td><td><code>gap 16px</code>、<code>.content padding-bottom 24px</code>、<code>line-height 1.55</code>、<code>.list__item min-height 64px</code>，保留多列/侧栏铺满</td><td>右侧空白 ≤96px、栏轨空洞 ≤160px</td></tr>
+    </tbody>
+  </table>
+
+  <h2 class="section-title">全站公共组件的 <code>&lt;640</code> / <code>≥768</code> 分档</h2>
+  <table>
+    <thead><tr><th>组件</th><th>修改前（统一档）</th><th>修改后 &lt;640 窄手机</th><th>修改后 ≥768 平板</th></tr></thead>
+    <tbody>
+      <tr><td><code>.content / .content__body</code></td><td><code>gap 14px</code>、左右 20px、底 24px</td><td><code>gap 8px</code>、左右 16px、底 16px</td><td><code>gap 16px</code>、底 24px，配合多列/侧栏铺满</td></tr>
+      <tr><td><code>.card</code></td><td><code>gap 14px</code>、<code>padding 18px</code></td><td><code>gap 8px</code>、<code>padding 12px 16px</code>（412 基线档守 18px）</td><td><code>gap 16px</code>（卡片内边距放宽）</td></tr>
+      <tr><td><code>.card--row</code></td><td><code>gap 14px</code>、<code>padding 14px 16px</code></td><td><code>gap 8px</code>、<code>padding 8px 12px</code></td><td><code>gap 16px</code>、<code>padding 12px 20px</code></td></tr>
+      <tr><td><code>.list__item</code></td><td><code>min-height 58px</code>、<code>gap 12px</code>、<code>padding 12px 4px</code></td><td><code>min-height 56px</code>、<code>gap 8px</code>、<code>padding 8px 4px</code>；<code>.list__sub line-height 1.25</code></td><td><code>min-height 64px</code>、<code>gap 16px</code>、<code>padding 12px 8px</code></td></tr>
+      <tr><td><code>.lightbar</code></td><td><code>padding 8px 20px</code></td><td><code>padding 4px 16px</code></td><td><code>padding 12px 20px</code></td></tr>
+      <tr><td><code>.meta / .topbar__sub / .learn-status</code></td><td><code>line-height 1.55</code></td><td><code>line-height 1.25</code>（收紧两行字行距）</td><td><code>line-height 1.55</code>（舒展）</td></tr>
+      <tr><td><code>.banner</code></td><td><code>gap 10px</code>、<code>padding 13px 14px</code></td><td><code>gap 8px</code>、<code>padding 8px 12px</code></td><td>沿用舒展节奏</td></tr>
+      <tr><td><code>.hero__eyebrow</code></td><td>原 margin-top</td><td><code>margin-top 8px</code></td><td>沿用原值</td></tr>
+    </tbody>
+  </table>
+
+  <h2 class="section-title">守住的红线</h2>
+  <div class="notes">
+    <div class="note"><strong>412 原型基线</strong>受检属性未动：<code>.hero</code>、<code>.content rowGap</code>、<code>.card padding</code>、<code>.lightbar</code>、<code>.learnbar 60px</code>、<code>.opt 62px</code>、<code>.chip</code>、<code>.tabbar</code>、<code>.btn--primary 52px</code>（PX_TOLERANCE=2）。</div>
+    <div class="note"><strong>触控与阅读</strong><code>--tap-min 44px</code> / <code>--tap-btn 52px</code> / <code>--tap-opt 62px</code>；阅读正文 <code>--lh-prose 2.2</code>（D-222 逐词 ≥44px 命中）均未削。</div>
+    <div class="note"><strong>额度行为代价</strong>中途加词需退出本轮 → 背词设置改额度 → 重新开始；48h 续练按 <code>session.items</code> 还原，不自动补词/裁词。服务层 <code>adjustQuota</code> 保留但不由 UI 调用。</div>
+    <div class="note"><strong>验证口径</strong><code>npm run check</code> 133 文件 / 782 项全过；词卡密度回归 6/6。浏览器视觉门禁未取得完整通过报告，不标通过；未部署生产。</div>
+  </div>
+</div>
+<script>
+  const phone = document.getElementById('btn-phone')
+  const tablet = document.getElementById('btn-tablet')
+  function setMode(m) {
+    const isTablet = m === 'tablet'
+    document.body.classList.toggle('mode-tablet', isTablet)
+    phone.setAttribute('aria-pressed', String(!isTablet))
+    tablet.setAttribute('aria-pressed', String(isTablet))
+  }
+  phone.addEventListener('click', () => setMode('phone'))
+  tablet.addEventListener('click', () => setMode('tablet'))
+</script>
+</body>
+</html>

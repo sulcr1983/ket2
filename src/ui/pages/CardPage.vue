@@ -365,9 +365,29 @@ onMounted(load)
                   <span class="wordcard__icon wordcard__icon--mint"><UIcon name="i-ph-book-open-text" /></span>
                   <span class="wordcard__label">中文多义项</span>
                 </span>
-                <button v-if="extraSenses.length" class="link" type="button" @click="sensesOpen = true">看例句</button>
+                <button
+                  v-if="moreSenses.length > 2"
+                  class="link wordcard__more--count"
+                  type="button"
+                  @click="sensesOpen = true"
+                >
+                  看全部 {{ moreSenses.length }} 条
+                </button>
+                <button
+                  v-else-if="moreSenses.length"
+                  class="link"
+                  type="button"
+                  @click="sensesOpen = true"
+                >
+                  看义项与例句
+                </button>
               </div>
-              <p v-for="(z, index) in zhMoreList" :key="index" class="wordcard__sense">
+              <p
+                v-for="(z, index) in zhMoreList"
+                :key="index"
+                class="wordcard__sense"
+                :class="{ 'wordcard__sense--extra': index >= 2 }"
+              >
                 <span>{{ z }}</span>
               </p>
             </section>

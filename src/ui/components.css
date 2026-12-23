@@ -612,9 +612,9 @@
   position: relative;
   display: grid;
   place-items: center;
-  width: 132px;
-  height: 132px;
-  border-radius: var(--radius-card);
+  width: 104px;
+  height: 104px;
+  border-radius: var(--radius-row);
   background:
     var(--glass-gloss),
     radial-gradient(120% 100% at 30% 12%, var(--color-accent-mint-container) 0%, rgba(255, 255, 255, 0) 64%),
@@ -639,8 +639,8 @@
 .wordcard__figure .scene {
   position: relative;
   z-index: var(--z-content);
-  width: 104px;
-  height: 104px;
+  width: 80px;
+  height: 80px;
   margin: 0;
   object-fit: contain;
 }
@@ -1224,8 +1224,8 @@ button.chip:disabled {
   overflow-y: auto;
   display: flex;
   flex-direction: column;
-  gap: 14px;
-  padding: 18px var(--page-pad) 20px;
+  gap: var(--space-2);
+  padding: var(--space-2) var(--page-pad) var(--space-5);
 }
 
 .learn__deco {
@@ -1249,7 +1249,7 @@ button.chip:disabled {
   display: flex;
   align-items: center;
   gap: 10px;
-  padding: 12px var(--page-pad) 18px;
+  padding: var(--space-2) var(--page-pad) var(--space-3);
   background: var(--color-surface);
   border-top: 1px solid var(--color-line);
 }
@@ -2546,7 +2546,7 @@ button.slot {
 .learn-col {
   display: flex;
   flex-direction: column;
-  gap: 14px;
+  gap: var(--space-2);
   min-width: 0;
 }
 

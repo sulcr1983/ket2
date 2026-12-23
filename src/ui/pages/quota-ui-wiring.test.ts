@@ -4,16 +4,16 @@ import { describe, expect, it } from 'vitest'
 
 const root = process.cwd()
 
-describe('mid-session quota wiring', () => {
+describe('read-only quota status in learning shell (D-252)', () => {
   const source = readFileSync(resolve(root, 'src/ui/components/LearnShell.vue'), 'utf8')
 
-  it('shows quota controls only for new sessions and calls session.adjustQuota', () => {
-    expect(source).toContain("session.plan.value?.kind === 'new'")
-    expect(source).toContain('session.adjustQuota(')
-    expect(source).toContain('isNewSession')
-    expect(source).toContain('今日新词')
-    expect(source).toContain('减少今日新词额度')
-    expect(source).toContain('增加今日新词额度')
+  it('keeps quota display read-only and delegates adjustments to settings', () => {
+    expect(source).toContain('今日新词 剩')
+    expect(source).toContain('session.remainingQuota.value')
+    expect(source).toContain('session.wordPerDay.value')
+    expect(source).not.toContain('session.adjustQuota(')
+    expect(source).not.toContain('−1')
+    expect(source).not.toContain('+1')
   })
 })
 
