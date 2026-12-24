@@ -2,7 +2,7 @@
 
 > **地位**：MVP-1 的唯一执行任务板；不是产品/契约真源。任务范围、验收以 BLUEPRINT、PRODUCT、DECISIONS、docs/spec 为准。已完成任务（T-001～T-181）与证据原文按 `docs/spec/00` §4（D-225）归档在 `docs/archive/TASKS-已完成-2026-12-17.md`。
 >
-> **当前**：2026-12-24；**0.1.57 已部署生产**（deployment `1fb3b4d3-0370-48d9-bdb7-192d1c273bd0`，入口 `assets/index-DPZkqmqC.js` / 样式 `assets/index-DS3dD1-_.css`，precache 17 项 2090.62 KiB，`npm run check` **137 文件 / 807 项全过**、`npm run check:release` 通过、`npm run check:pwa` 通过、`npm run check:prod` **14/14**、生产浏览器冒烟 **28/28**（0 console error，版本显示 `v0.1.57`）；快照 `tests/results/release-0.1.57-20261224/`；回滚目标上一生产 deployment `b62974ea`（0.1.56）；无 `DOING`/`TODO`，阻塞 2 项（见 §2）。**本行是发布状态唯一真源**（D-225），其他文档只引用不抄写。
+> **当前**：2026-12-24；**0.1.58 已部署生产**（deployment `c899a9dd`，入口 `assets/index-HoutUwhF.js` / 样式 `assets/index-YHFMUs-s.css`，precache 17 项 2092.66 KiB，`npm run check` **137 文件 / 807 项全过**、`npm run check:release` 通过、`npm run check:prod` **14/14**、生产浏览器冒烟 **28/28**（0 console error，版本显示 `v0.1.58`）；快照 `tests/results/release-0.1.58-20261224/`；回滚目标上一生产 deployment `1fb3b4d3`（0.1.57）；无 `DOING`/`TODO`，阻塞 2 项（见 §2）。**本行是发布状态唯一真源**（D-225），其他文档只引用不抄写。
 
 ---
 
@@ -21,7 +21,7 @@
 
 | 状态 | 数量 | 说明 |
 |---|---:|---|
-| 已完成 | 168 | T-001～T-181 归档 141 项（`docs/archive/TASKS-已完成-2026-12-17.md`）+ TASKS.md 当前 27 项（含 2026-12-23～24 T-201 / T-202 / T-204 / T-205 / T-206 / T-207 / T-208 / T-209） |
+| 已完成 | 170 | T-001～T-181 归档 141 项（`docs/archive/TASKS-已完成-2026-12-17.md`）+ TASKS.md 当前 29 项（含 2026-12-23～24 T-201 / T-202 / T-204 / T-205 / T-206 / T-207 / T-208 / T-209 / T-210 / T-211） |
 | 待办 | 0 | — |
 | 阻塞 | 2 | T-104（仅缺 T-104c 真实双设备验证）、T-106（真机验收待用户执行） |
 | 末位验收 | 0 | — |
@@ -37,6 +37,21 @@
 ---
 
 ## 2. 待办与阻塞（阻塞 2 项；含本轮新增已完成 T-182 / T-183 / T-184 / T-185 / T-186 / T-187 / T-188 / T-189 / T-201 / T-202 / T-204 / T-205 / T-206 / T-207 / T-208 / T-209）
+
+### 2026-12-24 词卡横屏/图标/喇叭 + 去掉重复弹窗 + 词池错配修正（T-210 / T-211，D-263 / D-264，DONE）
+
+- [x] **T-210 词卡横屏头部/侧栏修复 + 语义图标/喇叭图标 + 去掉重复弹窗（D-263 / D-264）** — DONE 2026-12-24（已部署 0.1.58）
+  - 依据：D-263 / D-264；用户 2026-12-24 反馈：横屏词卡「详情」按钮过大挤爆、右侧内容多无滚动、标题正文层级不清缺 SVG 图标、识别关大喇叭难看、背词首页重复弹窗。
+  - 交付物：
+    - [x] `src/ui/patterns.css`：1024 landscape 词卡 `.card--word` flex/min-height 0、`.wordcard__side` overflow-y auto、头部三列网格、小按钮收紧（仍 44px 高）；`.wordcard__block-title` 统一 `--fs-meta` 层级；wordcard__meta 对齐 center。
+    - [x] `src/ui/pages/CardPage.vue`：搭配/场景/孩子说补 `wordcard__icon` 图标。
+    - [x] `src/ui/components.css`：`.audio svg` 22px / `.audio--lg svg` 56px；`.kid-say__label` inline-flex 对齐。
+    - [x] `src/ui/pages/WordsPage.vue` + `drill-eids-wiring.test.ts`：删除 resumePrompt/pendingAction/restartLearning 与续练弹窗，主按钮直接开始。
+  - 证据：`npm run check` 137/807 全过；`check-ui --page quiz,card` 通过；Playwright 1024×768 实测词卡 `side ov=auto`、详情按钮 73×44、`audio--lg svg 56px`、`overflowX=0`。
+
+- [x] **T-211 词池错配词条修正（at the age of zh=原因）** — DONE 2026-12-24（已部署 0.1.58）
+  - 依据：用户 2026-12-24 发现词条错误搭配。全池 24079 条启发式扫描仅 `e_4deoxuwy` 一处真错配（源数据字段错配，与选项逻辑无关）。
+  - 交付物：源词库 `content/source/pool/lex/2026.12.5.json`、`content/pool` + `public/content/pool` 2026.12.22.6 词池 manifest、83 个 pack 的 poolRef sha 同步更新（pool sha `ca8cc550…`）。
 
 ### 2026-12-24 平板横竖屏学习页布局与词卡详情/关卡落库（T-208 / T-209，D-261 / D-262，DONE）
 

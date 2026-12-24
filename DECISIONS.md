@@ -4,7 +4,7 @@
 >
 > **冲突**：按 `ENGINEERING.md` §2 冲突优先级（D-080 单一真源）；归档只读，仅用于追溯。
 >
-> **日期**：2026-12-24　**总数**：D-001～D-262（活跃正文 D-190～D-262；D-001～D-189 索引见 §1）。
+> **日期**：2026-12-24　**总数**：D-001～D-264（活跃正文 D-190～D-264；D-001～D-189 索引见 §1）。
 
 ---
 
@@ -1337,6 +1337,27 @@
 - **影响**：`src/ui/patterns.css`。
 - **关联**：D-167、D-235、D-252、D-261。
 - **验证**（2026-12-24 实测）：复拍 768 竖屏四关：卡片 top 由 366/328/245 变为 105/105/105；词卡整卡 1028→984px（仍可从 `.learn-main` 滚动区完整查看）；`npm run check` 全过、`check-ui` / `check-layout3` 通过。
+
+#### D-263　背单词首页去掉「继续上次/重新开始」重复弹窗（2026-12-24，用户反馈）
+
+- **状态**：已实施（2026-12-24，版本 0.1.58）。
+- **背景**：用户反馈点「开始学习新词」会弹窗询问「继续上次/重新开始」，但页面下方已有「继续上次学到一半的进度」按钮，操作重复。
+- **决策**：`WordsPage.startPrimary` 去掉 resumePrompt 分支，主按钮直接 `startNew()`/`startReview()`；删除 `resumePrompt`/`pendingAction`/`restartLearning` 与续练询问 `SheetShell` 及 `resetLearningSession` 导入。续练统一走页面下方独立入口「继续上次学到一半的进度」。
+- **影响**：`src/ui/pages/WordsPage.vue`、`src/ui/pages/drill-eids-wiring.test.ts`（断言改为 not.toContain('resumePrompt')）。
+- **关联**：D-096、D-260；T-210。
+
+#### D-264　词卡横屏头部/侧栏修复 + 语义图标/喇叭图标 + 词池错配修正（2026-12-24，用户反馈）
+
+- **状态**：已实施（2026-12-24，版本 0.1.58）。
+- **背景**：用户反馈（1）平板横屏词卡「详情」「听例句」按钮过大且部分词挤爆；（2）词卡右侧内容多时无滚动；（3）标题与正文字号层级不清、部分区块缺 SVG 图标；（4）识别关大喇叭图标过小难看；（5）发现「at the age of」释义为「原因」的错配词条。
+- **决策**：
+  1. `patterns.css` 1024 landscape 词卡块：`.card--word` 改 `flex: 1 1 auto; min-height: 0; align-content: stretch`；`.wordcard__side` 改 `align-self: stretch; min-height: 0; overflow-y: auto`（内容多在栏内滚）；`.wordcard__head` 改三列网格（chip 居中/操作靠右，去掉绝对定位）；`.wordcard__head .btn--sm` 与 `.wordcard__block-head .btn--sm` 收紧为 `--fs-meta` + `--space-3` padding + `--radius-ctl`（仍 44px 触控高）。
+  2. 词卡侧栏「搭配」「场景」「孩子说」补 `wordcard__icon` 语义图标（i-ph-link / i-ph-image / i-ph-chat-teardrop-text），`.kid-say__label` 改 inline-flex 对齐，`.wordcard__block-title` 统一 `--fs-meta` 粗体小标题层级。
+  3. `.audio svg` 尺寸用 `--icon-md`(22px)，`.audio--lg svg` 用 `calc(var(--icon-lg) * 2)`(56px)（原默认 1em 在圆钮里过小难看）。
+  4. 词池错配修复：全池 24079 条启发式扫描仅 1 条真错配（`e_4deoxuwy` `at the age of` 的 `zh` 与 `senses[0].zh` 误写为「原因」，源数据错误被历代词池继承，与选项生成无关）；改回「在…年龄的时候」，同步源词库 `content/source/pool/lex/2026.12.5.json`、`content/pool` 与 `public/content/pool` 的 2026.12.22.6 词池与 manifest，并更新引用该池 sha 的 83 个 pack 的 `poolRef.sha256` 与 pack manifest。
+- **影响**：`src/ui/patterns.css`、`src/ui/components.css`、`src/ui/pages/CardPage.vue`、`content/source/pool/lex/2026.12.5.json`、`public/content/pool/2026.12.22.6.json`(+manifest)、`public/content/packs/**/2026.12.22.6/{pack,manifest}.json`（本地内容产物，部分 gitignored）。
+- **关联**：D-242、D-261；T-210、T-211。
+- **验证**（2026-12-24 实测）：`npm run check` 137 文件/807 项全过；`check-ui --page quiz,card` 通过；Playwright 1024×768 实测词卡 side `overflow-y:auto` 且高度填满、详情按钮 73×44（原 86×44）、`audio--lg` 132px 内 svg 56px、overflowX=0。
 
 ## 3. 变更协议
 
