@@ -4,12 +4,12 @@
   "schemaVersion": 1,
   "name": "人教版小学英语-三年级上册",
   "count": 62,
-  "sha256": "1c8bac593adf61fc0045ebae92ef199f4ae156e7713af0f1a4b5acb4a01c9f8e",
+  "sha256": "74526a1be4db72f4c3ea5232334edad12f6c3f477fbdb36dfaf0d4b2abf3225d",
   "rawBytes": 2232,
   "path": "pack.json",
   "poolRef": {
     "ver": "2026.12.22.6",
-    "sha256": "bcc0ecde798d5a046eb95e35f97f9cba9af0a6d3e83e29f10502cf67e1561b34"
+    "sha256": "ca8cc550aa386528962beb7c244aad50910a2c1abf336778655574aa37dd9935"
   },
   "pool": {
     "manifestPath": "/content/pool/2026.12.22.6.manifest.json",

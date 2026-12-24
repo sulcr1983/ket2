@@ -4,12 +4,12 @@
   "schemaVersion": 1,
   "name": "考研英语词汇",
   "count": 4532,
-  "sha256": "af1e5a74e76498eddff2bdc08b17ec3d8067d6b095b186de1724e0d64b27691c",
+  "sha256": "3557e6a7a566a7113cc9219958e2a2668bf835b9b826fe8b52b7c42dc8943c0d",
   "rawBytes": 153212,
   "path": "pack.json",
   "poolRef": {
     "ver": "2026.12.22.6",
-    "sha256": "bcc0ecde798d5a046eb95e35f97f9cba9af0a6d3e83e29f10502cf67e1561b34"
+    "sha256": "ca8cc550aa386528962beb7c244aad50910a2c1abf336778655574aa37dd9935"
   },
   "pool": {
     "manifestPath": "/content/pool/2026.12.22.6.manifest.json",

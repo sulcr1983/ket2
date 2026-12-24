@@ -4,12 +4,12 @@
   "schemaVersion": 1,
   "name": "专四真题高频词（正序版）",
   "count": 594,
-  "sha256": "57e1be2a8b99b1db1ea229c506d51538fcfc7ee4fac9a0db714929f859f0f183",
+  "sha256": "930ee301df8455d0787135942ce12efeff33f1ce2b39af5490a988d1fab852d4",
   "rawBytes": 19743,
   "path": "pack.json",
   "poolRef": {
     "ver": "2026.12.22.6",
-    "sha256": "bcc0ecde798d5a046eb95e35f97f9cba9af0a6d3e83e29f10502cf67e1561b34"
+    "sha256": "ca8cc550aa386528962beb7c244aad50910a2c1abf336778655574aa37dd9935"
   },
   "pool": {
     "manifestPath": "/content/pool/2026.12.22.6.manifest.json",

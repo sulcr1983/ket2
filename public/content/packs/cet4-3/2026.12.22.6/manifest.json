@@ -4,12 +4,12 @@
   "schemaVersion": 1,
   "name": "新东方四级词汇",
   "count": 2607,
-  "sha256": "c95fc78dc9ec51a9f75affdd2b0ec6d2f34c82a087c90fe13626901413f8203b",
+  "sha256": "85128dcbca5acce37251c74489b2d52e64f5f22a2a2955c16729bad2a08c37f0",
   "rawBytes": 87763,
   "path": "pack.json",
   "poolRef": {
     "ver": "2026.12.22.6",
-    "sha256": "bcc0ecde798d5a046eb95e35f97f9cba9af0a6d3e83e29f10502cf67e1561b34"
+    "sha256": "ca8cc550aa386528962beb7c244aad50910a2c1abf336778655574aa37dd9935"
   },
   "pool": {
     "manifestPath": "/content/pool/2026.12.22.6.manifest.json",

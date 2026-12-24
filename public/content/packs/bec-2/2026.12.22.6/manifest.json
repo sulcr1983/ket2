@@ -4,12 +4,12 @@
   "schemaVersion": 1,
   "name": "商务英语词汇",
   "count": 2752,
-  "sha256": "fabcf3a448913397d1ad6f3c410a6de58a0490517623b91ed9f1cee57cf8cb08",
+  "sha256": "800dad6f56f2682f83ab13e712c6d4426fe6abf7e1bfec471915b9aff36ba4a1",
   "rawBytes": 92689,
   "path": "pack.json",
   "poolRef": {
     "ver": "2026.12.22.6",
-    "sha256": "bcc0ecde798d5a046eb95e35f97f9cba9af0a6d3e83e29f10502cf67e1561b34"
+    "sha256": "ca8cc550aa386528962beb7c244aad50910a2c1abf336778655574aa37dd9935"
   },
   "pool": {
     "manifestPath": "/content/pool/2026.12.22.6.manifest.json",

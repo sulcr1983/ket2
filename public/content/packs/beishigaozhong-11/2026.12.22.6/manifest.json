@@ -4,12 +4,12 @@
   "schemaVersion": 1,
   "name": "北师大版高中选修十一",
   "count": 329,
-  "sha256": "ea1d2332d47575986214df47a67bfdfcf1232a789af00b937a271c60b4f7107d",
+  "sha256": "87d359060b832d96e7cd39e49c4abcdb0bdc2693389fca5adc130f0d8521c730",
   "rawBytes": 11001,
   "path": "pack.json",
   "poolRef": {
     "ver": "2026.12.22.6",
-    "sha256": "bcc0ecde798d5a046eb95e35f97f9cba9af0a6d3e83e29f10502cf67e1561b34"
+    "sha256": "ca8cc550aa386528962beb7c244aad50910a2c1abf336778655574aa37dd9935"
   },
   "pool": {
     "manifestPath": "/content/pool/2026.12.22.6.manifest.json",

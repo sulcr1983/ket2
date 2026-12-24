@@ -4,12 +4,12 @@
   "schemaVersion": 1,
   "name": "雅思词汇（正序版）",
   "count": 3421,
-  "sha256": "fcd9b6bb9b4876a73a2517f573e8824d9e4b84e628fc73eb20f5728f9b242028",
+  "sha256": "3d6f1a6cc2d3a94372dd2f54da5aa8267433b03dd0c32a38ab90dcd38ac00d87",
   "rawBytes": 115446,
   "path": "pack.json",
   "poolRef": {
     "ver": "2026.12.22.6",
-    "sha256": "bcc0ecde798d5a046eb95e35f97f9cba9af0a6d3e83e29f10502cf67e1561b34"
+    "sha256": "ca8cc550aa386528962beb7c244aad50910a2c1abf336778655574aa37dd9935"
   },
   "pool": {
     "manifestPath": "/content/pool/2026.12.22.6.manifest.json",

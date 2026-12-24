@@ -4,12 +4,12 @@
   "schemaVersion": 1,
   "name": "人教版高中英语-选修6",
   "count": 391,
-  "sha256": "1e82fa9ac84334b2ef9d9dcbbd18343f302938f89434b1138984188d4ea7b43e",
+  "sha256": "4a6ce017477093cb99fde93d981382598ac37f2ebc85c88b15b3781f1ef35f41",
   "rawBytes": 13043,
   "path": "pack.json",
   "poolRef": {
     "ver": "2026.12.22.6",
-    "sha256": "bcc0ecde798d5a046eb95e35f97f9cba9af0a6d3e83e29f10502cf67e1561b34"
+    "sha256": "ca8cc550aa386528962beb7c244aad50910a2c1abf336778655574aa37dd9935"
   },
   "pool": {
     "manifestPath": "/content/pool/2026.12.22.6.manifest.json",

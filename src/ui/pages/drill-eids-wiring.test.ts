@@ -32,7 +32,8 @@ describe('drill eids propagation', () => {
     }
     const wordsPage = readFileSync(resolve(root, 'src/ui/pages/WordsPage.vue'), 'utf8')
     expect(wordsPage).toContain("resume: '1'")
-    expect(wordsPage).toContain("resume.value.session?.kind !== 'drill'")
+    // D-263：主按钮不再弹续练询问弹窗（有续练时走页面下方独立「继续上次」入口），直接开任务
+    expect(wordsPage).not.toContain('resumePrompt')
   })
 
   it('does not reuse a drill plan with a different word list', () => {

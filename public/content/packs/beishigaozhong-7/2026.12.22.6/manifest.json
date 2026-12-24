@@ -4,12 +4,12 @@
   "schemaVersion": 1,
   "name": "北师大版高中选修七",
   "count": 333,
-  "sha256": "b573cdd1cf3c5e7a2bd628a129a9081ad7b5ef31936ac2e06de4945d17350d26",
+  "sha256": "42b003ad93f6408e5e4b9b4e32d56add36c6a85087a0e5374d0b33d04e7e837d",
   "rawBytes": 11129,
   "path": "pack.json",
   "poolRef": {
     "ver": "2026.12.22.6",
-    "sha256": "bcc0ecde798d5a046eb95e35f97f9cba9af0a6d3e83e29f10502cf67e1561b34"
+    "sha256": "ca8cc550aa386528962beb7c244aad50910a2c1abf336778655574aa37dd9935"
   },
   "pool": {
     "manifestPath": "/content/pool/2026.12.22.6.manifest.json",

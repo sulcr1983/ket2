@@ -4,12 +4,12 @@
   "schemaVersion": 1,
   "name": "高中英语词汇（正序版）",
   "count": 3665,
-  "sha256": "136c51baa69ad8112abd881edc82fb3cb04724c501ca934dab39828b562f832f",
+  "sha256": "db7397965f4714a6d09305ca6e1be9ff709df2fd868bfebee25096a2d3d5c629",
   "rawBytes": 123751,
   "path": "pack.json",
   "poolRef": {
     "ver": "2026.12.22.6",
-    "sha256": "bcc0ecde798d5a046eb95e35f97f9cba9af0a6d3e83e29f10502cf67e1561b34"
+    "sha256": "ca8cc550aa386528962beb7c244aad50910a2c1abf336778655574aa37dd9935"
   },
   "pool": {
     "manifestPath": "/content/pool/2026.12.22.6.manifest.json",

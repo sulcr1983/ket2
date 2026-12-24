@@ -16,7 +16,6 @@ import { computed, onMounted, ref } from 'vue'
 import { useRouter } from 'vue-router'
 import { useApp } from '@/ui/composables/useApp'
 import SheetShell from '@/ui/components/SheetShell.vue'
-import { resetLearningSession } from '@/ui/composables/useLearningSession'
 import { buildReviewSessionPlan, remainingNewQuota } from '@/services/learning/queue'
 import { evaluateResume, type ResumeEvaluation } from '@/services/learning/resume'
 import { getGateConfig, getLearningSettings, updateLearningSettings, updatePackGateModules } from '@/services/settings'
@@ -39,9 +38,6 @@ const remaining = ref<number | null>(null)
 const resume = ref<ResumeEvaluation>()
 /** 复习到期数：没有专门接口时留空（原型文案为「还有 N 个到期」） */
 const reviewDue = ref<number | null>(null)
-/** 有可续练会话时，开始学习先询问“继续/重新开始”（PRODUCT §3.4） */
-const resumePrompt = ref(false)
-const pendingAction = ref<'new' | 'review'>('new')
 /** V2 showLibPanel 迁移：背单词页直接弹窗选已装词库，不必先去商店 */
 const libOpen = ref(false)
 const libs = ref<AvailablePack[]>([])
@@ -229,23 +225,8 @@ const primaryLabel = computed(() => wordsPrimaryLabel(primaryAction.value))
 
 function startPrimary(): void {
   const action = primaryAction.value === 'review' ? 'review' : 'new'
-  // spec 01 §9：普通任务（new/review）再次进入时询问；drill 直接继续，不弹出询问。
-  const resumable = resume.value?.status === 'ok' && resume.value.session?.kind !== 'drill'
-  if (resumable) {
-    pendingAction.value = action
-    resumePrompt.value = true
-    return
-  }
+  // D-263：有可续练进度时页面下方已有独立的「继续上次」入口，主按钮直接开新任务，不再二次弹窗。
   if (action === 'review') startReview()
-  else startNew()
-}
-
-/** 用户选择“重新开始”：丢弃旧会话，再按原意图开新会话。 */
-function restartLearning(): void {
-  resetLearningSession()
-  resume.value = undefined
-  resumePrompt.value = false
-  if (pendingAction.value === 'review') startReview()
   else startNew()
 }
 
@@ -313,7 +294,6 @@ function startReview() {
 }
 
 function continueLast() {
-  resumePrompt.value = false
   const rec = resume.value?.session
   const packId = rec?.packId ?? current.value?.packId
   if (!packId) return
@@ -574,22 +554,6 @@ onMounted(load)
         </section>
       </aside>
     </div>
-
-    <!-- 续练询问（PRODUCT §3.4）：继续上次，或明确丢掉旧会话重新开始 -->
-    <SheetShell v-model:open="resumePrompt" title="继续上次学习">
-      <span class="card__title">继续上次的学习？</span>
-      <p class="meta">
-        上次还有没学完的词。继续会回到原来的位置；重新开始会丢弃这轮的续练点，从第一个词重来。
-      </p>
-      <div class="row">
-        <button class="btn btn--primary btn--sm grow" type="button" @click="continueLast">
-          继续上次
-        </button>
-        <button class="btn btn--secondary btn--sm" type="button" @click="restartLearning">
-          重新开始
-        </button>
-      </div>
-    </SheetShell>
 
     <!-- V2 showLibPanel 迁移：背单词页直接切换已装词库 -->
     <SheetShell v-model:open="libOpen" title="选择要练的词库">

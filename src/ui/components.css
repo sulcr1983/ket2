@@ -1318,10 +1318,21 @@ button.chip:disabled {
   color: var(--color-primary);
 }
 
+/* D-264：喇叭图标必须用图标尺寸令牌，否则 UIcon 默认 1em 在 44/132 圆钮里显得过小难看 */
+.audio svg {
+  width: var(--icon-md);
+  height: var(--icon-md);
+}
+
 .audio--lg {
   width: 88px;
   height: 88px;
   margin: 0 auto;
+}
+
+.audio--lg svg {
+  width: calc(var(--icon-lg) * 2);
+  height: calc(var(--icon-lg) * 2);
 }
 
 /* 音频胶囊（2026-12-11，D-165）。
@@ -1749,6 +1760,9 @@ button.chip:disabled {
 }
 
 .kid-say__label {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
   font-size: var(--fs-meta);
   font-weight: var(--fw-bold);
   color: var(--color-accent-amber);

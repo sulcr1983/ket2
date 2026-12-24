@@ -4,12 +4,12 @@
   "schemaVersion": 1,
   "name": "北师大版高中必修五",
   "count": 327,
-  "sha256": "d79db89f16488b2cb380ffca06fd70c2deff80ad4d12725b9824d9f99774c5ed",
+  "sha256": "aa396e3a01d32c12c6a5e40439eab31cc79142e346769c72a9762381a7249be0",
   "rawBytes": 10931,
   "path": "pack.json",
   "poolRef": {
     "ver": "2026.12.22.6",
-    "sha256": "bcc0ecde798d5a046eb95e35f97f9cba9af0a6d3e83e29f10502cf67e1561b34"
+    "sha256": "ca8cc550aa386528962beb7c244aad50910a2c1abf336778655574aa37dd9935"
   },
   "pool": {
     "manifestPath": "/content/pool/2026.12.22.6.manifest.json",

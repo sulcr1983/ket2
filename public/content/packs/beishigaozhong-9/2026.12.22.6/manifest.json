@@ -4,12 +4,12 @@
   "schemaVersion": 1,
   "name": "北师大版高中选修九",
   "count": 299,
-  "sha256": "2e6da408ca66b797d6b6f94f43f6559340d14a87d0e259aee1dd912050fb07a4",
+  "sha256": "a5cd5525ba432e4365e36b005a229e743f7fdacd94a6b283582df9973a93afc5",
   "rawBytes": 10007,
   "path": "pack.json",
   "poolRef": {
     "ver": "2026.12.22.6",
-    "sha256": "bcc0ecde798d5a046eb95e35f97f9cba9af0a6d3e83e29f10502cf67e1561b34"
+    "sha256": "ca8cc550aa386528962beb7c244aad50910a2c1abf336778655574aa37dd9935"
   },
   "pool": {
     "manifestPath": "/content/pool/2026.12.22.6.manifest.json",

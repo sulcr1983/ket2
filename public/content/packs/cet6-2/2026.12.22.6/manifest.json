@@ -4,12 +4,12 @@
   "schemaVersion": 1,
   "name": "六级英语词汇",
   "count": 2077,
-  "sha256": "2c8533a65b1f036e56b79d5257de2cb426b5758141f15f08dbef5c537beee4df",
+  "sha256": "b326c7a5038d07bc5ec36ddece6bcfbe7966a1d9a7ae86a416ec940e699779f5",
   "rawBytes": 69740,
   "path": "pack.json",
   "poolRef": {
     "ver": "2026.12.22.6",
-    "sha256": "bcc0ecde798d5a046eb95e35f97f9cba9af0a6d3e83e29f10502cf67e1561b34"
+    "sha256": "ca8cc550aa386528962beb7c244aad50910a2c1abf336778655574aa37dd9935"
   },
   "pool": {
     "manifestPath": "/content/pool/2026.12.22.6.manifest.json",

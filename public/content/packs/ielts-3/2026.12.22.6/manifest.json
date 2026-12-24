@@ -4,12 +4,12 @@
   "schemaVersion": 1,
   "name": "新东方雅思词汇",
   "count": 3572,
-  "sha256": "86614d2e297446d91f01ecdb9f33de2b2e2f5156decb0de5404e24ec13f03e93",
+  "sha256": "13910ee6e348bcbbbc3cbeb2bb34293545555c9b68d99c7639cb3c234af2e3ab",
   "rawBytes": 120574,
   "path": "pack.json",
   "poolRef": {
     "ver": "2026.12.22.6",
-    "sha256": "bcc0ecde798d5a046eb95e35f97f9cba9af0a6d3e83e29f10502cf67e1561b34"
+    "sha256": "ca8cc550aa386528962beb7c244aad50910a2c1abf336778655574aa37dd9935"
   },
   "pool": {
     "manifestPath": "/content/pool/2026.12.22.6.manifest.json",

@@ -4,12 +4,12 @@
   "schemaVersion": 1,
   "name": "人教版小学英语-四年级下册",
   "count": 94,
-  "sha256": "9e8dc6925a25d8105859c0c26a6a29c7f432d97e9c1f35b1b8f394c76e6f8aff",
+  "sha256": "f796ec0ea826228ba4a17a948e0cee3630e8dcbef88aa2980b18b1b285c21d32",
   "rawBytes": 3256,
   "path": "pack.json",
   "poolRef": {
     "ver": "2026.12.22.6",
-    "sha256": "bcc0ecde798d5a046eb95e35f97f9cba9af0a6d3e83e29f10502cf67e1561b34"
+    "sha256": "ca8cc550aa386528962beb7c244aad50910a2c1abf336778655574aa37dd9935"
   },
   "pool": {
     "manifestPath": "/content/pool/2026.12.22.6.manifest.json",

@@ -431,9 +431,12 @@ onMounted(load)
               </div>
             </div>
 
-            <!-- D-113：儿童白话升级为“孩子说”气泡，不再是一行灰字 -->
+            <!-- D-113：儿童白话升级为“孩子说”气泡，不再是一行灰字（D-264：补语义图标） -->
             <div v-if="detail.kidZh" class="kid-say">
-              <span class="kid-say__label">孩子说</span>
+              <span class="kid-say__label">
+                <span class="wordcard__icon wordcard__icon--amber"><UIcon name="i-ph-chat-teardrop-text" /></span>
+                孩子说
+              </span>
               <p class="kid-say__text">{{ detail.kidZh }}</p>
             </div>
 
@@ -468,11 +471,17 @@ onMounted(load)
 
             <div v-if="detail.kidColl || detail.kidScene" class="wordcard__meta">
               <p v-if="detail.kidColl">
-                <span class="wordcard__label">搭配</span>
+                <span class="wordcard__block-title">
+                  <span class="wordcard__icon wordcard__icon--mint"><UIcon name="i-ph-link" /></span>
+                  <span class="wordcard__label">搭配</span>
+                </span>
                 <span>{{ detail.kidColl }}</span>
               </p>
               <p v-if="detail.kidScene">
-                <span class="wordcard__label">场景</span>
+                <span class="wordcard__block-title">
+                  <span class="wordcard__icon wordcard__icon--sky"><UIcon name="i-ph-image" /></span>
+                  <span class="wordcard__label">场景</span>
+                </span>
                 <span>{{ detail.kidScene }}</span>
               </p>
             </div>

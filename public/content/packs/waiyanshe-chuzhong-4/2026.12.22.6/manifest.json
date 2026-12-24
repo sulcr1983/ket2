@@ -4,12 +4,12 @@
   "schemaVersion": 1,
   "name": "外研社版初中英语-八年级下册",
   "count": 250,
-  "sha256": "c3ca3a716e68edcebbd2c4e2fabda5c07c15fa85de3db3e663eb1221453c4184",
+  "sha256": "4ab71da08f59b0fdaa56ab765e8aee080ab46cb7377284306d8034f25f078feb",
   "rawBytes": 8407,
   "path": "pack.json",
   "poolRef": {
     "ver": "2026.12.22.6",
-    "sha256": "bcc0ecde798d5a046eb95e35f97f9cba9af0a6d3e83e29f10502cf67e1561b34"
+    "sha256": "ca8cc550aa386528962beb7c244aad50910a2c1abf336778655574aa37dd9935"
   },
   "pool": {
     "manifestPath": "/content/pool/2026.12.22.6.manifest.json",

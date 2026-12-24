@@ -4,12 +4,12 @@
   "schemaVersion": 1,
   "name": "外研社版初中英语-七年级下册",
   "count": 406,
-  "sha256": "f716022e0a6658509b8c214f2a91c8c72740fd8d45ace6627ef9550336553b72",
+  "sha256": "3f6a16475c372c16a83e66cf72c1d27c40804909783170904376594a52a19925",
   "rawBytes": 13555,
   "path": "pack.json",
   "poolRef": {
     "ver": "2026.12.22.6",
-    "sha256": "bcc0ecde798d5a046eb95e35f97f9cba9af0a6d3e83e29f10502cf67e1561b34"
+    "sha256": "ca8cc550aa386528962beb7c244aad50910a2c1abf336778655574aa37dd9935"
   },
   "pool": {
     "manifestPath": "/content/pool/2026.12.22.6.manifest.json",

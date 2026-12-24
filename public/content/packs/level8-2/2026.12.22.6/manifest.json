@@ -4,12 +4,12 @@
   "schemaVersion": 1,
   "name": "专八核心词汇（正序版）",
   "count": 12186,
-  "sha256": "f28347ae75589839ad07a97c3ac6a6cf321df8caf72a724add1b332a02f73f31",
+  "sha256": "edd09042b69da00f531e0c7b52e4aea60f414bc2b6d2606c45510bba7cdfb71f",
   "rawBytes": 415650,
   "path": "pack.json",
   "poolRef": {
     "ver": "2026.12.22.6",
-    "sha256": "bcc0ecde798d5a046eb95e35f97f9cba9af0a6d3e83e29f10502cf67e1561b34"
+    "sha256": "ca8cc550aa386528962beb7c244aad50910a2c1abf336778655574aa37dd9935"
   },
   "pool": {
     "manifestPath": "/content/pool/2026.12.22.6.manifest.json",

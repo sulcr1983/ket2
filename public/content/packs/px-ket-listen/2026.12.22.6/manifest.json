@@ -4,12 +4,12 @@
   "schemaVersion": 1,
   "name": "培训机构 KET 听力讲义 · 真题高频词",
   "count": 904,
-  "sha256": "91c830b989580aabc87e8b6ca37bb1b874542e4534e990f03d9eec007cc86b00",
+  "sha256": "b42cbc65194afd5f762bfffb40d1e7920f468945476febffee04b2ac5b8bf81a",
   "rawBytes": 47485,
   "path": "pack.json",
   "poolRef": {
     "ver": "2026.12.22.6",
-    "sha256": "bcc0ecde798d5a046eb95e35f97f9cba9af0a6d3e83e29f10502cf67e1561b34"
+    "sha256": "ca8cc550aa386528962beb7c244aad50910a2c1abf336778655574aa37dd9935"
   },
   "pool": {
     "manifestPath": "/content/pool/2026.12.22.6.manifest.json",

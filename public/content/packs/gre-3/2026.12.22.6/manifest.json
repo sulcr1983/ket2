@@ -4,12 +4,12 @@
   "schemaVersion": 1,
   "name": "新东方GRE词汇",
   "count": 6513,
-  "sha256": "39a37c6c9b9eaf6485133cc7e4b809565f865e31b6410e75ae9b4920fcd8026f",
+  "sha256": "983e4e20150a309b7ab7c860ba7f4a0636c6d318a9075aaba32e5037d0b9238b",
   "rawBytes": 220563,
   "path": "pack.json",
   "poolRef": {
     "ver": "2026.12.22.6",
-    "sha256": "bcc0ecde798d5a046eb95e35f97f9cba9af0a6d3e83e29f10502cf67e1561b34"
+    "sha256": "ca8cc550aa386528962beb7c244aad50910a2c1abf336778655574aa37dd9935"
   },
   "pool": {
     "manifestPath": "/content/pool/2026.12.22.6.manifest.json",

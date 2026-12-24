@@ -4,12 +4,12 @@
   "schemaVersion": 1,
   "name": "六级真题核心词（正序版）",
   "count": 1228,
-  "sha256": "d56920dd00460ebb1e6da10beb2a64c6a8baacee7fbbacc2132f4db2181e0792",
+  "sha256": "e4e225f3e57fcef4c1dc7e7be8e48d8b768d960edea1735cad91a9b61f4106e4",
   "rawBytes": 40892,
   "path": "pack.json",
   "poolRef": {
     "ver": "2026.12.22.6",
-    "sha256": "bcc0ecde798d5a046eb95e35f97f9cba9af0a6d3e83e29f10502cf67e1561b34"
+    "sha256": "ca8cc550aa386528962beb7c244aad50910a2c1abf336778655574aa37dd9935"
   },
   "pool": {
     "manifestPath": "/content/pool/2026.12.22.6.manifest.json",

@@ -4,12 +4,12 @@
   "schemaVersion": 1,
   "name": "四级真题核心词（正序版）",
   "count": 1162,
-  "sha256": "477805f9dae7d729d30389e4aeb794ff6da695246528983b287b802be770efe1",
+  "sha256": "d92e683b61dc829adf4fffd1a2db18c32be0a6abaca48ddfebda24681a28a758",
   "rawBytes": 38648,
   "path": "pack.json",
   "poolRef": {
     "ver": "2026.12.22.6",
-    "sha256": "bcc0ecde798d5a046eb95e35f97f9cba9af0a6d3e83e29f10502cf67e1561b34"
+    "sha256": "ca8cc550aa386528962beb7c244aad50910a2c1abf336778655574aa37dd9935"
   },
   "pool": {
     "manifestPath": "/content/pool/2026.12.22.6.manifest.json",

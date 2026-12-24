@@ -4,12 +4,12 @@
   "schemaVersion": 1,
   "name": "Sight Words 全套 · 道尔奇 315",
   "count": 315,
-  "sha256": "b3894bc0dc25d1e9adc370ade7d8e45a737b5cd760c5e8f3521f57982ef76516",
+  "sha256": "dcbfcb696785d48af605323c5a8e6a8495838386cdda95b3fe0eedf4fb7eac54",
   "rawBytes": 10538,
   "path": "pack.json",
   "poolRef": {
     "ver": "2026.12.22.6",
-    "sha256": "bcc0ecde798d5a046eb95e35f97f9cba9af0a6d3e83e29f10502cf67e1561b34"
+    "sha256": "ca8cc550aa386528962beb7c244aad50910a2c1abf336778655574aa37dd9935"
   },
   "pool": {
     "manifestPath": "/content/pool/2026.12.22.6.manifest.json",

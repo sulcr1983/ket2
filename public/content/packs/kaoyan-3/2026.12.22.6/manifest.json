@@ -4,12 +4,12 @@
   "schemaVersion": 1,
   "name": "新东方考研词汇",
   "count": 3700,
-  "sha256": "79977496f2d765853fe8681d74b74ff2feca6b68cb0b1a3991b5fe43a16786d5",
+  "sha256": "0916f4cff68535ed26cb116cbebebdd2e43807e1bf8608c06249ae848e0d43fa",
   "rawBytes": 124927,
   "path": "pack.json",
   "poolRef": {
     "ver": "2026.12.22.6",
-    "sha256": "bcc0ecde798d5a046eb95e35f97f9cba9af0a6d3e83e29f10502cf67e1561b34"
+    "sha256": "ca8cc550aa386528962beb7c244aad50910a2c1abf336778655574aa37dd9935"
   },
   "pool": {
     "manifestPath": "/content/pool/2026.12.22.6.manifest.json",

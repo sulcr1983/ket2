@@ -4,12 +4,12 @@
   "schemaVersion": 1,
   "name": "新东方高中词汇",
   "count": 2340,
-  "sha256": "a012d0d431d6b1e785d125c9c0cdf82c48e4bd699e1d149531e0b14b79a42e7c",
+  "sha256": "3ea238f0f3727b8448535b2a047695c74cbd7b588f7a592f83ae5670d69a08d5",
   "rawBytes": 78689,
   "path": "pack.json",
   "poolRef": {
     "ver": "2026.12.22.6",
-    "sha256": "bcc0ecde798d5a046eb95e35f97f9cba9af0a6d3e83e29f10502cf67e1561b34"
+    "sha256": "ca8cc550aa386528962beb7c244aad50910a2c1abf336778655574aa37dd9935"
   },
   "pool": {
     "manifestPath": "/content/pool/2026.12.22.6.manifest.json",

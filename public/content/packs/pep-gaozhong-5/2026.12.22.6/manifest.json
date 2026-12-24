@@ -4,12 +4,12 @@
   "schemaVersion": 1,
   "name": "人教版高中英语-必修5",
   "count": 357,
-  "sha256": "5f52d913dca6b9493a40d621731760d3e8da6ba1cccaee961510f6d08eec833e",
+  "sha256": "af97caf75c51794233c3d39244af8b49292696ebc583146cfb8da3276222920d",
   "rawBytes": 11921,
   "path": "pack.json",
   "poolRef": {
     "ver": "2026.12.22.6",
-    "sha256": "bcc0ecde798d5a046eb95e35f97f9cba9af0a6d3e83e29f10502cf67e1561b34"
+    "sha256": "ca8cc550aa386528962beb7c244aad50910a2c1abf336778655574aa37dd9935"
   },
   "pool": {
     "manifestPath": "/content/pool/2026.12.22.6.manifest.json",

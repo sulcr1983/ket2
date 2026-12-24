@@ -4,12 +4,12 @@
   "schemaVersion": 1,
   "name": "培训机构 KET 阅读讲义 · 真题高频词",
   "count": 646,
-  "sha256": "1392b03d0a3ba36c2ea7b7f50557e2dc6023b2d28d387da5ba4ee603d0a9fbe4",
+  "sha256": "74812364c0ce70b0ff1cf2caf3da64851c5a7097a075255e33ba9bc72a9c2fcb",
   "rawBytes": 34259,
   "path": "pack.json",
   "poolRef": {
     "ver": "2026.12.22.6",
-    "sha256": "bcc0ecde798d5a046eb95e35f97f9cba9af0a6d3e83e29f10502cf67e1561b34"
+    "sha256": "ca8cc550aa386528962beb7c244aad50910a2c1abf336778655574aa37dd9935"
   },
   "pool": {
     "manifestPath": "/content/pool/2026.12.22.6.manifest.json",

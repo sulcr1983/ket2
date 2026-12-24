@@ -1416,7 +1416,9 @@
     grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
     column-gap: var(--space-5);
     align-items: stretch;
-    align-content: center;
+    align-content: stretch;
+    flex: 1 1 auto;
+    min-height: 0;
     background: transparent;
     border-color: transparent;
     box-shadow: none;
@@ -1430,6 +1432,7 @@
   .learn-body > .card--word .wordcard__main {
     grid-column: 1;
     align-self: stretch;
+    min-height: 0;
     background: var(--glass-gloss), var(--glass-fill);
     border: var(--border-w) solid var(--glass-border);
     border-top-color: var(--glass-border-strong);
@@ -1446,10 +1449,14 @@
     align-self: stretch;
   }
 
+  /* 右列内容多时在栏内滚动（不把卡片撑出容器）；紧凑一档的节间距 */
   .learn-body > .card--word .wordcard__side {
     grid-column: 2;
-    align-self: start;
-    gap: var(--space-2);
+    align-self: stretch;
+    min-height: 0;
+    overflow-y: auto;
+    padding-right: var(--space-2);
+    gap: var(--space-1);
   }
 
   /* 参考图一：右列是纯文本分节（无彩色底块），节间细分隔线、标题带语义图标 */
@@ -1462,20 +1469,35 @@
 
   .learn-body > .card--word .wordcard__side > * + * {
     border-top: var(--border-w) solid var(--color-line);
-    padding-top: var(--space-3);
+    padding-top: var(--space-2);
   }
 
-  /* 左卡头部 chip 居中（参考图一：第 N 个单词 居中，操作图标靠右） */
+  /* 左卡头部：三列网格保留 chip 居中、操作靠右，不再用绝对定位（多按钮时不挤爆） */
   .learn-body > .card--word .wordcard__head {
-    justify-content: center;
-    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+    align-items: center;
+    gap: var(--space-2);
+  }
+
+  .learn-body > .card--word .wordcard__head > .chip {
+    grid-column: 2;
+    justify-self: center;
   }
 
   .learn-body > .card--word .wordcard__head > .row {
-    position: absolute;
-    right: 0;
-    top: 50%;
-    transform: translateY(-50%);
+    grid-column: 3;
+    justify-self: end;
+    gap: var(--space-1);
+  }
+
+  /* 横屏词卡内小按钮收紧（保持一致 44px 触控高度，仅缩字号与横向内边距） */
+  .learn-body > .card--word .wordcard__head .btn--sm,
+  .learn-body > .card--word .wordcard__block-head .btn--sm {
+    min-height: var(--tap-min);
+    padding: 0 var(--space-3);
+    font-size: var(--fs-meta);
+    border-radius: var(--radius-ctl);
   }
 
   /* 识别关：选项字母徽标改圆形（参考图二：直径约 44px 的浅绿圆） */
@@ -2176,7 +2198,7 @@
 
 .wordcard__meta > p {
   display: flex;
-  align-items: baseline;
+  align-items: center;
   gap: var(--space-2);
   margin: 0;
   font-size: var(--fs-body);
@@ -2186,6 +2208,19 @@
 
 .wordcard__meta .wordcard__label {
   flex: 0 0 auto;
+}
+
+/* D-264：词卡侧栏标题层级统一（图标锚点 + 13px 粗体小标题），正文 --fs-body 不缩 */
+.wordcard__block-title {
+  flex: 0 0 auto;
+  font-size: var(--fs-meta);
+}
+
+.wordcard__block-title .wordcard__label {
+  font-size: var(--fs-meta);
+  font-weight: var(--fw-bold);
+  color: var(--color-text-muted);
+  letter-spacing: 0.02em;
 }
 
 @container app (min-width: 768px) {

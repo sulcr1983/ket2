@@ -4,12 +4,12 @@
   "schemaVersion": 1,
   "name": "人教版小学英语-五年级下册",
   "count": 135,
-  "sha256": "3a07d8b520344f808fca66322e807bd77c96326b37fc7d66f59694f9a4d04807",
+  "sha256": "d820ec48bcb8dbad817a04e317e181133e3bafa3bbf7bffe8aaa716ccdd04054",
   "rawBytes": 4604,
   "path": "pack.json",
   "poolRef": {
     "ver": "2026.12.22.6",
-    "sha256": "bcc0ecde798d5a046eb95e35f97f9cba9af0a6d3e83e29f10502cf67e1561b34"
+    "sha256": "ca8cc550aa386528962beb7c244aad50910a2c1abf336778655574aa37dd9935"
   },
   "pool": {
     "manifestPath": "/content/pool/2026.12.22.6.manifest.json",

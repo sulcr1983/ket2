@@ -4,12 +4,12 @@
   "schemaVersion": 1,
   "name": "PET 官方词库（B1）",
   "count": 2851,
-  "sha256": "905b803457eba608faeb133c923696b260b8e30f8271f4e3b0c68141f708532d",
+  "sha256": "ada748801a2b246ca37cd306621f572e2e583f475c6842207532c6eb8220e283",
   "rawBytes": 96062,
   "path": "pack.json",
   "poolRef": {
     "ver": "2026.12.22.6",
-    "sha256": "bcc0ecde798d5a046eb95e35f97f9cba9af0a6d3e83e29f10502cf67e1561b34"
+    "sha256": "ca8cc550aa386528962beb7c244aad50910a2c1abf336778655574aa37dd9935"
   },
   "pool": {
     "manifestPath": "/content/pool/2026.12.22.6.manifest.json",

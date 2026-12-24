@@ -4,12 +4,12 @@
   "schemaVersion": 1,
   "name": "YLE Flyers 词表（A2）",
   "count": 504,
-  "sha256": "cb253d6ae8a09b414d26855a286f1bc0565110779caee37ee98c20e25639a1cc",
+  "sha256": "6a919e0e55259566cdb9861427cb5e3ec650f697df20aa230aa7f301f8078a4e",
   "rawBytes": 16764,
   "path": "pack.json",
   "poolRef": {
     "ver": "2026.12.22.6",
-    "sha256": "bcc0ecde798d5a046eb95e35f97f9cba9af0a6d3e83e29f10502cf67e1561b34"
+    "sha256": "ca8cc550aa386528962beb7c244aad50910a2c1abf336778655574aa37dd9935"
   },
   "pool": {
     "manifestPath": "/content/pool/2026.12.22.6.manifest.json",

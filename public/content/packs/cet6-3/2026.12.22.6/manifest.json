@@ -4,12 +4,12 @@
   "schemaVersion": 1,
   "name": "新东方六级词汇",
   "count": 2342,
-  "sha256": "e74638c24cee322b4e033ba91e2c74af89c94ceb3c3d0e23614d2f2b1a269111",
+  "sha256": "e7ccceafbfade4651fbe0d980227361d88c32ec1517dc251e86466024ab7072d",
   "rawBytes": 78753,
   "path": "pack.json",
   "poolRef": {
     "ver": "2026.12.22.6",
-    "sha256": "bcc0ecde798d5a046eb95e35f97f9cba9af0a6d3e83e29f10502cf67e1561b34"
+    "sha256": "ca8cc550aa386528962beb7c244aad50910a2c1abf336778655574aa37dd9935"
   },
   "pool": {
     "manifestPath": "/content/pool/2026.12.22.6.manifest.json",

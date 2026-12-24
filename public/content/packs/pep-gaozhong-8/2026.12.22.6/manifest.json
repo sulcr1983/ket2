@@ -4,12 +4,12 @@
   "schemaVersion": 1,
   "name": "人教版高中英语-选修8",
   "count": 420,
-  "sha256": "8e25b0d2972b2cd6fc863d4c9c96ff22bce0643f8e8c7e7e292057ab75d9b644",
+  "sha256": "8a391c8393bd57e33172636e9f3e5c610c53c1826f5e8bae80763cca89dbd901",
   "rawBytes": 14000,
   "path": "pack.json",
   "poolRef": {
     "ver": "2026.12.22.6",
-    "sha256": "bcc0ecde798d5a046eb95e35f97f9cba9af0a6d3e83e29f10502cf67e1561b34"
+    "sha256": "ca8cc550aa386528962beb7c244aad50910a2c1abf336778655574aa37dd9935"
   },
   "pool": {
     "manifestPath": "/content/pool/2026.12.22.6.manifest.json",

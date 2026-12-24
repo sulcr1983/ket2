@@ -4,12 +4,12 @@
   "schemaVersion": 1,
   "name": "北师大版高中选修六",
   "count": 271,
-  "sha256": "b4f1a3a4e0fad759865de19231424dcde5f9df17716b34fc879dfe42158736e3",
+  "sha256": "446f9f66560bc140596fe2c637db3c860ddf05b2b2e0c8d2547f270f34e10504",
   "rawBytes": 9083,
   "path": "pack.json",
   "poolRef": {
     "ver": "2026.12.22.6",
-    "sha256": "bcc0ecde798d5a046eb95e35f97f9cba9af0a6d3e83e29f10502cf67e1561b34"
+    "sha256": "ca8cc550aa386528962beb7c244aad50910a2c1abf336778655574aa37dd9935"
   },
   "pool": {
     "manifestPath": "/content/pool/2026.12.22.6.manifest.json",

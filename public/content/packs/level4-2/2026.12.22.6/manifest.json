@@ -4,12 +4,12 @@
   "schemaVersion": 1,
   "name": "专四核心词汇（正序版）",
   "count": 4019,
-  "sha256": "8abf5eb2e1a4b50d25c7b2491988a6aab4d6be61913baea1eb481541f7c3092a",
+  "sha256": "0af81de3eb749ffdf3acdd9c5413ec97720eda89cc55a549e16d28beac8d4ca6",
   "rawBytes": 135785,
   "path": "pack.json",
   "poolRef": {
     "ver": "2026.12.22.6",
-    "sha256": "bcc0ecde798d5a046eb95e35f97f9cba9af0a6d3e83e29f10502cf67e1561b34"
+    "sha256": "ca8cc550aa386528962beb7c244aad50910a2c1abf336778655574aa37dd9935"
   },
   "pool": {
     "manifestPath": "/content/pool/2026.12.22.6.manifest.json",

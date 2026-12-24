@@ -4,12 +4,12 @@
   "schemaVersion": 1,
   "name": "强化词 · KET Part1 必背核心词",
   "count": 82,
-  "sha256": "43f6d0f5bc846dee2afa04f8120dec0b466c8e91771c8e1af79d1f811f1a9919",
+  "sha256": "f73a10b36a78a4449679094e62a5777185bd460fc22b9b64990c7a625f3b8d02",
   "rawBytes": 2866,
   "path": "pack.json",
   "poolRef": {
     "ver": "2026.12.22.6",
-    "sha256": "bcc0ecde798d5a046eb95e35f97f9cba9af0a6d3e83e29f10502cf67e1561b34"
+    "sha256": "ca8cc550aa386528962beb7c244aad50910a2c1abf336778655574aa37dd9935"
   },
   "pool": {
     "manifestPath": "/content/pool/2026.12.22.6.manifest.json",

@@ -4,12 +4,12 @@
   "schemaVersion": 1,
   "name": "TOEFL词汇",
   "count": 9211,
-  "sha256": "e409160c535c71a5374cd448b9609c920b20be65f46e98fec79a9e4ced4f5eff",
+  "sha256": "1a1edb32f1537668172c76e47fea4bf40ede3f461eff9a61bbb2af0b3cfe648d",
   "rawBytes": 312290,
   "path": "pack.json",
   "poolRef": {
     "ver": "2026.12.22.6",
-    "sha256": "bcc0ecde798d5a046eb95e35f97f9cba9af0a6d3e83e29f10502cf67e1561b34"
+    "sha256": "ca8cc550aa386528962beb7c244aad50910a2c1abf336778655574aa37dd9935"
   },
   "pool": {
     "manifestPath": "/content/pool/2026.12.22.6.manifest.json",
