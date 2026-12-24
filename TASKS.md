@@ -2,7 +2,7 @@
 
 > **地位**：MVP-1 的唯一执行任务板；不是产品/契约真源。任务范围、验收以 BLUEPRINT、PRODUCT、DECISIONS、docs/spec 为准。已完成任务（T-001～T-181）与证据原文按 `docs/spec/00` §4（D-225）归档在 `docs/archive/TASKS-已完成-2026-12-17.md`。
 >
-> **当前**：2026-12-24；**0.1.58 已部署生产**（deployment `c899a9dd`，入口 `assets/index-HoutUwhF.js` / 样式 `assets/index-YHFMUs-s.css`，precache 17 项 2092.66 KiB，`npm run check` **137 文件 / 807 项全过**、`npm run check:release` 通过、`npm run check:prod` **14/14**、生产浏览器冒烟 **28/28**（0 console error，版本显示 `v0.1.58`）；快照 `tests/results/release-0.1.58-20261224/`；回滚目标上一生产 deployment `1fb3b4d3`（0.1.57）；无 `DOING`/`TODO`，阻塞 2 项（见 §2）。**本行是发布状态唯一真源**（D-225），其他文档只引用不抄写。
+> **当前**：2026-12-24；**0.1.59 已部署生产**（deployment `34c8d91a`，入口 `assets/index-D6__pQwo.js` / 样式 `assets/index-C8G5FgNf.css`，precache 17 项 2095.93 KiB，`npm run check` **137 文件 / 807 项全过**、`npm run check:release` 通过、`npm run check:prod` **14/14**、生产浏览器冒烟 **28/28**（0 console error，版本显示 `v0.1.59`）；快照 `tests/results/release-0.1.59-20261224/`；回滚目标上一生产 deployment `c899a9dd`（0.1.58）；无 `DOING`/`TODO`，阻塞 2 项（见 §2）。**本行是发布状态唯一真源**（D-225），其他文档只引用不抄写。
 
 ---
 
