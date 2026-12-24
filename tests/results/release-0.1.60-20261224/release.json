@@ -1,0 +1,17 @@
+{
+  "version": "0.1.60",
+  "date": "2026-12-24",
+  "deployment": "d60c6f2a-8b7a-4f42-9512-eb22a78e4844",
+  "url": "https://d60c6f2a.ket2.pages.dev",
+  "prodAlias": "https://ket2.pages.dev",
+  "entry": "assets/index-BX2UO8-y.js",
+  "css": "assets/index-DNPvCd7P.css",
+  "precache": "17 entries 2111.03 KiB",
+  "check": "137 files / 807 tests passed",
+  "checkRelease": "0.1.60 > remote 0.1.59",
+  "checkProd": "14/14 passed",
+  "prodSmoke": "28/28 checks passed, 0 failed",
+  "rollbackTarget": "34c8d91a-5278-4b55-86a3-ca21b3a656ea (0.1.59)",
+  "content": "全站交互微动效体系 + 奖励页一次性轻庆祝（D-267 / T-212）",
+  "notes": "wrangler 首次上传因本机 DNS 无法解析 api.cloudflare.com 偶发失败（非代码/构建问题）；重试同一 dist 上传成功。check + build 均已在 npm run deploy 内完成并通过门禁。"
+}

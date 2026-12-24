@@ -2,7 +2,7 @@
 
 > **地位**：MVP-1 的唯一执行任务板；不是产品/契约真源。任务范围、验收以 BLUEPRINT、PRODUCT、DECISIONS、docs/spec 为准。已完成任务（T-001～T-181）与证据原文按 `docs/spec/00` §4（D-225）归档在 `docs/archive/TASKS-已完成-2026-12-17.md`。
 >
-> **当前**：2026-12-24；**0.1.59 已部署生产**（deployment `34c8d91a`，入口 `assets/index-D6__pQwo.js` / 样式 `assets/index-C8G5FgNf.css`，precache 17 项 2095.93 KiB，`npm run check` **137 文件 / 807 项全过**、`npm run check:release` 通过、`npm run check:prod` **14/14**、生产浏览器冒烟 **28/28**（0 console error，版本显示 `v0.1.59`）；快照 `tests/results/release-0.1.59-20261224/`；回滚目标上一生产 deployment `c899a9dd`（0.1.58）；无 `DOING`/`TODO`，阻塞 2 项（见 §2）。**本行是发布状态唯一真源**（D-225），其他文档只引用不抄写。
+> **当前**：2026-12-24；**0.1.60 已部署生产**（deployment `d60c6f2a`，入口 `assets/index-BX2UO8-y.js` / 样式 `assets/index-DNPvCd7P.css`，precache 17 项 2111.03 KiB，`npm run check` **137 文件 / 807 项全过**、`npm run check:release` 通过、`npm run check:prod` **14/14**、真实池冒烟 **28/28**（0 console error，版本显示 `v0.1.60`）；快照 `tests/results/release-0.1.60-20261224/`；回滚目标上一生产 deployment `34c8d91a`（0.1.59）；无 `DOING`/`TODO`，阻塞 2 项（见 §2）。**本行是发布状态唯一真源**（D-225），其他文档只引用不抄写。
 
 ---
 
@@ -21,7 +21,7 @@
 
 | 状态 | 数量 | 说明 |
 |---|---:|---|
-| 已完成 | 170 | T-001～T-181 归档 141 项（`docs/archive/TASKS-已完成-2026-12-17.md`）+ TASKS.md 当前 29 项（含 2026-12-23～24 T-201 / T-202 / T-204 / T-205 / T-206 / T-207 / T-208 / T-209 / T-210 / T-211） |
+| 已完成 | 171 | T-001～T-181 归档 141 项（`docs/archive/TASKS-已完成-2026-12-17.md`）+ TASKS.md 当前 30 项（含 2026-12-23～24 T-201 / T-202 / T-204 / T-205 / T-206 / T-207 / T-208 / T-209 / T-210 / T-211 / T-212） |
 | 待办 | 0 | — |
 | 阻塞 | 2 | T-104（仅缺 T-104c 真实双设备验证）、T-106（真机验收待用户执行） |
 | 末位验收 | 0 | — |
@@ -37,6 +37,20 @@
 ---
 
 ## 2. 待办与阻塞（阻塞 2 项；含本轮新增已完成 T-182 / T-183 / T-184 / T-185 / T-186 / T-187 / T-188 / T-189 / T-201 / T-202 / T-204 / T-205 / T-206 / T-207 / T-208 / T-209）
+
+### 2026-12-24 全站交互微动效体系 + 奖励页一次性轻庆祝（T-212 / D-267，DONE）
+
+- [x] **T-212 全站交互微动效体系 + 奖励页「一次性轻庆祝」（D-267）** — DONE 2026-12-24（未部署，待用户授权）
+  - 依据：D-267；用户 2026-12-24 要求「按第一性原理构建好看的动效」，并指正 Toast 扁平、不像 Liquid Glass；全站交互审计结论基线健康（无空响应/假按钮），缺口在动效质感。
+  - 交付物：
+    - [x] 统一轻量 Toast：`src/ui/composables/appToast.ts` + `src/ui/components/AppToast.vue`（底部居中、四态、可点关、自动收起），套用 `.sheet__panel` 的 Liquid Glass 配方（`--glass-*` + `@supports` / `prefers-reduced-transparency` 降级）；接入 `LookupPage` / `ReadingReaderPage` 收藏提示；设置页保存仍用 `.banner`（D-217）。
+    - [x] 页面过渡：`App.vue` 用 `<Transition name="page" mode="out-in">` 包裹 `RouterView`（`.page-*` 在 `components.css`）；放弃 View Transitions 守卫包裹（实测 32/33 页 pageerror `Transition was aborted because of timeout in DOM update`）。
+    - [x] 学习反馈：`.opt.is-correct` 弹入 / `.opt.is-wrong` 轻摆。
+    - [x] 奖励页一次性轻庆祝：星星错峰弹入 + 彩带粒子 + 星星数字滚动 + 宠物轻跳；修订 spec14 §1 / §2.7 / §3.13 / §4.2 / §9 的「奖励页静止」硬规则。
+    - [x] 好玩彩蛋：全站按钮 Ripple 涟漪 + 首页入口卡 3D 倾斜（`src/ui/composables/useMotion.ts`）、首页宠物点击彩蛋（`HomePage.vue`）；均纯增强、reduced-motion / 触屏降级。
+    - [x] 可视化样张 `design/preview/2026-12-24-motion/index.html`。
+  - 验收：动效全部走 tokens 令牌、零新增依赖、零动画库；reduced-motion / 透明降级；不改业务 / 数据 / 算法 / 离线 PWA；`npm run check` 137 文件 / 807 项全过、`check-pages` 33 页 × 412/1024 = 66 组合 0 失败；有头 Chromium 实测切页无 `next()` 弃用警告、宠物彩蛋 / glass Toast 生效。
+  - 证据：2026-12-24 实测（见 D-267 验证段）；版本 0.1.59，**未部署**（部署需用户授权）。
 
 ### 2026-12-24 词卡横屏/图标/喇叭 + 去掉重复弹窗 + 词池错配修正（T-210 / T-211，D-263 / D-264，DONE）
 
