@@ -1,0 +1,40 @@
+{
+  "version": "0.1.59",
+  "date": "2026-12-24",
+  "candidate": {
+    "entry": "assets/index-D6__pQwo.js",
+    "style": "assets/index-C8G5FgNf.css",
+    "precacheEntries": 17,
+    "precacheKiB": 2095.93
+  },
+  "gates": {
+    "check": "137 files / 807 tests passed",
+    "checkRelease": "passed (local 0.1.59 > prod 0.1.58)",
+    "checkUi": "not run this release (UI changes covered by check + prod-smoke)",
+    "checkProd": "14/14",
+    "prodSmoke": "28/28 (0 console error)"
+  },
+  "deployment": {
+    "provider": "Cloudflare Pages",
+    "project": "ket2",
+    "branch": "main",
+    "id": "34c8d91a",
+    "url": "https://34c8d91a.ket2.pages.dev",
+    "productionUrl": "https://ket2.pages.dev",
+    "uploadedFiles": 5,
+    "alreadyUploaded": 4885,
+    "rollback": {
+      "id": "c899a9dd",
+      "version": "0.1.58"
+    }
+  },
+  "artifacts": {
+    "smoke": "tests/results/release-0.1.59-20261224/smoke.json",
+    "checkProd": "tests/results/release-0.1.59-20261224/check-prod.json"
+  },
+  "notVerified": [
+    "T-104c real two-device sync",
+    "T-106 real-device acceptance",
+    "Worker deployment (not enabled)"
+  ]
+}
