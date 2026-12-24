@@ -1,0 +1,490 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>小S英语 · 动效样品 v2（Liquid Glass · 立体版）</title>
+<style>
+  /* ===== 品牌令牌（取自 tokens.css） ===== */
+  :root{
+    --brand:#0d3b2e; --brand9:#08291f; --mint:#a7e3c6; --mint2:#cfe7db; --mint1:#eaf4ee;
+    --cream:#eef3f0; --surface:#ffffff; --ink:#131d19; --muted:#4d5c55; --subtle:#58645f;
+    --amber:#a66314; --amber1:#fdf3e3; --coral:#c43e2c; --coral1:#fdece9; --sky:#2f6fb5; --sky1:#eaf2fb; --gold:#e0a526;
+    /* ===== Liquid Glass 材质令牌（取自 spec §2.5 / D-227） ===== */
+    --glass-fill:linear-gradient(135deg, rgba(255,255,255,.72) 0%, rgba(255,255,255,.62) 44%, rgba(255,255,255,.68) 100%);
+    --glass-fill-nav:linear-gradient(155deg, rgba(255,255,255,.58) 0%, rgba(255,255,255,.32) 100%);
+    --glass-gloss:linear-gradient(135deg, rgba(255,255,255,.42) 0%, rgba(255,255,255,.06) 34%, rgba(255,255,255,0) 62%, rgba(255,255,255,.14) 100%);
+    --glass-border:rgba(255,255,255,.62); --glass-border-strong:rgba(255,255,255,.86);
+    --glass-highlight:rgba(255,255,255,.96); --glass-shade:rgba(8,41,31,.10);
+    --glass-blur:blur(18px) saturate(1.75); --glass-blur-nav:blur(22px) saturate(1.8);
+    --shadow-card:0 1px 2px rgba(8,41,31,.06), 0 10px 22px -12px rgba(8,41,31,.28);
+    --shadow-float:0 2px 4px rgba(8,41,31,.08), 0 20px 36px -16px rgba(8,41,31,.36);
+    --radius-ctl:14px; --radius-row:16px; --radius-card:24px; --radius-pill:999px;
+    /* ===== 动效基调（活泼·外显） ===== */
+    --ease-out:cubic-bezier(.22,.61,.36,1);
+    --spring:cubic-bezier(.30,1.90,.50,1);
+    --dur-fast:170ms; --dur-base:280ms; --dur-enter:520ms;
+    --press:.93;
+  }
+
+  *{box-sizing:border-box}
+  html,body{margin:0}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+    color:var(--ink);
+    /* 环境层：三层静态极光光斑（同 --ambient-bg），让玻璃透出环境色 */
+    background:
+      radial-gradient(circle at 82% -8%, rgba(167,227,198,.55), transparent 52%),
+      radial-gradient(circle at -8% 106%, rgba(184,213,245,.45), transparent 52%),
+      radial-gradient(circle at 104% 100%, rgba(206,192,243,.34), transparent 52%),
+      var(--cream);
+    min-height:100vh; -webkit-font-smoothing:antialiased;
+  }
+
+  /* ===== 玻璃卡（复用 .card 的 Liquid Glass 配方） ===== */
+  .glass{
+    background:var(--glass-gloss), var(--glass-fill);
+    border:1px solid var(--glass-border);
+    border-top-color:var(--glass-border-strong);
+    border-radius:var(--radius-card);
+    box-shadow:inset 0 1px 0 var(--glass-highlight), inset 0 -1px 0 var(--glass-shade), var(--shadow-card);
+  }
+
+  /* ===== 顶栏（nav 玻璃 + 实时模糊） ===== */
+  .topbar{
+    position:sticky; top:0; z-index:40;
+    display:flex; flex-wrap:wrap; align-items:center; gap:12px;
+    padding:12px 20px;
+    background:var(--glass-fill-nav);
+    -webkit-backdrop-filter:var(--glass-blur-nav); backdrop-filter:var(--glass-blur-nav);
+    border-bottom:1px solid var(--glass-border);
+    box-shadow:inset 0 1px 0 var(--glass-highlight);
+  }
+  .topbar h1{font-size:16px; margin:0; font-weight:800; color:var(--brand)}
+  .topbar h1 small{font-weight:600; color:var(--subtle); font-size:12px; margin-left:6px}
+  .spacer{flex:1}
+  .seg{display:inline-flex; background:var(--glass-fill-nav); border:1px solid var(--glass-border); border-radius:999px; padding:4px; gap:4px}
+  .seg button{border:0; background:transparent; color:var(--brand); font-weight:700; font-size:13px; padding:8px 14px; border-radius:999px; cursor:pointer; transition:transform var(--dur-fast) var(--ease-out), background var(--dur-fast) var(--ease-out), color var(--dur-fast) var(--ease-out)}
+  .seg button.on{background:var(--brand); color:#fff; box-shadow:0 4px 12px rgba(13,59,46,.28)}
+  .seg button:active{transform:scale(var(--press))}
+  .rm-toggle{font-size:13px; color:var(--muted); display:inline-flex; align-items:center; gap:6px; cursor:pointer; user-select:none}
+  .rm-toggle input{width:16px;height:16px;accent-color:var(--brand)}
+
+  main{max-width:980px; margin:0 auto; padding:22px 18px 130px; display:grid; gap:18px}
+  .demo-card{padding:18px 18px 20px}
+  .demo-card h2{margin:0 0 4px; font-size:15px; color:var(--brand); display:flex; align-items:center; gap:8px}
+  .demo-card h2 .dot{width:8px;height:8px;border-radius:50%;background:var(--mint);box-shadow:0 0 0 3px rgba(167,227,198,.28)}
+  .hint{margin:2px 0 14px; font-size:12.5px; color:var(--subtle); line-height:1.5}
+  .row{display:flex; flex-wrap:wrap; gap:10px; align-items:center}
+  .note{font-size:12px; color:var(--subtle); margin-top:12px; line-height:1.55}
+  .note b{color:var(--brand)}
+
+  /* ===== 按钮（主按钮实底 + 内高光 + 双阴影，同 .btn--primary 配方） ===== */
+  .btn{
+    position:relative; overflow:hidden;
+    font:inherit; font-weight:700; font-size:14px; cursor:pointer;
+    border-radius:var(--radius-ctl); padding:11px 18px; border:1px solid transparent;
+    background:var(--brand); color:#fff; min-height:44px;
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.28), 0 2px 4px rgba(8,41,31,.10), 0 12px 22px -12px rgba(13,59,46,.55);
+    transition:transform var(--dur-fast) var(--ease-out), background var(--dur-fast) var(--ease-out), box-shadow var(--dur-fast) var(--ease-out);
+  }
+  .btn:active{transform:scale(var(--press)); background:var(--brand9)}
+  .btn--ghost{background:var(--glass-fill); color:var(--brand); border-color:var(--glass-border); box-shadow:inset 0 1px 0 var(--glass-highlight), var(--shadow-card)}
+  .btn--bad{background:var(--coral1); color:var(--coral); border-color:#f5cfc8; box-shadow:none}
+
+  /* ===== Ripple 涟漪（点击扩散） ===== */
+  .ripple{position:relative; overflow:hidden}
+  .ripple__ink{position:absolute; border-radius:50%; transform:scale(0); pointer-events:none; background:rgba(255,255,255,.55); animation:ripple .6s var(--ease-out) forwards}
+  .ripple--dark .ripple__ink{background:rgba(13,59,46,.18)}
+  @keyframes ripple{to{transform:scale(2.6); opacity:0}}
+
+  /* ===== ① 页面过渡 ===== */
+  .vt-frame{position:relative; height:150px; border-radius:var(--radius-row); overflow:hidden; border:1px solid var(--glass-border); view-transition-name:vtdemo;
+    background:linear-gradient(135deg, #eaf7f0, #dfeef7); box-shadow:inset 0 1px 0 var(--glass-highlight)}
+  .vt-page{position:absolute; inset:0; display:flex; align-items:center; justify-content:center; font-weight:800; font-size:18px; color:var(--brand); opacity:0; transform:translateY(12px); transition:opacity var(--dur-base) var(--ease-out), transform var(--dur-base) var(--ease-out)}
+  .vt-page.on{opacity:1; transform:none}
+  .vt-page.b{background:linear-gradient(135deg,#eaf2fb,#e6f7ef)}
+  ::view-transition-old(vtdemo){animation:vtOut var(--dur-base) var(--ease-out) both}
+  ::view-transition-new(vtdemo){animation:vtIn var(--dur-base) var(--ease-out) both}
+  @keyframes vtOut{from{opacity:1}to{opacity:0;transform:translateY(-10px)}}
+  @keyframes vtIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+  .tag{display:inline-block; font-size:11px; font-weight:700; padding:3px 9px; border-radius:999px; background:var(--mint1); color:var(--brand); border:1px solid var(--mint2)}
+  .tag.no{background:var(--amber1); color:var(--amber); border-color:#f7e2bc}
+
+  /* ===== ② Toast（玻璃浮层 + 实时模糊） ===== */
+  .toasts{position:fixed; left:50%; bottom:26px; transform:translateX(-50%); z-index:80; display:flex; flex-direction:column; gap:8px; align-items:center; pointer-events:none}
+  .toast{pointer-events:auto; display:flex; align-items:center; gap:10px; color:var(--ink); padding:12px 16px; border-radius:var(--radius-pill);
+    background:var(--glass-gloss), var(--glass-fill-nav); border:1px solid var(--glass-border); border-top-color:var(--glass-border-strong);
+    -webkit-backdrop-filter:var(--glass-blur); backdrop-filter:var(--glass-blur);
+    box-shadow:inset 0 1px 0 var(--glass-highlight), inset 0 -1px 0 var(--glass-shade), var(--shadow-float);
+    font-size:13.5px; font-weight:600; max-width:min(88vw,420px); animation:toastIn var(--dur-base) var(--ease-out) both}
+  .toast .ic{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;color:#fff;font-size:13px;flex:none;
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.32), inset 0 -1px 0 rgba(8,41,31,.16), 0 1px 2px rgba(8,41,31,.2)}
+  .toast.out{animation:toastOut 240ms var(--ease-out) both}
+  .toast--ok .ic{background:var(--brand)} .toast--info .ic{background:var(--sky)} .toast--warn .ic{background:var(--amber)} .toast--err .ic{background:var(--coral)}
+  @keyframes toastIn{from{opacity:0;transform:translateY(14px) scale(.96)}to{opacity:1;transform:none}}
+  @keyframes toastOut{to{opacity:0;transform:translateY(10px) scale(.98)}}
+
+  /* ===== ③ 学习反馈 ===== */
+  .quiz{display:grid; gap:12px}
+  .stem{font-size:16px; font-weight:700}
+  .opts{display:grid; gap:8px}
+  .opt{text-align:left; font:inherit; font-weight:600; font-size:14px; cursor:pointer; background:var(--surface); border:1.5px solid #d4ddd7; color:var(--ink); border-radius:var(--radius-row); padding:13px 16px; min-height:44px;
+    box-shadow:0 1px 2px rgba(8,41,31,.05); transition:transform var(--dur-fast) var(--ease-out), background var(--dur-fast) var(--ease-out), border-color var(--dur-fast) var(--ease-out), color var(--dur-fast) var(--ease-out)}
+  .opt:active{transform:scale(.985)}
+  .opt.ok{border-color:var(--brand); background:var(--mint1); color:var(--brand); font-weight:800; animation:optPop var(--dur-base) var(--spring)}
+  .opt.bad{border-color:#f5cfc8; background:var(--coral1); color:var(--coral); animation:optShake 440ms var(--ease-out)}
+  @keyframes optPop{0%{transform:scale(.94)}65%{transform:scale(1.04)}100%{transform:scale(1)}}
+  @keyframes optShake{10%,90%{transform:translateX(-1px)}20%,80%{transform:translateX(2px)}30%,50%,70%{transform:translateX(-4px)}40%,60%{transform:translateX(4px)}}
+  .fb{display:inline-flex; align-items:center; gap:8px; font-weight:800; font-size:14px; min-height:28px}
+  .fb .mark{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;color:#fff;font-size:16px}
+  .fb.ok{color:var(--brand)} .fb.bad{color:var(--coral)}
+  .fb.ok .mark{background:var(--brand); animation:popIn var(--dur-base) var(--spring) both}
+  .fb.bad .mark{background:var(--coral); animation:popIn var(--dur-base) var(--spring) both}
+  @keyframes popIn{0%{transform:scale(0);opacity:0}65%{transform:scale(1.18);opacity:1}100%{transform:scale(1);opacity:1}}
+  .progress{height:10px; border-radius:999px; background:var(--mint1); overflow:hidden; border:1px solid var(--mint2)}
+  .progress>i{display:block;height:100%;width:10%;border-radius:999px;background:linear-gradient(90deg,var(--mint),var(--brand));transition:width var(--dur-base) var(--ease-out)}
+
+  /* ===== ④ 奖励庆祝（玻璃卡 + 星 stagger + 彩带 + 数字滚动） ===== */
+  .reward{position:relative; display:grid; gap:14px; justify-items:center; padding:14px 0 6px; border-radius:var(--radius-card)}
+  .stars{display:flex; gap:12px; font-size:42px; line-height:1}
+  .star{opacity:0; transform:scale(0); filter:drop-shadow(0 6px 10px rgba(224,165,38,.4))}
+  .reward.play .star{animation:starPop var(--dur-enter) var(--spring) both; animation-delay:calc(var(--i)*110ms)}
+  @keyframes starPop{0%{opacity:0;transform:scale(0) rotate(-30deg)}70%{opacity:1;transform:scale(1.34) rotate(8deg)}100%{opacity:1;transform:scale(1) rotate(0)}}
+  .energy{width:min(320px,80%); height:12px; border-radius:999px; background:var(--mint1); border:1px solid var(--mint2); overflow:hidden}
+  .energy>i{display:block;height:100%;width:0;border-radius:999px;background:linear-gradient(90deg,var(--mint),var(--brand));transition:width 1.1s var(--ease-out)}
+  .energy-txt{font-size:14px; color:var(--muted); font-weight:700; font-variant-numeric:tabular-nums}
+  .pet{font-size:46px; transition:transform var(--dur-enter) var(--spring)}
+  .reward.play .pet{animation:petHop 640ms var(--spring) both}
+  @keyframes petHop{0%{transform:translateY(0) scale(1)}38%{transform:translateY(-16px) scale(1.14)}100%{transform:translateY(0) scale(1)}}
+  /* 彩带 */
+  .confetti{position:absolute; inset:0; overflow:hidden; pointer-events:none; border-radius:var(--radius-card)}
+  .confetti i{position:absolute; top:-12px; width:8px; height:12px; border-radius:2px; opacity:.95; animation:confettiFall var(--d,1.4s) var(--ease-out) forwards; left:var(--x); background:var(--c); transform:rotate(var(--r))}
+  @keyframes confettiFall{to{transform:translateY(240px) rotate(calc(var(--r) + 320deg)); opacity:0}}
+
+  /* ===== ⑤ 炫酷：3D 倾斜 / 词卡翻转 ===== */
+  .tilt-grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:12px}
+  .tilt{padding:18px; border-radius:var(--radius-row); background:var(--glass-gloss), var(--glass-fill); border:1px solid var(--glass-border); border-top-color:var(--glass-border-strong);
+    box-shadow:inset 0 1px 0 var(--glass-highlight), var(--shadow-card); transition:transform var(--dur-fast) var(--ease-out), box-shadow var(--dur-fast) var(--ease-out); transform-style:preserve-3d; will-change:transform; cursor:pointer}
+  .tilt .t{font-weight:800; font-size:14px; color:var(--brand)}
+  .tilt .s{font-size:12px; color:var(--subtle); margin-top:4px}
+
+  .flip-wrap{perspective:1000px; width:100%; max-width:320px; height:150px; margin:6px auto 0}
+  .flip{position:relative; width:100%; height:100%; transform-style:preserve-3d; transition:transform .6s var(--ease-out); cursor:pointer}
+  .flip.flipped{transform:rotateY(180deg)}
+  .flip .face{position:absolute; inset:0; backface-visibility:hidden; -webkit-backface-visibility:hidden; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:6px; border-radius:var(--radius-row);
+    background:var(--glass-gloss), var(--glass-fill); border:1px solid var(--glass-border); border-top-color:var(--glass-border-strong); box-shadow:inset 0 1px 0 var(--glass-highlight), var(--shadow-card)}
+  .flip .back{transform:rotateY(180deg); background:var(--glass-gloss), linear-gradient(135deg, #eaf7f0, #dfeef7)}
+  .flip .word{font-size:30px; font-weight:800; color:var(--brand)}
+  .flip .ph{font-size:13px; color:var(--subtle); font-weight:600}
+  .flip .zh{font-size:20px; font-weight:800; color:var(--brand)}
+  .flip .ex{font-size:12.5px; color:var(--muted); padding:0 18px; text-align:center}
+
+  body.rm *,body.rm *::before,body.rm *::after{animation-duration:.01ms!important;animation-delay:0ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
+  @media (prefers-reduced-motion: reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+</style>
+</head>
+<body>
+
+  <header class="topbar">
+    <h1>小S英语 · 动效样品 v2<small>Liquid Glass 立体版 · 可点</small></h1>
+    <div class="spacer"></div>
+    <div class="seg" role="group" aria-label="动效语气">
+      <button data-set="calm">克制 · 细腻</button>
+      <button data-set="lively" class="on">活泼 · 外显</button>
+    </div>
+    <label class="rm-toggle"><input type="checkbox" id="rm" /> 模拟「减少动态」</label>
+  </header>
+
+  <main>
+    <section class="demo-card glass">
+      <h2><span class="dot"></span>① 页面过渡（View Transitions）</h2>
+      <p class="hint">切换两个「页面」，内容淡出/淡入 + 轻微位移；外壳不动。支持情况：<span id="vtSupport" class="tag no">检测中…</span></p>
+      <div class="vt-frame" id="vtFrame">
+        <div class="vt-page a on" id="pageA">首页 · 今日学习</div>
+        <div class="vt-page b" id="pageB">背单词 · 识别关</div>
+      </div>
+      <div class="row" style="margin-top:12px"><button class="btn ripple" id="vtBtn">切换页面 →</button></div>
+    </section>
+
+    <section class="demo-card glass">
+      <h2><span class="dot"></span>② 轻量操作反馈（玻璃 Toast）</h2>
+      <p class="hint">成功 / 提示 / 警告 / 错误四种，玻璃浮层带实时模糊，底部升起、约 1.9 秒后自动消失。</p>
+      <div class="row">
+        <button class="btn ripple" onclick="toast('ok','已保存到本机')">成功</button>
+        <button class="btn btn--ghost ripple ripple--dark" onclick="toast('info','已加入复习队列')">提示</button>
+        <button class="btn btn--ghost ripple ripple--dark" onclick="toast('warn','这个词还没有音频')">警告</button>
+        <button class="btn btn--bad ripple ripple--dark" onclick="toast('err','网络没连上，再试一次')">错误</button>
+      </div>
+    </section>
+
+    <section class="demo-card glass">
+      <h2><span class="dot"></span>③ 学习反馈（答对弹入 / 答错轻摆 / 进度）</h2>
+      <p class="hint">答对＝薄荷勾选弹入；答错＝温和轻摆 + 暖色；进度条顺滑推进。</p>
+      <div class="quiz">
+        <div class="stem">apple 的意思是？</div>
+        <div class="opts" id="opts">
+          <button class="opt" data-k="a">A. 苹果</button>
+          <button class="opt" data-k="b">B. 香蕉</button>
+          <button class="opt" data-k="c">C. 橙子</button>
+        </div>
+        <div class="fb" id="fb"><span class="mark"></span><span class="fb-txt">选一个答案试试</span></div>
+        <div class="progress"><i id="bar"></i></div>
+        <div class="row">
+          <button class="btn btn--ghost ripple ripple--dark" onclick="answer(true)">演示：选对</button>
+          <button class="btn btn--bad ripple ripple--dark" onclick="answer(false)">演示：选错</button>
+          <button class="btn btn--ghost ripple ripple--dark" onclick="nextQ()">下一题</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="demo-card glass">
+      <h2><span class="dot"></span>④ 奖励 / 成就（一次性轻庆祝 + 彩带）</h2>
+      <p class="hint">星星逐个弹入、彩带飘落、能量条增长 + 数字滚动、宠物轻跳；只在结算触发一次，开「减少动态」直接落终点。</p>
+      <div class="reward" id="reward">
+        <div class="confetti" id="confetti"></div>
+        <div class="stars">
+          <span class="star" style="--i:0">⭐</span><span class="star" style="--i:1">⭐</span><span class="star" style="--i:2">⭐</span>
+        </div>
+        <div class="energy"><i id="energyBar"></i></div>
+        <div class="energy-txt">能量 +<span id="energyNum">0</span> · 星星 <span id="starNum">0</span>/3</div>
+        <div class="pet">🐣</div>
+        <button class="btn ripple" id="rewardBtn">结算 · 看庆祝</button>
+      </div>
+    </section>
+
+    <section class="demo-card glass">
+      <h2><span class="dot"></span>⑤ 炫酷选项（可选上产品）</h2>
+      <p class="hint">左：点按钮看涟漪（Ripple）；中：鼠标移到卡片上看 3D 倾斜（移动端为按压）；下：点词卡看 3D 翻转。</p>
+      <div class="tilt-grid">
+        <div class="tilt" data-tilt><div class="t">卡片 A</div><div class="s">悬停 3D 倾斜</div></div>
+        <div class="tilt" data-tilt><div class="t">卡片 B</div><div class="s">光随视角走</div></div>
+        <div class="tilt" data-tilt><div class="t">卡片 C</div><div class="s">松开回弹</div></div>
+      </div>
+      <div class="flip-wrap">
+        <div class="flip" id="flipCard">
+          <div class="face front"><div class="word">apple</div><div class="ph">/ˈæp.əl/</div><div class="s" style="color:var(--subtle);font-size:12px">点一下看释义</div></div>
+          <div class="face back"><div class="zh">苹果 🍎</div><div class="ex">An apple a day keeps the doctor away.</div></div>
+        </div>
+      </div>
+      <p class="note">提示：把右上角切到 <b>「克制 · 细腻」</b> 再对比，同一套动作会更轻、更短、过冲更小。</p>
+    </section>
+    <!-- ⑥ 更多彩蛋候选（纯手写无依赖，挑喜欢的我再上产品） -->
+    <section class="demo-card glass">
+      <h2><span class="dot"></span>⑥ 更多彩蛋候选（挑喜欢的告诉我）</h2>
+      <p class="hint">这些是额外的「好玩」候选，每个都能点/悬停看手感。</p>
+      <div class="egg-grid">
+
+        <div class="egg">
+          <h3>🔥 连击 Combo</h3>
+          <div class="combo-stage"><span class="combo-pop" id="comboPop"></span></div>
+          <button class="btn ripple" id="comboBtn">答对一次</button>
+          <p class="sub">连续答对会飘出「连击 xN 🔥」，超过 1.6 秒不点自动清零。</p>
+        </div>
+
+        <div class="egg">
+          <h3>✅ 打勾描边</h3>
+          <div class="check-wrap" id="checkWrap">
+            <svg width="56" height="56" viewBox="0 0 56 56">
+              <circle class="check-circle" cx="28" cy="28" r="24"></circle>
+              <path class="check-tick" d="M16 29 L24 37 L41 20"></path>
+            </svg>
+          </div>
+          <button class="btn btn--ghost ripple ripple--dark" id="checkBtn">判对</button>
+          <p class="sub">答对时对勾像手写一样一笔画出来。</p>
+        </div>
+
+        <div class="egg">
+          <h3>🧲 磁吸按钮</h3>
+          <button class="btn ripple mag-btn" id="magBtn">把鼠标靠近我</button>
+          <p class="sub">桌面端鼠标靠近时按钮被轻轻「吸」过去；移动端不触发。</p>
+        </div>
+
+        <div class="egg">
+          <h3>📊 数字滚动 + 圆环</h3>
+          <div class="ring-wrap">
+            <svg class="ring" viewBox="0 0 64 64"><circle class="bg" cx="32" cy="32" r="27"></circle><circle class="fg" cx="32" cy="32" r="27" id="ringFg"></circle></svg>
+            <span class="ring-num"><span id="ringNum">0</span><small style="font-size:12px;color:var(--subtle)">%</small></span>
+          </div>
+          <button class="btn btn--ghost ripple ripple--dark" id="ringBtn">刷新</button>
+          <p class="sub">数字从 0 滚上去，圆环同步长满（可用于正确率/掌握率）。</p>
+        </div>
+
+        <div class="egg">
+          <h3>✨ 进度流光 / 骨架微光</h3>
+          <div class="shim-bar"><i></i></div>
+          <div class="skel" style="width:82%"></div>
+          <div class="skel" style="width:56%"></div>
+          <p class="sub">进度条上有光扫过；加载骨架微光呼吸，缓解等待感。</p>
+        </div>
+
+        <div class="egg">
+          <h3>🎚️ 弹性开关</h3>
+          <div class="toggle" id="tg"><i></i></div>
+          <p class="sub">切换时滑块弹簧回弹，手感更「弹」。</p>
+        </div>
+
+      </div>
+      <style>
+        .egg-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}
+        .egg{position:relative;overflow:hidden;padding:16px;border-radius:var(--radius-row);background:var(--glass-gloss),var(--glass-fill);border:1px solid var(--glass-border);border-top-color:var(--glass-border-strong);box-shadow:inset 0 1px 0 var(--glass-highlight),var(--shadow-card)}
+        .egg h3{margin:0 0 10px;font-size:13.5px;color:var(--brand);display:flex;gap:6px;align-items:center}
+        .egg .sub{font-size:11.5px;color:var(--subtle);margin-top:10px;line-height:1.5}
+        .combo-stage{position:relative;height:46px;display:flex;align-items:center}
+        .combo-pop{position:absolute;right:6px;top:0;font-weight:900;font-size:19px;color:var(--brand);opacity:0}
+        .combo-pop.show{animation:comboPop .75s var(--spring)}
+        @keyframes comboPop{0%{opacity:0;transform:translateY(10px) scale(.6) rotate(-8deg)}35%{opacity:1;transform:translateY(-10px) scale(1.3) rotate(5deg)}100%{opacity:0;transform:translateY(-26px) scale(1)}}
+        .check-wrap{width:56px;height:56px;margin:4px 0 10px}
+        .check-circle{fill:none;stroke:var(--mint);stroke-width:4;stroke-dasharray:151;stroke-dashoffset:151;transform:rotate(-90deg);transform-origin:center}
+        .check-tick{fill:none;stroke:var(--brand);stroke-width:5;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:40;stroke-dashoffset:40}
+        .check-wrap.play .check-circle{animation:eggDraw .55s var(--ease-out) forwards}
+        .check-wrap.play .check-tick{animation:eggDraw .4s var(--ease-out) .4s forwards}
+        @keyframes eggDraw{to{stroke-dashoffset:0}}
+        .mag-btn{transition:transform var(--dur-fast) var(--ease-out)}
+        .ring-wrap{display:flex;align-items:center;gap:14px;margin-bottom:10px}
+        .ring{width:64px;height:64px;transform:rotate(-90deg)}
+        .ring circle{fill:none;stroke-width:7;stroke-linecap:round}
+        .ring .bg{stroke:var(--mint1)}
+        .ring .fg{stroke:var(--brand);stroke-dasharray:170;stroke-dashoffset:170;transition:stroke-dashoffset 1.2s var(--ease-out)}
+        .ring-num{font-size:24px;font-weight:900;color:var(--brand);font-variant-numeric:tabular-nums}
+        .shim-bar{height:12px;border-radius:999px;background:var(--mint1);border:1px solid var(--mint2);overflow:hidden}
+        .shim-bar>i{display:block;height:100%;width:64%;border-radius:999px;background:linear-gradient(90deg,var(--mint),var(--brand));position:relative;overflow:hidden}
+        .shim-bar>i::after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,transparent,rgba(255,255,255,.75),transparent);transform:translateX(-120%);animation:eggShimmer 1.7s var(--ease-out) infinite}
+        .skel{height:14px;border-radius:8px;background:var(--mint1);position:relative;overflow:hidden;margin-top:10px}
+        .skel::after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,transparent,rgba(255,255,255,.78),transparent);transform:translateX(-120%);animation:eggShimmer 1.5s linear infinite}
+        @keyframes eggShimmer{to{transform:translateX(120%)}}
+        .toggle{width:58px;height:32px;border-radius:999px;background:var(--mint2);position:relative;cursor:pointer;transition:background var(--dur-base) var(--ease-out)}
+        .toggle.on{background:var(--brand)}
+        .toggle i{position:absolute;top:3px;left:3px;width:26px;height:26px;border-radius:50%;background:#fff;box-shadow:0 2px 6px rgba(8,41,31,.3);transition:transform var(--dur-base) var(--spring)}
+        .toggle.on i{transform:translateX(26px)}
+      </style>
+      <script>
+        (function(){
+          var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+          var combo=0, comboT=0, pop=document.getElementById('comboPop');
+          document.getElementById('comboBtn').addEventListener('click', function(){
+            combo++; clearTimeout(comboT); comboT=setTimeout(function(){combo=0},1600);
+            pop.textContent='连击 x'+combo+' 🔥';
+            pop.classList.remove('show'); void pop.offsetWidth; pop.classList.add('show');
+          });
+          var cw=document.getElementById('checkWrap');
+          document.getElementById('checkBtn').addEventListener('click', function(){
+            cw.classList.remove('play'); void cw.offsetWidth; cw.classList.add('play');
+          });
+          var mag=document.getElementById('magBtn');
+          mag.addEventListener('pointermove', function(e){
+            if(reduce) return;
+            var r=mag.getBoundingClientRect(), mx=e.clientX-(r.left+r.width/2), my=e.clientY-(r.top+r.height/2);
+            mag.style.transform='translate('+(mx*0.18)+'px,'+(my*0.18)+'px)';
+          });
+          mag.addEventListener('pointerleave', function(){ mag.style.transform=''; });
+          var ringNum=document.getElementById('ringNum'), ringFg=document.getElementById('ringFg');
+          function runRing(){
+            var to=78, start=performance.now(), dur=1200;
+            function step(t){ var p=Math.min(1,(t-start)/dur); ringNum.textContent=Math.round(to*(1-Math.pow(1-p,3))); if(p<1)requestAnimationFrame(step); }
+            requestAnimationFrame(step);
+            ringFg.style.strokeDashoffset = String(170*(1-to/100));
+          }
+          document.getElementById('ringBtn').addEventListener('click', function(){
+            ringNum.textContent='0'; ringFg.style.transition='none'; ringFg.style.strokeDashoffset='170';
+            void ringFg.getBoundingClientRect(); ringFg.style.transition=''; runRing();
+          });
+          document.getElementById('tg').addEventListener('click', function(){ this.classList.toggle('on'); });
+        })();
+      </script>
+    </section>
+
+  </main>
+
+  <div class="toasts" id="toasts" aria-live="polite"></div>
+
+<script>
+  /* 语气切换 */
+  const segBtns = document.querySelectorAll('.seg button')
+  segBtns.forEach(b => b.addEventListener('click', () => {
+    segBtns.forEach(x => x.classList.remove('on')); b.classList.add('on')
+    const m = b.dataset.set
+    document.body.dataset.motion = m
+    const root = document.documentElement.style
+    if (m === 'lively') { root.setProperty('--spring','cubic-bezier(.30,1.90,.50,1)'); root.setProperty('--dur-fast','170ms'); root.setProperty('--dur-base','280ms'); root.setProperty('--dur-enter','520ms'); root.setProperty('--press','.93') }
+    else { root.setProperty('--spring','cubic-bezier(.34,1.56,.64,1)'); root.setProperty('--dur-fast','140ms'); root.setProperty('--dur-base','240ms'); root.setProperty('--dur-enter','420ms'); root.setProperty('--press','.97') }
+  }))
+  document.getElementById('rm').addEventListener('change', e => document.body.classList.toggle('rm', e.target.checked))
+
+  /* ① 页面过渡 */
+  const pageA = document.getElementById('pageA'), pageB = document.getElementById('pageB')
+  const vtSupport = document.getElementById('vtSupport')
+  const supportsVT = typeof document.startViewTransition === 'function'
+  vtSupport.textContent = supportsVT ? '已支持 View Transitions' : '不支持，自动降级淡入'
+  vtSupport.classList.toggle('no', !supportsVT)
+  document.getElementById('vtBtn').addEventListener('click', () => {
+    const swap = () => { pageA.classList.toggle('on'); pageB.classList.toggle('on') }
+    if (supportsVT) document.startViewTransition(swap); else swap()
+  })
+
+  /* ② Toast */
+  const ICONS = { ok:'✓', info:'i', warn:'!', err:'✕' }
+  let seq = 0
+  function toast(kind, text){
+    const box = document.getElementById('toasts'); const el = document.createElement('div')
+    el.className = 'toast toast--' + kind
+    el.innerHTML = '<span class="ic">' + (ICONS[kind]||'i') + '</span><span>' + text + '</span>'
+    box.appendChild(el); while (box.children.length > 3) box.removeChild(box.firstElementChild)
+    setTimeout(() => { el.classList.add('out'); setTimeout(() => el.remove(), 260) }, 1900)
+  }
+  window.toast = toast
+
+  /* ③ 学习反馈 */
+  const opts = [...document.querySelectorAll('#opts .opt')], fb = document.getElementById('fb'), bar = document.getElementById('bar')
+  let pct = 10
+  opts.forEach(o => o.addEventListener('click', () => answer(o.dataset.k === 'a')))
+  function answer(ok){
+    opts.forEach(o => o.classList.remove('ok','bad')); fb.classList.remove('ok','bad')
+    const t = ok ? opts[0] : opts[1]
+    if (ok){ t.classList.add('ok'); fb.classList.add('ok'); fb.querySelector('.fb-txt').textContent='答对了，继续加油'; fb.querySelector('.mark').textContent='✓'; bump() }
+    else { t.classList.add('bad'); fb.classList.add('bad'); fb.querySelector('.fb-txt').textContent='再想想，这个词是「苹果」'; fb.querySelector('.mark').textContent='✕' }
+  }
+  function bump(){ pct = Math.min(100, pct + 20); bar.style.width = pct + '%' }
+  function nextQ(){ opts.forEach(o=>o.classList.remove('ok','bad')); fb.classList.remove('ok','bad'); fb.querySelector('.fb-txt').textContent='选一个答案试试'; fb.querySelector('.mark').textContent=''; bump() }
+  window.answer = answer; window.nextQ = nextQ
+
+  /* ④ 奖励庆祝 + 彩带 + 数字滚动 */
+  const reward = document.getElementById('reward'), energyBar = document.getElementById('energyBar'), confetti = document.getElementById('confetti')
+  const COLORS = ['#a7e3c6','#e0a526','#2f6fb5','#c43e2c','#6b5ba8','#5ea586']
+  function countUp(el, to, dur){ const start=performance.now(); function step(t){ const p=Math.min(1,(t-start)/dur); el.textContent=Math.round(to*(1-Math.pow(1-p,3))); if(p<1)requestAnimationFrame(step) } requestAnimationFrame(step) }
+  function burst(){
+    confetti.innerHTML=''
+    for(let i=0;i<26;i++){ const s=document.createElement('i'); s.style.setProperty('--x',Math.random()*100+'%'); s.style.setProperty('--c',COLORS[i%COLORS.length]); s.style.setProperty('--r',Math.round(Math.random()*360)+'deg'); s.style.setProperty('--d',(1.1+Math.random()*0.9)+'s'); confetti.appendChild(s) }
+    setTimeout(()=>confetti.innerHTML='',2400)
+  }
+  document.getElementById('rewardBtn').addEventListener('click', () => {
+    reward.classList.remove('play'); energyBar.style.width='0%'; document.getElementById('energyNum').textContent='0'; document.getElementById('starNum').textContent='0'
+    void reward.offsetWidth
+    reward.classList.add('play'); requestAnimationFrame(()=> energyBar.style.width='78%')
+    countUp(document.getElementById('energyNum'), 25, 1100); countUp(document.getElementById('starNum'), 3, 900)
+    burst()
+  })
+
+  /* ⑤ Ripple 涟漪 */
+  document.querySelectorAll('.ripple').forEach(el => el.addEventListener('pointerdown', e => {
+    const r = el.getBoundingClientRect(), d = Math.max(r.width, r.height)
+    const ink = document.createElement('span'); ink.className='ripple__ink'
+    ink.style.width = ink.style.height = d+'px'; ink.style.left=(e.clientX-r.left-d/2)+'px'; ink.style.top=(e.clientY-r.top-d/2)+'px'
+    el.appendChild(ink); setTimeout(()=>ink.remove(), 620)
+  }))
+
+  /* ⑤ 3D 倾斜 */
+  document.querySelectorAll('[data-tilt]').forEach(el => {
+    el.addEventListener('pointermove', e => {
+      const r = el.getBoundingClientRect(); const px=(e.clientX-r.left)/r.width-.5, py=(e.clientY-r.top)/r.height-.5
+      el.style.transform = 'perspective(700px) rotateX('+(-py*10)+'deg) rotateY('+(px*12)+'deg) scale(1.03)'
+      el.style.boxShadow = 'inset 0 1px 0 var(--glass-highlight), 0 18px 34px -16px rgba(8,41,31,.34)'
+    })
+    el.addEventListener('pointerleave', () => { el.style.transform=''; el.style.boxShadow='' })
+  })
+
+  /* ⑤ 词卡翻转 */
+  document.getElementById('flipCard').addEventListener('click', function(){ this.classList.toggle('flipped') })
+</script>
+</body>
+</html>

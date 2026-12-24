@@ -15,6 +15,7 @@ import ReadingWordCard from '@/ui/components/ReadingWordCard.vue'
 import { useApp } from '@/ui/composables/useApp'
 import { useBackNav } from '@/ui/composables/useBackNav'
 import { usePageState, type PageState } from '@/ui/composables/usePageState'
+import { showAppToast } from '@/ui/composables/appToast'
 import { useWordAudioPlayer } from '@/ui/composables/useWordAudioPlayer'
 import { createOpId } from '@/kernel/opid'
 import { COMPLETION_STARS } from '@/core/reward'
@@ -353,9 +354,9 @@ async function toggleFavorite(): Promise<void> {
     if (next) updated.add(entry.eid)
     else updated.delete(entry.eid)
     favEids.value = updated
-    lookupMessage.value = next ? '已收藏到当前词库。' : '已取消收藏。'
+    showAppToast(next ? '已收藏到当前词库' : '已取消收藏', next ? 'ok' : 'info')
   } catch (e) {
-    lookupMessage.value = `没能收藏：${userText(e)}`
+    showAppToast(`没能收藏：${userText(e)}`, 'error')
   } finally {
     lookupBusy.value = false
   }

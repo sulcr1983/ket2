@@ -47,6 +47,37 @@ function dismissStarterHint(): void {
 // D-211：宠物视图只整体替换，shallowRef 避免深度代理
 const pet = shallowRef<PetView>()
 const petHouseOpen = ref(false)
+/** 点宠物的彩蛋：轻跳 + 冒爱心/星星；纯展示不改数据，reduced-motion 下跳过 */
+const petStage = ref<HTMLElement | null>(null)
+function petPlay(): void {
+  const stage = petStage.value
+  if (!stage) return
+  const reduce = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches === true
+  if (reduce) return
+  const img = stage.querySelector('.pet__img')
+  img?.animate(
+    [
+      { transform: 'translateY(0) scale(1)' },
+      { transform: 'translateY(-12px) scale(1.12)' },
+      { transform: 'translateY(0) scale(1)' },
+    ],
+    { duration: 700, easing: 'cubic-bezier(.34,1.56,.64,1)' },
+  )
+  const host = stage.querySelector('.pet-burst') as HTMLElement | null
+  if (!host) return
+  host.innerHTML = ''
+  const icons = ['❤️', '⭐', '✨', '💚']
+  for (let i = 0; i < 5; i += 1) {
+    const s = document.createElement('span')
+    s.textContent = icons[i % icons.length]
+    s.style.setProperty('--dx', (Math.random() * 44 - 22).toFixed(0) + 'px')
+    s.style.setProperty('--d', (0.8 + Math.random() * 0.4).toFixed(2) + 's')
+    host.appendChild(s)
+  }
+  window.setTimeout(() => {
+    host.innerHTML = ''
+  }, 1300)
+}
 const equippedItem = computed(() => itemById(pet.value?.state.equipped))
 
 async function reloadPet(): Promise<void> {
@@ -323,7 +354,16 @@ function goLearning() {
         </section>
 
         <section v-if="pet?.enabled" class="card card--row pet-card" aria-label="宠物">
-          <div class="pet-house__stage">
+          <div
+            ref="petStage"
+            class="pet-house__stage"
+            role="button"
+            tabindex="0"
+            aria-label="和 Lumi 打招呼"
+            @click="petPlay"
+            @keydown.enter="petPlay"
+            @keydown.space.prevent="petPlay"
+          >
             <img class="pet__img" src="/assets/generated/lumi-idle@2x.webp" alt="宠物 Lumi" width="64" height="64" loading="lazy" decoding="async" />
             <span
               v-if="equippedItem"
@@ -333,6 +373,7 @@ function goLearning() {
             >
               <UIcon :name="equippedItem.icon" />
             </span>
+            <span class="pet-burst" aria-hidden="true"></span>
           </div>
           <span class="grow">
             <span class="entry__name">{{ pet.state.name || 'Lumi' }} 陪着你</span>

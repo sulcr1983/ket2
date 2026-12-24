@@ -9,7 +9,7 @@
  * hero 背景图：`.hero--reward` 用 `assets/generated/reward@2x.webp` 整图铺底
  * + 顶部压暗渐变（D-122 决策 1）；素材早已存在，此前「生产无此素材」的注释已过时。
  */
-import { computed, onBeforeUnmount, ref } from 'vue'
+import { computed, onBeforeUnmount, onMounted, ref } from 'vue'
 import { useRouter } from 'vue-router'
 import { useApp } from '@/ui/composables/useApp'
 import { useLastReward } from '@/ui/composables/useLearningSession'
@@ -77,6 +77,59 @@ async function loadRewardData(): Promise<void> {
 
 void loadRewardData()
 
+/**
+ * 进入即播放一次轻庆祝（D-xxx）：星星逐个弹入、宠物轻跳。
+ * 只在结算进入这次触发一次；`prefers-reduced-motion` 下由 base.css 全局兜底归零。
+ */
+const celebrating = ref(false)
+const displayStars = ref(0)
+const confettiRef = ref<HTMLElement | null>(null)
+
+/** 星星数字滚动（0 → 实际星数），三次方缓出，纯展示不写入 */
+function countUpStars(to: number): void {
+  const start = performance.now()
+  const dur = 900
+  const step = (t: number): void => {
+    const p = Math.min(1, (t - start) / dur)
+    displayStars.value = Math.round(to * (1 - Math.pow(1 - p, 3)))
+    if (p < 1) requestAnimationFrame(step)
+  }
+  requestAnimationFrame(step)
+}
+
+/** 一次性彩带：生成 26 个粒子，动画结束清空 DOM */
+function burstConfetti(): void {
+  const host = confettiRef.value
+  if (!host) return
+  const colors = [
+    'var(--color-accent-mint-border)',
+    'var(--color-accent-gold-bright)',
+    'var(--color-accent-sky)',
+    'var(--color-accent-amber)',
+    'var(--color-accent-violet)',
+  ]
+  host.innerHTML = ''
+  for (let i = 0; i < 26; i += 1) {
+    const s = document.createElement('i')
+    s.style.setProperty('--x', Math.random() * 100 + '%')
+    s.style.setProperty('--c', colors[i % colors.length])
+    s.style.setProperty('--r', Math.round(Math.random() * 360) + 'deg')
+    s.style.setProperty('--d', (1.1 + Math.random() * 0.9).toFixed(2) + 's')
+    host.appendChild(s)
+  }
+  window.setTimeout(() => {
+    host.innerHTML = ''
+  }, 2400)
+}
+
+onMounted(() => {
+  requestAnimationFrame(() => {
+    celebrating.value = true
+    countUpStars(stars.value)
+    burstConfetti()
+  })
+})
+
 /** 离开即清空，保证「关闭后不提供重看入口」 */
 onBeforeUnmount(() => {
   last.set(undefined)
@@ -139,15 +192,16 @@ function backToPack(): void {
 
       <template v-else>
         <div class="col-a">
-          <section class="card card--center">
+          <section class="card card--center" :class="{ 'reward-celebrate': celebrating }">
+            <div ref="confettiRef" class="confetti" aria-hidden="true"></div>
             <img class="pet__img pet__img--lg" src="/assets/generated/lumi-win@2x.webp" alt="宠物 Lumi" width="120" height="120" loading="lazy" decoding="async" />
             <div v-if="stars > 0" class="stars" aria-hidden="true">
-              <UIcon v-for="n in stars" :key="n" name="i-ph-star-fill" />
+              <UIcon v-for="n in stars" :key="n" name="i-ph-star-fill" :style="{ '--i': n - 1 }" />
             </div>
             <div class="row">
               <span v-if="stars > 0" class="chip chip--amber">
                 <UIcon name="i-ph-star-fill" />
-                +{{ stars }} 颗星
+                +{{ displayStars }} 颗星
               </span>
               <span class="chip chip--mint">
                 <UIcon name="i-ph-lightning-fill" />
@@ -157,7 +211,7 @@ function backToPack(): void {
                 宠物能量 {{ pet.state.energy }}
               </span>
             </div>
-            <p class="meta">本页不播放动画，也不会自动跳转。</p>
+            <p class="meta">本次收获已记下，随时可以再来。</p>
           </section>
         </div>
 

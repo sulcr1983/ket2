@@ -16,6 +16,7 @@ import { lookupWord, type WordLookupResult } from '@/services/reading/lookup'
 import { listFavorites, listVocabulary, setFavorite, type VocabularyItem } from '@/services/learning/library'
 import { getWordMedia, type WordMedia } from '@/services/content/media'
 import { userText } from '@/ui/composables/errorText'
+import { showAppToast } from '@/ui/composables/appToast'
 import type { PoolEntry } from '@/core/pack'
 
 const app = useApp()
@@ -126,9 +127,9 @@ async function toggleFavorite(item: VocabularyItem): Promise<void> {
   try {
     await setFavorite(db, { packId, eid: item.eid, fav: !fav.value })
     fav.value = !fav.value
-    message.value = fav.value ? '已收藏到当前词库。' : '已取消收藏。'
+    showAppToast(fav.value ? '已收藏到当前词库' : '已取消收藏', fav.value ? 'ok' : 'info')
   } catch (e) {
-    message.value = `没能收藏：${userText(e)}。请先在当前词库中添加这个词。`
+    showAppToast(`没能收藏：${userText(e)}`, 'error')
   } finally {
     busy.value = false
   }

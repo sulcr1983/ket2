@@ -10,7 +10,7 @@
  *
  * 样式全部来自 `src/ui/components.css`，本页不写 scoped（spec 14 §8.2 第 9 条）。
  */
-import { computed, onMounted, ref, shallowRef } from 'vue'
+import { computed, onMounted, ref, shallowRef, watch } from 'vue'
 import { useRouter } from 'vue-router'
 import {
   getStatsDashboard,
@@ -390,6 +390,28 @@ function parseDayKey(key: string): Date {
 function accuracyText(value: number | null): string {
   return value === null ? '—' : `${Math.round(value * 100)}%`
 }
+
+/** D-267 彩蛋：掌握率数字滚动（0 → 实际百分比），配合圆环 CSS 过渡 */
+const masteryPct = ref(0)
+const masteryText = computed(() => {
+  const rate = words.value?.mastery?.masteryRate
+  return rate == null ? '—' : `${masteryPct.value}%`
+})
+watch(
+  () => words.value?.mastery?.masteryRate,
+  (rate) => {
+    const to = rate == null ? 0 : Math.round(rate * 100)
+    const from = masteryPct.value
+    const start = performance.now()
+    const step = (t: number): void => {
+      const p = Math.min(1, (t - start) / 900)
+      masteryPct.value = Math.round(from + (to - from) * (1 - Math.pow(1 - p, 3)))
+      if (p < 1) requestAnimationFrame(step)
+    }
+    requestAnimationFrame(step)
+  },
+  { immediate: true },
+)
 
 function durationText(ms: number | null): string {
   if (ms === null) return '未计时'
@@ -785,7 +807,13 @@ onMounted(load)
                 </div>
                 <div class="stats-mastery__head">
                   <span class="meta">掌握率</span>
-                  <b class="stats-mastery__rate">{{ accuracyText(words.mastery.masteryRate) }}</b>
+                  <div class="mastery-ring" :style="{ '--p': String(masteryPct) }">
+                    <svg viewBox="0 0 44 44" aria-hidden="true">
+                      <circle class="mastery-ring__bg" cx="22" cy="22" r="18" />
+                      <circle class="mastery-ring__fg" cx="22" cy="22" r="18" />
+                    </svg>
+                    <b class="stats-mastery__rate">{{ masteryText }}</b>
+                  </div>
                 </div>
               </div>
 

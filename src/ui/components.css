@@ -5137,6 +5137,414 @@ button.slot {
   color: var(--color-on-danger);
 }
 
+/* ---------- 通用轻量 Toast（appToast；spec 14 §3.9） ----------
+   底部居中、四态、可点关；只承载瞬时非阻断反馈（收藏 / 导出等），
+   与顶部 UpdateNotice（更新专用）、页内 .banner（表单保存）职责分开。 */
+.app-toast-host {
+  position: fixed;
+  left: 50%;
+  bottom: calc(env(safe-area-inset-bottom, 0px) + 20px);
+  z-index: var(--z-toast);
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-2);
+  width: max-content;
+  max-width: min(92vw, 460px);
+  pointer-events: none;
+}
+
+.app-toast {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  max-width: 100%;
+  padding: 12px 16px;
+  border-radius: var(--radius-pill);
+  /* D-227：浮层 = 实时玻璃面板（与 .sheet__panel 同一套 Liquid Glass 配方） */
+  background: var(--glass-gloss), var(--glass-fill-nav);
+  border: 1px solid var(--glass-border);
+  border-top-color: var(--glass-border-strong);
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
+  box-shadow:
+    inset 0 1px 0 var(--glass-highlight),
+    inset 0 -1px 0 var(--glass-shade),
+    var(--shadow-float);
+  color: var(--color-text);
+  font: inherit;
+  pointer-events: auto;
+  cursor: pointer;
+  text-align: left;
+}
+
+/* 玻璃降级：不支持模糊 / 用户要求减少透明时退回实底（保留玻璃边与阴影） */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .app-toast {
+    background: var(--color-surface);
+  }
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .app-toast {
+    background: var(--color-surface);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+}
+
+.app-toast__icon {
+  display: grid;
+  place-items: center;
+  flex: 0 0 auto;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: var(--color-primary);
+  color: var(--color-on-primary);
+  font-size: var(--fs-meta);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.32),
+    inset 0 -1px 0 rgba(8, 41, 31, 0.16),
+    0 1px 2px rgba(8, 41, 31, 0.2);
+}
+
+.app-toast__text {
+  font-size: var(--fs-meta);
+  font-weight: var(--fw-semibold);
+}
+
+.app-toast--info .app-toast__icon {
+  background: var(--color-accent-sky-container);
+  color: var(--color-accent-sky);
+}
+
+.app-toast--warn .app-toast__icon {
+  background: var(--color-accent-amber-container);
+  color: var(--color-accent-amber);
+}
+
+.app-toast--error .app-toast__icon {
+  background: var(--color-state-danger-container);
+  color: var(--color-on-danger);
+}
+
+/* 进出场与位移：只用令牌；reduced-motion 由 base.css 全局兜底归零 */
+.app-toast-enter-active {
+  transition: opacity var(--dur-base) var(--ease-out), transform var(--dur-base) var(--ease-out);
+}
+
+.app-toast-leave-active {
+  transition: opacity var(--dur-fast) var(--ease-out), transform var(--dur-fast) var(--ease-out);
+  position: absolute;
+}
+
+.app-toast-move {
+  transition: transform var(--dur-base) var(--ease-out);
+}
+
+.app-toast-enter-from {
+  opacity: 0;
+  transform: translateY(12px) scale(0.96);
+}
+
+.app-toast-leave-to {
+  opacity: 0;
+  transform: translateY(8px) scale(0.98);
+}
+
+/* ============================================================
+   动效语言（D-xxx · 2026-12-24）：一套「快而柔」的运动语气
+   只用 tokens.css 的 --dur-* / --ease-* / --ease-spring 令牌；
+   reduced-motion 由 base.css 全局兜底归零。
+   ============================================================ */
+
+/* ---------- 学习反馈：答对弹入 / 答错轻摆（spec 14 §2.7 学习页轻反馈） ---------- */
+@keyframes opt-pop {
+  0% { transform: scale(0.94); }
+  65% { transform: scale(1.04); }
+  100% { transform: scale(1); }
+}
+
+@keyframes opt-shake {
+  10%, 90% { transform: translateX(-1px); }
+  20%, 80% { transform: translateX(2px); }
+  30%, 50%, 70% { transform: translateX(-4px); }
+  40%, 60% { transform: translateX(4px); }
+}
+
+.opt.is-correct {
+  animation: opt-pop var(--dur-base) var(--ease-spring);
+}
+
+.opt.is-wrong {
+  animation: opt-shake 440ms var(--ease-out);
+}
+
+/* ---------- 奖励页：一次性轻庆祝（spec 14 §3.13 修订为「一次性庆祝」） ---------- */
+@keyframes star-pop {
+  0% { opacity: 0; transform: scale(0) rotate(-30deg); }
+  70% { opacity: 1; transform: scale(1.28) rotate(8deg); }
+  100% { opacity: 1; transform: scale(1) rotate(0); }
+}
+
+@keyframes pet-hop {
+  0% { transform: translateY(0) scale(1); }
+  38% { transform: translateY(-14px) scale(1.12); }
+  100% { transform: translateY(0) scale(1); }
+}
+
+.reward-celebrate .stars > * {
+  opacity: 0;
+  animation: star-pop var(--dur-enter) var(--ease-spring) both;
+  animation-delay: calc(var(--i, 0) * 110ms);
+}
+
+.reward-celebrate .pet__img--lg {
+  animation: pet-hop 620ms var(--ease-spring) both;
+}
+
+/* ---------- 页面过渡：CSS Transition 复刻淡入/淡出 + 轻微位移 ----------
+   View Transitions 的守卫包裹在 hash 路由 + 异步组件 + 快速导航下会超时 abort
+   （实测 32/33 页 pageerror），故改用 Vue <Transition name="page" mode="out-in">
+   包裹 RouterView，观感一致、零竞态；reduced-motion 由 base.css 全局归零。 */
+.page-enter-active {
+  transition: opacity var(--dur-base) var(--ease-out), transform var(--dur-base) var(--ease-out);
+}
+
+.page-leave-active {
+  transition: opacity var(--dur-fast) var(--ease-out), transform var(--dur-fast) var(--ease-out);
+}
+
+.page-enter-from {
+  opacity: 0;
+  transform: translateY(8px);
+}
+
+.page-leave-to {
+  opacity: 0;
+  transform: translateY(-6px);
+}
+
+/* ---------- Ripple 涟漪（按钮点击从落点扩散；纯增强，D-xxx） ---------- */
+.btn {
+  position: relative;
+  overflow: hidden;
+}
+
+.btn__ink {
+  position: absolute;
+  border-radius: 50%;
+  transform: scale(0);
+  pointer-events: none;
+  animation: btn-ripple 600ms var(--ease-out) forwards;
+}
+
+.btn__ink--light {
+  background: rgba(255, 255, 255, 0.5);
+}
+
+.btn__ink--dark {
+  background: rgba(13, 59, 46, 0.16);
+}
+
+@keyframes btn-ripple {
+  to {
+    transform: scale(2.4);
+    opacity: 0;
+  }
+}
+
+/* ---------- 3D 倾斜（桌面精细指针；transform 由 useMotion 驱动，D-xxx） ---------- */
+@media (hover: hover) and (pointer: fine) {
+  .mod-card,
+  .card--float {
+    transition: transform var(--dur-fast) var(--ease-out), box-shadow var(--dur-fast) var(--ease-out);
+    transform-style: preserve-3d;
+    will-change: transform;
+  }
+}
+
+/* ---------- 奖励彩带（一次庆祝；粒子由脚本生成，D-xxx） ---------- */
+.card--center {
+  position: relative;
+}
+
+.confetti {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  border-radius: var(--radius-card);
+  z-index: var(--z-deco);
+}
+
+.confetti i {
+  position: absolute;
+  top: -12px;
+  left: var(--x, 50%);
+  width: 8px;
+  height: 12px;
+  border-radius: 2px;
+  background: var(--c, var(--color-accent-mint-border));
+  opacity: 0.95;
+  transform: rotate(var(--r, 0deg));
+  animation: confetti-fall var(--d, 1.4s) var(--ease-out) forwards;
+}
+
+@keyframes confetti-fall {
+  to {
+    transform: translateY(260px) rotate(calc(var(--r, 0deg) + 320deg));
+    opacity: 0;
+  }
+}
+
+/* ---------- 首页宠物点击彩蛋（D-xxx）：轻跳 + 冒爱心/星星 ---------- */
+.pet-house__stage {
+  position: relative;
+  cursor: pointer;
+}
+
+.pet-burst {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: var(--z-deco);
+}
+
+.pet-burst span {
+  position: absolute;
+  left: 50%;
+  bottom: 30%;
+  font-size: var(--fs-body);
+  opacity: 0;
+  animation: pet-float var(--d, 1s) var(--ease-out) forwards;
+}
+
+@keyframes pet-float {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, 0) scale(0.6);
+  }
+  25% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(calc(-50% + var(--dx, 0px)), -58px) scale(1.1);
+  }
+}
+
+/* ---------- 彩蛋续（D-267）：进度流光 + 骨架微光 + 弹性开关 ---------- */
+.progress__fill {
+  position: relative;
+  overflow: hidden;
+}
+
+.progress__fill::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.55), transparent);
+  transform: translateX(-120%);
+  animation: shimmer-sweep 1.8s var(--ease-out) infinite;
+}
+
+.skeleton {
+  position: relative;
+  overflow: hidden;
+}
+
+.skeleton::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.7), transparent);
+  transform: translateX(-120%);
+  animation: shimmer-sweep 1.5s linear infinite;
+}
+
+.switch::after {
+  transition: transform var(--dur-base) var(--ease-spring);
+}
+
+@keyframes shimmer-sweep {
+  to {
+    transform: translateX(120%);
+  }
+}
+
+/* ---------- 彩蛋：掌握率圆环 + 结果页打勾描边（D-267） ---------- */
+.mastery-ring {
+  position: relative;
+  width: 46px;
+  height: 46px;
+  flex: 0 0 auto;
+}
+
+.mastery-ring svg {
+  width: 100%;
+  height: 100%;
+  transform: rotate(-90deg);
+}
+
+.mastery-ring circle {
+  fill: none;
+  stroke-width: 4;
+  stroke-linecap: round;
+}
+
+.mastery-ring__bg {
+  stroke: var(--color-surface-muted);
+}
+
+.mastery-ring__fg {
+  stroke: var(--color-primary);
+  stroke-dasharray: 113;
+  stroke-dashoffset: calc(113 - 113 * var(--p, 0) / 100);
+  transition: stroke-dashoffset 1.1s var(--ease-out);
+}
+
+.mastery-ring .stats-mastery__rate {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  font-size: var(--fs-meta);
+}
+
+.result-check {
+  display: inline-grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  margin-right: 6px;
+  vertical-align: -3px;
+}
+
+.result-check svg {
+  width: 100%;
+  height: 100%;
+}
+
+.result-check__t {
+  fill: none;
+  stroke: var(--color-primary);
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 30;
+  stroke-dashoffset: 30;
+  animation: result-check-draw 0.7s var(--ease-out) 0.25s forwards;
+}
+
+@keyframes result-check-draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
 .update-toast--error {
   border-color: var(--color-state-danger-border);
 }

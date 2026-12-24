@@ -12,6 +12,7 @@ import { RouterView, useRoute, useRouter } from 'vue-router'
 import AppTabbar from '@/ui/components/AppTabbar.vue'
 import SheetShell from '@/ui/components/SheetShell.vue'
 import UpdateNotice from '@/ui/components/UpdateNotice.vue'
+import AppToast from '@/ui/components/AppToast.vue'
 import { useApp } from '@/ui/composables/useApp'
 import { applyFontSize } from '@/ui/composables/useFontSize'
 import { installScrollRestoration } from '@/ui/composables/useBackNav'
@@ -19,6 +20,7 @@ import { watchReveals } from '@/ui/composables/useReveals'
 import { showUpdateNotice } from '@/ui/composables/updateNotice'
 import { getLearningSettings } from '@/services/settings'
 import { checkForUpdate, onAppUpdateReady } from '@/shell/pwa'
+import { installPointerEffects } from '@/ui/composables/useMotion'
 
 /** 显示底部导航的顶层页面 */
 const TAB_ROUTES = new Set([
@@ -276,6 +278,7 @@ onMounted(async () => {
   window.addEventListener('online', syncOnlineState)
   window.addEventListener('offline', syncOnlineState)
   syncReveals()
+  void installPointerEffects()
   await app.boot()
   const db = app.db.value
   if (!db) return
@@ -310,12 +313,15 @@ onMounted(async () => {
       </div>
       <main id="main" class="app__main" tabindex="-1">
         <RouterView v-slot="{ Component }">
-          <component :is="Component" />
+          <Transition name="page" mode="out-in">
+            <component :is="Component" />
+          </Transition>
         </RouterView>
       </main>
       <AppTabbar v-if="showTabbar" />
     </div>
     <UpdateNotice />
+    <AppToast />
   </div>
 
   <SheetShell v-model:open="railConfirmOpen" title="退出本轮学习？">

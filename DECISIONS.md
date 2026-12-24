@@ -1376,6 +1376,20 @@
 - **关联**：D-204。
 - **验证**（2026-12-24 实测）：`npm run check` 137 文件/807 项全过；有头 Chromium 实测首页提示条与卡内说明显示正常、可关闭。
 
+#### D-267　全站交互微动效体系 + 奖励页「一次性轻庆祝」（2026-12-24，用户反馈：动效要好玩、立体）
+
+- **状态**：已实施（2026-12-24，版本 0.1.59，**未部署**；部署需用户明确授权）。
+- **背景**：用户要求「按第一性原理构建好看的动效」，并指正此前 Toast 扁平、不像项目 Liquid Glass。全站交互审计结论：基线健康（`check-pages` 33 页 × 5 档无溢出/console error；静态扫描 0 空链接/假按钮/占位点击），真正缺口在动效与反馈质感。
+- **决策**：
+  1. **奖励页契约修订**（取代 spec14 §1 原则 6 / §2.7 / §3.13 / §4.2 / §9「奖励页必须静止」）：改为**一次性轻庆祝**——进入播放一次（星星逐个弹入 + 彩带粒子 + 星星数字滚动 + 宠物轻跳），**不循环、不自动跳转、关闭后不重看**，`prefers-reduced-motion` 归零。
+  2. **页面过渡**：Vue `<Transition name="page" mode="out-in">` 包裹 `RouterView`（淡出/淡入 + 轻微位移，`--dur-base/--dur-fast`）。**放弃 View Transitions 守卫包裹方案**——实测 `startViewTransition` + 路由守卫放行在 hash 路由 + 异步组件 + 快速导航下超时 abort（33 页中 32 页 pageerror `Transition was aborted because of timeout in DOM update`）；CSS Transition 观感一致、零竞态、跨设备可靠。
+  3. **统一轻量 Toast**：`src/ui/composables/appToast.ts` + `src/ui/components/AppToast.vue`（底部居中、四态、可点关、自动收起），视觉**完全套用 `.sheet__panel` 同一套 Liquid Glass 配方**（`--glass-gloss/--glass-fill-nav/--glass-border/--glass-border-strong/--glass-highlight/--glass-shade/--glass-blur` + `@supports` / `prefers-reduced-transparency` 降级）；接入 `LookupPage`/`ReadingReaderPage` 收藏提示。设置页保存类持久反馈仍用 `.banner`（D-217），职责不重叠。
+  4. **好玩彩蛋 / 微交互**（纯增强、不改业务逻辑）：全站按钮 Ripple 涟漪（`useMotion.ts` 全局委托）、首页入口卡 3D 倾斜（仅桌面精细指针）、首页宠物点击彩蛋（轻跳 + 爱心/星星，`element.animate`）、学习答对弹入 / 答错轻摆（`.opt.is-correct/.is-wrong` 动画）、奖励彩带 + 数字滚动。二次挑选新增：进度流光 / 骨架微光（`.progress__fill` / `.skeleton`）、弹性开关（`.switch` 弹性过渡）、统计页掌握率圆环 + 数字滚动（`.mastery-ring` + `StatsPage` watch）、结果页打勾描边（`.result-check`，进入播放一次）。
+- **原则**：只用 tokens.css 的 `--dur-*/--ease-*/--ease-spring/--glass-*` 令牌，不新增依赖、不引动画库；触屏与 `prefers-reduced-motion`、`prefers-reduced-transparency` 均降级；不改业务规则 / 数据结构 / 学习算法 / 离线 PWA。本轮新增代码内联注释中的 `D-xxx` 占位即本决策 D-267。
+- **影响**：`src/ui/components.css`、`src/ui/App.vue`、`src/ui/composables/{appToast,useMotion}.ts`、`src/ui/components/AppToast.vue`、`src/ui/pages/{RewardPage,HomePage,LookupPage,ReadingReaderPage}.vue`、`src/shell/router.ts`（回退 View Transitions 钩子）、`docs/spec/14`。
+- **关联**：D-217（banner 反馈）、D-227（Liquid Glass）、D-221（答对直接进下一关）。
+- **验证**（2026-12-24 实测）：`npm run check` 137 文件 / 807 项全过；`check-pages` 33 页 × 412/1024 = 66 组合 0 失败；有头 Chromium 实测切页无 `next()` 弃用警告、宠物彩蛋 / glass Toast 生效；可视化样张 `design/preview/2026-12-24-motion/index.html`。
+
 ## 3. 变更协议
 
 1. 新需求/修正先追加一条 D-xxx，注明“取代/补充 D-xxx”；不改写旧条目。

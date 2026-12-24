@@ -231,7 +231,10 @@ function backToWords(): void {
             <div v-if="stars > 0" class="stars" aria-hidden="true">
               <UIcon v-for="n in stars" :key="n" name="i-ph-star-fill" />
             </div>
-            <h2 class="card__title">{{ titleText }}</h2>
+            <h2 class="card__title">
+              <span class="result-check" aria-hidden="true"><svg viewBox="0 0 24 24"><path class="result-check__t" d="M5 13 L10 18 L20 6" /></svg></span>
+              {{ titleText }}
+            </h2>
             <p class="muted">{{ subText }}</p>
 
             <div class="result-stats">
