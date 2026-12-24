@@ -1318,6 +1318,13 @@ button.chip:disabled {
   color: var(--color-primary);
 }
 
+/* D-265：自绘喇叭图标（SpeakerGlyph）默认尺寸走图标令牌；.audio / .audio--lg 下由下方规则覆盖 */
+.speaker-glyph {
+  width: var(--icon-md);
+  height: var(--icon-md);
+  display: block;
+}
+
 /* D-264：喇叭图标必须用图标尺寸令牌，否则 UIcon 默认 1em 在 44/132 圆钮里显得过小难看 */
 .audio svg {
   width: var(--icon-md);
@@ -3296,6 +3303,27 @@ button.slot {
   font-size: var(--fs-meta);
   opacity: 0.75;
   margin-top: 6px;
+}
+
+/* D-266：背单词卡内「入门词库·可更换」的常驻说明（深色实底卡上继承文字色） */
+.mod-main__hint {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  margin-top: var(--space-2);
+  font-size: var(--fs-meta);
+  opacity: 0.85;
+}
+
+.mod-main__hint svg {
+  width: var(--icon-sm);
+  height: var(--icon-sm);
+  flex: 0 0 auto;
+}
+
+/* D-266：首页顶部「入门词库」一次性轻提示的容器（hero 与 content 之间的整行留白） */
+.home-notice {
+  padding: var(--space-3) var(--page-pad) 0;
 }
 
 .mod-main__cta {

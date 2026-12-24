@@ -10,6 +10,7 @@
  * 尺寸/圆角来自 `components.css`，不再依赖 Nuxt 主题变体。
  */
 import { computed } from 'vue'
+import SpeakerGlyph from '@/ui/components/SpeakerGlyph.vue'
 import { useLearningSession } from '@/ui/composables/useLearningSession'
 
 const props = withDefaults(
@@ -100,7 +101,8 @@ const compactStatus = computed(() =>
         :aria-label="rightLabel || '切换'"
         @click="emit('right')"
       >
-        <UIcon :name="rightIcon" />
+        <SpeakerGlyph v-if="rightIcon === 'i-ph-speaker-high'" />
+        <UIcon v-else :name="rightIcon" />
       </button>
     </header>
 

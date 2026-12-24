@@ -4,7 +4,7 @@
 >
 > **冲突**：按 `ENGINEERING.md` §2 冲突优先级（D-080 单一真源）；归档只读，仅用于追溯。
 >
-> **日期**：2026-12-24　**总数**：D-001～D-264（活跃正文 D-190～D-264；D-001～D-189 索引见 §1）。
+> **日期**：2026-12-24　**总数**：D-001～D-266（活跃正文 D-190～D-266；D-001～D-189 索引见 §1）。
 
 ---
 
@@ -1358,6 +1358,23 @@
 - **影响**：`src/ui/patterns.css`、`src/ui/components.css`、`src/ui/pages/CardPage.vue`、`content/source/pool/lex/2026.12.5.json`、`public/content/pool/2026.12.22.6.json`(+manifest)、`public/content/packs/**/2026.12.22.6/{pack,manifest}.json`（本地内容产物，部分 gitignored）。
 - **关联**：D-242、D-261；T-210、T-211。
 - **验证**（2026-12-24 实测）：`npm run check` 137 文件/807 项全过；`check-ui --page quiz,card` 通过；Playwright 1024×768 实测词卡 side `overflow-y:auto` 且高度填满、详情按钮 73×44（原 86×44）、`audio--lg` 132px 内 svg 56px、overflowX=0。
+
+#### D-265　识别关「听发音」喇叭图标按设计规范自绘（2026-12-24，用户反馈）
+
+- **状态**：已实施（2026-12-24，版本 0.1.59）。
+- **背景**：D-264 只是把 Phosphor `speaker-high` 放大，用户仍觉得「难看、不是按设计规范做的」。
+- **决策**：新增 `src/ui/components/SpeakerGlyph.vue`，自绘圆润实心喇叭主体 + 两道圆头声波弧，颜色 `currentColor` 继承主题色；尺寸走 `.speaker-glyph`（`--icon-md`）与 `.audio svg`(22px)/`.audio--lg svg`(56px) 令牌，不写裸色值/裸 px。识别关两个发音入口与 `LearnShell` 的 `right-icon='i-ph-speaker-high'` 均改用该组件。
+- **影响**：`src/ui/components/SpeakerGlyph.vue`（新增）、`src/ui/pages/QuizPage.vue`、`src/ui/components/LearnShell.vue`、`src/ui/components.css`。
+- **验证**（2026-12-24 实测）：`npm run check` 137 文件/807 项全过；有头 Chromium 实测 1024 小喇叭 svg 22px、大喇叭 svg 56px 居中。
+
+#### D-266　首启入门词库的说明与一次性轻提示（2026-12-24，用户反馈）
+
+- **状态**：已实施（2026-12-24，版本 0.1.59）。
+- **背景**：用户质疑「新系统默认什么都没有，为什么一进来就有 82 词」。核实为 D-204 首启自动装入门包 `ket-core-parts`，并非 bug；但卡片未解释来源，用户困惑。
+- **决策**（用户选 A）：保留 D-204 自动准备；① 背单词卡在当前用的是入门包（`packId === STARTER_PACK_ID`）时，常驻一行 `mod-main__hint`「入门词库 · 可在词库商店换成你自己的」；② 首页首次进入加一条可关闭 `.banner banner--ok` 轻提示，讲清来源并直达「词库商店」；关闭状态记 `localStorage['ket2:home-starter-hint-seen']`（纯 UI 偏好，不写 IDB / 学习数据）。
+- **影响**：`src/ui/pages/HomePage.vue`、`src/ui/components.css`。
+- **关联**：D-204。
+- **验证**（2026-12-24 实测）：`npm run check` 137 文件/807 项全过；有头 Chromium 实测首页提示条与卡内说明显示正常、可关闭。
 
 ## 3. 变更协议
 

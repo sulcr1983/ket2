@@ -17,6 +17,7 @@ import { useRoute, useRouter } from 'vue-router'
 import { eidsFromQuery, modulesFromSkip } from '@/ui/composables/useGateQuery'
 import { emptyActionRoute, emptySessionCopy } from '@/ui/composables/sessionEmpty'
 import LearnShell from '@/ui/components/LearnShell.vue'
+import SpeakerGlyph from '@/ui/components/SpeakerGlyph.vue'
 import { useApp } from '@/ui/composables/useApp'
 import { useLearningSession, setLastOutcome } from '@/ui/composables/useLearningSession'
 import {
@@ -434,7 +435,7 @@ onMounted(load)
               aria-label="听单词发音"
               @click="playAudio({})"
             >
-              <UIcon name="i-ph-speaker-high" />
+              <SpeakerGlyph />
             </button>
           </div>
         </div>
@@ -442,7 +443,7 @@ onMounted(load)
         <!-- 听音变体不显示词形 -->
         <div v-if="variant === 'listening'" class="stack stack--sm center">
           <button class="audio audio--lg" type="button" aria-label="点这里听发音" @click="playAudio({})">
-            <UIcon name="i-ph-speaker-high" />
+            <SpeakerGlyph />
           </button>
           <p class="stem__ph">听发音，选出正确的意思</p>
         </div>

@@ -24,10 +24,25 @@ import { evaluateResume, type ResumeEvaluation } from '@/services/learning/resum
 import { remainingNewQuota, buildReviewSessionPlan } from '@/services/learning/queue'
 import { listWrongBook } from '@/services/learning/library'
 import { getLearningSettings } from '@/services/settings'
+import { STARTER_PACK_ID } from '@/services/content/starter'
 
 const router = useRouter()
 const app = useApp()
 const { current, packMeta, packDetail, hasPack, pool, preparing, prepareState, prepareError } = app
+
+/** D-266：当前用的是首启自动装的入门词库（ket-core-parts）——非用户自选，需要一层「可更换」的说明。 */
+const isStarter = computed(() => current.value?.packId === STARTER_PACK_ID)
+/** D-266：首页「入门词库」一次性轻提示的关闭记忆（纯 UI 偏好，不写 IDB/学习数据）。 */
+const STARTER_HINT_KEY = 'ket2:home-starter-hint-seen'
+const starterHintDismissed = ref(false)
+function dismissStarterHint(): void {
+  starterHintDismissed.value = true
+  try {
+    localStorage.setItem(STARTER_HINT_KEY, '1')
+  } catch {
+    /* 隐私模式下 localStorage 可能不可写，忽略即可，不影响使用 */
+  }
+}
 
 // D-211：宠物视图只整体替换，shallowRef 避免深度代理
 const pet = shallowRef<PetView>()
@@ -78,6 +93,11 @@ const wrongLabel = computed(() => {
 })
 
 onMounted(async () => {
+  try {
+    starterHintDismissed.value = localStorage.getItem(STARTER_HINT_KEY) === '1'
+  } catch {
+    /* localStorage 不可用时按未关闭处理即可 */
+  }
   await app.boot()
   const db = app.db.value
   if (!db || !current.value) return
@@ -123,6 +143,19 @@ function goLearning() {
         </button>
       </div>
       <!-- D-119：首页 hero 整图铺底（hero-home-m/t），不再叠加 .hero__art 单体插画 -->
+    </div>
+
+    <!-- D-266：首启自动装的入门词库并非用户自选，首次进入给一条可关闭的轻提示，讲清来源与更换入口 -->
+    <div v-if="isStarter && !starterHintDismissed" class="home-notice">
+      <div class="banner banner--ok" role="status">
+        <span class="grow">已为你备好 KET 核心词入门包。想学自己的词库，可去「词库商店」一键更换。</span>
+        <button class="btn btn--secondary btn--sm" type="button" @click="router.push({ name: 'packs' })">
+          去词库商店
+        </button>
+        <button class="iconbtn iconbtn--plain" type="button" aria-label="关闭提示" @click="dismissStarterHint">
+          <UIcon name="i-ph-x" />
+        </button>
+      </div>
     </div>
 
     <div class="content content--home content--bento">
@@ -202,6 +235,11 @@ function goLearning() {
                 {{ reviewDue > 0 ? `复习 ${reviewDue} 个到期` : '复习已清空' }}
               </span>
             </div>
+
+            <p v-if="isStarter" class="mod-main__hint">
+              <UIcon name="i-ph-gift" />
+              入门词库 · 可在「词库商店」换成你自己的
+            </p>
 
             <div class="progress progress--on-dark">
               <div class="progress__fill" :style="{ '--p': overallPct + '%' }" />
