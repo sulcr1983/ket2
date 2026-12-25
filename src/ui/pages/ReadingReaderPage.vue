@@ -91,6 +91,8 @@ const lookupEntry = ref<PoolEntry>()
 const lookupOpen = ref(false)
 const lookupBusy = ref(false)
 const lookupMessage = ref('')
+/** A 方案（D-281）：横屏辅助信息（句子/重点词/难度）默认收起、正文优先；竖屏默认展开。 */
+const asideOpen = ref(true)
 const favEids = ref<Set<string>>(new Set())
 const wordStatusMap = ref<ReadingWordStatusMap>({})
 const difficulty = ref<ReadingDifficultyReport>()
@@ -197,6 +199,13 @@ function newOpId(): string {
 
 function syncWide(): void {
   wide.value = Boolean(wideQuery?.matches)
+  // A 方案（D-281）：横屏收起辅助栏让正文优先；竖屏展开（竖屏两栏阅读可接受）。
+  asideOpen.value = !wide.value
+}
+
+/** 辅助栏 <details> 展开状态与 asideOpen 同步，避免绑定值与用户点击互相打架。 */
+function onAsideToggle(event: Event): void {
+  asideOpen.value = (event.currentTarget as HTMLDetailsElement).open
 }
 
 function stopAudio(): void {
@@ -351,7 +360,7 @@ async function tapToken(token: ReadingToken, sid: string): Promise<void> {
   } finally {
     lookupBusy.value = false
   }
-  if (!wide.value) lookupOpen.value = true
+  lookupOpen.value = true
 }
 
 function openKeyWord(row: { eid: string; entry: PoolEntry }): void {
@@ -359,7 +368,7 @@ function openKeyWord(row: { eid: string; entry: PoolEntry }): void {
   lookupStatus.value = 'found'
   lookupEntry.value = row.entry
   lookupMessage.value = ''
-  if (!wide.value) lookupOpen.value = true
+  lookupOpen.value = true
 }
 
 function pct(ratio: number): string {
@@ -383,7 +392,7 @@ async function openDifficultyWord(word: string): Promise<void> {
   } finally {
     lookupBusy.value = false
   }
-  if (!wide.value) lookupOpen.value = true
+  lookupOpen.value = true
 }
 
 async function toggleFavorite(): Promise<void> {
@@ -797,7 +806,8 @@ onBeforeUnmount(() => {
           </article>
         </div>
 
-        <div class="col-b">
+        <details class="col-b reader-aside" :open="asideOpen" @toggle="onAsideToggle">
+          <summary class="reader-aside__summary">本课信息<small>句子 · 重点词 · 难度</small></summary>
           <section class="card">
             <span class="card__title">句子</span>
             <div class="list">
@@ -867,7 +877,7 @@ onBeforeUnmount(() => {
             </div>
             <p v-else class="meta">没有待补的高频词。</p>
           </section>
-        </div>
+        </details>
 
         <aside class="col-b--detail" aria-label="查词">
           <ReadingWordCard

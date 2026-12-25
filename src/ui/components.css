@@ -1374,6 +1374,11 @@ button.chip:disabled {
   gap: 10px;
 }
 
+/* D-281：真题答题（.qcard 场景）选项按参考图单列舒展（竖屏/横屏一致）；识别关（.card--stem）仍 2×2。 */
+.learn-col:has(> .qcard) > .opts {
+  grid-template-columns: 1fr;
+}
+
 .opt {
   display: flex;
   align-items: center;
@@ -5809,7 +5814,7 @@ button.slot {
 
 .qcard__text {
   margin: 0;
-  font-size: var(--fs-body);
+  font-size: var(--fs-h2);
   line-height: var(--lh-reading);
 }
 
@@ -6074,9 +6079,44 @@ button.slot {
   color: var(--color-text-subtle);
 }
 
+/* A 方案（D-281）：读课文「本课信息」折叠栏——句子/重点词/难度。
+   竖屏隐藏 summary、内容常显（两栏阅读体验可接受）；横屏显示 summary、默认收起、正文优先。 */
+.reader-aside {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.reader-aside__summary {
+  display: none;
+  align-items: baseline;
+  gap: var(--space-2);
+  cursor: pointer;
+  list-style: none;
+  padding: var(--space-2) var(--space-1);
+  font-size: var(--fs-body);
+  font-weight: var(--fw-bold);
+  color: var(--color-primary-deep);
+}
+
+.reader-aside__summary::-webkit-details-marker {
+  display: none;
+}
+
+.reader-aside__summary small {
+  font-size: var(--fs-meta);
+  color: var(--color-text-subtle);
+}
+
+@container app (min-width: 1024px) and (orientation: landscape) {
+  .reader-aside__summary {
+    display: flex;
+  }
+}
+
 .passage__para {
   margin: 0;
-  font-size: var(--fs-body);
+  font-size: var(--fs-h2);
   line-height: var(--lh-prose);
 }
 
@@ -6264,6 +6304,14 @@ button.slot {
   object-fit: cover;
   border-radius: var(--radius-row);
   background: var(--color-accent-mint-container);
+}
+
+/* 场景说明页主操作「开始对话」吸底常驻：长内容时不被底部 tabbar 遮住（用户反馈） */
+.scene-cta {
+  position: sticky;
+  bottom: var(--space-1);
+  z-index: var(--z-content);
+  box-shadow: var(--shadow-float);
 }
 
 /* ============================================================

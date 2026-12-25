@@ -181,15 +181,17 @@ watch([packId, sceneId], () => {
                 <span class="grow"><span class="meta">{{ turn.prompt }}</span></span>
               </div>
             </div>
-            <button
-              class="btn btn--primary btn--block"
-              type="button"
-              :disabled="starting"
-              @click="start"
-            >
-              {{ startLabel }}
-            </button>
           </section>
+
+          <!-- 主操作吸底常驻：长内容时不被底部 tabbar 遮住（用户反馈） -->
+          <button
+            class="btn btn--primary btn--block scene-cta"
+            type="button"
+            :disabled="starting"
+            @click="start"
+          >
+            {{ startLabel }}
+          </button>
         </div>
 
         <div class="col-b">

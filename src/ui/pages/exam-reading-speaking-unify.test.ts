@@ -25,7 +25,7 @@ describe('exam / reading / speaking task pages unify (D-256)', () => {
     expect(exam).toContain('aria-label="答题卡"')
     expect(exam).toContain('<SheetShell v-model:open="sheetOpen" title="答题卡">')
     // 横屏主卡横向化：题干卡 + 选项/解析两栏，替代常驻答题卡侧栏
-    expect(patterns).toMatch(/\.learn-col:has\(> \.qcard\) \{[\s\S]{0,160}grid-template-columns: minmax\(0, 1\.05fr\) minmax\(0, 0\.95fr\)/)
+    expect(patterns).toMatch(/\.learn-col:has\(> \.qcard\) \{[\s\S]{0,160}grid-template-columns: minmax\(0, 0\.96fr\) minmax\(0, 1\.04fr\)/)
   })
 
   it('auto-advances in practice mode only after a correct answer (about 0.8s)', () => {
@@ -41,8 +41,12 @@ describe('exam / reading / speaking task pages unify (D-256)', () => {
     expect(patterns).toMatch(/\.learn-main > \.learn-wrap:has\(> \.col-b--detail\) \{[\s\S]{0,80}grid-template-columns: minmax\(0, 1fr\) minmax\(200px, 240px\)/)
   })
 
-  it('makes the reading passage the main column on tablet landscape', () => {
+  it('makes the reading passage the main column on tablet landscape (D-281 A 方案)', () => {
     expect(reader).toContain('content--reader')
-    expect(patterns).toMatch(/\.content--reader \{[\s\S]{0,120}minmax\(0, 1\.7fr\) minmax\(0, 0\.8fr\) minmax\(200px, 240px\)/)
+    // 横屏正文优先：单栏 flex、正文限宽居中（不再是三栏 grid）
+    expect(patterns).toMatch(/\.content--reader \{[\s\S]{0,160}display: flex/)
+    // 常驻查词栏横屏隐藏、句子/重点词/难度收进「本课信息」折叠栏
+    expect(patterns).toMatch(/\.content--reader > \.col-b--detail \{[\s\S]{0,40}display: none/)
+    expect(reader).toContain('reader-aside')
   })
 })

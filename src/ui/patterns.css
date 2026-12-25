@@ -1201,10 +1201,23 @@
     align-items: start;
   }
 
-  /* D-256：读课文阅读器——正文占主区，句子/重点词与查词窄栏收窄；
-     查词只在横屏常驻窄栏，窄屏仍走弹层。 */
+  /* D-281 A 方案：读课文阅读器横屏正文优先——单栏、正文限宽居中；
+     句子/重点词/难度收进可折叠「本课信息」（默认收起）；查词栏取消常驻，点词浮层。 */
   .content--split:not(.content--stats).content--col-b.content--detail.content--reader {
-    grid-template-columns: minmax(0, 1.7fr) minmax(0, 0.8fr) minmax(200px, 240px);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-4);
+  }
+
+  .content--reader > .col-a,
+  .content--reader > .col-b {
+    width: 100%;
+    max-width: 46rem;
+  }
+
+  .content--reader > .col-b--detail {
+    display: none;
   }
 
   /* 横屏右侧详情面板（原型 .col-b--detail）：竖屏隐藏，横屏显示 */
@@ -1254,7 +1267,7 @@
 @container app (min-width: 1024px) and (orientation: landscape) {
   .learn-col:has(> .qcard) {
     display: grid;
-    grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+    grid-template-columns: minmax(0, 0.96fr) minmax(0, 1.04fr);
     align-items: start;
     gap: var(--space-4);
   }
