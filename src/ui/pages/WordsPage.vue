@@ -48,7 +48,8 @@ function startImageQuiz(): void {
   void router.push({
     name: 'quiz',
     params: { packId: current.value.packId },
-    query: { kind: 'drill', variant: 'imageChoice', ...skipQuery() },
+    // 专项只做识别关（听音选图），不跑词卡/朗读/拼写
+    query: { kind: 'drill', variant: 'imageChoice', skip: 'card,reading,spelling' },
   })
 }
 /** V2 showLibPanel 迁移：背单词页直接弹窗选已装词库，不必先去商店 */

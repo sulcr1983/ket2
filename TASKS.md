@@ -2,7 +2,7 @@
 
 > **地位**：MVP-1 的唯一执行任务板；不是产品/契约真源。任务范围、验收以 BLUEPRINT、PRODUCT、DECISIONS、docs/spec 为准。已完成任务（T-001～T-181）与证据原文按 `docs/spec/00` §4（D-225）归档在 `docs/archive/TASKS-已完成-2026-12-17.md`。
 >
-> **当前**：2026-12-25；**0.1.68 已部署生产**（deployment `8d3431ab`，入口 `assets/index-DI9J9sNo.js` / 样式 `assets/index-C3sW-zJz.css`，precache 17 项 2136.58 KiB，`npm run check` **141 文件 / 833 项全过**、`npm run check:release` 通过、`npm run check:prod` **14/14**（版本显示 `v0.1.68`、更新记录 69 条）；生产冒烟 **28/28**（0 console error）；快照 `tests/results/prod-smoke/smoke-1798172467863.json`；回滚目标上一生产 deployment `43e7b5b7`（0.1.67）；无 `DOING`/`TODO`，阻塞 2 项（见 §2）。**本行是发布状态唯一真源**（D-225），其他文档只引用不抄写。
+> **当前**：2026-12-25；**0.1.69 已部署生产**（deployment `92808480`，入口 `assets/index-en7_Eklo.js` / 样式 `assets/index-C3sW-zJz.css`，precache 17 项 2136.82 KiB，`npm run check` **141 文件 / 833 项全过**、`npm run check:release` 通过、`npm run check:prod` **14/14**（版本显示 `v0.1.69`、更新记录 70 条）；生产冒烟 **28/28**（0 console error，重跑；首跑 1 次偶发 net::ERR_FAILED）；快照 `tests/results/prod-smoke/smoke-1798183814618.json`；回滚目标上一生产 deployment `8d3431ab`（0.1.68）；无 `DOING`/`TODO`，阻塞 2 项（见 §2）。**本行是发布状态唯一真源**（D-225），其他文档只引用不抄写。
 
 ---
 
@@ -58,10 +58,10 @@
   - 交付物：
     - [x] 文档与规格：D-278、D-282、`spec/01` §3.2/§3.6、`PRODUCT` §3.9
     - [x] 纯函数：`core/image-choice.ts`（选项去重/稳定取样/答案插入）、`applyImageFallback`、`systemRecognitionVariant` 永不返回 imageChoice
-    - [x] UI：`QuizPage.vue` imageChoice 图片选项（对象化选项、异步取干扰图、无图/无音回退与占位）；`WordsPage.vue` 首页「听音辨图」入口（drill 零评分，`?variant=imageChoice` 自动筛有图有音词）
+    - [x] UI：`QuizPage.vue` imageChoice 图片选项（对象化选项、异步取干扰图、无图/无音回退与占位）；`WordsPage.vue` 首页「听音辨图」入口（drill 零评分、仅识别关 `skip=card,reading,spelling`，`?variant=imageChoice` 自动筛有图有音词）
     - [x] 测试：`core/image-choice.test.ts`（7 项）+ `recognition-variant-wiring` 断言更新
   - 验收：专项入口 drill 零 FSRS；手动切换随识别关首答评分；无图无音不分配；不自动混入 new/review。
-  - 证据：`npm run check` 全绿（141 文件 / 833 项，2026-12-25）。
+  - 证据：`npm run check` 全绿（141 文件 / 833 项，2026-12-25）；生产 0.1.69 实测：听音辨图专项 = 20 题、答对后进入第 2/20 词（识别关）不入词卡；图片全部 200 image/webp、无 console error；盲听/难句在阅读器可用。
 
 - [x] **T-221 听力训练子模式：精听/盲听/断点续学/难句（D-279）** — DONE 2026-12-25（MVP）
   - 依据：D-279；`docs/spec/04` §13。
