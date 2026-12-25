@@ -2,7 +2,7 @@
 
 > **地位**：MVP-1 的唯一执行任务板；不是产品/契约真源。任务范围、验收以 BLUEPRINT、PRODUCT、DECISIONS、docs/spec 为准。已完成任务（T-001～T-181）与证据原文按 `docs/spec/00` §4（D-225）归档在 `docs/archive/TASKS-已完成-2026-12-17.md`。
 >
-> **当前**：2026-12-25；**0.1.75 已部署生产**（deployment `31e5f50c`，入口 `assets/index-DMcDr5v3.js` / 样式 `assets/index-C19W7Sra.css`，precache 17 项 2140.48 KiB，`npm run check` **142 文件 / 837 项全过**、`npm run check:release` 通过、`npm run check:prod` **14/14**（版本显示 `v0.1.75`、更新记录 76 条）；回滚目标上一生产 deployment `3d0f6859`（0.1.74）；无 `DOING`/`TODO`，阻塞 2 项（见 §2）。**本行是发布状态唯一真源**（D-225），其他文档只引用不抄写。
+> **当前**：2026-12-25；**0.1.76 已部署生产**（deployment `c56f7dfe`，入口 `assets/index-Rm5k4VQM.js` / 样式 `assets/index-C19W7Sra.css`，precache 17 项 2141.18 KiB，`npm run check` **142 文件 / 837 项全过**、`npm run check:release` 通过、`npm run check:prod` **14/14**（版本显示 `v0.1.76`、更新记录 77 条）；真题题目音频改同源 blob 播放（修复 iOS 浏览器阻止）；回滚目标上一生产 deployment `31e5f50c`（0.1.75）；无 `DOING`/`TODO`，阻塞 2 项（见 §2）。**本行是发布状态唯一真源**（D-225），其他文档只引用不抄写。
 
 ---
 
@@ -32,7 +32,7 @@
 
 **时间盒**：D-064 目标 2026-12-20 全量 MVP-1（目标非承诺；未达只调日期不砍功能，改期需用户确认）。
 
-**状态口径**（D-092）：完成数与测试数以实测为准；`npm run check` 当前 **142 文件 / 837 项全过**（7 步：`check:static` + `typecheck` + `test` 三路并行；2026-12-24 实测，含 T-207/T-208/T-209）。
+**状态口径**（D-092）：完成数与测试数以实测为准；`npm run check` 当前 **142 文件 / 837 项全过**（7 步：`check:static` + `typecheck` + `test` 三路并行；2026-12-25 实测，含 T-207/T-208/T-209）。
 
 ---
 
