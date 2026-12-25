@@ -1639,6 +1639,14 @@
 - **不改**：列表虚拟滚动、筛选逻辑、点词跳详情。
 - **关联**：D-285、D-287；`TASKS.md` T-224。
 
+#### D-289　修复真题题目音频在 iOS/浏览器被拦截（2026-12-25，用户反馈）
+
+- **状态**：已实施（2026-12-25，0.1.76）。
+- **背景**：用户反馈真题「听题目」显示“浏览器阻止了”，而背单词发音正常。根因：真题直接用跨域 R2 URL `new Audio(url).play()`，iOS/Safari 判定为未解锁音频而拒绝；背单词走的是 `fetch → blob → URL.createObjectURL → Audio`（同源 blob）所以正常。
+- **决策**：`ExamSessionPage.playQuestionAudio` 改为**先 fetch 音频为 blob、用同源 objectURL 播放**；自动读题被策略拦截时用 `whenAudioUnlocked` 等下次手势补播；错误区分「被拦截」与「加载失败」；停止时 `revokeObjectURL` 释放。
+- **不改**：音频文件/R2 路径、题库数据、自动读题设置。
+- **关联**：D-275、D-139；`TASKS.md` T-225。
+
 ## 3. 变更协议
 
 1. 新需求/修正先追加一条 D-xxx，注明“取代/补充 D-xxx”；不改写旧条目。

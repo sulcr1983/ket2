@@ -79,6 +79,10 @@
   - 交付：词汇概览移入左栏、删第三列、宽屏两栏 `280–340 + 1fr`、max-width 1360 居中；例句提示居中半透明渐变胶囊。
   - 验收：平板截图无大片留白、概览在左；`npm run check` 全绿。
 
+- [x] **T-225 修复真题音频被浏览器拦截（D-289）** — DONE 2026-12-25（0.1.76）
+  - 交付：`ExamSessionPage` 音频改 `fetch → blob → objectURL → Audio`；自动读题被拦用 `whenAudioUnlocked` 补播；错误区分拦截/加载失败；`revokeObjectURL` 释放。
+  - 验收：`npm run check` 全绿；生产点击「听题目」无“浏览器阻止”。
+
 - [x] **T-221 听力训练子模式：精听/盲听/断点续学/难句（D-279）** — DONE 2026-12-25（MVP）
   - 依据：D-279；`docs/spec/04` §13。
   - 交付物：

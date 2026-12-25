@@ -13,6 +13,12 @@ export interface ChangelogEntry {
  */
 export const APP_CHANGELOG: ChangelogEntry[] = [
   {
+    version: '0.1.76',
+    date: '2026-12-25',
+    title: '修复真题题目音频在 iOS/浏览器被拦截',
+    items: ['真题「听题目/自动读题」改为同源 blob 播放，修复“浏览器阻止/没声音”；被拦截时下次手势自动补播'],
+  },
+  {
     version: '0.1.75',
     date: '2026-12-25',
     title: '词汇表两栏布局修正',

@@ -12,6 +12,7 @@
  * - 判分与计时口径都在 `core/quiz.ts`，本页不自己算。
  */
 import { computed, nextTick, onMounted, onUnmounted, ref, watch } from 'vue'
+import { whenAudioUnlocked } from '@/ui/composables/useAudioUnlock'
 import { useRoute, useRouter } from 'vue-router'
 import SheetShell from '@/ui/components/SheetShell.vue'
 import { useApp } from '@/ui/composables/useApp'
@@ -72,6 +73,7 @@ const gapIndex = ref(0)
 const audioPlaying = ref(false)
 const audioHint = ref('')
 let questionAudio: HTMLAudioElement | null = null
+let questionObjectUrl = ''
 /** D-274：自动读题开关（进题目自动播报；设置持久化 quizAutoRead，默认开）。 */
 const autoRead = ref(true)
 
@@ -81,6 +83,10 @@ function stopQuestionAudio(): void {
     questionAudio.onerror = null
     questionAudio.pause()
     questionAudio = null
+  }
+  if (questionObjectUrl) {
+    URL.revokeObjectURL(questionObjectUrl)
+    questionObjectUrl = ''
   }
   audioPlaying.value = false
 }
@@ -105,25 +111,49 @@ async function playQuestionAudio(auto = false): Promise<void> {
   stopQuestionAudio()
   audioHint.value = ''
   audioPlaying.value = true
+  const itemId = String(current.value?.id ?? '')
   try {
-    questionAudio = new Audio(`${AUDIO_BASE}/${path}`)
-    const el = questionAudio
+    // 同背单词：先 fetch 成 blob，用同源 objectURL 播放，避免 iOS 对跨域 <audio> 的拦截
+    const res = await fetch(`${AUDIO_BASE}/${path}`)
+    if (!res.ok) throw new Error(`HTTP ${res.status}`)
+    const blob = await res.blob()
+    questionObjectUrl = URL.createObjectURL(blob)
+    const el = new Audio(questionObjectUrl)
+    questionAudio = el
     el.onended = () => {
-      if (questionAudio !== el) return
-      audioPlaying.value = false
-      questionAudio = null
+      if (questionAudio === el) {
+        questionAudio = null
+        audioPlaying.value = false
+      }
     }
     el.onerror = () => {
       if (questionAudio !== el) return
+      questionAudio = null
       audioPlaying.value = false
       audioHint.value = auto ? '' : '题目音频放不出来，直接读题作答即可。'
-      questionAudio = null
     }
     await el.play()
     audioHint.value = auto ? '' : '正在播放题目…'
-  } catch {
+  } catch (error) {
+    const name = (error as { name?: string } | null)?.name
+    const blocked =
+      name === 'NotAllowedError' ||
+      name === 'SecurityError' ||
+      /autoplay|user.{0,20}interact|play\(\) failed/i.test(String((error as Error)?.message ?? ''))
+    if (auto && blocked) {
+      // D-139 同理：自动读题被策略拦截 → 等下一次用户手势补播
+      whenAudioUnlocked(`exam-audio:${itemId}`, () => {
+        void playQuestionAudio(false)
+      })
+      audioPlaying.value = false
+      return
+    }
     audioPlaying.value = false
-    audioHint.value = auto ? '' : '浏览器阻止了播放，点一下再试。'
+    audioHint.value = auto
+      ? ''
+      : blocked
+        ? '浏览器拦截了播放，点一下「听题目」再试。'
+        : '题目音频加载失败，直接读题作答即可。'
   }
 }
 
