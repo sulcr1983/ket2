@@ -1194,7 +1194,7 @@
   }
 
   /* D-288：词汇表改两栏（左：搜索+筛选+概览；右：词表），不再硬挤第三列留白 */
-  .content--split.content--vocab.content--col-b.content--detail {
+  .content--split.content--vocab.content--vocab.content--col-b.content--detail {
     grid-template-columns: minmax(280px, 340px) minmax(0, 1fr);
     max-width: 1360px;
     margin-inline: auto;

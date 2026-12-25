@@ -2,7 +2,7 @@
 
 > **地位**：MVP-1 的唯一执行任务板；不是产品/契约真源。任务范围、验收以 BLUEPRINT、PRODUCT、DECISIONS、docs/spec 为准。已完成任务（T-001～T-181）与证据原文按 `docs/spec/00` §4（D-225）归档在 `docs/archive/TASKS-已完成-2026-12-17.md`。
 >
-> **当前**：2026-12-25；**0.1.73 已部署生产**（deployment `95f5e1a3`，入口 `assets/index-Bbd3PKiV.js` / 样式 `assets/index-DHmrn-s8.css`，precache 17 项 2139.25 KiB，`npm run check` **142 文件 / 837 项全过**、`npm run check:release` 通过、`npm run check:prod` **14/14**（版本显示 `v0.1.73`、更新记录 74 条）；回滚目标上一生产 deployment `400b44f9`（0.1.72）；无 `DOING`/`TODO`，阻塞 2 项（见 §2）。**本行是发布状态唯一真源**（D-225），其他文档只引用不抄写。
+> **当前**：2026-12-25；**0.1.75 已部署生产**（deployment `31e5f50c`，入口 `assets/index-DMcDr5v3.js` / 样式 `assets/index-C19W7Sra.css`，precache 17 项 2140.48 KiB，`npm run check` **142 文件 / 837 项全过**、`npm run check:release` 通过、`npm run check:prod` **14/14**（版本显示 `v0.1.75`、更新记录 76 条）；回滚目标上一生产 deployment `3d0f6859`（0.1.74）；无 `DOING`/`TODO`，阻塞 2 项（见 §2）。**本行是发布状态唯一真源**（D-225），其他文档只引用不抄写。
 
 ---
 

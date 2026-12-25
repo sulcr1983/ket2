@@ -13,6 +13,12 @@ export interface ChangelogEntry {
  */
 export const APP_CHANGELOG: ChangelogEntry[] = [
   {
+    version: '0.1.75',
+    date: '2026-12-25',
+    title: '词汇表两栏布局修正',
+    items: ['修正词汇表两栏网格优先级：概览在左、右侧词表铺满，不再残留第三列'],
+  },
+  {
     version: '0.1.74',
     date: '2026-12-25',
     title: '词汇表改两栏更紧凑；例句提示居中渐变',
