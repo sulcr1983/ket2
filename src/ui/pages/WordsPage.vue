@@ -39,19 +39,6 @@ const resume = ref<ResumeEvaluation>()
 /** 复习到期数：没有专门接口时留空（原型文案为「还有 N 个到期」） */
 const reviewDue = ref<number | null>(null)
 
-/** D-282：进入听音辨图专项（drill 纯练习，不评 FSRS、不改记忆曲线）。 */
-function startImageQuiz(): void {
-  if (!current.value) {
-    void router.push({ name: 'packs' })
-    return
-  }
-  void router.push({
-    name: 'quiz',
-    params: { packId: current.value.packId },
-    // 专项只做识别关（听音/看图选词），不跑词卡/朗读/拼写
-    query: { kind: 'drill', variant: 'wordPractice', skip: 'card,reading,spelling' },
-  })
-}
 /** V2 showLibPanel 迁移：背单词页直接弹窗选已装词库，不必先去商店 */
 const libOpen = ref(false)
 const libs = ref<AvailablePack[]>([])
@@ -497,11 +484,6 @@ onMounted(load)
             <img class="ill" src="/assets/generated/wrongbook@2x.webp" alt="" loading="lazy" decoding="async" />
             <span class="entry__name">错题本</span>
             <span class="entry__sub">把错的捡回来</span>
-          </button>
-          <button class="card card--tile card--amber" type="button" @click="startImageQuiz">
-            <img class="ill" src="/assets/generated/vocab@2x.webp" alt="" loading="lazy" decoding="async" />
-            <span class="entry__name">听音选词</span>
-            <span class="entry__sub">听音/看图选词</span>
           </button>
         </div>
 

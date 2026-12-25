@@ -2245,17 +2245,17 @@
     gap: var(--space-4);
   }
 
-  /* 平板档放大玻璃浮片与内图，避免沿用手机档 104/80 后在宽屏显小 */
+  /* D-287：平板档再放大词图（手机基档 176/148，平板 240/200） */
   .card--word .wordcard__figure {
-    width: 160px;
-    height: 160px;
+    width: 240px;
+    height: 240px;
     border-radius: var(--radius-card);
   }
 
   .card--word .scene,
   .card--word .scene--empty {
-    width: 136px;
-    height: 136px;
+    width: 200px;
+    height: 200px;
   }
 }
 

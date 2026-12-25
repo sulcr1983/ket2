@@ -27,8 +27,8 @@ describe('word card / reading follow-up (T-187)', () => {
 
   it('uses compact mobile card density and expands on tablet (D-252)', () => {
     const comp = read('src/ui/components.css')
-    expect(comp).toContain('width: 104px;\n  height: 104px;')
-    expect(comp).toContain('width: 80px;\n  height: 80px;')
+    expect(comp).toContain('width: 176px;\n  height: 176px;')
+    expect(comp).toContain('width: 148px;\n  height: 148px;')
 
     const css = read('src/ui/patterns.css')
     expect(css).toContain('@container app (max-width: 639px)')
@@ -37,8 +37,8 @@ describe('word card / reading follow-up (T-187)', () => {
     const phone = css.slice(phoneAt, css.indexOf('\n}\n', phoneAt))
     expect(phone).toContain('.wordcard__sense--extra')
     expect(phone).toContain('display: none;')
-    const tablet = css.slice(css.indexOf('.card--word .wordcard__figure {\n    width: 160px;'))
-    expect(tablet.slice(0, 200)).toContain('width: 160px;')
+    const tablet = css.slice(css.indexOf('.card--word .wordcard__figure {\n    width: 240px;'))
+    expect(tablet.slice(0, 200)).toContain('width: 240px;')
     expect(css).toContain('@container app (min-width: 768px) {\n  .wordcard__more--count')
   })
 

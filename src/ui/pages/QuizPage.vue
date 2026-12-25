@@ -35,7 +35,6 @@ import { buildClozePrompt } from '@/core/cloze'
 import { buildImageChoiceOptions, type ImageChoiceCandidate } from '@/core/image-choice'
 import type { ImageChoiceWord } from '@/core/image-choice-words'
 import { loadImageChoiceWords } from '@/services/content/image-choice-words'
-import { buildWordChoiceOptions, type WordChoiceCandidate } from '@/core/word-choice'
 import { getEntry, getInstalledPack } from '@/services/content/read'
 import { getWordMedia, type WordMedia } from '@/services/content/media'
 import type { PoolEntry } from '@/core/pack'
@@ -89,8 +88,6 @@ const degraded = ref(false)
 const degradedReason = ref<'' | 'audio' | 'image'>('')
 /** D-282：听音辨图专项经路由强制 imageChoice（手动切换优先） */
 const forcedVariant = ref<RecognitionVariant | null>(null)
-/** D-284：word-atlas 式「听音选词 / 看图选词」专项 */
-const forcedWordMode = ref(false)
 /** D-283：听音辨图可用词（高具体性 + 有图有音 + 单词 + 名词/动词） */
 const imageWords = ref<ImageChoiceWord[]>([])
 const imageById = computed(() => {
@@ -105,8 +102,7 @@ const VARIANT_LABEL: Record<RecognitionVariant, string> = {
   listening: '听音选义',
   cloze: '例句选词',
   imageChoice: '听音选图',
-  audio2word: '听音选词',
-  picture2word: '看图选词',
+  picture2zh: '看图选义',
 }
 
 const item = computed(() => session.current.value)
@@ -134,13 +130,8 @@ const variant = computed<RecognitionVariant>(() => {
     // D-275：有含目标词的例句才让语境选词参与分配（避免选中后静默回退）。
     clozeAvailable: Boolean(clozePrompt.value),
   })
-  // D-282/284：专项入口经路由强制；手动切换优先于强制。
-  const forced = forcedWordMode.value
-    ? imageAvailable.value
-      ? 'picture2word'
-      : 'audio2word'
-    : forcedVariant.value
-  const chosen = overrides.value[it.key] ?? forced ?? sys
+  // D-282/285：专项入口经路由强制；手动切换优先于强制。
+  const chosen = overrides.value[it.key] ?? forcedVariant.value ?? sys
   const listening = applyListeningFallback(chosen, audioAvailable.value)
   const clozeFallback = applyClozeFallback(listening.variant, Boolean(clozePrompt.value))
   const imageFallback = applyImageFallback(clozeFallback.variant, imageAvailable.value)
@@ -175,7 +166,7 @@ interface QuizOption {
 const answerText = computed(() => {
   const e = entry.value
   if (!e) return ''
-  const useWord = variant.value === 'zh2en' || variant.value === 'cloze' || variant.value === 'audio2word' || variant.value === 'picture2word'
+  const useWord = variant.value === 'zh2en' || variant.value === 'cloze'
   return String((useWord ? e.w : e.zh) ?? '')
 })
 
@@ -190,14 +181,6 @@ const answerValue = computed(() => {
 const options = computed<QuizOption[]>(() => {
   const e = entry.value
   if (!e) return []
-  if (variant.value === 'audio2word' || variant.value === 'picture2word') {
-    const answer: WordChoiceCandidate = { eid: e.eid, w: String(e.w ?? ''), zh: String(e.zh ?? '') }
-    const others: WordChoiceCandidate[] = pool.value
-      .filter((p) => p.eid !== e.eid)
-      .map((p) => ({ eid: p.eid, w: String(p.w ?? ''), zh: String(p.zh ?? '') }))
-    const seed = e.eid.split('').reduce((a, c) => a + c.charCodeAt(0), 0) + session.index.value
-    return buildWordChoiceOptions(answer, others, variant.value === 'audio2word' ? 'audio' : 'picture', seed)
-  }
   if (variant.value === 'imageChoice') {
     const cur = imageById.value.get(e.eid)
     const answerImg = cur?.image ?? ''
@@ -264,19 +247,6 @@ async function collectImageQuizEids(db: IDBDatabase, pack: string): Promise<stri
   return list.slice(0, 20).map((w) => w.eid)
 }
 
-/** D-284：word-atlas 式「听音选词/看图选词」专项队列——取当前包任意有音词（听音选词全词可用），最多 20。 */
-async function collectWordQuizEids(db: IDBDatabase, pack: string): Promise<string[]> {
-  const installed = await getInstalledPack(db, pack)
-  if (!installed) return []
-  const list = [...(installed.words ?? [])]
-  list.sort((a, b) => {
-    const ha = [...a.eid].reduce((s, c) => s + c.charCodeAt(0), 0) % 997
-    const hb = [...b.eid].reduce((s, c) => s + c.charCodeAt(0), 0) % 997
-    return ha - hb
-  })
-  return list.slice(0, 20).map((w) => w.eid)
-}
-
 async function load() {
   await app.boot()
   const db = app.db.value
@@ -287,13 +257,10 @@ async function load() {
   const kind = (route.query.kind as 'new' | 'review' | 'drill') || 'new'
   // D-282：听音辨图专项经路由强制 imageChoice
   forcedVariant.value = route.query.variant === 'imageChoice' ? 'imageChoice' : null
-  forcedWordMode.value = route.query.variant === 'wordPractice'
   // drill 可带指定词表（结果页「重新练习本次全部单词」「专项复习薄弱词」）
   let eids = kind === 'drill' ? eidsFromQuery(route.query.eids) : undefined
   // D-282：听音辨图专项入口不带 eids，进入时按当前包筛「有图有音」词生成队列。
-  if (kind === 'drill' && forcedWordMode.value && (!eids || eids.length === 0)) {
-    eids = await collectWordQuizEids(db, packId.value)
-  } else if (kind === 'drill' && forcedVariant.value === 'imageChoice' && (!eids || eids.length === 0)) {
+  if (kind === 'drill' && forcedVariant.value === 'imageChoice' && (!eids || eids.length === 0)) {
     eids = await collectImageQuizEids(db, packId.value)
   }
   const resume = route.query.resume === '1' || route.query.resume === 'true'
@@ -575,29 +542,22 @@ onMounted(load)
           <p class="stem__ph">听发音，选出正确的意思</p>
         </div>
 
-        <div v-else-if="variant === 'audio2word'" class="stack stack--sm center">
-          <button class="audio audio--lg" type="button" aria-label="点这里听发音" @click="playAudio({})">
-            <SpeakerGlyph />
-          </button>
-          <p class="stem__ph">听发音，选出正确的单词</p>
-        </div>
-
         <div v-else-if="variant === 'zh2en'" class="stem">
           <p class="stem__zh">{{ entry?.zh }}</p>
           <p v-if="!pickedCorrect" class="stem__ph">选出英文后再听发音</p>
         </div>
 
         <!-- D-274：语境选词（例句挖空 + 选英文词，与中文识别同级） -->
-        <div v-else-if="variant === 'cloze'" class="stem stack stack--sm">
+        <div v-else-if="variant === 'cloze'" class="stem cloze-stem stack stack--sm">
           <p class="ex__en">{{ clozePrompt?.sentence }}</p>
           <p v-if="clozePrompt?.zh" class="muted">{{ clozePrompt.zh }}</p>
           <p class="stem__ph">选一个合适的词填进句子</p>
         </div>
 
         <!-- D-282：听音选图（只播发音、展示图片选项） -->
-        <div v-else-if="variant === 'picture2word'" class="stem stack stack--sm">
+        <div v-else-if="variant === 'picture2zh'" class="stem stack stack--sm">
           <img class="opt__img" :src="imageById.get(entry?.eid ?? '')?.image ?? media?.image ?? ''" :alt="entry?.w ?? ''" loading="lazy" decoding="async" />
-          <p class="stem__ph">看图，选出正确的单词</p>
+          <p class="stem__ph">看图，选出正确的意思</p>
         </div>
 
         <div v-else-if="variant === 'imageChoice'" class="stack stack--sm center">
