@@ -1,0 +1,507 @@
+{
+  "generatedAt": "2026-12-25T03:26:05.120Z",
+  "decision": "D-280 word-atlas 优先覆盖（有则替换、无则保留、无图则补）",
+  "license": "CC BY 4.0 — Word Atlas contributors",
+  "poolPath": "D:\\test\\ket2\\content\\pool\\2026.12.22.6.json",
+  "poolVer": "2026.12.22.6",
+  "poolCount": 24079,
+  "atlasPath": "C:/Users/ADMINI~1/AppData/Local/Temp/reasonix-session-tmp-1399085867/word-atlas.json",
+  "atlasAvailable": true,
+  "sourceEntries": 7298,
+  "matchedWords": 7298,
+  "stats": {
+    "replace": 2391,
+    "fill": 4661,
+    "keep": 820,
+    "none": 16207,
+    "matchedNoImage": 0
+  },
+  "samples": {
+    "replace": [
+      {
+        "slug": "a_m",
+        "eid": "e_r7eidx6o",
+        "w": "a.m.",
+        "waId": "a-m",
+        "hasImage": true,
+        "action": "replace"
+      },
+      {
+        "slug": "about",
+        "eid": "e_yfamlifp",
+        "w": "about",
+        "waId": "about",
+        "hasImage": true,
+        "action": "replace"
+      },
+      {
+        "slug": "above",
+        "eid": "e_duvf4wpa",
+        "w": "above",
+        "waId": "above",
+        "hasImage": true,
+        "action": "replace"
+      },
+      {
+        "slug": "absent",
+        "eid": "e_azi64nsz",
+        "w": "absent",
+        "waId": "absent",
+        "hasImage": true,
+        "action": "replace"
+      },
+      {
+        "slug": "accept",
+        "eid": "e_vo2m4yih",
+        "w": "accept",
+        "waId": "accept",
+        "hasImage": true,
+        "action": "replace"
+      },
+      {
+        "slug": "access",
+        "eid": "e_jn43xp76",
+        "w": "access",
+        "waId": "access",
+        "hasImage": true,
+        "action": "replace"
+      },
+      {
+        "slug": "accident",
+        "eid": "e_s5wxw7gt",
+        "w": "accident",
+        "waId": "accident",
+        "hasImage": true,
+        "action": "replace"
+      },
+      {
+        "slug": "accompany",
+        "eid": "e_odwkaywd",
+        "w": "accompany",
+        "waId": "accompany",
+        "hasImage": true,
+        "action": "replace"
+      },
+      {
+        "slug": "account",
+        "eid": "e_fb2yrjee",
+        "w": "account",
+        "waId": "account",
+        "hasImage": true,
+        "action": "replace"
+      },
+      {
+        "slug": "ache",
+        "eid": "e_tjp6icwj",
+        "w": "ache",
+        "waId": "ache",
+        "hasImage": true,
+        "action": "replace"
+      },
+      {
+        "slug": "across",
+        "eid": "e_gdyn5mol",
+        "w": "across",
+        "waId": "across",
+        "hasImage": true,
+        "action": "replace"
+      },
+      {
+        "slug": "act",
+        "eid": "e_cnxqkxdt",
+        "w": "act",
+        "waId": "act",
+        "hasImage": true,
+        "action": "replace"
+      },
+      {
+        "slug": "action",
+        "eid": "e_hhvijlk5",
+        "w": "action",
+        "waId": "action",
+        "hasImage": true,
+        "action": "replace"
+      },
+      {
+        "slug": "activity",
+        "eid": "e_smzmwtfu",
+        "w": "activity",
+        "waId": "activity",
+        "hasImage": true,
+        "action": "replace"
+      },
+      {
+        "slug": "actor",
+        "eid": "e_33xjsqq7",
+        "w": "actor",
+        "waId": "actor",
+        "hasImage": true,
+        "action": "replace"
+      },
+      {
+        "slug": "actress",
+        "eid": "e_yny7szjr",
+        "w": "actress",
+        "waId": "actress",
+        "hasImage": true,
+        "action": "replace"
+      },
+      {
+        "slug": "actual",
+        "eid": "e_dtmpa2sj",
+        "w": "actual",
+        "waId": "actual",
+        "hasImage": true,
+        "action": "replace"
+      },
+      {
+        "slug": "add",
+        "eid": "e_3har5w72",
+        "w": "add",
+        "waId": "add",
+        "hasImage": true,
+        "action": "replace"
+      },
+      {
+        "slug": "addition",
+        "eid": "e_c2ivmdmz",
+        "w": "addition",
+        "waId": "addition",
+        "hasImage": true,
+        "action": "replace"
+      },
+      {
+        "slug": "address",
+        "eid": "e_c7n46jgz",
+        "w": "address",
+        "waId": "address",
+        "hasImage": true,
+        "action": "replace"
+      }
+    ],
+    "fill": [
+      {
+        "slug": "abandon",
+        "eid": "e_wobgew2h",
+        "w": "abandon",
+        "waId": "abandon",
+        "hasImage": false,
+        "action": "fill"
+      },
+      {
+        "slug": "abide",
+        "eid": "e_yszijqnl",
+        "w": "abide",
+        "waId": "abide",
+        "hasImage": false,
+        "action": "fill"
+      },
+      {
+        "slug": "ability",
+        "eid": "e_7d6ongye",
+        "w": "ability",
+        "waId": "ability",
+        "hasImage": false,
+        "action": "fill"
+      },
+      {
+        "slug": "able",
+        "eid": "e_obr5s7nt",
+        "w": "able",
+        "waId": "able",
+        "hasImage": false,
+        "action": "fill"
+      },
+      {
+        "slug": "abnormal",
+        "eid": "e_xka63wbj",
+        "w": "abnormal",
+        "waId": "abnormal",
+        "hasImage": false,
+        "action": "fill"
+      },
+      {
+        "slug": "abolish",
+        "eid": "e_px2civxz",
+        "w": "abolish",
+        "waId": "abolish",
+        "hasImage": false,
+        "action": "fill"
+      },
+      {
+        "slug": "aboriginal",
+        "eid": "e_h37vjcyn",
+        "w": "aboriginal",
+        "waId": "aboriginal",
+        "hasImage": false,
+        "action": "fill"
+      },
+      {
+        "slug": "abound",
+        "eid": "e_6sm3nkm4",
+        "w": "abound",
+        "waId": "abound",
+        "hasImage": false,
+        "action": "fill"
+      },
+      {
+        "slug": "abridge",
+        "eid": "e_g7p2f5ys",
+        "w": "abridge",
+        "waId": "abridge",
+        "hasImage": false,
+        "action": "fill"
+      },
+      {
+        "slug": "abroad",
+        "eid": "e_jvwcw56k",
+        "w": "abroad",
+        "waId": "abroad",
+        "hasImage": false,
+        "action": "fill"
+      },
+      {
+        "slug": "abrogate",
+        "eid": "e_gebmjwwn",
+        "w": "abrogate",
+        "waId": "abrogate",
+        "hasImage": false,
+        "action": "fill"
+      },
+      {
+        "slug": "abrupt",
+        "eid": "e_kx63n4bp",
+        "w": "abrupt",
+        "waId": "abrupt",
+        "hasImage": false,
+        "action": "fill"
+      },
+      {
+        "slug": "absence",
+        "eid": "e_3fdcaqxz",
+        "w": "absence",
+        "waId": "absence",
+        "hasImage": false,
+        "action": "fill"
+      },
+      {
+        "slug": "absolute",
+        "eid": "e_scrquys4",
+        "w": "absolute",
+        "waId": "absolute",
+        "hasImage": false,
+        "action": "fill"
+      },
+      {
+        "slug": "absolutely",
+        "eid": "e_rxeipze5",
+        "w": "absolutely",
+        "waId": "absolutely",
+        "hasImage": false,
+        "action": "fill"
+      },
+      {
+        "slug": "abstract",
+        "eid": "e_cpprh4sb",
+        "w": "abstract",
+        "waId": "abstract",
+        "hasImage": false,
+        "action": "fill"
+      },
+      {
+        "slug": "absurd",
+        "eid": "e_6eom3yjx",
+        "w": "absurd",
+        "waId": "absurd",
+        "hasImage": false,
+        "action": "fill"
+      },
+      {
+        "slug": "absurdity",
+        "eid": "e_tkqla6gv",
+        "w": "absurdity",
+        "waId": "absurdity",
+        "hasImage": false,
+        "action": "fill"
+      },
+      {
+        "slug": "abundance",
+        "eid": "e_pxczyxq5",
+        "w": "abundance",
+        "waId": "abundance",
+        "hasImage": false,
+        "action": "fill"
+      },
+      {
+        "slug": "abundant",
+        "eid": "e_rck7emdz",
+        "w": "abundant",
+        "waId": "abundant",
+        "hasImage": false,
+        "action": "fill"
+      }
+    ],
+    "keep": [
+      {
+        "slug": "a",
+        "eid": "e_2ocryie5",
+        "w": "a",
+        "waId": null,
+        "hasImage": true,
+        "action": "keep"
+      },
+      {
+        "slug": "a_few",
+        "eid": "e_2zrxtywe",
+        "w": "a few",
+        "waId": null,
+        "hasImage": true,
+        "action": "keep"
+      },
+      {
+        "slug": "a_lot",
+        "eid": "e_rkon5hz7",
+        "w": "a lot",
+        "waId": null,
+        "hasImage": true,
+        "action": "keep"
+      },
+      {
+        "slug": "a_lot_of",
+        "eid": "e_maemzoax",
+        "w": "a lot of",
+        "waId": null,
+        "hasImage": true,
+        "action": "keep"
+      },
+      {
+        "slug": "abacus",
+        "eid": "e_svpesgv5",
+        "w": "abacus",
+        "waId": null,
+        "hasImage": true,
+        "action": "keep"
+      },
+      {
+        "slug": "accordion",
+        "eid": "e_aijhrhbd",
+        "w": "accordion",
+        "waId": null,
+        "hasImage": true,
+        "action": "keep"
+      },
+      {
+        "slug": "acne",
+        "eid": "e_ob72bmnv",
+        "w": "acne",
+        "waId": null,
+        "hasImage": true,
+        "action": "keep"
+      },
+      {
+        "slug": "acorn",
+        "eid": "e_fyd4wv3z",
+        "w": "acorn",
+        "waId": null,
+        "hasImage": true,
+        "action": "keep"
+      },
+      {
+        "slug": "aerobics",
+        "eid": "e_g7wc663z",
+        "w": "aerobics",
+        "waId": null,
+        "hasImage": true,
+        "action": "keep"
+      },
+      {
+        "slug": "alarm_clock",
+        "eid": "e_phk2h2ja",
+        "w": "alarm clock",
+        "waId": null,
+        "hasImage": true,
+        "action": "keep"
+      },
+      {
+        "slug": "algebra",
+        "eid": "e_lugjqnzr",
+        "w": "algebra",
+        "waId": null,
+        "hasImage": true,
+        "action": "keep"
+      },
+      {
+        "slug": "amulet",
+        "eid": "e_sb5bvlbh",
+        "w": "amulet",
+        "waId": null,
+        "hasImage": true,
+        "action": "keep"
+      },
+      {
+        "slug": "an",
+        "eid": "e_i7xlv3vb",
+        "w": "an",
+        "waId": null,
+        "hasImage": true,
+        "action": "keep"
+      },
+      {
+        "slug": "android",
+        "eid": "e_x5mk2wi3",
+        "w": "android",
+        "waId": null,
+        "hasImage": true,
+        "action": "keep"
+      },
+      {
+        "slug": "annoying",
+        "eid": "e_2qim2nil",
+        "w": "annoying",
+        "waId": null,
+        "hasImage": true,
+        "action": "keep"
+      },
+      {
+        "slug": "antelope",
+        "eid": "e_p6e4yeiq",
+        "w": "antelope",
+        "waId": null,
+        "hasImage": true,
+        "action": "keep"
+      },
+      {
+        "slug": "antenna",
+        "eid": "e_qtet3b2m",
+        "w": "antenna",
+        "waId": null,
+        "hasImage": true,
+        "action": "keep"
+      },
+      {
+        "slug": "apricot",
+        "eid": "e_bnmqhguq",
+        "w": "apricot",
+        "waId": null,
+        "hasImage": true,
+        "action": "keep"
+      },
+      {
+        "slug": "apron",
+        "eid": "e_64i2x2th",
+        "w": "apron",
+        "waId": null,
+        "hasImage": true,
+        "action": "keep"
+      },
+      {
+        "slug": "archive",
+        "eid": "e_nhfgqueh",
+        "w": "archive",
+        "waId": null,
+        "hasImage": true,
+        "action": "keep"
+      }
+    ]
+  }
+}

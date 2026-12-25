@@ -17,7 +17,7 @@ describe('recognition variant wiring (D-170)', () => {
   })
 
   it('disables a wrong option after the first wrong pick (spec 01 §3.2)', () => {
-    expect(quizPage).toContain(':disabled="pickedCorrect || wrongPicks.includes(opt)"')
+    expect(quizPage).toContain(':disabled="pickedCorrect || wrongPicks.includes(opt.value)"')
   })
 })
 

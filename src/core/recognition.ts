@@ -1,6 +1,6 @@
 import type { SessionKind } from './session'
 
-export const RECOGNITION_VARIANTS = ['en2zh', 'zh2en', 'listening', 'cloze'] as const
+export const RECOGNITION_VARIANTS = ['en2zh', 'zh2en', 'listening', 'cloze', 'imageChoice'] as const
 export type RecognitionVariant = (typeof RECOGNITION_VARIANTS)[number]
 
 export interface VariantInput {
@@ -107,6 +107,17 @@ export function applyClozeFallback(
 ): FallbackResult {
   if (variant === 'cloze' && !clozeAvailable) {
     return { variant: 'en2zh', degraded: false }
+  }
+  return { variant, degraded: false }
+}
+
+/** D-282：听音选图（imageChoice）当前词缺图或无音频时回退 en2zh，并提示降级。 */
+export function applyImageFallback(
+  variant: RecognitionVariant,
+  imageAvailable: boolean,
+): FallbackResult {
+  if (variant === 'imageChoice' && !imageAvailable) {
+    return { variant: 'en2zh', degraded: true }
   }
   return { variant, degraded: false }
 }

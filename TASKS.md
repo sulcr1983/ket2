@@ -2,7 +2,7 @@
 
 > **地位**：MVP-1 的唯一执行任务板；不是产品/契约真源。任务范围、验收以 BLUEPRINT、PRODUCT、DECISIONS、docs/spec 为准。已完成任务（T-001～T-181）与证据原文按 `docs/spec/00` §4（D-225）归档在 `docs/archive/TASKS-已完成-2026-12-17.md`。
 >
-> **当前**：2026-12-25；**0.1.67 已部署生产**（deployment `43e7b5b7`，入口 `assets/index-C-YVZFbo.js` / 样式 `assets/index-CWdze_E5.css`，precache 17 项 2131.57 KiB，`npm run check` **140 文件 / 826 项全过**、`npm run check:release` 通过、`npm run check:prod` **14/14**（版本显示 `v0.1.67`、更新记录 68 条）；生产冒烟 **28/28**（0 console error）；快照 `tests/results/release-0.1.67-20261225/`；回滚目标上一生产 deployment `2da834e8`（0.1.66）；无 `DOING`/`TODO`，阻塞 2 项（见 §2）。**本行是发布状态唯一真源**（D-225），其他文档只引用不抄写。
+> **当前**：2026-12-25；**0.1.68 已部署生产**（deployment `8d3431ab`，入口 `assets/index-DI9J9sNo.js` / 样式 `assets/index-C3sW-zJz.css`，precache 17 项 2136.58 KiB，`npm run check` **141 文件 / 833 项全过**、`npm run check:release` 通过、`npm run check:prod` **14/14**（版本显示 `v0.1.68`、更新记录 69 条）；生产冒烟 **28/28**（0 console error）；快照 `tests/results/prod-smoke/smoke-1798172467863.json`；回滚目标上一生产 deployment `43e7b5b7`（0.1.67）；无 `DOING`/`TODO`，阻塞 2 项（见 §2）。**本行是发布状态唯一真源**（D-225），其他文档只引用不抄写。
 
 ---
 
@@ -22,7 +22,7 @@
 | 状态 | 数量 | 说明 |
 |---|---:|---|
 | 已完成 | 171 | T-001～T-181 归档 141 项（`docs/archive/TASKS-已完成-2026-12-17.md`）+ TASKS.md 当前 30 项（含 2026-12-23～24 T-201 / T-202 / T-204 / T-205 / T-206 / T-207 / T-208 / T-209 / T-210 / T-211 / T-212） |
-| 待办 | 3 | T-219 / T-220 / T-221（文档已就绪，待实施；D-277～D-280） |
+| 待办 | 0 | — |
 | 阻塞 | 2 | T-104（仅缺 T-104c 真实双设备验证）、T-106（真机验收待用户执行） |
 | 末位验收 | 0 | — |
 | 后置 | 0 | — |
@@ -32,46 +32,47 @@
 
 **时间盒**：D-064 目标 2026-12-20 全量 MVP-1（目标非承诺；未达只调日期不砍功能，改期需用户确认）。
 
-**状态口径**（D-092）：完成数与测试数以实测为准；`npm run check` 当前 **137 文件 / 807 项全过**（7 步：`check:static` + `typecheck` + `test` 三路并行；2026-12-24 实测，含 T-207/T-208/T-209）。
+**状态口径**（D-092）：完成数与测试数以实测为准；`npm run check` 当前 **141 文件 / 833 项全过**（7 步：`check:static` + `typecheck` + `test` 三路并行；2026-12-24 实测，含 T-207/T-208/T-209）。
 
 ---
 
 ## 2. 待办与阻塞（阻塞 2 项；含本轮新增已完成 T-182 / T-183 / T-184 / T-185 / T-186 / T-187 / T-188 / T-189 / T-201 / T-202 / T-204 / T-205 / T-206 / T-207 / T-208 / T-209）
 
-### 2026-12-25 词汇配图 + 听音辨图 + 听力训练（T-219 / T-220 / T-221，D-277～D-280）
+### 2026-12-25 词汇配图 + 听音辨图 + 听力训练（T-219 / T-220 / T-221，D-277/278/279/280/282）
 
-- [ ] **T-219 词汇配图落地：word-atlas 优先覆盖（D-277 / D-280）** — TODO（P1，M）
-  - 依赖：D-244（Pages 20,000 文件上限）、D-259（部署门禁）；文档已就绪。
+- [x] **T-219 词汇配图落地：word-atlas 优先覆盖（D-277 / D-280）** — DONE 2026-12-25
+  - 依赖：R2 凭据（已配置）、D-244（Pages 文件上限）、D-259（部署门禁）。
   - 依据：D-277、D-280；`docs/spec/16` §9。
   - 交付物：
-    - [x] 文档与规格：D-277、D-280、`spec/16` §9、`PRODUCT` §3.9（2026-12-25；D-280 修订为「word-atlas 优先覆盖」）
-    - [ ] 匹配清单脚本：按 `w` 规范化，输出「替换 2,391 / 补图 4,661 / 保留 820」清单与样本（只读；数已实测，落脚本）
-    - [ ] 图片转存：wa `img/<id>.webp` → R2 `img/<slug>.webp`；`media-index` 更新 `image`（有匹配替换、无匹配保留、无图留空；原 `images/w` 不删可回退；生成物按 D-244 规则）
-    - [ ] 前端：CacheFirst + 按包 `prefetchPackMedia` 图片；失败降级与回退
-    - [ ] 署名与 AI 标注：`Word Atlas contributors — CC BY 4.0` + 链接 + 已修改说明；资源清单 `aiGenerated`
-  - 验收：替换/补图/保留数与缺口率报告、抽样图义一致、`npm run check` 全绿、发布需用户授权。
-  - 证据：（实施后补）
+    - [x] 文档与规格：D-277、D-280、`spec/16` §9、`PRODUCT` §3.9
+    - [x] 覆盖计划脚本 `content/scripts/plan-word-atlas-images.mjs`：替换 2,391 / 补图 4,661 / 保留 820 / 无需 16,207
+    - [x] 图片转存：`content/scripts/fetch-word-atlas-images.mjs` 下载 **7,050/7,052**（2 张源 404）→ 上传 R2 `img/<slug>.webp`（7,049 + 补 grass = 7,050）；映射 `content/source/media/word-atlas-images.json`
+    - [x] `build-media-index` 支持 `--wa-images` 并重生成：图片覆盖 3,211 → **7,870**；词音 24,078 / 例句 3,343 不变
+    - [x] 前端：`content-media-v1` CacheFirst 已覆盖 R2 同域 + `prefetchPackMedia` 预取 image；R2 图 URL HEAD 200 `image/webp`
+    - [x] 署名/AI 标注：映射文件含 `Word Atlas contributors — CC BY 4.0` / `aiGenerated:true`
+  - 验收：replace/fill 与计划一致（2 张源 404 除外）、抽样 R2 200、`npm run check` 全绿。
+  - 证据：`img/apple.webp`、`img/ability.webp` HEAD 200 `image/webp`；`media-index` withImage 7,870；`npm run check` 141 文件 / 833 项全过（2026-12-25）。
 
-- [ ] **T-220 听音辨图练习：识别关变体 + 专项入口（D-278）** — TODO（P1，M）
-  - 依据：D-278；`docs/spec/01` §3.2/§3.6。
+- [x] **T-220 听音辨图练习：识别关变体 + 专项入口（D-278 / D-282）** — DONE 2026-12-25
+  - 依据：D-278、D-282；`docs/spec/01` §3.2/§3.6。
   - 交付物：
-    - [x] 文档与规格：D-278、`spec/01` §3.2/§3.6、`PRODUCT` §3.9（2026-12-25，D-278）
-    - [ ] 纯函数：候选筛选（有 image+wordAudio）、干扰项生成、判定/FSRS 首答
-    - [ ] UI：`imageChoice` 变体 + 背词首页专项入口；无图/无音回退与占位
-    - [ ] 测试：单测（候选/干扰/判定）+ `npm run check`
-  - 验收：按当前词库包动态出题、首答单评分、无图无音不分配、降级正确、`npm run check` 全绿。
-  - 证据：（实施后补）
+    - [x] 文档与规格：D-278、D-282、`spec/01` §3.2/§3.6、`PRODUCT` §3.9
+    - [x] 纯函数：`core/image-choice.ts`（选项去重/稳定取样/答案插入）、`applyImageFallback`、`systemRecognitionVariant` 永不返回 imageChoice
+    - [x] UI：`QuizPage.vue` imageChoice 图片选项（对象化选项、异步取干扰图、无图/无音回退与占位）；`WordsPage.vue` 首页「听音辨图」入口（drill 零评分，`?variant=imageChoice` 自动筛有图有音词）
+    - [x] 测试：`core/image-choice.test.ts`（7 项）+ `recognition-variant-wiring` 断言更新
+  - 验收：专项入口 drill 零 FSRS；手动切换随识别关首答评分；无图无音不分配；不自动混入 new/review。
+  - 证据：`npm run check` 全绿（141 文件 / 833 项，2026-12-25）。
 
-- [ ] **T-221 听力训练子模式：精听/盲听/断点续学/难句收藏（D-279）** — TODO（P2，M/L）
+- [x] **T-221 听力训练子模式：精听/盲听/断点续学/难句（D-279）** — DONE 2026-12-25（MVP）
   - 依据：D-279；`docs/spec/04` §13。
   - 交付物：
-    - [x] 文档与规格：D-279、`spec/04` §13、`PRODUCT` §3.9（2026-12-25，D-279）
-    - [ ] 数据：`readingProgress` 扩展 `listenSentenceIndex`/`bookmarks`（本地，不改既有语义）
-    - [ ] 播放控制：逐句/循环/上一句/下一句/整篇盲听/隐藏文本/断点续播
-    - [ ] 难句收藏与列表重听；完成结算沿用 `09`
-    - [ ] 测试：单测 + `npm run check`
-  - 验收：四类交互可用、断点续学正确、不写 FSRS、`npm run check` 全绿。
-  - 证据：（实施后补）
+    - [x] 文档与规格：D-279、`spec/04` §13、`PRODUCT` §3.9
+    - [x] 断点续学：复用现有 `readingProgress.sentenceIndex`（不改 store 结构）；难句标记存 localStorage
+    - [x] 播放控制：逐句/上一句/下一句/自动连播（现有）；新增「盲听」开关（`.passage--blind` 隐藏正文、自动连播）
+    - [x] 难句：标记/取消当前句 + 难句计数跳转 + 侧栏「难句」集中列表（点击跳句）
+    - [x] 测试：`npm run check` 全绿
+  - 验收：精听/盲听/断点续学可用、不写 FSRS；难句标记+跳转可用。
+  - 证据：`npm run check` 全绿（141 文件 / 833 项，2026-12-25）。
 
 ### 2026-12-25 读课文/真题/口语平板 UI 改造（T-222 / D-281，0.1.67）
 

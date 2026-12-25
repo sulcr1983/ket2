@@ -107,6 +107,10 @@ function signedHeaders(key, body, contentType) {
 function contentTypeFor(file) {
   if (file.endsWith('.mp3')) return 'audio/mpeg'
   if (file.endsWith('.json')) return 'application/json'
+  if (file.endsWith('.webp')) return 'image/webp'
+  if (file.endsWith('.png')) return 'image/png'
+  if (file.endsWith('.jpg') || file.endsWith('.jpeg')) return 'image/jpeg'
+  if (file.endsWith('.svg')) return 'image/svg+xml'
   return 'application/octet-stream'
 }
 

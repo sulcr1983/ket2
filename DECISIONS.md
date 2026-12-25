@@ -1560,6 +1560,18 @@
 - **影响**：`src/ui/pages/ReadingReaderPage.vue`、`src/ui/pages/SpeakingScenePage.vue`、`src/ui/patterns.css`、`src/ui/components.css`。
 - **验证**（2026-12-25 有头 Chromium 实测）：阅读器横屏正文 736px（原 401）、查词栏 display:none、本课信息折叠 h53、overflowX=0；真题横屏 qcard 415 / opts 449（48/52）单列、竖屏单列；口语场景主按钮 870–922 在 tabbar(950) 之上。
 
+#### D-282　听音辨图：专项入口纯练习不评 FSRS、不自动混入常规会话（2026-12-25，用户拍板）
+
+- **状态**：已定稿（文档/规格）；实施见 `TASKS.md` T-220。**修订** D-278 第 1、3 条。
+- **背景**：实现前评估确认：`useLearningSession.answer` 对 `drill` 走 `recordDrillAnswer`（零 review、不改 FSRS），只有 `new/review` 才写 `card+review`；用户拍板专项入口用纯练习，且听音辨图不自动混入 new/review。
+- **决策**：
+  1. **不自动混入**：`systemRecognitionVariant` **永不**返回 `imageChoice`；new/review 的系统变体分配保持 en2zh/zh2en/listening/cloze 不变。听音辨图只经①背词首页「听音辨图」专项入口、②当前词手动切换（`cycleVariant`）出现。
+  2. **专项入口 = 纯练习**：以现有 `drill` 会话（`kind='drill'` + 指定 eids）运行，`recordDrillAnswer` **零 review、不改 FSRS**、不计新词额度、不结算（沿用 drill 口径）。
+  3. **手动切换仍随会话评分**：在 new/review 会话内手动切到 `imageChoice`，作答仍走 `session.answer`（识别关唯一评分点），首答对 `Good`/错 `Again`；不改变评分口径。
+  4. **候选**：仅「`media-index` 同时有 `image` 与 `wordAudio`」的词；无图/无音不出题、不静默回退（专项只取可用词）。
+- **不改**：D-278 的交互/降级/数据口径；FSRS 引擎；四关结构。
+- **关联**：D-278（第 1、3 条被修订）、D-280；`docs/spec/01` §3.2/§3.6、`PRODUCT` §3.9、`TASKS.md` T-220。
+
 ## 3. 变更协议
 
 1. 新需求/修正先追加一条 D-xxx，注明“取代/补充 D-xxx”；不改写旧条目。

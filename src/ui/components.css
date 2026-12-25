@@ -1434,6 +1434,33 @@ button.chip:disabled {
   color: var(--color-primary-deep);
 }
 
+/* D-282：听音选图选项（图片网格） */
+.opts--image {
+  align-items: stretch;
+}
+
+.opt--image {
+  flex-direction: column;
+  align-items: stretch;
+  gap: 6px;
+  padding: 8px;
+}
+
+.opt__img {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: contain;
+  border-radius: var(--radius-row);
+  background: var(--color-surface-muted);
+}
+
+/* D-279：听力训练「盲听」——隐藏正文，仅听 */
+.passage--blind .passage__para {
+  filter: blur(5px);
+  user-select: none;
+  pointer-events: none;
+}
+
 /* ---------- 反馈 / 提示 ---------- */
 .banner {
   display: flex;

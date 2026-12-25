@@ -75,6 +75,47 @@ const passage = ref<ReadingPassage>()
 const current = ref(0)
 const playing = ref(false)
 const showZh = ref(false)
+/** D-279：听力训练——盲听模式（隐藏正文，仅听）与难句标记（本地、不写 FSRS） */
+const blindListen = ref(false)
+const difficult = ref<number[]>([])
+const difficultCount = computed(() => difficult.value.length)
+function difficultKey(): string {
+  return `ket2:listen-difficult:${packId.value}:${passageId.value}`
+}
+function loadDifficult(): void {
+  try {
+    const raw = localStorage.getItem(difficultKey())
+    difficult.value = raw ? (JSON.parse(raw) as number[]) : []
+  } catch {
+    difficult.value = []
+  }
+}
+function isDifficult(index: number): boolean {
+  return difficult.value.includes(index)
+}
+function toggleDifficult(): void {
+  const set = new Set(difficult.value)
+  if (set.has(current.value)) set.delete(current.value)
+  else set.add(current.value)
+  difficult.value = [...set].sort((a, b) => a - b)
+  try {
+    localStorage.setItem(difficultKey(), JSON.stringify(difficult.value))
+  } catch {
+    /* localStorage 不可用时忽略 */
+  }
+}
+function jumpNextDifficult(): void {
+  if (!difficult.value.length) return
+  const next = difficult.value.find((i) => i > current.value) ?? difficult.value[0]
+  goSentence(next)
+}
+function toggleBlind(): void {
+  blindListen.value = !blindListen.value
+  if (blindListen.value) {
+    showZh.value = false
+    void playCurrent()
+  }
+}
 const audioHint = ref('')
 const actionError = ref('')
 const completing = ref(false)
@@ -680,6 +721,7 @@ async function load(): Promise<void> {
     // 已读完的篇重读时从第 1 句开始：原先恢复到最后一句，播放一下就「读完结束」，流程走不下去
     current.value = started.progress.completedAt !== undefined ? 0 : started.progress.sentenceIndex
     readCount.value = started.progress.readAloud?.count ?? 0
+    loadDifficult()
     keys.value = await getIseKeys(db).catch(() => null)
 
     const refs = confirmedKeyWords(p)
@@ -765,7 +807,7 @@ onBeforeUnmount(() => {
           </div>
 
           <article class="card">
-            <div class="passage" :class="{ 'passage--zh': showZh }">
+            <div class="passage" :class="{ 'passage--zh': showZh, 'passage--blind': blindListen }">
               <h1 class="passage__title">{{ passage.title }}</h1>
               <p class="passage__meta">{{ passageMeta }}</p>
               <p class="passage__para">
@@ -823,6 +865,23 @@ onBeforeUnmount(() => {
                 <span v-if="index === current" class="chip chip--amber">
                   {{ playing ? '播放中' : '当前句' }}
                 </span>
+              </button>
+            </div>
+          </section>
+
+          <section v-if="difficultCount" class="card">
+            <span class="card__title">难句</span>
+            <div class="list">
+              <button
+                v-for="i in difficult"
+                :key="i"
+                class="list__item"
+                type="button"
+                @click="goSentence(i)"
+              >
+                <b class="part__pct">{{ i + 1 }}</b>
+                <span class="grow"><span class="meta">{{ sentences[i]?.en }}</span></span>
+                <span class="chip chip--amber">难句</span>
               </button>
             </div>
           </section>
@@ -1083,6 +1142,15 @@ onBeforeUnmount(() => {
       <button class="btn btn--primary" type="button" :disabled="!hasAudio" @click="togglePlay">
         <UIcon :name="playing ? 'i-ph-pause' : 'i-ph-play'" />
         {{ playing ? '暂停' : '播放' }}
+      </button>
+      <button class="btn btn--secondary btn--sm" type="button" :disabled="!hasAudio" @click="toggleBlind">
+        {{ blindListen ? '退出盲听' : '盲听' }}
+      </button>
+      <button class="btn btn--secondary btn--sm" type="button" @click="toggleDifficult">
+        {{ isDifficult(current) ? '取消难句' : '标记难句' }}
+      </button>
+      <button v-if="difficultCount" class="chip chip--amber" type="button" @click="jumpNextDifficult">
+        难句 {{ difficultCount }}
       </button>
       <button
         class="iconbtn iconbtn--plain"

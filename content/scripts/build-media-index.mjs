@@ -18,6 +18,13 @@ const arg = (name, fallback) =>
   process.argv.find((value) => value.startsWith(`--${name}=`))?.split('=')[1] ?? fallback
 const readJson = (path) => JSON.parse(readFileSync(resolve(root, path), 'utf8'))
 const audioBase = (arg('audio-base', process.env.VITE_AUDIO_BASE || '/content/audio')).replace(/\/$/, '')
+const imageBase = (arg('image-base', '')).replace(/\/+$/, '')
+const waImagesPath = arg('wa-images', '')
+let waImages = {}
+if (waImagesPath && existsSync(resolve(root, waImagesPath))) {
+  const parsed = readJson(waImagesPath)
+  waImages = parsed.entries || {}
+}
 
 const pool = readJson(arg('pool', 'content/pool/2026.12.5.1.json'))
 const audioDir = resolve(root, arg('audio', existsSync(resolve(root, 'public/content/audio')) ? 'public/content/audio' : 'content/source/audio'))
@@ -29,6 +36,9 @@ const IMAGE_EXT = ['png', 'jpg', 'jpeg', 'webp', 'svg']
 const hasFile = (...parts) => existsSync(join(...parts))
 
 function imageFor(slug) {
+  // D-280：word-atlas 优先覆盖（外链 R2），其次本地 images/w
+  const wa = waImages[slug]
+  if (wa?.image) return wa.image
   for (const ext of IMAGE_EXT) {
     if (hasFile(imagesDir, `${slug}.${ext}`)) return `/content/images/w/${slug}.${ext}`
   }
