@@ -1193,6 +1193,23 @@
     align-items: start;
   }
 
+  /* D-288：词汇表改两栏（左：搜索+筛选+概览；右：词表），不再硬挤第三列留白 */
+  .content--split.content--vocab.content--col-b.content--detail {
+    grid-template-columns: minmax(280px, 340px) minmax(0, 1fr);
+    max-width: 1360px;
+    margin-inline: auto;
+    gap: var(--space-5);
+  }
+
+  .content--vocab > .col-b--detail {
+    display: none;
+  }
+
+  .content--vocab > .col-a {
+    position: sticky;
+    top: var(--space-4);
+  }
+
   /* D-167：横屏不是「竖屏两栏变宽」，而是主区 + 侧栏 + 右侧辅助区三分区 */
   .content--split:not(.content--stats).content--col-b.content--detail {
     display: grid;

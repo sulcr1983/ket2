@@ -1629,6 +1629,16 @@
 - **验证**：生产用 Playwright/浏览器平板视口实测字号与截图（见 `TASKS.md` / 交付说明）。
 - **关联**：D-285；`docs/spec/01` §3.6；`TASKS.md` T-223。
 
+#### D-288　词汇表改 master–detail 两栏；例句提示居中渐变（2026-12-25，用户反馈）
+
+- **状态**：已实施（2026-12-25，0.1.74）。
+- **背景**：词汇表页长期强行三列（筛选 / 词表 / 概览），宽屏留白空荡、右侧概览孤立。参考 **master–detail 界面**模式（[Wikipedia](https://en.wikipedia.org/wiki/Master%E2%80%93detail_interface)：主列表只放 3–5 个关键字段，详情区放其余字段，主/详情并列或上下排布）与 Notion / Linear / Finder 等两栏实践。
+- **决策**：
+  1. **去三列**：把「词汇概览」从独立第三列移入左栏（搜索 + 筛选 + 概览一体），删除 `.col-b--detail`；宽屏改两栏 `minmax(280px,340px) + 1fr`，`max-width:1360px` 居中，左栏 sticky；移动端单列。
+  2. **例句提示**：`.cloze-stem .stem__ph` 由左对齐灰底改为**居中**、`--color-accent-mint-container` 半透明**渐变**胶囊（`color-mix`）、`--color-primary-deep` 文字。
+- **不改**：列表虚拟滚动、筛选逻辑、点词跳详情。
+- **关联**：D-285、D-287；`TASKS.md` T-224。
+
 ## 3. 变更协议
 
 1. 新需求/修正先追加一条 D-xxx，注明“取代/补充 D-xxx”；不改写旧条目。

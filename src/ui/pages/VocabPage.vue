@@ -372,6 +372,17 @@ onMounted(load)
           {{ l }}
         </button>
       </div>
+
+      <section class="card card--tint vocab-overview" aria-label="词汇概览">
+        <p class="section-title">词汇概览</p>
+        <p class="card__title">{{ items.length }} 词</p>
+        <div class="wd-overview">
+          <span class="wd-overview__row"><span>未掌握</span><b>{{ bucketCounts.new }}</b></span>
+          <span class="wd-overview__row"><span>学习中</span><b>{{ bucketCounts.learning }}</b></span>
+          <span class="wd-overview__row"><span>已掌握</span><b>{{ bucketCounts.mastered }}</b></span>
+        </div>
+        <p class="meta">点单词查看完整详情</p>
+      </section>
       </aside>
 
       <div class="col-b">
@@ -523,20 +534,6 @@ onMounted(load)
         </div>
       </template>
       </div>
-
-      <!-- D-242 修订：横屏第三栏是词汇概览统计（不是详情）；点词跳独立详情页，根治左空右满 -->
-      <aside class="col-b--detail" aria-label="词汇概览">
-        <section class="card card--tint">
-          <p class="section-title">词汇概览</p>
-          <p class="card__title">{{ items.length }} 词</p>
-          <div class="wd-overview">
-            <span class="wd-overview__row"><span>未掌握</span><b>{{ bucketCounts.new }}</b></span>
-            <span class="wd-overview__row"><span>学习中</span><b>{{ bucketCounts.learning }}</b></span>
-            <span class="wd-overview__row"><span>已掌握</span><b>{{ bucketCounts.mastered }}</b></span>
-          </div>
-          <p class="meta">点单词查看完整详情</p>
-        </section>
-      </aside>
     </div>
   </section>
 </template>
