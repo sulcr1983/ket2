@@ -75,9 +75,15 @@ for (const scene of pack.scenes) {
   })
 }
 
-check('场景覆盖 108 条源题', itemIds.size === 108, `${itemIds.size}`)
-check('轮次共 120（96 Part 1 + 12×2 Part 2）', turns === 120, `${turns}`)
-check('Part 2 场景 12 个', images === 12, `${images}`)
+const ketLike = /ket-speaking/.test(pack.packageId)
+if (ketLike) {
+  check('场景覆盖 108 条源题（KET）', itemIds.size === 108, `${itemIds.size}`)
+  check('轮次共 120（KET：96 Part 1 + 12×2 Part 2）', turns === 120, `${turns}`)
+  check('Part 2 场景 12 个（KET）', images === 12, `${images}`)
+} else {
+  check('至少一个场景', pack.scenes.length >= 1, `${pack.scenes.length}`)
+  check('至少一个轮次', turns >= 1, `${turns}`)
+}
 check('音频齐全（缺失只降级告警）', missingAudio === 0 && missingSampleAudio === 0, `缺 ${missingAudio} / ${missingSampleAudio}`)
 
 const report = {

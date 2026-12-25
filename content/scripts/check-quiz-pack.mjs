@@ -203,7 +203,11 @@ if (pack) {
         }
       }
     }
-    if (typeof question?.audio === 'string' && question.audio) fail(`${id}: audio must be empty in this round`)
+    if (typeof question?.audio === 'string' && question.audio) {
+      if (!/^q\/[A-Za-z0-9_-]+\.mp3$/.test(question.audio)) {
+        fail(`${id}: invalid audio ${question.audio} (expect q/<id>.mp3)`)
+      }
+    }
   }
 
   /* ---------- 5. ASCII 引号 ---------- */

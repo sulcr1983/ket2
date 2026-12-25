@@ -238,7 +238,9 @@ function validateQuestions(list, label) {
       }
     }
     if (typeof question.audio === 'string' && question.audio) {
-      errors.push(`${label}: ${id} declares audio ${question.audio} but listening is out of scope`)
+      if (!/^q\/[A-Za-z0-9_-]+\.mp3$/.test(question.audio)) {
+        errors.push(`${label}: ${id} invalid audio ${question.audio} (expect q/<id>.mp3)`)
+      }
     }
   }
   return ids

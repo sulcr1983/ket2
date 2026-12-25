@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": "2026-12-24T15:06:46.493Z",
+  "packs": [
+    {
+      "packId": "elllo-speaking-2026",
+      "version": "2026.12.24.2",
+      "name": "ELLLO 双人对话",
+      "intro": "真实双人对话（ELLLO），先听对方说，再用参考表达接话",
+      "level": "A2",
+      "baseUrl": "/content/packs/elllo-speaking-2026/2026.12.24.2"
+    },
+    {
+      "packId": "ket-speaking-2026",
+      "version": "2026.12.24.2",
+      "name": "KET 口语演练 Part 1–2",
+      "intro": "KET Part 1 问答 + Part 2 看图说话，录音回答、逐轮反馈",
+      "level": "A2",
+      "baseUrl": "/content/packs/ket-speaking-2026/2026.12.24.2"
+    }
+  ]
+}

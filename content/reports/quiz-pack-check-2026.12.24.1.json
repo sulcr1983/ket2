@@ -1,0 +1,291 @@
+{
+  "generatedAt": "2026-12-24T10:25:56.363Z",
+  "dir": "public/content/packs/ket-reading-2026/2026.12.24.1",
+  "manifest": {
+    "packId": "ket-reading-2026",
+    "version": "2026.12.24.1",
+    "schemaVersion": 1,
+    "count": 214,
+    "rawBytes": 241664,
+    "sha256": "b5b738751eef543b57bc697cfe551570754b051b1be196d170221411f8544ada",
+    "path": "pack.json"
+  },
+  "installChainRead": {
+    "manifestOk": true,
+    "packBytesOk": true,
+    "identityOk": true,
+    "note": "模块专属契约断言（assertPack / assertPackManifest 的 quiz 分支）由 T-151 实现，本脚本只复核读取顺序与内容规则。"
+  },
+  "counts": {
+    "questions": 214,
+    "parts": 5,
+    "mediaKeys": 74,
+    "mediaFiles": 74,
+    "byType": {
+      "mc3": 210,
+      "set-stem": 3,
+      "cloze": 1
+    }
+  },
+  "checks": [
+    {
+      "name": "manifest.packId shape",
+      "ok": true,
+      "detail": "ket-reading-2026"
+    },
+    {
+      "name": "manifest.version numeric",
+      "ok": true,
+      "detail": "2026.12.24.1"
+    },
+    {
+      "name": "manifest.schemaVersion positive integer",
+      "ok": true,
+      "detail": 1
+    },
+    {
+      "name": "manifest.name non-empty",
+      "ok": true
+    },
+    {
+      "name": "manifest.count positive integer",
+      "ok": true,
+      "detail": 214
+    },
+    {
+      "name": "manifest.sha256 hex",
+      "ok": true
+    },
+    {
+      "name": "manifest.rawBytes integer",
+      "ok": true,
+      "detail": 241664
+    },
+    {
+      "name": "manifest.path non-empty",
+      "ok": true,
+      "detail": "pack.json"
+    },
+    {
+      "name": "pack file exists",
+      "ok": true,
+      "detail": "public\\content\\packs\\ket-reading-2026\\2026.12.24.1\\pack.json"
+    },
+    {
+      "name": "pack rawBytes matches manifest",
+      "ok": true,
+      "detail": 241664
+    },
+    {
+      "name": "pack sha256 matches manifest",
+      "ok": true
+    },
+    {
+      "name": "pack.bankId === manifest.packId",
+      "ok": true,
+      "detail": "ket-reading-2026"
+    },
+    {
+      "name": "pack.version === manifest.version",
+      "ok": true,
+      "detail": "2026.12.24.1"
+    },
+    {
+      "name": "pack.schemaVersion === manifest.schemaVersion",
+      "ok": true
+    },
+    {
+      "name": "pack.title === manifest.name",
+      "ok": true,
+      "detail": "KET 阅读 Part 1–5"
+    },
+    {
+      "name": "pack.level non-empty",
+      "ok": true,
+      "detail": "A2"
+    },
+    {
+      "name": "pack.modules includes quiz",
+      "ok": true,
+      "detail": [
+        "quiz"
+      ]
+    },
+    {
+      "name": "pack.questions is array",
+      "ok": true
+    },
+    {
+      "name": "pack.questions length === manifest.count",
+      "ok": true,
+      "detail": 214
+    },
+    {
+      "name": "pack.parts is non-empty array",
+      "ok": true
+    },
+    {
+      "name": "pack.media is object",
+      "ok": true
+    },
+    {
+      "name": "part p1 id shape",
+      "ok": true,
+      "detail": "p1"
+    },
+    {
+      "name": "part p1 unique",
+      "ok": true
+    },
+    {
+      "name": "part p1 name non-empty",
+      "ok": true
+    },
+    {
+      "name": "part p1 type known",
+      "ok": true,
+      "detail": "mc3"
+    },
+    {
+      "name": "part p1 count matches questions",
+      "ok": true,
+      "detail": "192 vs 192"
+    },
+    {
+      "name": "part p2 id shape",
+      "ok": true,
+      "detail": "p2"
+    },
+    {
+      "name": "part p2 unique",
+      "ok": true
+    },
+    {
+      "name": "part p2 name non-empty",
+      "ok": true
+    },
+    {
+      "name": "part p2 type known",
+      "ok": true,
+      "detail": "set-stem"
+    },
+    {
+      "name": "part p2 count matches questions",
+      "ok": true,
+      "detail": "8 vs 8"
+    },
+    {
+      "name": "part p3 id shape",
+      "ok": true,
+      "detail": "p3"
+    },
+    {
+      "name": "part p3 unique",
+      "ok": true
+    },
+    {
+      "name": "part p3 name non-empty",
+      "ok": true
+    },
+    {
+      "name": "part p3 type known",
+      "ok": true,
+      "detail": "set-stem"
+    },
+    {
+      "name": "part p3 count matches questions",
+      "ok": true,
+      "detail": "6 vs 6"
+    },
+    {
+      "name": "part p4 id shape",
+      "ok": true,
+      "detail": "p4"
+    },
+    {
+      "name": "part p4 unique",
+      "ok": true
+    },
+    {
+      "name": "part p4 name non-empty",
+      "ok": true
+    },
+    {
+      "name": "part p4 type known",
+      "ok": true,
+      "detail": "set-stem"
+    },
+    {
+      "name": "part p4 count matches questions",
+      "ok": true,
+      "detail": "7 vs 7"
+    },
+    {
+      "name": "part p5 id shape",
+      "ok": true,
+      "detail": "p5"
+    },
+    {
+      "name": "part p5 unique",
+      "ok": true
+    },
+    {
+      "name": "part p5 name non-empty",
+      "ok": true
+    },
+    {
+      "name": "part p5 type known",
+      "ok": true,
+      "detail": "cloze"
+    },
+    {
+      "name": "part p5 count matches questions",
+      "ok": true,
+      "detail": "1 vs 1"
+    },
+    {
+      "name": "sum of part counts === manifest.count",
+      "ok": true
+    },
+    {
+      "name": "no curly quotes left",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "every declared media file exists",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "no orphan media files",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "every media key is used by a question",
+      "ok": true
+    }
+  ],
+  "warnings": [
+    "q109: answerText is empty（判分以 answer 下标为准）",
+    "q110: answerText is empty（判分以 answer 下标为准）",
+    "q111: answerText is empty（判分以 answer 下标为准）",
+    "q112: answerText is empty（判分以 answer 下标为准）",
+    "q113: answerText is empty（判分以 answer 下标为准）",
+    "q114: answerText is empty（判分以 answer 下标为准）",
+    "q115: answerText is empty（判分以 answer 下标为准）",
+    "q116: answerText is empty（判分以 answer 下标为准）",
+    "q117: answerText is empty（判分以 answer 下标为准）",
+    "q118: answerText is empty（判分以 answer 下标为准）",
+    "q119: answerText is empty（判分以 answer 下标为准）",
+    "q120: answerText is empty（判分以 answer 下标为准）",
+    "q121: answerText is empty（判分以 answer 下标为准）",
+    "q122: answerText is empty（判分以 answer 下标为准）",
+    "q123: answerText is empty（判分以 answer 下标为准）",
+    "q124: answerText is empty（判分以 answer 下标为准）",
+    "q125: answerText is empty（判分以 answer 下标为准）",
+    "q126: answerText is empty（判分以 answer 下标为准）"
+  ],
+  "errors": []
+}

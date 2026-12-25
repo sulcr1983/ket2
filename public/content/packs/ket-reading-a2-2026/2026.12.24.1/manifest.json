@@ -1,0 +1,12 @@
+{
+  "packId": "ket-reading-a2-2026",
+  "version": "2026.12.24.1",
+  "schemaVersion": 1,
+  "name": "A2 阅读课文",
+  "count": 127,
+  "sha256": "21ad2d0aeee4eff2a0d7d21afa002fcfe192fb453ce1204c841bdafc1b9b4819",
+  "rawBytes": 547665,
+  "path": "pack.json",
+  "source": "content/source/data/passages",
+  "generatedAt": "2026-12-24T05:16:16.951Z"
+}

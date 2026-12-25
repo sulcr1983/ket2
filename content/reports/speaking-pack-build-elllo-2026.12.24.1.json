@@ -1,0 +1,22 @@
+{
+  "generatedAt": "2026-12-24T05:17:30.115Z",
+  "packageId": "elllo-speaking-2026",
+  "version": "2026.12.24.1",
+  "title": "ELLLO 双人对话",
+  "sourceKind": "elllo",
+  "published": true,
+  "inputs": {
+    "source": "content/source/data/wordpacks/elllo-speaking-sample.json",
+    "lessons": 3
+  },
+  "counts": {
+    "scenes": 3,
+    "turns": 14,
+    "lessons": 3
+  },
+  "output": {
+    "dir": "public/content/packs/elllo-speaking-2026/2026.12.24.1",
+    "sha256": "352031a010473101771a96d85da2ce668d5516935073a0de6e7c1083308621aa",
+    "rawBytes": 3854
+  }
+}

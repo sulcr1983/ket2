@@ -1,0 +1,12 @@
+{
+  "packId": "elllo-speaking-2026",
+  "version": "2026.12.24.2",
+  "schemaVersion": 1,
+  "name": "ELLLO 双人对话",
+  "count": 3,
+  "sha256": "f5bcd872e31b6cc1ec1168bf861f7e3e95517a2c5f4a7bdde675271485f23ff2",
+  "rawBytes": 4414,
+  "path": "pack.json",
+  "source": "content/source/data/wordpacks/elllo-speaking-sample.json",
+  "generatedAt": "2026-12-24T10:58:09.155Z"
+}

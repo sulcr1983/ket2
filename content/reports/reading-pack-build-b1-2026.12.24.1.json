@@ -1,0 +1,194 @@
+{
+  "generatedAt": "2026-12-24T05:44:55.345Z",
+  "packageId": "ket-reading-b1-2026",
+  "version": "2026.12.24.1",
+  "title": "B1 阅读课文",
+  "published": true,
+  "publishReason": "published 221 passage(s)",
+  "inputs": {
+    "source": {
+      "path": "content/source/data/passages",
+      "files": 348,
+      "passages": 348,
+      "sentences": 1739
+    },
+    "titles": {
+      "path": "content/source/data/passages-titles.json",
+      "sha256": "b79bf1424d7e5a1540cf0a9b06c97c51e39d8406bb11a6f5eb38826238da7ef9",
+      "entries": 348,
+      "confirmed": 348,
+      "pending": 0
+    },
+    "keywords": {
+      "path": "content/source/data/passages-keywords.json",
+      "exists": true,
+      "confirmedSentences": 1256
+    },
+    "pool": {
+      "path": "content/pool/2026.12.11.3.json",
+      "ver": "2026.12.11.3",
+      "sha256": "299d562315e3a2beacc65eee45d613b8bd8dbe0d8b9348f4aecbcf570736a330",
+      "entries": 24079,
+      "indexedKeys": 24124,
+      "ambiguousKeys": [
+        "a bit",
+        "a lot",
+        "as well",
+        "big",
+        "centre",
+        "deep",
+        "easy",
+        "kilogramme",
+        "kilometer",
+        "make",
+        "make sure",
+        "sell",
+        "wide"
+      ],
+      "deprecatedSkipped": 0
+    },
+    "audioSource": {
+      "path": "content/source/audio/passage"
+    }
+  },
+  "counts": {
+    "passages": 348,
+    "byLevel": {
+      "A2": 127,
+      "B1": 221
+    },
+    "byTopic": {
+      "reference": 334,
+      "mc": 14
+    },
+    "audioOk": 312,
+    "audioNone": 36,
+    "keyWordCandidates": 19790,
+    "keyWordsConfirmed": 2230
+  },
+  "titleDrafts": {
+    "source-title": 14,
+    "first-sentence": 334
+  },
+  "quoteNormalization": {
+    "enStringsChanged": 0,
+    "titleStringsChanged": 0,
+    "replaced": {
+      "‘": 0,
+      "’": 0,
+      "“": 0,
+      "”": 0
+    },
+    "zhStringsWithCurlyQuotes": 100,
+    "note": "只规范化英文（en）与标题；zh 里的中文引号是正确标点，原样保留。"
+  },
+  "keyWords": {
+    "rule": "词池命中且出现在本句：按词头与 aliases 建索引（忽略大小写、连字符视为空格、去首尾撇号），贪心最长匹配，同句按 eid 去重；歧义词头（多个 eid）不生成候选。",
+    "review": "候选一律 pending，人工在 passages-keywords.json 里按 sid 确认；未确认的不高亮、不进重点词列表。",
+    "candidatesPerPassage": {
+      "min": 19,
+      "median": 60,
+      "max": 79
+    },
+    "ambiguousHits": 100,
+    "topWords": [
+      {
+        "word": "the",
+        "sentences": 826
+      },
+      {
+        "word": "and",
+        "sentences": 588
+      },
+      {
+        "word": "to",
+        "sentences": 577
+      },
+      {
+        "word": "a",
+        "sentences": 449
+      },
+      {
+        "word": "in",
+        "sentences": 415
+      },
+      {
+        "word": "of",
+        "sentences": 356
+      },
+      {
+        "word": "is",
+        "sentences": 276
+      },
+      {
+        "word": "I",
+        "sentences": 273
+      },
+      {
+        "word": "for",
+        "sentences": 234
+      },
+      {
+        "word": "it",
+        "sentences": 218
+      },
+      {
+        "word": "was",
+        "sentences": 210
+      },
+      {
+        "word": "are",
+        "sentences": 203
+      },
+      {
+        "word": "you",
+        "sentences": 188
+      },
+      {
+        "word": "but",
+        "sentences": 184
+      },
+      {
+        "word": "on",
+        "sentences": 167
+      },
+      {
+        "word": "that",
+        "sentences": 157
+      },
+      {
+        "word": "they",
+        "sentences": 144
+      },
+      {
+        "word": "can",
+        "sentences": 129
+      },
+      {
+        "word": "with",
+        "sentences": 125
+      },
+      {
+        "word": "people",
+        "sentences": 122
+      }
+    ]
+  },
+  "output": {
+    "dir": "public/content/packs/ket-reading-b1-2026/2026.12.24.1",
+    "pack": {
+      "path": "pack.json",
+      "sha256": "348a2dbe24ce78a1dc76f4f31a2c08725dc9aeceb075ebd17b6fe13e05a996d1",
+      "rawBytes": 957543
+    },
+    "manifest": {
+      "path": "manifest.json"
+    },
+    "audio": {
+      "root": "public/content/audio",
+      "files": 924
+    }
+  },
+  "warnings": [],
+  "errors": []
+}

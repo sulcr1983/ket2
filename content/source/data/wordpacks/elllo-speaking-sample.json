@@ -1,0 +1,60 @@
+{
+  "schemaVersion": 1,
+  "type": "elllo",
+  "id": "elllo-speaking-sample",
+  "name": "ELLLO 双人对话（样板）",
+  "level": "A2",
+  "source": "https://www.elllo.org/",
+  "attribution": "Transcript adapted from ELLLO (elllo.org) free listening lessons; 家庭自用，不对外分发（D-107）",
+  "lessons": [
+    {
+      "lessonId": "1451",
+      "title": "Favorites",
+      "level": "A1",
+      "turns": [
+        { "speaker": "Todd", "text": "Hey Aimee, how are you today?" },
+        { "speaker": "Aimee", "text": "I'm good, thanks Todd. And you?" },
+        { "speaker": "Todd", "text": "I'm good. Let's talk about your favorite things." },
+        { "speaker": "Aimee", "text": "OK." },
+        { "speaker": "Todd", "text": "What is your favorite food?" },
+        { "speaker": "Aimee", "text": "My favorite food is avocado." },
+        { "speaker": "Todd", "text": "My favorite food is pizza. I love pizza." },
+        { "speaker": "Aimee", "text": "Oh, me too!" },
+        { "speaker": "Todd", "text": "What is your favorite movie?" },
+        { "speaker": "Aimee", "text": "My favorite movie is Ferris Bueller's Day Off." },
+        { "speaker": "Todd", "text": "Who is your favorite actor?" },
+        { "speaker": "Aimee", "text": "My favorite actor is Jean Reno." },
+        { "speaker": "Todd", "text": "What is your favorite season?" },
+        { "speaker": "Aimee", "text": "My favorite season is probably spring." }
+      ]
+    },
+    {
+      "lessonId": "1432",
+      "title": "Going to Mars",
+      "level": "B1",
+      "turns": [
+        { "speaker": "Sarah", "text": "Do you think we should send people to Mars or the Moon?" },
+        { "speaker": "John", "text": "I think we should. Space travel can give people hope for the future." },
+        { "speaker": "Sarah", "text": "But do any countries work together to travel in space?" },
+        { "speaker": "John", "text": "Certainly. The International Space Station has astronauts from different countries working together." },
+        { "speaker": "Sarah", "text": "I think we could learn more if we help the people on Earth." },
+        { "speaker": "John", "text": "I agree that more should be spent on education, but space travel also matters." },
+        { "speaker": "Sarah", "text": "Maybe we'll have to agree to disagree." },
+        { "speaker": "John", "text": "We might have to disagree this time." }
+      ]
+    },
+    {
+      "lessonId": "1487",
+      "title": "Hard Work vs. Talent",
+      "level": "C1",
+      "turns": [
+        { "speaker": "Gyri", "text": "What do you think is more important, hard work or talent?" },
+        { "speaker": "Viyasan", "text": "I think hard work is more important than talent." },
+        { "speaker": "Gyri", "text": "Is there a task you have spent a lot of time mastering?" },
+        { "speaker": "Viyasan", "text": "I have put a lot of hours into learning skills like typing." },
+        { "speaker": "Gyri", "text": "Do you think there are exceptions where talent matters more?" },
+        { "speaker": "Viyasan", "text": "Maybe in the entertainment business, talent can matter a lot." }
+      ]
+    }
+  ]
+}

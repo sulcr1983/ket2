@@ -49,6 +49,9 @@ const outRoot = resolve(root, arg('out', 'public/content/reading'))
 const reportPath = resolve(root, arg('report', `content/reports/reading-pack-build-${version}.json`))
 const alignReportPath = resolve(root, arg('align-report', `content/reports/reading-audio-alignment-${version}.json`))
 const validateOnly = process.argv.includes('--validate-only')
+/** D-268：按 level/topic 切子包。留空=整包；多个子包用不同 --filter-level/--filter-topic + --package-id 分别构建。 */
+const filterLevel = arg('filter-level', '')
+const filterTopic = arg('filter-topic', '')
 
 const PACK_ID = /^[a-z][a-z0-9-]{2,39}$/
 const VERSION = /^\d+(?:\.\d+)*$/
@@ -409,7 +412,9 @@ function validatePassage(passage) {
   })
 }
 
-const published = converted.filter((item) => confirmedIds.includes(item.id))
+let published = converted.filter((item) => confirmedIds.includes(item.id))
+if (filterLevel) published = published.filter((item) => item.built.level === filterLevel)
+if (filterTopic) published = published.filter((item) => item.built.topic === filterTopic)
 // 全量校验：未确认的篇不入包，但转换结果同样要过包内规则（348 篇全部通过校验）。
 for (const item of converted) validatePassage(item.built)
 

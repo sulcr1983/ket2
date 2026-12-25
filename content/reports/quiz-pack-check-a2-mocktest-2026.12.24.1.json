@@ -1,0 +1,272 @@
+{
+  "generatedAt": "2026-12-24T10:43:53.408Z",
+  "dir": "public/content/packs/a2-mocktest/2026.12.24.1",
+  "manifest": {
+    "packId": "a2-mocktest",
+    "version": "2026.12.24.1",
+    "schemaVersion": 1,
+    "count": 991,
+    "rawBytes": 637264,
+    "sha256": "40f14f759a4faea1542964a6a913bad0b6f62d2b92ba546cda4b2949e3ff66dc",
+    "path": "pack.json"
+  },
+  "installChainRead": {
+    "manifestOk": true,
+    "packBytesOk": true,
+    "identityOk": true,
+    "note": "模块专属契约断言（assertPack / assertPackManifest 的 quiz 分支）由 T-151 实现，本脚本只复核读取顺序与内容规则。"
+  },
+  "counts": {
+    "questions": 991,
+    "parts": 5,
+    "mediaKeys": 0,
+    "mediaFiles": 0,
+    "byType": {
+      "mc3": 838,
+      "set-stem": 118,
+      "cloze": 35
+    }
+  },
+  "checks": [
+    {
+      "name": "manifest.packId shape",
+      "ok": true,
+      "detail": "a2-mocktest"
+    },
+    {
+      "name": "manifest.version numeric",
+      "ok": true,
+      "detail": "2026.12.24.1"
+    },
+    {
+      "name": "manifest.schemaVersion positive integer",
+      "ok": true,
+      "detail": 1
+    },
+    {
+      "name": "manifest.name non-empty",
+      "ok": true
+    },
+    {
+      "name": "manifest.count positive integer",
+      "ok": true,
+      "detail": 991
+    },
+    {
+      "name": "manifest.sha256 hex",
+      "ok": true
+    },
+    {
+      "name": "manifest.rawBytes integer",
+      "ok": true,
+      "detail": 637264
+    },
+    {
+      "name": "manifest.path non-empty",
+      "ok": true,
+      "detail": "pack.json"
+    },
+    {
+      "name": "pack file exists",
+      "ok": true,
+      "detail": "public\\content\\packs\\a2-mocktest\\2026.12.24.1\\pack.json"
+    },
+    {
+      "name": "pack rawBytes matches manifest",
+      "ok": true,
+      "detail": 637264
+    },
+    {
+      "name": "pack sha256 matches manifest",
+      "ok": true
+    },
+    {
+      "name": "pack.bankId === manifest.packId",
+      "ok": true,
+      "detail": "a2-mocktest"
+    },
+    {
+      "name": "pack.version === manifest.version",
+      "ok": true,
+      "detail": "2026.12.24.1"
+    },
+    {
+      "name": "pack.schemaVersion === manifest.schemaVersion",
+      "ok": true
+    },
+    {
+      "name": "pack.title === manifest.name",
+      "ok": true,
+      "detail": "A2 Key 阅读题库 · a2-mocktest（Part 1–5）"
+    },
+    {
+      "name": "pack.level non-empty",
+      "ok": true,
+      "detail": "A2"
+    },
+    {
+      "name": "pack.modules includes quiz",
+      "ok": true,
+      "detail": [
+        "quiz"
+      ]
+    },
+    {
+      "name": "pack.questions is array",
+      "ok": true
+    },
+    {
+      "name": "pack.questions length === manifest.count",
+      "ok": true,
+      "detail": 991
+    },
+    {
+      "name": "pack.parts is non-empty array",
+      "ok": true
+    },
+    {
+      "name": "pack.media is object",
+      "ok": true
+    },
+    {
+      "name": "part p1 id shape",
+      "ok": true,
+      "detail": "p1"
+    },
+    {
+      "name": "part p1 unique",
+      "ok": true
+    },
+    {
+      "name": "part p1 name non-empty",
+      "ok": true
+    },
+    {
+      "name": "part p1 type known",
+      "ok": true,
+      "detail": "mc3"
+    },
+    {
+      "name": "part p1 count matches questions",
+      "ok": true,
+      "detail": "131 vs 131"
+    },
+    {
+      "name": "part p2 id shape",
+      "ok": true,
+      "detail": "p2"
+    },
+    {
+      "name": "part p2 unique",
+      "ok": true
+    },
+    {
+      "name": "part p2 name non-empty",
+      "ok": true
+    },
+    {
+      "name": "part p2 type known",
+      "ok": true,
+      "detail": "set-stem"
+    },
+    {
+      "name": "part p2 count matches questions",
+      "ok": true,
+      "detail": "280 vs 280"
+    },
+    {
+      "name": "part p3 id shape",
+      "ok": true,
+      "detail": "p3"
+    },
+    {
+      "name": "part p3 unique",
+      "ok": true
+    },
+    {
+      "name": "part p3 name non-empty",
+      "ok": true
+    },
+    {
+      "name": "part p3 type known",
+      "ok": true,
+      "detail": "set-stem"
+    },
+    {
+      "name": "part p3 count matches questions",
+      "ok": true,
+      "detail": "216 vs 216"
+    },
+    {
+      "name": "part p4 id shape",
+      "ok": true,
+      "detail": "p4"
+    },
+    {
+      "name": "part p4 unique",
+      "ok": true
+    },
+    {
+      "name": "part p4 name non-empty",
+      "ok": true
+    },
+    {
+      "name": "part p4 type known",
+      "ok": true,
+      "detail": "set-stem"
+    },
+    {
+      "name": "part p4 count matches questions",
+      "ok": true,
+      "detail": "329 vs 329"
+    },
+    {
+      "name": "part p5 id shape",
+      "ok": true,
+      "detail": "p5"
+    },
+    {
+      "name": "part p5 unique",
+      "ok": true
+    },
+    {
+      "name": "part p5 name non-empty",
+      "ok": true
+    },
+    {
+      "name": "part p5 type known",
+      "ok": true,
+      "detail": "cloze"
+    },
+    {
+      "name": "part p5 count matches questions",
+      "ok": true,
+      "detail": "35 vs 35"
+    },
+    {
+      "name": "sum of part counts === manifest.count",
+      "ok": true
+    },
+    {
+      "name": "no curly quotes left",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "every declared media file exists",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "no orphan media files",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "every media key is used by a question",
+      "ok": true
+    }
+  ],
+  "warnings": [],
+  "errors": []
+}

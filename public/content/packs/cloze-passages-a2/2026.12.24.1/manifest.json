@@ -1,0 +1,12 @@
+{
+  "packId": "cloze-passages-a2",
+  "version": "2026.12.24.1",
+  "schemaVersion": 1,
+  "name": "课文自动完形 · KET 阅读 Part 4–5",
+  "count": 901,
+  "sha256": "67d6d1069f6e7e0901d26ae78e5e54691b48e9bd096e8bf4e9499f6fe904a701",
+  "rawBytes": 502180,
+  "path": "pack.json",
+  "source": "content/source/data/questions-cloze-passages.json",
+  "generatedAt": "2026-12-24T10:43:34.758Z"
+}

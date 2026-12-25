@@ -1,0 +1,12 @@
+{
+  "packId": "ket-reading-b1-2026",
+  "version": "2026.12.24.2",
+  "schemaVersion": 1,
+  "name": "B1 阅读课文",
+  "count": 221,
+  "sha256": "7c9e381e3abebb7fd905120562d6c47f2a4c5150a276d3577d5080d6811ec386",
+  "rawBytes": 959061,
+  "path": "pack.json",
+  "source": "content/source/data/passages",
+  "generatedAt": "2026-12-24T10:54:27.819Z"
+}

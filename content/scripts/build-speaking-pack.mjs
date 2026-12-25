@@ -43,13 +43,15 @@ const outRoot = resolve(root, arg('out', 'public/content/packs'))
 const reportPath = resolve(root, arg('report', `content/reports/speaking-pack-build-${version}.json`))
 const audioReportPath = resolve(root, arg('audio-report', 'content/reports/speaking-audio-verification.json'))
 const validateOnly = process.argv.includes('--validate-only')
+const sourceKind = arg('source-kind', 'ket')
+const ellloSourcePath = resolve(root, arg('elllo-source', 'content/source/data/wordpacks/elllo-speaking-sample.json'))
 
 const PACK_ID = /^[a-z][a-z0-9-]{2,39}$/
 const VERSION = /^\d+(?:\.\d+)*$/
 const SHA256 = /^[a-f0-9]{64}$/
 const ITEM_ID = /^p[12]-\d{2}$/
 const SCENE_ID = /^sp-p[12]-\d{2}$/
-const AUDIO_PATH = /^s\/p[12]-\d{2}(?:-a|-f\d+)?\.mp3$/
+const AUDIO_PATH = /^s\/p[12]-\d{2}(?:-a|-f\d+(?:-a)?)?\.mp3$/
 
 const errors = []
 const warnings = []
@@ -60,6 +62,13 @@ function fail(message) {
 
 if (!PACK_ID.test(packageId)) fail(`invalid packageId: ${packageId}`)
 if (!VERSION.test(version)) fail(`invalid version: ${version}`)
+
+/* ---------- 0. ELLLO 源分支（D-268）：双人对话 → SpeakingPack ---------- */
+
+if (sourceKind === 'elllo') {
+  buildEllloPack()
+  process.exit(0)
+}
 
 /* ---------- 1. 源题表 ---------- */
 
@@ -239,7 +248,7 @@ const built = scenes.map((scene) => {
         tip: '',
         tipErr: null,
         audio: audioPath(`${item.id}-f${index + 1}.mp3`),
-        sampleAudio: '',
+        sampleAudio: audioPath(`${item.id}-f${index + 1}-a.mp3`),
       })
     }
   }
@@ -402,3 +411,112 @@ console.log(
     2,
   ),
 )
+
+/**
+ * ELLLO 双人对话 → SpeakingPack（D-268）。源：{ level, lessons:[{lessonId,title,turns:[{speaker,text}]}] }。
+ * 相邻两轮配对：prompt=前一句、sample=后一句（参考表达）；无音频/无图/无 tip，逐轮 audio 置空（纯文本流程）。
+ */
+function buildEllloPack() {
+  const ELLLO_SCENE = /^sp-[a-z0-9][a-z0-9-]{1,40}$/
+  const ELLLO_ITEM = /^[a-z0-9][a-z0-9-]{1,40}$/
+  if (!existsSync(ellloSourcePath)) fail(`elllo source not found: ${relPath(ellloSourcePath)}`)
+  const src = readJson(ellloSourcePath)
+  // D-273：ELLLO 轮次音频（s/elllo-<lessonId>-<kk>.mp3 / -a.mp3），与 gen-speaking-audio.py 命名一致；
+  // 这里自己读目录（顶层的 audioFiles/audioPath 在本脚本较后才初始化，直接引用会触发 TDZ）。
+  const ellloAudioFiles = existsSync(audioSourceDir)
+    ? new Set(readdirSync(audioSourceDir).filter((name) => name.endsWith('.mp3')))
+    : new Set()
+  const ellloAudio = (name) => (ellloAudioFiles.has(name) ? `s/${name}` : '')
+  const lessons = Array.isArray(src.lessons) ? src.lessons : []
+  if (!lessons.length) fail('elllo source has no lessons')
+
+  const built = []
+  const localErrors = []
+  for (const lesson of lessons) {
+    const lessonId = String(lesson.lessonId ?? '').trim()
+    if (!/^[a-z0-9-]+$/.test(lessonId)) localErrors.push(`invalid elllo lessonId: ${lessonId}`)
+    const sceneId = `sp-elllo-${lessonId}`
+    if (!ELLLO_SCENE.test(sceneId)) localErrors.push(`invalid sceneId: ${sceneId}`)
+    const turnsIn = Array.isArray(lesson.turns) ? lesson.turns : []
+    if (turnsIn.length < 2) localErrors.push(`${lessonId}: need at least 2 turns`)
+    const turns = []
+    for (let i = 0; i + 1 < turnsIn.length; i += 2) {
+      const k = turns.length + 1
+      const itemId = `elllo-${lessonId}-${String(k).padStart(2, '0')}`
+      if (!ELLLO_ITEM.test(itemId)) localErrors.push(`invalid itemId: ${itemId}`)
+      const prompt = String(turnsIn[i]?.text ?? '').trim()
+      const sample = String(turnsIn[i + 1]?.text ?? '').trim()
+      if (!prompt) localErrors.push(`${sceneId}: empty prompt at turn ${k}`)
+      turns.push({ turnId: `${sceneId}-t${k}`, itemId, role: 'examiner', prompt, sample, tip: '', tipErr: null, audio: ellloAudio(`${itemId}.mp3`), sampleAudio: ellloAudio(`${itemId}-a.mp3`) })
+    }
+    if (turnsIn.length % 2 === 1) {
+      const k = turns.length + 1
+      const itemId = `elllo-${lessonId}-${String(k).padStart(2, '0')}`
+      const prompt = String(turnsIn[turnsIn.length - 1]?.text ?? '').trim()
+      if (!prompt) localErrors.push(`${sceneId}: empty prompt at last turn`)
+      turns.push({ turnId: `${sceneId}-t${k}`, itemId, role: 'examiner', prompt, sample: '', tip: '', tipErr: null, audio: ellloAudio(`${itemId}.mp3`), sampleAudio: '' })
+    }
+    if (turns.length === 0) localErrors.push(`${sceneId}: no turns built`)
+    built.push({ sceneId, mode: 'part1', topic: String(lesson.title ?? lessonId), roles: ['examiner', 'child'], img: '', points: [], turns })
+  }
+  const sceneIds = new Set()
+  for (const scene of built) {
+    if (sceneIds.has(scene.sceneId)) localErrors.push(`duplicate sceneId ${scene.sceneId}`)
+    sceneIds.add(scene.sceneId)
+  }
+  if (localErrors.length) {
+    for (const message of localErrors) console.error(`FAIL ${message}`)
+    fail(`${localErrors.length} elllo validation error(s)`)
+  }
+
+  const pack = {
+    schemaVersion: 1,
+    packageId,
+    version,
+    title: packTitle,
+    level: String(src.level ?? 'A2'),
+    modules: ['speaking'],
+    scenes: built,
+  }
+  const packBytes = Buffer.from(JSON.stringify(pack), 'utf8')
+  const packSha = sha256(packBytes)
+  const manifest = {
+    packId: packageId,
+    version,
+    schemaVersion: pack.schemaVersion,
+    name: pack.title,
+    count: pack.scenes.length,
+    sha256: packSha,
+    rawBytes: packBytes.length,
+    path: 'pack.json',
+    source: relPath(ellloSourcePath),
+    generatedAt: new Date().toISOString(),
+  }
+  const outDir = join(outRoot, packageId, version)
+  mkdirSync(outDir, { recursive: true })
+  writeFileSync(join(outDir, 'pack.json'), packBytes)
+  writeFileSync(join(outDir, 'manifest.json'), `${JSON.stringify(manifest, null, 2)}\n`)
+
+  const turnCount = built.reduce((sum, scene) => sum + scene.turns.length, 0)
+  const report = {
+    generatedAt: manifest.generatedAt,
+    packageId,
+    version,
+    title: packTitle,
+    sourceKind: 'elllo',
+    published: true,
+    inputs: { source: relPath(ellloSourcePath), lessons: lessons.length },
+    counts: { scenes: built.length, turns: turnCount, lessons: lessons.length },
+    output: { dir: relPath(outDir), sha256: packSha, rawBytes: packBytes.length },
+  }
+  mkdirSync(dirname(reportPath), { recursive: true })
+  writeFileSync(reportPath, `${JSON.stringify(report, null, 2)}\n`)
+
+  console.log(
+    JSON.stringify(
+      { packageId, version, sourceKind: 'elllo', scenes: built.length, turns: turnCount, sha256: packSha, rawBytes: packBytes.length, outDir: relPath(outDir) },
+      null,
+      2,
+    ),
+  )
+}

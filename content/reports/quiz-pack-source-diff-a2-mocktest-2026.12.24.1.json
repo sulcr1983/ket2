@@ -1,0 +1,730 @@
+{
+  "generatedAt": "2026-12-24T10:43:36.403Z",
+  "questionSource": "content/source/data/questions-a2mocktest.json",
+  "packSource": "content/source/packs-v1/p/ket-builtin-original/2026.11.17/pack.json",
+  "packSourceQuestionUnits": 226,
+  "jsonQuestionObjects": 991,
+  "delta": -765,
+  "contentDifferences": 430,
+  "deltaExplanation": [
+    "题库包按「题」计数：完形填空按空拆成多题（r5 6 题、l2 5 题），文本块不作为题目对象。",
+    "questions.json 按「对象」计数：set-stem 文本块各占 1 个对象，完形填空整篇占 1 个对象。",
+    "因此 226 − 991 = -765。",
+    "逐题比对发现 430 处差异，见 mapping[].problems / packOnly / jsonOnly。"
+  ],
+  "mapping": [
+    {
+      "packPartId": "r1",
+      "packNo": 1,
+      "partNo": 1,
+      "derivedBy": "section+no",
+      "packKind": "mc",
+      "packQuestions": 192,
+      "jsonObjects": 131,
+      "jsonUnits": 131,
+      "stemId": null,
+      "stemType": null,
+      "stemTextMatch": null,
+      "problems": [
+        "r1#1: options differ",
+        "r1#1: image img_chess vs undefined",
+        "r1#2: options differ",
+        "r1#2: answer 2 vs 1",
+        "r1#2: image img_bag vs undefined",
+        "r1#3: options differ",
+        "r1#3: answer 0 vs 2",
+        "r1#3: image img_computer vs undefined",
+        "r1#4: options differ",
+        "r1#4: answer 1 vs 0",
+        "r1#4: image img_football vs undefined",
+        "r1#5: options differ",
+        "r1#5: answer 2 vs 1",
+        "r1#5: image img_shopping vs undefined",
+        "r1#6: options differ",
+        "r1#6: image img_envelope vs undefined",
+        "r1#7: options differ",
+        "r1#7: answer 1 vs 2",
+        "r1#7: image img_piano vs undefined",
+        "r1#8: options differ",
+        "r1#8: answer 2 vs 1",
+        "r1#8: image img_painting vs undefined",
+        "r1#9: options differ",
+        "r1#9: answer 0 vs 1",
+        "r1#9: image img_jacket vs undefined",
+        "r1#10: options differ",
+        "r1#10: answer 2 vs 1",
+        "r1#10: image img_shopping vs undefined",
+        "r1#11: options differ",
+        "r1#12: options differ",
+        "r1#12: answer 1 vs 2",
+        "r1#12: image img_shopping vs undefined",
+        "r1#13: options differ",
+        "r1#13: answer 1 vs 2",
+        "r1#13: image img_swimming_pool vs undefined",
+        "r1#14: options differ",
+        "r1#15: options differ",
+        "r1#15: answer 2 vs 0",
+        "r1#15: image img_envelope vs undefined",
+        "r1#16: options differ",
+        "r1#16: answer 2 vs 0",
+        "r1#16: image img_football vs undefined",
+        "r1#17: options differ",
+        "r1#17: answer 1 vs 2",
+        "r1#17: image img_restaurant vs undefined",
+        "r1#18: options differ",
+        "r1#18: answer 1 vs 0",
+        "r1#18: image img_car vs undefined",
+        "r1#19: options differ",
+        "r1#19: image img_library vs undefined",
+        "r1#20: options differ",
+        "r1#20: answer 1 vs 0",
+        "r1#20: image img_meditation vs undefined",
+        "r1#21: options differ",
+        "r1#21: answer 2 vs 1",
+        "r1#21: image img_restaurant vs undefined",
+        "r1#22: options differ",
+        "r1#22: answer 0 vs 1",
+        "r1#22: image img_library vs undefined",
+        "r1#23: options differ",
+        "r1#23: image img_gym vs undefined",
+        "r1#24: options differ",
+        "r1#24: answer 2 vs 1",
+        "r1#24: image img_cat vs undefined",
+        "r1#25: options differ",
+        "r1#25: answer 1 vs 2",
+        "r1#25: image img_car vs undefined",
+        "r1#26: options differ",
+        "r1#26: answer 1 vs 2",
+        "r1#26: image img_keys vs undefined",
+        "r1#27: options differ",
+        "r1#27: image img_medicine vs undefined",
+        "r1#28: options differ",
+        "r1#28: image img_t_shirt vs undefined",
+        "r1#29: options differ",
+        "r1#29: answer 0 vs 1",
+        "r1#29: image img_drink vs undefined",
+        "r1#30: options differ",
+        "r1#31: options differ",
+        "r1#31: answer 0 vs 2",
+        "r1#31: image img_restaurant vs undefined",
+        "r1#32: options differ",
+        "r1#32: answer 1 vs 0",
+        "r1#32: image img_shopping vs undefined",
+        "r1#33: options differ",
+        "r1#34: options differ",
+        "r1#34: answer 1 vs 0",
+        "r1#34: image img_iron vs undefined",
+        "r1#35: options differ",
+        "r1#35: image img_calendar vs undefined",
+        "r1#36: options differ",
+        "r1#36: image img_picnic vs undefined",
+        "r1#37: options differ",
+        "r1#37: image img_sunglasses vs undefined",
+        "r1#38: options differ",
+        "r1#38: answer 2 vs 0",
+        "r1#38: image img_park vs undefined",
+        "r1#39: options differ",
+        "r1#40: options differ",
+        "r1#40: answer 1 vs 2",
+        "r1#40: image img_gym vs undefined",
+        "r1#41: options differ",
+        "r1#41: answer 0 vs 1",
+        "r1#41: image img_desk vs undefined",
+        "r1#42: options differ",
+        "r1#42: answer 1 vs 2",
+        "r1#42: image img_shopping vs undefined",
+        "r1#43: options differ",
+        "r1#43: answer 1 vs 0",
+        "r1#43: image img_headphones vs undefined",
+        "r1#44: options differ",
+        "r1#44: answer 2 vs 1",
+        "r1#44: image img_guitar vs undefined",
+        "r1#45: options differ",
+        "r1#45: image img_zoo vs undefined",
+        "r1#46: options differ",
+        "r1#46: answer 0 vs 1",
+        "r1#46: image img_credit_card vs undefined",
+        "r1#47: options differ",
+        "r1#47: image img_calendar vs undefined",
+        "r1#48: options differ",
+        "r1#48: answer 2 vs 0",
+        "r1#48: image img_football vs undefined",
+        "r1#49: options differ",
+        "r1#49: answer 1 vs 0",
+        "r1#49: image img_museum vs undefined",
+        "r1#50: options differ",
+        "r1#50: image img_lift vs undefined",
+        "r1#51: options differ",
+        "r1#51: answer 1 vs 0",
+        "r1#52: options differ",
+        "r1#52: image img_restaurant vs undefined",
+        "r1#53: options differ",
+        "r1#53: answer 2 vs 1",
+        "r1#54: options differ",
+        "r1#54: answer 2 vs 1",
+        "r1#54: image img_telephone vs undefined",
+        "r1#55: options differ",
+        "r1#55: answer 1 vs 0",
+        "r1#55: image img_stapler vs undefined",
+        "r1#56: options differ",
+        "r1#56: answer 2 vs 0",
+        "r1#57: options differ",
+        "r1#57: image img_shopping vs undefined",
+        "r1#58: options differ",
+        "r1#58: image img_biscuits vs undefined",
+        "r1#59: options differ",
+        "r1#59: answer 0 vs 2",
+        "r1#59: image img_telephone vs undefined",
+        "r1#60: options differ",
+        "r1#60: answer 1 vs 0",
+        "r1#60: image img_fridge vs undefined",
+        "r1#61: options differ",
+        "r1#61: answer 2 vs 1",
+        "r1#61: image img_umbrella vs undefined",
+        "r1#62: options differ",
+        "r1#62: answer 1 vs 2",
+        "r1#62: image img_cinema vs undefined",
+        "r1#63: options differ",
+        "r1#63: answer 2 vs 1",
+        "r1#63: image img_climate_change vs undefined",
+        "r1#64: options differ",
+        "r1#64: answer 1 vs 2",
+        "r1#64: image img_swimming_pool vs undefined",
+        "r1#65: options differ",
+        "r1#65: answer 0 vs 2",
+        "r1#65: image img_ticket vs undefined",
+        "r1#66: options differ",
+        "r1#66: answer 1 vs 0",
+        "r1#66: image img_shopping vs undefined",
+        "r1#67: options differ",
+        "r1#67: answer 1 vs 2",
+        "r1#68: options differ",
+        "r1#68: image img_shopping vs undefined",
+        "r1#69: options differ",
+        "r1#69: answer 2 vs 1",
+        "r1#69: image img_presentation vs undefined",
+        "r1#70: options differ",
+        "r1#70: image img_restaurant vs undefined",
+        "r1#71: options differ",
+        "r1#71: answer 2 vs 1",
+        "r1#71: image img_emergency_exit vs undefined",
+        "r1#72: options differ",
+        "r1#72: image img_notebook vs undefined",
+        "r1#73: options differ",
+        "r1#73: answer 2 vs 1",
+        "r1#73: image img_beach vs undefined",
+        "r1#74: options differ",
+        "r1#74: image img_dishwasher vs undefined",
+        "r1#75: options differ",
+        "r1#75: answer 1 vs 2",
+        "r1#75: image img_concert vs undefined",
+        "r1#76: options differ",
+        "r1#76: answer 2 vs 0",
+        "r1#76: image img_emergency_exit vs undefined",
+        "r1#77: options differ",
+        "r1#77: answer 0 vs 2",
+        "r1#77: image img_bicycle vs undefined",
+        "r1#78: options differ",
+        "r1#78: answer 1 vs 2",
+        "r1#78: image img_telephone vs undefined",
+        "r1#79: options differ",
+        "r1#80: options differ",
+        "r1#80: image img_aquarium vs undefined",
+        "r1#81: options differ",
+        "r1#81: answer 1 vs 0",
+        "r1#81: image img_cake vs undefined",
+        "r1#82: options differ",
+        "r1#82: answer 2 vs 0",
+        "r1#82: image img_charger vs undefined",
+        "r1#83: options differ",
+        "r1#83: image img_violin vs undefined",
+        "r1#84: options differ",
+        "r1#84: image img_ticket vs undefined",
+        "r1#85: options differ",
+        "r1#85: answer 2 vs 0",
+        "r1#85: image img_telephone vs undefined",
+        "r1#86: options differ",
+        "r1#86: image img_restaurant vs undefined",
+        "r1#87: options differ",
+        "r1#87: answer 1 vs 2",
+        "r1#87: image img_restaurant vs undefined",
+        "r1#88: options differ",
+        "r1#88: answer 0 vs 1",
+        "r1#88: image img_shopping vs undefined",
+        "r1#89: options differ",
+        "r1#89: image img_telephone vs undefined",
+        "r1#90: options differ",
+        "r1#90: image img_plane vs undefined",
+        "r1#91: options differ",
+        "r1#91: answer 2 vs 1",
+        "r1#91: image img_computer vs undefined",
+        "r1#92: options differ",
+        "r1#92: answer 1 vs 0",
+        "r1#92: image img_restaurant vs undefined",
+        "r1#93: options differ",
+        "r1#94: options differ",
+        "r1#94: answer 0 vs 2",
+        "r1#94: image img_envelope vs undefined",
+        "r1#95: options differ",
+        "r1#95: image img_exam vs undefined",
+        "r1#96: options differ",
+        "r1#96: answer 2 vs 0",
+        "r1#96: image img_gym vs undefined",
+        "r1#97: options differ",
+        "r1#97: image img_computer vs undefined",
+        "r1#98: options differ",
+        "r1#98: answer 2 vs 1",
+        "r1#98: image img_gym vs undefined",
+        "r1#99: options differ",
+        "r1#99: answer 1 vs 0",
+        "r1#99: image img_fire vs undefined",
+        "r1#100: options differ",
+        "r1#100: image img_camera vs undefined",
+        "r1#101: options differ",
+        "r1#101: answer 2 vs 0",
+        "r1#102: options differ",
+        "r1#102: answer 1 vs 0",
+        "r1#103: options differ",
+        "r1#103: answer 2 vs 1",
+        "r1#103: image img_restaurant vs undefined",
+        "r1#104: options differ",
+        "r1#104: answer 0 vs 1",
+        "r1#104: image img_painting vs undefined",
+        "r1#105: options differ",
+        "r1#105: answer 0 vs 2",
+        "r1#105: image img_museum vs undefined",
+        "r1#106: options differ",
+        "r1#106: answer 1 vs 0",
+        "r1#107: options differ",
+        "r1#107: answer 2 vs 0",
+        "r1#108: options differ",
+        "r1#108: answer 2 vs 1",
+        "r1#108: image img_restaurant vs undefined",
+        "r1#109: options differ",
+        "r1#109: answer 0 vs 1",
+        "r1#109: image img_football vs undefined",
+        "r1#110: options differ",
+        "r1#110: image img_library vs undefined",
+        "r1#111: options differ",
+        "r1#111: answer 2 vs 1",
+        "r1#111: image img_science vs undefined",
+        "r1#112: options differ",
+        "r1#112: answer 0 vs 1",
+        "r1#112: image img_breakfast vs undefined",
+        "r1#113: options differ",
+        "r1#113: image img_jacket vs undefined",
+        "r1#114: options differ",
+        "r1#114: answer 2 vs 1",
+        "r1#114: image img_swimming_pool vs undefined",
+        "r1#115: options differ",
+        "r1#115: image img_swimming_pool vs undefined",
+        "r1#116: options differ",
+        "r1#116: image img_homework vs undefined",
+        "r1#117: options differ",
+        "r1#117: answer 2 vs 0",
+        "r1#117: image img_shopping vs undefined",
+        "r1#118: options differ",
+        "r1#118: answer 2 vs 1",
+        "r1#118: image img_computer vs undefined",
+        "r1#119: options differ",
+        "r1#119: image img_gym vs undefined",
+        "r1#120: options differ",
+        "r1#120: answer 1 vs 0",
+        "r1#120: image img_fridge vs undefined",
+        "r1#121: options differ",
+        "r1#121: image img_museum vs undefined",
+        "r1#122: options differ",
+        "r1#122: answer 2 vs 1",
+        "r1#123: options differ",
+        "r1#124: options differ",
+        "r1#124: answer 2 vs 1",
+        "r1#124: image img_hotel vs undefined",
+        "r1#125: options differ",
+        "r1#125: answer 1 vs 0",
+        "r1#125: image img_medicine vs undefined",
+        "r1#126: options differ",
+        "r1#126: answer 2 vs 1",
+        "r1#126: image img_ticket vs undefined",
+        "r1#127: options differ",
+        "r1#127: answer 0 vs 1",
+        "r1#127: image img_science vs undefined",
+        "r1#128: options differ",
+        "r1#128: answer 2 vs 1",
+        "r1#128: image img_medicine vs undefined",
+        "r1#129: options differ",
+        "r1#129: answer 2 vs 0",
+        "r1#129: image img_restaurant vs undefined",
+        "r1#130: options differ",
+        "r1#130: answer 0 vs 1",
+        "r1#130: image img_shopping vs undefined",
+        "r1#131: options differ",
+        "r1#131: image img_radiator vs undefined"
+      ]
+    },
+    {
+      "packPartId": "r2",
+      "packNo": 2,
+      "partNo": 2,
+      "derivedBy": "section+no",
+      "packKind": "match",
+      "packQuestions": 7,
+      "jsonObjects": 280,
+      "jsonUnits": 7,
+      "stemId": "a2mt-p2-s01",
+      "stemType": "set-stem",
+      "stemTextMatch": false,
+      "problems": [
+        "stem text differs from JSON blocks",
+        "r2#1: answer letter B vs Text A",
+        "r2#2: answer letter C vs Text A",
+        "r2#3: answer letter A vs Text B",
+        "r2#6: answer letter A vs Text C",
+        "r2#7: answer letter C vs Text B"
+      ]
+    },
+    {
+      "packPartId": "r3",
+      "packNo": 3,
+      "partNo": 3,
+      "derivedBy": "section+no",
+      "packKind": "mc",
+      "packQuestions": 5,
+      "jsonObjects": 216,
+      "jsonUnits": 5,
+      "stemId": "a2mt-p3-s01",
+      "stemType": "set-stem",
+      "stemTextMatch": false,
+      "problems": [
+        "stem text differs from JSON blocks",
+        "r3#1: options differ",
+        "r3#1: answer 0 vs 2",
+        "r3#2: options differ",
+        "r3#3: options differ",
+        "r3#4: options differ",
+        "r3#4: answer 0 vs 1",
+        "r3#5: options differ",
+        "r3#5: answer 2 vs 1"
+      ]
+    },
+    {
+      "packPartId": "r4",
+      "packNo": 4,
+      "partNo": 4,
+      "derivedBy": "section+no",
+      "packKind": "cloze-mc",
+      "packQuestions": 6,
+      "jsonObjects": 329,
+      "jsonUnits": 6,
+      "stemId": "a2mt-p4-s01",
+      "stemType": "set-stem",
+      "stemTextMatch": false,
+      "problems": [
+        "stem text differs from JSON blocks",
+        "r4#1: options differ",
+        "r4#1: answer 2 vs 0",
+        "r4#2: options differ",
+        "r4#3: options differ",
+        "r4#3: answer 2 vs 1",
+        "r4#4: options differ",
+        "r4#4: answer 1 vs 0",
+        "r4#5: options differ",
+        "r4#5: answer 2 vs 0",
+        "r4#6: options differ",
+        "r4#6: answer 1 vs 0"
+      ]
+    },
+    {
+      "packPartId": "r5",
+      "packNo": 5,
+      "partNo": 5,
+      "derivedBy": "section+no",
+      "packKind": "cloze-open",
+      "packQuestions": 6,
+      "jsonObjects": 35,
+      "jsonUnits": 6,
+      "stemId": "a2mt-p5-s01",
+      "stemType": "cloze",
+      "stemTextMatch": false,
+      "problems": [
+        "stem text differs from JSON blocks",
+        "r5#1: accept differs",
+        "r5#2: accept differs",
+        "r5#3: accept differs",
+        "r5#4: accept differs",
+        "r5#5: accept differs",
+        "r5#6: accept differs"
+      ]
+    }
+  ],
+  "packOnly": [
+    {
+      "packPartId": "r1",
+      "no": 132
+    },
+    {
+      "packPartId": "r1",
+      "no": 133
+    },
+    {
+      "packPartId": "r1",
+      "no": 134
+    },
+    {
+      "packPartId": "r1",
+      "no": 135
+    },
+    {
+      "packPartId": "r1",
+      "no": 136
+    },
+    {
+      "packPartId": "r1",
+      "no": 137
+    },
+    {
+      "packPartId": "r1",
+      "no": 138
+    },
+    {
+      "packPartId": "r1",
+      "no": 139
+    },
+    {
+      "packPartId": "r1",
+      "no": 140
+    },
+    {
+      "packPartId": "r1",
+      "no": 141
+    },
+    {
+      "packPartId": "r1",
+      "no": 142
+    },
+    {
+      "packPartId": "r1",
+      "no": 143
+    },
+    {
+      "packPartId": "r1",
+      "no": 144
+    },
+    {
+      "packPartId": "r1",
+      "no": 145
+    },
+    {
+      "packPartId": "r1",
+      "no": 146
+    },
+    {
+      "packPartId": "r1",
+      "no": 147
+    },
+    {
+      "packPartId": "r1",
+      "no": 148
+    },
+    {
+      "packPartId": "r1",
+      "no": 149
+    },
+    {
+      "packPartId": "r1",
+      "no": 150
+    },
+    {
+      "packPartId": "r1",
+      "no": 151
+    },
+    {
+      "packPartId": "r1",
+      "no": 152
+    },
+    {
+      "packPartId": "r1",
+      "no": 153
+    },
+    {
+      "packPartId": "r1",
+      "no": 154
+    },
+    {
+      "packPartId": "r1",
+      "no": 155
+    },
+    {
+      "packPartId": "r1",
+      "no": 156
+    },
+    {
+      "packPartId": "r1",
+      "no": 157
+    },
+    {
+      "packPartId": "r1",
+      "no": 158
+    },
+    {
+      "packPartId": "r1",
+      "no": 159
+    },
+    {
+      "packPartId": "r1",
+      "no": 160
+    },
+    {
+      "packPartId": "r1",
+      "no": 161
+    },
+    {
+      "packPartId": "r1",
+      "no": 162
+    },
+    {
+      "packPartId": "r1",
+      "no": 163
+    },
+    {
+      "packPartId": "r1",
+      "no": 164
+    },
+    {
+      "packPartId": "r1",
+      "no": 165
+    },
+    {
+      "packPartId": "r1",
+      "no": 166
+    },
+    {
+      "packPartId": "r1",
+      "no": 167
+    },
+    {
+      "packPartId": "r1",
+      "no": 168
+    },
+    {
+      "packPartId": "r1",
+      "no": 169
+    },
+    {
+      "packPartId": "r1",
+      "no": 170
+    },
+    {
+      "packPartId": "r1",
+      "no": 171
+    },
+    {
+      "packPartId": "r1",
+      "no": 172
+    },
+    {
+      "packPartId": "r1",
+      "no": 173
+    },
+    {
+      "packPartId": "r1",
+      "no": 174
+    },
+    {
+      "packPartId": "r1",
+      "no": 175
+    },
+    {
+      "packPartId": "r1",
+      "no": 176
+    },
+    {
+      "packPartId": "r1",
+      "no": 177
+    },
+    {
+      "packPartId": "r1",
+      "no": 178
+    },
+    {
+      "packPartId": "r1",
+      "no": 179
+    },
+    {
+      "packPartId": "r1",
+      "no": 180
+    },
+    {
+      "packPartId": "r1",
+      "no": 181
+    },
+    {
+      "packPartId": "r1",
+      "no": 182
+    },
+    {
+      "packPartId": "r1",
+      "no": 183
+    },
+    {
+      "packPartId": "r1",
+      "no": 184
+    },
+    {
+      "packPartId": "r1",
+      "no": 185
+    },
+    {
+      "packPartId": "r1",
+      "no": 186
+    },
+    {
+      "packPartId": "r1",
+      "no": 187
+    },
+    {
+      "packPartId": "r1",
+      "no": 188
+    },
+    {
+      "packPartId": "r1",
+      "no": 189
+    },
+    {
+      "packPartId": "r1",
+      "no": 190
+    },
+    {
+      "packPartId": "r1",
+      "no": 191
+    },
+    {
+      "packPartId": "r1",
+      "no": 192
+    }
+  ],
+  "jsonOnly": [],
+  "unmapped": [
+    {
+      "packPartId": "l1",
+      "packNo": 10,
+      "reason": "no audio and not a reading part"
+    },
+    {
+      "packPartId": "l2",
+      "packNo": 2,
+      "reason": "no audio and not a reading part"
+    }
+  ],
+  "sourceAnomalies": [],
+  "packQuestionsWithoutStemFields": 226,
+  "missingStem": [],
+  "missingStemInScope": [],
+  "excludedForMissingStem": 0,
+  "deferredListening": [],
+  "deferredListeningCount": 0,
+  "notes": [
+    "题库包内题目对象只有 no/opts/answer/img/accept/vocab，没有题干、id、解析；题干与解析全部来自 questions.json。",
+    "本轮入库 991 题（part 1–2–3–4–5），因缺题干剔除 0 题。",
+    "听力等后置对象共 0 个（D-176 第 2 条）；其中 set-stem 的 blocks 为空、题干在 script 里。"
+  ]
+}

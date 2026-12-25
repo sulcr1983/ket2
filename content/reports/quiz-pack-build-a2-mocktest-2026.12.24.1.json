@@ -1,0 +1,107 @@
+{
+  "generatedAt": "2026-12-24T10:43:36.403Z",
+  "bankId": "a2-mocktest",
+  "version": "2026.12.24.1",
+  "title": "A2 Key 阅读题库 · a2-mocktest（Part 1–5）",
+  "level": "A2",
+  "outDir": "public/content/quiz/a2-mocktest/2026.12.24.1",
+  "inputs": {
+    "questions": {
+      "path": "content/source/data/questions-a2mocktest.json",
+      "sha256": "eb03ab56132419ae1086025e639cf6b4ec789144efa8b96c4d1c742d325b8994",
+      "questions": 991
+    },
+    "media": {
+      "path": "content/source/packs-v1/p/ket-builtin-original/2026.11.17/pack.json",
+      "sha256": "e65c37a2de04a96c9fa0940908b1a39b8182f559d1815a6fe4675b1f634d7131"
+    }
+  },
+  "output": {
+    "pack": {
+      "path": "pack.json",
+      "sha256": "40f14f759a4faea1542964a6a913bad0b6f62d2b92ba546cda4b2949e3ff66dc",
+      "rawBytes": 637264
+    },
+    "manifest": {
+      "path": "manifest.json"
+    },
+    "mediaCount": 0,
+    "mediaBytes": 0
+  },
+  "parts": [
+    {
+      "partId": "p1",
+      "name": "Part 1 · 告示与标识",
+      "type": "mc3",
+      "count": 131
+    },
+    {
+      "partId": "p2",
+      "name": "Part 2 · 匹配",
+      "type": "set-stem",
+      "count": 280
+    },
+    {
+      "partId": "p3",
+      "name": "Part 3 · 长文阅读",
+      "type": "set-stem",
+      "count": 216
+    },
+    {
+      "partId": "p4",
+      "name": "Part 4 · 选词填空",
+      "type": "set-stem",
+      "count": 329
+    },
+    {
+      "partId": "p5",
+      "name": "Part 5 · 完形填空",
+      "type": "cloze",
+      "count": 35
+    }
+  ],
+  "counts": {
+    "questions": 991,
+    "byType": {
+      "mc3": 838,
+      "set-stem": 118,
+      "cloze": 35
+    },
+    "byPart": [
+      {
+        "partId": "p1",
+        "count": 131
+      },
+      {
+        "partId": "p2",
+        "count": 280
+      },
+      {
+        "partId": "p3",
+        "count": 216
+      },
+      {
+        "partId": "p4",
+        "count": 329
+      },
+      {
+        "partId": "p5",
+        "count": 35
+      }
+    ],
+    "withImage": 0,
+    "uniqueImages": 0
+  },
+  "quoteNormalization": {
+    "stringsChanged": 0,
+    "replaced": {
+      "‘": 0,
+      "’": 0,
+      "“": 0,
+      "”": 0
+    }
+  },
+  "answerTextEmpty": [],
+  "warnings": [],
+  "media": []
+}

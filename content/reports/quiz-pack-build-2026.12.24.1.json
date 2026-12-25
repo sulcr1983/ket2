@@ -1,0 +1,738 @@
+{
+  "generatedAt": "2026-12-24T10:25:33.435Z",
+  "bankId": "ket-reading-2026",
+  "version": "2026.12.24.1",
+  "title": "KET 阅读 Part 1–5",
+  "level": "A2",
+  "outDir": "public/content/quiz/ket-reading-2026/2026.12.24.1",
+  "inputs": {
+    "questions": {
+      "path": "content/source/data/questions.json",
+      "sha256": "f285e0ede94f6fbf7805c3432623c9244d670af3d7662312ac63eda66294202d",
+      "questions": 221
+    },
+    "media": {
+      "path": "content/source/packs-v1/p/ket-builtin-original/2026.11.17/pack.json",
+      "sha256": "e65c37a2de04a96c9fa0940908b1a39b8182f559d1815a6fe4675b1f634d7131"
+    }
+  },
+  "output": {
+    "pack": {
+      "path": "pack.json",
+      "sha256": "b5b738751eef543b57bc697cfe551570754b051b1be196d170221411f8544ada",
+      "rawBytes": 241664
+    },
+    "manifest": {
+      "path": "manifest.json"
+    },
+    "mediaCount": 74,
+    "mediaBytes": 1244370
+  },
+  "parts": [
+    {
+      "partId": "p1",
+      "name": "Part 1 · 告示与标识",
+      "type": "mc3",
+      "count": 192
+    },
+    {
+      "partId": "p2",
+      "name": "Part 2 · 匹配",
+      "type": "set-stem",
+      "count": 8
+    },
+    {
+      "partId": "p3",
+      "name": "Part 3 · 长文阅读",
+      "type": "set-stem",
+      "count": 6
+    },
+    {
+      "partId": "p4",
+      "name": "Part 4 · 选词填空",
+      "type": "set-stem",
+      "count": 7
+    },
+    {
+      "partId": "p5",
+      "name": "Part 5 · 完形填空",
+      "type": "cloze",
+      "count": 1
+    }
+  ],
+  "counts": {
+    "questions": 214,
+    "byType": {
+      "mc3": 210,
+      "set-stem": 3,
+      "cloze": 1
+    },
+    "byPart": [
+      {
+        "partId": "p1",
+        "count": 192
+      },
+      {
+        "partId": "p2",
+        "count": 8
+      },
+      {
+        "partId": "p3",
+        "count": 6
+      },
+      {
+        "partId": "p4",
+        "count": 7
+      },
+      {
+        "partId": "p5",
+        "count": 1
+      }
+    ],
+    "withImage": 172,
+    "uniqueImages": 74
+  },
+  "quoteNormalization": {
+    "stringsChanged": 34,
+    "replaced": {
+      "‘": 0,
+      "’": 30,
+      "“": 19,
+      "”": 19
+    }
+  },
+  "answerTextEmpty": [
+    "q109",
+    "q110",
+    "q111",
+    "q112",
+    "q113",
+    "q114",
+    "q115",
+    "q116",
+    "q117",
+    "q118",
+    "q119",
+    "q120",
+    "q121",
+    "q122",
+    "q123",
+    "q124",
+    "q125",
+    "q126"
+  ],
+  "warnings": [
+    "pack: q109 answerText is empty（判分以 answer 下标为准）",
+    "pack: q110 answerText is empty（判分以 answer 下标为准）",
+    "pack: q111 answerText is empty（判分以 answer 下标为准）",
+    "pack: q112 answerText is empty（判分以 answer 下标为准）",
+    "pack: q113 answerText is empty（判分以 answer 下标为准）",
+    "pack: q114 answerText is empty（判分以 answer 下标为准）",
+    "pack: q115 answerText is empty（判分以 answer 下标为准）",
+    "pack: q116 answerText is empty（判分以 answer 下标为准）",
+    "pack: q117 answerText is empty（判分以 answer 下标为准）",
+    "pack: q118 answerText is empty（判分以 answer 下标为准）",
+    "pack: q119 answerText is empty（判分以 answer 下标为准）",
+    "pack: q120 answerText is empty（判分以 answer 下标为准）",
+    "pack: q121 answerText is empty（判分以 answer 下标为准）",
+    "pack: q122 answerText is empty（判分以 answer 下标为准）",
+    "pack: q123 answerText is empty（判分以 answer 下标为准）",
+    "pack: q124 answerText is empty（判分以 answer 下标为准）",
+    "pack: q125 answerText is empty（判分以 answer 下标为准）",
+    "pack: q126 answerText is empty（判分以 answer 下标为准）"
+  ],
+  "media": [
+    {
+      "key": "img_chess",
+      "path": "media/img_chess.png",
+      "rawBytes": 34618,
+      "sha256": "9454357f4db6f3d83827a07af9db796fa81955dd30e62ae7ec01ed1c83ed4aed",
+      "width": 500,
+      "height": 500
+    },
+    {
+      "key": "img_bag",
+      "path": "media/img_bag.png",
+      "rawBytes": 7406,
+      "sha256": "363d7596448da1e878d7ea5dadfda0a25034203dcd09ebc1fefc85ee8f67927c",
+      "width": 500,
+      "height": 500
+    },
+    {
+      "key": "img_computer",
+      "path": "media/img_computer.png",
+      "rawBytes": 20121,
+      "sha256": "059de4540d85d2e193d8da10b1acfde855d42f41d3b74ecc2a7438a3eac206c8",
+      "width": 500,
+      "height": 500
+    },
+    {
+      "key": "img_football",
+      "path": "media/img_football.png",
+      "rawBytes": 31907,
+      "sha256": "6fa3b24b9befb202b0ddad78f2b8a6a430e048465c8b552803210ed1ec76d3af",
+      "width": 500,
+      "height": 500
+    },
+    {
+      "key": "img_shopping",
+      "path": "media/img_shopping.png",
+      "rawBytes": 29331,
+      "sha256": "dc13912e4a415106d04bbe45f5919165619bc99f026bc9125fc4720c46e2cadd",
+      "width": 500,
+      "height": 500
+    },
+    {
+      "key": "img_envelope",
+      "path": "media/img_envelope.png",
+      "rawBytes": 6230,
+      "sha256": "fc1b12ef07de1baea5220521d7515a755e1f65f32de55025d48639eb91b5b8c8",
+      "width": 500,
+      "height": 500
+    },
+    {
+      "key": "img_piano",
+      "path": "media/img_piano.png",
+      "rawBytes": 13787,
+      "sha256": "bddb28c5f41b40a878b6dfa7a589ba1f72a8e0552a0a1d2db86176453f4acd09",
+      "width": 500,
+      "height": 500
+    },
+    {
+      "key": "img_painting",
+      "path": "media/img_painting.png",
+      "rawBytes": 17539,
+      "sha256": "d30a04ceed8fa15a017eaa4898799bbae83e9337d70e0838ae62b7ad6c9a9cae",
+      "width": 500,
+      "height": 500
+    },
+    {
+      "key": "img_jacket",
+      "path": "media/img_jacket.png",
+      "rawBytes": 17544,
+      "sha256": "494dbe77e59d5fcc9928a68f9d2fe77ebb5f08390a41e674b9ab4290ad1af7b7",
+      "width": 500,
+      "height": 500
+    },
+    {
+      "key": "img_swimming_pool",
+      "path": "media/img_swimming_pool.png",
+      "rawBytes": 20699,
+      "sha256": "c0ac2b5f3708032729733be4748347d5b2fb301a6bc3bf865a8c29cc2154f64b",
+      "width": 500,
+      "height": 500
+    },
+    {
+      "key": "img_restaurant",
+      "path": "media/img_restaurant.png",
+      "rawBytes": 19206,
+      "sha256": "805c8bcb7621bd335ed10f840a11feaca5c464e37460aaac7cb518b5e3126402",
+      "width": 500,
+      "height": 500
+    },
+    {
+      "key": "img_car",
+      "path": "media/img_car.png",
+      "rawBytes": 10857,
+      "sha256": "2692136707ba7cddb409c6a4a764f231f32c0b99f174c74c61766b37664f84f8",
+      "width": 500,
+      "height": 500
+    },
+    {
+      "key": "img_library",
+      "path": "media/img_library.png",
+      "rawBytes": 26088,
+      "sha256": "cc987a024009ee7e257fd8aed15c946630d422dced19cac104906e7537185d97",
+      "width": 500,
+      "height": 500
+    },
+    {
+      "key": "img_meditation",
+      "path": "media/img_meditation.png",
+      "rawBytes": 18813,
+      "sha256": "4f5ac555a80e6254ccfc78a37c6086e76b4d896c3ef4d2c92e93e0942a051fac",
+      "width": 500,
+      "height": 500
+    },
+    {
+      "key": "img_gym",
+      "path": "media/img_gym.png",
+      "rawBytes": 10673,
+      "sha256": "75f9a1b5a3d9c853186ee1646e648e2b11a886b6b943e59fb07300eb4b5dda99",
+      "width": 500,
+      "height": 500
+    },
+    {
+      "key": "img_cat",
+      "path": "media/img_cat.png",
+      "rawBytes": 8013,
+      "sha256": "3c3498a4b2ab1af31a044eca17b5d03c442468adc4f97e0fb27ac60822a57db2",
+      "width": 500,
+      "height": 500
+    },
+    {
+      "key": "img_keys",
+      "path": "media/img_keys.png",
+      "rawBytes": 15243,
+      "sha256": "685976bea7461e6a4a7dcfd5c08e1fa8e19f2a8108399272fdefa1cc8e9a337e",
+      "width": 500,
+      "height": 500
+    },
+    {
+      "key": "img_medicine",
+      "path": "media/img_medicine.png",
+      "rawBytes": 12100,
+      "sha256": "63de9e1feb99d5a4de043ef643a8ac0686525dc3830664d3880cf64605eb07ca",
+      "width": 500,
+      "height": 500
+    },
+    {
+      "key": "img_t_shirt",
+      "path": "media/img_t_shirt.png",
+      "rawBytes": 4290,
+      "sha256": "ec4bf19ef38dca02a5529aa47699802cffb466806792effc48441cfa18a2d9c9",
+      "width": 500,
+      "height": 500
+    },
+    {
+      "key": "img_drink",
+      "path": "media/img_drink.png",
+      "rawBytes": 20676,
+      "sha256": "256b0d0e8468f4faa44a0edb406fdb7a867cb2b2f4c62c143b1e2725cb62df9f",
+      "width": 500,
+      "height": 500
+    },
+    {
+      "key": "img_iron",
+      "path": "media/img_iron.png",
+      "rawBytes": 16287,
+      "sha256": "ab0e2f0ccb060ad64250c6be690999b7eb1d812fa9cad39e385af515d823eaff",
+      "width": 500,
+      "height": 500
+    },
+    {
+      "key": "img_calendar",
+      "path": "media/img_calendar.png",
+      "rawBytes": 25663,
+      "sha256": "47881eb04bc0ab820811890f7f8003bf5877fca84f64177ca6d88a60364c4b6d",
+      "width": 500,
+      "height": 500
+    },
+    {
+      "key": "img_picnic",
+      "path": "media/img_picnic.png",
+      "rawBytes": 37596,
+      "sha256": "b2ad07a8cda89931ddafe118a63c0f206c6e61d4a94ebf6ba2c5e4414251a924",
+      "width": 500,
+      "height": 500
+    },
+    {
+      "key": "img_sunglasses",
+      "path": "media/img_sunglasses.png",
+      "rawBytes": 11617,
+      "sha256": "373b2c8b348d9ae3a2d6268e71044e28270982ec9c7a8eb2bdd61ba5aae261d7",
+      "width": 500,
+      "height": 500
+    },
+    {
+      "key": "img_park",
+      "path": "media/img_park.png",
+      "rawBytes": 39589,
+      "sha256": "161eed64971ea9dda69556423460a05d26f87b6f955f820f40041c600064850e",
+      "width": 500,
+      "height": 500
+    },
+    {
+      "key": "img_desk",
+      "path": "media/img_desk.png",
+      "rawBytes": 1006,
+      "sha256": "2a9893033b1d99059821bb9506e1c25a2de5ca7d1e8ec2986b9abe818c833904",
+      "width": 500,
+      "height": 500
+    },
+    {
+      "key": "img_headphones",
+      "path": "media/img_headphones.png",
+      "rawBytes": 6949,
+      "sha256": "f40eedb04aa3c569cdd12011560ae8457327caa3a9e7e6910055d2ad754d7522",
+      "width": 500,
+      "height": 500
+    },
+    {
+      "key": "img_guitar",
+      "path": "media/img_guitar.png",
+      "rawBytes": 17041,
+      "sha256": "60791f1d856eb468e9e034ecfca3d18d81100a149bc3ddb2c7ecc137f3023449",
+      "width": 500,
+      "height": 500
+    },
+    {
+      "key": "img_zoo",
+      "path": "media/img_zoo.png",
+      "rawBytes": 27782,
+      "sha256": "65840f321866c75be986955db839980da975d0d21b6e6c0a24e0076082e7e943",
+      "width": 500,
+      "height": 500
+    },
+    {
+      "key": "img_credit_card",
+      "path": "media/img_credit_card.png",
+      "rawBytes": 18257,
+      "sha256": "574536370aa455e047ec1cb02c970696ca68ebe35306bb87f4893e0a3bfc0a74",
+      "width": 500,
+      "height": 500
+    },
+    {
+      "key": "img_museum",
+      "path": "media/img_museum.png",
+      "rawBytes": 17849,
+      "sha256": "0410cb1cc768018ca83139e7ce37998a9450cc0e705f72108c5a5e65bb4bf00c",
+      "width": 500,
+      "height": 500
+    },
+    {
+      "key": "img_lift",
+      "path": "media/img_lift.png",
+      "rawBytes": 8615,
+      "sha256": "0a8ce119dc0df680d65a49e3844d16660ea2bdd3a2a188166188dbf5f05579ae",
+      "width": 500,
+      "height": 500
+    },
+    {
+      "key": "img_telephone",
+      "path": "media/img_telephone.png",
+      "rawBytes": 15955,
+      "sha256": "864b6378b163b2914d81ef77e27774ace024baaed1596d37384600010a392c2b",
+      "width": 500,
+      "height": 500
+    },
+    {
+      "key": "img_stapler",
+      "path": "media/img_stapler.png",
+      "rawBytes": 15887,
+      "sha256": "c7b5e11b5ebe2ab07fe35cbd0a82c6bf98e685c7535e3018223c036d757b0f56",
+      "width": 500,
+      "height": 500
+    },
+    {
+      "key": "img_biscuits",
+      "path": "media/img_biscuits.png",
+      "rawBytes": 18433,
+      "sha256": "8eca2a4b39568088ccabab9d9e817fe781bbb734415b432c9e1763e90d3b8347",
+      "width": 500,
+      "height": 500
+    },
+    {
+      "key": "img_fridge",
+      "path": "media/img_fridge.png",
+      "rawBytes": 13036,
+      "sha256": "27b43be10e8f40d9850823efbf14ff505c351a0ae4e8509584c1b061cc76cb1e",
+      "width": 500,
+      "height": 500
+    },
+    {
+      "key": "img_umbrella",
+      "path": "media/img_umbrella.png",
+      "rawBytes": 9359,
+      "sha256": "9ece5a46db2b1351a181d32e1256a0ff780d65469c9c5314f940dd5a59677b9c",
+      "width": 500,
+      "height": 500
+    },
+    {
+      "key": "img_cinema",
+      "path": "media/img_cinema.png",
+      "rawBytes": 26025,
+      "sha256": "0e243c6ba14fcd9c680754102614d1ee01989d9a0cf2ec361dc0deb4a94bee33",
+      "width": 500,
+      "height": 500
+    },
+    {
+      "key": "img_climate_change",
+      "path": "media/img_climate_change.png",
+      "rawBytes": 24315,
+      "sha256": "e5f019f11eccc59575d904d9430efaff546152694275aaecdf55f30a981d69f9",
+      "width": 500,
+      "height": 500
+    },
+    {
+      "key": "img_ticket",
+      "path": "media/img_ticket.png",
+      "rawBytes": 21220,
+      "sha256": "7fd6e49431bf89a9ef34c1e452dcf079bda3deed625d2209bd35f7cd2b8fdf37",
+      "width": 500,
+      "height": 500
+    },
+    {
+      "key": "img_presentation",
+      "path": "media/img_presentation.png",
+      "rawBytes": 14158,
+      "sha256": "07202be0b812d1d567fa9ef927449756f5f1069ccab686e09e446f363739e31a",
+      "width": 500,
+      "height": 500
+    },
+    {
+      "key": "img_emergency_exit",
+      "path": "media/img_emergency_exit.png",
+      "rawBytes": 3755,
+      "sha256": "9ef705e5a2e7ad65d3f1bfa485cc830da3ca0d92eb548070512612cbd557a0af",
+      "width": 500,
+      "height": 500
+    },
+    {
+      "key": "img_notebook",
+      "path": "media/img_notebook.png",
+      "rawBytes": 15082,
+      "sha256": "94a76839f36f4b0912092681431e46300e9faae45f5a152fd32b2cd3f44e1b70",
+      "width": 500,
+      "height": 500
+    },
+    {
+      "key": "img_beach",
+      "path": "media/img_beach.png",
+      "rawBytes": 21095,
+      "sha256": "7d69903158d07a3a13acdb2755d7073efc40e956e9c72e0a90e19435a3aa3a29",
+      "width": 500,
+      "height": 500
+    },
+    {
+      "key": "img_dishwasher",
+      "path": "media/img_dishwasher.png",
+      "rawBytes": 8837,
+      "sha256": "1e05107a062a3a92340620d448a89b05831007b6ddc30e45e2192e7b63d356aa",
+      "width": 500,
+      "height": 500
+    },
+    {
+      "key": "img_concert",
+      "path": "media/img_concert.png",
+      "rawBytes": 27864,
+      "sha256": "653be4424aca329e8c63bbf52576a7b2bd4e0a3e6371121def111b7eb21a8037",
+      "width": 500,
+      "height": 500
+    },
+    {
+      "key": "img_bicycle",
+      "path": "media/img_bicycle.png",
+      "rawBytes": 21282,
+      "sha256": "ab188848bd242b647ab19e16a4aafa2c998ce1513b971dd95836e1176d73aa9b",
+      "width": 500,
+      "height": 500
+    },
+    {
+      "key": "img_aquarium",
+      "path": "media/img_aquarium.png",
+      "rawBytes": 22374,
+      "sha256": "5bac016f8ea2d20e3c2a7c2894718be244ae36f9fc0c2e662fae64b72afb75fe",
+      "width": 500,
+      "height": 500
+    },
+    {
+      "key": "img_cake",
+      "path": "media/img_cake.png",
+      "rawBytes": 19736,
+      "sha256": "45928b413d3016e14706a42859242dd3ff21f48eb7914c7e6051376cabfe7423",
+      "width": 500,
+      "height": 500
+    },
+    {
+      "key": "img_charger",
+      "path": "media/img_charger.png",
+      "rawBytes": 17949,
+      "sha256": "84eaef2ed10f26c65f62204e016b9784f4ed07d2844046818084c1a62e953a29",
+      "width": 500,
+      "height": 500
+    },
+    {
+      "key": "img_violin",
+      "path": "media/img_violin.png",
+      "rawBytes": 16680,
+      "sha256": "36099eb5a2a2b99e9475822cccce5b4e6e9d1f78820c88eb2399bb832dfb0ab5",
+      "width": 500,
+      "height": 500
+    },
+    {
+      "key": "img_plane",
+      "path": "media/img_plane.png",
+      "rawBytes": 9154,
+      "sha256": "fade3faaab5c97dd48cbe86e66182d6bbfaefece7eae3244ccc9086c278dd90e",
+      "width": 500,
+      "height": 500
+    },
+    {
+      "key": "img_exam",
+      "path": "media/img_exam.png",
+      "rawBytes": 8041,
+      "sha256": "bccfa4c658e4639b3e7faefbc64701d1aa9607089b232b189c01b8adedc9fc48",
+      "width": 500,
+      "height": 500
+    },
+    {
+      "key": "img_fire",
+      "path": "media/img_fire.png",
+      "rawBytes": 19149,
+      "sha256": "9e08047dcc44be0c599d7c513a9ad5d6e6c26bcc8e4b45d55f3c175e6b7d6ebb",
+      "width": 500,
+      "height": 500
+    },
+    {
+      "key": "img_camera",
+      "path": "media/img_camera.png",
+      "rawBytes": 25526,
+      "sha256": "f348fc1bbce602288e3109c77a3d18fd073f514744ddd47917fbd44c6460e864",
+      "width": 500,
+      "height": 500
+    },
+    {
+      "key": "img_science",
+      "path": "media/img_science.png",
+      "rawBytes": 8065,
+      "sha256": "915f7a1d5a1bf0a9a836b8dfec69897b4af54e03671f50a6c745930909de0db0",
+      "width": 500,
+      "height": 500
+    },
+    {
+      "key": "img_breakfast",
+      "path": "media/img_breakfast.png",
+      "rawBytes": 25644,
+      "sha256": "5e6d50ea88ca73fee1226c842e4f71f95cbcf5367771ce9122592b0a2a48c069",
+      "width": 500,
+      "height": 500
+    },
+    {
+      "key": "img_homework",
+      "path": "media/img_homework.png",
+      "rawBytes": 19646,
+      "sha256": "27735e594eff36f471a75b503cfcf7a2b46a20e07e852cd0f57a7d63e1bad63a",
+      "width": 500,
+      "height": 500
+    },
+    {
+      "key": "img_hotel",
+      "path": "media/img_hotel.png",
+      "rawBytes": 9570,
+      "sha256": "c1f101c6c61d317e8951fa2edb284aa7fe797a099be8dc0d2bf42befb022664f",
+      "width": 500,
+      "height": 500
+    },
+    {
+      "key": "img_radiator",
+      "path": "media/img_radiator.png",
+      "rawBytes": 7792,
+      "sha256": "ad0e3f0582e96de64d9ef2dd3b0ba648b37ae77cc40f0c06fbc0f354e1d5cf40",
+      "width": 500,
+      "height": 500
+    },
+    {
+      "key": "img_petrol_station",
+      "path": "media/img_petrol_station.png",
+      "rawBytes": 12767,
+      "sha256": "26f623bcade1058ecad0df1bc22c475db450166bfd422b4b4f3639bc3f402080",
+      "width": 500,
+      "height": 500
+    },
+    {
+      "key": "img_barbecue",
+      "path": "media/img_barbecue.png",
+      "rawBytes": 15770,
+      "sha256": "9e9ab3af1d9878d005d366a6585b7cf65974e5dc16fe82fb9babdffe93f56a93",
+      "width": 500,
+      "height": 500
+    },
+    {
+      "key": "img_party",
+      "path": "media/img_party.png",
+      "rawBytes": 31251,
+      "sha256": "af02ffd86584beebf77c6ba854448e11d270ce4c4c090392b3a637ee8ad01ba4",
+      "width": 500,
+      "height": 500
+    },
+    {
+      "key": "img_washing_machine",
+      "path": "media/img_washing_machine.png",
+      "rawBytes": 11851,
+      "sha256": "ef4adf10f983438a56ce24cd5ba737ffce505507742014008c23bd53152f7b91",
+      "width": 500,
+      "height": 500
+    },
+    {
+      "key": "img_book",
+      "path": "media/img_book.png",
+      "rawBytes": 6340,
+      "sha256": "8028be97777566ea164b45b2135ae3b5bf00be73fdcd0c12239f615998813fd7",
+      "width": 500,
+      "height": 500
+    },
+    {
+      "key": "img_shower",
+      "path": "media/img_shower.png",
+      "rawBytes": 15792,
+      "sha256": "157e4a4753dc02182236ef0084141bcaa39744977694b019d9fc45a85d1bc68e",
+      "width": 500,
+      "height": 500
+    },
+    {
+      "key": "img_tennis",
+      "path": "media/img_tennis.png",
+      "rawBytes": 22513,
+      "sha256": "1b9b5e5f54c868cabb6d37cb57b55dd455e5582cee70916251e5b719f3b72632",
+      "width": 500,
+      "height": 500
+    },
+    {
+      "key": "img_rubbish_bin",
+      "path": "media/img_rubbish_bin.png",
+      "rawBytes": 17067,
+      "sha256": "e8a23f09966814a91a502db2fc0bdc81275cfc376f745d2e20b26f37beef5055",
+      "width": 500,
+      "height": 500
+    },
+    {
+      "key": "img_train",
+      "path": "media/img_train.png",
+      "rawBytes": 5359,
+      "sha256": "fe62e55a99dfc43acb050ba413393fb3c8f0f2dff0f569e959d7c491f22ab447",
+      "width": 500,
+      "height": 500
+    },
+    {
+      "key": "img_nuts",
+      "path": "media/img_nuts.png",
+      "rawBytes": 13134,
+      "sha256": "e20862cbd2d337736764887bf4b6d28291d5365a460dcd0ece206498b468a03a",
+      "width": 500,
+      "height": 500
+    },
+    {
+      "key": "img_bell",
+      "path": "media/img_bell.png",
+      "rawBytes": 16565,
+      "sha256": "d499384b9a592c831a860bd9a6b881125a804c2fa9983766e5f2e170c908106c",
+      "width": 500,
+      "height": 500
+    },
+    {
+      "key": "img_maths",
+      "path": "media/img_maths.png",
+      "rawBytes": 9301,
+      "sha256": "d7e42847b23cbbc5f83bb2abae5b09097b9627d610e605b31f3b24b2a51a4d91",
+      "width": 500,
+      "height": 500
+    },
+    {
+      "key": "img_bus",
+      "path": "media/img_bus.png",
+      "rawBytes": 7119,
+      "sha256": "c083c6c5148fcf924683a6979bc864b636551b308a071ba4b30881a553243c9a",
+      "width": 500,
+      "height": 500
+    },
+    {
+      "key": "img_trolley",
+      "path": "media/img_trolley.png",
+      "rawBytes": 20520,
+      "sha256": "2fb0a200d0ed5b186528457f8a6e411c611fcc86405e43a682930d0ddbf3bf79",
+      "width": 500,
+      "height": 500
+    }
+  ]
+}

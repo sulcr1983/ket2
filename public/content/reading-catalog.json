@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": "2026-12-24T15:06:46.493Z",
+  "packs": [
+    {
+      "packId": "ket-reading-a2-2026",
+      "version": "2026.12.24.2",
+      "name": "A2 阅读课文",
+      "intro": "A2 级精选双语课文，逐句音频 + 点词查义，起步更轻松",
+      "level": "A2",
+      "baseUrl": "/content/packs/ket-reading-a2-2026/2026.12.24.2"
+    },
+    {
+      "packId": "ket-reading-b1-2026",
+      "version": "2026.12.24.2",
+      "name": "B1 阅读课文",
+      "intro": "B1 进阶双语课文，逐句音频 + 点词查义，练 KET 长句阅读",
+      "level": "B1",
+      "baseUrl": "/content/packs/ket-reading-b1-2026/2026.12.24.2"
+    }
+  ]
+}

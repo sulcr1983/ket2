@@ -1,0 +1,2216 @@
+{
+  "generatedAt": "2026-12-24T10:54:27.819Z",
+  "audioSource": "content/source/audio/passage",
+  "counts": {
+    "passages": 348,
+    "ok": 348,
+    "none": 0,
+    "audioFiles": 1739,
+    "audioBytes": 59251824
+  },
+  "downgraded": [],
+  "passages": [
+    {
+      "passageId": "cefr-a2-1-s1",
+      "sentences": 6,
+      "audio": 6,
+      "status": "ok"
+    },
+    {
+      "passageId": "cefr-a2-1-s2",
+      "sentences": 6,
+      "audio": 6,
+      "status": "ok"
+    },
+    {
+      "passageId": "cefr-a2-1-s3",
+      "sentences": 2,
+      "audio": 2,
+      "status": "ok"
+    },
+    {
+      "passageId": "cefr-a2-10-s1",
+      "sentences": 7,
+      "audio": 7,
+      "status": "ok"
+    },
+    {
+      "passageId": "cefr-a2-10-s2",
+      "sentences": 5,
+      "audio": 5,
+      "status": "ok"
+    },
+    {
+      "passageId": "cefr-a2-10-s3",
+      "sentences": 3,
+      "audio": 3,
+      "status": "ok"
+    },
+    {
+      "passageId": "cefr-a2-11-s1",
+      "sentences": 8,
+      "audio": 8,
+      "status": "ok"
+    },
+    {
+      "passageId": "cefr-a2-12-s1",
+      "sentences": 8,
+      "audio": 8,
+      "status": "ok"
+    },
+    {
+      "passageId": "cefr-a2-12-s2",
+      "sentences": 3,
+      "audio": 3,
+      "status": "ok"
+    },
+    {
+      "passageId": "cefr-a2-13-s1",
+      "sentences": 7,
+      "audio": 7,
+      "status": "ok"
+    },
+    {
+      "passageId": "cefr-a2-13-s2",
+      "sentences": 6,
+      "audio": 6,
+      "status": "ok"
+    },
+    {
+      "passageId": "cefr-a2-13-s3",
+      "sentences": 3,
+      "audio": 3,
+      "status": "ok"
+    },
+    {
+      "passageId": "cefr-a2-14-s1",
+      "sentences": 9,
+      "audio": 9,
+      "status": "ok"
+    },
+    {
+      "passageId": "cefr-a2-15-s1",
+      "sentences": 9,
+      "audio": 9,
+      "status": "ok"
+    },
+    {
+      "passageId": "cefr-a2-16-s1",
+      "sentences": 4,
+      "audio": 4,
+      "status": "ok"
+    },
+    {
+      "passageId": "cefr-a2-16-s2",
+      "sentences": 7,
+      "audio": 7,
+      "status": "ok"
+    },
+    {
+      "passageId": "cefr-a2-16-s3",
+      "sentences": 3,
+      "audio": 3,
+      "status": "ok"
+    },
+    {
+      "passageId": "cefr-a2-17-s1",
+      "sentences": 6,
+      "audio": 6,
+      "status": "ok"
+    },
+    {
+      "passageId": "cefr-a2-17-s2",
+      "sentences": 3,
+      "audio": 3,
+      "status": "ok"
+    },
+    {
+      "passageId": "cefr-a2-18-s1",
+      "sentences": 16,
+      "audio": 16,
+      "status": "ok"
+    },
+    {
+      "passageId": "cefr-a2-19-s1",
+      "sentences": 5,
+      "audio": 5,
+      "status": "ok"
+    },
+    {
+      "passageId": "cefr-a2-19-s2",
+      "sentences": 6,
+      "audio": 6,
+      "status": "ok"
+    },
+    {
+      "passageId": "cefr-a2-19-s3",
+      "sentences": 2,
+      "audio": 2,
+      "status": "ok"
+    },
+    {
+      "passageId": "cefr-a2-2-s1",
+      "sentences": 6,
+      "audio": 6,
+      "status": "ok"
+    },
+    {
+      "passageId": "cefr-a2-2-s2",
+      "sentences": 3,
+      "audio": 3,
+      "status": "ok"
+    },
+    {
+      "passageId": "cefr-a2-20-s1",
+      "sentences": 5,
+      "audio": 5,
+      "status": "ok"
+    },
+    {
+      "passageId": "cefr-a2-21-s1",
+      "sentences": 10,
+      "audio": 10,
+      "status": "ok"
+    },
+    {
+      "passageId": "cefr-a2-22-s1",
+      "sentences": 5,
+      "audio": 5,
+      "status": "ok"
+    },
+    {
+      "passageId": "cefr-a2-22-s2",
+      "sentences": 13,
+      "audio": 13,
+      "status": "ok"
+    },
+    {
+      "passageId": "cefr-a2-22-s3",
+      "sentences": 2,
+      "audio": 2,
+      "status": "ok"
+    },
+    {
+      "passageId": "cefr-a2-23-s1",
+      "sentences": 7,
+      "audio": 7,
+      "status": "ok"
+    },
+    {
+      "passageId": "cefr-a2-23-s2",
+      "sentences": 3,
+      "audio": 3,
+      "status": "ok"
+    },
+    {
+      "passageId": "cefr-a2-24-s1",
+      "sentences": 8,
+      "audio": 8,
+      "status": "ok"
+    },
+    {
+      "passageId": "cefr-a2-25-s1",
+      "sentences": 6,
+      "audio": 6,
+      "status": "ok"
+    },
+    {
+      "passageId": "cefr-a2-25-s2",
+      "sentences": 6,
+      "audio": 6,
+      "status": "ok"
+    },
+    {
+      "passageId": "cefr-a2-26-s1",
+      "sentences": 8,
+      "audio": 8,
+      "status": "ok"
+    },
+    {
+      "passageId": "cefr-a2-26-s2",
+      "sentences": 3,
+      "audio": 3,
+      "status": "ok"
+    },
+    {
+      "passageId": "cefr-a2-27-s1",
+      "sentences": 11,
+      "audio": 11,
+      "status": "ok"
+    },
+    {
+      "passageId": "cefr-a2-28-s1",
+      "sentences": 6,
+      "audio": 6,
+      "status": "ok"
+    },
+    {
+      "passageId": "cefr-a2-28-s2",
+      "sentences": 6,
+      "audio": 6,
+      "status": "ok"
+    },
+    {
+      "passageId": "cefr-a2-29-s1",
+      "sentences": 8,
+      "audio": 8,
+      "status": "ok"
+    },
+    {
+      "passageId": "cefr-a2-29-s2",
+      "sentences": 2,
+      "audio": 2,
+      "status": "ok"
+    },
+    {
+      "passageId": "cefr-a2-3-s1",
+      "sentences": 8,
+      "audio": 8,
+      "status": "ok"
+    },
+    {
+      "passageId": "cefr-a2-30-s1",
+      "sentences": 7,
+      "audio": 7,
+      "status": "ok"
+    },
+    {
+      "passageId": "cefr-a2-31-s1",
+      "sentences": 7,
+      "audio": 7,
+      "status": "ok"
+    },
+    {
+      "passageId": "cefr-a2-31-s2",
+      "sentences": 8,
+      "audio": 8,
+      "status": "ok"
+    },
+    {
+      "passageId": "cefr-a2-31-s3",
+      "sentences": 3,
+      "audio": 3,
+      "status": "ok"
+    },
+    {
+      "passageId": "cefr-a2-32-s1",
+      "sentences": 5,
+      "audio": 5,
+      "status": "ok"
+    },
+    {
+      "passageId": "cefr-a2-32-s2",
+      "sentences": 2,
+      "audio": 2,
+      "status": "ok"
+    },
+    {
+      "passageId": "cefr-a2-33-s1",
+      "sentences": 10,
+      "audio": 10,
+      "status": "ok"
+    },
+    {
+      "passageId": "cefr-a2-34-s1",
+      "sentences": 4,
+      "audio": 4,
+      "status": "ok"
+    },
+    {
+      "passageId": "cefr-a2-34-s2",
+      "sentences": 7,
+      "audio": 7,
+      "status": "ok"
+    },
+    {
+      "passageId": "cefr-a2-35-s1",
+      "sentences": 5,
+      "audio": 5,
+      "status": "ok"
+    },
+    {
+      "passageId": "cefr-a2-35-s2",
+      "sentences": 2,
+      "audio": 2,
+      "status": "ok"
+    },
+    {
+      "passageId": "cefr-a2-36-s1",
+      "sentences": 7,
+      "audio": 7,
+      "status": "ok"
+    },
+    {
+      "passageId": "cefr-a2-37-s1",
+      "sentences": 4,
+      "audio": 4,
+      "status": "ok"
+    },
+    {
+      "passageId": "cefr-a2-37-s2",
+      "sentences": 6,
+      "audio": 6,
+      "status": "ok"
+    },
+    {
+      "passageId": "cefr-a2-37-s3",
+      "sentences": 4,
+      "audio": 4,
+      "status": "ok"
+    },
+    {
+      "passageId": "cefr-a2-38-s1",
+      "sentences": 7,
+      "audio": 7,
+      "status": "ok"
+    },
+    {
+      "passageId": "cefr-a2-38-s2",
+      "sentences": 5,
+      "audio": 5,
+      "status": "ok"
+    },
+    {
+      "passageId": "cefr-a2-39-s1",
+      "sentences": 7,
+      "audio": 7,
+      "status": "ok"
+    },
+    {
+      "passageId": "cefr-a2-4-s1",
+      "sentences": 5,
+      "audio": 5,
+      "status": "ok"
+    },
+    {
+      "passageId": "cefr-a2-4-s2",
+      "sentences": 6,
+      "audio": 6,
+      "status": "ok"
+    },
+    {
+      "passageId": "cefr-a2-40-s1",
+      "sentences": 6,
+      "audio": 6,
+      "status": "ok"
+    },
+    {
+      "passageId": "cefr-a2-40-s2",
+      "sentences": 12,
+      "audio": 12,
+      "status": "ok"
+    },
+    {
+      "passageId": "cefr-a2-41-s1",
+      "sentences": 6,
+      "audio": 6,
+      "status": "ok"
+    },
+    {
+      "passageId": "cefr-a2-41-s2",
+      "sentences": 4,
+      "audio": 4,
+      "status": "ok"
+    },
+    {
+      "passageId": "cefr-a2-42-s1",
+      "sentences": 9,
+      "audio": 9,
+      "status": "ok"
+    },
+    {
+      "passageId": "cefr-a2-43-s1",
+      "sentences": 5,
+      "audio": 5,
+      "status": "ok"
+    },
+    {
+      "passageId": "cefr-a2-43-s2",
+      "sentences": 8,
+      "audio": 8,
+      "status": "ok"
+    },
+    {
+      "passageId": "cefr-a2-43-s3",
+      "sentences": 3,
+      "audio": 3,
+      "status": "ok"
+    },
+    {
+      "passageId": "cefr-a2-44-s1",
+      "sentences": 5,
+      "audio": 5,
+      "status": "ok"
+    },
+    {
+      "passageId": "cefr-a2-44-s2",
+      "sentences": 3,
+      "audio": 3,
+      "status": "ok"
+    },
+    {
+      "passageId": "cefr-a2-45-s1",
+      "sentences": 10,
+      "audio": 10,
+      "status": "ok"
+    },
+    {
+      "passageId": "cefr-a2-46-s1",
+      "sentences": 6,
+      "audio": 6,
+      "status": "ok"
+    },
+    {
+      "passageId": "cefr-a2-46-s2",
+      "sentences": 6,
+      "audio": 6,
+      "status": "ok"
+    },
+    {
+      "passageId": "cefr-a2-46-s3",
+      "sentences": 2,
+      "audio": 2,
+      "status": "ok"
+    },
+    {
+      "passageId": "cefr-a2-47-s1",
+      "sentences": 5,
+      "audio": 5,
+      "status": "ok"
+    },
+    {
+      "passageId": "cefr-a2-47-s2",
+      "sentences": 3,
+      "audio": 3,
+      "status": "ok"
+    },
+    {
+      "passageId": "cefr-a2-48-s1",
+      "sentences": 10,
+      "audio": 10,
+      "status": "ok"
+    },
+    {
+      "passageId": "cefr-a2-49-s1",
+      "sentences": 8,
+      "audio": 8,
+      "status": "ok"
+    },
+    {
+      "passageId": "cefr-a2-49-s2",
+      "sentences": 7,
+      "audio": 7,
+      "status": "ok"
+    },
+    {
+      "passageId": "cefr-a2-49-s3",
+      "sentences": 2,
+      "audio": 2,
+      "status": "ok"
+    },
+    {
+      "passageId": "cefr-a2-5-s1",
+      "sentences": 9,
+      "audio": 9,
+      "status": "ok"
+    },
+    {
+      "passageId": "cefr-a2-50-s1",
+      "sentences": 5,
+      "audio": 5,
+      "status": "ok"
+    },
+    {
+      "passageId": "cefr-a2-50-s2",
+      "sentences": 2,
+      "audio": 2,
+      "status": "ok"
+    },
+    {
+      "passageId": "cefr-a2-51-s1",
+      "sentences": 8,
+      "audio": 8,
+      "status": "ok"
+    },
+    {
+      "passageId": "cefr-a2-52-s1",
+      "sentences": 4,
+      "audio": 4,
+      "status": "ok"
+    },
+    {
+      "passageId": "cefr-a2-52-s2",
+      "sentences": 5,
+      "audio": 5,
+      "status": "ok"
+    },
+    {
+      "passageId": "cefr-a2-52-s3",
+      "sentences": 6,
+      "audio": 6,
+      "status": "ok"
+    },
+    {
+      "passageId": "cefr-a2-53-s1",
+      "sentences": 4,
+      "audio": 4,
+      "status": "ok"
+    },
+    {
+      "passageId": "cefr-a2-53-s2",
+      "sentences": 3,
+      "audio": 3,
+      "status": "ok"
+    },
+    {
+      "passageId": "cefr-a2-54-s1",
+      "sentences": 7,
+      "audio": 7,
+      "status": "ok"
+    },
+    {
+      "passageId": "cefr-a2-55-s1",
+      "sentences": 6,
+      "audio": 6,
+      "status": "ok"
+    },
+    {
+      "passageId": "cefr-a2-55-s2",
+      "sentences": 6,
+      "audio": 6,
+      "status": "ok"
+    },
+    {
+      "passageId": "cefr-a2-55-s3",
+      "sentences": 3,
+      "audio": 3,
+      "status": "ok"
+    },
+    {
+      "passageId": "cefr-a2-56-s1",
+      "sentences": 8,
+      "audio": 8,
+      "status": "ok"
+    },
+    {
+      "passageId": "cefr-a2-56-s2",
+      "sentences": 3,
+      "audio": 3,
+      "status": "ok"
+    },
+    {
+      "passageId": "cefr-a2-57-s1",
+      "sentences": 9,
+      "audio": 9,
+      "status": "ok"
+    },
+    {
+      "passageId": "cefr-a2-58-s1",
+      "sentences": 4,
+      "audio": 4,
+      "status": "ok"
+    },
+    {
+      "passageId": "cefr-a2-58-s2",
+      "sentences": 7,
+      "audio": 7,
+      "status": "ok"
+    },
+    {
+      "passageId": "cefr-a2-58-s3",
+      "sentences": 3,
+      "audio": 3,
+      "status": "ok"
+    },
+    {
+      "passageId": "cefr-a2-59-s1",
+      "sentences": 7,
+      "audio": 7,
+      "status": "ok"
+    },
+    {
+      "passageId": "cefr-a2-59-s2",
+      "sentences": 4,
+      "audio": 4,
+      "status": "ok"
+    },
+    {
+      "passageId": "cefr-a2-6-s1",
+      "sentences": 10,
+      "audio": 10,
+      "status": "ok"
+    },
+    {
+      "passageId": "cefr-a2-60-s1",
+      "sentences": 8,
+      "audio": 8,
+      "status": "ok"
+    },
+    {
+      "passageId": "cefr-a2-61-s1",
+      "sentences": 5,
+      "audio": 5,
+      "status": "ok"
+    },
+    {
+      "passageId": "cefr-a2-61-s2",
+      "sentences": 6,
+      "audio": 6,
+      "status": "ok"
+    },
+    {
+      "passageId": "cefr-a2-61-s3",
+      "sentences": 4,
+      "audio": 4,
+      "status": "ok"
+    },
+    {
+      "passageId": "cefr-a2-62-s1",
+      "sentences": 4,
+      "audio": 4,
+      "status": "ok"
+    },
+    {
+      "passageId": "cefr-a2-62-s2",
+      "sentences": 3,
+      "audio": 3,
+      "status": "ok"
+    },
+    {
+      "passageId": "cefr-a2-63-s1",
+      "sentences": 5,
+      "audio": 5,
+      "status": "ok"
+    },
+    {
+      "passageId": "cefr-a2-63-s2",
+      "sentences": 6,
+      "audio": 6,
+      "status": "ok"
+    },
+    {
+      "passageId": "cefr-a2-63-s3",
+      "sentences": 3,
+      "audio": 3,
+      "status": "ok"
+    },
+    {
+      "passageId": "cefr-a2-64-s1",
+      "sentences": 7,
+      "audio": 7,
+      "status": "ok"
+    },
+    {
+      "passageId": "cefr-a2-64-s2",
+      "sentences": 2,
+      "audio": 2,
+      "status": "ok"
+    },
+    {
+      "passageId": "cefr-a2-7-s1",
+      "sentences": 6,
+      "audio": 6,
+      "status": "ok"
+    },
+    {
+      "passageId": "cefr-a2-7-s2",
+      "sentences": 4,
+      "audio": 4,
+      "status": "ok"
+    },
+    {
+      "passageId": "cefr-a2-8-s1",
+      "sentences": 8,
+      "audio": 8,
+      "status": "ok"
+    },
+    {
+      "passageId": "cefr-a2-8-s2",
+      "sentences": 4,
+      "audio": 4,
+      "status": "ok"
+    },
+    {
+      "passageId": "cefr-a2-9-s1",
+      "sentences": 9,
+      "audio": 9,
+      "status": "ok"
+    },
+    {
+      "passageId": "cefr-b1-1-s1",
+      "sentences": 6,
+      "audio": 6,
+      "status": "ok"
+    },
+    {
+      "passageId": "cefr-b1-1-s2",
+      "sentences": 9,
+      "audio": 9,
+      "status": "ok"
+    },
+    {
+      "passageId": "cefr-b1-1-s3",
+      "sentences": 4,
+      "audio": 4,
+      "status": "ok"
+    },
+    {
+      "passageId": "cefr-b1-1-s4",
+      "sentences": 3,
+      "audio": 3,
+      "status": "ok"
+    },
+    {
+      "passageId": "cefr-b1-10-s1",
+      "sentences": 7,
+      "audio": 7,
+      "status": "ok"
+    },
+    {
+      "passageId": "cefr-b1-10-s2",
+      "sentences": 3,
+      "audio": 3,
+      "status": "ok"
+    },
+    {
+      "passageId": "cefr-b1-10-s3",
+      "sentences": 6,
+      "audio": 6,
+      "status": "ok"
+    },
+    {
+      "passageId": "cefr-b1-10-s4",
+      "sentences": 4,
+      "audio": 4,
+      "status": "ok"
+    },
+    {
+      "passageId": "cefr-b1-10-s5",
+      "sentences": 7,
+      "audio": 7,
+      "status": "ok"
+    },
+    {
+      "passageId": "cefr-b1-10-s6",
+      "sentences": 4,
+      "audio": 4,
+      "status": "ok"
+    },
+    {
+      "passageId": "cefr-b1-11-s1",
+      "sentences": 6,
+      "audio": 6,
+      "status": "ok"
+    },
+    {
+      "passageId": "cefr-b1-11-s2",
+      "sentences": 7,
+      "audio": 7,
+      "status": "ok"
+    },
+    {
+      "passageId": "cefr-b1-12-s1",
+      "sentences": 5,
+      "audio": 5,
+      "status": "ok"
+    },
+    {
+      "passageId": "cefr-b1-12-s2",
+      "sentences": 4,
+      "audio": 4,
+      "status": "ok"
+    },
+    {
+      "passageId": "cefr-b1-13-s1",
+      "sentences": 8,
+      "audio": 8,
+      "status": "ok"
+    },
+    {
+      "passageId": "cefr-b1-13-s2",
+      "sentences": 9,
+      "audio": 9,
+      "status": "ok"
+    },
+    {
+      "passageId": "cefr-b1-13-s3",
+      "sentences": 6,
+      "audio": 6,
+      "status": "ok"
+    },
+    {
+      "passageId": "cefr-b1-13-s4",
+      "sentences": 4,
+      "audio": 4,
+      "status": "ok"
+    },
+    {
+      "passageId": "cefr-b1-14-s1",
+      "sentences": 5,
+      "audio": 5,
+      "status": "ok"
+    },
+    {
+      "passageId": "cefr-b1-14-s2",
+      "sentences": 5,
+      "audio": 5,
+      "status": "ok"
+    },
+    {
+      "passageId": "cefr-b1-14-s3",
+      "sentences": 2,
+      "audio": 2,
+      "status": "ok"
+    },
+    {
+      "passageId": "cefr-b1-15-s1",
+      "sentences": 6,
+      "audio": 6,
+      "status": "ok"
+    },
+    {
+      "passageId": "cefr-b1-15-s2",
+      "sentences": 5,
+      "audio": 5,
+      "status": "ok"
+    },
+    {
+      "passageId": "cefr-b1-16-s1",
+      "sentences": 4,
+      "audio": 4,
+      "status": "ok"
+    },
+    {
+      "passageId": "cefr-b1-16-s2",
+      "sentences": 4,
+      "audio": 4,
+      "status": "ok"
+    },
+    {
+      "passageId": "cefr-b1-16-s3",
+      "sentences": 5,
+      "audio": 5,
+      "status": "ok"
+    },
+    {
+      "passageId": "cefr-b1-16-s4",
+      "sentences": 3,
+      "audio": 3,
+      "status": "ok"
+    },
+    {
+      "passageId": "cefr-b1-16-s5",
+      "sentences": 5,
+      "audio": 5,
+      "status": "ok"
+    },
+    {
+      "passageId": "cefr-b1-17-s1",
+      "sentences": 4,
+      "audio": 4,
+      "status": "ok"
+    },
+    {
+      "passageId": "cefr-b1-17-s2",
+      "sentences": 4,
+      "audio": 4,
+      "status": "ok"
+    },
+    {
+      "passageId": "cefr-b1-17-s3",
+      "sentences": 3,
+      "audio": 3,
+      "status": "ok"
+    },
+    {
+      "passageId": "cefr-b1-18-s1",
+      "sentences": 7,
+      "audio": 7,
+      "status": "ok"
+    },
+    {
+      "passageId": "cefr-b1-18-s2",
+      "sentences": 5,
+      "audio": 5,
+      "status": "ok"
+    },
+    {
+      "passageId": "cefr-b1-19-s1",
+      "sentences": 5,
+      "audio": 5,
+      "status": "ok"
+    },
+    {
+      "passageId": "cefr-b1-19-s2",
+      "sentences": 5,
+      "audio": 5,
+      "status": "ok"
+    },
+    {
+      "passageId": "cefr-b1-19-s3",
+      "sentences": 5,
+      "audio": 5,
+      "status": "ok"
+    },
+    {
+      "passageId": "cefr-b1-19-s4",
+      "sentences": 5,
+      "audio": 5,
+      "status": "ok"
+    },
+    {
+      "passageId": "cefr-b1-19-s5",
+      "sentences": 6,
+      "audio": 6,
+      "status": "ok"
+    },
+    {
+      "passageId": "cefr-b1-2-s1",
+      "sentences": 4,
+      "audio": 4,
+      "status": "ok"
+    },
+    {
+      "passageId": "cefr-b1-2-s2",
+      "sentences": 6,
+      "audio": 6,
+      "status": "ok"
+    },
+    {
+      "passageId": "cefr-b1-20-s1",
+      "sentences": 3,
+      "audio": 3,
+      "status": "ok"
+    },
+    {
+      "passageId": "cefr-b1-20-s2",
+      "sentences": 5,
+      "audio": 5,
+      "status": "ok"
+    },
+    {
+      "passageId": "cefr-b1-20-s3",
+      "sentences": 3,
+      "audio": 3,
+      "status": "ok"
+    },
+    {
+      "passageId": "cefr-b1-21-s1",
+      "sentences": 7,
+      "audio": 7,
+      "status": "ok"
+    },
+    {
+      "passageId": "cefr-b1-21-s2",
+      "sentences": 4,
+      "audio": 4,
+      "status": "ok"
+    },
+    {
+      "passageId": "cefr-b1-22-s1",
+      "sentences": 5,
+      "audio": 5,
+      "status": "ok"
+    },
+    {
+      "passageId": "cefr-b1-22-s2",
+      "sentences": 6,
+      "audio": 6,
+      "status": "ok"
+    },
+    {
+      "passageId": "cefr-b1-22-s3",
+      "sentences": 9,
+      "audio": 9,
+      "status": "ok"
+    },
+    {
+      "passageId": "cefr-b1-22-s4",
+      "sentences": 3,
+      "audio": 3,
+      "status": "ok"
+    },
+    {
+      "passageId": "cefr-b1-22-s5",
+      "sentences": 2,
+      "audio": 2,
+      "status": "ok"
+    },
+    {
+      "passageId": "cefr-b1-23-s1",
+      "sentences": 5,
+      "audio": 5,
+      "status": "ok"
+    },
+    {
+      "passageId": "cefr-b1-23-s2",
+      "sentences": 6,
+      "audio": 6,
+      "status": "ok"
+    },
+    {
+      "passageId": "cefr-b1-23-s3",
+      "sentences": 5,
+      "audio": 5,
+      "status": "ok"
+    },
+    {
+      "passageId": "cefr-b1-24-s1",
+      "sentences": 4,
+      "audio": 4,
+      "status": "ok"
+    },
+    {
+      "passageId": "cefr-b1-24-s2",
+      "sentences": 8,
+      "audio": 8,
+      "status": "ok"
+    },
+    {
+      "passageId": "cefr-b1-24-s3",
+      "sentences": 3,
+      "audio": 3,
+      "status": "ok"
+    },
+    {
+      "passageId": "cefr-b1-25-s1",
+      "sentences": 4,
+      "audio": 4,
+      "status": "ok"
+    },
+    {
+      "passageId": "cefr-b1-25-s2",
+      "sentences": 5,
+      "audio": 5,
+      "status": "ok"
+    },
+    {
+      "passageId": "cefr-b1-25-s3",
+      "sentences": 5,
+      "audio": 5,
+      "status": "ok"
+    },
+    {
+      "passageId": "cefr-b1-25-s4",
+      "sentences": 5,
+      "audio": 5,
+      "status": "ok"
+    },
+    {
+      "passageId": "cefr-b1-25-s5",
+      "sentences": 8,
+      "audio": 8,
+      "status": "ok"
+    },
+    {
+      "passageId": "cefr-b1-26-s1",
+      "sentences": 4,
+      "audio": 4,
+      "status": "ok"
+    },
+    {
+      "passageId": "cefr-b1-26-s2",
+      "sentences": 6,
+      "audio": 6,
+      "status": "ok"
+    },
+    {
+      "passageId": "cefr-b1-26-s3",
+      "sentences": 8,
+      "audio": 8,
+      "status": "ok"
+    },
+    {
+      "passageId": "cefr-b1-26-s4",
+      "sentences": 2,
+      "audio": 2,
+      "status": "ok"
+    },
+    {
+      "passageId": "cefr-b1-27-s1",
+      "sentences": 6,
+      "audio": 6,
+      "status": "ok"
+    },
+    {
+      "passageId": "cefr-b1-27-s2",
+      "sentences": 3,
+      "audio": 3,
+      "status": "ok"
+    },
+    {
+      "passageId": "cefr-b1-28-s1",
+      "sentences": 5,
+      "audio": 5,
+      "status": "ok"
+    },
+    {
+      "passageId": "cefr-b1-28-s2",
+      "sentences": 5,
+      "audio": 5,
+      "status": "ok"
+    },
+    {
+      "passageId": "cefr-b1-28-s3",
+      "sentences": 5,
+      "audio": 5,
+      "status": "ok"
+    },
+    {
+      "passageId": "cefr-b1-28-s4",
+      "sentences": 3,
+      "audio": 3,
+      "status": "ok"
+    },
+    {
+      "passageId": "cefr-b1-28-s5",
+      "sentences": 7,
+      "audio": 7,
+      "status": "ok"
+    },
+    {
+      "passageId": "cefr-b1-28-s6",
+      "sentences": 4,
+      "audio": 4,
+      "status": "ok"
+    },
+    {
+      "passageId": "cefr-b1-29-s1",
+      "sentences": 7,
+      "audio": 7,
+      "status": "ok"
+    },
+    {
+      "passageId": "cefr-b1-29-s2",
+      "sentences": 8,
+      "audio": 8,
+      "status": "ok"
+    },
+    {
+      "passageId": "cefr-b1-29-s3",
+      "sentences": 6,
+      "audio": 6,
+      "status": "ok"
+    },
+    {
+      "passageId": "cefr-b1-3-s1",
+      "sentences": 7,
+      "audio": 7,
+      "status": "ok"
+    },
+    {
+      "passageId": "cefr-b1-3-s2",
+      "sentences": 4,
+      "audio": 4,
+      "status": "ok"
+    },
+    {
+      "passageId": "cefr-b1-30-s1",
+      "sentences": 7,
+      "audio": 7,
+      "status": "ok"
+    },
+    {
+      "passageId": "cefr-b1-30-s2",
+      "sentences": 4,
+      "audio": 4,
+      "status": "ok"
+    },
+    {
+      "passageId": "cefr-b1-31-s1",
+      "sentences": 5,
+      "audio": 5,
+      "status": "ok"
+    },
+    {
+      "passageId": "cefr-b1-31-s2",
+      "sentences": 3,
+      "audio": 3,
+      "status": "ok"
+    },
+    {
+      "passageId": "cefr-b1-31-s3",
+      "sentences": 6,
+      "audio": 6,
+      "status": "ok"
+    },
+    {
+      "passageId": "cefr-b1-31-s4",
+      "sentences": 6,
+      "audio": 6,
+      "status": "ok"
+    },
+    {
+      "passageId": "cefr-b1-31-s5",
+      "sentences": 5,
+      "audio": 5,
+      "status": "ok"
+    },
+    {
+      "passageId": "cefr-b1-32-s1",
+      "sentences": 6,
+      "audio": 6,
+      "status": "ok"
+    },
+    {
+      "passageId": "cefr-b1-32-s2",
+      "sentences": 7,
+      "audio": 7,
+      "status": "ok"
+    },
+    {
+      "passageId": "cefr-b1-32-s3",
+      "sentences": 6,
+      "audio": 6,
+      "status": "ok"
+    },
+    {
+      "passageId": "cefr-b1-32-s4",
+      "sentences": 4,
+      "audio": 4,
+      "status": "ok"
+    },
+    {
+      "passageId": "cefr-b1-33-s1",
+      "sentences": 4,
+      "audio": 4,
+      "status": "ok"
+    },
+    {
+      "passageId": "cefr-b1-33-s2",
+      "sentences": 3,
+      "audio": 3,
+      "status": "ok"
+    },
+    {
+      "passageId": "cefr-b1-34-s1",
+      "sentences": 3,
+      "audio": 3,
+      "status": "ok"
+    },
+    {
+      "passageId": "cefr-b1-34-s2",
+      "sentences": 3,
+      "audio": 3,
+      "status": "ok"
+    },
+    {
+      "passageId": "cefr-b1-34-s3",
+      "sentences": 4,
+      "audio": 4,
+      "status": "ok"
+    },
+    {
+      "passageId": "cefr-b1-34-s4",
+      "sentences": 5,
+      "audio": 5,
+      "status": "ok"
+    },
+    {
+      "passageId": "cefr-b1-34-s5",
+      "sentences": 5,
+      "audio": 5,
+      "status": "ok"
+    },
+    {
+      "passageId": "cefr-b1-35-s1",
+      "sentences": 4,
+      "audio": 4,
+      "status": "ok"
+    },
+    {
+      "passageId": "cefr-b1-35-s2",
+      "sentences": 8,
+      "audio": 8,
+      "status": "ok"
+    },
+    {
+      "passageId": "cefr-b1-35-s3",
+      "sentences": 3,
+      "audio": 3,
+      "status": "ok"
+    },
+    {
+      "passageId": "cefr-b1-36-s1",
+      "sentences": 6,
+      "audio": 6,
+      "status": "ok"
+    },
+    {
+      "passageId": "cefr-b1-36-s2",
+      "sentences": 4,
+      "audio": 4,
+      "status": "ok"
+    },
+    {
+      "passageId": "cefr-b1-37-s1",
+      "sentences": 4,
+      "audio": 4,
+      "status": "ok"
+    },
+    {
+      "passageId": "cefr-b1-37-s2",
+      "sentences": 4,
+      "audio": 4,
+      "status": "ok"
+    },
+    {
+      "passageId": "cefr-b1-37-s3",
+      "sentences": 4,
+      "audio": 4,
+      "status": "ok"
+    },
+    {
+      "passageId": "cefr-b1-37-s4",
+      "sentences": 3,
+      "audio": 3,
+      "status": "ok"
+    },
+    {
+      "passageId": "cefr-b1-37-s5",
+      "sentences": 5,
+      "audio": 5,
+      "status": "ok"
+    },
+    {
+      "passageId": "cefr-b1-37-s6",
+      "sentences": 3,
+      "audio": 3,
+      "status": "ok"
+    },
+    {
+      "passageId": "cefr-b1-38-s1",
+      "sentences": 6,
+      "audio": 6,
+      "status": "ok"
+    },
+    {
+      "passageId": "cefr-b1-38-s2",
+      "sentences": 3,
+      "audio": 3,
+      "status": "ok"
+    },
+    {
+      "passageId": "cefr-b1-38-s3",
+      "sentences": 3,
+      "audio": 3,
+      "status": "ok"
+    },
+    {
+      "passageId": "cefr-b1-38-s4",
+      "sentences": 2,
+      "audio": 2,
+      "status": "ok"
+    },
+    {
+      "passageId": "cefr-b1-39-s1",
+      "sentences": 6,
+      "audio": 6,
+      "status": "ok"
+    },
+    {
+      "passageId": "cefr-b1-39-s2",
+      "sentences": 2,
+      "audio": 2,
+      "status": "ok"
+    },
+    {
+      "passageId": "cefr-b1-4-s1",
+      "sentences": 4,
+      "audio": 4,
+      "status": "ok"
+    },
+    {
+      "passageId": "cefr-b1-4-s2",
+      "sentences": 5,
+      "audio": 5,
+      "status": "ok"
+    },
+    {
+      "passageId": "cefr-b1-4-s3",
+      "sentences": 5,
+      "audio": 5,
+      "status": "ok"
+    },
+    {
+      "passageId": "cefr-b1-4-s4",
+      "sentences": 3,
+      "audio": 3,
+      "status": "ok"
+    },
+    {
+      "passageId": "cefr-b1-4-s5",
+      "sentences": 3,
+      "audio": 3,
+      "status": "ok"
+    },
+    {
+      "passageId": "cefr-b1-40-s1",
+      "sentences": 5,
+      "audio": 5,
+      "status": "ok"
+    },
+    {
+      "passageId": "cefr-b1-40-s2",
+      "sentences": 5,
+      "audio": 5,
+      "status": "ok"
+    },
+    {
+      "passageId": "cefr-b1-40-s3",
+      "sentences": 3,
+      "audio": 3,
+      "status": "ok"
+    },
+    {
+      "passageId": "cefr-b1-40-s4",
+      "sentences": 5,
+      "audio": 5,
+      "status": "ok"
+    },
+    {
+      "passageId": "cefr-b1-40-s5",
+      "sentences": 5,
+      "audio": 5,
+      "status": "ok"
+    },
+    {
+      "passageId": "cefr-b1-40-s6",
+      "sentences": 4,
+      "audio": 4,
+      "status": "ok"
+    },
+    {
+      "passageId": "cefr-b1-41-s1",
+      "sentences": 5,
+      "audio": 5,
+      "status": "ok"
+    },
+    {
+      "passageId": "cefr-b1-41-s2",
+      "sentences": 6,
+      "audio": 6,
+      "status": "ok"
+    },
+    {
+      "passageId": "cefr-b1-41-s3",
+      "sentences": 4,
+      "audio": 4,
+      "status": "ok"
+    },
+    {
+      "passageId": "cefr-b1-41-s4",
+      "sentences": 3,
+      "audio": 3,
+      "status": "ok"
+    },
+    {
+      "passageId": "cefr-b1-42-s1",
+      "sentences": 5,
+      "audio": 5,
+      "status": "ok"
+    },
+    {
+      "passageId": "cefr-b1-42-s2",
+      "sentences": 3,
+      "audio": 3,
+      "status": "ok"
+    },
+    {
+      "passageId": "cefr-b1-43-s1",
+      "sentences": 5,
+      "audio": 5,
+      "status": "ok"
+    },
+    {
+      "passageId": "cefr-b1-43-s2",
+      "sentences": 5,
+      "audio": 5,
+      "status": "ok"
+    },
+    {
+      "passageId": "cefr-b1-43-s3",
+      "sentences": 4,
+      "audio": 4,
+      "status": "ok"
+    },
+    {
+      "passageId": "cefr-b1-43-s4",
+      "sentences": 3,
+      "audio": 3,
+      "status": "ok"
+    },
+    {
+      "passageId": "cefr-b1-43-s5",
+      "sentences": 5,
+      "audio": 5,
+      "status": "ok"
+    },
+    {
+      "passageId": "cefr-b1-44-s1",
+      "sentences": 4,
+      "audio": 4,
+      "status": "ok"
+    },
+    {
+      "passageId": "cefr-b1-44-s2",
+      "sentences": 6,
+      "audio": 6,
+      "status": "ok"
+    },
+    {
+      "passageId": "cefr-b1-44-s3",
+      "sentences": 4,
+      "audio": 4,
+      "status": "ok"
+    },
+    {
+      "passageId": "cefr-b1-44-s4",
+      "sentences": 3,
+      "audio": 3,
+      "status": "ok"
+    },
+    {
+      "passageId": "cefr-b1-45-s1",
+      "sentences": 5,
+      "audio": 5,
+      "status": "ok"
+    },
+    {
+      "passageId": "cefr-b1-45-s2",
+      "sentences": 4,
+      "audio": 4,
+      "status": "ok"
+    },
+    {
+      "passageId": "cefr-b1-46-s1",
+      "sentences": 6,
+      "audio": 6,
+      "status": "ok"
+    },
+    {
+      "passageId": "cefr-b1-46-s2",
+      "sentences": 3,
+      "audio": 3,
+      "status": "ok"
+    },
+    {
+      "passageId": "cefr-b1-46-s3",
+      "sentences": 6,
+      "audio": 6,
+      "status": "ok"
+    },
+    {
+      "passageId": "cefr-b1-46-s4",
+      "sentences": 5,
+      "audio": 5,
+      "status": "ok"
+    },
+    {
+      "passageId": "cefr-b1-46-s5",
+      "sentences": 2,
+      "audio": 2,
+      "status": "ok"
+    },
+    {
+      "passageId": "cefr-b1-46-s6",
+      "sentences": 2,
+      "audio": 2,
+      "status": "ok"
+    },
+    {
+      "passageId": "cefr-b1-47-s1",
+      "sentences": 5,
+      "audio": 5,
+      "status": "ok"
+    },
+    {
+      "passageId": "cefr-b1-47-s2",
+      "sentences": 4,
+      "audio": 4,
+      "status": "ok"
+    },
+    {
+      "passageId": "cefr-b1-47-s3",
+      "sentences": 4,
+      "audio": 4,
+      "status": "ok"
+    },
+    {
+      "passageId": "cefr-b1-48-s1",
+      "sentences": 6,
+      "audio": 6,
+      "status": "ok"
+    },
+    {
+      "passageId": "cefr-b1-48-s2",
+      "sentences": 4,
+      "audio": 4,
+      "status": "ok"
+    },
+    {
+      "passageId": "cefr-b1-49-s1",
+      "sentences": 3,
+      "audio": 3,
+      "status": "ok"
+    },
+    {
+      "passageId": "cefr-b1-49-s2",
+      "sentences": 3,
+      "audio": 3,
+      "status": "ok"
+    },
+    {
+      "passageId": "cefr-b1-49-s3",
+      "sentences": 4,
+      "audio": 4,
+      "status": "ok"
+    },
+    {
+      "passageId": "cefr-b1-49-s4",
+      "sentences": 5,
+      "audio": 5,
+      "status": "ok"
+    },
+    {
+      "passageId": "cefr-b1-49-s5",
+      "sentences": 6,
+      "audio": 6,
+      "status": "ok"
+    },
+    {
+      "passageId": "cefr-b1-5-s1",
+      "sentences": 6,
+      "audio": 6,
+      "status": "ok"
+    },
+    {
+      "passageId": "cefr-b1-5-s2",
+      "sentences": 6,
+      "audio": 6,
+      "status": "ok"
+    },
+    {
+      "passageId": "cefr-b1-5-s3",
+      "sentences": 3,
+      "audio": 3,
+      "status": "ok"
+    },
+    {
+      "passageId": "cefr-b1-50-s1",
+      "sentences": 3,
+      "audio": 3,
+      "status": "ok"
+    },
+    {
+      "passageId": "cefr-b1-50-s2",
+      "sentences": 4,
+      "audio": 4,
+      "status": "ok"
+    },
+    {
+      "passageId": "cefr-b1-50-s3",
+      "sentences": 4,
+      "audio": 4,
+      "status": "ok"
+    },
+    {
+      "passageId": "cefr-b1-50-s4",
+      "sentences": 4,
+      "audio": 4,
+      "status": "ok"
+    },
+    {
+      "passageId": "cefr-b1-51-s1",
+      "sentences": 4,
+      "audio": 4,
+      "status": "ok"
+    },
+    {
+      "passageId": "cefr-b1-51-s2",
+      "sentences": 4,
+      "audio": 4,
+      "status": "ok"
+    },
+    {
+      "passageId": "cefr-b1-52-s1",
+      "sentences": 4,
+      "audio": 4,
+      "status": "ok"
+    },
+    {
+      "passageId": "cefr-b1-52-s2",
+      "sentences": 4,
+      "audio": 4,
+      "status": "ok"
+    },
+    {
+      "passageId": "cefr-b1-52-s3",
+      "sentences": 4,
+      "audio": 4,
+      "status": "ok"
+    },
+    {
+      "passageId": "cefr-b1-52-s4",
+      "sentences": 4,
+      "audio": 4,
+      "status": "ok"
+    },
+    {
+      "passageId": "cefr-b1-52-s5",
+      "sentences": 5,
+      "audio": 5,
+      "status": "ok"
+    },
+    {
+      "passageId": "cefr-b1-52-s6",
+      "sentences": 3,
+      "audio": 3,
+      "status": "ok"
+    },
+    {
+      "passageId": "cefr-b1-53-s1",
+      "sentences": 6,
+      "audio": 6,
+      "status": "ok"
+    },
+    {
+      "passageId": "cefr-b1-53-s2",
+      "sentences": 4,
+      "audio": 4,
+      "status": "ok"
+    },
+    {
+      "passageId": "cefr-b1-53-s3",
+      "sentences": 5,
+      "audio": 5,
+      "status": "ok"
+    },
+    {
+      "passageId": "cefr-b1-53-s4",
+      "sentences": 2,
+      "audio": 2,
+      "status": "ok"
+    },
+    {
+      "passageId": "cefr-b1-54-s1",
+      "sentences": 3,
+      "audio": 3,
+      "status": "ok"
+    },
+    {
+      "passageId": "cefr-b1-54-s2",
+      "sentences": 5,
+      "audio": 5,
+      "status": "ok"
+    },
+    {
+      "passageId": "cefr-b1-55-s1",
+      "sentences": 2,
+      "audio": 2,
+      "status": "ok"
+    },
+    {
+      "passageId": "cefr-b1-55-s2",
+      "sentences": 3,
+      "audio": 3,
+      "status": "ok"
+    },
+    {
+      "passageId": "cefr-b1-55-s3",
+      "sentences": 4,
+      "audio": 4,
+      "status": "ok"
+    },
+    {
+      "passageId": "cefr-b1-55-s4",
+      "sentences": 4,
+      "audio": 4,
+      "status": "ok"
+    },
+    {
+      "passageId": "cefr-b1-55-s5",
+      "sentences": 3,
+      "audio": 3,
+      "status": "ok"
+    },
+    {
+      "passageId": "cefr-b1-55-s6",
+      "sentences": 4,
+      "audio": 4,
+      "status": "ok"
+    },
+    {
+      "passageId": "cefr-b1-56-s1",
+      "sentences": 4,
+      "audio": 4,
+      "status": "ok"
+    },
+    {
+      "passageId": "cefr-b1-56-s2",
+      "sentences": 6,
+      "audio": 6,
+      "status": "ok"
+    },
+    {
+      "passageId": "cefr-b1-56-s3",
+      "sentences": 4,
+      "audio": 4,
+      "status": "ok"
+    },
+    {
+      "passageId": "cefr-b1-57-s1",
+      "sentences": 5,
+      "audio": 5,
+      "status": "ok"
+    },
+    {
+      "passageId": "cefr-b1-57-s2",
+      "sentences": 4,
+      "audio": 4,
+      "status": "ok"
+    },
+    {
+      "passageId": "cefr-b1-58-s1",
+      "sentences": 4,
+      "audio": 4,
+      "status": "ok"
+    },
+    {
+      "passageId": "cefr-b1-58-s2",
+      "sentences": 4,
+      "audio": 4,
+      "status": "ok"
+    },
+    {
+      "passageId": "cefr-b1-58-s3",
+      "sentences": 3,
+      "audio": 3,
+      "status": "ok"
+    },
+    {
+      "passageId": "cefr-b1-58-s4",
+      "sentences": 3,
+      "audio": 3,
+      "status": "ok"
+    },
+    {
+      "passageId": "cefr-b1-58-s5",
+      "sentences": 4,
+      "audio": 4,
+      "status": "ok"
+    },
+    {
+      "passageId": "cefr-b1-58-s6",
+      "sentences": 3,
+      "audio": 3,
+      "status": "ok"
+    },
+    {
+      "passageId": "cefr-b1-59-s1",
+      "sentences": 4,
+      "audio": 4,
+      "status": "ok"
+    },
+    {
+      "passageId": "cefr-b1-59-s2",
+      "sentences": 4,
+      "audio": 4,
+      "status": "ok"
+    },
+    {
+      "passageId": "cefr-b1-59-s3",
+      "sentences": 3,
+      "audio": 3,
+      "status": "ok"
+    },
+    {
+      "passageId": "cefr-b1-59-s4",
+      "sentences": 3,
+      "audio": 3,
+      "status": "ok"
+    },
+    {
+      "passageId": "cefr-b1-6-s1",
+      "sentences": 4,
+      "audio": 4,
+      "status": "ok"
+    },
+    {
+      "passageId": "cefr-b1-6-s2",
+      "sentences": 4,
+      "audio": 4,
+      "status": "ok"
+    },
+    {
+      "passageId": "cefr-b1-60-s1",
+      "sentences": 4,
+      "audio": 4,
+      "status": "ok"
+    },
+    {
+      "passageId": "cefr-b1-60-s2",
+      "sentences": 4,
+      "audio": 4,
+      "status": "ok"
+    },
+    {
+      "passageId": "cefr-b1-7-s1",
+      "sentences": 4,
+      "audio": 4,
+      "status": "ok"
+    },
+    {
+      "passageId": "cefr-b1-7-s2",
+      "sentences": 3,
+      "audio": 3,
+      "status": "ok"
+    },
+    {
+      "passageId": "cefr-b1-7-s3",
+      "sentences": 2,
+      "audio": 2,
+      "status": "ok"
+    },
+    {
+      "passageId": "cefr-b1-7-s4",
+      "sentences": 4,
+      "audio": 4,
+      "status": "ok"
+    },
+    {
+      "passageId": "cefr-b1-7-s5",
+      "sentences": 3,
+      "audio": 3,
+      "status": "ok"
+    },
+    {
+      "passageId": "cefr-b1-8-s1",
+      "sentences": 4,
+      "audio": 4,
+      "status": "ok"
+    },
+    {
+      "passageId": "cefr-b1-8-s2",
+      "sentences": 5,
+      "audio": 5,
+      "status": "ok"
+    },
+    {
+      "passageId": "cefr-b1-8-s3",
+      "sentences": 4,
+      "audio": 4,
+      "status": "ok"
+    },
+    {
+      "passageId": "cefr-b1-9-s1",
+      "sentences": 5,
+      "audio": 5,
+      "status": "ok"
+    },
+    {
+      "passageId": "cefr-b1-9-s2",
+      "sentences": 4,
+      "audio": 4,
+      "status": "ok"
+    },
+    {
+      "passageId": "ket-official-sample-p3-s1",
+      "sentences": 6,
+      "audio": 6,
+      "status": "ok"
+    },
+    {
+      "passageId": "ket-official-sample-p3-s2",
+      "sentences": 6,
+      "audio": 6,
+      "status": "ok"
+    },
+    {
+      "passageId": "ket-official-sample-p3-s3",
+      "sentences": 6,
+      "audio": 6,
+      "status": "ok"
+    },
+    {
+      "passageId": "ket-schools-sample-p3-s1",
+      "sentences": 4,
+      "audio": 4,
+      "status": "ok"
+    },
+    {
+      "passageId": "ket-schools-sample-p3-s2",
+      "sentences": 7,
+      "audio": 7,
+      "status": "ok"
+    },
+    {
+      "passageId": "ket-schools-sample-p3-s3",
+      "sentences": 6,
+      "audio": 6,
+      "status": "ok"
+    },
+    {
+      "passageId": "pet-official-sample-p3-s1",
+      "sentences": 5,
+      "audio": 5,
+      "status": "ok"
+    },
+    {
+      "passageId": "pet-official-sample-p3-s2",
+      "sentences": 4,
+      "audio": 4,
+      "status": "ok"
+    },
+    {
+      "passageId": "pet-official-sample-p3-s3",
+      "sentences": 6,
+      "audio": 6,
+      "status": "ok"
+    },
+    {
+      "passageId": "pet-official-sample-p3-s4",
+      "sentences": 5,
+      "audio": 5,
+      "status": "ok"
+    },
+    {
+      "passageId": "pet-schools-sample-p3-s1",
+      "sentences": 5,
+      "audio": 5,
+      "status": "ok"
+    },
+    {
+      "passageId": "pet-schools-sample-p3-s2",
+      "sentences": 5,
+      "audio": 5,
+      "status": "ok"
+    },
+    {
+      "passageId": "pet-schools-sample-p3-s3",
+      "sentences": 6,
+      "audio": 6,
+      "status": "ok"
+    },
+    {
+      "passageId": "pet-schools-sample-p3-s4",
+      "sentences": 6,
+      "audio": 6,
+      "status": "ok"
+    }
+  ],
+  "extraAudioDirs": [
+    "a-dancers-tale-s1",
+    "a-dancers-tale-s2",
+    "a-dancers-tale-s3",
+    "a-dancers-tale-s4",
+    "a-fish-and-a-gift-s1",
+    "a-fish-and-a-gift-s2",
+    "a-fish-and-a-gift-s3",
+    "a-fish-and-a-gift-s4",
+    "a-fish-and-a-gift-s5",
+    "a-fish-and-a-gift-s6",
+    "a-fish-and-a-gift-s7",
+    "a-fish-and-a-gift-s8",
+    "a-tiny-seed-s1",
+    "a-trip-to-the-tap-s1",
+    "a-trip-to-the-tap-s2",
+    "a-trip-to-the-tap-s3",
+    "a-very-busy-day-s1",
+    "aaaaahhh-mmawe-s1",
+    "aaaaahhh-mmawe-s2",
+    "baby-talk-s1",
+    "baby-talk-s2",
+    "babys-first-family-photo-s1",
+    "bathtub-safari-s1",
+    "cefr-a2-11-s2",
+    "cefr-a2-14-s2",
+    "cefr-a2-20-s2",
+    "cefr-a2-28-s3",
+    "cefr-a2-34-s3",
+    "cefr-a2-5-s2",
+    "cefr-a2-51-s2",
+    "cefr-a2-54-s2",
+    "cefr-a2-57-s2",
+    "cefr-a2-6-s2",
+    "cefr-a2-60-s2",
+    "cefr-a2-9-s2",
+    "cefr-b1-34-s6",
+    "cefr-b1-43-s6",
+    "dance-khuzwayo-dance-s1",
+    "dance-khuzwayo-dance-s2",
+    "garden-s0004",
+    "garden-s0011",
+    "garden-s0025",
+    "garden-s0032",
+    "garden-s0088",
+    "garden-s0090",
+    "garden-s0093",
+    "garden-s0102",
+    "garden-s0193",
+    "garden-s0207",
+    "garden-s0239",
+    "garden-s0259",
+    "garden-s0281",
+    "garden-s0311",
+    "garden-s0424",
+    "garden-s0432",
+    "garden-s0433",
+    "garden-s0555",
+    "garden-s0558",
+    "garden-s0583",
+    "gracas-dream-s1",
+    "grandpas-gold-s1",
+    "grumpy-cloud-s1",
+    "how-do-you-sleep-s1",
+    "how-do-you-want-your-eggs-s1",
+    "how-to-tame-a-monster-s1",
+    "how-to-tame-a-monster-s2",
+    "is-there-anyone-like-me-s1",
+    "is-there-anyone-like-me-s2",
+    "its-my-birthday-s1",
+    "its-my-birthday-s2",
+    "its-my-birthday-s3",
+    "its-my-birthday-s4",
+    "its-my-book-s1",
+    "katiitis-song-s1",
+    "lets-go-on-a-litter-hunt-s1",
+    "lets-go-on-a-litter-hunt-s2",
+    "lets-go-on-a-litter-hunt-s3",
+    "moms-red-coat-s1",
+    "monkey-business-s1",
+    "monkey-business-s2",
+    "monkey-business-s3",
+    "my-inside-weather-s1",
+    "my-inside-weather-s2",
+    "my-inside-weather-s3",
+    "oumas-amazing-flowers-s1",
+    "oumas-amazing-flowers-s2",
+    "pako-the-pigeon-disappears-s1",
+    "pako-the-pigeon-disappears-s2",
+    "pako-the-pigeon-disappears-s3",
+    "samoosas-s1",
+    "samoosas-s2",
+    "sams-treasures-s1",
+    "sams-treasures-s2",
+    "the-boy-who-only-ate-pancakes-s1",
+    "the-boy-who-only-ate-pancakes-s2",
+    "the-boy-who-only-ate-pancakes-s3",
+    "the-boy-who-only-ate-pancakes-s4",
+    "the-monster-must-go-s1",
+    "the-new-road-s1",
+    "the-one-in-the-middle-s1",
+    "the-one-in-the-middle-s2",
+    "theres-a-fire-on-the-mountain-s1",
+    "theres-a-fire-on-the-mountain-s2",
+    "theres-a-fire-on-the-mountain-s3",
+    "zanele-situ-my-story-s1",
+    "zanele-situ-my-story-s2",
+    "zanele-situ-my-story-s3",
+    "zibu-and-zizo-s1"
+  ],
+  "notes": [
+    "句数与音频数不一致的篇降级纯文本（D-176 第 5 条）：正文顶部提示、播放键禁用，读完同样算完成。",
+    "extraAudioDirs 是音频源里有、但 content/source/data/passages 没有对应课文的目录；本轮不入包。"
+  ]
+}

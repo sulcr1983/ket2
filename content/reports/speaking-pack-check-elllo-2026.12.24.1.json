@@ -1,0 +1,14 @@
+{
+  "generatedAt": "2026-12-24T05:17:45.413Z",
+  "dir": "public/content/packs/elllo-speaking-2026/2026.12.24.1",
+  "counts": {
+    "scenes": 3,
+    "turns": 14,
+    "items": 14,
+    "images": 0
+  },
+  "checks": 8,
+  "passed": 8,
+  "warnings": [],
+  "errors": []
+}

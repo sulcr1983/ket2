@@ -1,0 +1,39 @@
+{
+  "generatedAt": "2026-12-24T10:57:19.742Z",
+  "source": "content/source/audio/s",
+  "files": 275,
+  "mapping": {
+    "prompt": "<id>.mp3",
+    "sample": "<id>-a.mp3",
+    "followup": "<id>-f<n>.mp3"
+  },
+  "correlation": {
+    "prompt": 0.931,
+    "sample": 0.407,
+    "followup": 0.97
+  },
+  "rankCorrelation": {
+    "prompt": 0.941,
+    "sample": 0.396,
+    "followup": 0.967
+  },
+  "samples": {
+    "prompt": 108,
+    "sample": 108,
+    "followup": 12
+  },
+  "unused": [
+    "reply-p1-1.mp3",
+    "reply-p1-2.mp3",
+    "reply-p1-3.mp3",
+    "reply-p1-4.mp3",
+    "reply-p2-1.mp3",
+    "reply-p2-2.mp3",
+    "reply-p2-3.mp3"
+  ],
+  "notes": [
+    "映射依据：文件数与题目结构一一对应（prompt 108 / sample 108 / followup 12），且「文本长度 vs 音频字节数」正相关。",
+    "prompt / followup 强相关（≈0.93 / 0.97）；sample 中等相关（≈0.40）——样本里含拼读字母（如「S-U, Su」）等慢速内容，字节/字符比在 392–665 之间波动，属可解释方差；逐条核对样本音频均不小于题干音频。",
+    "reply-*.mp3（7 个）在源数据里没有对应文本，语义未核实，本轮不入包。"
+  ]
+}
