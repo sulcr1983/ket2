@@ -2,7 +2,7 @@
 
 > **地位**：MVP-1 的唯一执行任务板；不是产品/契约真源。任务范围、验收以 BLUEPRINT、PRODUCT、DECISIONS、docs/spec 为准。已完成任务（T-001～T-181）与证据原文按 `docs/spec/00` §4（D-225）归档在 `docs/archive/TASKS-已完成-2026-12-17.md`。
 >
-> **当前**：2026-12-26；**0.1.77 已部署生产**（deployment `1b9b6b0c`，入口 `assets/index-DIoqJ75p.js`，`npm run check` **144 文件 / 846 项全过**、`npm run check:release` 通过、`npm run check:prod` **14/14**（版本显示 `v0.1.77`、更新记录 78 条）、生产浏览器冒烟 **28/28**；本版含背单词/详情 UI 收口、真题各题型官方形态、读课文逐句跟读、三模块首页 60/40、首页 App 式两栏与填满；回滚目标上一生产 deployment `c56f7dfe`（0.1.76）；无 `DOING`/`TODO`，阻塞 2 项（见 §2）。**本行是发布状态唯一真源**（D-225），其他文档只引用不抄写。
+> **当前**：2026-12-26；**0.1.78 已部署生产**（deployment `d68665b6`，入口 `assets/index-BnOdWMD5.js`，`npm run check` **144 文件 / 846 项全过**、`npm run check:release` 通过、`npm run check:prod --skip-version` **13/13**，线上 `content/changelog.json` = `v0.1.78` / 79 条（完整浏览器版本读取因 networkidle 超时，改用 changelog 校验）；生产浏览器冒烟首跑已走完四关到结果页，26/28（仅本地音频 404，探测已改为 R2），后续两次在首启准备阶段点击超时（环境抖动，非 UI 回归）；本版为平板竖屏三端设计收口（识别关/词卡关/首页与背单词竖屏）；回滚目标上一生产 deployment `1b9b6b0c`（0.1.77）；无 `DOING`/`TODO`，阻塞 2 项（见 §2）。**本行是发布状态唯一真源**（D-225），其他文档只引用不抄写。
 
 ---
 

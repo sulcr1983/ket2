@@ -2976,3 +2976,428 @@
     margin-inline: auto;
   }
 }
+
+/* ============================================================
+   D-311 三端分离：识别关覆盖「移动端 + 平板竖屏」；
+   首页 / 真题的紧凑调整只限平板竖屏。平板横屏完全不动。
+   以「背单词词卡关」的干净卡片为参照：不拉高卡片、选项单列、题库不挤成竖排字。
+   全部引用令牌。
+   ============================================================ */
+/* 1) 识别关：移动端 + 平板竖屏（max-width 1023，横屏 1024 不动） */
+@container app (max-width: 1023px) {
+  /* 选项一列 + 四色字母徽标 + 题干薄荷玻璃 */
+  .learn-col .opts:not(.opts--image) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .learn-col .opts:not(.opts--image) .opt:nth-child(1) .opt__key {
+    background: var(--color-accent-mint-container);
+    color: var(--color-primary-deep);
+  }
+  .learn-col .opts:not(.opts--image) .opt:nth-child(2) .opt__key {
+    background: var(--color-accent-sky-container);
+    color: var(--color-accent-sky);
+  }
+  .learn-col .opts:not(.opts--image) .opt:nth-child(3) .opt__key {
+    background: var(--color-accent-amber-container);
+    color: var(--color-accent-amber);
+  }
+  .learn-col .opts:not(.opts--image) .opt:nth-child(4) .opt__key {
+    background: var(--color-accent-violet-container);
+    color: var(--color-accent-violet);
+  }
+  .learn-main .card--stem {
+    background: var(--glass-gloss),
+      linear-gradient(160deg, color-mix(in srgb, var(--color-accent-mint-container) 55%, var(--color-surface)) 0%, var(--color-surface) 72%);
+    border-color: var(--color-accent-mint-border);
+    box-shadow: inset 0 1px 0 var(--glass-highlight), var(--shadow-tint-mint);
+  }
+}
+
+/* 2) 平板竖屏专属（768–1023 portrait）：首页 / 真题；移动端与横屏不动 */
+@container app (min-width: 768px) and (max-width: 1023px) and (orientation: portrait) {
+  /* 首页竖屏：卡片按内容自然高度，避免拉出空壳大卡 */
+  .content.content--home.content--home-app {
+    grid-template-rows: auto;
+    align-items: start;
+  }
+  .content--home-app > .col-a > .mods-locked,
+  .content--home-app > .col-b > .pet-card {
+    flex: 0 0 auto;
+  }
+  .content--home-app .tools {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+  .content--home-app .tool {
+    flex-direction: row;
+    align-items: center;
+    min-height: var(--tap-min);
+    padding: var(--space-2) var(--space-1);
+    gap: var(--space-2);
+    border-radius: 0;
+    background: transparent;
+    text-align: left;
+  }
+  .content--home-app .tool + .tool {
+    border-top: var(--border-w) solid var(--color-accent-mint-border);
+  }
+  .content--home-app .tool .tileicon {
+    width: var(--ill-lock);
+    height: var(--ill-lock);
+    flex: 0 0 auto;
+  }
+  .content--home-app .tool__text {
+    flex: 1 1 auto;
+    align-items: flex-start;
+    min-width: 0;
+  }
+  .content--home-app .lookup-dock,
+  .content--home-app .pet-card {
+    min-height: var(--tap-min);
+    padding: var(--space-2) var(--space-3);
+  }
+  .content--home-app .pet-card {
+    flex-wrap: wrap;
+  }
+  .content--home-app .pet-card .btn {
+    flex: 0 0 auto;
+    min-height: 0;
+    padding: 0;
+    background: transparent;
+    border: 0;
+    box-shadow: none;
+    color: var(--color-primary);
+    font-weight: 600;
+  }
+  .content--home-app .pet-card .pet__img {
+    width: var(--ill-lock);
+    height: var(--ill-lock);
+  }
+  .content--home-app .pet-card .entry__sub {
+    font-size: var(--fs-meta);
+  }
+
+  /* 模块入口：竖屏三列紧凑小卡（图标统一 44，名称居中），不拉成一整行 */
+  .content--home-app .mods-locked {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--space-2);
+  }
+  .content--home-app .mods-locked > .mod-card {
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    min-height: 0;
+    padding: var(--space-2);
+    gap: var(--space-1);
+  }
+  .content--home-app .mods-locked > .mod-card img {
+    width: var(--ill-lock);
+    height: var(--ill-lock);
+    flex: 0 0 auto;
+  }
+
+  /* 3) 真题竖屏题库：窄列改两行网格，标题不再被挤成竖排 */
+  .content--split.content--module-home .col-b .packs .pack-card {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    grid-template-areas:
+      "cover name"
+      "chips actions";
+    align-items: center;
+    gap: var(--space-2);
+    row-gap: var(--space-2);
+  }
+  .content--split.content--module-home .col-b .packs .pack-card__cover {
+    grid-area: cover;
+    width: 32px;
+    height: 32px;
+  }
+  .content--split.content--module-home .col-b .packs .pack-card__main {
+    grid-area: name;
+    min-width: 0;
+  }
+  .content--split.content--module-home .col-b .packs .pack-card__main .pack__name {
+    white-space: normal;
+    overflow: hidden;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+  }
+  .content--split.content--module-home .col-b .packs .pack-card__chips {
+    grid-area: chips;
+    justify-self: start;
+  }
+  .content--split.content--module-home .col-b .packs .pack-card__actions {
+    grid-area: actions;
+    justify-self: end;
+  }
+}
+
+/* 3) 词卡关：图左文右（移动端 + 平板竖屏；横屏不动） */
+@container app (max-width: 1023px) {
+  .learn-main .card--word .wordcard__main {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    grid-template-areas:
+      "figure word"
+      "figure ph"
+      "figure zh";
+    align-items: center;
+    column-gap: var(--space-3);
+    row-gap: var(--space-1);
+    text-align: left;
+  }
+  .learn-main .card--word .wordcard__main > .stem {
+    display: contents;
+  }
+  .learn-main .card--word .stem__word {
+    grid-area: word;
+  }
+  .learn-main .card--word .stem__ph {
+    grid-area: ph;
+  }
+  .learn-main .card--word .stem__zh {
+    grid-area: zh;
+  }
+  .learn-main .card--word .stem__word,
+  .learn-main .card--word .stem__ph,
+  .learn-main .card--word .stem__zh {
+    text-align: left;
+  }
+  .learn-main .card--word .wordcard__figure {
+    grid-area: figure;
+    width: calc(var(--ill-card) * 1.7);
+    height: calc(var(--ill-card) * 1.7);
+  }
+}
+
+@container app (min-width: 768px) and (max-width: 1023px) and (orientation: portrait) {
+  .learn-main .card--word .wordcard__figure {
+    width: calc(var(--ill-card) * 2.6);
+    height: calc(var(--ill-card) * 2.6);
+  }
+}
+
+/* 4) 竖屏收紧卡片间距 + 模块图标完整显示（横屏与移动端首页不动） */
+@container app (min-width: 768px) and (max-width: 1023px) and (orientation: portrait) {
+  /* 模块图标：固定 44，去掉拉伸和底色胶囊，避免只显示一半 */
+  .content--home-app .mods-locked > .mod-card img {
+    width: var(--ill-card);
+    height: var(--ill-card);
+    min-height: 0;
+    max-height: var(--ill-card);
+    object-fit: contain;
+    background: transparent;
+  }
+
+  /* 卡片之间空隙收紧 */
+  .content--home-app > .col-a,
+  .content--home-app > .col-b,
+  .content--words > .col-a,
+  .content--words > .col-b {
+    gap: var(--space-2);
+  }
+}
+
+/* 5) 背单词首页竖屏：隐藏工具多余副标题（横屏/移动端不动） */
+@container app (min-width: 768px) and (max-width: 1023px) and (orientation: portrait) {
+  .content--words .words-side .card--tile .entry__sub {
+    display: none;
+  }
+}
+
+/* 6) 竖屏：模块卡 / 工具行适度放大，用真实内容吃掉空白（横屏/移动端不动） */
+@container app (min-width: 768px) and (max-width: 1023px) and (orientation: portrait) {
+  .content--home-app .mods-locked > .mod-card {
+    padding: var(--space-3) var(--space-2);
+    gap: var(--space-2);
+  }
+  .content--home-app .mod-card__name {
+    font-size: var(--fs-body);
+  }
+  .content--home-app .tool {
+    min-height: calc(var(--tap-min) + var(--space-3));
+  }
+}
+
+/* 7) 竖屏：各卡片均匀放大（内边距/图标/行高），用真实内容吃掉空白；横屏与移动端不动 */
+@container app (min-width: 768px) and (max-width: 1023px) and (orientation: portrait) {
+  /* 首页主卡 */
+  .content--home-app .mod-main {
+    padding: var(--space-4);
+    gap: var(--space-4);
+  }
+  .content--home-app .mod-main__art {
+    width: calc(var(--ill-card) * 1.25);
+    height: calc(var(--ill-card) * 1.25);
+  }
+  .content--home-app .mod-main__name {
+    font-size: var(--fs-h1);
+  }
+  .content--home-app .mod-main__cta {
+    min-height: calc(var(--tap-btn) + var(--space-2));
+  }
+
+  /* 学习工具卡与行 */
+  .content--home-app .vocab-card {
+    padding: var(--space-4);
+    gap: var(--space-3);
+  }
+  .content--home-app .tool {
+    min-height: calc(var(--tap-min) + var(--space-4));
+    padding: var(--space-3) var(--space-2);
+  }
+  .content--home-app .tool .tileicon {
+    width: calc(var(--ill-lock) + var(--space-2));
+    height: calc(var(--ill-lock) + var(--space-2));
+  }
+
+  /* 查单词 / 宠物 */
+  .content--home-app .lookup-dock {
+    min-height: calc(var(--tap-min) + var(--space-3));
+    padding: var(--space-3);
+  }
+  .content--home-app .pet-card {
+    padding: var(--space-3);
+  }
+  .content--home-app .pet-card .pet__img {
+    width: var(--ill-card);
+    height: var(--ill-card);
+  }
+
+  /* 模块入口 */
+  .content--home-app .mods-locked > .mod-card {
+    padding: var(--space-4) var(--space-3);
+  }
+  .content--home-app .mods-locked > .mod-card img {
+    width: calc(var(--ill-card) * 1.15);
+    height: calc(var(--ill-card) * 1.15);
+  }
+
+  /* 背单词首页 */
+  .content--words .words-main {
+    padding: var(--space-4);
+    gap: var(--space-4);
+  }
+  .content--words .words-side .card {
+    padding: var(--space-3);
+  }
+  .content--words .words-side .card--tile {
+    padding: var(--space-4) var(--space-2);
+  }
+}
+
+/* 8) 竖屏第二档放大：在 7) 基础上再均匀放大一档（横屏/移动端不动） */
+@container app (min-width: 768px) and (max-width: 1023px) and (orientation: portrait) {
+  .content--home-app .mod-main {
+    padding: var(--space-5);
+    gap: var(--space-5);
+  }
+  .content--home-app .mod-main__art {
+    width: calc(var(--ill-card) * 1.5);
+    height: calc(var(--ill-card) * 1.5);
+  }
+  .content--home-app .mod-main__meta {
+    font-size: var(--fs-body);
+  }
+  .content--home-app .mod-main__cta {
+    min-height: calc(var(--tap-btn) + var(--space-4));
+  }
+  .content--home-app .vocab-card {
+    padding: var(--space-5);
+    gap: var(--space-4);
+  }
+  .content--home-app .tool {
+    min-height: calc(var(--tap-min) + var(--space-5));
+    padding: var(--space-3);
+  }
+  .content--home-app .tool .tileicon {
+    width: var(--ill-card);
+    height: var(--ill-card);
+  }
+  .content--home-app .lookup-dock {
+    min-height: calc(var(--tap-min) + var(--space-4));
+    padding: var(--space-4);
+  }
+  .content--home-app .pet-card {
+    padding: var(--space-4);
+  }
+  .content--home-app .pet-card .pet__img {
+    width: calc(var(--ill-card) * 1.25);
+    height: calc(var(--ill-card) * 1.25);
+  }
+  .content--home-app .mods-locked > .mod-card {
+    padding: var(--space-5) var(--space-3);
+  }
+  .content--home-app .mods-locked > .mod-card img {
+    width: calc(var(--ill-card) * 1.6);
+    height: calc(var(--ill-card) * 1.6);
+    min-height: 0;
+    max-height: calc(var(--ill-card) * 1.6);
+  }
+  .content--words .words-main {
+    padding: var(--space-5);
+    gap: var(--space-5);
+  }
+  .content--words .words-side .card {
+    padding: var(--space-4);
+  }
+  .content--words .words-side .card--tile {
+    padding: var(--space-5) var(--space-2);
+  }
+}
+
+/* 9) 竖屏：背单词学习工具格——插画放大、内边距收回（横屏/移动端不动） */
+@container app (min-width: 768px) and (max-width: 1023px) and (orientation: portrait) {
+  .content--words .words-side .card--tile {
+    padding: var(--space-2);
+    gap: var(--space-2);
+  }
+  .content--words .words-side .card--tile .ill {
+    width: calc(var(--ill-card) * 1.4);
+    height: calc(var(--ill-card) * 1.4);
+  }
+}
+
+/* 10) 竖屏：背单词学习工具改成横向行（图标+名称），比例协调；横屏/移动端不动 */
+@container app (min-width: 768px) and (max-width: 1023px) and (orientation: portrait) {
+  .content--words .words-side .stats {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+  }
+  .content--words .words-side .stats .card--tile {
+    flex-direction: row;
+    align-items: center;
+    text-align: left;
+    gap: var(--space-3);
+    padding: var(--space-2) var(--space-3);
+    min-height: var(--tap-btn);
+  }
+  .content--words .words-side .stats .card--tile .ill {
+    width: var(--ill-card);
+    height: var(--ill-card);
+    flex: 0 0 auto;
+  }
+  .content--words .words-side .stats .card--tile .entry__name {
+    flex: 1 1 auto;
+    text-align: left;
+  }
+}
+
+/* 11) 竖屏：背单词工具行右侧加箭头（令牌绘制，横屏/移动端不动） */
+@container app (min-width: 768px) and (max-width: 1023px) and (orientation: portrait) {
+  .content--words .words-side .stats .card--tile::after {
+    content: "";
+    width: var(--space-2);
+    height: var(--space-2);
+    margin-inline-start: var(--space-2);
+    flex: 0 0 auto;
+    border-right: calc(var(--border-w) * 2) solid var(--color-text-muted);
+    border-top: calc(var(--border-w) * 2) solid var(--color-text-muted);
+    transform: rotate(45deg);
+  }
+}

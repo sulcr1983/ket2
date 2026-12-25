@@ -241,10 +241,12 @@ try {
 
   // 8. 静态资源
   const assets = await page.evaluate(async (base) => {
-    const urls = ['/content/audio/w/available.mp3', '/content/images/w/ball.svg']
+    // 音频已迁到 R2（构建会剪掉本地 /content/audio），按实际来源校验；图片仍走本地
+    const urls = ['https://ket2-audio.supersu.ccwu.cc/w/available.mp3', '/content/images/w/ball.svg']
     const out = []
     for (const u of urls) {
-      const r = await fetch(base + u)
+      const target = /^https?:\/\//.test(u) ? u : base + u
+      const r = await fetch(target)
       out.push({ url: u, status: r.status, type: r.headers.get('content-type') })
     }
     return out
