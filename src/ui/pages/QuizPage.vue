@@ -26,12 +26,16 @@ import {
   applyListeningFallback,
   applyClozeFallback,
   applyImageFallback,
+  applyPictureFallback,
   wordAudioPolicy,
   RECOGNITION_VARIANTS,
   type RecognitionVariant,
 } from '@/core/recognition'
 import { buildClozePrompt } from '@/core/cloze'
 import { buildImageChoiceOptions, type ImageChoiceCandidate } from '@/core/image-choice'
+import type { ImageChoiceWord } from '@/core/image-choice-words'
+import { loadImageChoiceWords } from '@/services/content/image-choice-words'
+import { buildWordChoiceOptions, type WordChoiceCandidate } from '@/core/word-choice'
 import { getEntry, getInstalledPack } from '@/services/content/read'
 import { getWordMedia, type WordMedia } from '@/services/content/media'
 import type { PoolEntry } from '@/core/pack'
@@ -85,8 +89,15 @@ const degraded = ref(false)
 const degradedReason = ref<'' | 'audio' | 'image'>('')
 /** D-282：听音辨图专项经路由强制 imageChoice（手动切换优先） */
 const forcedVariant = ref<RecognitionVariant | null>(null)
-/** eid → 图片 URL（供 imageChoice 干扰项取图） */
-const imageByEid = ref<Record<string, string>>({})
+/** D-284：word-atlas 式「听音选词 / 看图选词」专项 */
+const forcedWordMode = ref(false)
+/** D-283：听音辨图可用词（高具体性 + 有图有音 + 单词 + 名词/动词） */
+const imageWords = ref<ImageChoiceWord[]>([])
+const imageById = computed(() => {
+  const m = new Map<string, ImageChoiceWord>()
+  for (const w of imageWords.value) m.set(w.eid, w)
+  return m
+})
 
 const VARIANT_LABEL: Record<RecognitionVariant, string> = {
   en2zh: '英文 → 中文',
@@ -94,6 +105,8 @@ const VARIANT_LABEL: Record<RecognitionVariant, string> = {
   listening: '听音选义',
   cloze: '例句选词',
   imageChoice: '听音选图',
+  audio2word: '听音选词',
+  picture2word: '看图选词',
 }
 
 const item = computed(() => session.current.value)
@@ -121,14 +134,20 @@ const variant = computed<RecognitionVariant>(() => {
     // D-275：有含目标词的例句才让语境选词参与分配（避免选中后静默回退）。
     clozeAvailable: Boolean(clozePrompt.value),
   })
-  // D-282：专项入口经路由强制 imageChoice；手动切换优先于强制。
-  const chosen = overrides.value[it.key] ?? forcedVariant.value ?? sys
+  // D-282/284：专项入口经路由强制；手动切换优先于强制。
+  const forced = forcedWordMode.value
+    ? imageAvailable.value
+      ? 'picture2word'
+      : 'audio2word'
+    : forcedVariant.value
+  const chosen = overrides.value[it.key] ?? forced ?? sys
   const listening = applyListeningFallback(chosen, audioAvailable.value)
   const clozeFallback = applyClozeFallback(listening.variant, Boolean(clozePrompt.value))
   const imageFallback = applyImageFallback(clozeFallback.variant, imageAvailable.value)
+  const pictureFallback = applyPictureFallback(imageFallback.variant, imageAvailable.value)
   degraded.value = imageFallback.degraded || listening.degraded
   degradedReason.value = imageFallback.degraded ? 'image' : listening.degraded ? 'audio' : ''
-  return imageFallback.variant
+  return pictureFallback.variant
 })
 
 const audioAvailable = computed(() => {
@@ -138,8 +157,8 @@ const audioAvailable = computed(() => {
   return true
 })
 
-/** D-282：听音选图需要当前词同时有图片与发音。 */
-const imageAvailable = computed(() => Boolean(media.value?.image && media.value?.wordAudio))
+/** D-283：听音选图只对「可图词白名单」内的词可用。 */
+const imageAvailable = computed(() => Boolean(entry.value?.eid && imageById.value.has(entry.value.eid)))
 
 /** D-203：中文→英文作答前不给任何单词音频（听了等于抄答案）；答对后播一次做强化。 */
 const audioPolicy = computed(() => wordAudioPolicy(variant.value, pickedCorrect.value))
@@ -156,7 +175,7 @@ interface QuizOption {
 const answerText = computed(() => {
   const e = entry.value
   if (!e) return ''
-  const useWord = variant.value === 'zh2en' || variant.value === 'cloze'
+  const useWord = variant.value === 'zh2en' || variant.value === 'cloze' || variant.value === 'audio2word' || variant.value === 'picture2word'
   return String((useWord ? e.w : e.zh) ?? '')
 })
 
@@ -171,15 +190,33 @@ const answerValue = computed(() => {
 const options = computed<QuizOption[]>(() => {
   const e = entry.value
   if (!e) return []
-  if (variant.value === 'imageChoice') {
-    const answerImg = imageByEid.value[e.eid] ?? media.value?.image ?? ''
-    if (!answerImg) return []
-    const others: ImageChoiceCandidate[] = pool.value
+  if (variant.value === 'audio2word' || variant.value === 'picture2word') {
+    const answer: WordChoiceCandidate = { eid: e.eid, w: String(e.w ?? ''), zh: String(e.zh ?? '') }
+    const others: WordChoiceCandidate[] = pool.value
       .filter((p) => p.eid !== e.eid)
-      .map((p) => ({ eid: p.eid, label: String(p.w ?? ''), image: imageByEid.value[p.eid] ?? '' }))
-      .filter((c) => Boolean(c.image))
+      .map((p) => ({ eid: p.eid, w: String(p.w ?? ''), zh: String(p.zh ?? '') }))
     const seed = e.eid.split('').reduce((a, c) => a + c.charCodeAt(0), 0) + session.index.value
-    return buildImageChoiceOptions({ eid: e.eid, label: String(e.w ?? ''), image: answerImg }, others, seed).map(
+    return buildWordChoiceOptions(answer, others, variant.value === 'audio2word' ? 'audio' : 'picture', seed)
+  }
+  if (variant.value === 'imageChoice') {
+    const cur = imageById.value.get(e.eid)
+    const answerImg = cur?.image ?? ''
+    if (!answerImg) return []
+    const inPack: ImageChoiceCandidate[] = pool.value
+      .filter((p) => p.eid !== e.eid && imageById.value.has(p.eid))
+      .map((p) => {
+        const w = imageById.value.get(p.eid)!
+        return { eid: w.eid, label: w.w, image: w.image }
+      })
+    const extra: ImageChoiceCandidate[] = imageWords.value
+      .filter((w) => w.eid !== e.eid && !inPack.some((x) => x.eid === w.eid))
+      .map((w) => ({ eid: w.eid, label: w.w, image: w.image }))
+    const all = [...inPack, ...extra].filter((c) => c.image && c.image !== answerImg)
+    // 干扰项优先同词性（同为名词/动词），减少跨类别歧义
+    const samePos = cur?.pos ? all.filter((c) => imageById.value.get(c.eid)?.pos === cur.pos) : []
+    const others = samePos.length >= 3 ? samePos : all
+    const seed = e.eid.split('').reduce((a, c) => a + c.charCodeAt(0), 0) + session.index.value
+    return buildImageChoiceOptions({ eid: e.eid, label: String(cur?.w ?? e.w ?? ''), image: answerImg }, others, seed).map(
       (c) => ({ value: c.eid, label: c.label, image: c.image }),
     )
   }
@@ -213,48 +250,50 @@ async function refreshMedia(): Promise<void> {
   media.value = await getWordMedia(db, e.eid).catch(() => null)
 }
 
-/** 预取选项池图片（供听音选图干扰项），失败静默。 */
-async function loadImages(): Promise<void> {
-  const db = app.db.value
-  if (!db) return
-  const map: Record<string, string> = {}
-  for (const p of pool.value) {
-    if (map[p.eid]) continue
-    const m = await getWordMedia(db, p.eid).catch(() => null)
-    if (m?.image) map[p.eid] = m.image
-  }
-  imageByEid.value = map
-}
-
-/** D-282：从当前已装包挑「有图有音」的词作为听音辨图专项队列（最多 20 个）。 */
+/** D-283：从当前已装包挑「高具体性可图词」作为听音辨图专项队列（最多 20 个）。 */
 async function collectImageQuizEids(db: IDBDatabase, pack: string): Promise<string[]> {
   const installed = await getInstalledPack(db, pack)
   if (!installed) return []
-  const words = installed.words ?? []
-  const cap = Math.min(words.length, 600)
-  const out: string[] = []
-  for (let i = 0; i < cap && out.length < 20; i += 1) {
-    const eid = words[i]?.eid
-    if (!eid) continue
-    const m = await getWordMedia(db, eid).catch(() => null)
-    if (m?.image && m?.wordAudio) out.push(eid)
-  }
-  return out
+  const eids = new Set((installed.words ?? []).map((w) => w.eid))
+  const list = imageWords.value.filter((w) => eids.has(w.eid))
+  list.sort((a, b) => {
+    const ha = [...a.eid].reduce((s, c) => s + c.charCodeAt(0), 0) % 997
+    const hb = [...b.eid].reduce((s, c) => s + c.charCodeAt(0), 0) % 997
+    return ha - hb
+  })
+  return list.slice(0, 20).map((w) => w.eid)
+}
+
+/** D-284：word-atlas 式「听音选词/看图选词」专项队列——取当前包任意有音词（听音选词全词可用），最多 20。 */
+async function collectWordQuizEids(db: IDBDatabase, pack: string): Promise<string[]> {
+  const installed = await getInstalledPack(db, pack)
+  if (!installed) return []
+  const list = [...(installed.words ?? [])]
+  list.sort((a, b) => {
+    const ha = [...a.eid].reduce((s, c) => s + c.charCodeAt(0), 0) % 997
+    const hb = [...b.eid].reduce((s, c) => s + c.charCodeAt(0), 0) % 997
+    return ha - hb
+  })
+  return list.slice(0, 20).map((w) => w.eid)
 }
 
 async function load() {
   await app.boot()
   const db = app.db.value
   if (!db) return
+  imageWords.value = await loadImageChoiceWords()
   autoSpeak.value = (await getLearningSettings(db)).autoSpeak
   extras.value = []
   const kind = (route.query.kind as 'new' | 'review' | 'drill') || 'new'
   // D-282：听音辨图专项经路由强制 imageChoice
   forcedVariant.value = route.query.variant === 'imageChoice' ? 'imageChoice' : null
+  forcedWordMode.value = route.query.variant === 'wordPractice'
   // drill 可带指定词表（结果页「重新练习本次全部单词」「专项复习薄弱词」）
   let eids = kind === 'drill' ? eidsFromQuery(route.query.eids) : undefined
   // D-282：听音辨图专项入口不带 eids，进入时按当前包筛「有图有音」词生成队列。
-  if (kind === 'drill' && forcedVariant.value === 'imageChoice' && (!eids || eids.length === 0)) {
+  if (kind === 'drill' && forcedWordMode.value && (!eids || eids.length === 0)) {
+    eids = await collectWordQuizEids(db, packId.value)
+  } else if (kind === 'drill' && forcedVariant.value === 'imageChoice' && (!eids || eids.length === 0)) {
     eids = await collectImageQuizEids(db, packId.value)
   }
   const resume = route.query.resume === '1' || route.query.resume === 'true'
@@ -280,7 +319,6 @@ async function load() {
       extras.value = entries.filter((e): e is PoolEntry => Boolean(e))
     }
   }
-  void loadImages()
   // D-133：识别关承担单词音；所有变体进入时按 autoSpeak 自动播一次
   // D-203：中文→英文作答前不自动播（等于报答案）。
   if (autoSpeak.value && audioAllowed.value && entry.value?.slug) void playAudio({ auto: true })
@@ -329,7 +367,6 @@ watch(
   () => {
     resetPerWord()
     void refreshMedia()
-    void loadImages()
     // 换词后的自动发音同样允许在首个手势后补播
     if (autoSpeak.value && audioAllowed.value) void playAudio({ auto: true })
   },
@@ -538,6 +575,13 @@ onMounted(load)
           <p class="stem__ph">听发音，选出正确的意思</p>
         </div>
 
+        <div v-else-if="variant === 'audio2word'" class="stack stack--sm center">
+          <button class="audio audio--lg" type="button" aria-label="点这里听发音" @click="playAudio({})">
+            <SpeakerGlyph />
+          </button>
+          <p class="stem__ph">听发音，选出正确的单词</p>
+        </div>
+
         <div v-else-if="variant === 'zh2en'" class="stem">
           <p class="stem__zh">{{ entry?.zh }}</p>
           <p v-if="!pickedCorrect" class="stem__ph">选出英文后再听发音</p>
@@ -551,6 +595,11 @@ onMounted(load)
         </div>
 
         <!-- D-282：听音选图（只播发音、展示图片选项） -->
+        <div v-else-if="variant === 'picture2word'" class="stem stack stack--sm">
+          <img class="opt__img" :src="imageById.get(entry?.eid ?? '')?.image ?? media?.image ?? ''" :alt="entry?.w ?? ''" loading="lazy" decoding="async" />
+          <p class="stem__ph">看图，选出正确的单词</p>
+        </div>
+
         <div v-else-if="variant === 'imageChoice'" class="stack stack--sm center">
           <button class="audio audio--lg" type="button" aria-label="点这里听发音" @click="playAudio({})">
             <SpeakerGlyph />

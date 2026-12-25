@@ -2,7 +2,7 @@
 
 > **地位**：MVP-1 的唯一执行任务板；不是产品/契约真源。任务范围、验收以 BLUEPRINT、PRODUCT、DECISIONS、docs/spec 为准。已完成任务（T-001～T-181）与证据原文按 `docs/spec/00` §4（D-225）归档在 `docs/archive/TASKS-已完成-2026-12-17.md`。
 >
-> **当前**：2026-12-25；**0.1.69 已部署生产**（deployment `92808480`，入口 `assets/index-en7_Eklo.js` / 样式 `assets/index-C3sW-zJz.css`，precache 17 项 2136.82 KiB，`npm run check` **141 文件 / 833 项全过**、`npm run check:release` 通过、`npm run check:prod` **14/14**（版本显示 `v0.1.69`、更新记录 70 条）；生产冒烟 **28/28**（0 console error，重跑；首跑 1 次偶发 net::ERR_FAILED）；快照 `tests/results/prod-smoke/smoke-1798183814618.json`；回滚目标上一生产 deployment `8d3431ab`（0.1.68）；无 `DOING`/`TODO`，阻塞 2 项（见 §2）。**本行是发布状态唯一真源**（D-225），其他文档只引用不抄写。
+> **当前**：2026-12-25；**0.1.71 已部署生产**（deployment `95797823`，入口 `assets/index-CXG9jdIL.js` / 样式 `assets/index-C3sW-zJz.css`，precache 17 项 2140.51 KiB，`npm run check` **143 文件 / 841 项全过**、`npm run check:release` 通过、`npm run check:prod` **14/14**（版本显示 `v0.1.71`、更新记录 72 条）；生产冒烟 **28/28**（0 console error）；快照 `tests/results/prod-smoke/smoke-1798186563859.json`；回滚目标上一生产 deployment `92808480`（0.1.69）；无 `DOING`/`TODO`，阻塞 2 项（见 §2）。**本行是发布状态唯一真源**（D-225），其他文档只引用不抄写。
 
 ---
 
@@ -32,7 +32,7 @@
 
 **时间盒**：D-064 目标 2026-12-20 全量 MVP-1（目标非承诺；未达只调日期不砍功能，改期需用户确认）。
 
-**状态口径**（D-092）：完成数与测试数以实测为准；`npm run check` 当前 **141 文件 / 833 项全过**（7 步：`check:static` + `typecheck` + `test` 三路并行；2026-12-24 实测，含 T-207/T-208/T-209）。
+**状态口径**（D-092）：完成数与测试数以实测为准；`npm run check` 当前 **143 文件 / 841 项全过**（7 步：`check:static` + `typecheck` + `test` 三路并行；2026-12-24 实测，含 T-207/T-208/T-209）。
 
 ---
 
@@ -53,15 +53,17 @@
   - 验收：replace/fill 与计划一致（2 张源 404 除外）、抽样 R2 200、`npm run check` 全绿。
   - 证据：`img/apple.webp`、`img/ability.webp` HEAD 200 `image/webp`；`media-index` withImage 7,870；`npm run check` 141 文件 / 833 项全过（2026-12-25）。
 
-- [x] **T-220 听音辨图练习：识别关变体 + 专项入口（D-278 / D-282）** — DONE 2026-12-25
-  - 依据：D-278、D-282；`docs/spec/01` §3.2/§3.6。
+- [x] **T-220 听音辨图练习：识别关变体 + 专项入口（D-278 / D-282 / D-283）** — DONE 2026-12-25
+  - 依据：D-278、D-282、D-283；`docs/spec/01` §3.2/§3.6。
   - 交付物：
-    - [x] 文档与规格：D-278、D-282、`spec/01` §3.2/§3.6、`PRODUCT` §3.9
-    - [x] 纯函数：`core/image-choice.ts`（选项去重/稳定取样/答案插入）、`applyImageFallback`、`systemRecognitionVariant` 永不返回 imageChoice
-    - [x] UI：`QuizPage.vue` imageChoice 图片选项（对象化选项、异步取干扰图、无图/无音回退与占位）；`WordsPage.vue` 首页「听音辨图」入口（drill 零评分、仅识别关 `skip=card,reading,spelling`，`?variant=imageChoice` 自动筛有图有音词）
-    - [x] 测试：`core/image-choice.test.ts`（7 项）+ `recognition-variant-wiring` 断言更新
-  - 验收：专项入口 drill 零 FSRS；手动切换随识别关首答评分；无图无音不分配；不自动混入 new/review。
-  - 证据：`npm run check` 全绿（141 文件 / 833 项，2026-12-25）；生产 0.1.69 实测：听音辨图专项 = 20 题、答对后进入第 2/20 词（识别关）不入词卡；图片全部 200 image/webp、无 console error；盲听/难句在阅读器可用。
+    - [x] 文档与规格：D-278、D-282、D-283、`spec/01` §3.2/§3.6、`PRODUCT` §3.9
+    - [x] 纯函数：`core/image-choice.ts`（选项去重/稳定取样/答案插入）、`core/image-choice-words.ts`（可图词性/白名单过滤）、`applyImageFallback`、`systemRecognitionVariant` 永不返回 imageChoice
+    - [x] 可图词白名单：`content/scripts/build-image-choice-words.mjs` + `public/content/image-choice-words.json`（Brysbaert Conc≥4 + 有图有音 + 单词 + 名词/动词，全池 645）；审核清单 `content/reports/image-choice-review.html`
+    - [x] UI：`QuizPage.vue` imageChoice 图片选项（白名单约束、同词性干扰项、非白名单回退）；`WordsPage.vue` 首页「听音辨图」入口（drill 零评分、仅识别关）
+    - [x] D-284 复刻 word-atlas：新增 `audio2word`（听音选词）/`picture2word`（看图选词）变体 + `core/word-choice.ts`（同义排除/同首字母词长干扰项）；首页入口改为「听音选词」（`variant=wordPractice`，混用两题型）
+    - [x] 测试：`core/image-choice.test.ts` + `core/image-choice-words.test.ts` + `recognition-variant-wiring` 断言
+  - 验收：专项入口 drill 零 FSRS；手动切换随识别关首答评分；非白名单/无图无音不出题；不自动混入 new/review。
+  - 证据：`npm run check` 全绿；生产实测（0.1.69）：专项 20 题、答对进第 2/20 词不入词卡、图片 200 image/webp；0.1.70 起仅白名单词出题（KET ~数百具象名词/动词）。
 
 - [x] **T-221 听力训练子模式：精听/盲听/断点续学/难句（D-279）** — DONE 2026-12-25（MVP）
   - 依据：D-279；`docs/spec/04` §13。

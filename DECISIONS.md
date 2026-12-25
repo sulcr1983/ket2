@@ -1572,6 +1572,32 @@
 - **不改**：D-278 的交互/降级/数据口径；FSRS 引擎；四关结构。
 - **关联**：D-278（第 1、3 条被修订）、D-280；`docs/spec/01` §3.2/§3.6、`PRODUCT` §3.9、`TASKS.md` T-220。
 
+#### D-283　听音辨图收窄为可图词白名单（Conc≥4、名词/动词）+ 音频/图片一致性机制（2026-12-25，用户拍板：收窄是收窄，准确是准确）
+
+- **状态**：已实施（2026-12-25，0.1.70）。
+- **背景/调研**：imageability/concreteness（Brysbaert 2014，1–5 分；Wikipedia Imageability、Dual-coding theory）：儿童看图/听音选图更适合具象名词、可绘动作词，抽象词/功能词需降级。实测（本地 + Brysbaert CSV）：KET-1500 有图+有音 1,639，但 Conc≥4 仅 **543**、Conc<3 的抽象词 427（ability/advice/experience…）；PET 875/2763。用户反馈听音辨图“难度大、要匹配图和题目才适合”，并强调“准确最重要”。
+- **决策**：
+  1. **可图词白名单**：仅当词条满足 `media` 同时有 `image`+`wordAudio`、单词（无空格）、词性为名词/动词（`n./v./vt./vi.`）、Brysbaert `Conc.M ≥ 4.0` 时入选；构建脚本 `content/scripts/build-image-choice-words.mjs` 生成 `public/content/image-choice-words.json`（全池入选 645）。
+  2. **候选来源**：听音辨图专项与手动切 `imageChoice` 都**只对白名单词可用**；非白名单词回退 `en2zh`。
+  3. **干扰项**：优先同词性（名词/动词）、来自白名单/同包，减少跨类别歧义。
+  4. **音频/图片一致性**：音频取该词条 `media.wordAudio`（本项目按词条生成），图片取该 `slug` 的 word-atlas 图；**不使用 word-atlas 音频**；同一 eid 绑定 → 音频=该词、正确图=该词。
+  5. **准确性人工兜底**：AI 图无法自动保证图义；生成审核清单 `content/reports/image-choice-review.html`（图/词/释义/音频）供人工抽检，不符者从白名单剔除并重生成（后续可加一键反馈）。
+- **不改**：FSRS/四关；drill 零评分不变。
+- **关联**：D-278、D-282、D-280、D-277；`docs/spec/01` §3.6；`TASKS.md` T-220。
+
+#### D-284　听音辨图改为 word-atlas 式「听音选词 / 看图选词」（2026-12-25，用户拍板：复刻成熟内容）
+
+- **状态**：已实施（2026-12-25，0.1.71）。
+- **背景**：经 Clash 代理 clone 两仓库源码核对：word-atlas `QuizKind = meaning|picture|listen|spell`（`picture`=看图补句**选词**、`listen`=听音**选词**），**没有“听音选图”**；magic-english-buddy 的 `ImageChoice` 选项是 emoji（真图从未随仓库发布）、题目来自固定 90 篇课程。用户拍板放弃自研“听音选图”，复刻 word-atlas 成熟玩法。
+- **决策**：
+  1. 新增识别变体：`audio2word`（听音选词：只播发音、选 4 个英文词）、`picture2word`（看图选词：显示词图、选 4 个英文词，仅限可图词白名单 D-283）。
+  2. 专项入口改为「听音选词」（`?variant=wordPractice`，drill、仅识别关）：每题按 `allowlist && 有图 ? picture2word : audio2word` 选择，覆盖整词库（听音选词不依赖图）。
+  3. 干扰项复用 word-atlas `distractors` 规则（`src/core/word-choice.ts`）：排除同义（中文义项切片交集）、听音/看图优先同首字母+词长接近、去重取 3、按 seed 稳定洗牌。
+  4. 音频口径：`audio2word` 音频即题干（作答前可播）；`picture2word` 图是题面，作答前不播词音、答对后强化；图片与音频仍绑定同一 eid（D-283）。
+  5. `imageChoice`（听音选图）保留为手动题型（不自动、不再作专项入口）；白名单继续用于 `picture2word`。
+- **不改**：FSRS/四关；drill 零评分。
+- **关联**：D-278、D-282、D-283、D-280；`docs/spec/01` §3.2/§3.6；`TASKS.md` T-220。
+
 ## 3. 变更协议
 
 1. 新需求/修正先追加一条 D-xxx，注明“取代/补充 D-xxx”；不改写旧条目。

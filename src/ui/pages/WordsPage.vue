@@ -48,8 +48,8 @@ function startImageQuiz(): void {
   void router.push({
     name: 'quiz',
     params: { packId: current.value.packId },
-    // 专项只做识别关（听音选图），不跑词卡/朗读/拼写
-    query: { kind: 'drill', variant: 'imageChoice', skip: 'card,reading,spelling' },
+    // 专项只做识别关（听音/看图选词），不跑词卡/朗读/拼写
+    query: { kind: 'drill', variant: 'wordPractice', skip: 'card,reading,spelling' },
   })
 }
 /** V2 showLibPanel 迁移：背单词页直接弹窗选已装词库，不必先去商店 */
@@ -500,8 +500,8 @@ onMounted(load)
           </button>
           <button class="card card--tile card--amber" type="button" @click="startImageQuiz">
             <img class="ill" src="/assets/generated/vocab@2x.webp" alt="" loading="lazy" decoding="async" />
-            <span class="entry__name">听音辨图</span>
-            <span class="entry__sub">听音选图</span>
+            <span class="entry__name">听音选词</span>
+            <span class="entry__sub">听音/看图选词</span>
           </button>
         </div>
 

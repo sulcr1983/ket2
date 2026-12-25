@@ -1,6 +1,6 @@
 import type { SessionKind } from './session'
 
-export const RECOGNITION_VARIANTS = ['en2zh', 'zh2en', 'listening', 'cloze', 'imageChoice'] as const
+export const RECOGNITION_VARIANTS = ['en2zh', 'zh2en', 'listening', 'cloze', 'imageChoice', 'audio2word', 'picture2word'] as const
 export type RecognitionVariant = (typeof RECOGNITION_VARIANTS)[number]
 
 export interface VariantInput {
@@ -122,6 +122,17 @@ export function applyImageFallback(
   return { variant, degraded: false }
 }
 
+/** D-284：看图选词（picture2word）缺图时回退到听音选词（audio2word）。 */
+export function applyPictureFallback(
+  variant: RecognitionVariant,
+  imageAvailable: boolean,
+): FallbackResult {
+  if (variant === 'picture2word' && !imageAvailable) {
+    return { variant: 'audio2word', degraded: false }
+  }
+  return { variant, degraded: false }
+}
+
 export type WordAudioPolicy = 'prompt' | 'hidden' | 'reinforce'
 
 /**
@@ -136,6 +147,10 @@ export type WordAudioPolicy = 'prompt' | 'hidden' | 'reinforce'
  * 声音会泄露答案时不要在作答前播放」。
  */
 export function wordAudioPolicy(variant: RecognitionVariant, answered: boolean): WordAudioPolicy {
+  // audio2word：音频就是题干 → 作答前可播
+  if (variant === 'audio2word') return 'prompt'
+  // picture2word：图是题干，播词音会泄露答案 → 作答前不播，答对后强化
+  if (variant === 'picture2word') return answered ? 'reinforce' : 'hidden'
   if (variant === 'zh2en' || variant === 'cloze') return answered ? 'reinforce' : 'hidden'
   return 'prompt'
 }

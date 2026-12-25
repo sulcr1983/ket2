@@ -1,0 +1,196 @@
+{
+  "generatedAt": "2026-12-25T07:53:09.865Z",
+  "poolVer": "2026.12.22.6",
+  "minConcreteness": 4,
+  "selected": 570,
+  "skipped": {
+    "noMedia": 16209,
+    "multiWord": 153,
+    "proper": 119,
+    "noConc": 280,
+    "lowConc": 5150,
+    "pos": 1598
+  },
+  "sample": [
+    {
+      "w": "abstract",
+      "pos": "n.",
+      "conc": 4.41,
+      "zh": "n. 摘要"
+    },
+    {
+      "w": "acne",
+      "pos": "n.",
+      "conc": 4,
+      "zh": "n. 痤疮, 粉刺"
+    },
+    {
+      "w": "acorn",
+      "pos": "n.",
+      "conc": 4.04,
+      "zh": "n. 橡树果, 橡子"
+    },
+    {
+      "w": "airplane",
+      "pos": "n.",
+      "conc": 4.04,
+      "zh": "n. 飞机"
+    },
+    {
+      "w": "alien",
+      "pos": "n.",
+      "conc": 4.93,
+      "zh": "n. 外国人、外侨"
+    },
+    {
+      "w": "amateur",
+      "pos": "n.",
+      "conc": 4.72,
+      "zh": "n. 爱好者"
+    },
+    {
+      "w": "analogue",
+      "pos": "n.",
+      "conc": 4.89,
+      "zh": "n. 类似物"
+    },
+    {
+      "w": "animate",
+      "pos": "v.",
+      "conc": 4.88,
+      "zh": "v. 使有生气"
+    },
+    {
+      "w": "antelope",
+      "pos": "n.",
+      "conc": 4.07,
+      "zh": "n. 羚羊"
+    },
+    {
+      "w": "antique",
+      "pos": "n.",
+      "conc": 4.96,
+      "zh": "n. 古董、古物"
+    },
+    {
+      "w": "apartment",
+      "pos": "n.",
+      "conc": 4,
+      "zh": "n. 房间、公寓"
+    },
+    {
+      "w": "apple",
+      "pos": "n.",
+      "conc": 4.07,
+      "zh": "n. 苹果、家伙"
+    },
+    {
+      "w": "apricot",
+      "pos": "n.",
+      "conc": 4.07,
+      "zh": "n. 杏，杏子"
+    },
+    {
+      "w": "arm",
+      "pos": "n.",
+      "conc": 4.04,
+      "zh": "n. 手臂、袖子、狭长港湾、武器"
+    },
+    {
+      "w": "armchair",
+      "pos": "n.",
+      "conc": 4.07,
+      "zh": "n. 扶手椅"
+    },
+    {
+      "w": "arms",
+      "pos": "n.",
+      "conc": 4.07,
+      "zh": "n. 手臂（arm 的复数）；武器"
+    },
+    {
+      "w": "arrow",
+      "pos": "n.",
+      "conc": 4.07,
+      "zh": "n. 箭"
+    },
+    {
+      "w": "ashtray",
+      "pos": "n.",
+      "conc": 4.07,
+      "zh": "n. 烟灰缸"
+    },
+    {
+      "w": "asparagus",
+      "pos": "n.",
+      "conc": 4.04,
+      "zh": "n. 芦笋"
+    },
+    {
+      "w": "automobile",
+      "pos": "n.",
+      "conc": 4.04,
+      "zh": "n. 汽车，机动车"
+    },
+    {
+      "w": "average",
+      "pos": "n.",
+      "conc": 4.75,
+      "zh": "n. 平均、平均数、一般水平、海损"
+    },
+    {
+      "w": "axe",
+      "pos": "n.",
+      "conc": 4.07,
+      "zh": "n. 斧"
+    },
+    {
+      "w": "baby",
+      "pos": "n.",
+      "conc": 4.07,
+      "zh": "n. 婴孩"
+    },
+    {
+      "w": "backpack",
+      "pos": "n.",
+      "conc": 4.04,
+      "zh": "n. 远足用的背包；双肩背包、背包"
+    },
+    {
+      "w": "bacon",
+      "pos": "n.",
+      "conc": 4,
+      "zh": "n. 腌猪肉，熏猪肉"
+    },
+    {
+      "w": "badge",
+      "pos": "n.",
+      "conc": 4.04,
+      "zh": "n. 徽章"
+    },
+    {
+      "w": "bag",
+      "pos": "n.",
+      "conc": 4,
+      "zh": "n. 袋子、袋状物"
+    },
+    {
+      "w": "bagel",
+      "pos": "n.",
+      "conc": 4.07,
+      "zh": "n. 硬面包圈"
+    },
+    {
+      "w": "baker",
+      "pos": "n.",
+      "conc": 4.12,
+      "zh": "n. 面包师"
+    },
+    {
+      "w": "ball",
+      "pos": "n.",
+      "conc": 4.07,
+      "zh": "n. 球、舞会、球状物"
+    }
+  ]
+}
