@@ -4,7 +4,7 @@
 >
 > **冲突**：按 `ENGINEERING.md` §2 冲突优先级（D-080 单一真源）；归档只读，仅用于追溯。
 >
-> **日期**：2026-12-24　**总数**：D-001～D-266（活跃正文 D-190～D-266；D-001～D-189 索引见 §1）。
+> **日期**：2026-12-24　**总数**：D-001～D-276（活跃正文 D-190～D-276；D-001～D-189 索引见 §1）。
 
 ---
 
@@ -1389,6 +1389,105 @@
 - **影响**：`src/ui/components.css`、`src/ui/App.vue`、`src/ui/composables/{appToast,useMotion}.ts`、`src/ui/components/AppToast.vue`、`src/ui/pages/{RewardPage,HomePage,LookupPage,ReadingReaderPage}.vue`、`src/shell/router.ts`（回退 View Transitions 钩子）、`docs/spec/14`。
 - **关联**：D-217（banner 反馈）、D-227（Liquid Glass）、D-221（答对直接进下一关）。
 - **验证**（2026-12-24 实测）：`npm run check` 137 文件 / 807 项全过；`check-pages` 33 页 × 412/1024 = 66 组合 0 失败；有头 Chromium 实测切页无 `next()` 弃用警告、宠物彩蛋 / glass Toast 生效；可视化样张 `design/preview/2026-12-24-motion/index.html`。
+
+#### D-268　口语内容包契约放宽 + 读课文/口语多内容包（2026-12-24，用户需求：两个模块词库包太少，吸收开源方案）
+
+- **状态**：已定稿·实施中（2026-12-24，本轮分阶段实施；验证证据在实施步骤回填）。
+- **背景**：用户反馈「口语和读课文这两个模块，词库包太少」，要求先做开源方案调研、做好底座引擎与词库包适配、并调研可直接用的语料。实读代码确认：商店（`listStorePacks`）已能列多模块包，真正缺口在——① 口语契约把 KET 命名写死（`SCENE_ID=/^sp-p[12]-\d{2}$/`、`SPEAKING_ITEM_ID=/^p[12]-\d{2}$/` 等），接不了 ELLLO 等外部双人对话；② 可用包来源是 `READING_PACK_SOURCES`/`SPEAKING_PACK_SOURCES` 硬编码常量（各 1 条）；③ 模块首页只取第一个已装包；④ 构建脚本只产单包。调研与探针见 `delivery/research/2026-12-24-*`。
+- **决策**（两个模块从「单包」升级为「多包 + 可切换」，并放宽口语契约以容纳外部来源）：
+  1. **口语契约放宽**（`src/core/pack.ts`）：`SCENE_ID` → `/^sp-[a-z0-9][a-z0-9-]{1,40}$/`；`SPEAKING_ITEM_ID` → `/^[a-z0-9][a-z0-9-]{1,40}$/`；`SPEAKING_AUDIO` → `/^s\/[A-Za-z0-9_.-]+\.mp3$/`；`SPEAKING_IMG` → `/^img\/[A-Za-z0-9_/-]+\.(?:jpg|jpeg|png|webp)$/`。`mode` 仍限 `part1|part2`，`roles` 仍两条；`sample/tip` 允许空串、`tipErr` 允许 null、`audio/sampleAudio` 允许空串（现状已允许空 sample/tip，明确写入口径）。**旧包 `ket-speaking-2026` 全部字段落在放宽后规则内，零迁移**（补兼容单测）。设计细节见 `delivery/research/2026-12-24-契约变更设计草案.md`。
+  2. **多包来源目录化**：`reading-source.ts`/`speaking-source.ts` 改为读取构建生成的 `public/content/reading-catalog.json` / `speaking-catalog.json`（保留常量作离线回退）；商店 `store-source`/`PacksPage` 与模块首页统一走同一来源。
+  3. **模块首页多包 + 切换器**：`ReadingHomePage.vue`/`SpeakingHomePage.vue` 由「`find` 第一个已装包」改为「已装包列表 + 顶部切换器」；当前包持久化到 `settings`（新增 `currentReadingPackId`/`currentSpeakingPackId`，不覆盖词库指针 `currentPackId`）；阅读进度键 `packId:passageId`、口语成绩按 `sceneId` 保持不变，拆包时子包复用原 passageId/sceneId 以继承进度。
+  4. **内容管线多包**：`build-reading-pack.mjs` 支持按 level/topic 切多个子包（首期用现有 348 篇出一个样板子包，保留原全集包）；`build-speaking-pack.mjs` 新增 ELLLO 源分支（双人对话 → `prompt=对方台词 / sample=孩子台词`，逐轮音频置空、纯文本流程）。
+  5. **内容使用边界**：按 D-107 家庭自用、不对外分发；开源语料许可（StoryWeaver CC-BY 4.0、Simple English Wikipedia CC BY-SA 4.0 等已核实）与「未核实」项在调研报告中如实标注，未来对外分发再复核。
+- **影响**：`src/core/pack.ts`、`src/services/content/{reading-source,speaking-source,store-source}.ts`、`src/ui/pages/{ReadingHomePage,SpeakingHomePage,PacksPage}.vue`、`src/services/settings.ts`、`content/scripts/{build-reading-pack,build-speaking-pack}.mjs`、`public/content/{reading,speaking}-catalog.json`（新增生成）、`docs/spec/03`/`04`/`06`、`TASKS.md`、`DECISIONS.md`。
+- **关联**：D-107（内容边界）、D-175（包记录共用）、D-196（口语音频命名）、D-198（卸载保留成绩）、D-215（商店统一列表）、D-257（音频 R2）。
+- **验证**（2026-12-24 实测）：`npm run check` **138 文件 / 813 项全过**；口语契约放宽旧包 `ket-speaking-2026` 兼容单测（`pack-speaking.test.ts` 6 项）、阅读/口语目录源+多包+store 单测（20 项）通过；Playwright 实测 5210——口语 ELLLO+KET 装 2/2 共存切换、阅读 A2(127 篇/109 音频)+B1(221 篇/203 音频) 装 2/2 共存切换且逐句音频保留、商店各模块包卡片显示一句话简介；`build-module-catalogs` 已接入 `npm run build`。正式 `npm run build`/部署受 D-259 check-release 版本门禁，待升版本 + 用户授权。
+
+#### D-269　阅读/口语评测增强：读后小测 + 首页生词徽标 + 口语回答对照（2026-12-24，复用 D-248/D-249 既有能力）
+
+- **状态**：已定稿·实施完成（2026-12-24；未部署，待授权）。
+- **先调研现状**：①词状态着色（D-248 `reading-word-status` 三档）、②词汇难度（D-249 `reading-difficulty`，阅读器已展示估计难度/覆盖率/生词密度/高频未掌握）、④口语问题词/正确表达/改进建议（`SpeakingResultPage` 的 `weakWords`/`sample`/`tip`）**项目已实现**；本次只补真缺，不重造：
+  1. **读后小测**（新增）：`ReadingReaderPage` 完成页用本篇确认重点词 `keyWordRows`（`entry.zh`）生成 2–3 道「选词义」选择题，纯前端判分；释义去重池 <4 时不出题（优雅降级）。
+  2. **首页生词徽标**（增强）：`ReadingHomePage` 继续卡复用 `analyzePassageDifficulty` 算当前一篇 `newWordRatio`，显示「生词约 X%」；仅 1 篇、只读、失败静默。
+  3. **口语结果对照**（增强）：`SpeakingResultPage` 逐轮显示「参考表达 / 你的回答」；`round.text` 仅文字回答有，语音显示「语音作答（未转写）」（与 §5 不保留转写一致）。
+- **插入方式**：全部复用现有页面/服务，无新路由、无新 store、无新依赖、无契约变更；阅读器用 `keyWordRows`/`PoolEntry.zh`，首页用 `services/reading/difficulty`，口语用既有 `SpeakingRound.text`。
+- **影响分析**：无持久化/FSRS/结算变更，不写 learning 数据；首页多一次单篇 difficulty 计算（只读、catch 静默）；展示只读，不影响成绩与录音生命周期；旧包/旧数据零迁移；`npm run check` 全绿。
+- **测试方案**：① 门禁 `npm run check`（typecheck + 138 文件/813 项 + static）；② 用户流程 E2E 见 `TASKS.md` T-214：装 A2/B1 阅读包→切换→读一篇→完成→看到读后小测并作答；首页继续卡显示「生词约 X%」；口语装 ELLLO/KET→练一轮→结果页「参考表达 / 你的回答」。
+- **关联**：D-248（三态词状态）、D-249（词汇难度）、D-268（多内容包/简介）、D-107（内容边界）。
+
+#### D-270　竞品 P0 落地：报告趋势/只练标记题/Cloze 提示/首页切换入口（2026-12-24）
+
+- **状态**：已定稿·实施完成（2026-12-24；随 0.1.62 发布）。
+- **先调研现状**：A2 模考按 Part 明细（`QuizResult.byPart` + 报告页各题型得分/薄弱题型）**已存在**；A3 真题页已有「标记」；故只补缺：
+  1. **报告趋势**：`ExamReportPage` 读同题库上一次成绩，逐 Part 显示「较上次 ↑/↓/持平」。
+  2. **只练标记题**：`QuizResult` 增 `flagged` 快照（`gradeSession` 统计）；报告页新增「只练标记题（N）」→ `startQuizSession(qids)`。
+  3. **Cloze 例句挖空**：融入拼写关（同为填目标词，复用评分/流程、不新增第 5 关/路由/配置）；`SpellPage` 从 `entry.examples` 取含目标词例句挖空展示，无例句不显示。
+  4. **首页切换入口**：`ReadingHomePage`/`SpeakingHomePage` 切换区条件 `>1` → `>=1` 并加「＋ 更多内容包」跳商店，修单包无切换入口缺陷。
+- **影响**：无新 store/依赖/契约；旧 `QuizResult` 无 `flagged` 时页面容错；纯展示或复用既有会话接口。`npm run check` 全绿。
+- **未做/客观受限**：真题听力精听/跟读（`core/quiz` 明确本轮不做听力、题包无 audio）；词根词缀（词池无词根数据，以「我的助记」替代待办）。
+- **关联**：D-248/D-249/D-268/D-269、D-107。
+
+#### D-271　「例句填空（Cloze）」独立成第五关（2026-12-24）　【已被 D-274 取代】
+
+- **状态**：~~已定稿·实施完成~~ → 已被 D-274 取代：改回四关，Cloze 改为识别关的「语境选词」变体（看例句挖空选 A/B/C），不再单独手写关。
+- **背景**：D-270 的 Cloze 只是塞在拼写关里的一行提示，用户反馈「意义不大，想独立成一关」。
+- **决策**：`LEARNING_GATES` 新增 `cloze`（顺序：识别 → 词卡 → 朗读 → 拼写 → 例句填空）；新增 `core/cloze.ts`（`buildClozePrompt` 取含目标词例句挖空、`isClozeCorrect` 同拼写口径判分）；新页面 `ClozePage.vue`（复用会话队列/推进/LearnShell：看例句填词、答对自动下一个、连错 4 次揭示、无对应例句自动跳过）；`GATE_ROUTES`、`useGateQuery` skip、路由 `/learn/:packId/cloze`、背词首页与关卡设置页开关、`GATE_PRESETS`/默认 `stepOrder` 同步；不写 FSRS、不新增 store/依赖。
+- **兼容**：旧 `settings.stepOrder` 缺 cloze 时由 `normalizeStepOrder` 自动补到末尾；`recognition-only`/`recognition-spelling` 预设保持 cloze 关闭。
+- **影响**：gates/settings/session/页面测试断言同步；`docs/spec/01` 关卡表更新。
+- **验证**：`npm run typecheck`；`src/core/cloze.test.ts`、`gates.test.ts`、`settings.test.ts`、会话/wiring 测试全过。
+
+#### D-272　我的助记 + Leech 顽固词（2026-12-24）
+
+- **状态**：已定稿·实施完成。
+- **我的助记**：`services/learning/mnemonic.ts` 存 `meta.wordMnemonics`（eid → 一句话），词卡页新增「我的助记」区块（写/改/保存），拼写关与 Cloze 关显示为提示；只落本机，不进备份/云同步白名单（如实口径同 readingWordStatus）。
+- **Leech 顽固词**：`services/learning/library.ts` 新增 `listLeechWords`（`LEECH_THRESHOLD=4`：reviews 里 `rating='again'` 次数或 cards.lapses 达阈值）；错题本页新增「顽固词」区块 + 「练这些顽固词」（复用 drill）。
+- **影响**：只读/本机 meta，不改 FSRS、不新增 store/依赖。
+
+#### D-273　音频补齐：真题题目朗读 + 阅读缺篇 + 口语缺口（2026-12-24）
+
+- **状态**：已定稿·实施完成。
+- **真题**：契约放行 `audio`（仅 `q/<id>.mp3`，旧 `aud_*` 仍拒绝）；复用已有 `content/source/audio/q`（214 题）+ 新增 `gen-question-audio.py`（edge-tts，en-GB-SoniaNeural）为其余 3 个题库生成 1914 条；四个题库重建 2026.12.24.1（ket-reading 214 + a2key 22 + cloze 901 + a2-mocktest 991），R2 `q/` 共 2135 个（0 失败）；做题页新增「听题目」按钮（`AUDIO_BASE + audio`）。`upload-audio-r2.mjs` 增加 `--only=` 过滤。
+- **阅读**：36 篇 `audio.status=none` 实为「句数 ≠ 音频数」；按当前句子 TTS 重生成 194 句、旧文件改名 `.bak` 保留、重建 A2/B1 2026.12.24.2（733 / 1006 句音频全齐）。
+- **口语**：KET Part 2 追问示范音 12 个（`<id>-f<n>-a.mp3`）、ELLLO 14 轮（prompt + sample 28 条）经 `gen-speaking-audio.py` 生成；构建脚本 `AUDIO_PATH` 放宽、ELLLO 分支接入音频；两包重建 2026.12.24.2（KET 120 轮 audio+sampleAudio、ELLLO 14 轮 audio+sampleAudio）；`speaking-source.ts` 常量版本更新。
+- **测试**：`core/quiz.test.ts` audio 断言改「接受 q/<id>.mp3、拒绝 aud_*」；`build/check-quiz-pack` 0 warnings；R2 URL 抽查 200。
+
+#### D-274　修正：例句选词并入识别关变体 + 真题自动读题/开关 + 题目乱序 + 前端 E2E（2026-12-24）
+
+- **状态**：已定稿·实施完成（取代 D-271 的「第五关手写 cloze」做法）。
+- **背景**：用户反馈 D-271 把 Cloze 做成第五关手写关与拼写关重复（且页面空白多/字小/乱）；原型里 Cloze 是「例句挖空 + A/B/C 选项」，应与中文识别同级、作为识别关的可选变体。同时：真题要进题自动读题 + 有开关；真题/各题型包应乱序（查正规做法：Anki 提供随机 New Card Gather/Sort Order + fuzz，避免背题序；Quizlet/粉笔等页面 403 未核实）；并要求用 Playwright 做真实前端 E2E。
+- **决策**：
+  1. **撤销第五关**：`LEARNING_GATES`/`GATE_PRESETS`/默认 `stepOrder`/路由/开关/设置恢复四关；删除 `ClozePage.vue`；拼写关内嵌的「例句填空」提示也撤掉（避免与识别变体重复）。
+  2. **识别关新增 `cloze` 变体**（`core/recognition.ts` + `QuizPage.vue`）：`RECOGNITION_VARIANTS` 增 `cloze`；new 会话按稳定哈希约 1/8 选到它，或点「切换题型」手动选；题干＝`buildClozePrompt` 例句挖空 + 中文、选项＝正确英文词 + 3 个干扰词（选项池同 zh2en）；无含目标词例句时 `applyClozeFallback` 回退 `en2zh`；`wordAudioPolicy('cloze')` 作答前 hidden（同 zh2en）。
+  3. **真题自动读题 + 开关**：`LearningSettings` 新增 `quizAutoRead`（默认 true）；`ExamSessionPage` 进入/切换题目时自动播放题目音频（静默失败不弹提示）；题目卡新增「自动读题：开/关」开关按钮（`role=switch`），并写回设置；保留「听题目」手动播放按钮。
+  4. **题目乱序**：`core/quiz.ts` 新增 `shuffleQids`；`startQuizSession` 在未显式传 qids 时（练习/按 Part）打乱题目顺序（会话 qids 落盘，续练顺序不变）；模拟考沿用 `sampleMockQids` 随机抽题；drill/错题显式 qids 保持原顺序。
+  5. **前端 E2E**：~~新增 `scripts/e2e-user-flow.mjs`~~ → 已由 D-276 修正：**不另造 E2E runner**，前端验证统一走项目既有 Playwright 门禁（`scripts/check-pages.mjs` / `check-ui.mjs` / `check-layout3.mjs` + `scripts/lib/page-audit.mjs` 的 `loadChromium()/findChrome()`，支持 `--base` / `--headed` / `--page`），避免与既有门禁重复。
+- **影响**：`core/recognition.ts`、`core/quiz.ts`、`ui/pages/QuizPage.vue`、`ExamSessionPage.vue`、`services/settings.ts`、`services/quiz/session.ts`；删除 `ClozePage.vue`；测试同步（gates/settings 回四关；quiz session 断言与顺序无关；recognition 增 cloze）。
+- **关联**：D-271（被取代）、D-273（真题音频）、D-270。
+
+#### D-275　语境选词按「例句可用性」参与分配 + 题目音频按 id 兜底（2026-12-24）
+
+- **状态**：已定稿·实施完成（补充 D-274 的 2、3 两条）。
+- **背景**：用户反馈 0.1.65 上线后「识别关没发现例句选词」「真题没有自动读题」。实测定位到两个真实缺陷：
+  1. cloze 按 `h % 8` 分配（1/8），但**该词还必须有含目标词的例句**才不回退；量化词池 `2026.12.22.6`（24,079 条）：带 `examples` 的 10,337 条（42.9%），例句真正含目标词的 9,813 条（**40.8%**）。两者相乘实际出现率仅 ~5%，学十几个词碰不到一次。
+  2. 题目音频此前完全依赖题库包写 `audio` 字段，而设备上是旧版 `2026.12.14.1`（`audio` 全为空串）；`v-if="current.audio"` 使「听题目」与「自动读题开关」**整块不渲染**（生产实测：进入做题页无任何 `/q/` 音频请求）。
+- **决策**：
+  1. **可用性参与分配，不再先选中再静默回退**：`VariantInput` 新增 `clozeAvailable`，由 `QuizPage` 以 `Boolean(clozePrompt)` 传入。new 会话在例句可用时按 `h % 3` 分配 cloze（约 1/3，整体出现率 ~13.6%，较此前提升约 2.7 倍）；例句不可用时**绝不**分配 cloze。review 会话在非听力位（听力仍占一半）按 `(index + reps) % 3` 也给 cloze，使复习也能遇到语境选词。`applyClozeFallback` 保留为兜底（手动切到 cloze 但该词无例句时回退 `en2zh`）。
+  2. **题目音频按发布约定兜底推导**：`ExamSessionPage` 新增 `questionAudioPath(q)`——题库写了 `audio` 就用，没写则按 `q/<题目id>.mp3` 推导（R2 `q/` 前缀已覆盖全部题库 2,135 个文件）；模板与自动播放判断统一改用 `currentAudioPath`。**理由**：音频文件名本就是按题目 id 生成的确定性约定，缺文件时 `onerror` 自然降级，因此兜底不降低可靠性，却能让旧版本题库与更新前已开的旧会话立刻具备自动读题能力（会话锁版本是 AC-Q05 契约，不能改）。
+- **影响**：`core/recognition.ts`、`ui/pages/QuizPage.vue`、`ui/pages/ExamSessionPage.vue`；`recognition.test.ts` 新增/改写 3 项断言（不可用时 0 分配、可用时约 1/3、review 非听力位可出现）。
+- **关联**：D-274（被补充）、D-273（真题音频）、D-276（旧题库不自升的根因）。
+
+#### D-276　自动更新范围补全：四类内容包统一静默升级（2026-12-24）
+
+- **状态**：已定稿·实施完成（补全 D-132 / D-164）。
+- **背景**：用户质疑「原设计不是自动更新系统和所有词库包等内容吗？怎么不会自动更新了」。核查确认这是**底座漏配**而非设计如此：D-164 的原文即「全量**词库**静默更新」，实现只有 `WordsPage.autoUpdateInstalledPacks()` 一处，调用 `listAvailablePacks(db)`——而该函数按 D-253「仍只返回词包」。`quiz/reading/speaking` 三个 source 都算出了 `needsUpdate` 状态，但全项目没有任何地方自动应用它，只有词库商店里的手动「更新」按钮；触发点也只有「打开背单词页」。后果：模块内容发新版后设备长期停在旧版（真题题库停在 `2026.12.14.1` 因而没有题目音频，即 D-275 背景 2）。
+- **决策**：
+  1. 新增 `services/content/auto-update.ts`：`autoUpdateInstalledPacks(db, { scopes, onProgress })` 基于 `listStorePacks`（唯一已合并四类的来源）筛选 `needsUpdate`，按 `module` 分派到 `downloadPack`（词包，沿用 reusePool 增量）/ `installQuizPackFromUrl` / `installReadingPackFromUrl` / `installSpeakingPackFromUrl`。
+  2. **口径**：只升级**已安装**且有新版的包，绝不自动安装用户没装过的包（省流量、尊重选择）；单包失败静默跳过、不阻断其它包与当前操作；模块级 in-flight 锁保证同一时刻只跑一轮（App 启动与背词页同时触发不会重复下载）。
+  3. **触发点**：`App.vue` `onMounted` 完成 boot 后 fire-and-forget 跑一轮（覆盖四类，不再依赖用户进某个模块）；`WordsPage` 改为复用同一服务（`scopes: ['word']` + 原有「正在更新词库…」提示），删除页面内的重复实现与失效的 `downloadPack` 导入。
+  4. **不打断学习**：升级只落库；当前处于学习路由（`LEARNING_ROUTES`）时不重载 app 状态，下次进入页面自然读到新版。
+- **影响**：新增 `services/content/auto-update.ts` + `auto-update.test.ts`（6 项）；`ui/App.vue`、`ui/pages/WordsPage.vue`。既有「商店手动更新」入口保留（作为即时手动触发）。
+- **关联**：D-132、D-164（被补全）、D-253（`listAvailablePacks` 只返回词包）、D-275。
 
 ## 3. 变更协议
 

@@ -173,6 +173,14 @@
 5. 立即：校验 SHA/清单/覆盖；写旧池快照；切换指针；清理策略执行。
 6. 失败：保留旧版本/旧指针；不破坏当前学习。
 
+**自动升级范围（D-276 补全）**：第 2 步的静默后台升级由 `services/content/auto-update.ts` 统一实现，覆盖**四类已安装包**——词库包 + 真题 + 读课文 + 口语（此前 D-164 只做了词库包，模块包永远停在旧版，导致真题拿不到题目音频等新字段）。口径：
+
+- 只升级**已安装**且有新版的包；用户没装过的包绝不自动安装（省流量、尊重选择）。
+- 触发点：应用启动（`App.vue` boot 后 fire-and-forget）+ 打开背单词页（`scopes: ['word']`）；模块商店的手动「更新」入口保留。
+- 词池版本相同则 `reusePool`，词包增量只有一个 `pack.json`；模块包走各自的 `install*PackFromUrl`（manifest → sha256 → 契约 → 入库）。
+- 单包失败静默跳过，不影响其它包与当前操作；同一时刻只跑一轮（in-flight 锁）。
+- 正在做题/背词（学习路由）时不重载 app 状态，避免打断进行中的会话；下次进入页面自然读到新版。
+
 ### 6.2 回滚
 
 - 切换前保留旧池快照（至少一份）；切换成功后按策略清理（保留最近一份）。
@@ -293,3 +301,9 @@ active（meta.pool=new; entries=new）
 - 旧池快照保留数量与清理策略。
 - 下载队列在 Worker/R2 的具体实现。
 - 内容包 schemaVersion 升级流程。
+
+## 11. 模块内容包目录（D-268，2026-12-24）
+
+- 阅读 / 口语的内容包来源改为**构建生成的目录**：`public/content/reading-catalog.json`、`public/content/speaking-catalog.json`，由 `content/scripts/build-module-catalogs.mjs` 扫描 `public/content/packs/*/*` 归类生成，每包含 `packId / version / name / intro / level? / baseUrl`。
+- 目录内每包带一句话 `intro`（商店卡片与模块首页展示）；文案由 `build-module-catalogs.mjs` 的 `PACK_INTROS` 维护；`RETIRED_PACKS` 可下架不再推荐的包（如已按级别拆分的全集）。
+- `npm run build` 在 `vite build` 前执行 `build-module-catalogs`，确保发布目录与产物一致；`reading-source` / `speaking-source` 读目录，失败回退常量。前端 `store-source` 统一列词包与三模块包。

@@ -2,7 +2,7 @@
 
 > **地位**：MVP-1 的唯一执行任务板；不是产品/契约真源。任务范围、验收以 BLUEPRINT、PRODUCT、DECISIONS、docs/spec 为准。已完成任务（T-001～T-181）与证据原文按 `docs/spec/00` §4（D-225）归档在 `docs/archive/TASKS-已完成-2026-12-17.md`。
 >
-> **当前**：2026-12-24；**0.1.60 已部署生产**（deployment `d60c6f2a`，入口 `assets/index-BX2UO8-y.js` / 样式 `assets/index-DNPvCd7P.css`，precache 17 项 2111.03 KiB，`npm run check` **137 文件 / 807 项全过**、`npm run check:release` 通过、`npm run check:prod` **14/14**、真实池冒烟 **28/28**（0 console error，版本显示 `v0.1.60`）；快照 `tests/results/release-0.1.60-20261224/`；回滚目标上一生产 deployment `34c8d91a`（0.1.59）；无 `DOING`/`TODO`，阻塞 2 项（见 §2）。**本行是发布状态唯一真源**（D-225），其他文档只引用不抄写。
+> **当前**：2026-12-24；**0.1.66 已部署生产**（deployment `2da834e8`，入口 `assets/index-DEokXMs2.js` / 样式 `assets/index-DNPvCd7P.css`，precache 17 项 2129.75 KiB，`npm run check` **140 文件 / 825 项全过**、`npm run check:release` 通过、`npm run check:prod` **14/14**（版本显示 `v0.1.66`、更新记录 67 条）；生产实测三项修复均生效（自动更新升上模块包 / 自动读题真实取到音频 / 例句选词渲染，见快照）；快照 `tests/results/release-0.1.66-20261224/`；回滚目标上一生产 deployment `1f165f09`（0.1.65）；无 `DOING`/`TODO`，阻塞 2 项（见 §2）。**本行是发布状态唯一真源**（D-225），其他文档只引用不抄写。
 
 ---
 
@@ -37,6 +37,74 @@
 ---
 
 ## 2. 待办与阻塞（阻塞 2 项；含本轮新增已完成 T-182 / T-183 / T-184 / T-185 / T-186 / T-187 / T-188 / T-189 / T-201 / T-202 / T-204 / T-205 / T-206 / T-207 / T-208 / T-209）
+
+### 2026-12-24 自动更新范围补全 + 自动读题/例句选词修正（T-218 / D-275～D-276，0.1.66）
+
+- [x] **T-218 修复 0.1.65 上线后用户反馈的两项「没生效」并补全自动更新范围（D-275 / D-276）** — DONE 2026-12-24（0.1.66）
+  - 依据：用户反馈「真题没有自动读题、识别关没发现例句选词」+「原来不是自动更新所有词库包吗」；生产实测定位根因。
+  - 交付物：
+    - [x] D-276 自动更新补全：新增 `services/content/auto-update.ts`（基于 `listStorePacks` 覆盖词库 + 真题 + 读课文 + 口语四类**已安装**包；只升不装、单包失败静默、in-flight 锁）；`App.vue` boot 后触发一轮且学习路由中不重载；`WordsPage` 复用同一实现并移除失效 `downloadPack` 导入
+    - [x] D-275 题目音频兜底：`questionAudioPath()` 在题库未写 `audio` 时按 `q/<题目id>.mp3` 推导，「听题目 / 自动读题开关」不再依赖题库版本
+    - [x] D-275 例句选词分配：`clozeAvailable` 参与分配（新词约 1/3、复习非听力位约 1/3），无可用例句的词绝不分配（此前 1/8 × 覆盖率 40.8% ≈ 5%）
+    - [x] 文档：D-275 / D-276 入 `DECISIONS.md`；修正 D-274 失实的 E2E 条目；`spec/01` cloze 分配口径、`spec/06` §6.1 自动升级范围
+  - 验收：`npm run check` 全绿；生产实测三项均生效（自动更新升上模块包 / 自动读题真实取到音频 / 例句选词渲染）。
+  - 证据：`tests/results/release-0.1.66-20261224/smoke.json`（部署 `2da834e8`，`check:prod` 14/14，含 `prodVerification` 三项实测记录）；`npm run check` **140 文件 / 825 项全过**。
+
+### 2026-12-24 Cloze 改识别变体 + 真题自动读题/乱序 + E2E（T-217 / D-274，0.1.65）
+
+- [x] **T-217 Cloze 并入识别关变体 + 真题自动读题开关 + 题目乱序 + Playwright E2E（D-274）** — DONE 2026-12-24（0.1.65）
+  - 交付物：
+    - [x] 撤销第五关（回四关，删 ClozePage、拼写关 cloze 提示）；识别关新增 `cloze` 变体（例句挖空 + 4 个英文词选项，无例句回退 en2zh）
+    - [x] 真题：`quizAutoRead` 设置（默认开）+ 进题自动读 + 「自动读题：开/关」开关按钮 + 手动「听题目」
+    - [x] 乱序：`shuffleQids`；练习/Part 开局打乱（会话落盘，续练不变）；模拟考沿用随机抽题
+    - [ ] ~~E2E：`scripts/e2e-user-flow.mjs`~~ → **未交付（已删除）**：自造 runner 与既有 Playwright 门禁重复，按用户要求撤销；前端验证改走既有 `check:browser` + 生产实测（见 T-218）
+    - [x] 文档：D-274、spec 01（四关 + cloze 变体）、TASKS、changelog 0.1.65
+  - 证据：`tests/results/release-0.1.65-20261224/smoke.json`（部署 `1f165f09`，`check:prod` 14/14）；`npm run check` 139 文件 / 817 项全过（含 cloze 变体、quiz 乱序、settings 测试）。
+
+### 2026-12-24 第五关 Cloze + 助记/顽固词 + 音频补齐（T-216 / D-271～D-273，0.1.64）
+
+- [x] **T-216 例句填空独立第五关 + 我的助记 + Leech 顽固词 + 全站音频补齐（D-271～D-273）** — DONE 2026-12-24（已部署 0.1.64 / deployment `018c19a0`）
+  - 交付物：
+    - [x] `core/cloze.ts` + `ClozePage.vue` + `gates.ts`（LEARNING_GATES 加 cloze）+ 路由 + 开关 + 设置 + 测试
+    - [x] `services/learning/mnemonic.ts` + 词卡/拼写/Cloze 展示；`listLeechWords` + 错题本「顽固词」区
+    - [x] 真题音频：契约放行 `q/<id>.mp3`、`gen-question-audio.py`（1914 条 TTS）、四题库重建 2026.12.24.1、做题页「听题目」
+    - [x] 阅读 36 篇对齐修复：`gen-passage-audio.py`（194 句）、旧文件 `.bak`、A2/B1 2026.12.24.2
+    - [x] 口语缺口：`gen-speaking-audio.py`（KET 12 追问示范音 + ELLLO 28 条）、两包 2026.12.24.2
+    - [x] 文档：D-271~D-273、TASKS、changelog 0.1.64
+  - 证据：`npm run check` **139 文件 / 816 项全过**（2026-12-24）；`check:release` 通过、`check:prod` 14/14（版本 v0.1.64、更新记录 65 条、入口指纹 `assets/index-_w5QjQlo.js` 一致）；R2 `q/` 2135 个 0 失败、`s/` 275 个、`passage/` 1739 个 0 失败、抽查 200 audio/mpeg；部署 0.1.64 deployment `018c19a0`。
+
+### 2026-12-24 竞品 P0 落地（T-215 / D-270，0.1.62）
+
+- [x] **T-215 报告趋势 + 只练收藏题 + Cloze 例句提示 + 首页切换入口（D-270）** — DONE 2026-12-24（0.1.62/0.1.63 发布）
+  - 交付物：`ExamReportPage.vue`（较上次趋势 / 只练标记题）、`core/quiz.ts`（`flagged` 快照）、`SpellPage.vue`（例句填空 Cloze）、`ReadingHomePage.vue`/`SpeakingHomePage.vue`（切换区始终显示 + 更多内容包）。
+  - 验收：`npm run check` 全绿；生产冒烟；首页切换入口可见。
+  - 证据：`npm run check` 138 文件/813 项全过（2026-12-24）；部署与冒烟见发布行。
+
+### 2026-12-24 阅读/口语评测增强（T-214 / D-269，DONE 未部署）
+
+- [x] **T-214 读后小测 + 首页生词徽标 + 口语回答对照（D-269）** — DONE 2026-12-24（已部署 0.1.61 / deployment `d55adae7`）
+  - 依据：D-269；用户 2026-12-24 认可竞品功能并要求「全部上、先调研现状、更新需求/技术文档、写测试方案、跑用户流程」。
+  - 交付物：
+    - [x] 阅读器完成页「读后小测」（重点词选义，纯前端判分，无新数据）— `ReadingReaderPage.vue`
+    - [x] 阅读首页继续卡「生词约 X%」（复用 `analyzePassageDifficulty` 单篇只读）— `ReadingHomePage.vue`
+    - [x] 口语结果页「参考表达 / 你的回答」逐轮对照 — `SpeakingResultPage.vue`
+    - [x] 文档：DECISIONS D-269、`docs/spec/03` §12 / `04` §12、`PRODUCT.md` §3.7–3.8、本文档；测试方案见验收
+  - 验收（含测试方案）：`npm run check` 全绿（typecheck + 138 文件 / 813 项 + static）；**用户流程 E2E**：装 A2/B1 阅读包 → 切换 → 读一篇 → 完成 → 页面出现「读后小测」并可作答判分；阅读首页继续卡显示「生词约 X%」；口语装 ELLLO/KET → 练一轮 → 结果页逐轮显示「参考表达 / 你的回答」。
+  - 证据：`npm run check` **138 文件 / 813 项全过**（2026-12-24）；用户流程 E2E（Playwright，dev 5210）：阅读首页继续卡显示「生词约 10%」✓；打开 B1「A day out at Nene Park」点完成 → 完成页出现「读后小测」3 题（park/golf/club 选词义）→ 选对提交 → 显示「答对 3 / 3 题」✓；口语结果页对照由 typecheck / 既有 `SpeakingRound.text` 单测覆盖，未做真机完整会话（需录音/多轮）。**已部署 0.1.61（deployment `d55adae7`）**；生产冒烟 `check:prod` 14/14、入口指纹一致。
+
+### 2026-12-24 口语/读课文多内容包 + 内容包一句话简介（T-213 / D-268，DONE 未部署）
+
+- [x] **T-213 口语/读课文多内容包 + 内容包一句话简介（D-268）** — DONE 2026-12-24（已部署 0.1.61 / deployment `d55adae7`）
+  - 依据：D-268；用户 2026-12-24「口语和读课文这两个模块词库包太少，先做开源调研、做好底座引擎与词库包适配、调研可用语料；不同词库包要一句话介绍」，并选定「首页加切换器 / 口语契约放宽接 ELLLO / 阅读拆 A2+B1 / 先样板包」。
+  - 交付物：
+    - [x] 开源调研报告 `delivery/research/2026-12-24-口语阅读内容包调研.md`（竞品做法 + 开放语料清单/许可，未核实项已标注）。
+    - [x] 口语契约放宽（`src/core/pack.ts`）旧包零迁移；阅读/口语源改目录驱动（`reading-source` / `speaking-source` + `build-module-catalogs.mjs`）。
+    - [x] 模块首页多包切换器 + `settings.currentReadingPackId / currentSpeakingPackId` 持久化。
+    - [x] 内容包一句话简介：词包复用 catalog `intro`，模块包逐包 `intro` 注入 `reading/speaking-catalog.json`，商店卡片显示 `intro`。
+    - [x] 样板包：阅读拆 A2(127) + B1(221)（`build-reading-pack --filter-level`，全集 `ket-passages-2026` 下架）；ELLLO 口语包（`build-speaking-pack --source-kind=elllo`）。
+    - [x] `build` 链接入 `build-module-catalogs`；新增 `content:catalog:modules` 脚本。
+  - 验收：多包共存安装 / 切换、逐句音频保留、商店简介上屏；`npm run check` 全过。
+  - 证据：`npm run check` **138 文件 / 813 项全过**（2026-12-24）；Playwright 实测 5210——口语 ELLLO+KET 装 2/2 共存切换、阅读 A2+B1 装 2/2 共存切换（A2 109/127 篇、B1 203/221 篇有音频）、商店各模块卡片显示一句话简介；B1 包 check 22 项 0 warning。**已部署 0.1.61（deployment `d55adae7`）。**
 
 ### 2026-12-24 全站交互微动效体系 + 奖励页一次性轻庆祝（T-212 / D-267，DONE）
 
