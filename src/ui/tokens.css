@@ -307,6 +307,12 @@
   /* 进度条高度 */
   --bar-h: 8px;
   --bar-h-thin: 6px;
+
+  /* 真题题卡徽标 / 键帽尺寸（D-296；spec 14 §2.6）。组件不得写裸 px。 */
+  --qno-badge: 28px;
+  --opt-key: 26px;
+  --opt-key-lg: 34px;
+  --radius-key: 8px;
 }
 
 /* ---------- 移动端档（D-150） ----------

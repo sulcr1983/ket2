@@ -12,6 +12,7 @@ import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import SheetShell from '@/ui/components/SheetShell.vue'
 import ReadingWordCard from '@/ui/components/ReadingWordCard.vue'
+import MicGlyph from '@/ui/components/MicGlyph.vue'
 import { useApp } from '@/ui/composables/useApp'
 import { useBackNav } from '@/ui/composables/useBackNav'
 import { usePageState, type PageState } from '@/ui/composables/usePageState'
@@ -25,6 +26,7 @@ import {
   type ReadingPassage,
   type ReadingToken,
 } from '@/core/reading'
+import { normalizePassageCase } from '@/core/reading-case'
 import type { PoolEntry } from '@/core/pack'
 import { getReadingPassage, listReadingPassages } from '@/services/content/reading'
 import {
@@ -34,6 +36,7 @@ import {
   recordReadAloud,
   saveReadingPosition,
   startReading,
+  type ReadingReadAloudEntry,
 } from '@/services/reading/progress'
 import { getWordEntries, lookupWord } from '@/services/reading/lookup'
 import { addPassageWordsToPack, setPassageWordFavorite } from '@/services/reading/words'
@@ -74,7 +77,18 @@ const error = ref('')
 const passage = ref<ReadingPassage>()
 const current = ref(0)
 const playing = ref(false)
+/** D-301：默认逐句播放；打开后自动读完下一句 */
+const autoNext = ref(false)
 const showZh = ref(false)
+/** D-302：默认逐句聚焦（一次一句 + 卡内播放/跟读），可切「看全文」 */
+const focusMode = ref(true)
+function showFocus(): void {
+  blindListen.value = false
+  focusMode.value = true
+}
+function showFull(): void {
+  focusMode.value = false
+}
 /** D-279：听力训练——盲听模式（隐藏正文，仅听）与难句标记（本地、不写 FSRS） */
 const blindListen = ref(false)
 const difficult = ref<number[]>([])
@@ -189,6 +203,21 @@ const readScored = ref(false)
 const readDetail = ref<IseResult | null>(null)
 const readHint = ref('')
 const readCount = ref(0)
+/** D-302：最近跟读历史（来自 readingProgress.readAloud.history，最多 20 条） */
+const readHistory = ref<ReadingReadAloudEntry[]>([])
+const recentReadHistory = computed(() =>
+  [...readHistory.value]
+    .slice(-5)
+    .reverse()
+    .map((h) => ({
+      ...h,
+      no: sentences.value.findIndex((s) => s.sid === h.sid) + 1,
+      time: (() => {
+        const d = new Date(h.at)
+        return `${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`
+      })(),
+    })),
+)
 const keys = ref<IseKeys | null>(null)
 let recording: RecordingSession | undefined
 
@@ -200,9 +229,11 @@ const pageState = computed<PageState>(() => (loading.value ? 'loading' : error.v
 usePageState(pageState)
 
 const sentences = computed(() => passage.value?.sentences ?? [])
+/** 展示层大小写规范化（D-301）：不动源数据与音频，只清理全大写片段 */
+const displaySentences = computed(() => sentences.value.map((s) => ({ ...s, en: normalizePassageCase(s.en) })))
 const lastIndex = computed(() => Math.max(0, sentences.value.length - 1))
 const hasAudio = computed(() => passage.value?.audio.status === 'ok')
-const tokenized = computed(() => sentences.value.map((sentence) => tokenizeSentence(sentence)))
+const tokenized = computed(() => displaySentences.value.map((sentence) => tokenizeSentence(sentence)))
 const passageMeta = computed(() => {
   const p = passage.value
   return p ? `${p.level} · ${p.sentences.length} 句 · ${p.words} 词` : ''
@@ -212,7 +243,7 @@ const statusText = computed(() => {
   if (!hasAudio.value) return `${position} · 暂无音频`
   return `${position} · ${playing.value ? '播放中' : '已暂停'}`
 })
-const readAloudSentence = computed(() => sentences.value[current.value])
+const readAloudSentence = computed(() => displaySentences.value[current.value])
 const stars = computed(() => (firstTime.value ? (settle.value?.stars ?? COMPLETION_STARS) : 0))
 const energyDelta = computed(() => (firstTime.value ? (settle.value?.energyDelta ?? 0) : 0))
 const energy = computed(() => pet.value?.state.energy ?? 0)
@@ -240,8 +271,8 @@ function newOpId(): string {
 
 function syncWide(): void {
   wide.value = Boolean(wideQuery?.matches)
-  // A 方案（D-281）：横屏收起辅助栏让正文优先；竖屏展开（竖屏两栏阅读可接受）。
-  asideOpen.value = !wide.value
+  // D-305：本课信息在两端都默认收起，避免窄栏里出现长条；用户需要时再展开
+  asideOpen.value = false
 }
 
 /** 辅助栏 <details> 展开状态与 asideOpen 同步，避免绑定值与用户点击互相打架。 */
@@ -336,7 +367,9 @@ async function playCurrent(): Promise<void> {
   audio = element
   element.onended = () => {
     if (audio !== element) return
-    if (current.value < lastIndex.value) goSentence(current.value + 1)
+    // 默认逐句：读完当前句即停；「连播」或「盲听」才自动进入下一句（D-301）
+    const continuous = autoNext.value || blindListen.value
+    if (continuous && current.value < lastIndex.value) goSentence(current.value + 1)
     else stopAudio()
   }
   element.onerror = () => {
@@ -371,9 +404,18 @@ function goSentence(index: number): void {
   const next = Math.min(Math.max(0, index), lastIndex.value)
   const wasPlaying = playing.value
   current.value = next
+  resetReadFeedback()
   void savePosition(next)
   void nextTick(scrollToCurrent)
   if (wasPlaying) void playCurrent()
+}
+
+/** D-292：换句时清掉上一句的跟读评分，避免把上一句分数显示在新句上。 */
+function resetReadFeedback(): void {
+  readHint.value = ''
+  readScore.value = null
+  readScored.value = false
+  readDetail.value = null
 }
 
 async function tapToken(token: ReadingToken, sid: string): Promise<void> {
@@ -648,6 +690,7 @@ async function stopAndEvaluate(): Promise<void> {
       deviceId: app.deviceId.value,
     })
     readCount.value = result.progress.readAloud?.count ?? readCount.value
+    readHistory.value = result.progress.readAloud?.history ?? readHistory.value
   } catch {
     // 事件写入失败不阻断完成反馈
   }
@@ -700,6 +743,7 @@ async function load(): Promise<void> {
   readScore.value = null
   readScored.value = false
   readDetail.value = null
+  focusMode.value = true
   stopAudio()
 
   try {
@@ -721,6 +765,7 @@ async function load(): Promise<void> {
     // 已读完的篇重读时从第 1 句开始：原先恢复到最后一句，播放一下就「读完结束」，流程走不下去
     current.value = started.progress.completedAt !== undefined ? 0 : started.progress.sentenceIndex
     readCount.value = started.progress.readAloud?.count ?? 0
+    readHistory.value = started.progress.readAloud?.history ?? []
     loadDifficult()
     keys.value = await getIseKeys(db).catch(() => null)
 
@@ -806,7 +851,74 @@ onBeforeUnmount(() => {
             <span>{{ audioHint }}</span>
           </div>
 
-          <article class="card">
+          <!-- D-302：默认逐句聚焦（一次一句，播放/切句在卡内）；「看全文」切回整篇 -->
+          <article v-if="focusMode && readAloudSentence" class="card reader-focus">
+            <div class="row row--between">
+              <span class="chip chip--outline">第 {{ current + 1 }} / {{ sentences.length }} 句</span>
+              <button class="link" type="button" @click="showFull">看全文</button>
+            </div>
+            <div class="passage" :class="{ 'passage--zh': showZh }">
+              <p class="passage__para">
+                <span class="sent is-current" :data-sid="readAloudSentence.sid">
+                  <template v-for="(token, tokenIndex) in tokenized[current]" :key="tokenIndex">
+                    <button
+                      v-if="token.word"
+                      class="sent__w"
+                      :class="{
+                        kw: Boolean(token.eid),
+                        'is-learning': tokenWordState(token) === 'learning',
+                        'is-ignored': tokenWordState(token) === 'ignored',
+                      }"
+                      type="button"
+                      @click="tapToken(token, readAloudSentence.sid)"
+                    >{{ token.text }}</button>
+                    <template v-else>{{ token.text }}</template>
+                  </template>
+                </span>
+              </p>
+              <p v-if="showZh && readAloudSentence.zh" class="muted">{{ readAloudSentence.zh }}</p>
+            </div>
+            <div class="reader-focus__controls">
+              <button class="btn btn--primary" type="button" :disabled="!hasAudio" @click="togglePlay">
+                <UIcon :name="playing ? 'i-ph-pause' : 'i-ph-play'" />
+                {{ playing ? '暂停' : '播放本句' }}
+              </button>
+              <button
+                class="iconbtn iconbtn--plain"
+                type="button"
+                aria-label="上一句"
+                :disabled="current <= 0"
+                @click="goSentence(current - 1)"
+              >
+                <UIcon name="i-ph-caret-left" />
+              </button>
+              <button
+                class="iconbtn iconbtn--plain"
+                type="button"
+                aria-label="下一句"
+                :disabled="current >= lastIndex"
+                @click="goSentence(current + 1)"
+              >
+                <UIcon name="i-ph-caret-right" />
+              </button>
+              <button
+                v-if="current >= lastIndex"
+                class="btn btn--secondary btn--sm"
+                type="button"
+                :disabled="completing"
+                @click="complete"
+              >
+                {{ completing ? '记录中…' : '完成本篇' }}
+              </button>
+              <span class="reader-bar__status">{{ statusText }}</span>
+            </div>
+          </article>
+
+          <article v-else class="card">
+            <div class="row row--between">
+              <span class="section-title">全文</span>
+              <button class="link" type="button" @click="showFocus">逐句模式</button>
+            </div>
             <div class="passage" :class="{ 'passage--zh': showZh, 'passage--blind': blindListen }">
               <h1 class="passage__title">{{ passage.title }}</h1>
               <p class="passage__meta">{{ passageMeta }}</p>
@@ -846,67 +958,94 @@ onBeforeUnmount(() => {
               {{ completing ? '正在记录…' : '读完了，完成这一篇' }}
             </button>
           </article>
+
+          <!-- D-292：逐句跟读 + AI 打分（讯飞句子评测）——放在正文流程里，当前句跟着高亮句走 -->
+          <section v-if="readAloudSentence" class="card" aria-label="逐句跟读">
+            <div class="row row--between">
+              <span class="section-title">跟读本句 · AI 打分</span>
+              <span class="chip chip--outline">第 {{ current + 1 }} 句</span>
+            </div>
+            <p v-if="!focusMode" class="ex__en">{{ readAloudSentence.en }}</p>
+            <div class="stack stack--sm center">
+              <button
+                class="mic"
+                :class="{ 'is-recording': readPhase === 'recording' }"
+                type="button"
+                :disabled="readPhase === 'submitting'"
+                :aria-label="readLabel"
+                @click="toggleRead"
+              >
+                <MicGlyph />
+              </button>
+              <p class="mic__state">{{ readLabel }}</p>
+              <div v-if="readPhase === 'recording'" class="wave" aria-hidden="true">
+                <i v-for="(h, i) in WAVE_HEIGHTS" :key="i" :style="{ '--h': h }" />
+              </div>
+            </div>
+            <div v-if="readScored" class="card card--tint stack stack--sm">
+              <div class="row row--between">
+                <b>本次评分</b>
+                <span class="chip chip--mint">{{ readScore }} 分</span>
+              </div>
+              <PronDetail :result="readDetail" />
+            </div>
+            <div v-else-if="readHint" class="card card--tint stack stack--sm">
+              <div class="row row--between">
+                <b>本次评分</b>
+                <span class="chip chip--outline">未评分</span>
+              </div>
+              <p class="muted">{{ readHint }}</p>
+            </div>
+            <div v-if="recentReadHistory.length" class="read-history">
+              <span class="section-title">最近跟读</span>
+              <div class="read-history__list">
+                <span v-for="(h, i) in recentReadHistory" :key="i" class="read-history__item">
+                  第 {{ h.no }} 句 · {{ h.scored ? `${h.score} 分` : '未评分' }} · {{ h.time }}
+                </span>
+              </div>
+            </div>
+          </section>
         </div>
 
         <details class="col-b reader-aside" :open="asideOpen" @toggle="onAsideToggle">
-          <summary class="reader-aside__summary">本课信息<small>句子 · 重点词 · 难度</small></summary>
-          <section class="card">
-            <span class="card__title">句子</span>
-            <div class="list">
-              <button
-                v-for="(sentence, index) in sentences"
-                :key="sentence.sid"
-                class="list__item"
-                type="button"
-                @click="goSentence(index)"
-              >
-                <b class="part__pct">{{ index + 1 }}</b>
-                <span class="grow"><span class="meta">{{ sentence.en }}</span></span>
-                <span v-if="index === current" class="chip chip--amber">
-                  {{ playing ? '播放中' : '当前句' }}
-                </span>
-              </button>
-            </div>
-          </section>
+          <summary class="reader-aside__summary">
+            本课信息
+            <small>
+              {{ keyWordRows.length ? `${keyWordRows.length} 个重点词` : '重点词' }}
+              <template v-if="difficulty"> · 难度 {{ difficulty.level || '—' }}</template>
+            </small>
+          </summary>
 
           <section v-if="difficultCount" class="card">
-            <span class="card__title">难句</span>
-            <div class="list">
+            <span class="section-title">难句</span>
+            <div class="reader-chips">
               <button
                 v-for="i in difficult"
                 :key="i"
-                class="list__item"
+                class="chip chip--amber"
                 type="button"
                 @click="goSentence(i)"
               >
-                <b class="part__pct">{{ i + 1 }}</b>
-                <span class="grow"><span class="meta">{{ sentences[i]?.en }}</span></span>
-                <span class="chip chip--amber">难句</span>
+                第 {{ i + 1 }} 句
               </button>
             </div>
           </section>
 
-          <section class="card">
-            <span class="card__title">重点词</span>
-            <div v-if="keyWordRows.length" class="list">
+          <section v-if="keyWordRows.length" class="card">
+            <span class="section-title">重点词</span>
+            <div class="reader-chips">
               <button
                 v-for="row in keyWordRows"
                 :key="row.eid"
-                class="list__item"
+                class="chip chip--outline"
                 type="button"
                 @click="openKeyWord(row)"
               >
-                <span class="grow">
-                  <span class="entry__name">{{ row.entry.w }}</span>
-                  <span class="entry__sub">{{ row.entry.zh ?? '' }}</span>
-                </span>
-                <UIcon name="i-ph-caret-right" />
+                {{ row.entry.w }}
               </button>
             </div>
-            <p v-else class="meta">本篇还没有确认的重点词。</p>
             <button
-              v-if="keyWordRows.length"
-              class="btn btn--secondary btn--block"
+              class="btn btn--secondary btn--sm"
               type="button"
               :disabled="lookupBusy"
               @click="addWords(keyWordRows.map((row) => row.entry.w))"
@@ -917,24 +1056,22 @@ onBeforeUnmount(() => {
           </section>
 
           <section v-if="difficulty" class="card">
-            <span class="card__title">词汇难度</span>
+            <span class="section-title">词汇难度</span>
             <p class="meta">
-              估计难度 {{ difficulty.level || '—' }} · 词池覆盖 {{ pct(difficulty.coverage) }} · 生词密度
+              难度 {{ difficulty.level || '—' }} · 覆盖 {{ pct(difficulty.coverage) }} · 生词
               {{ pct(difficulty.newWordRatio) }}
             </p>
-            <div v-if="difficulty.topUnknown.length" class="list">
+            <div v-if="difficulty.topUnknown.length" class="reader-chips">
               <button
                 v-for="word in difficulty.topUnknown"
                 :key="word"
-                class="list__item"
+                class="chip chip--outline"
                 type="button"
                 @click="openDifficultyWord(word)"
               >
-                <span class="grow"><span class="entry__name">{{ word }}</span></span>
-                <UIcon name="i-ph-caret-right" />
+                {{ word }}
               </button>
             </div>
-            <p v-else class="meta">没有待补的高频词。</p>
           </section>
         </details>
 
@@ -1077,7 +1214,7 @@ onBeforeUnmount(() => {
 
           <section class="card">
             <span class="card__title">跟读（可选）</span>
-            <p class="meta">跟读不影响完成，也不写 FSRS；已跟读 {{ readCount }} 次。</p>
+            <p class="meta">已跟读 {{ readCount }} 次。</p>
             <p v-if="readAloudSentence" class="ex__en">{{ readAloudSentence.en }}</p>
 
             <div class="stack stack--sm center">
@@ -1089,7 +1226,7 @@ onBeforeUnmount(() => {
                 :aria-label="readLabel"
                 @click="toggleRead"
               >
-                <UIcon name="i-ph-microphone" />
+                <MicGlyph />
               </button>
               <p class="mic__state">{{ readLabel }}</p>
               <div v-if="readPhase === 'recording'" class="wave" aria-hidden="true">
@@ -1138,13 +1275,21 @@ onBeforeUnmount(() => {
       </div>
     </div>
 
-    <div v-if="passage && !done" class="reader-bar">
+    <div v-if="passage && !done && !focusMode" class="reader-bar">
       <button class="btn btn--primary" type="button" :disabled="!hasAudio" @click="togglePlay">
         <UIcon :name="playing ? 'i-ph-pause' : 'i-ph-play'" />
-        {{ playing ? '暂停' : '播放' }}
+        {{ playing ? '暂停' : '播放本句' }}
       </button>
       <button class="btn btn--secondary btn--sm" type="button" :disabled="!hasAudio" @click="toggleBlind">
         {{ blindListen ? '退出盲听' : '盲听' }}
+      </button>
+      <button
+        class="btn btn--secondary btn--sm"
+        type="button"
+        :aria-pressed="autoNext"
+        @click="autoNext = !autoNext"
+      >
+        {{ autoNext ? '连播：开' : '连播：关' }}
       </button>
       <button class="btn btn--secondary btn--sm" type="button" @click="toggleDifficult">
         {{ isDifficult(current) ? '取消难句' : '标记难句' }}

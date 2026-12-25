@@ -237,7 +237,7 @@ onMounted(load)
           当前状态：{{ detail.bucket === 'mastered' ? '已掌握' : detail.bucket === 'learning' ? '学习中' : '未掌握' }}
         </span>
         <p class="meta">
-          拼写连续答对 2 次会自动移出；跳过也会进错题本。重刷是非评分练习，不改 FSRS。
+          拼写连续答对 2 次会自动移出；跳过也会进错题本。重刷是非评分练习。
         </p>
         <div class="row">
           <button class="btn btn--primary btn--sm grow" type="button" @click="drillOne(detail)">

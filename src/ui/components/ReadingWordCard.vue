@@ -123,7 +123,7 @@ const example = computed(() => {
 
       <details class="details">
         <summary>来源与原始数据</summary>
-        <p class="meta">词池 {{ poolVer || '—' }} · slug: {{ entry.slug }} · 查词不写学习数据</p>
+        <p class="meta">词池 {{ poolVer || '—' }} · slug: {{ entry.slug }}</p>
       </details>
     </template>
 

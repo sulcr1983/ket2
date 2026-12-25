@@ -119,6 +119,10 @@ describe('ux interaction audit fixes (D-222 / T-180)', () => {
     expect(vocab).toContain(':aria-pressed="letter === \'\'"')
     // 全部字母仍在展开区渲染，不改成横滑或下拉原生 select
     expect(vocab).toContain('v-for="l in letters"')
+    // D-293：首字母支持 0-9 与其他符号（#）
+    expect(vocab).toContain('function alphaKey(')
+    expect(vocab).toContain("return '#'")
+    expect(vocab).toContain("l === '#' ? '其他' : l")
   })
 
   it('unifies pack store status words and stops truncating pack names', () => {

@@ -14,7 +14,7 @@ import { useRouter } from 'vue-router'
 import SheetShell from '@/ui/components/SheetShell.vue'
 import { useApp } from '@/ui/composables/useApp'
 import { usePageState, type PageState } from '@/ui/composables/usePageState'
-import { confirmedKeyWords, type ReadingPassage } from '@/core/reading'
+import type { ReadingPassage } from '@/core/reading'
 import {
   installReadingPackFromUrl,
   listReadingPassages,
@@ -128,9 +128,6 @@ const todayRows = computed(() => {
 })
 
 const visibleRows = computed(() => passages.value.slice(0, visibleLimit.value))
-const keyWordCount = computed(() =>
-  continuePassage.value ? confirmedKeyWords(continuePassage.value).length : 0,
-)
 
 const heroSub = computed(() => {
   const meta = packMeta.value
@@ -304,34 +301,6 @@ async function uninstall(): Promise<void> {
 
     <div class="content content--float content--split content--col-b-plain content--module-home">
       <div class="col-a" data-reveal style="--i: 0">
-        <div
-          v-if="installedPacks.length >= 1"
-          class="section-switch"
-          role="tablist"
-          aria-label="选择课文包"
-        >
-          <button
-            v-for="pack in installedPacks"
-            :key="pack.packId"
-            class="section-switch__item"
-            :class="{ 'is-on': pack.packId === currentPackId }"
-            type="button"
-            role="tab"
-            :aria-selected="pack.packId === currentPackId"
-            @click="switchPack(pack.packId)"
-          >
-            {{ pack.name }}
-          </button>
-          <button
-            class="section-switch__item"
-            type="button"
-            aria-label="更多内容包"
-            @click="router.push({ name: 'packs', query: { section: 'reading' } })"
-          >
-            ＋ 更多内容包
-          </button>
-        </div>
-
         <section v-if="continuePassage" class="card card--float">
           <div class="card-banner">
             <span class="card-banner__label">继续上次</span>
@@ -411,6 +380,37 @@ async function uninstall(): Promise<void> {
       </div>
 
       <div class="col-b" data-reveal style="--i: 1">
+        <section class="card card--tint">
+          <div class="row row--between">
+            <span class="wordcard__block-title">
+              <span class="wordcard__icon wordcard__icon--sky"><UIcon name="i-ph-book-open-text" /></span>
+              <span class="wordcard__label">当前课文包</span>
+            </span>
+            <span class="chip chip--mint">正在使用</span>
+          </div>
+          <p class="card__title">{{ installed?.name || '尚未选择课文包' }}</p>
+          <p class="meta">{{ packMeta?.passageCount ?? passages.length }} 篇 · {{ packMeta?.audioOkCount ?? 0 }} 篇有逐句音频</p>
+          <div v-if="installedPacks.length > 1" class="row row--wrap">
+            <button
+              v-for="pack in installedPacks"
+              :key="pack.packId"
+              class="chip"
+              :class="{ 'chip--mint': pack.packId === currentPackId }"
+              type="button"
+              @click="switchPack(pack.packId)"
+            >
+              {{ pack.name }}
+            </button>
+          </div>
+          <button
+            class="link"
+            type="button"
+            @click="router.push({ name: 'packs', query: { section: 'reading' } })"
+          >
+            更多内容包 →
+          </button>
+        </section>
+
         <section v-if="todayRows.length" class="card">
           <p class="section-title">今日阅读</p>
           <button
@@ -434,21 +434,6 @@ async function uninstall(): Promise<void> {
               {{ stateOf(passage) === 'reading' ? '继续' : stateOf(passage) === 'done' ? '已读完' : '新篇' }}
             </span>
             <UIcon name="i-ph-caret-right" />
-          </button>
-        </section>
-
-        <section v-if="keyWordCount > 0 && continuePassage" class="card card--row card--violet">
-          <span class="tileicon tileicon--violet"><UIcon name="i-ph-bookmark-simple" /></span>
-          <span class="grow">
-            <span class="entry__name">重点词</span>
-            <span class="entry__sub">本篇 {{ keyWordCount }} 个重点词 · 可在阅读器里加入背词</span>
-          </span>
-          <button
-            class="btn btn--secondary btn--sm"
-            type="button"
-            @click="open(continuePassage.passageId)"
-          >
-            查看
           </button>
         </section>
       </div>

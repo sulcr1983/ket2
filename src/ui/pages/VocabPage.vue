@@ -42,6 +42,17 @@ function pickLetter(next: string): void {
   letter.value = next
   alphaOpen.value = false
 }
+
+/**
+ * D-293：首字母分组 = A–Z 字母 / 0–9 数字 / 其他符号（统一归 `#`）。
+ * 释义里有些词以数字或符号开头（如 24-hour、a.m.、film/tv），原先只认 A–Z 会漏掉这些词。
+ */
+function alphaKey(word: string): string {
+  const first = word.trim().charAt(0).toUpperCase()
+  if (!first) return ''
+  if (/[A-Z0-9]/.test(first)) return first
+  return '#'
+}
 const busy = ref('')
 /** D-212：虚拟滚动以页面 .content 为滚动容器，listRef/filterRef 用于测列表偏移 */
 const contentRef = ref<HTMLElement | null>(null)
@@ -71,7 +82,7 @@ const BUCKET_CHIP: Record<string, string> = {
 const filtered = computed(() => {
   let rows = items.value
   if (bucket.value !== 'all') rows = rows.filter((i) => i.bucket === bucket.value)
-  if (letter.value) rows = rows.filter((i) => i.w[0]?.toUpperCase() === letter.value)
+  if (letter.value) rows = rows.filter((i) => alphaKey(i.w) === letter.value)
   const kw = keyword.value.trim().toLowerCase()
   if (kw)
     rows = rows.filter(
@@ -83,15 +94,15 @@ const filtered = computed(() => {
   return rows
 })
 
-const letters = computed(() =>
-  [
-    ...new Set(
-      items.value
-        .map((i) => i.w[0]?.toUpperCase())
-        .filter((c): c is string => Boolean(c && /[A-Z]/.test(c))),
-    ),
-  ].sort(),
-)
+const letters = computed(() => {
+  const set = new Set<string>()
+  for (const i of items.value) {
+    const key = alphaKey(i.w)
+    if (key) set.add(key)
+  }
+  const rank = (c: string): string => (/[A-Z]/.test(c) ? `0${c}` : /[0-9]/.test(c) ? `1${c}` : `2${c}`)
+  return [...set].sort((a, b) => rank(a).localeCompare(rank(b)))
+})
 
 /**
  * D-168（2026-12-11）：平板竖屏左筛选栏实测空洞 606px——搜索 + 4 个 chip + 字母条
@@ -369,7 +380,7 @@ onMounted(load)
           :aria-pressed="letter === l"
           @click="pickLetter(l)"
         >
-          {{ l }}
+          {{ l === '#' ? '其他' : l }}
         </button>
       </div>
 
@@ -400,7 +411,7 @@ onMounted(load)
       <div v-else-if="!filtered.length" class="stack" data-reveal style="--i: 0">
         <template v-if="poolView">
           <p class="meta" role="status">
-            不在当前词库 · 全词池查词（只读，不写学习数据）
+            不在当前词库 · 全词池查词
           </p>
           <section class="card word-detail__head">
             <div class="row row--between">

@@ -516,13 +516,40 @@ export function quizProgress(
 export const MOCK_QUESTION_COUNT = 20
 export const MOCK_DURATION_MS = 15 * 60 * 1000
 
-function shuffleInPlace(list: string[], random: () => number): void {
+function shuffleInPlace<T>(list: T[], random: () => number): void {
   for (let i = list.length - 1; i > 0; i -= 1) {
     const j = Math.min(i, Math.floor(random() * (i + 1)))
-    const swapped = list[i] as string
-    list[i] = list[j] as string
+    const swapped = list[i] as T
+    list[i] = list[j] as T
     list[j] = swapped
   }
+}
+
+/**
+ * D-292：把同一篇短文（setId）的多空子题当成一个整体打乱，组内保持原顺序。
+ * 不这样做时练习会把同一篇的 6 个空散到整卷，学生每空都要重新读一遍全文且看不到前几空填了什么。
+ */
+export function shuffleQidsKeepingSets(
+  qids: readonly string[],
+  byId: ReadonlyMap<string, QuizQuestion>,
+  random: () => number = Math.random,
+): string[] {
+  const groups: string[][] = []
+  const index = new Map<string, number>()
+  for (const qid of qids) {
+    const setId = byId.get(qid)?.setId
+    if (setId !== undefined) {
+      const at = index.get(setId)
+      if (at !== undefined) {
+        groups[at]?.push(qid)
+        continue
+      }
+      index.set(setId, groups.length)
+    }
+    groups.push([qid])
+  }
+  shuffleInPlace(groups, random)
+  return groups.flat()
 }
 
 /**
@@ -539,16 +566,33 @@ export function sampleMockQids(
   random: () => number = Math.random,
 ): string[] {
   const target = Math.max(0, Math.trunc(count))
-  const byPart = new Map<number, string[]>()
+  // D-292：同一篇短文（setId）的多空子题成组抽，整组进卷、组内保序；否则只抽到半篇、空号上下文对不上。
+  type Unit = { ids: string[]; part: number }
+  const units: Unit[] = []
+  const bySet = new Map<string, Unit>()
   for (const question of questions) {
     if (!isAnswerable(question)) continue
-    const list = byPart.get(question.part) ?? []
-    list.push(question.id)
-    byPart.set(question.part, list)
+    if (question.setId) {
+      const existing = bySet.get(question.setId)
+      if (existing) existing.ids.push(question.id)
+      else {
+        const unit: Unit = { ids: [question.id], part: question.part }
+        bySet.set(question.setId, unit)
+        units.push(unit)
+      }
+    } else {
+      units.push({ ids: [question.id], part: question.part })
+    }
+  }
+  const byPart = new Map<number, Unit[]>()
+  for (const unit of units) {
+    const list = byPart.get(unit.part) ?? []
+    list.push(unit)
+    byPart.set(unit.part, list)
   }
   const parts = [...byPart.keys()].sort((a, b) => a - b)
   const lists = parts.map((part) => {
-    const list = byPart.get(part) as string[]
+    const list = byPart.get(part) as Unit[]
     shuffleInPlace(list, random)
     return list
   })
@@ -558,10 +602,11 @@ export function sampleMockQids(
   for (let round = 0; taken < target; round += 1) {
     let progressed = false
     for (let index = 0; index < lists.length && taken < target; index += 1) {
-      const qid = lists[index]?.[round]
-      if (qid === undefined) continue
-      picked[index]?.push(qid)
-      taken += 1
+      const unit = lists[index]?.[round]
+      if (unit === undefined) continue
+      if (taken + unit.ids.length > target) continue
+      picked[index]?.push(...unit.ids)
+      taken += unit.ids.length
       progressed = true
     }
     if (!progressed) break

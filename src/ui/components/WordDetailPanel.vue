@@ -8,6 +8,7 @@
  */
 import { computed, ref } from 'vue'
 import type { VocabularyItem } from '@/services/learning/library'
+import { buildZhMoreLines } from '@/ui/composables/zhMore'
 
 interface Example {
   en: string
@@ -38,17 +39,20 @@ const emit = defineEmits<{
 }>()
 
 const examplePlaying = ref(false)
+const wordPlaying = ref(false)
 const audioMsg = ref('')
 
 async function playWord(): Promise<void> {
   if (!props.wordAudio) return
+  wordPlaying.value = true
+  audioMsg.value = ''
   try {
-    audioMsg.value = '正在播放单词…'
     const a = new Audio(props.wordAudio)
-    a.onended = () => { audioMsg.value = '' }
-    a.onerror = () => { audioMsg.value = '单词音频放不出来' }
+    a.onended = () => { wordPlaying.value = false }
+    a.onerror = () => { wordPlaying.value = false; audioMsg.value = '单词音频放不出来' }
     await a.play()
   } catch {
+    wordPlaying.value = false
     audioMsg.value = '单词音频放不出来'
   }
 }
@@ -56,10 +60,10 @@ async function playWord(): Promise<void> {
 async function playExample(): Promise<void> {
   if (!props.exampleAudio) return
   examplePlaying.value = true
-  audioMsg.value = '正在播放例句…'
+  audioMsg.value = ''
   try {
     const a = new Audio(props.exampleAudio)
-    a.onended = () => { examplePlaying.value = false; audioMsg.value = '' }
+    a.onended = () => { examplePlaying.value = false }
     a.onerror = () => { examplePlaying.value = false; audioMsg.value = '例句音频放不出来' }
     await a.play()
   } catch {
@@ -68,22 +72,18 @@ async function playExample(): Promise<void> {
   }
 }
 
-const zhKey = (s: unknown): string =>
-  String(s ?? '')
-    .toLowerCase()
-    .replace(/^\s*[a-z]{1,4}\.\s*/, '')
-    .replace(/[\s，,、;；.。:：'"（）()]/g, '')
+/** 中文多义项：去重主释义、同词性合并、跨词性去重 */
+const zhMoreList = computed(() => buildZhMoreLines(props.item.zh, props.item.zhMore, { maxLines: 8 }))
 
-/** 中文多义项：去重主释义（含被主释义包含的短项） */
-const zhMoreList = computed(() => {
-  const primary = zhKey(props.item.zh)
-  return (props.item.zhMore ?? [])
-    .filter((z) => {
-      const k = zhKey(z)
-      return k && k !== primary && !primary.includes(k)
-    })
-    .slice(0, 8)
-})
+/** 词形字段按 · 拆成小块，避免长串文字堆成一片 */
+const formParts = computed(() =>
+  props.item.forms
+    ? props.item.forms
+        .split('·')
+        .map((s) => s.trim())
+        .filter(Boolean)
+    : [],
+)
 
 const freqText = computed(() =>
   [
@@ -115,57 +115,71 @@ function fmtDate(value: unknown): string {
 
 <template>
   <div class="stack word-detail__body">
-    <section class="card word-detail__head">
-      <div class="row row--between">
-        <span class="stack stack--sm">
-          <b class="stem__word">{{ item.w }}</b>
-          <span v-if="item.ph" class="stem__ph">{{ item.ph }}</span>
-        </span>
+    <section class="card word-detail__head word-detail__head--center">
+      <div class="row word-detail__head-actions">
         <span class="row">
-          <button v-if="wordAudio" class="chip chip--outline" type="button" @click="playWord">听发音</button>
+          <button
+            v-if="wordAudio"
+            class="chip chip--outline word-detail__play"
+            :class="{ 'is-playing': wordPlaying }"
+            type="button"
+            :aria-label="wordPlaying ? '正在播放' : '听发音'"
+            @click="playWord"
+          >
+            <UIcon name="i-ph-speaker-high" />
+            听发音
+          </button>
           <button class="chip chip--outline" type="button" @click="emit('favorite', item)">
             {{ item.fav ? '取消收藏' : '收藏' }}
           </button>
         </span>
       </div>
-      <div v-if="image" class="wordcard__figure">
-        <img class="scene" :src="image" :alt="item.w" loading="lazy" decoding="async" />
+      <div class="word-detail__hero-main">
+        <b class="stem__word">{{ item.w }}</b>
+        <span v-if="item.ph" class="stem__ph">{{ item.ph }}</span>
+        <div v-if="image" class="wordcard__figure">
+          <img class="scene" :src="image" :alt="item.w" loading="lazy" decoding="async" />
+        </div>
+        <p class="stem__zh">{{ item.zh }}</p>
+        <p v-if="item.kidZh" class="muted">{{ item.kidZh }}</p>
       </div>
-      <p class="stem__zh">{{ item.zh }}</p>
-      <p v-if="item.kidZh" class="muted">{{ item.kidZh }}</p>
     </section>
 
     <p v-if="audioMsg" class="meta">{{ audioMsg }}</p>
 
-    <section v-if="zhMoreList.length" class="card card--tint">
-      <p class="section-title detail__title">
-        <span class="wordcard__icon wordcard__icon--mint"><UIcon name="i-ph-book-open-text" /></span>中文多义项
-      </p>
-      <p v-for="(z, index) in zhMoreList" :key="index" class="meta">{{ z }}</p>
-    </section>
+    <div class="wd-pair">
+      <section v-if="zhMoreList.length" class="card card--tint">
+        <p class="section-title detail__title">
+          <span class="wordcard__icon wordcard__icon--mint"><UIcon name="i-ph-book-open-text" /></span>中文多义项
+        </p>
+        <p v-for="(z, index) in zhMoreList" :key="index" class="meta">{{ z }}</p>
+      </section>
 
-    <section v-if="hasTags" class="card card--sky">
-      <div class="wd-tags">
-        <p v-if="item.examTags?.length || item.cefr" class="wd-tag-row">
-          <span class="wordcard__icon wordcard__icon--sky"><UIcon name="i-ph-graduation-cap" /></span>
-          <span class="wordcard__label">考纲</span>
-          <span class="row row--wrap">
-            <span v-for="tag in item.examTags ?? []" :key="tag" class="chip chip--outline">{{ tag }}</span>
-            <span v-if="item.cefr" class="chip chip--outline">{{ item.cefr }}</span>
-          </span>
-        </p>
-        <p v-if="item.forms" class="wd-tag-row">
-          <span class="wordcard__icon wordcard__icon--violet"><UIcon name="i-ph-subscript" /></span>
-          <span class="wordcard__label">词形</span>
-          <span>{{ item.forms }}</span>
-        </p>
-        <p v-if="freqText" class="wd-tag-row">
-          <span class="wordcard__icon wordcard__icon--amber"><UIcon name="i-ph-chart-bar" /></span>
-          <span class="wordcard__label">词频</span>
-          <span>{{ freqText }}</span>
-        </p>
-      </div>
-    </section>
+      <section v-if="hasTags" class="card card--sky">
+        <div class="wd-tags">
+          <p v-if="item.examTags?.length || item.cefr" class="wd-tag-row">
+            <span class="wordcard__icon wordcard__icon--sky"><UIcon name="i-ph-graduation-cap" /></span>
+            <span class="wordcard__label">考纲</span>
+            <span class="row row--wrap">
+              <span v-for="tag in item.examTags ?? []" :key="tag" class="chip chip--outline">{{ tag }}</span>
+              <span v-if="item.cefr" class="chip chip--outline">{{ item.cefr }}</span>
+            </span>
+          </p>
+          <p v-if="item.forms" class="wd-tag-row">
+            <span class="wordcard__icon wordcard__icon--violet"><UIcon name="i-ph-subscript" /></span>
+            <span class="wordcard__label">词形</span>
+            <span class="wordcard__forms">
+              <span v-for="(part, i) in formParts" :key="i" class="wordcard__form">{{ part }}</span>
+            </span>
+          </p>
+          <p v-if="freqText" class="wd-tag-row">
+            <span class="wordcard__icon wordcard__icon--amber"><UIcon name="i-ph-chart-bar" /></span>
+            <span class="wordcard__label">词频</span>
+            <span>{{ freqText }}</span>
+          </p>
+        </div>
+      </section>
+    </div>
 
     <section v-if="examples.length || item.collocations?.length" class="card word-detail__quote">
       <div class="row row--between">
@@ -186,7 +200,9 @@ function fmtDate(value: unknown): string {
         <p class="ex__en">{{ ex.en }}</p>
         <p v-if="ex.zh" class="muted">{{ ex.zh }}<span v-if="ex.ai" class="meta"> · AI</span></p>
       </div>
-      <p v-for="(c, index) in (item.collocations ?? []).slice(0, 4)" :key="`c${index}`" class="meta">{{ c }}</p>
+      <div v-if="item.collocations?.length" class="wd-collocs">
+        <span v-for="(c, index) in item.collocations.slice(0, 4)" :key="`c${index}`" class="wd-colloc">{{ c }}</span>
+      </div>
     </section>
 
     <section

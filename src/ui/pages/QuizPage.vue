@@ -535,39 +535,42 @@ onMounted(load)
         </div>
 
         <!-- 听音变体不显示词形 -->
-        <div v-if="variant === 'listening'" class="stack stack--sm center">
+        <div v-if="variant === 'listening'" class="stem stem-card">
           <button class="audio audio--lg" type="button" aria-label="点这里听发音" @click="playAudio({})">
             <SpeakerGlyph />
           </button>
           <p class="stem__ph">听发音，选出正确的意思</p>
         </div>
 
-        <div v-else-if="variant === 'zh2en'" class="stem">
+        <div v-else-if="variant === 'zh2en'" class="stem stem-card">
           <p class="stem__zh">{{ entry?.zh }}</p>
           <p v-if="!pickedCorrect" class="stem__ph">选出英文后再听发音</p>
         </div>
 
-        <!-- D-274：语境选词（例句挖空 + 选英文词，与中文识别同级） -->
-        <div v-else-if="variant === 'cloze'" class="stem cloze-stem stack stack--sm">
-          <p class="ex__en">{{ clozePrompt?.sentence }}</p>
-          <p v-if="clozePrompt?.zh" class="muted">{{ clozePrompt.zh }}</p>
+        <div v-else-if="variant === 'cloze'" class="stem cloze-stem">
+          <section class="cloze-card cloze-card--sentence">
+            <p class="ex__en">{{ clozePrompt?.sentence }}</p>
+          </section>
+          <section v-if="clozePrompt?.zh" class="cloze-card cloze-card--zh">
+            <p class="muted">{{ clozePrompt.zh }}</p>
+          </section>
           <p class="stem__ph">选一个合适的词填进句子</p>
         </div>
 
         <!-- D-282：听音选图（只播发音、展示图片选项） -->
-        <div v-else-if="variant === 'picture2zh'" class="stem stack stack--sm">
+        <div v-else-if="variant === 'picture2zh'" class="stem stem-card">
           <img class="opt__img" :src="imageById.get(entry?.eid ?? '')?.image ?? media?.image ?? ''" :alt="entry?.w ?? ''" loading="lazy" decoding="async" />
           <p class="stem__ph">看图，选出正确的意思</p>
         </div>
 
-        <div v-else-if="variant === 'imageChoice'" class="stack stack--sm center">
+        <div v-else-if="variant === 'imageChoice'" class="stem stem-card">
           <button class="audio audio--lg" type="button" aria-label="点这里听发音" @click="playAudio({})">
             <SpeakerGlyph />
           </button>
           <p class="stem__ph">听发音，选出对应的图片</p>
         </div>
 
-        <div v-else class="stem">
+        <div v-else class="stem stem-card">
           <p class="stem__word">{{ entry?.w }}</p>
           <p v-if="entry?.ph" class="stem__ph">{{ entry.ph }}</p>
         </div>

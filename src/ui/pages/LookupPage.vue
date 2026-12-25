@@ -202,7 +202,7 @@ onMounted(() => app.boot())
 
       <div v-else-if="!result" class="card card--tint">
         <p class="card__title">查生词，看详细释义</p>
-        <p class="meta">输入单词，查看中文多义项、词形、考纲、例句和词汇关系。查词不写学习记录。</p>
+        <p class="meta">输入单词，查看释义、词形和例句。</p>
       </div>
     </div>
   </section>

@@ -317,7 +317,6 @@ onBeforeUnmount(() => {
           <section class="card card--tint">
             <p class="section-title">评分口径</p>
             <p class="meta">完成预设轮次即完成；未评分的一轮显示“未评分”，不认定未掌握。</p>
-            <p class="meta">评分不改 FSRS。</p>
           </section>
 
           <div class="row">
@@ -343,7 +342,6 @@ onBeforeUnmount(() => {
           <section class="card card--sky">
             <p class="section-title">评分口径</p>
             <p class="meta">完成预设轮次即完成；未评分的一轮显示“未评分”，不认定未掌握。</p>
-            <p class="meta">评分不改 FSRS。</p>
           </section>
 
           <section class="card">

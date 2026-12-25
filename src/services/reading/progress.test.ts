@@ -179,7 +179,12 @@ describe('reading progress', () => {
       now: 2_000,
     })
     expect(first).toMatchObject({ duplicate: false })
-    expect(first.progress.readAloud).toEqual({ count: 1, lastScore: 80, updatedAt: 2_000 })
+    expect(first.progress.readAloud).toEqual({
+      count: 1,
+      lastScore: 80,
+      updatedAt: 2_000,
+      history: [{ sid: `${PASSAGE_ID}-s1`, scored: true, score: 80, at: 2_000 }],
+    })
 
     // 未评到分（讯飞不可用 / 拒权）：只记一次尝试，保留上一次评分
     const unscored = await recordReadAloud(db, {
@@ -192,7 +197,15 @@ describe('reading progress', () => {
       deviceId: DEVICE,
       now: 2_100,
     })
-    expect(unscored.progress.readAloud).toEqual({ count: 2, lastScore: 80, updatedAt: 2_100 })
+    expect(unscored.progress.readAloud).toEqual({
+      count: 2,
+      lastScore: 80,
+      updatedAt: 2_100,
+      history: [
+        { sid: `${PASSAGE_ID}-s1`, scored: true, score: 80, at: 2_000 },
+        { sid: `${PASSAGE_ID}-s1`, scored: false, at: 2_100 },
+      ],
+    })
 
     const replay = await recordReadAloud(db, {
       packId: PACK_ID,
@@ -206,7 +219,15 @@ describe('reading progress', () => {
     })
     expect(replay).toMatchObject({ duplicate: true })
     // 重放同一 opId：返回当前进度，不改摘要、不写事件
-    expect(replay.progress.readAloud).toEqual({ count: 2, lastScore: 80, updatedAt: 2_100 })
+    expect(replay.progress.readAloud).toEqual({
+      count: 2,
+      lastScore: 80,
+      updatedAt: 2_100,
+      history: [
+        { sid: `${PASSAGE_ID}-s1`, scored: true, score: 80, at: 2_000 },
+        { sid: `${PASSAGE_ID}-s1`, scored: false, at: 2_100 },
+      ],
+    })
 
     const events = await getAll<Record<string, unknown>>(db, 'events')
     expect(events).toHaveLength(2)
@@ -215,6 +236,26 @@ describe('reading progress', () => {
     expect(events[1]?.payload).toMatchObject({ scored: false, score: null, reason: 'no-key' })
     expect(await count(db, 'cards')).toBe(0)
     expect(await count(db, 'reviews')).toBe(0)
+  })
+
+  it('keeps at most 20 read-aloud history entries (D-302)', async () => {
+    for (let i = 0; i < 22; i += 1) {
+      await recordReadAloud(db, {
+        packId: PACK_ID,
+        passageId: PASSAGE_ID,
+        sid: `${PASSAGE_ID}-s1`,
+        scored: true,
+        score: 60 + i,
+        opId: `op_dev_${String(1000 + i)}_hhhhhh`,
+        deviceId: DEVICE,
+        now: 3_000 + i,
+      })
+    }
+    const progress = await getReadingProgress(db, PACK_ID, PASSAGE_ID)
+    expect(progress?.readAloud?.count).toBe(22)
+    expect(progress?.readAloud?.history).toHaveLength(20)
+    expect(progress?.readAloud?.history?.[0]).toMatchObject({ score: 62, at: 3_002 })
+    expect(progress?.readAloud?.history?.[19]).toMatchObject({ score: 81, at: 3_021 })
   })
 
   it('rejects read-aloud for an unknown sentence and a scored attempt without a score', async () => {

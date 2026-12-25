@@ -43,6 +43,7 @@ import {
 import { userText } from '@/ui/composables/errorText'
 import { settleSession } from '@/services/pet/settle'
 import { AUDIO_BASE } from '@/platform/audio-base'
+import { primeFeedbackSound, playCorrectSound } from '@/ui/composables/feedbackSound'
 import { getLearningSettings, updateLearningSettings } from '@/services/settings'
 
 const route = useRoute()
@@ -69,15 +70,29 @@ const confirmOpen = ref(false)
 /** 完形填空的本地草稿：空号 → 文本。 */
 const gapValues = ref<Record<string, string>>({})
 const gapIndex = ref(0)
+/** 练习模式 mc3：答对/答错的选项记录（答错只标红可重选，答对落库并跳下一题）。 */
+const mcRight = ref<Record<string, number>>({})
+const mcWrong = ref<Record<string, number[]>>({})
+const pickError = ref('')
+/** D-302：答对提示（练习模式，绿色）与手动展开解析 */
+const pickOk = ref(false)
+const explainOpen = ref(false)
 /** D-273：题目朗读音频播放状态（当前题 audio 形如 q/q001.mp3，走音频根 R2）。 */
 const audioPlaying = ref(false)
 const audioHint = ref('')
 let questionAudio: HTMLAudioElement | null = null
 let questionObjectUrl = ''
+let questionToken = 0
+let questionPendingCancel: null | (() => void) = null
 /** D-274：自动读题开关（进题目自动播报；设置持久化 quizAutoRead，默认开）。 */
 const autoRead = ref(true)
 
 function stopQuestionAudio(): void {
+  questionToken += 1
+  if (questionPendingCancel) {
+    questionPendingCancel()
+    questionPendingCancel = null
+  }
   if (questionAudio) {
     questionAudio.onended = null
     questionAudio.onerror = null
@@ -112,11 +127,13 @@ async function playQuestionAudio(auto = false): Promise<void> {
   audioHint.value = ''
   audioPlaying.value = true
   const itemId = String(current.value?.id ?? '')
+  const token = questionToken
   try {
     // 同背单词：先 fetch 成 blob，用同源 objectURL 播放，避免 iOS 对跨域 <audio> 的拦截
     const res = await fetch(`${AUDIO_BASE}/${path}`)
     if (!res.ok) throw new Error(`HTTP ${res.status}`)
     const blob = await res.blob()
+    if (token !== questionToken) return
     questionObjectUrl = URL.createObjectURL(blob)
     const el = new Audio(questionObjectUrl)
     questionAudio = el
@@ -133,7 +150,7 @@ async function playQuestionAudio(auto = false): Promise<void> {
       audioHint.value = auto ? '' : '题目音频放不出来，直接读题作答即可。'
     }
     await el.play()
-    audioHint.value = auto ? '' : '正在播放题目…'
+    audioHint.value = ''
   } catch (error) {
     const name = (error as { name?: string } | null)?.name
     const blocked =
@@ -141,8 +158,9 @@ async function playQuestionAudio(auto = false): Promise<void> {
       name === 'SecurityError' ||
       /autoplay|user.{0,20}interact|play\(\) failed/i.test(String((error as Error)?.message ?? ''))
     if (auto && blocked) {
-      // D-139 同理：自动读题被策略拦截 → 等下一次用户手势补播
-      whenAudioUnlocked(`exam-audio:${itemId}`, () => {
+      // D-139 同理：自动读题被策略拦截 → 等下一次用户手势补播；离开页面时由 stopQuestionAudio 取消
+      questionPendingCancel = whenAudioUnlocked(`exam-audio:${itemId}`, () => {
+        questionPendingCancel = null
         void playQuestionAudio(false)
       })
       audioPlaying.value = false
@@ -220,6 +238,53 @@ const stemBlocks = computed<QuizBlock[]>(() => {
   return q?.setId ? (stems.value.get(q.setId)?.blocks ?? []) : []
 })
 
+/**
+ * Part 4 选择题完形：set-stem 的 block.text 里带 `[[n]]` 占位。
+ * 拆成「文字 / 空位」段，短文内联渲染编号空（当前空高亮、已填显示所填词、点空跳转对应子题），
+ * 对齐剑桥 A2 Key Part 4 机考形态（短文内联编号空 + 下方每空 A/B/C）。
+ */
+type GapSegment = { type: 'text'; value: string } | { type: 'gap'; n: number }
+function splitGapSegments(text: string): GapSegment[] {
+  const segments: GapSegment[] = []
+  const pattern = /\[\[(\d+)\]\]/g
+  let cursor = 0
+  for (const match of text.matchAll(pattern)) {
+    const at = match.index ?? 0
+    if (at > cursor) segments.push({ type: 'text', value: text.slice(cursor, at) })
+    segments.push({ type: 'gap', n: Number(match[1]) })
+    cursor = at + match[0].length
+  }
+  if (cursor < text.length) segments.push({ type: 'text', value: text.slice(cursor) })
+  return segments.length ? segments : [{ type: 'text', value: text }]
+}
+const stemBlockSegments = computed<GapSegment[][]>(() =>
+  stemBlocks.value.map((block) => splitGapSegments(block.text ?? '')),
+)
+/** 当前这篇短文的所有子题（同 setId 的 mc3），用于「已填空」回显和点空跳转。 */
+const stemChildren = computed<QuizQuestion[]>(() => {
+  const setId = current.value?.setId
+  if (!setId) return []
+  return questions.value.filter((q) => q.setId === setId && q.type === 'mc3')
+})
+/** 空号 → 已填的选项文本（只显示答对/已保存的答案，不回显错误尝试）。 */
+const gapAnsweredText = computed<Record<string, string>>(() => {
+  const map: Record<string, string> = {}
+  const answers = session.value?.answers ?? {}
+  for (const q of stemChildren.value) {
+    const ans = answers[q.id]
+    if (typeof ans === 'number' && q.options?.[ans] != null && q.subLabel) {
+      map[q.subLabel] = q.options[ans]
+    }
+  }
+  return map
+})
+/** 点短文里的空位 → 跳到对应子题。 */
+function goToGap(n: number): void {
+  const setId = current.value?.setId
+  const idx = questions.value.findIndex((q) => q.setId === setId && Number(q.subLabel) === n)
+  if (idx >= 0) goTo(idx)
+}
+
 const gapNumbers = computed(() =>
   (current.value?.gaps ?? []).map((gap) => gap.n).sort((a, b) => a - b),
 )
@@ -249,7 +314,8 @@ const showExplain = computed(() => {
   if (q.type === 'cloze') {
     return gapNumbers.value.length > 0 && gapNumbers.value.every((n) => gapValue(n).trim().length > 0)
   }
-  return isAnswered(currentAnswer.value)
+  // 练习 mc3：答错后不自动揭晓，用户点「看解析」才展开（D-302）
+  return q.type === 'mc3' ? explainOpen.value : false
 })
 
 const explainTitle = computed(() => {
@@ -286,10 +352,16 @@ const atLastGap = computed(
   () => isCloze.value && gapNumbers.value.length > 0 && gapIndex.value >= gapNumbers.value.length - 1,
 )
 const atFirstGap = computed(() => isCloze.value && gapIndex.value <= 0)
+/** 当前题是否已作答（底栏主按钮在未答时显示「跳过」，与旧题头跳过合并，D-302） */
+const answeredCurrent = computed(() => {
+  const q = current.value
+  return q ? isAnswered(session.value?.answers[q.id]) : false
+})
 const primaryLabel = computed(() => {
   if (isCloze.value && !atLastGap.value) return '下一空'
-  if (!isLast.value) return '下一题'
-  return isMock.value ? '提交试卷' : '完成练习'
+  if (isLast.value) return isMock.value ? '提交试卷' : '完成练习'
+  if (!isCloze.value && !answeredCurrent.value) return '跳过'
+  return '下一题'
 })
 const prevLabel = computed(() => (isCloze.value && !atFirstGap.value ? '上一空' : '上一题'))
 
@@ -360,11 +432,21 @@ function imageUrl(q: QuizQuestion): string | undefined {
 }
 
 function optionClass(q: QuizQuestion, optionIndex: number): Record<string, boolean> {
-  const answer = currentAnswer.value
-  if (isMock.value) return { 'is-picked': answer === optionIndex }
-  if (!isAnswered(answer)) return {}
-  if (optionIndex === q.answer) return { 'is-correct': true }
-  return { 'is-wrong': answer === optionIndex }
+  if (isMock.value) return { 'is-picked': currentAnswer.value === optionIndex }
+  const saved = currentAnswer.value
+  // D-292：练习模式答对会落库，刷新后以 session.answers 兜底回显（此前只认内存里的 mcRight）
+  const right = mcRight.value[q.id] ?? (typeof saved === 'number' ? saved : undefined)
+  if (right !== undefined) return optionIndex === right ? { 'is-correct': true } : {}
+  const wrong = mcWrong.value[q.id] ?? []
+  return wrong.includes(optionIndex) ? { 'is-wrong': true } : {}
+}
+
+/** 练习模式 mc3：已答对 / 答错过的选项禁用，防止改答案。 */
+function isMcDisabled(q: QuizQuestion, optionIndex: number): boolean {
+  // 模拟考提交前允许改答案（官方数字考试说明：You can change your answers at any time during the test）
+  if (isMock.value) return false
+  if (typeof currentAnswer.value === 'number' || mcRight.value[q.id] !== undefined) return true
+  return (mcWrong.value[q.id] ?? []).includes(optionIndex)
 }
 
 function sheetClass(qid: string, position: number): Record<string, boolean> {
@@ -392,6 +474,11 @@ async function load(): Promise<void> {
   confirmOpen.value = false
   actionError.value = ''
   brokenImages.value = {}
+  mcRight.value = {}
+  mcWrong.value = {}
+  pickError.value = ''
+  pickOk.value = false
+  explainOpen.value = false
   clearAutoNext()
   try {
     await app.boot()
@@ -472,18 +559,48 @@ function pick(optionIndex: number): void {
   const q = current.value
   const s = session.value
   if (!q || q.type !== 'mc3' || !s || s.status !== 'draft') return
+  // 点击同步栈内解锁音频，保证答对「叮」一声能发声（与背单词一致）
+  primeFeedbackSound()
   clearAutoNext()
-  void enqueue(async (db) => {
-    const result = await saveQuizAnswer(db, {
-      sessionId: s.sessionId,
-      qid: q.id,
-      answer: optionIndex,
-      opId: newOpId(),
-      deviceId: app.deviceId.value,
+  // 模拟考：选一次即锁定（不揭晓对错，交卷统一复盘）
+  if (isMock.value) {
+    void enqueue(async (db) => {
+      const result = await saveQuizAnswer(db, {
+        sessionId: s.sessionId,
+        qid: q.id,
+        answer: optionIndex,
+        opId: newOpId(),
+        deviceId: app.deviceId.value,
+      })
+      apply(result.session)
     })
-    apply(result.session)
-    if (optionIndex === q.answer) scheduleAutoNext()
-  })
+    return
+  }
+  // 练习：答对落库、绿色提示并自动跳下一题；答错只标红、提示、可重选，点「看解析」才揭晓
+  if (optionIndex === q.answer) {
+    mcRight.value = { ...mcRight.value, [q.id]: optionIndex }
+    pickError.value = ''
+    pickOk.value = true
+    explainOpen.value = false
+    playCorrectSound()
+    void enqueue(async (db) => {
+      const result = await saveQuizAnswer(db, {
+        sessionId: s.sessionId,
+        qid: q.id,
+        answer: optionIndex,
+        opId: newOpId(),
+        deviceId: app.deviceId.value,
+      })
+      apply(result.session)
+    })
+    scheduleAutoNext()
+  } else {
+    const arr = mcWrong.value[q.id] ?? []
+    if (!arr.includes(optionIndex)) mcWrong.value = { ...mcWrong.value, [q.id]: [...arr, optionIndex] }
+    pickOk.value = false
+    explainOpen.value = false
+    pickError.value = '答错了，再选一次～'
+  }
 }
 
 function onGapInput(n: number, event: Event): void {
@@ -615,6 +732,10 @@ function primaryAction(): void {
     return
   }
   if (!isLast.value) {
+    if (!isCloze.value && !answeredCurrent.value) {
+      skip()
+      return
+    }
     goTo(index.value + 1)
     return
   }
@@ -639,6 +760,9 @@ watch(current, () => {
   syncGapDraft()
   stopQuestionAudio()
   audioHint.value = ''
+  pickError.value = ''
+  pickOk.value = false
+  explainOpen.value = false
   // D-274：进入题目自动读题（设置可关；D-275：audio 缺失时按题目 id 兜底推导）
   if (autoRead.value && currentAudioPath.value) void playQuestionAudio(true)
 })
@@ -717,7 +841,7 @@ onUnmounted(() => {
 
     <div class="learn-main">
       <div class="learn-wrap">
-        <div class="learn-col">
+        <div class="learn-col" :class="current ? `qcard--p${current.part}` : ''">
           <div v-if="loading" class="stack" role="status" aria-live="polite" aria-busy="true">
             <div v-for="i in 3" :key="i" class="skeleton" />
             <p class="meta">正在准备题目…</p>
@@ -739,56 +863,47 @@ onUnmounted(() => {
               <div class="qcard__lead">
                 <span class="chip">{{ current.kindZh || '真题' }}</span>
                 <span class="meta">{{ leadMeta }}</span>
-                <span class="grow" />
-                <button class="link" type="button" @click="skip">跳过这题</button>
               </div>
-
-              <p v-if="stemPrompt" class="qcard__text">{{ stemPrompt }}</p>
-
-              <!-- D-273/D-274/D-275：题目朗读音频（听题目 + 自动读题开关）；audio 缺失时按题目 id 兜底，旧题库同样可见 -->
-              <template v-if="currentAudioPath">
-                <div class="row">
-                  <button
-                    class="audio audio--label"
-                    type="button"
-                    :aria-label="audioPlaying ? '停止播放题目' : '听题目'"
-                    @click="toggleQuestionAudio"
-                  >
-                    <UIcon name="i-ph-speaker-high" />
-                    {{ audioPlaying ? '播放中…' : '听题目' }}
-                  </button>
-                  <button
-                    class="chip"
-                    :class="autoRead ? 'chip--mint' : 'chip--outline'"
-                    type="button"
-                    role="switch"
-                    :aria-checked="autoRead"
-                    aria-label="自动读题开关"
-                    @click="toggleAutoRead"
-                  >
-                    <UIcon :name="autoRead ? 'i-ph-speaker-high' : 'i-ph-speaker-slash'" />
-                    自动读题：{{ autoRead ? '开' : '关' }}
-                  </button>
-                </div>
-                <p v-if="audioHint" class="meta">{{ audioHint }}</p>
-              </template>
 
               <div v-if="stemBlocks.length" class="qcard__blocks">
                 <div v-for="(block, i) in stemBlocks" :key="i" class="qcard__block">
                   <b v-if="block.label || block.title">
                     <template v-if="block.label">Text {{ block.label }}</template>
-                    <template v-if="block.title"> · {{ block.title }}</template>
+                    <template v-if="block.title">{{ block.label ? ' · ' : '' }}{{ block.title }}</template>
                   </b>
-                  <p>{{ block.text }}</p>
+                  <p class="qcard__gapped">
+                    <template v-for="(seg, si) in stemBlockSegments[i]" :key="si">
+                      <span v-if="seg.type === 'text'">{{ seg.value }}</span>
+                      <button
+                        v-else
+                        type="button"
+                        class="qcard__slot"
+                        :class="{
+                          'is-current': String(seg.n) === current.subLabel,
+                          'is-filled': Boolean(gapAnsweredText[String(seg.n)]),
+                        }"
+                        :aria-label="`第 ${seg.n} 空`"
+                        @click="goToGap(seg.n)"
+                      >
+                        <span class="qcard__slot-no">{{ seg.n }}</span>
+                        <span v-if="gapAnsweredText[String(seg.n)]" class="qcard__slot-word">
+                          {{ gapAnsweredText[String(seg.n)] }}
+                        </span>
+                      </button>
+                    </template>
+                  </p>
                 </div>
               </div>
 
-              <p v-if="current.setId" class="qcard__text">
-                <b>{{ current.subLabel }}.</b> {{ current.prompt }}
-              </p>
-              <template v-else>
-                <p v-if="current.prompt" class="qcard__text"><b>{{ current.prompt }}</b></p>
-                <p v-if="current.type === 'cloze'" class="qcard__text">
+              <template v-if="!current.setId">
+                <p
+                  v-if="current.prompt"
+                  :class="current.type === 'cloze' ? 'qcard__instruction' : 'qcard__text qcard__question'"
+                >
+                  <UIcon v-if="current.type === 'cloze'" name="i-ph-info" />
+                  <span>{{ current.prompt }}</span>
+                </p>
+                <p v-if="current.type === 'cloze'" class="qcard__text qcard__paper">
                   <template v-for="(part, i) in clozeParts" :key="i">
                     <input
                       v-if="part.type === 'gap'"
@@ -812,7 +927,7 @@ onUnmounted(() => {
                     <template v-else>{{ part.value }}</template>
                   </template>
                 </p>
-                <p v-else-if="current.text" class="qcard__text">{{ current.text }}</p>
+                <p v-else-if="current.text" class="qcard__text qcard__paper">{{ current.text }}</p>
               </template>
 
               <template v-if="imageUrl(current) && !brokenImages[current.id]">
@@ -835,10 +950,64 @@ onUnmounted(() => {
               </div>
 
               <p v-if="current.type === 'cloze'" class="meta">
-                点空位直接输入；底部「上一空 / 下一空」切换当前空。
+                每个空填一个单词（大小写、前后空格不影响判分）；底部「上一空 / 下一空」切换当前空。
               </p>
             </section>
 
+            <!-- D-296：右栏容器（说明条 → 音频控件 → 题目 → 答错提示 → 选项 → 解析），横屏第 2 列纵向紧凑排列 -->
+            <div class="qcard__side">
+            <!-- D-296：说明条（For each question…）也移到右栏顶部，左栏只留短文/题干主体 -->
+            <p v-if="stemPrompt" class="qcard__instruction">
+              <UIcon name="i-ph-info" />
+              <span>{{ stemPrompt }}</span>
+            </p>
+
+            <!-- D-296：听题目 / 自动读题移到右栏（与选项同列），左栏专注题卡主体 -->
+            <div v-if="currentAudioPath" class="qcard__audio">
+              <div class="row">
+                <button
+                  class="audio audio--label"
+                  type="button"
+                  :aria-label="audioPlaying ? '停止播放题目' : '听题目'"
+                  @click="toggleQuestionAudio"
+                >
+                  <UIcon name="i-ph-speaker-high" />
+                  {{ audioPlaying ? '播放中…' : '听题目' }}
+                </button>
+                <button
+                  class="chip"
+                  :class="autoRead ? 'chip--mint' : 'chip--outline'"
+                  type="button"
+                  role="switch"
+                  :aria-checked="autoRead"
+                  aria-label="自动读题开关"
+                  @click="toggleAutoRead"
+                >
+                  <UIcon :name="autoRead ? 'i-ph-speaker-high' : 'i-ph-speaker-slash'" />
+                  自动读题：{{ autoRead ? '开' : '关' }}
+                </button>
+              </div>
+              <p v-if="audioHint" class="meta">{{ audioHint }}</p>
+            </div>
+
+            <!-- D-294：setId 子题（Part 2 匹配 / Part 3 长文 / Part 4 选词）的题目放在选项上方（横屏右栏首行） -->
+            <p v-if="current.setId" class="qcard__text qcard__question">
+              <span class="qcard__qno">{{ current.subLabel }}</span>
+              <span class="qcard__qtext">{{ current.prompt }}</span>
+            </p>
+
+            <div v-if="current.type === 'mc3' && (pickError || pickOk)" class="pick-row" role="status">
+              <p v-if="pickOk" class="pick-hint pick-hint--ok">答对了</p>
+              <p v-else class="pick-hint">{{ pickError }}</p>
+              <button
+                v-if="pickError"
+                class="btn btn--secondary btn--sm"
+                type="button"
+                @click="explainOpen = true"
+              >
+                看解析
+              </button>
+            </div>
             <div v-if="current.type === 'mc3'" class="opts opts--single">
               <button
                 v-for="(option, i) in current.options"
@@ -846,6 +1015,7 @@ onUnmounted(() => {
                 type="button"
                 class="opt"
                 :class="optionClass(current, i)"
+                :disabled="isMcDisabled(current, i)"
                 @click="pick(i)"
               >
                 <span class="opt__key">{{ 'ABC'[i] }}</span>
@@ -857,6 +1027,7 @@ onUnmounted(() => {
               <b>{{ explainTitle }}</b>
               <p v-if="current.explain">{{ current.explain }}</p>
               <p v-if="vocabLine">词汇：{{ vocabLine }}</p>
+            </div>
             </div>
           </template>
         </div>

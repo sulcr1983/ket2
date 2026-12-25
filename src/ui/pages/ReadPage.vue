@@ -19,6 +19,7 @@ import { useRoute, useRouter } from 'vue-router'
 import { eidsFromQuery, modulesFromSkip } from '@/ui/composables/useGateQuery'
 import { emptyActionRoute, emptySessionCopy } from '@/ui/composables/sessionEmpty'
 import LearnShell from '@/ui/components/LearnShell.vue'
+import MicGlyph from '@/ui/components/MicGlyph.vue'
 import { useApp } from '@/ui/composables/useApp'
 import { useLearningSession, setLastOutcome } from '@/ui/composables/useLearningSession'
 import { getEntry } from '@/services/content/read'
@@ -274,6 +275,9 @@ onBeforeUnmount(() => {
     stage="朗读"
     :can-skip="false"
     primary-label="继续"
+    right-icon="i-ph-speaker-high"
+    right-label="听示范"
+    @right="playSample"
     @exit="exit"
     @primary="goNext"
   >
@@ -306,12 +310,6 @@ onBeforeUnmount(() => {
         <p v-if="entry?.zh" class="stem__zh">{{ entry.zh }}</p>
       </div>
 
-      <div class="row">
-        <button class="audio" type="button" aria-label="听示范" @click="playSample">
-          <UIcon name="i-ph-speaker-high" />
-        </button>
-      </div>
-
       <div class="stack stack--sm center">
         <button
           class="mic"
@@ -321,7 +319,7 @@ onBeforeUnmount(() => {
           :aria-label="micLabel"
           @click="toggleRecord"
         >
-          <UIcon name="i-ph-microphone" />
+          <MicGlyph />
         </button>
         <p class="mic__state">{{ micLabel }}</p>
         <p v-if="statusText" class="mic__timer">{{ statusText }}</p>

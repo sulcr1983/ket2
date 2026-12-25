@@ -28,7 +28,7 @@ describe('word card / reading follow-up (T-187)', () => {
   it('uses compact mobile card density and expands on tablet (D-252)', () => {
     const comp = read('src/ui/components.css')
     expect(comp).toContain('width: 176px;\n  height: 176px;')
-    expect(comp).toContain('width: 148px;\n  height: 148px;')
+    expect(comp).toContain('width: 100%;\n  height: 100%;')
 
     const css = read('src/ui/patterns.css')
     expect(css).toContain('@container app (max-width: 639px)')
@@ -72,7 +72,7 @@ describe('word card / reading follow-up (T-187)', () => {
     expect(start).toBeGreaterThan(-1)
     const rule = css.slice(start, start + 320)
     expect(rule).toContain('display: grid;')
-    expect(rule).toContain('grid-template-columns: repeat(3, minmax(0, 1fr));')
+    expect(rule).toContain('grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);')
   })
 
   it('restarts a completed passage at sentence 1 and offers completion on the last sentence', () => {

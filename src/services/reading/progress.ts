@@ -2,12 +2,24 @@ import { hasReadingModule } from '@/core/pack'
 import { readingProgressKey, type ReadingPassage } from '@/core/reading'
 import { get, getAll, idbRequest, txDone } from '@/platform/idb'
 
-/** 跟读摘要（docs/spec/04 §10.3）：只留次数与最近分数，原始录音不落库。 */
+/** 跟读单次记录（D-302：长程记录，只留最近 N 次；原始录音不落库）。 */
+export interface ReadingReadAloudEntry {
+  sid: string
+  score?: number
+  scored: boolean
+  at: number
+}
+
+/** 跟读摘要（docs/spec/04 §10.3）：次数、最近分数与最近若干次历史。 */
 export interface ReadingReadAloudSummary {
   count: number
   lastScore?: number
   updatedAt: number
+  history?: ReadingReadAloudEntry[]
 }
+
+/** 跟读历史最多保留条数 */
+const READ_ALOUD_HISTORY_LIMIT = 20
 
 export interface ReadingProgress {
   key: string
@@ -364,12 +376,20 @@ export async function recordReadAloud(
     }
     const existing = (await idbRequest(progressStore.get(key))) as ReadingProgress | undefined
     const lastScore = input.scored ? (input.score as number) : existing?.readAloud?.lastScore
+    const entry: ReadingReadAloudEntry = {
+      sid: input.sid,
+      scored: input.scored,
+      at: now,
+      ...(input.scored ? { score: input.score as number } : {}),
+    }
+    const history = [...(existing?.readAloud?.history ?? []), entry].slice(-READ_ALOUD_HISTORY_LIMIT)
     const progress: ReadingProgress = {
       ...(existing ?? blankProgress(input.packId, input.passageId, now)),
       readAloud: {
         count: (existing?.readAloud?.count ?? 0) + 1,
         ...(lastScore === undefined ? {} : { lastScore }),
         updatedAt: now,
+        history,
       },
       updatedAt: now,
     }

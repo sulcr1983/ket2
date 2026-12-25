@@ -11,7 +11,7 @@ import {
   pauseClock,
   resumeClock,
   sampleMockQids,
-  shuffleQids,
+  shuffleQidsKeepingSets,
   startClock,
   touchClock,
   type QuizAnswer,
@@ -163,8 +163,8 @@ export async function startQuizSession(
               (!input.partId || partIdOf(record.question) === input.partId),
           )
           .map((record) => record.qid)
-    // D-274：练习开局打乱顺序（每次进入不一样，避免背题序）；显式 qids（drill / 错题）与模拟考抽题保持原顺序。
-    if (!input.qids) qids = shuffleQids(qids)
+    // D-274 + D-292：练习开局打乱顺序（每次进入不一样，避免背题序）；同一篇（setId）的多空子题成组、组内保序。
+    if (!input.qids) qids = shuffleQidsKeepingSets(qids, byQid)
     if (qids.length === 0) throw new Error('quiz session has no questions')
 
     const sessionId = `qs_${input.opId.slice(3)}`

@@ -24,6 +24,7 @@ import { useWordAudioPlayer } from '@/ui/composables/useWordAudioPlayer'
 import { prefetchWordAudio } from '@/services/audio/word-audio'
 import { getWordMedia, type WordMedia } from '@/services/content/media'
 import { getWordMnemonic, setWordMnemonic } from '@/services/learning/mnemonic'
+import { buildZhMoreLines } from '@/ui/composables/zhMore'
 import type { ResolvedGateConfig } from '@/core/gates'
 
 const route = useRoute()
@@ -175,18 +176,23 @@ const moreSenses = extraSenses
  * 不该占主屏空间。改成右上角图标按钮 + SheetShell，主屏省 44px。
  */
 /** D-242：词卡中文多义项（zhMore 去重主释义，比 senses 更实用） */
-const zhKey = (s: unknown): string =>
-  String(s ?? '')
-    .toLowerCase()
-    .replace(/^\s*[a-z]{1,4}\.\s*/, '')
-    .replace(/[\s，,、;；.。:：'"（）()]/g, '')
-const zhMoreList = computed(() => {
-  const primary = zhKey(entry.value?.zh)
-  return (detail.value.zhMore || []).filter((z) => {
-    const k = zhKey(z)
-    return k && k !== primary && !primary.includes(k)
-  }).slice(0, 6)
-})
+const zhMoreList = computed(() => buildZhMoreLines(entry.value?.zh, detail.value.zhMore, { maxLines: 6 }))
+const zhMoreRows = computed(() =>
+  zhMoreList.value.map((line) => {
+    const m = line.match(/^([a-z]{1,6}\.)\s+(.*)$/i)
+    return m ? { pos: m[1], text: m[2] } : { pos: '', text: line }
+  }),
+)
+
+/** 词形字段（复数 ... · 过去式 ...）按 · 拆成小块，避免长串文字堆在一起 */
+const formParts = computed(() =>
+  detail.value.forms
+    ? detail.value.forms
+        .split('·')
+        .map((s) => s.trim())
+        .filter(Boolean)
+    : [],
+)
 
 const sensesOpen = ref(false)
 
@@ -275,7 +281,6 @@ async function playExample(): Promise<void> {
       audioHint.value = '例句音频放不出来'
     }
     await exampleAudio.play()
-    audioHint.value = '正在播放例句…'
   } catch {
     examplePlaying.value = false
     audioHint.value = '例句音频暂时放不出来'
@@ -388,40 +393,25 @@ onMounted(load)
       @exit="exit"
       @primary="next"
     >
+      <template #foot>
+        <button
+          v-if="entry?.eid"
+          class="btn btn--secondary btn--sm"
+          type="button"
+          aria-label="查看详情"
+          @click="openFullDetail"
+        >
+          <UIcon name="i-ph-info" />
+          详情
+        </button>
+        <button class="audio" type="button" aria-label="听单词发音" @click="playAudio">
+          <UIcon name="i-ph-speaker-high" />
+        </button>
+      </template>
       <section class="card card--stem card--stem-photo stack card--word">
         <!-- 手机单列纵向（词/音标/图 → 释义与信息块）；平板左右分栏，卡片吃满学习区高度 -->
         <div class="wordcard__body">
           <div class="wordcard__main">
-            <div class="row row--between wordcard__head">
-              <span class="chip">第 {{ session.index.value + 1 }} 个单词</span>
-              <div class="row">
-                <!-- D-242：词卡是精简视图，直达词汇表看完整详情；继续按钮在底栏右侧 -->
-                <button
-                  v-if="entry?.eid"
-                  class="btn btn--secondary btn--sm"
-                  type="button"
-                  aria-label="查看详情"
-                  @click="openFullDetail"
-                >
-                  <UIcon name="i-ph-info" />
-                  详情
-                </button>
-                <!-- 更多义项弹窗入口 -->
-                <button
-                  v-if="extraSenses.length"
-                  class="iconbtn"
-                  type="button"
-                  aria-label="更多义项"
-                  @click="sensesOpen = true"
-                >
-                  <UIcon name="i-ph-list-dashes" />
-                </button>
-                <button class="audio" type="button" aria-label="听单词发音" @click="playAudio">
-                  <UIcon name="i-ph-speaker-high" />
-                </button>
-              </div>
-            </div>
-
             <div class="stem">
               <p class="stem__word">{{ entry?.w }}</p>
               <p v-if="entry?.ph" class="stem__ph">{{ entry.ph }}</p>
@@ -461,12 +451,13 @@ onMounted(load)
                 </button>
               </div>
               <p
-                v-for="(z, index) in zhMoreList"
+                v-for="(row, index) in zhMoreRows"
                 :key="index"
                 class="wordcard__sense"
                 :class="{ 'wordcard__sense--extra': index >= 2 }"
               >
-                <span>{{ z }}</span>
+                <span v-if="row.pos" class="wordcard__pos">{{ row.pos }}</span>
+                <span>{{ row.text }}</span>
               </p>
             </section>
 
@@ -497,8 +488,10 @@ onMounted(load)
               <p>
                 <span class="wordcard__icon wordcard__icon--violet"><UIcon name="i-ph-subscript" /></span>
                 <span class="wordcard__label">词形</span>
-                <span>{{ detail.forms }}</span>
               </p>
+              <div class="wordcard__forms">
+                <span v-for="(part, i) in formParts" :key="i" class="wordcard__form">{{ part }}</span>
+              </div>
             </div>
 
             <section v-if="example.en" class="card card--tint wordcard__block wordcard__example">
@@ -582,7 +575,6 @@ onMounted(load)
                 </div>
               </template>
               <p v-else-if="mnemonic" class="wordcard__sense">{{ mnemonic }}</p>
-              <p v-else class="meta">写一句自己的记忆法，拼写关也会显示。</p>
               <p v-if="mnemonicHint" class="meta">{{ mnemonicHint }}</p>
             </section>
 

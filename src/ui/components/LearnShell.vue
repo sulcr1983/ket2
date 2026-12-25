@@ -157,6 +157,7 @@ const compactStatus = computed(() =>
         跳过会把这个词放进错题本，先不算答错；不影响本次进度。
       </span>
       <span class="learn-foot__spacer" aria-hidden="true"></span>
+      <slot name="foot" />
       <button
         v-if="primaryLabel"
         class="btn btn--primary"

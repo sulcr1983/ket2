@@ -335,7 +335,7 @@ watch(sessionId, () => void load(), { immediate: true })
         <section class="card card--tint">
           <p class="section-title">这份成绩怎么算</p>
           <p class="meta">每题 1 分（完形每空 1 分）；未答按错处理；标记不影响得分。</p>
-          <p class="meta">真题不写 FSRS；错题自动进错题本，可加入背词。</p>
+          <p class="meta">错题自动进错题本，可加入背词。</p>
         </section>
 
         <section class="card">

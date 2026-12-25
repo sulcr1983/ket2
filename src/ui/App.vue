@@ -112,11 +112,7 @@ const pendingRail = ref('')
 
 function railGo(name: string): void {
   if (name === railActive.value) return
-  if (isLearningRoute.value) {
-    pendingRail.value = name
-    railConfirmOpen.value = true
-    return
-  }
+  // 学习会话中切换导航：答案/续练点已即时落库，直接离开即可，不再弹确认框（用户反馈）
   router.push({ name })
 }
 

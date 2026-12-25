@@ -592,6 +592,32 @@
   background: rgba(255, 255, 255, 0.12);
 }
 
+/* 播放中：按钮外扩淡出环，替代「正在播放单词…」文字提示（不新增文案） */
+.word-detail__play {
+  position: relative;
+}
+
+.word-detail__play.is-playing::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: var(--radius-pill);
+  border: calc(var(--border-w) * 2) solid var(--color-on-primary);
+  animation: word-detail-play-ring var(--dur-enter) var(--ease-out) infinite;
+  pointer-events: none;
+}
+
+@keyframes word-detail-play-ring {
+  0% {
+    opacity: 0.55;
+    transform: scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.22);
+  }
+}
+
 /* D-242 详情页词头 hero 同款：单词图作整图 cover 铺底 + 同款 scrim 渐变遮罩（见 .word-detail__head），
    文字浮上层；无图时 background-image 回退墨玉渐变。此处仅提升文字层级。 */
 .word-detail__head > .row,
@@ -636,35 +662,153 @@
   place-items: center;
   width: 176px;
   height: 176px;
-  border-radius: var(--radius-row);
-  background:
-    var(--glass-gloss),
-    radial-gradient(120% 100% at 30% 12%, var(--color-accent-mint-container) 0%, rgba(255, 255, 255, 0) 64%),
-    var(--glass-fill);
+  padding: var(--space-1);
+  box-sizing: border-box;
+  border-radius: var(--radius-card);
+  background: var(--glass-gloss), var(--glass-fill);
   border: 1px solid var(--glass-border);
-  border-top-color: var(--glass-border-strong);
   box-shadow:
     inset 0 1px 0 var(--glass-highlight),
     inset 0 -1px 0 var(--glass-shade),
-    var(--shadow-card);
-}
-.wordcard__figure::after {
-  content: "";
-  position: absolute;
-  inset: auto 12px 8px 12px;
-  height: 10px;
-  border-radius: 50%;
-  background: radial-gradient(closest-side, var(--color-accent-mint-border), rgba(255, 255, 255, 0));
-  opacity: 0.5;
-  z-index: var(--z-deco);
+    0 10px 24px -12px rgba(0, 0, 0, 0.22);
 }
 .wordcard__figure .scene {
   position: relative;
   z-index: var(--z-content);
-  width: 148px;
-  height: 148px;
+  width: 100%;
+  height: 100%;
   margin: 0;
   object-fit: contain;
+  border-radius: calc(var(--radius-card) - var(--space-1));
+}
+
+/* D-290：详情 hero 居中版式（右侧不再空荡）；多义项/考纲平板横屏一行两列 */
+.word-detail__head--center {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+.word-detail__head-actions {
+  width: 100%;
+  justify-content: flex-end;
+}
+.word-detail__hero-main {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-2);
+  width: 100%;
+}
+
+/* 平板起 hero 两列：左词图、右文字，避免整宽居中后两侧大片空白。
+   无词图时保持单列居中（:has 仅在图存在时切换网格）。 */
+@container app (min-width: 768px) {
+  .word-detail__head--center .word-detail__hero-main:has(.wordcard__figure) {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    grid-template-areas:
+      'figure word'
+      'figure ph'
+      'figure zh'
+      'figure kid';
+    align-items: center;
+    justify-items: start;
+    column-gap: var(--space-6);
+    row-gap: var(--space-1);
+    text-align: left;
+  }
+
+  .word-detail__head--center .word-detail__hero-main > .wordcard__figure {
+    grid-area: figure;
+  }
+
+  .word-detail__head--center .word-detail__hero-main > .stem__word {
+    grid-area: word;
+  }
+
+  .word-detail__head--center .word-detail__hero-main > .stem__ph {
+    grid-area: ph;
+  }
+
+  .word-detail__head--center .word-detail__hero-main > .stem__zh {
+    grid-area: zh;
+  }
+
+  .word-detail__head--center .word-detail__hero-main > .muted {
+    grid-area: kid;
+  }
+}
+.wd-pair {
+  display: grid;
+  gap: var(--space-3);
+}
+/* D-292：真题练习——答错提示 + 选项更大更舒展 */
+.pick-hint {
+  margin: 0 0 var(--space-3);
+  padding: var(--space-2) var(--space-4);
+  border-radius: var(--radius-pill);
+  background: var(--color-state-danger-container);
+  color: var(--color-on-danger);
+  font-size: var(--fs-body);
+  font-weight: var(--fw-semibold);
+}
+.pick-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin-bottom: var(--space-3);
+}
+.pick-row .pick-hint {
+  margin: 0;
+}
+.pick-hint--ok {
+  background: var(--color-accent-mint-container);
+  color: var(--color-primary-deep);
+}
+.opts--single .opt {
+  padding: var(--space-4);
+  border-radius: var(--radius-card);
+  font-size: var(--fs-body);
+  font-weight: var(--fw-semibold);
+  transition:
+    transform var(--dur-fast) var(--ease-out),
+    box-shadow var(--dur-fast) var(--ease-out),
+    border-color var(--dur-fast) var(--ease-out);
+}
+.opts--single .opt:not(:disabled):hover {
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-card);
+  border-color: color-mix(in srgb, var(--color-primary) 30%, var(--color-control-border));
+}
+.opts--single .opt__key {
+  width: var(--opt-key-lg);
+  height: var(--opt-key-lg);
+  border-radius: var(--radius-ctl);
+}
+/* D-296：选项字母徽标三色区分（A 薄荷 / B 浅蓝 / C 浅琥珀） */
+.opts--single .opt:nth-child(1) .opt__key {
+  background: var(--color-accent-mint-container);
+  color: var(--color-primary-deep);
+}
+.opts--single .opt:nth-child(2) .opt__key {
+  background: var(--color-accent-sky-container);
+  color: var(--color-accent-sky);
+}
+.opts--single .opt:nth-child(3) .opt__key {
+  background: var(--color-accent-amber-container);
+  color: var(--color-accent-amber);
+}
+.opts--single .opt:nth-child(4) .opt__key {
+  background: var(--color-accent-violet-container);
+  color: var(--color-accent-violet);
+}
+@container app (min-width: 1024px) and (orientation: landscape) {
+  .wd-pair {
+    grid-template-columns: 1fr 1fr;
+    align-items: stretch;
+  }
 }
 
 /* 信息块语义色图标锚点（tileicon 缩小版，小面积上色，spec14 §2.11） */
@@ -803,8 +947,36 @@
   flex-direction: column;
   gap: 2px;
 }
+
+/* 例与例之间加分隔与留白，避免多条例句与译文糊成一段（whitespace-balance） */
+.word-detail__quote .wd-ex + .wd-ex {
+  margin-top: var(--space-2);
+  padding-top: var(--space-3);
+  border-top: var(--border-w) solid var(--color-line);
+}
+
 .wd-ex .ex__en {
   font-size: var(--fs-body);
+  max-inline-size: 42ch;
+}
+
+/* 搭配用小标签呈现，与例句区分（chip-collection-reflow） */
+.wd-collocs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1);
+  margin-top: var(--space-2);
+}
+
+.wd-colloc {
+  display: inline-flex;
+  align-items: center;
+  padding: 0 var(--space-2);
+  border-radius: var(--radius-pill);
+  background: var(--color-surface-muted);
+  color: var(--color-text);
+  font-size: var(--fs-meta);
+  line-height: var(--lh-body);
 }
 .wd-tag-row .wordcard__label {
   color: var(--color-text-muted);
@@ -1375,7 +1547,7 @@ button.chip:disabled {
 }
 
 /* D-281：真题答题（.qcard 场景）选项按参考图单列舒展（竖屏/横屏一致）；识别关（.card--stem）仍 2×2。 */
-.learn-col:has(> .qcard) > .opts {
+.learn-col:has(> .qcard) .opts {
   grid-template-columns: 1fr;
 }
 
@@ -1400,9 +1572,9 @@ button.chip:disabled {
 }
 
 .opt__key {
-  width: 26px;
-  height: 26px;
-  border-radius: 8px;
+  width: var(--opt-key);
+  height: var(--opt-key);
+  border-radius: var(--radius-key);
   display: grid;
   place-items: center;
   background: var(--color-surface-muted);
@@ -2289,6 +2461,66 @@ button.chip:disabled {
 }
 
 /* D-285/D-287：识别关「例句选词」的例句放大到最大字级（约 3 倍），提示做成胶囊 */
+.cloze-stem {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: var(--space-3);
+  width: 100%;
+}
+.cloze-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding: var(--space-4) var(--space-5);
+  border-radius: var(--radius-card);
+  background: var(--glass-gloss), var(--glass-fill);
+  border: var(--border-w) solid var(--glass-border);
+  border-top-color: var(--glass-border-strong);
+  box-shadow:
+    inset 0 1px 0 var(--glass-highlight),
+    inset 0 -1px 0 var(--glass-shade),
+    var(--shadow-card);
+  text-align: center;
+}
+.cloze-card--sentence {
+  border-color: var(--color-accent-mint-border);
+  border-top-color: var(--color-accent-mint-border);
+  box-shadow:
+    inset 0 1px 0 var(--glass-highlight),
+    inset 0 -1px 0 var(--glass-shade),
+    var(--shadow-tint-mint);
+}
+.cloze-card--zh {
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius-row);
+  background: var(--glass-gloss), var(--glass-fill-mint);
+  border-color: var(--color-accent-mint-border);
+  border-top-color: var(--color-accent-mint-border);
+  box-shadow: var(--shadow-tint-mint);
+}
+.stem-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-2);
+  width: 100%;
+  padding: var(--space-4) var(--space-5);
+  border-radius: var(--radius-card);
+  background: var(--glass-gloss), var(--glass-fill);
+  border: var(--border-w) solid var(--color-accent-mint-border);
+  box-shadow:
+    inset 0 1px 0 var(--glass-highlight),
+    inset 0 -1px 0 var(--glass-shade),
+    var(--shadow-tint-mint);
+  text-align: center;
+}
+.stem-card > .stem__ph {
+  margin-top: 0;
+}
+.stem-card > .opt__img {
+  max-width: var(--ill-question);
+}
 .cloze-stem .ex__en {
   font-size: var(--fs-word);
   line-height: var(--lh-tight);
@@ -2296,8 +2528,8 @@ button.chip:disabled {
 }
 
 .cloze-stem .muted {
-  font-size: var(--fs-h1);
-  line-height: var(--lh-tight);
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
 }
 
 .cloze-stem .stem__ph {
@@ -2394,14 +2626,35 @@ button.chip:disabled {
   align-items: center;
   justify-content: center;
   margin: 0 auto;
-  background: var(--color-primary);
-  color: var(--color-on-primary);
-  box-shadow: var(--shadow-float);
+  background: var(--glass-gloss), var(--glass-fill-mint);
+  color: var(--color-primary-deep);
+  border: var(--border-w) solid var(--color-accent-mint-border);
+  box-shadow:
+    inset 0 1px 0 var(--glass-highlight),
+    inset 0 -1px 0 var(--glass-shade),
+    var(--shadow-tint-mint);
+}
+
+.mic svg {
+  width: calc(var(--icon-lg) * 1.5);
+  height: calc(var(--icon-lg) * 1.5);
+  display: block;
+}
+
+.mic-glyph {
+  width: calc(var(--icon-lg) * 1.5);
+  height: calc(var(--icon-lg) * 1.5);
+  display: block;
 }
 
 .mic.is-recording {
-  background: var(--color-accent-amber);
-  color: var(--color-on-primary);
+  background: var(--glass-gloss), var(--glass-fill-amber);
+  color: var(--color-accent-amber);
+  border-color: var(--color-accent-amber-border);
+  box-shadow:
+    inset 0 1px 0 var(--glass-highlight),
+    inset 0 -1px 0 var(--glass-shade),
+    var(--shadow-tint-amber);
 }
 
 .mic__state {
@@ -3467,8 +3720,9 @@ button.slot {
 }
 
 .mic.is-submitting {
-  background: var(--color-accent-mint);
-  color: var(--color-on-primary);
+  background: var(--glass-gloss), var(--glass-fill-mint);
+  color: var(--color-primary-deep);
+  border-color: var(--color-accent-mint-border);
 }
 
 .mic.is-failed {
@@ -5859,10 +6113,75 @@ button.slot {
    ============================================================ */
 
 /* ---------- 真题：题目卡 ----------
-   .qcard 只负责题目排版；卡片外观（底/描边/圆角/阴影/内高光）全部来自 .card。 */
+   .qcard 只负责题目排版；卡片外观（底/描边/圆角/阴影/内高光）全部来自 .card。
+   D-303：移除 Part 主题色与彩色顶边（用户反馈颜色陌生、AI 感），统一标准玻璃卡。 */
 .qcard {
   text-align: left;
   gap: var(--space-3);
+}
+.learn-col {
+  --qc-soft-bg: var(--glass-fill-mint);
+  --qc-soft-line: var(--color-accent-mint-border);
+  --qc-soft-ink: var(--color-primary-deep);
+  --qc-accent: var(--color-primary);
+  --qc-shadow: var(--shadow-tint-mint);
+}
+/* D-303：Part 主题色只用于小面积语义元素（题型 chip / 题号 / 说明条 / 题目块），
+   不再给题卡整卡上色或加彩色顶边。全部引用 tokens.css 的规范令牌。 */
+.qcard--p1 {
+  --qc-soft-bg: var(--glass-fill-amber);
+  --qc-soft-line: var(--color-accent-amber-border);
+  --qc-soft-ink: var(--color-accent-amber);
+  --qc-accent: var(--color-accent-amber);
+  --qc-shadow: var(--shadow-tint-amber);
+}
+.qcard--p2 {
+  --qc-soft-bg: var(--glass-fill-violet);
+  --qc-soft-line: var(--color-accent-violet-border);
+  --qc-soft-ink: var(--color-accent-violet);
+  --qc-accent: var(--color-accent-violet);
+  --qc-shadow: var(--shadow-tint-violet);
+}
+.qcard--p3 {
+  --qc-soft-bg: var(--glass-fill-sky);
+  --qc-soft-line: var(--color-accent-sky-border);
+  --qc-soft-ink: var(--color-accent-sky);
+  --qc-accent: var(--color-accent-sky);
+  --qc-shadow: var(--shadow-tint-sky);
+}
+.qcard--p4 {
+  --qc-soft-bg: var(--glass-fill-mint);
+  --qc-soft-line: var(--color-accent-mint-border);
+  --qc-soft-ink: var(--color-primary-deep);
+  --qc-accent: var(--color-primary);
+  --qc-shadow: var(--shadow-tint-mint);
+}
+.qcard--p5 {
+  --qc-soft-bg: var(--glass-fill-amber);
+  --qc-soft-line: var(--color-accent-amber-border);
+  --qc-soft-ink: var(--color-accent-amber);
+  --qc-accent: var(--color-accent-amber);
+  --qc-shadow: var(--shadow-tint-amber);
+}
+
+/* D-296：听题目 / 自动读题（题卡外、横屏右栏） */
+.qcard__side {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  min-width: 0;
+}
+.qcard__side > .pick-hint {
+  margin: 0;
+}
+.qcard__audio {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-1);
+}
+.qcard__audio > .row {
+  flex-wrap: wrap;
 }
 
 .qcard__lead {
@@ -5872,10 +6191,80 @@ button.slot {
   gap: var(--space-2);
 }
 
+/* 题型 chip 用 Part 主题色（小面积），避免整页只有薄荷绿 */
+.qcard__lead .chip {
+  background: var(--qc-soft-bg);
+  border: var(--border-w) solid var(--qc-soft-line);
+  color: var(--qc-soft-ink);
+}
+
 .qcard__text {
   margin: 0;
   font-size: var(--fs-h2);
   line-height: var(--lh-reading);
+}
+
+/* D-295：真题题卡视觉分层——说明条 / 白纸卡 / 题目强调块 / 题号徽标 */
+.qcard__instruction {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-2);
+  margin: 0;
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-row);
+  background: var(--glass-gloss), var(--qc-soft-bg);
+  border: var(--border-w) solid var(--qc-soft-line);
+  color: var(--qc-soft-ink);
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+  font-weight: var(--fw-semibold);
+}
+.qcard__instruction > svg {
+  flex: 0 0 auto;
+  margin-top: var(--space-1);
+}
+.qcard__paper {
+  white-space: pre-line;
+  padding: var(--space-4);
+  border-radius: var(--radius-row);
+  background: var(--color-surface);
+  border: var(--border-w) solid var(--color-line);
+  box-shadow: var(--shadow-card), inset 0 1px 0 var(--glass-highlight);
+  color: var(--color-text);
+  font-size: var(--fs-body);
+  line-height: var(--lh-reading);
+}
+.qcard__question {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-3);
+  margin: 0;
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius-row);
+  background: var(--glass-gloss), var(--qc-soft-bg);
+  border: var(--border-w) solid var(--qc-soft-line);
+  box-shadow: var(--qc-shadow);
+  color: var(--qc-soft-ink);
+  font-size: var(--fs-h2);
+  line-height: var(--lh-tight);
+  font-weight: var(--fw-bold);
+}
+.qcard__qno {
+  flex: 0 0 auto;
+  display: grid;
+  place-items: center;
+  min-width: var(--qno-badge);
+  height: var(--qno-badge);
+  padding: 0 var(--space-1);
+  border-radius: var(--radius-pill);
+  background: var(--qc-accent);
+  color: var(--color-on-primary);
+  font-size: var(--fs-body);
+  font-weight: var(--fw-bold);
+  line-height: var(--lh-flat);
+}
+.qcard__qtext {
+  min-width: 0;
 }
 
 /* 题目配图：告示类题目图是 500×500 正方形，用独立档 --ill-question（D-178），不裁切 */
@@ -5900,24 +6289,41 @@ button.slot {
 .qcard__block {
   display: flex;
   flex-direction: column;
-  gap: var(--space-1);
-  padding: var(--space-3);
+  gap: var(--space-2);
+  padding: var(--space-3) var(--space-4);
   border-radius: var(--radius-row);
-  background: var(--color-surface-sunken);
-  border: var(--border-w) solid var(--color-line);
+  background: var(--glass-gloss), var(--qc-soft-bg);
+  border: var(--border-w) solid var(--qc-soft-line);
+  box-shadow: inset 0 1px 0 var(--glass-highlight);
 }
 
 .qcard__block > b {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
   font-size: var(--fs-meta);
   font-weight: var(--fw-bold);
-  color: var(--color-primary);
+  color: var(--qc-soft-ink);
+}
+.qcard__block > b::before {
+  content: "";
+  flex: 0 0 auto;
+  width: var(--space-2);
+  height: var(--space-2);
+  border-radius: var(--radius-pill);
+  background: var(--qc-accent);
 }
 
 .qcard__block > p {
   margin: 0;
-  font-size: var(--fs-meta);
+  font-size: var(--fs-body);
   line-height: var(--lh-reading);
-  color: var(--color-text-muted);
+  color: var(--color-text);
+}
+
+/* 长文多段：段间留白，避免整篇文字糊成一块（whitespace-balance） */
+.qcard__block > p + p {
+  margin-top: var(--space-2);
 }
 
 /* 完形填空空位：行内输入（D-180：直接在空位里打字，不另设输入框） */
@@ -5935,6 +6341,46 @@ button.slot {
   font-weight: var(--fw-bold);
   text-align: center;
   vertical-align: -2px;
+}
+
+/* D-292（Part 4 选择题完形）：短文内联编号空，当前空高亮、已填空显示所选词，点空跳子题 */
+.qcard__gapped {
+  white-space: pre-line;
+}
+.qcard__slot {
+  display: inline-flex;
+  align-items: baseline;
+  gap: var(--space-1);
+  min-width: 2.2ch;
+  margin: 0 var(--space-1);
+  padding: 0 var(--space-2);
+  border: 0;
+  border-bottom: calc(var(--border-w) * 2) solid var(--color-control-border);
+  border-radius: var(--radius-ctl) var(--radius-ctl) 0 0;
+  background: var(--color-surface);
+  color: var(--color-text);
+  font: inherit;
+  font-weight: var(--fw-bold);
+  cursor: pointer;
+  vertical-align: -2px;
+}
+.qcard__slot-no {
+  color: var(--color-text-muted);
+  font-size: var(--fs-meta);
+  font-weight: var(--fw-semibold);
+}
+.qcard__slot-word {
+  color: var(--color-primary-deep);
+}
+.qcard__slot.is-filled {
+  border-bottom-color: var(--color-primary);
+}
+.qcard__slot.is-current {
+  border-bottom-color: var(--color-accent-amber);
+  background: var(--color-accent-amber-container);
+}
+.qcard__slot.is-current .qcard__slot-no {
+  color: var(--color-accent-amber);
 }
 
 .qcard__gap.is-filled {
@@ -6092,9 +6538,9 @@ button.slot {
 
 .explain > p {
   margin: 0;
-  font-size: var(--fs-meta);
+  font-size: var(--fs-body);
   line-height: var(--lh-reading);
-  color: var(--color-text-muted);
+  color: var(--color-text);
 }
 
 /* ---------- 真题：题型得分行（名称 / 进度 / 数值） ---------- */
@@ -6147,8 +6593,20 @@ button.slot {
   gap: var(--space-3);
 }
 
+/* 辅助栏标题统一为小号标签，不与内容抢主次（visual-hierarchy） */
+.reader-aside .section-title {
+  margin: 0;
+}
+
+/* D-305：重点词/难句/生词用胶囊，避免右侧窄栏变成长列表 */
+.reader-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1);
+}
+
 .reader-aside__summary {
-  display: none;
+  display: flex;
   align-items: baseline;
   gap: var(--space-2);
   cursor: pointer;
@@ -6182,13 +6640,21 @@ button.slot {
 
 /* 句子高亮：当前句琥珀底 + 描边，不改变行高 */
 .sent {
-  border-radius: var(--radius-ctl);
+  display: block;
+  border-radius: var(--radius-row);
   transition: background var(--dur-fast) var(--ease-out);
 }
 
+.sent + .sent {
+  margin-top: var(--space-1);
+}
+
+/* 当前句：整块浅底 + 品牌左侧竖条，不用琥珀碎块/彩色圆角圈（D-305） */
 .sent.is-current {
-  background: var(--color-accent-amber-container);
-  box-shadow: 0 0 0 calc(var(--border-w) * 2) var(--color-accent-amber-border);
+  background: var(--color-surface-sunken);
+  box-shadow: none;
+  border-left: calc(var(--border-w) * 3) solid var(--color-accent-mint-border);
+  padding: var(--space-2) var(--space-3);
 }
 
 .sent.is-read {
@@ -6226,7 +6692,7 @@ button.slot {
 }
 
 .passage--zh .sent.is-current {
-  background: var(--color-accent-amber-container);
+  background: var(--color-surface-sunken);
   box-shadow: none;
 }
 
@@ -6238,12 +6704,10 @@ button.slot {
   color: var(--color-text-muted);
 }
 
-/* 重点词：虚线底 + 主色字，不靠背景色单独表达。
-   必须声明在 `.sent__w` 之后：两者同特异性，后声明的 border-bottom 才不会被 `border: 0` 覆盖。 */
+/* 重点词：主色 + 加粗，不再加虚线底（虚线像拼写检查，D-305） */
 .kw {
   font-weight: var(--fw-semibold);
   color: var(--color-primary);
-  border-bottom: var(--border-w) dashed var(--color-primary-container);
 }
 
 /* 阅读生词状态（D-248 / LUTE 范式）：学习中=主色实线底；忽略=弱化划线；已知与未标注不强调。 */
@@ -6263,16 +6727,70 @@ button.slot {
   flex: 0 0 auto;
   display: flex;
   align-items: center;
+  flex-wrap: wrap;
   gap: var(--space-2);
   padding: var(--space-3) var(--page-pad);
   background: var(--color-surface);
   border-top: var(--border-w) solid var(--color-line);
 }
 
+/* D-305：逐句聚焦正文与整篇同级（20px / 44px，保留逐词 44px 命中），避免 26/57 的松散堆砌 */
+.reader-focus .passage__para {
+  font-size: var(--fs-h2);
+  line-height: var(--lh-prose);
+}
+
+.reader-focus__controls {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.reader-focus__controls .reader-bar__status {
+  margin-left: auto;
+}
+
+/* D-302：跟读长程记录（最近 5 次，来自 readingProgress.readAloud.history） */
+.read-history {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding-top: var(--space-2);
+  border-top: var(--border-w) solid var(--color-line);
+}
+
+.read-history__list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1);
+}
+
+.read-history__item {
+  display: inline-flex;
+  align-items: center;
+  padding: 0 var(--space-2);
+  border-radius: var(--radius-pill);
+  background: var(--color-surface-muted);
+  color: var(--color-text-muted);
+  font-size: var(--fs-meta);
+  line-height: var(--lh-body);
+  white-space: nowrap;
+}
+
+/* 底栏控件不参与压缩：375 下按钮被压到 40px 会把中文挤成竖排（D-301 修正） */
+.reader-bar > .btn,
+.reader-bar > .chip,
+.reader-bar > .iconbtn {
+  flex: 0 0 auto;
+  white-space: nowrap;
+}
+
 .reader-bar__status {
-  flex: 1;
+  flex: 1 0 auto;
   min-width: 0;
   text-align: right;
+  white-space: nowrap;
   font-size: var(--fs-meta);
   color: var(--color-text-muted);
   font-variant-numeric: tabular-nums;

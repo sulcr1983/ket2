@@ -15,6 +15,7 @@ import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import SheetShell from '@/ui/components/SheetShell.vue'
 import SpeakingRefCard from '@/ui/components/SpeakingRefCard.vue'
+import MicGlyph from '@/ui/components/MicGlyph.vue'
 import { useApp } from '@/ui/composables/useApp'
 import { useBackNav } from '@/ui/composables/useBackNav'
 import { createOpId } from '@/kernel/opid'
@@ -603,7 +604,7 @@ onBeforeUnmount(() => {
 
             <section v-else-if="phase === 'recording'" class="card respond">
               <button class="mic is-recording" type="button" aria-label="停止录音" @click="stopAndSubmit">
-                <UIcon name="i-ph-microphone" />
+                <MicGlyph />
               </button>
               <div class="wave" aria-hidden="true">
                 <i v-for="(h, i) in WAVE_HEIGHTS" :key="i" :style="{ '--h': h }" />
@@ -614,7 +615,7 @@ onBeforeUnmount(() => {
 
             <section v-else-if="phase === 'submitting'" class="card respond">
               <button class="mic" type="button" disabled aria-label="评分中">
-                <UIcon name="i-ph-microphone" />
+                <MicGlyph />
               </button>
               <p class="mic__state">评分中…</p>
             </section>
@@ -651,7 +652,7 @@ onBeforeUnmount(() => {
                 <span>离线中：系统语音可能不可用，先看文本。</span>
               </div>
               <button class="mic" type="button" aria-label="开始录音" @click="startRecording">
-                <UIcon name="i-ph-microphone" />
+                <MicGlyph />
               </button>
               <p class="mic__state">点一下开始说</p>
               <button class="link" type="button" @click="useText">用文字回答</button>

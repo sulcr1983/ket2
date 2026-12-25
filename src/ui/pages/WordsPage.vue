@@ -359,7 +359,7 @@ onMounted(load)
       </div>
       <!-- D-148：hero 只留 2 层。额度（还剩 N 个）与 Part 进度都只在主卡出现一次，
            不再在 hero 重复一遍——这是「无关内容的字太多」的直接来源。 -->
-      <p v-if="current" class="hero__meta">{{ current.meta.name }} · {{ metaLine }}</p>
+      <p v-if="current" class="hero__meta">{{ current.meta.name }} · 今日学习</p>
     </div>
 
     <div v-if="loading" class="content content--home">
@@ -387,7 +387,7 @@ onMounted(load)
       </div>
     </div>
 
-    <div v-else class="content content--float content--split content--home content--col-b-plain content--col-b content--detail">
+    <div v-else class="content content--float content--split content--home content--col-b-plain content--col-b content--words">
       <div class="col-a">
         <div v-if="autoUpdateNote" class="banner" role="status">
           <UIcon
@@ -396,23 +396,12 @@ onMounted(load)
           />
           <span>{{ autoUpdateNote }}</span>
         </div>
-        <section class="card card--float">
-          <div class="card-banner">
-            <span class="card-banner__label">今日新词</span>
-            <img class="card-banner__art" src="/assets/generated/flashcards@2x.webp" alt="" width="68" height="68" loading="lazy" decoding="async" />
-          </div>
-          <div class="row row--between">
-            <span class="card__title">
-              {{ remaining !== null && remaining <= 0 ? '今天已完成' : '继续学习' }}
+        <section class="card card--float words-main">
+          <div class="row row--between words-main__head">
+            <span class="words-main__title">
+              {{ remaining !== null && remaining <= 0 ? '今天已完成' : '今天继续学习' }}
             </span>
-            <span
-              v-if="packMeta && packMeta.partCount > 0"
-              class="chip chip--mint"
-              aria-label="多 Part：这个词库分成几段，可以分段学习"
-            >多 Part</span>
-          </div>
-          <div class="progress">
-            <div class="progress__fill" :style="{ '--p': currentPartPct + '%' }" />
+            <span v-if="packMeta && packMeta.partCount > 0" class="chip chip--mint">多 Part</span>
           </div>
           <p class="meta">
             {{ quotaText }}
@@ -421,10 +410,29 @@ onMounted(load)
                 currentPartPct
               }}%）
             </template>
-            <span class="sr-only">额度是每天最多学几个新词，可以在背词设置里改。</span>
           </p>
-          <button class="btn btn--primary btn--block" type="button" @click="startPrimary">
-            {{ primaryLabel }}
+
+          <div class="words-progress">
+            <div class="row row--between">
+              <span class="words-progress__label">
+                <span class="wordcard__icon wordcard__icon--mint"><UIcon name="i-ph-chart-line-up" /></span>
+                今日学习进度
+              </span>
+              <span class="words-progress__fraction">
+                <b>{{ packDetail?.overall.seen ?? 0 }}</b>
+                <span>/ {{ packDetail?.overall.total ?? packMeta?.wordCount ?? 0 }}</span>
+              </span>
+            </div>
+            <div class="progress">
+              <div class="progress__fill" :style="{ '--p': currentPartPct + '%' }" />
+            </div>
+          </div>
+
+          <button class="btn btn--primary btn--block words-cta" type="button" @click="startPrimary">
+            <span class="words-cta__main">
+              <UIcon name="i-ph-play" />
+              {{ primaryLabel }}
+            </span>
           </button>
           <button
             v-if="currentPartGap?.reason === 'quota' && addQuotaCount > 0"
@@ -445,51 +453,69 @@ onMounted(load)
             选择 Part（{{ packMeta.partCount }}）
             <UIcon name="i-ph-caret-right" />
           </button>
+
           <button
             v-if="resume?.status === 'ok'"
-            class="btn btn--secondary btn--block"
+            class="card card--row words-row"
             type="button"
             @click="continueLast"
           >
-            继续上次学到一半的进度
+            <span class="wordcard__icon wordcard__icon--sky"><UIcon name="i-ph-arrow-counter-clockwise" /></span>
+            <span class="grow">
+              <span class="entry__name">继续上次学习</span>
+            </span>
+            <span class="link">继续 →</span>
           </button>
-          <!-- D-148：复习并入主卡底部。它和学习新词是同一件事的两个分支，不该分居两栏。
-               这里复用已登记的 .row/.meta/.btn 组合，不新增组件类（D-142 只减不增）。 -->
-          <div class="row row--between">
-            <span class="meta grow">复习 · {{ reviewText }}</span>
-            <button class="btn btn--secondary btn--sm" type="button" @click="startReview">
-              去复习
-            </button>
-          </div>
+          <button class="card card--row words-row" type="button" @click="startReview">
+            <span class="wordcard__icon wordcard__icon--amber"><UIcon name="i-ph-arrows-clockwise" /></span>
+            <span class="grow">
+              <span class="entry__name">到期复习</span>
+              <span class="entry__sub">{{ reviewText }}</span>
+            </span>
+            <span class="link">去复习 →</span>
+          </button>
         </section>
       </div>
 
-      <div class="col-b">
-        <button class="card card--row card--current" type="button" @click="openLibPicker">
-          <img class="pack__cover" src="/assets/generated/pack-64@2x.webp" alt="" width="64" height="64" loading="lazy" decoding="async" />
-          <span class="grow">
-            <span class="pack__name">{{ current?.meta.name }}</span>
-            <span class="pack__desc">{{ metaLine }} · 正在使用</span>
-          </span>
-          <span class="chip chip--mint">切换</span>
-        </button>
-
-        <div class="stats">
-          <button class="card card--tile card--sky" type="button" @click="router.push({ name: 'vocab' })">
-            <img class="ill" src="/assets/generated/vocab@2x.webp" alt="" loading="lazy" decoding="async" />
-            <span class="entry__name">词汇表</span>
-            <span class="entry__sub">{{ packMeta?.wordCount ?? 0 }} 词</span>
-          </button>
-          <button class="card card--tile card--violet" type="button" @click="router.push({ name: 'wrongbook' })">
-            <img class="ill" src="/assets/generated/wrongbook@2x.webp" alt="" loading="lazy" decoding="async" />
-            <span class="entry__name">错题本</span>
-            <span class="entry__sub">把错的捡回来</span>
-          </button>
-        </div>
-
-        <section class="card card--tint stack stack--sm">
+      <div class="col-b words-side">
+        <section class="card card--tint">
           <div class="row row--between">
-            <span class="card__title">本次关卡</span>
+            <span class="wordcard__block-title">
+              <span class="wordcard__icon wordcard__icon--sky"><UIcon name="i-ph-book-open-text" /></span>
+              <span class="wordcard__label">当前词库</span>
+            </span>
+            <span class="chip chip--mint">正在使用</span>
+          </div>
+          <p class="card__title">{{ current?.meta.name || '尚未选择词库' }}</p>
+          <p class="meta">{{ metaLine || '选一个词库后开始学习' }}</p>
+          <button class="link" type="button" @click="openLibPicker">切换词库 →</button>
+        </section>
+
+        <section class="card">
+          <div class="wordcard__block-title">
+            <span class="wordcard__icon wordcard__icon--mint"><UIcon name="i-ph-toolbox" /></span>
+            <span class="wordcard__label">学习工具</span>
+          </div>
+          <div class="stats">
+            <button class="card card--tile card--sky" type="button" @click="router.push({ name: 'vocab' })">
+              <img class="ill" src="/assets/generated/vocab@2x.webp" alt="" loading="lazy" decoding="async" />
+              <span class="entry__name">词汇表</span>
+              <span class="entry__sub">{{ packMeta?.wordCount ?? 0 }} 词</span>
+            </button>
+            <button class="card card--tile card--violet" type="button" @click="router.push({ name: 'wrongbook' })">
+              <img class="ill" src="/assets/generated/wrongbook@2x.webp" alt="" loading="lazy" decoding="async" />
+              <span class="entry__name">错题本</span>
+              <span class="entry__sub">把错的捡回来</span>
+            </button>
+          </div>
+        </section>
+
+        <section class="card card--violet">
+          <div class="row row--between">
+            <span class="wordcard__block-title">
+              <span class="wordcard__icon wordcard__icon--violet"><UIcon name="i-ph-sliders-horizontal" /></span>
+              <span class="wordcard__label">本次学习内容</span>
+            </span>
             <button
               class="link"
               type="button"
@@ -499,7 +525,6 @@ onMounted(load)
               {{ gatesOpen ? '收起' : '调整' }}
             </button>
           </div>
-          <!-- D-148：默认折叠成一行摘要。关卡开关是会话级低频设置。 -->
           <p v-if="!gatesOpen" class="meta">{{ gatesSummary }}</p>
           <template v-else>
             <div class="row row--wrap">
@@ -523,25 +548,6 @@ onMounted(load)
           <p v-if="gateNote" class="banner banner--error" role="alert">{{ gateNote }}</p>
         </section>
       </div>
-
-      <!-- 横屏专用右侧工具区：竖屏隐藏，不占用移动端注意力 -->
-      <aside class="col-b--detail" aria-label="横屏词库工具">
-        <section class="card card--tint">
-          <p class="section-title">当前词库</p>
-          <p class="card__title">{{ current?.meta.name || '尚未选择词库' }}</p>
-          <p class="meta">{{ metaLine || '选一个词库后开始学习' }}</p>
-        </section>
-
-        <!-- D-168：原「本关设置」块已并入 col-b（三端都可见，见上方 Part 进度后的
-             入口卡）。此处保留会与新卡跨列重复「本关设置 / 背词设置」，违反 D-148；
-             且其文案「今日额度：82 词库内可选」取的是 packMeta.wordCount（词库总词数），
-             并非每日额度，属语义错误，一并移除。 -->
-        <section class="card">
-          <p class="section-title">快捷入口</p>
-          <button class="btn btn--secondary btn--block" type="button" @click="openLibPicker">切换词库</button>
-          <button class="btn btn--secondary btn--block" type="button" @click="router.push({ name: 'packs' })">词库商店</button>
-        </section>
-      </aside>
     </div>
 
     <!-- V2 showLibPanel 迁移：背单词页直接切换已装词库 -->

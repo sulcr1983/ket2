@@ -130,6 +130,8 @@ onMounted(async () => {
     /* localStorage 不可用时按未关闭处理即可 */
   }
   await app.boot()
+  // 首页可能在学完词后再次进入：boot 有缓存，必须重读当前词库进度（否则「已学」停留在 0）
+  await app.reloadCurrent()
   const db = app.db.value
   if (!db || !current.value) return
 
@@ -189,7 +191,7 @@ function goLearning() {
       </div>
     </div>
 
-    <div class="content content--home content--bento">
+    <div class="content content--home content--home-app">
       <div class="col-a" data-reveal style="--i: 0">
         <!-- D-204：首启自动准备（基础词池 + 入门词包），只给真实进度，不让用户点按钮 -->
         <div v-if="preparing" class="card card--primary mod-main" role="status" aria-live="polite">
@@ -263,14 +265,9 @@ function goLearning() {
                 今日新词 {{ Math.max(0, wordPerDay - remaining) }}/{{ wordPerDay }}
               </span>
               <span v-if="reviewDue !== null" class="mod-main__meta">
-                {{ reviewDue > 0 ? `复习 ${reviewDue} 个到期` : '复习已清空' }}
+                {{ reviewDue > 0 ? `复习 ${reviewDue} 个到期` : '暂无到期复习' }}
               </span>
             </div>
-
-            <p v-if="isStarter" class="mod-main__hint">
-              <UIcon name="i-ph-gift" />
-              入门词库 · 可在「词库商店」换成你自己的
-            </p>
 
             <div class="progress progress--on-dark">
               <div class="progress__fill" :style="{ '--p': overallPct + '%' }" />
@@ -288,19 +285,16 @@ function goLearning() {
             <button class="mod-card" type="button" @click="router.push({ name: 'exam' })">
               <img src="/assets/generated/exam@2x.webp" alt="" loading="lazy" decoding="async" />
               <span class="mod-card__name">真题</span>
-              <span class="mod-card__meta">去练习</span>
             </button>
             <!-- 读课文已上线（T-156）：可点，进模块首页 -->
             <button class="mod-card" type="button" @click="router.push({ name: 'reading' })">
               <img src="/assets/generated/reading@2x.webp" alt="" loading="lazy" decoding="async" />
               <span class="mod-card__name">读课文</span>
-              <span class="mod-card__meta">去阅读</span>
             </button>
             <!-- 口语已上线（T-160）：可点，进模块首页 -->
             <button class="mod-card" type="button" @click="router.push({ name: 'speaking' })">
               <img src="/assets/generated/speaking@2x.webp" alt="" loading="lazy" decoding="async" />
               <span class="mod-card__name">口语</span>
-              <span class="mod-card__meta">去练习</span>
             </button>
           </div>
         </template>
@@ -321,7 +315,6 @@ function goLearning() {
               <span class="tileicon tileicon--sky"><UIcon name="i-ph-package-fill" /></span>
               <span class="tool__text">
                 <span class="tool__name">词库商店</span>
-                <span class="tool__meta">换词书</span>
               </span>
               <UIcon v-if="!hasPack" name="i-ph-caret-right" />
             </button>
@@ -352,6 +345,19 @@ function goLearning() {
           </div>
           <p v-if="!hasPack" class="meta">选好词库后，这里会出现词汇表和错题本。</p>
         </section>
+
+        <button
+          class="lookup-dock card card--float card--sky"
+          type="button"
+          @click="router.push({ name: 'lookup' })"
+        >
+          <span class="tileicon tileicon--sky"><UIcon name="i-ph-magnifying-glass" /></span>
+          <span class="grow">
+            <span class="entry__name">查单词</span>
+            <span class="entry__sub">全词池 {{ pool?.count?.toLocaleString() ?? '24,079' }} 词</span>
+          </span>
+          <UIcon name="i-ph-caret-right" />
+        </button>
 
         <section v-if="pet?.enabled" class="card card--row pet-card" aria-label="宠物">
           <div
@@ -392,42 +398,7 @@ function goLearning() {
           </span>
         </section>
 
-        <button
-          class="lookup-dock card card--float card--sky"
-          type="button"
-          @click="router.push({ name: 'lookup' })"
-        >
-          <span class="tileicon tileicon--sky"><UIcon name="i-ph-magnifying-glass" /></span>
-          <span class="grow">
-            <span class="entry__name">查单词 · 全词池</span>
-            <span class="entry__sub">{{ pool?.count?.toLocaleString() ?? '24,079' }} 词 · 查词不写学习记录</span>
-          </span>
-          <UIcon name="i-ph-caret-right" />
-        </button>
-
       </div>
-
-      <aside class="col-b--detail" aria-label="横屏学习概览">
-        <section class="card card--tint">
-          <p class="section-title">本轮概览</p>
-          <p class="card__title">{{ current?.meta.name || '尚未选择词库' }}</p>
-          <p class="meta">{{ metaLine || '选一个词库后开始学习' }}</p>
-          <div class="progress">
-            <div class="progress__fill" :style="{ '--p': overallPct + '%' }" />
-          </div>
-          <p class="meta">整体进度 {{ overallPct }}%</p>
-        </section>
-
-        <section class="card">
-          <p class="section-title">今日安排</p>
-          <p class="meta">
-            新词剩余 {{ typeof remaining === 'number' ? Math.max(0, remaining) : '—' }}
-          </p>
-          <p class="meta">
-            复习到期 {{ reviewDue === null ? '—' : reviewDue }}
-          </p>
-        </section>
-      </aside>
     </div>
 
     <SheetShell v-model:open="petHouseOpen" title="宠物小屋">

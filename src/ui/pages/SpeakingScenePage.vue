@@ -212,7 +212,7 @@ watch([packId, sceneId], () => {
         <aside class="col-b--detail" aria-label="评分口径">
           <section class="card card--tint">
             <p class="section-title">评分口径</p>
-            <p class="meta">完成预设轮次即完成；评分只作反馈，不改 FSRS。</p>
+            <p class="meta">完成预设轮次即完成；评分只作反馈。</p>
             <p class="meta">服务不可用时显示“未评分”，不认定未掌握。</p>
           </section>
         </aside>

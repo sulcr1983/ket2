@@ -403,6 +403,55 @@ async function uninstall(): Promise<void> {
           </button>
         </section>
 
+        <section v-if="partRows.length" class="card">
+          <p class="section-title">今日练习</p>
+          <button
+            v-for="row in partRows"
+            :key="row.partId"
+            class="task-row"
+            type="button"
+            :disabled="!!starting"
+            @click="startPractice(row.partId)"
+          >
+            <span class="grow">
+              <span class="entry__name">{{ row.name }}</span>
+              <span class="entry__sub">{{ row.sub }}</span>
+            </span>
+            <span class="chip" :class="row.state === '进行中' ? 'chip--mint' : ''">{{ row.state }}</span>
+            <UIcon name="i-ph-caret-right" />
+          </button>
+        </section>
+
+        <!-- 横屏右侧辅助栏的内容：竖屏 / 手机辅助栏隐藏时在主列内联显示（D-186），保证各端都能看到 -->
+        <div class="detail-inline">
+          <section class="card card--sky">
+            <p class="section-title">最近成绩</p>
+            <template v-if="latestResult">
+              <p class="card__title">{{ latestResult.score }} / {{ latestResult.total }}</p>
+              <p class="meta">
+                正确率 {{ latestResult.pct }}% · 用时 {{ formatDuration(latestResult.durationMs) }} ·
+                {{ formatDayLabel(latestResult.submittedAt) }}
+              </p>
+              <div class="progress">
+                <div class="progress__fill" :style="{ '--p': latestResult.pct + '%' }" />
+              </div>
+              <button
+                class="btn btn--secondary btn--block"
+                type="button"
+                @click="router.push({ name: 'examReport', params: { sessionId: latestResult.sessionId } })"
+              >
+                看成绩报告
+              </button>
+            </template>
+            <template v-else>
+              <p class="card__title">还没有成绩</p>
+              <p class="meta">提交一次练习或模拟考后，这里会显示最近一次得分。</p>
+            </template>
+          </section>
+        </div>
+      </div>
+
+      <div class="col-b" data-reveal style="--i: 1">
         <p class="section-title">题库</p>
         <div class="packs">
           <article v-for="pack in packs" :key="pack.packId" class="card pack-card">
@@ -440,55 +489,6 @@ async function uninstall(): Promise<void> {
             </span>
           </article>
         </div>
-
-        <!-- 横屏右侧辅助栏的内容：竖屏 / 手机辅助栏隐藏时在主列内联显示（D-186），保证各端都能看到 -->
-        <div class="detail-inline">
-          <section class="card card--sky">
-            <p class="section-title">最近成绩</p>
-            <template v-if="latestResult">
-              <p class="card__title">{{ latestResult.score }} / {{ latestResult.total }}</p>
-              <p class="meta">
-                正确率 {{ latestResult.pct }}% · 用时 {{ formatDuration(latestResult.durationMs) }} ·
-                {{ formatDayLabel(latestResult.submittedAt) }}
-              </p>
-              <div class="progress">
-                <div class="progress__fill" :style="{ '--p': latestResult.pct + '%' }" />
-              </div>
-              <button
-                class="btn btn--secondary btn--block"
-                type="button"
-                @click="router.push({ name: 'examReport', params: { sessionId: latestResult.sessionId } })"
-              >
-                看成绩报告
-              </button>
-            </template>
-            <template v-else>
-              <p class="card__title">还没有成绩</p>
-              <p class="meta">提交一次练习或模拟考后，这里会显示最近一次得分。</p>
-            </template>
-          </section>
-        </div>
-      </div>
-
-      <div class="col-b" data-reveal style="--i: 1">
-        <section v-if="partRows.length" class="card">
-          <p class="section-title">今日练习</p>
-          <button
-            v-for="row in partRows"
-            :key="row.partId"
-            class="task-row"
-            type="button"
-            :disabled="!!starting"
-            @click="startPractice(row.partId)"
-          >
-            <span class="grow">
-              <span class="entry__name">{{ row.name }}</span>
-              <span class="entry__sub">{{ row.sub }}</span>
-            </span>
-            <span class="chip" :class="row.state === '进行中' ? 'chip--mint' : ''">{{ row.state }}</span>
-            <UIcon name="i-ph-caret-right" />
-          </button>
-        </section>
 
         <section class="card card--row card--amber">
           <span class="tileicon tileicon--amber"><UIcon name="i-ph-timer" /></span>

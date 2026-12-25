@@ -320,7 +320,7 @@ watch(packId, () => void load(), { immediate: true })
           <section class="card card--tint">
             <p class="section-title">成绩口径</p>
             <p class="meta">每题 1 分（完形每空 1 分）；未答按错处理；标记不影响得分。</p>
-            <p class="meta">真题不写 FSRS；错题自动进错题本，可加入背词。</p>
+            <p class="meta">错题自动进错题本，可加入背词。</p>
           </section>
         </div>
       </div>
@@ -352,7 +352,7 @@ watch(packId, () => void load(), { immediate: true })
         <section class="card card--tint">
           <p class="section-title">练习规则</p>
           <p class="meta">一题一页；可改答案、跳过、标记不确定；每题作答后看解析。</p>
-          <p class="meta">练习不评 FSRS；答错进错题本，可加入背词。</p>
+          <p class="meta">答错会进错题本，可加入背词。</p>
         </section>
 
         <section class="card">
@@ -368,7 +368,7 @@ watch(packId, () => void load(), { immediate: true })
         <section class="card card--tint">
           <p class="section-title">成绩口径</p>
           <p class="meta">每题 1 分（完形每空 1 分）；未答按错处理；标记不影响得分。</p>
-          <p class="meta">真题不写 FSRS；错题自动进错题本，可加入背词。</p>
+          <p class="meta">错题自动进错题本，可加入背词。</p>
         </section>
       </aside>
     </div>

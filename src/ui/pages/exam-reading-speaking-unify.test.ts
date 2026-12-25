@@ -32,7 +32,9 @@ describe('exam / reading / speaking task pages unify (D-256)', () => {
     expect(exam).toContain('const AUTO_NEXT_MS = 800')
     expect(exam).toContain('function scheduleAutoNext()')
     expect(exam).toContain('if (isMock.value || isLast.value) return')
-    expect(exam).toMatch(/if \(optionIndex === q\.answer\) scheduleAutoNext\(\)/)
+    // D-292：练习答对才落库并跳下一题；答错只标红提示、可重选（不再答完即跳/揭晓答案）
+    expect(exam).toMatch(/if \(optionIndex === q\.answer\) \{[\s\S]{0,700}scheduleAutoNext\(\)/)
+    expect(exam).toContain("pickError.value = '答错了，再选一次～'")
     expect(exam).toContain('clearAutoNext()')
   })
 

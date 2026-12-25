@@ -322,34 +322,6 @@ async function uninstall(): Promise<void> {
 
     <div class="content content--float content--split content--col-b-plain content--module-home">
       <div class="col-a" data-reveal style="--i: 0">
-        <div
-          v-if="installedPacks.length >= 1"
-          class="section-switch"
-          role="tablist"
-          aria-label="选择口语包"
-        >
-          <button
-            v-for="pack in installedPacks"
-            :key="pack.packId"
-            class="section-switch__item"
-            :class="{ 'is-on': pack.packId === currentPackId }"
-            type="button"
-            role="tab"
-            :aria-selected="pack.packId === currentPackId"
-            @click="switchPack(pack.packId)"
-          >
-            {{ pack.name }}
-          </button>
-          <button
-            class="section-switch__item"
-            type="button"
-            aria-label="更多内容包"
-            @click="router.push({ name: 'packs', query: { section: 'speaking' } })"
-          >
-            ＋ 更多内容包
-          </button>
-        </div>
-
         <section v-if="continueScene && continueSession" class="card card--float">
           <div class="card-banner">
             <span class="card-banner__label">继续上次</span>
@@ -428,6 +400,37 @@ async function uninstall(): Promise<void> {
       </div>
 
       <div class="col-b" data-reveal style="--i: 1">
+        <section class="card card--tint">
+          <div class="row row--between">
+            <span class="wordcard__block-title">
+              <span class="wordcard__icon wordcard__icon--sky"><UIcon name="i-ph-microphone" /></span>
+              <span class="wordcard__label">当前口语包</span>
+            </span>
+            <span class="chip chip--mint">正在使用</span>
+          </div>
+          <p class="card__title">{{ installed?.name || '尚未选择口语包' }}</p>
+          <p class="meta">{{ packMeta?.sceneCount ?? scenes.length }} 个场景 · {{ packMeta?.turnCount ?? 0 }} 轮</p>
+          <div v-if="installedPacks.length > 1" class="row row--wrap">
+            <button
+              v-for="pack in installedPacks"
+              :key="pack.packId"
+              class="chip"
+              :class="{ 'chip--mint': pack.packId === currentPackId }"
+              type="button"
+              @click="switchPack(pack.packId)"
+            >
+              {{ pack.name }}
+            </button>
+          </div>
+          <button
+            class="link"
+            type="button"
+            @click="router.push({ name: 'packs', query: { section: 'speaking' } })"
+          >
+            更多内容包 →
+          </button>
+        </section>
+
         <section class="card">
           <p class="section-title">最近反馈</p>
           <template v-if="results.length">
@@ -520,7 +523,7 @@ async function uninstall(): Promise<void> {
         <section class="card card--tint stack stack--sm">
           <p class="section-title">怎么算完成</p>
           <p class="meta">把预设轮次说完就算完成，不要求发音满分。</p>
-          <p class="meta">评分不改 FSRS；语音评分不是唯一依据。</p>
+          <p class="meta">评分只作参考，不是唯一依据。</p>
         </section>
         <section class="card stack stack--sm">
           <p class="section-title">隐私</p>
