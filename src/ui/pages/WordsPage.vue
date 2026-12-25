@@ -21,7 +21,7 @@ import { evaluateResume, type ResumeEvaluation } from '@/services/learning/resum
 import { getGateConfig, getLearningSettings, updateLearningSettings, updatePackGateModules } from '@/services/settings'
 import { listAvailablePacks, type AvailablePack } from '@/services/content/catalog-source'
 import { setCurrentPack } from '@/services/content/catalog'
-import { downloadPack } from '@/services/content/download'
+import { autoUpdateInstalledPacks as autoUpdateInstalledPacksService } from '@/services/content/auto-update'
 import { prefetchPackMedia } from '@/services/content/media-warm'
 import { wordsPrimaryAction, wordsPrimaryLabel } from '@/ui/composables/wordsCta'
 import { partGapReason } from '@/core/part'
@@ -58,29 +58,17 @@ const autoUpdateNote = ref('')
 async function autoUpdateInstalledPacks(): Promise<void> {
   const db = app.db.value
   if (!db || autoUpdating.value) return
+  autoUpdating.value = true
   try {
-    const list = await listAvailablePacks(db)
-    const targets = list.filter((p) => p.state === 'needsUpdate')
-    if (!targets.length) return
-
-    autoUpdating.value = true
     const currentPackId = current.value?.packId
-    let currentUpdated = false
-    for (const target of targets) {
-      autoUpdateNote.value = `正在更新词库：${target.name}…`
-      try {
-        const result = await downloadPack(db, {
-          packId: target.packId,
-          version: target.version,
-          baseUrl: target.baseUrl,
-          allowCellular: true,
-        })
-        if (result.installed && target.packId === currentPackId) currentUpdated = true
-      } catch {
-        // 单个包失败不影响其它包；下次打开会重试
-      }
-    }
-    if (currentUpdated) {
+    // D-276：统一走 auto-update 服务（App 启动也会跑一轮，in-flight 锁保证不重复下载）
+    const result = await autoUpdateInstalledPacksService(db, {
+      scopes: ['word'],
+      onProgress: (pack) => {
+        autoUpdateNote.value = `正在更新词库：${pack.name}…`
+      },
+    })
+    if (result.updated.some((pack) => pack.packId === currentPackId)) {
       await app.reloadCurrent()
       await load()
     }

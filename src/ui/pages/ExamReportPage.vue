@@ -17,7 +17,7 @@ import { createOpId } from '@/kernel/opid'
 import type { QuizResult, QuizWrongItem } from '@/core/quiz'
 import { getQuizPackMeta, type QuizPackMeta } from '@/services/content/quiz'
 import { addWordsToPack } from '@/services/learning/add-words'
-import { getQuizReport, startQuizSession } from '@/services/quiz/session'
+import { getQuizReport, listQuizResults, startQuizSession } from '@/services/quiz/session'
 import { settleSession, type SettleResult } from '@/services/pet/settle'
 import { userText } from '@/ui/composables/errorText'
 
@@ -37,6 +37,8 @@ const actionError = ref('')
 const starting = ref(false)
 /** D-209：本次结算（幂等读取；宠物关闭时不写 pet 但仍展示）。 */
 const reward = ref<SettleResult>()
+/** 同一题库上一次成绩（用于「较上次」趋势对比，D-270）。 */
+const previous = ref<QuizResult>()
 
 const packName = computed(() => meta.value?.name ?? result.value?.packId ?? '')
 const modeLabel = computed(() => (result.value?.mode === 'mock' ? '模拟考' : '练习'))
@@ -55,6 +57,15 @@ const weakPart = computed(() => {
   return [...parts].sort((a, b) => a.pct - b.pct || b.total - a.total)[0]
 })
 const hasWordPack = computed(() => Boolean(app.currentPackId.value))
+/** 「较上次」按 Part 趋势：同题库、比本次更早的最近一次成绩对比（同 Part 的 pct 差）。 */
+function partTrend(partId: string, pct: number): string {
+  const prev = previous.value?.byPart.find((part) => part.partId === partId)
+  if (!prev) return ''
+  const delta = pct - prev.pct
+  if (delta > 0) return `↑${delta}`
+  if (delta < 0) return `↓${Math.abs(delta)}`
+  return '持平'
+}
 
 function wrongLabel(item: QuizWrongItem): string {
   if (item.skipped) return '跳过'
@@ -82,6 +93,11 @@ async function load(): Promise<void> {
     }
     result.value = report.result
     meta.value = await getQuizPackMeta(db, report.result.packId)
+    const all = await listQuizResults(db, { packId: report.result.packId }).catch(() => [] as QuizResult[])
+    previous.value = all.find(
+      (item) =>
+        item.sessionId !== report.result.sessionId && item.submittedAt < report.result.submittedAt,
+    )
     const graded = report.result
     reward.value = await settleSession(db, {
       kind: 'quiz',
@@ -146,6 +162,29 @@ async function practiceWrongs(): Promise<void> {
     await router.push({ name: 'examPractice', params: { sessionId: session.sessionId } })
   } catch (e) {
     actionError.value = `没能开始错题练习：${userText(e)}`
+  } finally {
+    starting.value = false
+  }
+}
+
+async function practiceFlagged(): Promise<void> {
+  const db = app.db.value
+  const r = result.value
+  const qids = r?.flagged ?? []
+  if (!db || !r || starting.value || qids.length === 0) return
+  starting.value = true
+  actionError.value = ''
+  try {
+    const { session } = await startQuizSession(db, {
+      packId: r.packId,
+      mode: 'practice',
+      qids,
+      opId: createOpId(app.deviceId.value),
+      deviceId: app.deviceId.value,
+    })
+    await router.push({ name: 'examPractice', params: { sessionId: session.sessionId } })
+  } catch (e) {
+    actionError.value = `没能开始标记题练习：${userText(e)}`
   } finally {
     starting.value = false
   }
@@ -244,6 +283,9 @@ watch(sessionId, () => void load(), { immediate: true })
               <span class="progress__fill" :style="{ '--p': part.pct + '%' }" />
             </span>
             <b>{{ part.score }} / {{ part.total }}</b>
+            <span v-if="partTrend(part.partId, part.pct)" class="chip chip--outline">
+              较上次 {{ partTrend(part.partId, part.pct) }}
+            </span>
           </div>
           <p v-if="weakPart" class="meta">
             薄弱题型：{{ weakPart.name }}（{{ weakPart.pct }}%，{{ weakPart.score }} / {{ weakPart.total }}）
@@ -305,6 +347,14 @@ watch(sessionId, () => void load(), { immediate: true })
             @click="practiceWrongs"
           >
             {{ starting ? '正在准备…' : '只练错题' }}
+          </button>
+          <button
+            class="btn btn--secondary btn--block"
+            type="button"
+            :disabled="!(result.flagged && result.flagged.length) || starting"
+            @click="practiceFlagged"
+          >
+            只练收藏题<template v-if="result.flagged && result.flagged.length">（{{ result.flagged.length }}）</template>
           </button>
           <button
             class="btn btn--secondary btn--block"

@@ -1,6 +1,6 @@
 import type { SessionKind } from './session'
 
-export const RECOGNITION_VARIANTS = ['en2zh', 'zh2en', 'listening'] as const
+export const RECOGNITION_VARIANTS = ['en2zh', 'zh2en', 'listening', 'cloze'] as const
 export type RecognitionVariant = (typeof RECOGNITION_VARIANTS)[number]
 
 export interface VariantInput {
@@ -14,6 +14,11 @@ export interface VariantInput {
    * 不同词约各半，避免「新词全是英→中」。缺省时回退 en2zh（保持旧行为）。
    */
   seedKey?: string
+  /**
+   * D-275：该词是否有「含目标词的可用例句」。语境选词（cloze）只在可用时参与分配，
+   * 避免先选中再静默回退导致实际出现率被例句覆盖率（约 41%）打没。
+   */
+  clozeAvailable?: boolean
 }
 
 /** FNV-1a 32 位字符串哈希（末尾加雪崩混合，避免结构化键在低位偏向）。 */
@@ -47,12 +52,19 @@ export function systemRecognitionVariant(input: VariantInput): RecognitionVarian
   if (input.kind === 'new') {
     // 中英随机（用户反馈）：按稳定键确定性二选一，约各半；无稳定键时保持 en2zh。
     if (!input.seedKey) return 'en2zh'
-    // 以「英文→中文」为主（约 3/4，进入即自动发音），偶尔「中文→英文」（约 1/4）做双向练习
-    return hashString(`${input.seedKey}#${index}`) % 4 === 0 ? 'zh2en' : 'en2zh'
+    // 以「英文→中文」为主（进入即自动发音），「中文→英文」做双向练习。
+    const h = hashString(`${input.seedKey}#${index}`)
+    // D-275：语境选词（cloze）改为「有可用例句才参与分配」，占约 1/3。
+    // 此前是先按 1/8 选中、再因该词没有含目标词的例句静默回退，
+    // 乘上例句覆盖率（约 41%）后实际出现率只剩 ~5%，用户几乎碰不到（用户反馈）。
+    if (input.clozeAvailable && h % 3 === 0) return 'cloze'
+    return h % 4 === 0 ? 'zh2en' : 'en2zh'
   }
   if (input.kind === 'review') {
     if ((index + 1) % 2 === 0) return 'listening'
     const reps = Number.isFinite(input.reps) ? Math.max(0, Math.floor(Number(input.reps))) : 0
+    // D-275：复习的非听力位也给语境选词（例句可用时约 1/3），听力训练仍占一半。
+    if (input.clozeAvailable && (index + reps) % 3 === 0) return 'cloze'
     return reps % 2 === 0 ? 'en2zh' : 'zh2en'
   }
   if (input.kind === 'drill') return input.drillVariant ?? 'en2zh'
@@ -88,6 +100,17 @@ export function applyListeningFallback(
   return { variant, degraded: false }
 }
 
+/** D-274：语境选词（cloze）没有含目标词的例句时，优雅回退到 en2zh（不提示降级）。 */
+export function applyClozeFallback(
+  variant: RecognitionVariant,
+  clozeAvailable: boolean,
+): FallbackResult {
+  if (variant === 'cloze' && !clozeAvailable) {
+    return { variant: 'en2zh', degraded: false }
+  }
+  return { variant, degraded: false }
+}
+
 export type WordAudioPolicy = 'prompt' | 'hidden' | 'reinforce'
 
 /**
@@ -102,6 +125,6 @@ export type WordAudioPolicy = 'prompt' | 'hidden' | 'reinforce'
  * 声音会泄露答案时不要在作答前播放」。
  */
 export function wordAudioPolicy(variant: RecognitionVariant, answered: boolean): WordAudioPolicy {
-  if (variant === 'zh2en') return answered ? 'reinforce' : 'hidden'
+  if (variant === 'zh2en' || variant === 'cloze') return answered ? 'reinforce' : 'hidden'
   return 'prompt'
 }

@@ -623,7 +623,7 @@ onMounted(load)
                 <button class="pack-card__main" type="button" @click="openRow(p)">
                   <span class="pack__name">{{ p.name }}</span>
                   <span class="pack__desc">
-                    {{ p.desc }}
+                    {{ p.intro || p.desc }}
                     <template v-if="p.packId === currentId && currentProgress !== null">
                       · 整体 {{ currentProgress }}%
                     </template>

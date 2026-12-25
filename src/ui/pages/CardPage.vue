@@ -23,6 +23,7 @@ import { getGateConfig } from '@/services/settings'
 import { useWordAudioPlayer } from '@/ui/composables/useWordAudioPlayer'
 import { prefetchWordAudio } from '@/services/audio/word-audio'
 import { getWordMedia, type WordMedia } from '@/services/content/media'
+import { getWordMnemonic, setWordMnemonic } from '@/services/learning/mnemonic'
 import type { ResolvedGateConfig } from '@/core/gates'
 
 const route = useRoute()
@@ -36,6 +37,55 @@ let exampleAudio: HTMLAudioElement | null = null
 const examplePlaying = ref(false)
 const audioHint = audioPlayer.hint
 const media = ref<WordMedia | null>(null)
+
+/** 我的助记（D-270）：本机 meta 存的一句话记忆法，词卡可写/改，拼写关也会显示。 */
+const mnemonic = ref('')
+const mnemonicDraft = ref('')
+const mnemonicEditing = ref(false)
+const mnemonicSaving = ref(false)
+const mnemonicHint = ref('')
+
+async function loadMnemonic(): Promise<void> {
+  const db = app.db.value
+  const eid = entry.value?.eid
+  mnemonicEditing.value = false
+  mnemonicHint.value = ''
+  if (!db || !eid) {
+    mnemonic.value = ''
+    mnemonicDraft.value = ''
+    return
+  }
+  try {
+    mnemonic.value = await getWordMnemonic(db, eid)
+  } catch {
+    mnemonic.value = ''
+  }
+  mnemonicDraft.value = mnemonic.value
+}
+
+function editMnemonic(): void {
+  mnemonicDraft.value = mnemonic.value
+  mnemonicEditing.value = true
+  mnemonicHint.value = ''
+}
+
+async function saveMnemonic(): Promise<void> {
+  const db = app.db.value
+  const eid = entry.value?.eid
+  if (!db || !eid || mnemonicSaving.value) return
+  mnemonicSaving.value = true
+  mnemonicHint.value = ''
+  try {
+    await setWordMnemonic(db, eid, mnemonicDraft.value)
+    mnemonic.value = mnemonicDraft.value.trim()
+    mnemonicEditing.value = false
+    mnemonicHint.value = mnemonic.value ? '助记已保存。' : '助记已清空。'
+  } catch {
+    mnemonicHint.value = '助记没能保存，再试一次。'
+  } finally {
+    mnemonicSaving.value = false
+  }
+}
 
 const item = computed(() => session.current.value)
 const entry = computed(() => item.value?.entry)
@@ -162,6 +212,7 @@ async function load() {
     : null
   // 从详情页「接下一个」返回：载入完成后自动推进到下一关 / 下一个单词（D-260）
   if (route.query.autoNext === '1') await next()
+  await loadMnemonic()
 }
 
 const gates = ref<ResolvedGateConfig>()
@@ -265,6 +316,7 @@ watch(
   () => session.index.value,
   () => {
     audioHint.value = ''
+    void loadMnemonic()
   },
 )
 
@@ -485,6 +537,54 @@ onMounted(load)
                 <span>{{ detail.kidScene }}</span>
               </p>
             </div>
+
+            <!-- D-270：我的助记（本机存一句话记忆法，拼写关也会显示） -->
+            <section class="card card--tint wordcard__block">
+              <div class="wordcard__block-head">
+                <span class="wordcard__block-title">
+                  <span class="wordcard__icon wordcard__icon--violet"><UIcon name="i-ph-lightbulb" /></span>
+                  <span class="wordcard__label">我的助记</span>
+                </span>
+                <button
+                  v-if="!mnemonicEditing"
+                  class="btn btn--secondary btn--sm"
+                  type="button"
+                  @click="editMnemonic"
+                >
+                  {{ mnemonic ? '修改' : '写一句' }}
+                </button>
+              </div>
+              <template v-if="mnemonicEditing">
+                <input
+                  v-model="mnemonicDraft"
+                  class="input"
+                  type="text"
+                  placeholder="比如：environment = environ（环绕）+ ment → 环绕我们的一切"
+                  aria-label="我的助记"
+                  @keyup.enter="saveMnemonic"
+                />
+                <div class="row">
+                  <button
+                    class="btn btn--primary btn--sm grow"
+                    type="button"
+                    :disabled="mnemonicSaving"
+                    @click="saveMnemonic"
+                  >
+                    {{ mnemonicSaving ? '保存中…' : '保存' }}
+                  </button>
+                  <button
+                    class="btn btn--secondary btn--sm grow"
+                    type="button"
+                    @click="mnemonicEditing = false"
+                  >
+                    取消
+                  </button>
+                </div>
+              </template>
+              <p v-else-if="mnemonic" class="wordcard__sense">{{ mnemonic }}</p>
+              <p v-else class="meta">写一句自己的记忆法，拼写关也会显示。</p>
+              <p v-if="mnemonicHint" class="meta">{{ mnemonicHint }}</p>
+            </section>
 
             <div v-if="audioHint" class="banner banner--warn" role="status">
               <UIcon name="i-ph-info" />

@@ -269,11 +269,53 @@ export async function listWrongBook(
   )
 }
 
+/**
+ * Leech 顽固词（D-270，借鉴 Anki 的 leech 概念）：同一个词反复答错/遗忘——
+ * reviews 里 `rating='again'` 次数或卡片 `lapses` 达到阈值，就拎出来重点攻。
+ * 只读，不改 FSRS；重练走错题本同款 drill（非评分）。
+ */
+export interface LeechWord {
+  eid: string
+  w: string
+  zh: string
+  againCount: number
+  lapses: number
+}
+
+export const LEECH_THRESHOLD = 4
+
+export async function listLeechWords(
+  db: IDBDatabase,
+  options: LibraryOptions & { threshold?: number } = {},
+): Promise<LeechWord[]> {
+  const threshold = options.threshold ?? LEECH_THRESHOLD
+  const items = await listVocabulary(db, options)
+  if (!items.length) return []
+  const reviews = await getAll<{ cardKey?: string; rating?: string }>(db, 'reviews')
+  const againByKey = new Map<string, number>()
+  for (const review of reviews) {
+    if (review.rating !== 'again' || !review.cardKey) continue
+    againByKey.set(review.cardKey, (againByKey.get(review.cardKey) ?? 0) + 1)
+  }
+  const rows: LeechWord[] = []
+  for (const item of items) {
+    const key = typeof item.card?.key === 'string' ? item.card.key : ''
+    const againCount = key ? (againByKey.get(key) ?? 0) : 0
+    const lapses = Number(item.card?.lapses ?? 0) || 0
+    if (againCount < threshold && lapses < threshold) continue
+    rows.push({ eid: item.eid, w: item.w, zh: item.zh, againCount, lapses })
+  }
+  return rows.sort(
+    (a, b) =>
+      Math.max(b.againCount, b.lapses) - Math.max(a.againCount, a.lapses) ||
+      compareWord(a, b),
+  )
+}
+
 export async function listFavorites(
   db: IDBDatabase,
   options: LibraryOptions = {},
-): Promise<VocabularyItem[]> {
-  const items = await listVocabulary(db, { ...options, favOnly: true })
+): Promise<VocabularyItem[]> {  const items = await listVocabulary(db, { ...options, favOnly: true })
   return items.sort(
     (a, b) => (b.favUpdatedAt ?? 0) - (a.favUpdatedAt ?? 0) || compareWord(a, b),
   )

@@ -195,10 +195,10 @@ const SID = /^s_[a-z2-7]{4}$/
 const VERSION = /^\d+(?:\.\d+)*$/
 const SHA256 = /^[a-f0-9]{64}$/
 const MEDIA_PATH = /^media\/[A-Za-z0-9_-]+\.png$/
-const SCENE_ID = /^sp-p[12]-\d{2}$/
-const SPEAKING_ITEM_ID = /^p[12]-\d{2}$/
-const SPEAKING_AUDIO = /^s\/p[12]-\d{2}(?:-a|-f\d+)?\.mp3$/
-const SPEAKING_IMG = /^img\/[A-Za-z0-9_-]+\.jpg$/
+const SCENE_ID = /^sp-[a-z0-9][a-z0-9-]{1,40}$/
+const SPEAKING_ITEM_ID = /^[a-z0-9][a-z0-9-]{1,40}$/
+const SPEAKING_AUDIO = /^s\/[A-Za-z0-9_.-]+\.mp3$/
+const SPEAKING_IMG = /^img\/[A-Za-z0-9_/-]+\.(?:jpg|jpeg|png|webp)$/
 
 function fail(message: string): never {
   throw new Error(`pack contract: ${message}`)

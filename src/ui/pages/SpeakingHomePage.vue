@@ -28,6 +28,7 @@ import {
 } from '@/services/content/speaking-source'
 import { listActiveSpeakingSessions, listSpeakingResults } from '@/services/speaking/session'
 import { userText } from '@/ui/composables/errorText'
+import { getLearningSettings, updateLearningSettings } from '@/services/settings'
 
 const router = useRouter()
 const app = useApp()
@@ -37,6 +38,7 @@ const PAGE_SIZE = 20
 const loading = ref(true)
 const error = ref('')
 const packs = ref<AvailableSpeakingPack[]>([])
+const currentPackId = ref('')
 const scenes = ref<SpeakingScene[]>([])
 const results = ref<SpeakingResult[]>([])
 const sessions = ref<SpeakingSession[]>([])
@@ -48,8 +50,13 @@ const uninstalling = ref(false)
 const uninstallError = ref('')
 const visibleLimit = ref(PAGE_SIZE)
 
-/** 已安装（或是旧版本）的口语包；没有就进空态。 */
-const installed = computed(() => packs.value.find((pack) => pack.state !== 'available'))
+/** 已安装（或是旧版本）的口语包；多于一个时首页提供切换器，没有就进空态。 */
+const installedPacks = computed(() => packs.value.filter((pack) => pack.state !== 'available'))
+const installed = computed(
+  () =>
+    installedPacks.value.find((pack) => pack.packId === currentPackId.value) ??
+    installedPacks.value[0],
+)
 const installable = computed(() => packs.value.find((pack) => pack.state !== 'installed'))
 const packId = computed(() => installed.value?.packId ?? '')
 const packMeta = computed(() => installed.value?.installed)
@@ -187,17 +194,23 @@ async function load(): Promise<void> {
     const db = app.db.value
     if (!db) return
     packs.value = await listAvailableSpeakingPacks(db)
-    const id = packs.value.find((pack) => pack.state !== 'available')?.packId
-    if (!id) {
+    const installedList = packs.value.filter((pack) => pack.state !== 'available')
+    const settings = await getLearningSettings(db)
+    const wanted = settings.currentSpeakingPackId
+    currentPackId.value =
+      wanted && installedList.some((pack) => pack.packId === wanted)
+        ? wanted
+        : (installedList[0]?.packId ?? '')
+    if (!currentPackId.value) {
       scenes.value = []
       results.value = []
       sessions.value = []
       return
     }
     const [sceneList, resultList, sessionList] = await Promise.all([
-      listSpeakingScenes(db, id),
-      listSpeakingResults(db, { packId: id }),
-      listActiveSpeakingSessions(db, id),
+      listSpeakingScenes(db, currentPackId.value),
+      listSpeakingResults(db, { packId: currentPackId.value }),
+      listActiveSpeakingSessions(db, currentPackId.value),
     ])
     scenes.value = sceneList
     results.value = resultList
@@ -223,6 +236,29 @@ async function install(): Promise<void> {
     installError.value = `安装失败：${userText(e)}`
   } finally {
     installing.value = false
+  }
+}
+
+/** D-268：切换当前口语包（多包时），并持久化到 settings.currentSpeakingPackId。 */
+async function switchPack(id: string): Promise<void> {
+  if (!id || id === currentPackId.value) return
+  const db = app.db.value
+  if (!db) return
+  currentPackId.value = id
+  error.value = ''
+  try {
+    await updateLearningSettings(db, { currentSpeakingPackId: id })
+    const [sceneList, resultList, sessionList] = await Promise.all([
+      listSpeakingScenes(db, id),
+      listSpeakingResults(db, { packId: id }),
+      listActiveSpeakingSessions(db, id),
+    ])
+    scenes.value = sceneList
+    results.value = resultList
+    sessions.value = sessionList
+    visibleLimit.value = PAGE_SIZE
+  } catch (e) {
+    error.value = userText(e)
   }
 }
 
@@ -286,6 +322,34 @@ async function uninstall(): Promise<void> {
 
     <div class="content content--float content--split content--col-b-plain content--module-home">
       <div class="col-a" data-reveal style="--i: 0">
+        <div
+          v-if="installedPacks.length >= 1"
+          class="section-switch"
+          role="tablist"
+          aria-label="选择口语包"
+        >
+          <button
+            v-for="pack in installedPacks"
+            :key="pack.packId"
+            class="section-switch__item"
+            :class="{ 'is-on': pack.packId === currentPackId }"
+            type="button"
+            role="tab"
+            :aria-selected="pack.packId === currentPackId"
+            @click="switchPack(pack.packId)"
+          >
+            {{ pack.name }}
+          </button>
+          <button
+            class="section-switch__item"
+            type="button"
+            aria-label="更多内容包"
+            @click="router.push({ name: 'packs', query: { section: 'speaking' } })"
+          >
+            ＋ 更多内容包
+          </button>
+        </div>
+
         <section v-if="continueScene && continueSession" class="card card--float">
           <div class="card-banner">
             <span class="card-banner__label">继续上次</span>

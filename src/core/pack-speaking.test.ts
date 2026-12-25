@@ -95,6 +95,51 @@ describe('speaking pack contract', () => {
     expect(() => assertPackMatchesManifest(speakingPack, speakingManifest)).not.toThrow()
   })
 
+  it('accepts non-KET naming (e.g. ELLLO) after D-268 relaxation', () => {
+    const elllo: SpeakingPack = {
+      schemaVersion: 1,
+      packageId: 'elllo-speaking-2026',
+      version: '2026.12.24.1',
+      title: 'ELLLO 双人对话',
+      level: 'A2',
+      modules: ['speaking'],
+      scenes: [
+        {
+          sceneId: 'sp-elllo-1451',
+          mode: 'part1',
+          topic: 'Favorites',
+          roles: ['examiner', 'child'],
+          img: '',
+          points: [],
+          turns: [
+            {
+              turnId: 'sp-elllo-1451-t1',
+              itemId: 'elllo-1451-01',
+              role: 'examiner',
+              prompt: 'What is your favorite food?',
+              sample: 'My favorite food is avocado.',
+              tip: '',
+              tipErr: null,
+              audio: '',
+              sampleAudio: '',
+            },
+          ],
+        },
+      ],
+    }
+    expect(() => assertSpeakingPack(elllo)).not.toThrow()
+  })
+
+  it('still rejects an absolute/foreign audio path', () => {
+    const badAudio: SpeakingPack = {
+      ...speakingPack,
+      scenes: [
+        { ...speakingPack.scenes[0], turns: [{ ...speakingPack.scenes[0].turns[0], audio: 'https://x/y.mp3' }] },
+      ],
+    }
+    expect(() => assertSpeakingPack(badAudio)).toThrow(/invalid audio/)
+  })
+
   it('rejects broken turn ids, audio paths and part 1 images', () => {
     const badTurnId: SpeakingPack = {
       ...speakingPack,

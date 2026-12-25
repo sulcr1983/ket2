@@ -28,6 +28,7 @@ import { spellTarget, normalizeSpelling } from '@/core/spelling'
 import { getLearningSettings, getGateConfig, updateLearningSettings } from '@/services/settings'
 import type { ResolvedGateConfig } from '@/core/gates'
 import { useWordAudioPlayer } from '@/ui/composables/useWordAudioPlayer'
+import { getWordMnemonic } from '@/services/learning/mnemonic'
 import { userText } from '@/ui/composables/errorText'
 
 const route = useRoute()
@@ -52,6 +53,20 @@ const submitting = ref(false)
 const submitError = ref('')
 const audioPlayer = useWordAudioPlayer(() => app.db.value)
 const audioHint = audioPlayer.hint
+
+/** 我的助记（D-270）：词卡里写的一句话记忆法，拼写关作为提示显示。 */
+const mnemonic = ref('')
+async function loadMnemonic(): Promise<void> {
+  const db = app.db.value
+  const eid = entry.value?.eid
+  mnemonic.value = ''
+  if (!db || !eid) return
+  try {
+    mnemonic.value = await getWordMnemonic(db, eid)
+  } catch {
+    mnemonic.value = ''
+  }
+}
 
 const item = computed(() => session.current.value)
 const entry = computed(() => item.value?.entry)
@@ -264,6 +279,7 @@ function resetPerWord() {
   submitError.value = ''
   // D-141：下一词恢复默认；词组默认键盘，但本词内用户手动切换由 modeOverride 保持
   modeOverride.value = null
+  void loadMnemonic()
 }
 
 watch(
@@ -558,6 +574,9 @@ onMounted(load)
             听发音
           </button>
         </div>
+
+        <!-- 我的助记：词卡里写过的记忆法，拼写时作为提示 -->
+        <p v-if="mnemonic" class="meta center">我的助记：{{ mnemonic }}</p>
 
         <!-- 提示：默认只给首字母与长度；D-254 按住「按住看拼写」期间显示完整拼写 -->
         <p class="meta center" :class="{ 'is-peeked': peeked }">

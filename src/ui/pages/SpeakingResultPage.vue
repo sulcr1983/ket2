@@ -251,11 +251,15 @@ onBeforeUnmount(() => {
             </div>
             <p v-else class="meta">没有发现明显的问题词。</p>
 
-            <span class="card__title">正确表达</span>
+            <span class="card__title">参考表达 / 你的回答</span>
             <div class="list">
               <div v-for="(round, i) in result.rounds" :key="round.turnId" class="list__item">
                 <b class="part__pct">{{ i + 1 }}</b>
-                <span class="grow"><span class="meta">{{ round.sample }}</span></span>
+                <span class="grow">
+                  <span class="meta">参考：{{ round.sample }}</span>
+                  <span v-if="round.text" class="meta">你的回答：{{ round.text }}</span>
+                  <span v-else class="meta">你的回答：语音作答（未转写）</span>
+                </span>
               </div>
             </div>
 

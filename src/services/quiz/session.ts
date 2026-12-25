@@ -11,6 +11,7 @@ import {
   pauseClock,
   resumeClock,
   sampleMockQids,
+  shuffleQids,
   startClock,
   touchClock,
   type QuizAnswer,
@@ -150,7 +151,7 @@ export async function startQuizSession(
     )) as QuizQuestionRecord[]
     records.sort((a, b) => a.order - b.order)
     const byQid = new Map(records.map((record) => [record.qid, record.question]))
-    const qids = input.qids
+    let qids = input.qids
       ? [...new Set(input.qids)].filter((qid) => {
           const question = byQid.get(qid)
           return Boolean(question) && isAnswerable(question as QuizQuestion)
@@ -162,6 +163,8 @@ export async function startQuizSession(
               (!input.partId || partIdOf(record.question) === input.partId),
           )
           .map((record) => record.qid)
+    // D-274：练习开局打乱顺序（每次进入不一样，避免背题序）；显式 qids（drill / 错题）与模拟考抽题保持原顺序。
+    if (!input.qids) qids = shuffleQids(qids)
     if (qids.length === 0) throw new Error('quiz session has no questions')
 
     const sessionId = `qs_${input.opId.slice(3)}`

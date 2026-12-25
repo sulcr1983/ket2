@@ -29,12 +29,22 @@ describe('content pack update UI wiring', () => {
     expect(packsPage).not.toContain('有新版本')
   })
 
-  it('auto-upgrades every installed pack when opening the words page (D-162)', () => {
+  it('auto-upgrades every installed pack when opening the words page (D-162 / D-276)', () => {
     const wordsPage = readFileSync(resolve(root, 'src/ui/pages/WordsPage.vue'), 'utf8')
+    const autoUpdate = readFileSync(resolve(root, 'src/services/content/auto-update.ts'), 'utf8')
+    const appShell = readFileSync(resolve(root, 'src/ui/App.vue'), 'utf8')
     expect(wordsPage).toContain('autoUpdateInstalledPacks')
-    // 必须是遍历所有 needsUpdate，而不是只找当前包
-    expect(wordsPage).toContain("list.filter((p) => p.state === 'needsUpdate')")
+    // 必须是遍历所有 needsUpdate，而不是只找当前包（D-276 起该遍历收敛到统一服务）
+    expect(autoUpdate).toContain("pack.state === 'needsUpdate'")
     expect(wordsPage).not.toContain('autoUpdateCurrentPack')
+    // D-276：自动升级不再只覆盖词库包——真题 / 读课文 / 口语模块包同样纳入，
+    // 否则模块内容发新版后设备长期停在旧版（真题没有题目音频即由此而来）。
+    expect(autoUpdate).toContain('installQuizPackFromUrl')
+    expect(autoUpdate).toContain('installReadingPackFromUrl')
+    expect(autoUpdate).toContain('installSpeakingPackFromUrl')
+    // 触发点补到应用启动，用户不进背词页也会升级；学习路由中不重载，避免打断会话
+    expect(appShell).toContain('autoUpdateInstalledPacks')
+    expect(appShell).toContain('!isLearningRoute.value')
   })
 
   it('no longer exposes manual update actions in pack detail', () => {

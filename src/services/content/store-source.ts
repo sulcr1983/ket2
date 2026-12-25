@@ -65,7 +65,7 @@ export async function listStorePacks(db: IDBDatabase): Promise<StorePack[]> {
       baseUrl: pack.baseUrl,
       state: pack.state,
       count: 0,
-      intro: 'KET 阅读真题 · 练习与模拟考',
+      intro: pack.intro ?? 'KET 阅读真题 · 练习与模拟考',
       group: 'modules',
       sub: 'quiz',
       order: index,
@@ -88,14 +88,14 @@ export async function listStorePacks(db: IDBDatabase): Promise<StorePack[]> {
       baseUrl: pack.baseUrl,
       state: pack.state,
       count: 0,
-      intro: 'A2–B1 英语阅读课文 · 逐句跟读',
+      intro: pack.intro ?? '读课文 · 双语对照 · 逐句音频',
       group: 'modules',
       sub: 'reading',
       order: index,
       ...(meta ? { installedAt: meta.installedAt, updatedAt: meta.installedAt } : {}),
       desc: meta
         ? `${meta.passageCount} 篇 · ${meta.sentenceCount} 句`
-        : `阅读课文 · v${pack.version}`,
+        : `${pack.level ? `${pack.level} · ` : ''}v${pack.version}`,
       module: 'reading',
     }
   })
@@ -109,14 +109,14 @@ export async function listStorePacks(db: IDBDatabase): Promise<StorePack[]> {
       baseUrl: pack.baseUrl,
       state: pack.state,
       count: 0,
-      intro: 'KET 口语场景 · 情景对话练习',
+      intro: pack.intro ?? '口语 · 情景对话练习',
       group: 'modules',
       sub: 'speaking',
       order: index,
       ...(meta ? { installedAt: meta.installedAt, updatedAt: meta.installedAt } : {}),
       desc: meta
         ? `${meta.sceneCount} 个场景 · ${meta.turnCount} 轮`
-        : `口语场景 · v${pack.version}`,
+        : `${pack.level ? `${pack.level} · ` : ''}v${pack.version}`,
       module: 'speaking',
     }
   })

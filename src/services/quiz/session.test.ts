@@ -137,7 +137,7 @@ afterEach(async () => {
 })
 
 describe('quiz session lifecycle (AC-Q01 / AC-Q03)', () => {
-  it('starts a practice session with the answerable questions in pack order', async () => {
+  it('starts a practice session with the answerable questions (shuffled, D-274)', async () => {
     const { duplicate, resumed, session } = await startQuizSession(db, {
       packId: PACK_ID,
       mode: 'practice',
@@ -150,7 +150,6 @@ describe('quiz session lifecycle (AC-Q01 / AC-Q03)', () => {
       mode: 'practice',
       packId: PACK_ID,
       packVersion: VERSION,
-      qids: ['q001', 'q002', 'r2s1q1', 'r5s1'],
       answers: {},
       flags: {},
       skipped: {},
@@ -160,6 +159,8 @@ describe('quiz session lifecycle (AC-Q01 / AC-Q03)', () => {
       activeMs: 0,
       runningSince: 1_000,
     })
+    // D-274：练习开局打乱题目顺序——集合不变、顺序随机
+    expect([...session.qids].sort()).toEqual(['q001', 'q002', 'r2s1q1', 'r5s1'])
     expect(session.deadlineAt).toBeUndefined()
     expect(await get(db, 'events', session.sessionId.replace('qs_', 'op_'))).toMatchObject({
       module: 'quiz',
@@ -182,7 +183,8 @@ describe('quiz session lifecycle (AC-Q01 / AC-Q03)', () => {
 
     const part = await startQuizSession(db, { packId: PACK_ID, mode: 'practice', partId: 'p1', opId: opId(), deviceId: DEVICE, now: 4_000 })
     expect(part).toMatchObject({ resumed: false })
-    expect(part.session.qids).toEqual(['q001', 'q002'])
+    // D-274：练习开局乱序——同一 Part 的题目集合不变，顺序随机
+    expect([...part.session.qids].sort()).toEqual(['q001', 'q002'])
     expect(part.session.partId).toBe('p1')
 
     const subset = await startQuizSession(db, {
@@ -236,7 +238,13 @@ describe('quiz session lifecycle (AC-Q01 / AC-Q03)', () => {
       updatedAt: 5_000,
     })
     const loaded = await loadQuizSession(db, id)
-    expect(loaded?.questions.map((question) => question.id)).toEqual(['q001', 'q002', 'r2s1q1', 'r5s1', 'r2s1'])
+    expect([...(loaded?.questions ?? [])].map((question) => question.id).sort()).toEqual([
+      'q001',
+      'q002',
+      'r2s1',
+      'r2s1q1',
+      'r5s1',
+    ])
     expect(await loadQuizSession(db, 'qs_missing')).toBeUndefined()
 
     const events = await getAll<{ type: string }>(db, 'events')
@@ -384,14 +392,14 @@ describe('report and wrong book (AC-Q04 / AC-Q06 / AC-Q07)', () => {
       answered: 3,
       unanswered: 1,
     })
-    expect(result.byPart).toEqual([
+    expect([...result.byPart].sort((a, b) => a.partId.localeCompare(b.partId))).toEqual([
       { partId: 'p1', name: 'Part 1 · 告示与标识', score: 1, total: 2, pct: 50 },
       { partId: 'p2', name: 'Part 2 · 匹配', score: 0, total: 1, pct: 0 },
       { partId: 'p5', name: 'Part 5 · 完形填空', score: 2, total: 2, pct: 100 },
     ])
-    expect(result.wrongs.map((item) => item.qid)).toEqual(['q002', 'r2s1q1'])
-    expect(result.wrongs[0]).toMatchObject({
-      no: 2,
+    expect(result.wrongs.map((item) => item.qid).sort()).toEqual(['q002', 'r2s1q1'])
+    const wrongQ002 = result.wrongs.find((item) => item.qid === 'q002')
+    expect(wrongQ002).toMatchObject({
       kindZh: '邮件',
       prompt: 'Why was this email sent?',
       yourAnswer: 'Y',
@@ -400,7 +408,10 @@ describe('report and wrong book (AC-Q04 / AC-Q06 / AC-Q07)', () => {
       explain: '解析 2',
       vocab: [{ w: 'office' }],
     })
-    expect(result.wrongs[1]).toMatchObject({ no: 3, unanswered: true, skipped: true })
+    expect(result.wrongs.find((item) => item.qid === 'r2s1q1')).toMatchObject({
+      unanswered: true,
+      skipped: true,
+    })
 
     const [submitEvent] = await getAll<{ payload: { wrongs: unknown[] } }>(db, 'events', 'submit', 'type')
     expect(submitEvent?.payload.wrongs).toHaveLength(2)
@@ -441,7 +452,10 @@ describe('pack update (AC-Q05)', () => {
     await installQuizPackData(db, { pack: next, packManifest: { ...manifest, version: '2026.12.15.1' } })
 
     const old = await loadQuizSession(db, session.sessionId)
-    expect(old?.questions[0]).toMatchObject({ text: 'Join the Chess Club!', answer: 1 })
+    expect(old?.questions.find((question) => question.id === 'q001')).toMatchObject({
+      text: 'Join the Chess Club!',
+      answer: 1,
+    })
     const submitted = await submitQuizSession(db, { sessionId: session.sessionId, opId: opId(), deviceId: DEVICE, now: 2_000 })
     expect(submitted.result).toMatchObject({ packVersion: VERSION, score: 1, total: 5 })
 
@@ -449,7 +463,10 @@ describe('pack update (AC-Q05)', () => {
     expect(fresh).toMatchObject({ resumed: false })
     expect(fresh.session.packVersion).toBe('2026.12.15.1')
     const freshQuestions = await loadQuizSession(db, fresh.session.sessionId)
-    expect(freshQuestions?.questions[0]).toMatchObject({ text: 'Join the Drama Club!', answer: 2 })
+    expect(freshQuestions?.questions.find((question) => question.id === 'q001')).toMatchObject({
+      text: 'Join the Drama Club!',
+      answer: 2,
+    })
   })
 })
 

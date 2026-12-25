@@ -8,7 +8,7 @@ import { QUIZ_PACK_SOURCES, listAvailableQuizPacks } from './quiz-source'
 const quizPack: QuizPack = {
   schemaVersion: 1,
   bankId: 'ket-reading-2026',
-  version: '2026.12.14.1',
+  version: '2026.12.24.1',
   title: 'KET 阅读 Part 1–5',
   level: 'A2',
   modules: ['quiz'],
@@ -28,7 +28,7 @@ const quizPack: QuizPack = {
 
 const quizManifest: QuizPackManifest = {
   packId: 'ket-reading-2026',
-  version: '2026.12.14.1',
+  version: '2026.12.24.1',
   schemaVersion: 1,
   name: 'KET 阅读 Part 1–5',
   count: 1,
@@ -57,7 +57,7 @@ describe('available quiz packs', () => {
     expect(list[0]).toMatchObject({
       packId: 'ket-reading-2026',
       state: 'available',
-      baseUrl: '/content/packs/ket-reading-2026/2026.12.14.1',
+      baseUrl: '/content/packs/ket-reading-2026/2026.12.24.1',
     })
     expect(list[0]?.installed).toBeUndefined()
   })
@@ -65,7 +65,7 @@ describe('available quiz packs', () => {
   it('marks an installed pack and exposes its local meta', async () => {
     await installQuizPackData(db, { pack: quizPack, packManifest: quizManifest, now: 1_000 })
     const [pack] = await listAvailableQuizPacks(db)
-    expect(pack).toMatchObject({ state: 'installed', version: '2026.12.14.1' })
+    expect(pack).toMatchObject({ state: 'installed', version: '2026.12.24.1' })
     expect(pack?.installed).toMatchObject({ questionCount: 1, partCount: 1 })
   })
 
@@ -77,7 +77,7 @@ describe('available quiz packs', () => {
       now: 1_000,
     })
     const [pack] = await listAvailableQuizPacks(db)
-    expect(pack).toMatchObject({ state: 'needsUpdate', version: '2026.12.14.1' })
+    expect(pack).toMatchObject({ state: 'needsUpdate', version: '2026.12.24.1' })
     expect(pack?.installed?.version).toBe('2026.12.1.1')
   })
 

@@ -19,6 +19,7 @@ import { installScrollRestoration } from '@/ui/composables/useBackNav'
 import { watchReveals } from '@/ui/composables/useReveals'
 import { showUpdateNotice } from '@/ui/composables/updateNotice'
 import { getLearningSettings } from '@/services/settings'
+import { autoUpdateInstalledPacks } from '@/services/content/auto-update'
 import { checkForUpdate, onAppUpdateReady } from '@/shell/pwa'
 import { installPointerEffects } from '@/ui/composables/useMotion'
 
@@ -284,6 +285,17 @@ onMounted(async () => {
   if (!db) return
   const settings = await getLearningSettings(db)
   applyFontSize(settings.fontSize)
+  // D-276：启动即静默升级**全部**已安装包（词库 + 真题 / 读课文 / 口语）。
+  // 此前只有打开背单词页才升级词库，模块包永远停在旧版（真题没有题目音频即由此而来）。
+  // fire-and-forget：不阻塞首屏，失败静默，下次启动再试。
+  void autoUpdateInstalledPacks(db)
+    .then((result) => {
+      // 升级只落库；正在做题/背词时不重载 app 状态，避免打断进行中的会话（下次进入自然读到新版）
+      if (result.updated.length && !isLearningRoute.value) void app.reloadCurrent()
+    })
+    .catch(() => {
+      // 自动升级任何异常都不影响使用；下次启动再试
+    })
 })
 </script>
 

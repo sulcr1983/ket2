@@ -25,10 +25,12 @@ import {
   variantForItem,
   withVariantOverride,
   applyListeningFallback,
+  applyClozeFallback,
   wordAudioPolicy,
   RECOGNITION_VARIANTS,
   type RecognitionVariant,
 } from '@/core/recognition'
+import { buildClozePrompt } from '@/core/cloze'
 import { getEntry, getInstalledPack } from '@/services/content/read'
 import { getWordMedia, type WordMedia } from '@/services/content/media'
 import type { PoolEntry } from '@/core/pack'
@@ -83,10 +85,19 @@ const VARIANT_LABEL: Record<RecognitionVariant, string> = {
   en2zh: '英文 → 中文',
   zh2en: '中文 → 英文',
   listening: '听音选义',
+  cloze: '例句选词',
 }
 
 const item = computed(() => session.current.value)
 const entry = computed(() => item.value?.entry)
+
+/** D-274：语境选词（cloze）题干——从词条例句里找含目标词的句子并挖空；无则回退 en2zh。 */
+const clozePrompt = computed(() => {
+  const e = entry.value as
+    | { w?: string; examples?: Array<{ en?: string; zh?: string }> }
+    | undefined
+  return buildClozePrompt(String(e?.w ?? ''), e?.examples)
+})
 
 /** 系统变体 + 手动覆盖 + 听音降级 */
 const variant = computed<RecognitionVariant>(() => {
@@ -99,11 +110,14 @@ const variant = computed<RecognitionVariant>(() => {
     reps: item.value?.card?.reps,
     // 新词中英随机：用词的稳定 key 做种子，同一词同一次会话内保持稳定。
     seedKey: it.key,
+    // D-275：有含目标词的例句才让语境选词参与分配（避免选中后静默回退）。
+    clozeAvailable: Boolean(clozePrompt.value),
   })
   const chosen = variantForItem(sys, overrides.value, it.key)
   const fallback = applyListeningFallback(chosen, audioAvailable.value)
   degraded.value = fallback.degraded
-  return fallback.variant
+  const clozeFallback = applyClozeFallback(fallback.variant, Boolean(clozePrompt.value))
+  return clozeFallback.variant
 })
 
 const audioAvailable = computed(() => {
@@ -121,14 +135,15 @@ const audioAllowed = computed(() => audioPolicy.value !== 'hidden')
 const answerText = computed(() => {
   const e = entry.value
   if (!e) return ''
-  return String((variant.value === 'zh2en' ? e.w : e.zh) ?? '')
+  const useWord = variant.value === 'zh2en' || variant.value === 'cloze'
+  return String((useWord ? e.w : e.zh) ?? '')
 })
 
 /** 选项列表（正确答案 + 3 个干扰项，稳定顺序） */
 const options = computed<string[]>(() => {
   const e = entry.value
   if (!e) return []
-  const field: 'w' | 'zh' = variant.value === 'zh2en' ? 'w' : 'zh'
+  const field: 'w' | 'zh' = variant.value === 'zh2en' || variant.value === 'cloze' ? 'w' : 'zh'
   const answer = String(e[field] ?? '')
   const others: string[] = pool.value
     .filter((p) => p.eid !== e.eid)
@@ -451,6 +466,13 @@ onMounted(load)
         <div v-else-if="variant === 'zh2en'" class="stem">
           <p class="stem__zh">{{ entry?.zh }}</p>
           <p v-if="!pickedCorrect" class="stem__ph">选出英文后再听发音</p>
+        </div>
+
+        <!-- D-274：语境选词（例句挖空 + 选英文词，与中文识别同级） -->
+        <div v-else-if="variant === 'cloze'" class="stem stack stack--sm">
+          <p class="ex__en">{{ clozePrompt?.sentence }}</p>
+          <p v-if="clozePrompt?.zh" class="muted">{{ clozePrompt.zh }}</p>
+          <p class="stem__ph">选一个合适的词填进句子</p>
         </div>
 
         <div v-else class="stem">

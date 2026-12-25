@@ -172,10 +172,11 @@ describe('quiz question contract', () => {
     ).toThrow(/gaps do not match its questions/)
   })
 
-  it('rejects out-of-range answers, empty options and listening audio', () => {
+  it('rejects out-of-range answers and empty options; allows question audio q/<id>.mp3 only', () => {
     expect(() => assertQuizQuestion({ ...notice, answer: 3 })).toThrow(/answer is out of range/)
     expect(() => assertQuizQuestion({ ...notice, options: [] })).toThrow(/options must be a non-empty array/)
-    expect(() => assertQuizQuestion({ ...notice, audio: 'aud_q001' })).toThrow(/audio is out of scope/)
+    expect(() => assertQuizQuestion({ ...notice, audio: 'aud_q001' })).toThrow(/audio must be/)
+    expect(() => assertQuizQuestion({ ...notice, audio: 'q/q001.mp3' })).not.toThrow()
     expect(() => assertQuizQuestion({ ...notice, id: 'q:1' })).toThrow(/id is invalid/)
   })
 

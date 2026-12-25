@@ -9,7 +9,7 @@ import { listStorePacks } from './store-source'
 const quizPack: QuizPack = {
   schemaVersion: 1,
   bankId: 'ket-reading-2026',
-  version: '2026.12.14.1',
+  version: '2026.12.24.1',
   title: 'KET 阅读 Part 1–5',
   level: 'A2',
   modules: ['quiz'],
@@ -29,7 +29,7 @@ const quizPack: QuizPack = {
 
 const quizManifest: QuizPackManifest = {
   packId: 'ket-reading-2026',
-  version: '2026.12.14.1',
+  version: '2026.12.24.1',
   schemaVersion: 1,
   name: 'KET 阅读 Part 1–5',
   count: 1,
@@ -96,7 +96,7 @@ describe('store packs across modules', () => {
     expect(modules.find((pack) => pack.packId === 'ket-reading-2026')).toMatchObject({
       module: 'quiz',
       state: 'available',
-      baseUrl: '/content/packs/ket-reading-2026/2026.12.14.1',
+      baseUrl: '/content/packs/ket-reading-2026/2026.12.24.1',
     })
     expect(modules.find((pack) => pack.module === 'reading')).toMatchObject({
       packId: 'ket-passages-2026',

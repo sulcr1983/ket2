@@ -95,6 +95,51 @@ const favEids = ref<Set<string>>(new Set())
 const wordStatusMap = ref<ReadingWordStatusMap>({})
 const difficulty = ref<ReadingDifficultyReport>()
 
+/** 读后小测：用本篇重点词生成「选词义」选择题，读完在完成页即可自测，纯前端、零新数据（D-268 增强）。 */
+interface ReadingQuizQuestion {
+  key: string
+  prompt: string
+  options: string[]
+  answer: string
+}
+const quizQuestions = ref<ReadingQuizQuestion[]>([])
+const quizChoices = ref<Record<number, string>>({})
+const quizSubmitted = ref(false)
+
+function buildQuiz(words: Array<{ eid: string; entry: PoolEntry }>): void {
+  quizQuestions.value = []
+  quizChoices.value = {}
+  quizSubmitted.value = false
+  const rows = words.filter((row) => typeof row.entry.zh === 'string' && row.entry.zh.trim())
+  if (rows.length < 2) return
+  const pool = [...new Set(rows.map((row) => row.entry.zh as string))]
+  if (pool.length < 4) return
+  const picked: ReadingQuizQuestion[] = []
+  for (const row of rows.slice(0, 3)) {
+    const answer = row.entry.zh as string
+    const distractors = pool.filter((zh) => zh !== answer).slice(0, 3)
+    if (distractors.length < 3) continue
+    const options = [answer, ...distractors].sort((a, b) => a.localeCompare(b, 'zh-Hans-CN'))
+    picked.push({ key: row.eid, prompt: `「${row.entry.w}」在这篇课文里是什么意思？`, options, answer })
+  }
+  quizQuestions.value = picked
+}
+
+function chooseQuiz(index: number, value: string): void {
+  if (quizSubmitted.value) return
+  quizChoices.value = { ...quizChoices.value, [index]: value }
+}
+
+const quizCorrectCount = computed(() =>
+  quizQuestions.value.reduce((sum, q, i) => sum + (quizChoices.value[i] === q.answer ? 1 : 0), 0),
+)
+
+function submitQuiz(): void {
+  if (quizSubmitted.value) return
+  if (Object.keys(quizChoices.value).length < quizQuestions.value.length) return
+  quizSubmitted.value = true
+}
+
 const readPhase = ref<ReadPhase>('idle')
 const readScore = ref<number | null>(null)
 const readScored = ref(false)
@@ -596,6 +641,9 @@ async function load(): Promise<void> {
   lookupOpen.value = false
   lookupMessage.value = ''
   difficulty.value = undefined
+  quizQuestions.value = []
+  quizChoices.value = {}
+  quizSubmitted.value = false
   audioHint.value = ''
   actionError.value = ''
   readHint.value = ''
@@ -630,6 +678,7 @@ async function load(): Promise<void> {
     keyWordRows.value = refs
       .map((ref, index) => ({ eid: ref.eid, entry: entries[index] }))
       .filter((row): row is { eid: string; entry: PoolEntry } => Boolean(row.entry))
+    buildQuiz(keyWordRows.value)
     favEids.value = new Set((await listFavorites(db).catch(() => [])).map((item) => item.eid))
     wordStatusMap.value = await getReadingWordStatuses(db).catch(() => ({}))
     difficulty.value = await analyzePassageDifficulty(db, p).catch(() => undefined)
@@ -869,6 +918,46 @@ onBeforeUnmount(() => {
               回课文列表
             </button>
           </div>
+
+          <section v-if="quizQuestions.length" class="card">
+            <span class="card__title">读后小测</span>
+            <p class="meta">用本篇重点词测一测，看看是不是真的读懂了。</p>
+            <div class="stack stack--sm">
+              <div v-for="(q, qi) in quizQuestions" :key="q.key" class="stack stack--sm">
+                <p class="entry__name">{{ qi + 1 }}. {{ q.prompt }}</p>
+                <div class="row row--wrap">
+                  <button
+                    v-for="opt in q.options"
+                    :key="opt"
+                    class="chip"
+                    :class="
+                      !quizSubmitted
+                        ? quizChoices[qi] === opt
+                          ? 'chip--mint'
+                          : 'chip--outline'
+                        : opt === q.answer
+                          ? 'chip--mint'
+                          : quizChoices[qi] === opt
+                            ? 'chip--amber'
+                            : 'chip--outline'
+                    "
+                    type="button"
+                    @click="chooseQuiz(qi, opt)"
+                  >{{ opt }}</button>
+                </div>
+              </div>
+              <button
+                v-if="!quizSubmitted"
+                class="btn btn--primary btn--block"
+                type="button"
+                :disabled="Object.keys(quizChoices).length < quizQuestions.length"
+                @click="submitQuiz"
+              >
+                提交答案
+              </button>
+              <p v-else class="meta">答对 {{ quizCorrectCount }} / {{ quizQuestions.length }} 题。生词可在下面「重点词复习」加入背词。</p>
+            </div>
+          </section>
 
           <section class="card">
             <span class="card__title">重点词复习</span>

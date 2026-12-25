@@ -115,4 +115,24 @@ describe('available reading packs', () => {
     })
     expect(list[1]?.installed).toMatchObject({ passageCount: 1 })
   })
+
+  it('uses injected catalog sources (multi-pack) and marks them available', async () => {
+    const list = await listAvailableReadingPacks(db, {
+      loadSources: async () => [
+        { packId: 'cat-a', version: '2026.12.1.1', name: 'A', baseUrl: '/content/packs/cat-a/2026.12.1.1' },
+        { packId: 'cat-b', version: '2026.12.1.1', name: 'B', baseUrl: '/content/packs/cat-b/2026.12.1.1' },
+      ],
+    })
+    expect(list.map((pack) => pack.packId)).toEqual(['cat-a', 'cat-b'])
+    expect(list.every((pack) => pack.state === 'available')).toBe(true)
+  })
+
+  it('falls back to constant sources when the catalog loader fails', async () => {
+    const list = await listAvailableReadingPacks(db, {
+      loadSources: async () => {
+        throw new Error('catalog unavailable')
+      },
+    })
+    expect(list.map((pack) => pack.packId)).toEqual(READING_PACK_SOURCES.map((pack) => pack.packId))
+  })
 })

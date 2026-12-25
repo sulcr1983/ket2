@@ -14,6 +14,8 @@ export interface QuizPackSource {
   version: string
   name: string
   level?: string
+  /** 一句话简介（商店 / 首页展示，避免只看名字不知内容） */
+  intro?: string
   /** 下载基址，如 /content/packs/ket-reading-2026/2026.12.14.1 */
   baseUrl: string
 }
@@ -21,31 +23,35 @@ export interface QuizPackSource {
 export const QUIZ_PACK_SOURCES: readonly QuizPackSource[] = [
   {
     packId: 'ket-reading-2026',
-    version: '2026.12.14.1',
+    version: '2026.12.24.1',
     name: 'KET 阅读 Part 1–5',
     level: 'A2',
-    baseUrl: '/content/packs/ket-reading-2026/2026.12.14.1',
+    intro: 'KET 阅读 Part 1–5 真题，一题一页带中文解析，可整卷模拟考',
+    baseUrl: '/content/packs/ket-reading-2026/2026.12.24.1',
   },
   {
     packId: 'a2key-2022-sample',
-    version: '2026.12.22.1',
+    version: '2026.12.24.1',
     name: 'A2 Key 2022 样卷 · 阅读 Part 2–5',
     level: 'A2',
-    baseUrl: '/content/packs/a2key-2022-sample/2026.12.22.1',
+    intro: 'A2 Key 2022 官方样卷阅读 Part 2–5，用真实题型预热',
+    baseUrl: '/content/packs/a2key-2022-sample/2026.12.24.1',
   },
   {
     packId: 'cloze-passages-a2',
-    version: '2026.12.22.1',
+    version: '2026.12.24.1',
     name: '课文自动完形 · KET 阅读 Part 4–5',
     level: 'A2',
-    baseUrl: '/content/packs/cloze-passages-a2/2026.12.22.1',
+    intro: '用课文自动生成的完形填空，专练 KET 阅读 Part 4–5',
+    baseUrl: '/content/packs/cloze-passages-a2/2026.12.24.1',
   },
   {
     packId: 'a2-mocktest',
-    version: '2026.12.23.1',
+    version: '2026.12.24.1',
     name: 'A2 Key 阅读题库 · a2-mocktest（Part 1–5）',
     level: 'A2',
-    baseUrl: '/content/packs/a2-mocktest/2026.12.23.1',
+    intro: 'A2 Key 阅读全真题库 Part 1–5，适合整卷限时模拟',
+    baseUrl: '/content/packs/a2-mocktest/2026.12.24.1',
   },
 ]
 

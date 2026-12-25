@@ -41,6 +41,8 @@ import {
 } from '@/services/quiz/session'
 import { userText } from '@/ui/composables/errorText'
 import { settleSession } from '@/services/pet/settle'
+import { AUDIO_BASE } from '@/platform/audio-base'
+import { getLearningSettings, updateLearningSettings } from '@/services/settings'
 
 const route = useRoute()
 const router = useRouter()
@@ -66,6 +68,82 @@ const confirmOpen = ref(false)
 /** 完形填空的本地草稿：空号 → 文本。 */
 const gapValues = ref<Record<string, string>>({})
 const gapIndex = ref(0)
+/** D-273：题目朗读音频播放状态（当前题 audio 形如 q/q001.mp3，走音频根 R2）。 */
+const audioPlaying = ref(false)
+const audioHint = ref('')
+let questionAudio: HTMLAudioElement | null = null
+/** D-274：自动读题开关（进题目自动播报；设置持久化 quizAutoRead，默认开）。 */
+const autoRead = ref(true)
+
+function stopQuestionAudio(): void {
+  if (questionAudio) {
+    questionAudio.onended = null
+    questionAudio.onerror = null
+    questionAudio.pause()
+    questionAudio = null
+  }
+  audioPlaying.value = false
+}
+
+/**
+ * D-275：题目音频路径。题库写了 `audio` 就用它；没写（旧版本题库、更新前已开的旧会话）
+ * 则按发布约定 `q/<题目id>.mp3` 兜底推导——R2 的 q/ 前缀已覆盖全部题库，
+ * 缺文件时播放自然失败并走下面的降级提示。
+ */
+function questionAudioPath(q?: QuizQuestion): string {
+  if (!q) return ''
+  const declared = String(q.audio ?? '').trim()
+  if (declared) return declared
+  const id = String(q.id ?? '').trim()
+  return id && /^[A-Za-z0-9_.-]+$/.test(id) ? `q/${id}.mp3` : ''
+}
+
+/** @param auto 自动读题（静默失败，不弹提示）；手动点按钮时才给“放不出来/被阻止”提示。 */
+async function playQuestionAudio(auto = false): Promise<void> {
+  const path = questionAudioPath(current.value)
+  if (!path) return
+  stopQuestionAudio()
+  audioHint.value = ''
+  audioPlaying.value = true
+  try {
+    questionAudio = new Audio(`${AUDIO_BASE}/${path}`)
+    const el = questionAudio
+    el.onended = () => {
+      if (questionAudio !== el) return
+      audioPlaying.value = false
+      questionAudio = null
+    }
+    el.onerror = () => {
+      if (questionAudio !== el) return
+      audioPlaying.value = false
+      audioHint.value = auto ? '' : '题目音频放不出来，直接读题作答即可。'
+      questionAudio = null
+    }
+    await el.play()
+    audioHint.value = auto ? '' : '正在播放题目…'
+  } catch {
+    audioPlaying.value = false
+    audioHint.value = auto ? '' : '浏览器阻止了播放，点一下再试。'
+  }
+}
+
+function toggleQuestionAudio(): void {
+  if (audioPlaying.value) stopQuestionAudio()
+  else void playQuestionAudio(false)
+}
+
+/** D-274：自动读题开关——写回设置；打开时立即读当前题。 */
+async function toggleAutoRead(): Promise<void> {
+  const db = app.db.value
+  autoRead.value = !autoRead.value
+  if (autoRead.value && currentAudioPath.value) void playQuestionAudio(true)
+  if (!db) return
+  try {
+    await updateLearningSettings(db, { quizAutoRead: autoRead.value })
+  } catch {
+    // 写设置失败不阻断作答：本页仍按当前开关生效
+  }
+}
 
 const total = computed(() => questions.value.length)
 const index = computed(() => {
@@ -73,6 +151,8 @@ const index = computed(() => {
   return Math.min(Math.max(0, position), Math.max(0, total.value - 1))
 })
 const current = computed<QuizQuestion | undefined>(() => questions.value[index.value])
+/** D-275：当前题的音频路径（题库未写 audio 时按 id 兜底），驱动「听题目 / 自动读题」是否出现。 */
+const currentAudioPath = computed(() => questionAudioPath(current.value))
 const isMock = computed(() => session.value?.mode === 'mock')
 const progress = computed(() =>
   session.value
@@ -271,7 +351,7 @@ function sheetLabel(qid: string, position: number): string {
     : session.value?.skipped[qid]
       ? '，已跳过'
       : '，未答'
-  const flag = session.value?.flags[qid] ? '，已标记' : ''
+  const flag = session.value?.flags[qid] ? '，已收藏' : ''
   return `第 ${position + 1} 题${state}${flag}`
 }
 
@@ -287,6 +367,7 @@ async function load(): Promise<void> {
     await app.boot()
     const db = app.db.value
     if (!db) return
+    autoRead.value = (await getLearningSettings(db)).quizAutoRead
     const loaded = await loadQuizSession(db, sessionId.value)
     if (!loaded) {
       error.value = '这份练习已经不在本机了。'
@@ -321,6 +402,8 @@ async function load(): Promise<void> {
     ticker = window.setInterval(() => {
       now.value = Date.now()
     }, 1000)
+    // D-274：首次进入 / 刷新后也按设置自动读当前题（D-275：路径按 id 兜底，旧题库同样生效）
+    if (autoRead.value && currentAudioPath.value) void playQuestionAudio(true)
   } catch (e) {
     error.value = userText(e)
   } finally {
@@ -524,6 +607,10 @@ function exit(): void {
 watch(current, () => {
   clearAutoNext()
   syncGapDraft()
+  stopQuestionAudio()
+  audioHint.value = ''
+  // D-274：进入题目自动读题（设置可关；D-275：audio 缺失时按题目 id 兜底推导）
+  if (autoRead.value && currentAudioPath.value) void playQuestionAudio(true)
 })
 
 // 时间到自动提交（spec 02 §4.1）
@@ -549,6 +636,7 @@ onMounted(() => {
 onUnmounted(() => {
   window.clearInterval(ticker)
   clearAutoNext()
+  stopQuestionAudio()
   document.removeEventListener('visibilitychange', onVisibility)
   const s = session.value
   const db = app.db.value
@@ -626,6 +714,34 @@ onUnmounted(() => {
               </div>
 
               <p v-if="stemPrompt" class="qcard__text">{{ stemPrompt }}</p>
+
+              <!-- D-273/D-274/D-275：题目朗读音频（听题目 + 自动读题开关）；audio 缺失时按题目 id 兜底，旧题库同样可见 -->
+              <template v-if="currentAudioPath">
+                <div class="row">
+                  <button
+                    class="audio audio--label"
+                    type="button"
+                    :aria-label="audioPlaying ? '停止播放题目' : '听题目'"
+                    @click="toggleQuestionAudio"
+                  >
+                    <UIcon name="i-ph-speaker-high" />
+                    {{ audioPlaying ? '播放中…' : '听题目' }}
+                  </button>
+                  <button
+                    class="chip"
+                    :class="autoRead ? 'chip--mint' : 'chip--outline'"
+                    type="button"
+                    role="switch"
+                    :aria-checked="autoRead"
+                    aria-label="自动读题开关"
+                    @click="toggleAutoRead"
+                  >
+                    <UIcon :name="autoRead ? 'i-ph-speaker-high' : 'i-ph-speaker-slash'" />
+                    自动读题：{{ autoRead ? '开' : '关' }}
+                  </button>
+                </div>
+                <p v-if="audioHint" class="meta">{{ audioHint }}</p>
+              </template>
 
               <div v-if="stemBlocks.length" class="qcard__blocks">
                 <div v-for="(block, i) in stemBlocks" :key="i" class="qcard__block">
@@ -722,7 +838,7 @@ onUnmounted(() => {
         {{ prevLabel }}
       </button>
       <button class="btn btn--secondary" type="button" @click="toggleFlag">
-        {{ isCurrentFlagged ? '取消标记' : '标记' }}
+        {{ isCurrentFlagged ? '取消收藏' : '收藏' }}
       </button>
       <button
         class="btn btn--primary grow"
@@ -737,7 +853,7 @@ onUnmounted(() => {
 
     <SheetShell v-model:open="sheetOpen" title="答题卡">
       <span class="card__title">答题卡</span>
-      <p class="meta">已答 {{ progress.answered }} · 未答 {{ progress.unanswered }} · 标记 {{ progress.flagged }}</p>
+      <p class="meta">已答 {{ progress.answered }} · 未答 {{ progress.unanswered }} · 收藏 {{ progress.flagged }}</p>
       <div class="asheet">
         <button
           v-for="(question, i) in questions"
@@ -754,7 +870,7 @@ onUnmounted(() => {
       <div class="asheet__legend">
         <span><i class="is-done" />已答 {{ progress.answered }}</span>
         <span><i />未答 {{ progress.unanswered }}</span>
-        <span><i class="is-flag" />标记 {{ progress.flagged }}</span>
+        <span><i class="is-flag" />收藏 {{ progress.flagged }}</span>
       </div>
       <div class="row">
         <button class="btn btn--secondary grow" type="button" @click="sheetOpen = false">继续作答</button>
@@ -769,7 +885,7 @@ onUnmounted(() => {
       <p class="meta">提交后答案锁定，不能再改；未答的题按错题处理。</p>
       <div class="banner banner--warn" role="status">
         <UIcon name="i-ph-warning-circle" />
-        <span>还有 {{ progress.unanswered }} 题没答 · 标记 {{ progress.flagged }} 题</span>
+        <span>还有 {{ progress.unanswered }} 题没答 · 收藏 {{ progress.flagged }} 题</span>
       </div>
       <div class="row">
         <button class="btn btn--secondary grow" type="button" @click="confirmOpen = false">继续检查</button>

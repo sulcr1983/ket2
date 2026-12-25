@@ -142,8 +142,14 @@ export function assertQuizQuestion(value: unknown, label = 'question'): asserts 
   ]) {
     optionalString(question[field], `${label}.${field}`)
   }
-  // 本轮不做听力（docs/spec/02 §10.1）：带 audio 的题不入包。
-  if (question.audio !== undefined && question.audio !== '') fail(`${label}.audio is out of scope`)
+  // D-273：题目朗读音频（`q/<id>.mp3`，音频根下相对路径）；旧的 `aud_*` 听力字段仍拒绝。
+  if (
+    question.audio !== undefined &&
+    question.audio !== '' &&
+    !/^q\/[A-Za-z0-9_-]+\.mp3$/.test(String(question.audio))
+  ) {
+    fail(`${label}.audio must be q/<id>.mp3`)
+  }
   if (question.answerVerified !== undefined && typeof question.answerVerified !== 'boolean') {
     fail(`${label}.answerVerified must be boolean`)
   }
@@ -563,6 +569,13 @@ export function sampleMockQids(
   return picked.flat()
 }
 
+/** D-274：练习开局打乱题目顺序（每次进入都不同，避免背题序）；模拟考用 sampleMockQids 另行抽题。 */
+export function shuffleQids(qids: readonly string[], random: () => number = Math.random): string[] {
+  const list = [...qids]
+  shuffleInPlace(list, random)
+  return list
+}
+
 /* ============================================================
    成绩报告与错题快照
    ============================================================ */
@@ -610,6 +623,8 @@ export interface QuizResult {
   unanswered: number
   byPart: QuizPartScore[]
   wrongs: QuizWrongItem[]
+  /** 本次标记过的题 id（「只练标记题」重练用，D-270）；旧成绩可能没有。 */
+  flagged?: string[]
   submittedAt: number
   opId: string
 }
@@ -700,6 +715,7 @@ export function gradeSession(input: GradeSessionInput): QuizResult {
     unanswered: session.qids.length - answered,
     byPart: [...byPart.values()].map((part) => ({ ...part, pct: percent(part.score, part.total) })),
     wrongs,
+    flagged: session.qids.filter((qid) => session.flags[qid] === true),
     submittedAt,
     opId: input.opId,
   }

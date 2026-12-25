@@ -22,7 +22,10 @@ import {
 } from '@/services/content/reading'
 import { listAvailableReadingPacks, type AvailableReadingPack } from '@/services/content/reading-source'
 import { listReadingProgress, type ReadingProgress } from '@/services/reading/progress'
+import { analyzePassageDifficulty } from '@/services/reading/difficulty'
+import type { ReadingDifficultyReport } from '@/core/reading-difficulty'
 import { userText } from '@/ui/composables/errorText'
+import { getLearningSettings, updateLearningSettings } from '@/services/settings'
 
 const router = useRouter()
 const app = useApp()
@@ -32,8 +35,10 @@ const PAGE_SIZE = 20
 const loading = ref(true)
 const error = ref('')
 const packs = ref<AvailableReadingPack[]>([])
+const currentPackId = ref('')
 const passages = ref<ReadingPassage[]>([])
 const progress = ref<ReadingProgress[]>([])
+const continueDifficulty = ref<ReadingDifficultyReport>()
 const installing = ref(false)
 const installError = ref('')
 const confirmUninstall = ref(false)
@@ -42,8 +47,13 @@ const uninstalling = ref(false)
 const uninstallError = ref('')
 const visibleLimit = ref(PAGE_SIZE)
 
-/** 已安装（或是旧版本）的课文包；没有就进空态。 */
-const installed = computed(() => packs.value.find((pack) => pack.state !== 'available'))
+/** 已安装（或是旧版本）的课文包；多于一个时首页提供切换器，没有就进空态。 */
+const installedPacks = computed(() => packs.value.filter((pack) => pack.state !== 'available'))
+const installed = computed(
+  () =>
+    installedPacks.value.find((pack) => pack.packId === currentPackId.value) ??
+    installedPacks.value[0],
+)
 const installable = computed(() => packs.value.find((pack) => pack.state !== 'installed'))
 const packId = computed(() => installed.value?.packId ?? '')
 const packMeta = computed(() => installed.value?.installed)
@@ -82,6 +92,16 @@ const continuePct = computed(() => {
   if (!item) return 0
   return Math.round(((item.sentenceIndex + 1) / passage.sentences.length) * 100)
 })
+/** 继续卡上的生词密度（复用 D-249 词汇难度分析，只算当前这一篇，成本低）。 */
+const continueNewWordPct = computed(() =>
+  continueDifficulty.value ? Math.round(continueDifficulty.value.newWordRatio * 100) : null,
+)
+async function refreshContinueDifficulty(db: IDBDatabase): Promise<void> {
+  continueDifficulty.value = undefined
+  const passage = continuePassage.value
+  if (!passage) return
+  continueDifficulty.value = await analyzePassageDifficulty(db, passage).catch(() => undefined)
+}
 
 const unread = computed(() =>
   passages.value.filter((item) => !progressById.value.has(item.passageId)),
@@ -162,19 +182,26 @@ async function load(): Promise<void> {
     const db = app.db.value
     if (!db) return
     packs.value = await listAvailableReadingPacks(db)
-    const id = packs.value.find((pack) => pack.state !== 'available')?.packId
-    if (!id) {
+    const installedList = packs.value.filter((pack) => pack.state !== 'available')
+    const settings = await getLearningSettings(db)
+    const wanted = settings.currentReadingPackId
+    currentPackId.value =
+      wanted && installedList.some((pack) => pack.packId === wanted)
+        ? wanted
+        : (installedList[0]?.packId ?? '')
+    if (!currentPackId.value) {
       passages.value = []
       progress.value = []
       return
     }
     const [list, items] = await Promise.all([
-      listReadingPassages(db, id),
-      listReadingProgress(db, id),
+      listReadingPassages(db, currentPackId.value),
+      listReadingProgress(db, currentPackId.value),
     ])
     passages.value = list
     progress.value = items
     visibleLimit.value = PAGE_SIZE
+    await refreshContinueDifficulty(db)
   } catch (e) {
     error.value = userText(e)
   } finally {
@@ -195,6 +222,25 @@ async function install(): Promise<void> {
     installError.value = `安装失败：${userText(e)}`
   } finally {
     installing.value = false
+  }
+}
+
+/** D-268：切换当前课文包（多包时），并持久化到 settings.currentReadingPackId。 */
+async function switchPack(id: string): Promise<void> {
+  if (!id || id === currentPackId.value) return
+  const db = app.db.value
+  if (!db) return
+  currentPackId.value = id
+  error.value = ''
+  try {
+    await updateLearningSettings(db, { currentReadingPackId: id })
+    const [list, items] = await Promise.all([listReadingPassages(db, id), listReadingProgress(db, id)])
+    passages.value = list
+    progress.value = items
+    visibleLimit.value = PAGE_SIZE
+    await refreshContinueDifficulty(db)
+  } catch (e) {
+    error.value = userText(e)
   }
 }
 
@@ -258,6 +304,34 @@ async function uninstall(): Promise<void> {
 
     <div class="content content--float content--split content--col-b-plain content--module-home">
       <div class="col-a" data-reveal style="--i: 0">
+        <div
+          v-if="installedPacks.length >= 1"
+          class="section-switch"
+          role="tablist"
+          aria-label="选择课文包"
+        >
+          <button
+            v-for="pack in installedPacks"
+            :key="pack.packId"
+            class="section-switch__item"
+            :class="{ 'is-on': pack.packId === currentPackId }"
+            type="button"
+            role="tab"
+            :aria-selected="pack.packId === currentPackId"
+            @click="switchPack(pack.packId)"
+          >
+            {{ pack.name }}
+          </button>
+          <button
+            class="section-switch__item"
+            type="button"
+            aria-label="更多内容包"
+            @click="router.push({ name: 'packs', query: { section: 'reading' } })"
+          >
+            ＋ 更多内容包
+          </button>
+        </div>
+
         <section v-if="continuePassage" class="card card--float">
           <div class="card-banner">
             <span class="card-banner__label">继续上次</span>
@@ -278,7 +352,9 @@ async function uninstall(): Promise<void> {
           <div class="progress">
             <div class="progress__fill" :style="{ '--p': continuePct + '%' }" />
           </div>
-          <p class="meta">{{ passageMeta(continuePassage) }} · 已读 {{ continuePct }}%</p>
+          <p class="meta">
+            {{ passageMeta(continuePassage) }} · 已读 {{ continuePct }}%<template v-if="continueNewWordPct !== null"> · 生词约 {{ continueNewWordPct }}%</template>
+          </p>
           <button
             class="btn btn--primary btn--block"
             type="button"

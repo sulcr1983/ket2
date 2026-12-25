@@ -13,7 +13,7 @@ import { computed, onMounted, ref, shallowRef } from 'vue'
 import { useRouter } from 'vue-router'
 import { useApp } from '@/ui/composables/useApp'
 import SheetShell from '@/ui/components/SheetShell.vue'
-import { listWrongBook, type VocabularyItem } from '@/services/learning/library'
+import { listWrongBook, listLeechWords, LEECH_THRESHOLD, type VocabularyItem, type LeechWord } from '@/services/learning/library'
 import { userText } from '@/ui/composables/errorText'
 
 const router = useRouter()
@@ -23,6 +23,8 @@ const loading = ref(true)
 const error = ref('')
 // D-211：条目与详情只整体替换，使用 shallowRef 避免深度代理整个错题列表
 const items = shallowRef<VocabularyItem[]>([])
+/** D-270 顽固词（leeches）：反复答错/遗忘达到阈值的词，拎出来重点攻。 */
+const leech = shallowRef<LeechWord[]>([])
 const sort = ref<'recent' | 'count'>('recent')
 const detail = shallowRef<VocabularyItem>()
 const detailOpen = ref(false)
@@ -73,6 +75,9 @@ async function load(): Promise<void> {
     const db = app.db.value
     if (!db) return
     items.value = await listWrongBook(db)
+    leech.value = await listLeechWords(db, {
+      ...(app.currentPackId.value ? { packId: app.currentPackId.value } : {}),
+    }).catch(() => [])
   } catch (e) {
     error.value = userText(e)
   } finally {
@@ -159,7 +164,7 @@ onMounted(load)
         <button class="btn btn--primary" type="button" @click="load">重试</button>
       </div>
 
-      <div v-else-if="!items.length" class="empty" data-reveal style="--i: 0">
+      <div v-else-if="!items.length && !leech.length" class="empty" data-reveal style="--i: 0">
         <img class="empty__art" src="/assets/generated/emptyshelf-96@2x.webp" alt="" width="96" height="96" loading="lazy" decoding="async" />
         <p class="empty__title">错题本是空的</p>
         <p class="meta">拼写错 3 次或跳过单词会自动进来。</p>
@@ -169,6 +174,30 @@ onMounted(load)
       </div>
 
       <template v-else>
+        <!-- D-270 顽固词（Leech）：反复忘的词，拎出来重点攻 -->
+        <section v-if="leech.length" class="card stack stack--sm">
+          <div class="row row--between">
+            <span class="card__title">顽固词</span>
+            <span class="chip chip--coral">{{ leech.length }} 词</span>
+          </div>
+          <p class="meta">反复答错或遗忘达到 {{ LEECH_THRESHOLD }} 次的词，自动拎出来重点攻。</p>
+          <div class="wrong-list">
+            <div v-for="l in leech" :key="l.eid" class="wrong-row">
+              <span class="wrong-row__main">
+                <b>{{ l.w }}</b>
+                <span class="meta">{{ l.zh }}</span>
+              </span>
+              <span class="wrong-row__side">
+                <span class="chip chip--amber">忘 {{ Math.max(l.againCount, l.lapses) }} 次</span>
+              </span>
+            </div>
+          </div>
+          <button class="btn btn--primary btn--block" type="button" @click="drill(leech.map((l) => l.eid))">
+            练这些顽固词
+          </button>
+        </section>
+
+        <template v-if="items.length">
         <p class="section-title">待巩固单词</p>
         <div class="wrong-list">
           <button
@@ -191,6 +220,7 @@ onMounted(load)
         </div>
 
         <p class="meta center">目前这里只显示背单词的错题，其他模块的错题暂时不列。</p>
+        </template>
       </template>
     </div>
 

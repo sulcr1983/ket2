@@ -15,9 +15,9 @@ function readJson<T>(rel: string): T {
 }
 
 const NEW_PACKS = [
-  { packId: 'a2key-2022-sample', version: '2026.12.22.1', partIds: ['p2', 'p3', 'p4', 'p5'] },
-  { packId: 'cloze-passages-a2', version: '2026.12.22.1', partIds: ['p4', 'p5'] },
-  { packId: 'a2-mocktest', version: '2026.12.23.1', partIds: ['p1', 'p2', 'p3', 'p4', 'p5'] },
+  { packId: 'a2key-2022-sample', version: '2026.12.24.1', partIds: ['p2', 'p3', 'p4', 'p5'] },
+  { packId: 'cloze-passages-a2', version: '2026.12.24.1', partIds: ['p4', 'p5'] },
+  { packId: 'a2-mocktest', version: '2026.12.24.1', partIds: ['p1', 'p2', 'p3', 'p4', 'p5'] },
 ] as const
 
 describe('new quiz packs compatibility', () => {
@@ -49,7 +49,7 @@ describe('new quiz packs compatibility', () => {
   }
 
   it('A2 Key 样卷：Part 2 匹配与 Part 5 完形判分正确（答题卡口径）', () => {
-    const pack = readJson<QuizPack>('public/content/packs/a2key-2022-sample/2026.12.22.1/pack.json')
+    const pack = readJson<QuizPack>('public/content/packs/a2key-2022-sample/2026.12.24.1/pack.json')
     const solid = pack.questions.find((question) => question.id === 'a2k22r2q7')
     expect(solid?.type).toBe('mc3')
     expect(solid?.options).toEqual(['Tasha', 'Danni', 'Chrissie'])
@@ -71,7 +71,7 @@ describe('new quiz packs compatibility', () => {
   })
 
   it('课文自动完形：Part 4 选项含原文答案，Part 5 完形判分可用', () => {
-    const pack = readJson<QuizPack>('public/content/packs/cloze-passages-a2/2026.12.22.1/pack.json')
+    const pack = readJson<QuizPack>('public/content/packs/cloze-passages-a2/2026.12.24.1/pack.json')
     const mc = pack.questions.find((question) => question.type === 'mc3')
     expect(mc).toBeDefined()
     expect(mc?.options?.[mc?.answer ?? -1]).toBe(mc?.answerText)

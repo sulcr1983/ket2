@@ -23,8 +23,14 @@ export interface LearningSettings {
   byPack: Record<string, GateModules>
   spellMode: SpellMode
   autoSpeak: boolean
+  /** D-274：真题题目音频自动读题（进入题目即自动播放）；默认开。 */
+  quizAutoRead: boolean
   fontSize: FontSize
   currentPackId?: string
+  /** D-268：读课文模块当前选中的内容包（不覆盖词库指针 currentPackId）。 */
+  currentReadingPackId?: string
+  /** D-268：口语模块当前选中的内容包（不覆盖词库指针 currentPackId）。 */
+  currentSpeakingPackId?: string
 }
 
 export const DEFAULT_LEARNING_SETTINGS: LearningSettings = {
@@ -35,6 +41,7 @@ export const DEFAULT_LEARNING_SETTINGS: LearningSettings = {
   byPack: {},
   spellMode: 'tiles',
   autoSpeak: true,
+  quizAutoRead: true,
   fontSize: 'medium',
 }
 
@@ -73,9 +80,19 @@ function normalize(value: unknown): LearningSettings {
     byPack: normalizeByPack(raw.byPack),
     spellMode: raw.spellMode === 'keyboard' ? 'keyboard' : 'tiles',
     autoSpeak: typeof raw.autoSpeak === 'boolean' ? raw.autoSpeak : DEFAULT_LEARNING_SETTINGS.autoSpeak,
+    quizAutoRead:
+      typeof raw.quizAutoRead === 'boolean' ? raw.quizAutoRead : DEFAULT_LEARNING_SETTINGS.quizAutoRead,
     fontSize:
       raw.fontSize === 'small' || raw.fontSize === 'large' ? raw.fontSize : DEFAULT_LEARNING_SETTINGS.fontSize,
     currentPackId: typeof raw.currentPackId === 'string' && raw.currentPackId ? raw.currentPackId : undefined,
+    currentReadingPackId:
+      typeof raw.currentReadingPackId === 'string' && raw.currentReadingPackId
+        ? raw.currentReadingPackId
+        : undefined,
+    currentSpeakingPackId:
+      typeof raw.currentSpeakingPackId === 'string' && raw.currentSpeakingPackId
+        ? raw.currentSpeakingPackId
+        : undefined,
   }
 }
 
@@ -110,6 +127,9 @@ function assertPatch(patch: Partial<LearningSettings>): void {
   }
   if (patch.autoSpeak !== undefined && typeof patch.autoSpeak !== 'boolean') {
     throw new Error('autoSpeak must be boolean')
+  }
+  if (patch.quizAutoRead !== undefined && typeof patch.quizAutoRead !== 'boolean') {
+    throw new Error('quizAutoRead must be boolean')
   }
   if (patch.fontSize !== undefined && !['small', 'medium', 'large'].includes(patch.fontSize)) {
     throw new Error('fontSize must be small, medium or large')
