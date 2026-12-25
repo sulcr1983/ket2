@@ -1,0 +1,22 @@
+{
+  "version": "0.1.64",
+  "date": "2026-12-24",
+  "deployment": "018c19a0",
+  "previewUrl": "https://018c19a0.ket2.pages.dev",
+  "productionUrl": "https://ket2.pages.dev",
+  "entry": { "js": "assets/index-_w5QjQlo.js", "css": "assets/index-DNPvCd7P.css", "fingerprintMatch": true },
+  "precache": "17 entries 2133.44 KiB",
+  "check": "139 文件 / 816 项全过",
+  "checkProd": { "passed": 14, "failed": 0, "version": "v0.1.64", "changelog": "65 条" },
+  "audioR2": {
+    "q": "2135 uploaded, 0 failed (140.2MB)",
+    "s": "275 uploaded, 0 failed (6.9MB)",
+    "passage": "1739 uploaded, 0 failed (56.5MB)",
+    "spotChecks": "q001 / a2mt-p5-s35 / a2k22r2s1 / cz5-... / passage/cefr-a2-1-s1/0.mp3 / s/elllo-1451-01.mp3 / s/p2-01-f1-a.mp3 all 200 audio/mpeg"
+  },
+  "unverified": [
+    "生产环境新功能深度手测（Cloze 关卡、我的助记、听题目播放）— 由单测 + dev/构建校验覆盖",
+    "真机 iOS/Android 安装与离线"
+  ],
+  "rollbackTarget": "98843733 (0.1.63)"
+}

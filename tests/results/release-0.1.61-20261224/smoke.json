@@ -1,0 +1,30 @@
+{
+  "version": "0.1.61",
+  "date": "2026-12-24",
+  "deployment": "d55adae7",
+  "previewUrl": "https://d55adae7.ket2.pages.dev",
+  "productionUrl": "https://ket2.pages.dev",
+  "entry": {
+    "js": "assets/index-BwCFSuRr.js",
+    "css": "assets/index-DNPvCd7P.css",
+    "fingerprintMatch": true
+  },
+  "checkProd": { "passed": 14, "failed": 0, "version": "v0.1.61", "changelog": "62 条" },
+  "browserSmoke": {
+    "homeRendered": true,
+    "consoleErrors": 0,
+    "note": "首页 200 正常渲染；同标签页残留的 [vite] hot updated 为之前 dev 环境历史日志，非生产错误"
+  },
+  "userFlowDev": {
+    "readingHomeWordPct": "生词约 10%（继续卡）",
+    "readingQuiz": "读完页出现 3 题选词义，选对提交后「答对 3 / 3 题」",
+    "engine": "dev 5210 Playwright 实测"
+  },
+  "unverified": [
+    "生产环境新功能深度（生产 fresh IndexedDB 无阅读/口语已装包，未装包深测）",
+    "口语真机完整会话/录音链路",
+    "412/768/1024 三档截图",
+    "iOS/Android 真机安装与离线"
+  ],
+  "rollbackTarget": "d60c6f2a (0.1.60)"
+}

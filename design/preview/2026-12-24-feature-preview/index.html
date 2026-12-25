@@ -1,0 +1,365 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>口语 / 读课文 · 功能预览</title>
+<style>
+  :root{
+    --brand:#0d3b2e; --brand-2:#2f7d5f;
+    --mint-bg:#e7f4ec; --mint:#3f8f68; --mint-line:#b7dcc8;
+    --sky-bg:#e8f0fb; --sky:#3d6fb0;
+    --amber-bg:#fbf1de; --amber:#b6791f;
+    --coral-bg:#fbe7e3; --coral:#bd5142;
+    --violet-bg:#efeafc; --violet:#6b53b8;
+    --ink:#14211b; --muted:#5f6d64; --line:#e5e9e6; --card:#ffffff;
+    --r-lg:22px; --r-md:16px; --r-sm:12px;
+    --shadow:0 10px 30px rgba(20,45,35,.08), 0 2px 6px rgba(20,45,35,.05);
+    --shadow-sm:0 4px 14px rgba(20,45,35,.06);
+    --font:"PingFang SC","Microsoft YaHei",-apple-system,"Segoe UI",Roboto,system-ui,sans-serif;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;font-family:var(--font);color:var(--ink);
+    background:
+      radial-gradient(1200px 600px at 8% -10%, #dff0e7 0%, transparent 60%),
+      radial-gradient(1000px 500px at 100% 0%, #e6edfb 0%, transparent 55%),
+      linear-gradient(180deg,#f6faf7 0%, #f3f6f4 100%);
+    background-attachment:fixed; line-height:1.6;}
+  .wrap{max-width:960px;margin:0 auto;padding:28px 20px 80px}
+  header.top{text-align:center;padding:14px 0 8px}
+  .logo{width:56px;height:56px;border-radius:16px;display:inline-grid;place-items:center;
+    background:linear-gradient(135deg,var(--brand),var(--brand-2));color:#fff;font-weight:800;font-size:24px;
+    box-shadow:var(--shadow)}
+  h1{font-size:26px;margin:14px 0 4px;letter-spacing:.5px}
+  .sub{color:var(--muted);font-size:14px;margin:0}
+  .note{margin:16px auto 0;max-width:720px;font-size:13px;color:var(--muted);
+    background:rgba(255,255,255,.6);border:1px solid var(--line);border-radius:14px;padding:10px 14px}
+  .toc{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:20px 0 6px}
+  .toc a{font-size:13px;text-decoration:none;color:var(--brand);background:#fff;border:1px solid var(--line);
+    padding:7px 13px;border-radius:999px;box-shadow:var(--shadow-sm)}
+  .toc a:hover{background:var(--mint-bg)}
+
+  section.block{margin:34px 0}
+  .block-head{display:flex;align-items:flex-start;gap:12px;margin-bottom:14px}
+  .num{flex:none;width:36px;height:36px;border-radius:12px;display:grid;place-items:center;font-weight:800;
+    background:var(--mint-bg);color:var(--mint)}
+  .block-head h2{font-size:19px;margin:0}
+  .block-head p{margin:2px 0 0;color:var(--muted);font-size:13px}
+  .tags{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0 16px}
+  .tag{font-size:12px;padding:3px 10px;border-radius:999px;border:1px solid transparent}
+  .tag.src{background:var(--sky-bg);color:var(--sky)}
+  .tag.p0{background:var(--mint-bg);color:var(--mint);border-color:var(--mint-line)}
+  .tag.p1{background:var(--amber-bg);color:var(--amber)}
+  .tag.p2{background:var(--violet-bg);color:var(--violet)}
+
+  .glass{background:rgba(255,255,255,.78);backdrop-filter:blur(18px) saturate(1.15);
+    -webkit-backdrop-filter:blur(18px) saturate(1.15);border:1px solid rgba(255,255,255,.7);
+    border-radius:var(--r-lg);box-shadow:var(--shadow);padding:22px}
+
+  /* reading paragraph */
+  .reader{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+  @media(max-width:720px){.reader{grid-template-columns:1fr}}
+  .reader h3{font-size:15px;margin:0 0 10px;color:var(--muted);font-weight:600;letter-spacing:.5px}
+  .para{font-size:18px;line-height:2.2}
+  .w{cursor:pointer;border-radius:6px;padding:1px 2px;transition:.15s}
+  .w:hover{background:#00000008}
+  .st-new{color:var(--coral);border-bottom:2px dashed var(--coral)}      /* 未学：红色虚线下划线 */
+  .st-learn{color:var(--amber);border-bottom:2px solid var(--amber);background:var(--amber-bg)} /* 学习中：琥珀底+实线 */
+  .st-known{color:var(--mint);border-bottom:2px solid var(--mint)}        /* 已掌握：绿色实线 */
+  .zh{font-size:15px;color:var(--muted);line-height:2.1}
+  .legend{display:flex;gap:16px;flex-wrap:wrap;margin-top:16px;font-size:13px;color:var(--muted)}
+  .legend span{display:inline-flex;align-items:center;gap:6px}
+  .dot{width:14px;height:14px;border-radius:4px;display:inline-block}
+  .dot.n{background:var(--coral-bg);border:2px dashed var(--coral)}
+  .dot.l{background:var(--amber-bg);border:2px solid var(--amber)}
+  .dot.k{background:var(--mint-bg);border:2px solid var(--mint)}
+  .pop{display:inline-block;margin-top:14px;background:#fff;border:1px solid var(--line);border-radius:12px;
+    padding:10px 14px;box-shadow:var(--shadow-sm);font-size:14px}
+  .pop b{color:var(--brand)}
+
+  /* difficulty cards */
+  .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+  @media(max-width:720px){.cards{grid-template-columns:1fr}}
+  .pcard{background:#fff;border:1px solid var(--line);border-radius:var(--r-md);padding:16px;box-shadow:var(--shadow-sm)}
+  .pcard .name{font-weight:700;font-size:15px}
+  .pcard .meta{color:var(--muted);font-size:12.5px;margin:4px 0 10px}
+  .bar{height:8px;border-radius:999px;background:#eef2ef;overflow:hidden}
+  .bar i{display:block;height:100%;border-radius:999px}
+  .lv{display:inline-block;font-size:11px;font-weight:700;padding:2px 8px;border-radius:999px;margin-bottom:8px}
+  .lv.a2{background:var(--mint-bg);color:var(--mint)}
+  .lv.b1{background:var(--amber-bg);color:var(--amber)}
+
+  /* quiz */
+  .quiz{background:#fff;border:1px solid var(--line);border-radius:var(--r-md);padding:18px;box-shadow:var(--shadow-sm)}
+  .q{font-weight:600;margin:0 0 10px}
+  .opt{display:flex;align-items:center;gap:10px;padding:11px 14px;border:1.5px solid var(--line);
+    border-radius:12px;margin:8px 0;font-size:14.5px;cursor:pointer}
+  .opt .k{width:24px;height:24px;border-radius:8px;background:#f1f4f2;display:grid;place-items:center;font-weight:700;font-size:13px;color:var(--muted)}
+  .opt.correct{border-color:var(--mint);background:var(--mint-bg)}
+  .opt.correct .k{background:var(--mint);color:#fff}
+  .opt.wrong{border-color:var(--coral);background:var(--coral-bg)}
+  .explain{font-size:13px;color:var(--muted);border-top:1px dashed var(--line);margin-top:12px;padding-top:10px}
+
+  /* speaking */
+  .dialogue{display:flex;flex-direction:column;gap:12px}
+  .turn{display:flex;gap:12px}
+  .avatar{flex:none;width:38px;height:38px;border-radius:12px;display:grid;place-items:center;font-weight:700;color:#fff;font-size:13px}
+  .av-ex{background:var(--sky)} .av-me{background:var(--brand-2)}
+  .bubble{background:#fff;border:1px solid var(--line);border-radius:14px;padding:11px 15px;font-size:14.5px;box-shadow:var(--shadow-sm)}
+  .bubble.me{background:var(--mint-bg);border-color:var(--mint-line)}
+  .cmp{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:8px}
+  @media(max-width:720px){.cmp{grid-template-columns:1fr}}
+  .cmpbox{border-radius:12px;padding:12px 14px;font-size:14px;border:1px solid var(--line);background:#fff}
+  .cmpbox h4{margin:0 0 6px;font-size:12.5px;color:var(--muted);font-weight:600}
+  .miss{background:var(--coral-bg);color:var(--coral);border-radius:5px;padding:0 3px;font-weight:600}
+  .score{display:flex;align-items:center;gap:10px;margin-top:14px;font-size:13px;color:var(--muted)}
+  .score b{color:var(--amber)}
+  .phon{border-bottom:2px solid var(--amber)}
+
+  /* pack switcher */
+  .switcher{display:flex;gap:8px;margin-bottom:16px;flex-wrap:wrap}
+  .switcher .tab{font-size:13px;padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:#fff;color:var(--muted)}
+  .switcher .tab.on{background:var(--brand);color:#fff;border-color:var(--brand)}
+  .packrow{display:flex;align-items:center;gap:14px;background:#fff;border:1px solid var(--line);
+    border-radius:14px;padding:13px 16px;margin:10px 0;box-shadow:var(--shadow-sm)}
+  .cover{flex:none;width:44px;height:44px;border-radius:12px;background:linear-gradient(135deg,#dfeee6,#eaf1fb)}
+  .packrow .pt{flex:1;min-width:0}
+  .packrow .pt b{display:block;font-size:14.5px}
+  .packrow .pt span{display:block;color:var(--muted);font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .chip{font-size:12px;padding:4px 10px;border-radius:999px;border:1px solid var(--line);color:var(--muted);white-space:nowrap}
+  .chip.inst{background:var(--mint-bg);color:var(--mint);border-color:var(--mint-line)}
+
+  footer{text-align:center;color:var(--muted);font-size:12.5px;margin-top:44px;line-height:1.9}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div class="logo">S</div>
+    <h1>口语 / 读课文 · 功能预览</h1>
+    <p class="sub">把「调研到的可借鉴功能 + 已上线的多内容包」做成一屏可视原型，方便直观理解</p>
+    <div class="note">📌 这是<strong>视觉原型</strong>，用于讨论要不要做、做成什么样；不代表已实现。所有交互为示意。</div>
+    <nav class="toc">
+      <a href="#b1">① 阅读器 · 词状态着色</a>
+      <a href="#b2">② 篇目难度看板</a>
+      <a href="#b3">③ 读完理解小测</a>
+      <a href="#b4">④ 口语 · 参考对照 + 发音定位</a>
+      <a href="#b5">⑤ 多内容包 + 一句话简介（已上线）</a>
+      <a href="#b6">⑥ 背单词 · 值得借鉴</a>
+      <a href="#b7">⑦ 真题 · 值得借鉴</a>
+    </nav>
+  </header>
+
+  <!-- 1 词状态着色 -->
+  <section class="block" id="b1">
+    <div class="block-head"><div class="num">①</div>
+      <div><h2>阅读器 · 词状态着色</h2><p>读课文时，按这个词的记忆状态上不同颜色：没学过 / 正在学 / 已掌握</p></div>
+    </div>
+    <div class="tags"><span class="tag src">借鉴：LWT · Lute · LinguaCafe</span><span class="tag p0">P0 优先</span></div>
+    <div class="glass">
+      <div class="reader">
+        <div>
+          <h3>英文原文</h3>
+          <p class="para">
+            Mia <span class="w st-known">goes</span> to the <span class="w st-new">park</span> with her
+            <span class="w st-learn">dog</span>. She likes to run and play. The sun is
+            <span class="w st-new">warm</span> today, and the <span class="w st-known">sky</span> is blue.
+          </p>
+        </div>
+        <div>
+          <h3>中文对照</h3>
+          <p class="zh">米娅带着她的狗去公园。她喜欢跑跑玩玩。今天太阳很暖和，天空很蓝。</p>
+        </div>
+      </div>
+      <div class="legend">
+        <span><i class="dot n"></i> 没学过（点一下可加入背词）</span>
+        <span><i class="dot l"></i> 正在学（复习中）</span>
+        <span><i class="dot k"></i> 已掌握</span>
+      </div>
+      <div class="pop">🔍 点任意词弹出：<b>park</b> /pɑːk/ · n. 公园 · 例句 …　<span style="color:var(--mint)">＋加入背词</span></div>
+    </div>
+  </section>
+
+  <!-- 2 难度看板 -->
+  <section class="block" id="b2">
+    <div class="block-head"><div class="num">②</div>
+      <div><h2>篇目 / 内容包 难度看板</h2><p>一眼看出「有多难、生词多不多」，方便挑合适的篇目和包</p></div>
+    </div>
+    <div class="tags"><span class="tag src">借鉴：LingQ（Known Words 难度）</span><span class="tag p0">P0 优先</span></div>
+    <div class="cards">
+      <div class="pcard">
+        <span class="lv a2">A2</span>
+        <div class="name">A2 阅读课文</div>
+        <div class="meta">127 篇 · 逐句音频</div>
+        <div class="meta">生词占比 约 12%</div>
+        <div class="bar"><i style="width:12%;background:var(--mint)"></i></div>
+      </div>
+      <div class="pcard">
+        <span class="lv b1">B1</span>
+        <div class="name">B1 阅读课文</div>
+        <div class="meta">221 篇 · 逐句音频</div>
+        <div class="meta">生词占比 约 26%</div>
+        <div class="bar"><i style="width:26%;background:var(--amber)"></i></div>
+      </div>
+      <div class="pcard">
+        <span class="lv a2">A2</span>
+        <div class="name">New books this month</div>
+        <div class="meta">6 句 · 77 词</div>
+        <div class="meta">本篇生词 9% · 适合现在读</div>
+        <div class="bar"><i style="width:9%;background:var(--mint)"></i></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3 理解小测 -->
+  <section class="block" id="b3">
+    <div class="block-head"><div class="num">③</div>
+      <div><h2>读完 · 理解小测（2–3 题）</h2><p>读完立刻测「读懂了没」，给一点反馈，而不是点完就结束</p></div>
+    </div>
+    <div class="tags"><span class="tag src">借鉴：Duolingo Stories · ELLLO quiz</span><span class="tag p1">P1</span></div>
+    <div class="quiz">
+      <p class="q">Q1. What is the passage mainly about?</p>
+      <div class="opt"><span class="k">A</span> A girl learning to swim</div>
+      <div class="opt correct"><span class="k">B</span> A girl playing with her dog in the park ✓</div>
+      <div class="opt"><span class="k">C</span> A family moving house</div>
+      <div class="explain">解析：文中说「Mia goes to the park with her dog… likes to run and play」，故选 B。</div>
+    </div>
+  </section>
+
+  <!-- 4 口语 参考对照 + 发音定位 -->
+  <section class="block" id="b4">
+    <div class="block-head"><div class="num">④</div>
+      <div><h2>口语 · 参考表达对照 + 发音定位</h2><p>不只听整句分数，还标出「怎么说得更好」「哪几个词发音有问题」</p></div>
+    </div>
+    <div class="tags"><span class="tag src">借鉴：ELSA（发音定位）· Cambly（课后反馈）</span><span class="tag p1">P1</span></div>
+    <div class="glass">
+      <div class="dialogue">
+        <div class="turn"><div class="avatar av-ex">考</div>
+          <div class="bubble">What's your name? Can you <span class="phon">spell</span> your <span class="phon">family</span> name?</div></div>
+        <div class="turn"><div class="avatar av-me">我</div>
+          <div class="bubble me">My name is Xinxin. My family name is Su.</div></div>
+      </div>
+      <div class="cmp">
+        <div class="cmpbox">
+          <h4>你的回答</h4>
+          My name is Xinxin. My family name is Su.
+        </div>
+        <div class="cmpbox">
+          <h4>参考表达（还能这么说）</h4>
+          My name is Xinxin. My family name is Su <span class="miss">— S-U, Su.</span>
+        </div>
+      </div>
+      <div class="score">🎧 发音：<b>family</b> 78 分（重音偏后）、<b>spell</b> 85 分；整句 82 分 · 未要求满分</div>
+    </div>
+  </section>
+
+  <!-- 5 多内容包 + 简介 -->
+  <section class="block" id="b5">
+    <div class="block-head"><div class="num">⑤</div>
+      <div><h2>多内容包 + 一句话简介（本次已上线能力）</h2><p>阅读 / 口语都能装多个包、随时切换；每个包有一句话说明「这是啥」</p></div>
+    </div>
+    <div class="tags"><span class="tag p0">已实现</span><span class="tag src">本次交付</span></div>
+    <div class="glass">
+      <div class="switcher">
+        <span class="tab on">A2 阅读课文</span>
+        <span class="tab">B1 阅读课文</span>
+      </div>
+      <div class="packrow">
+        <div class="cover"></div>
+        <div class="pt"><b>A2 阅读课文</b><span>A2 级精选双语课文，逐句音频 + 点词查义，起步更轻松</span></div>
+        <span class="chip inst">已安装</span><span class="chip">切换</span>
+      </div>
+      <div class="packrow">
+        <div class="cover"></div>
+        <div class="pt"><b>B1 阅读课文</b><span>B1 进阶双语课文，逐句音频 + 点词查义，练 KET 长句阅读</span></div>
+        <span class="chip inst">已安装</span><span class="chip">切换</span>
+      </div>
+      <div class="packrow">
+        <div class="cover"></div>
+        <div class="pt"><b>ELLLO 双人对话</b><span>真实双人对话（ELLLO），先听对方说，再用参考表达接话</span></div>
+        <span class="chip">未安装</span><span class="chip">安装</span>
+      </div>
+      <div class="packrow">
+        <div class="cover"></div>
+        <div class="pt"><b>KET 口语演练 Part 1–2</b><span>KET Part 1 问答 + Part 2 看图说话，录音回答、逐轮反馈</span></div>
+        <span class="chip inst">已安装</span><span class="chip">切换</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6 背单词借鉴 -->
+  <section class="block" id="b6">
+    <div class="block-head"><div class="num">⑥</div>
+      <div><h2>背单词 · 值得借鉴的功能</h2><p>在现有「四关 + FSRS + 错词本」之外，可加的高性价比玩法</p></div>
+    </div>
+    <div class="tags"><span class="tag src">借鉴：Anki · 扇贝 · 墨墨 · Clozemaster</span><span class="tag p0">P0</span><span class="tag p1">P1</span></div>
+    <div class="glass">
+      <h3 style="margin:0 0 8px;font-size:15px;color:var(--muted)">① 例句挖空 · Cloze 关（P0 · 复用例句数据）</h3>
+      <div class="quiz">
+        <p class="q">Mia goes to the ______ with her dog. 选一个合适的词填空：</p>
+        <div class="opt correct"><span class="k">A</span> park ✓</div>
+        <div class="opt"><span class="k">B</span> warm</div>
+        <div class="opt"><span class="k">C</span> sky</div>
+        <div class="explain">在语境里认词、记搭配，比孤立背更牢；直接复用现有例句。</div>
+      </div>
+
+      <h3 style="margin:18px 0 8px;font-size:15px;color:var(--muted)">② 我的助记 + 词根词缀知识卡（P1 · 数据字段，不改交互）</h3>
+      <div class="pcard">
+        <div class="name">environment <span style="color:var(--muted);font-weight:400">/ɪnˈvaɪrənmənt/ n. 环境</span></div>
+        <div class="meta">词根 <b style="color:var(--violet)">environ</b>（环绕） + <b style="color:var(--violet)">-ment</b>（名词后缀）</div>
+        <div class="pop">✍️ 我的助记：<b>“环绕”着我们的一切 → 环境</b>（孩子可自己写一句 / 加张图，离线保存）</div>
+      </div>
+
+      <h3 style="margin:18px 0 8px;font-size:15px;color:var(--muted)">③ Leech 顽固词 + 复习热力图（P1 · 复用 FSRS 日志）</h3>
+      <div style="display:flex;gap:10px;flex-wrap:wrap">
+        <span class="chip" style="background:var(--coral-bg);color:var(--coral)">forget · 已忘 5 次</span>
+        <span class="chip" style="background:var(--amber-bg);color:var(--amber)">though · 已忘 3 次</span>
+        <span class="chip chip--outline">自动拎出来重点攻</span>
+      </div>
+      <div style="display:flex;gap:4px;margin-top:12px;flex-wrap:wrap">
+        <i style="width:16px;height:16px;border-radius:4px;background:#e7f4ec"></i><i style="width:16px;height:16px;border-radius:4px;background:#b7dcc8"></i><i style="width:16px;height:16px;border-radius:4px;background:#3f8f68"></i><i style="width:16px;height:16px;border-radius:4px;background:#2f7d5f"></i><i style="width:16px;height:16px;border-radius:4px;background:#e7f4ec"></i><i style="width:16px;height:16px;border-radius:4px;background:#b7dcc8"></i><i style="width:16px;height:16px;border-radius:4px;background:#e7f4ec"></i><i style="width:16px;height:16px;border-radius:4px;background:#3f8f68"></i><i style="width:16px;height:16px;border-radius:4px;background:#b7dcc8"></i><i style="width:16px;height:16px;border-radius:4px;background:#2f7d5f"></i><i style="width:16px;height:16px;border-radius:4px;background:#e7f4ec"></i><i style="width:16px;height:16px;border-radius:4px;background:#b7dcc8"></i><i style="width:16px;height:16px;border-radius:4px;background:#3f8f68"></i><i style="width:16px;height:16px;border-radius:4px;background:#e7f4ec"></i><i style="width:16px;height:16px;border-radius:4px;background:#b7dcc8"></i><i style="width:16px;height:16px;border-radius:4px;background:#e7f4ec"></i><i style="width:16px;height:16px;border-radius:4px;background:#2f7d5f"></i><i style="width:16px;height:16px;border-radius:4px;background:#b7dcc8"></i><i style="width:16px;height:16px;border-radius:4px;background:#3f8f68"></i><i style="width:16px;height:16px;border-radius:4px;background:#e7f4ec"></i><i style="width:16px;height:16px;border-radius:4px;background:#b7dcc8"></i>
+      </div>
+      <p class="meta" style="margin-top:8px">颜色越深 = 当天练得越多；一眼看到“最近有没有断”。</p>
+    </div>
+  </section>
+
+  <!-- 7 真题借鉴 -->
+  <section class="block" id="b7">
+    <div class="block-head"><div class="num">⑦</div>
+      <div><h2>真题 · 值得借鉴的功能</h2><p>现有「Part 练习 + 模拟考 + 解析 + 错题」之外的增强</p></div>
+    </div>
+    <div class="tags"><span class="tag src">借鉴：粉笔 · 考满分 · Anki · Echo-Loop</span><span class="tag p0">P0</span><span class="tag p1">P1</span></div>
+    <div class="glass">
+      <h3 style="margin:0 0 10px;font-size:15px;color:var(--muted)">① 模考报告升级：按 Part / 题型 + 趋势（P0 · 复用结果结构）</h3>
+      <div class="cards">
+        <div class="pcard"><div class="name">Part 1 告示</div><div class="meta">正确率 82%</div><div class="bar"><i style="width:82%;background:var(--mint)"></i></div></div>
+        <div class="pcard"><div class="name">Part 4 长文</div><div class="meta">正确率 61%</div><div class="bar"><i style="width:61%;background:var(--amber)"></i></div></div>
+        <div class="pcard"><div class="name">Part 5 完形</div><div class="meta">正确率 48%</div><div class="bar"><i style="width:48%;background:var(--coral)"></i></div></div>
+      </div>
+      <p class="meta" style="margin-top:10px">一眼看出薄弱 Part、看得到进步趋势，比一个总分更有指导。</p>
+
+      <h3 style="margin:18px 0 8px;font-size:15px;color:var(--muted)">② 难句 / 好题收藏 + 专项重练（P0 · 复用错题机制）</h3>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+        <span class="chip chip--outline">⭐ 长难句 ×6</span>
+        <span class="chip chip--outline">⭐ 易错完形 ×4</span>
+        <button class="btn btn--secondary btn--sm" type="button">用收藏组一套重练</button>
+      </div>
+
+      <h3 style="margin:18px 0 8px;font-size:15px;color:var(--muted)">③ 听力精听 / 跟读闭环（P1 · 需音频 + 讯飞）</h3>
+      <div class="packrow" style="border:none;box-shadow:none;padding:0">
+        <button class="btn btn--secondary btn--sm" type="button">🔊 播放本句</button>
+        <span class="grow" style="color:var(--muted);font-size:13.5px">“Where do you like to go shopping?”</span>
+        <span class="chip chip--mint">跟读 84 分</span>
+      </div>
+      <p class="meta">盲听 → 逐句精听 → 跟读评分，把听力也练成闭环。</p>
+    </div>
+  </section>
+
+  <footer>
+    <div>①②③④ 阅读/口语增强 · ⑤ 本次已上线 · ⑥ 背单词借鉴 · ⑦ 真题借鉴</div>
+    <div>原型仅示意交互与观感，最终实现以 spec / 设计规范为准 · 未部署</div>
+  </footer>
+</div>
+</body>
+</html>

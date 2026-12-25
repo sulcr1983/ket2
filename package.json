@@ -1,12 +1,12 @@
 {
   "name": "ket2",
-  "version": "0.1.60",
+  "version": "0.1.66",
   "private": true,
   "type": "module",
   "description": "小S英语 V3 · 家庭自用英语学习 PWA",
   "scripts": {
     "dev": "vite",
-    "build": "node scripts/check-release.mjs && node scripts/build-changelog-json.mjs && node scripts/sync-public-assets.mjs && vite build && node scripts/prepare-pool-gz.mjs && node scripts/prune-audio-core.mjs --apply",
+    "build": "node scripts/check-release.mjs && node scripts/build-changelog-json.mjs && node content/scripts/build-module-catalogs.mjs && node scripts/sync-public-assets.mjs && vite build && node scripts/prepare-pool-gz.mjs && node scripts/prune-audio-core.mjs --apply",
     "deploy": "node scripts/check-release.mjs && npm run check && npm run build && npx wrangler pages deploy dist --project-name=ket2 --branch=main",
     "preview": "vite preview",
     "test": "vitest run",
@@ -17,6 +17,7 @@
     "check:layout3": "node scripts/check-layout3.mjs",
     "check:portrait-density": "node scripts/check-portrait-density.mjs",
     "content:catalog": "node content/scripts/build-pack-catalog.mjs",
+    "content:catalog:modules": "node content/scripts/build-module-catalogs.mjs",
     "check:version": "node scripts/check-version.mjs",
     "check:release": "node scripts/check-release.mjs",
     "check:prod": "node scripts/check-prod.mjs",

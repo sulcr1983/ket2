@@ -60,6 +60,12 @@ function walk(dir, base = dir, out = []) {
 }
 
 const files = walk(audioDir)
+const only = arg('only', '')
+if (only) {
+  const matched = files.filter((f) => f.rel.startsWith(only))
+  files.length = 0
+  files.push(...matched)
+}
 if (limit > 0) files.length = Math.min(files.length, limit)
 if (dryRun) {
   const total = files.reduce((s, f) => s + fs.statSync(f.abs).size, 0)
