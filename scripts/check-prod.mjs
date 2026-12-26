@@ -155,7 +155,7 @@ async function main() {
       const browser = await chromium.launch({ executablePath, headless: true })
       try {
         const page = await browser.newPage()
-        await page.goto(`${BASE}/?smoke=${Date.now()}#/me`, { waitUntil: 'networkidle', timeout: 30000 })
+        await page.goto(`${BASE}/?smoke=${Date.now()}#/me`, { waitUntil: 'domcontentloaded', timeout: 30000 })
         // D-204：首启自动准备资源期间先显示进度屏，版本号要等准备完成后的「我的」页才出现
         await page
           .waitForFunction(() => /v\d+\.\d+\.\d+/.test(document.body.innerText || ''), null, { timeout: 90_000 })

@@ -13,7 +13,6 @@
 import { computed, onMounted, ref, shallowRef, watch } from 'vue'
 import { useRouter } from 'vue-router'
 import {
-  getStatsDashboard,
   STATS_MODULES,
   type DailyPoint,
   type ModuleStats,
@@ -25,6 +24,7 @@ import {
   type StatsWordItem,
 } from '@/services/stats'
 import { useApp } from '@/ui/composables/useApp'
+import { loadStatsDashboard } from '@/services/stats-worker-client'
 import { useVocabFilters, type VocabBucket } from '@/ui/composables/vocabFilters'
 import SheetShell from '@/ui/components/SheetShell.vue'
 import StatsCalendar from '@/ui/components/StatsCalendar.vue'
@@ -448,7 +448,7 @@ async function load() {
     await app.boot()
     const db = app.db.value
     if (!db) throw new Error('数据库还没准备好')
-    const next = await getStatsDashboard(db, {
+    const next = await loadStatsDashboard(db, {
       range: range.value,
       ...(selectedPackId.value ? { packId: selectedPackId.value } : {}),
       now: Date.now(),

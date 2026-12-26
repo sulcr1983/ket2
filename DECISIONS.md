@@ -1864,6 +1864,30 @@
 - **验证**：768 识别关 `.opts` 单列 704px；390 单列 358px；1024 仍两列 303×2（未动）；768 真题 pack-card 289×116 两行网格、标题单行；768 首页模块三列、宠物一行；typecheck、check:classes（538 类名）、首页/模块相关 7 文件 48 项测试通过。
 - **关联**：D-310；`docs/spec/12` §4.1/§4.2。
 
+#### D-312　游戏板块：双 3D 分期 + 独立切包指针 + 纯游戏成绩（2026-12-26，用户拍板）
+
+- **状态**：已定规格（执行文档与原型先行，产品代码未实施；未部署）。
+- **背景**：用户要求评估 `https://github.com/Mickxuanyuan/LittleBuilders` 与 `https://ccuchange.github.io/cakehu-3d/` 是否可融入 ket2，并明确「不考虑版权、自己用、关键是复用」「先完成整体调研和执行文档，不要动手写代码，最好先出原型图我测试过」「务必结合现在的系统状态，不同的词库包可以切换练习那种」。调研见 `delivery/research/2026-12-26-游戏板块开源调研.md`（不进 Git）。
+- **决策**：
+  1. **双 3D 都做、分两期、共用同一底座**：一期 3D 棋盘单词连连看（cakehu-3d 玩法，C 级参考自研）；二期 3D 小镇听音送货（LittleBuilders `town.mjs` + `island.ts` 单场景，B 级提取）。不移植 LittleBuilders 13 章 130 步、React/R3F 壳、`lb:*` 存档与内嵌 base64 音频。
+  2. **切包口径**：`settings` 新增独立指针 `currentGamePackId`，默认跟随 `currentPackId`；游戏内可切换 92 个已安装词库包（只列已安装），**不调用 `setCurrentPack`**，不影响背词当前包与关卡配置。切包后重抽题/重置送货题序。
+  3. **成绩口径**：纯游戏成绩（最高分、通关进度、本局词表）存 localStorage 纯 UI 偏好，**不写 IDB / FSRS / `card+review` 事务**，页面不直写 IDB。
+  4. **依赖与离线**：两期共享 `three@0.179.1` 一个依赖（与 LittleBuilders 上游同版本）；不引 Tone.js / Tailwind CDN / Google Fonts / React；程序化音效走 Web Audio 原生合成；词库、词音、词图以 ket2 为真源（优先 `image-choice-words.json` 570 条可图白名单 + `media-index.json` + `getWordAudio`），音频与可选模型走 R2 与 `content-media-v1` 运行时缓存，不进 Workbox 预缓存。
+  5. **门禁与原型先行**：纯规则进 `src/core/`，供词进 `src/services/content/`，渲染进 `src/ui/`；新页面类名登记到 `src/ui/components.css`/`patterns.css`，内联样式仅 CSS 自定义属性；`scripts/lib/page-audit.mjs` 与 `check-ui.mjs` 同步页面清单；实现前先在 `design/preview/2026-12-26-games/` 出两份零 CDN 可点测原型供用户验收。
+- **调研结论**：cakehu-3d 单文件 240,096 B / 4282 行、1 commit（2026-12-25）、0 stars、无 LICENSE、CDN 强依赖离线不可用 → C 级参考自研；LittleBuilders 19 stars、1 commit、React 19 + three 0.179.1 + R3F 9，最小 3D 闭包 `town.mjs` 2,616 B + `island.ts` 8,746 B + `house.mjs` 的 `roofs` → B 级提取适配。两仓库均无 LICENSE，按 D-107 家庭自用边界不阻塞开发，不对外分发。
+- **验证**：原型阶段在 375/412/768/1024/1280 五档视口点测；产品实现后 `npm run check` 全量通过、`check:browser` 五档与 `NODE_OPTIONS= npm run build` PWA 体积实测；未验证项不得标 DONE。
+- **关联**：D-107、D-174、D-268、D-283、D-311；`docs/spec/17-游戏模块.md`；`PRODUCT.md` §3.10；`TASKS.md` T-229～T-231。
+
+#### D-313　发布前全链路性能审计与两项低风险优化（P1 词池裁剪 / P2 统计 Worker）（2026-12-26）
+
+- **状态**：P1 / P2 已实施，`npm run check` 145 文件 / 848 项全绿，**已发布 0.1.79 生产**（deployment `485f4bc6`，`check:prod` 14/14、生产浏览器走查六模块 0 console error、统计页加载 `stats.worker`）。审计报告与对比见 `delivery/perf-audit-20261226/`（不进 Git）。
+- **背景**：发布前性能专项。第一阶段只读审计基于生产 `ket2.pages.dev` 浏览器实测、`fake-indexeddb` 直调真实查询函数压测 1k/10k/50k，以及 Worker/R2/Pages 线上只读测量；结论：整体健康，两大可优化点为**部署产物冗余**与**统计页全量聚合的主线程长任务**。
+- **决策 1（P1，低风险）**：`scripts/prepare-pool-gz.mjs` 在 gzip 之后，按「catalog 选中包 `pool.manifestPath` ∪ `catalog.poolVer` ∪ `DEFAULT_POOL_MANIFEST`」保留被引用词池版本，其余从 **dist** 删除；**不动 `public/content/pool` 源生成物**（内容版本发布后不可变），运行时零影响。keep 为空时跳过以免误删。实测 dist 161MB→104MB、pool 65MB→8MB。
+- **决策 2（P2，低风险）**：统计仪表盘聚合移入 module Worker（`stats.worker.ts` + `stats-worker-client.ts` 的 `loadStatsDashboard`，无 Worker 环境回退主线程），沿用 D-211/D-212 的 content/vocab worker 模式；**输出与语义完全不变**。**不采用「非全部范围按 ts 读 reviews」**——统计页的「复习留存率（含全部）」与「连续天数」为常驻显示，按范围读会算错。实测入口 JS +1KB、新增 18KB 按需 chunk；统计页 worker 在真实浏览器加载正常。
+- **依据**：`PERF-AUDIT.md`（环境/首屏/运行时/IDB/后端数据）、`OPTIMIZATION-RESULT.md`（前后对比与复测命令）。
+- **验证**：`npm run check` 145 文件 / 848 项全绿；`stats-worker.test.ts` 覆盖 worker 接线与主线程回退；`vite build` + `prepare-pool-gz` + `prune-audio-core` 后 dist 104MB。
+- **关联**：D-211、D-212、D-224、D-246、D-257。
+
 ## 3. 变更协议
 
 1. 新需求/修正先追加一条 D-xxx，注明“取代/补充 D-xxx”；不改写旧条目。

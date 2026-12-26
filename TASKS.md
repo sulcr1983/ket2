@@ -2,7 +2,7 @@
 
 > **地位**：MVP-1 的唯一执行任务板；不是产品/契约真源。任务范围、验收以 BLUEPRINT、PRODUCT、DECISIONS、docs/spec 为准。已完成任务（T-001～T-181）与证据原文按 `docs/spec/00` §4（D-225）归档在 `docs/archive/TASKS-已完成-2026-12-17.md`。
 >
-> **当前**：2026-12-26；**0.1.78 已部署生产**（deployment `d68665b6`，入口 `assets/index-BnOdWMD5.js`，`npm run check` **144 文件 / 846 项全过**、`npm run check:release` 通过、`npm run check:prod --skip-version` **13/13**，线上 `content/changelog.json` = `v0.1.78` / 79 条（完整浏览器版本读取因 networkidle 超时，改用 changelog 校验）；生产浏览器冒烟首跑已走完四关到结果页，26/28（仅本地音频 404，探测已改为 R2），后续两次在首启准备阶段点击超时（环境抖动，非 UI 回归）；本版为平板竖屏三端设计收口（识别关/词卡关/首页与背单词竖屏）；回滚目标上一生产 deployment `1b9b6b0c`（0.1.77）；无 `DOING`/`TODO`，阻塞 2 项（见 §2）。**本行是发布状态唯一真源**（D-225），其他文档只引用不抄写。
+> **当前**：2026-12-26；**0.1.79 已部署生产**（deployment `485f4bc6`，入口 `assets/index-BrF_xXng.js`，`npm run check` **145 文件 / 848 项全过**、`npm run check:release` 通过、`npm run check:prod` **14/14**（版本显示 v0.1.79、更新记录 v0.1.79·80 条、缺失资源 404、词库/词音/词图 200）；本版为发布前性能专项：P1 构建期裁剪未引用词池版本（dist 161MB→104MB）+ P2 统计聚合移入 Worker 带主线程回退；已把 `scripts/check-prod.mjs` 的 `networkidle` 等待改为 `domcontentloaded`（修掉首启装池导致的冒烟超时）；回滚目标上一生产 deployment `d68665b6`（0.1.78）；无 `DOING`/`TODO`，阻塞 2 项（见 §2）。**本行是发布状态唯一真源**（D-225），其他文档只引用不抄写。
 
 ---
 
@@ -37,6 +37,51 @@
 ---
 
 ## 2. 待办与阻塞（阻塞 2 项；含本轮新增已完成 T-182 / T-183 / T-184 / T-185 / T-186 / T-187 / T-188 / T-189 / T-201 / T-202 / T-204 / T-205 / T-206 / T-207 / T-208 / T-209）
+
+### 2026-12-26 游戏板块：调研 + 执行文档 + 原型先行（T-229 / T-230 / T-231，D-312）
+
+- [ ] **T-229 游戏板块整体调研与执行文档（D-312）** — 待办（文档已落地，待用户签核原型）
+  - 依赖：用户拍板「双 3D 都做 / 独立切包指针 / 纯游戏成绩」；D-107、D-174、D-268、D-283、D-311。
+  - 依据：D-312；`docs/spec/17-游戏模块.md`；`PRODUCT.md` §3.10；`delivery/research/2026-12-26-游戏板块开源调研.md`（本地物，不进 Git）。
+  - 交付物：
+    - [x] 调研报告（真实链接、版本/提交日期、无 LICENSE 与未核实标注、8 项维度、A–D 复用表、ket2 0.1.78 结合面）
+    - [x] 决策 D-312 + `docs/spec/17-游戏模块.md` + `PRODUCT.md` §3.10 + `BLUEPRINT.md` 分册登记
+    - [x] 本任务 T-229～T-231 验收登记
+  - 验收：调研结论有真实源码依据；文档与门禁不冲突（`npm run check` 全绿）；**不写产品代码、不部署**。
+  - 证据：待签核。
+
+- [ ] **T-230 两份 3D 游戏可点测原型（D-312）** — 待办（原型先行）
+  - 依赖：T-229 规格签核。
+  - 依据：D-312；`docs/spec/17-游戏模块.md` §6；`design/preview/2026-12-26-games/`。
+  - 交付物：
+    - [ ] `index.html`：3D 棋盘连连看（中英配对、旋转/缩放、提示/洗牌/冰冻、计时连击、本局词表复读、切包下拉、完成页，零 CDN）
+    - [ ] `town.html`：3D 小镇送货（视角旋转/缩放/昼夜、居民听音二选一、真实词音与词图、送达反馈、切包下拉、本地进度模拟）
+    - [ ] `README.md`：五档视口（375/412/768/1024/1280）与交互测试清单、待用户确认问题
+  - 验收：零 CDN、离线可打开；覆盖五档视口；字体/配色沿用 ket2 tokens；**不碰 `src/` 生产代码**。
+  - 证据：待用户实测签核。
+
+- [ ] **T-231 游戏板块产品实现（D-312；原型验收后开工）** — 待办
+  - 依赖：T-230 用户原型验收通过；`three@0.179.1` 引入后的 PWA 体积评估。
+  - 依据：D-312；`docs/spec/17-游戏模块.md`。
+  - 交付物（分期）：
+    - [ ] 底座：`settings.currentGamePackId` 独立指针默认跟随 `currentPackId`；`src/core/` 纯规则；`src/services/content/` 供词与媒体；共享 `three@0.179.1` + Web Audio 合成音效；成绩仅 localStorage
+    - [ ] 一期：3D 棋盘单词连连看（路由、首页入口、类名登记、页面清单同步）
+    - [ ] 二期：3D 小镇听音送货（提取 `town.mjs` + `island.ts` + `house.mjs` 的 `roofs`，Vue 化渲染循环与 `dispose()`）
+  - 验收：`npm run check` 全量通过；`check:browser` 五档视口；`NODE_OPTIONS= npm run build` 核 PWA 体积与离线；Playwright 实测 412/1024 拾取、旋转缩放、词音播放、切包；不部署（真实部署需用户明确授权）。
+  - 证据：待实施。
+
+### 2026-12-26 发布前全链路性能审计 + P1/P2 优化（T-232，D-313）
+
+- [x] **T-232 全链路性能审计与两项低风险优化（D-313）** — DONE 2026-12-26（**已部署 0.1.79 / deployment `485f4bc6`**）
+  - 依据：D-313；报告 `delivery/perf-audit-20261226/PERF-AUDIT.md`、`OPTIMIZATION-RESULT.md`（不进 Git）。
+  - 交付物：
+    - [x] 第一阶段只读审计：生产浏览器实测首屏/运行时、`fake-indexeddb` 直调真实查询函数压测 1k/10k/50k、Worker/R2/Pages 线上只读测量
+    - [x] P1（低风险）：`scripts/prepare-pool-gz.mjs` 构建期裁剪未引用词池版本，dist 161MB→104MB（pool 65MB→8MB），不动源生成物
+    - [x] P2（低风险）：统计聚合移入 module Worker（`stats.worker.ts` + `stats-worker-client.ts`，带主线程回退），语义不变；未采用会算错常驻指标的「按范围读 reviews」
+    - [x] 单测 `src/services/stats-worker.test.ts` + 全量门禁
+    - [x] 冒烟门禁稳定性：`scripts/check-prod.mjs` 的 `waitUntil` 由 `networkidle` 改 `domcontentloaded`（修首启装池导致的 30s 超时）
+  - 验收：`npm run check` 145 文件 / 848 项全绿；`vite build`+`prepare-pool-gz`+`prune-audio-core` 后 dist 104MB；统计页浏览器加载 `stats.worker` 正常、无报错。
+  - 证据：`npm run check` 全绿；`npm run check:prod` **14/14**（版本显示 v0.1.79、更新记录 v0.1.79·80 条、入口一致、缺失 404、媒体 200）；生产浏览器走查六模块 0 console error、统计页加载 `stats.worker` 正常；dist 裁剪前后 161MB→104MB；**已部署 0.1.79 / deployment `485f4bc6`**（回滚目标 0.1.78 `d68665b6`）。
 
 ### 2026-12-25 词汇配图 + 听音辨图 + 听力训练（T-219 / T-220 / T-221，D-277/278/279/280/282）
 
