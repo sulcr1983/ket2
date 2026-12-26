@@ -24,22 +24,6 @@ export type SyncKind =
   | 'speakingResult'
   | 'pack'
 
-export const SYNC_KINDS: readonly SyncKind[] = [
-  'review',
-  'event',
-  'card',
-  'pet',
-  'setting',
-  'wordDay',
-  'partProgress',
-  'readingProgress',
-  'quizSession',
-  'quizResult',
-  'speakingSession',
-  'speakingResult',
-  'pack',
-]
-
 export interface SyncRecord {
   kind: SyncKind
   id: string

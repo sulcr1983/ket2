@@ -67,11 +67,6 @@ export function loadSpeakingPackSourcesFromPublic(): Promise<readonly SpeakingPa
   return cachedSources
 }
 
-/** 测试用：清掉目录缓存，避免用例之间互相污染。 */
-export function resetSpeakingCatalogCache(): void {
-  cachedSources = null
-}
-
 export type AvailableSpeakingPackState = 'available' | 'installed' | 'needsUpdate'
 
 export interface AvailableSpeakingPack extends SpeakingPackSource {

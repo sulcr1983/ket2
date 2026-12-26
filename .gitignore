@@ -65,5 +65,12 @@ vibe_images/
 # ---- AI 工作区（本地记忆，非项目文件；D-091）----
 .workbuddy/
 
+# ---- AI 工具工作目录（Reasonix 本地 attachments/skills/tasks，非项目文件）----
+.reasonix/
+
 # ---- 临时 git worktree（并行会话的干净副本，不参与项目扫描）----
 .wt-*/
+
+# ---- 测试/审计运行产物（可再生；历史快照已归档到仓库外，不入 Git）----
+# 见 CLEANUP_EXECUTION_REPORT.md / CLEANUP_ARCHIVE_MANIFEST.md
+tests/results/

@@ -63,10 +63,6 @@ export function unlockAudioOnFirstGesture(): void {
   }
 }
 
-export function isAudioUnlocked(): boolean {
-  return unlocked
-}
-
 /**
  * 自动播放被拦截时登记补播；已解锁则立即执行。
  * 用 key 去重，并返回取消函数，避免换词后还补播旧词。

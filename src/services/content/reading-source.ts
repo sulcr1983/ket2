@@ -67,11 +67,6 @@ export function loadReadingPackSourcesFromPublic(): Promise<readonly ReadingPack
   return cachedSources
 }
 
-/** 测试用：清掉目录缓存，避免用例之间互相污染。 */
-export function resetReadingCatalogCache(): void {
-  cachedSources = null
-}
-
 export type AvailableReadingPackState = 'available' | 'installed' | 'needsUpdate'
 
 export interface AvailableReadingPack extends ReadingPackSource {

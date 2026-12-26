@@ -614,13 +614,6 @@ export function sampleMockQids(
   return picked.flat()
 }
 
-/** D-274：练习开局打乱题目顺序（每次进入都不同，避免背题序）；模拟考用 sampleMockQids 另行抽题。 */
-export function shuffleQids(qids: readonly string[], random: () => number = Math.random): string[] {
-  const list = [...qids]
-  shuffleInPlace(list, random)
-  return list
-}
-
 /* ============================================================
    成绩报告与错题快照
    ============================================================ */

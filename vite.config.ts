@@ -105,8 +105,6 @@ const uiTheme = {
   },
 }
 
-console.log('[VITE-CONFIG] uiTheme.button 传入了吗 =', !!uiTheme.button, '| colors =', JSON.stringify(uiTheme.colors))
-
 export default defineConfig(({ mode }) => {
   const env = loadEnv(mode, process.cwd(), '')
   const audioBase = String(env.VITE_AUDIO_BASE || '').replace(/\/+$/, '')

@@ -23,12 +23,6 @@ export function useUpdateNotice() {
   return { notice }
 }
 
-export function hideUpdateNotice(): void {
-  window.clearTimeout(timer)
-  timer = undefined
-  notice.value = null
-}
-
 /** 全站统一更新提示：不阻塞操作，不含按钮；自动更新由壳负责。 */
 export function showUpdateNotice(
   kind: UpdateNoticeKind,

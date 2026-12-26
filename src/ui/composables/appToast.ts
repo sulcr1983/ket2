@@ -39,8 +39,3 @@ export function showAppToast(text: string, tone: AppToastTone = 'ok', durationMs
   toasts.value = [...toasts.value, { id, tone, text }].slice(-3)
   if (durationMs > 0) window.setTimeout(() => dismissAppToast(id), durationMs)
 }
-
-export const toastOk = (text: string, durationMs?: number): void => showAppToast(text, 'ok', durationMs)
-export const toastInfo = (text: string, durationMs?: number): void => showAppToast(text, 'info', durationMs)
-export const toastWarn = (text: string, durationMs?: number): void => showAppToast(text, 'warn', durationMs)
-export const toastError = (text: string, durationMs?: number): void => showAppToast(text, 'error', durationMs)

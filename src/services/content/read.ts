@@ -39,15 +39,6 @@ export async function getEntry(db: IDBDatabase, eid: string): Promise<PoolEntry 
   return get<PoolEntry>(db, 'entries', eid)
 }
 
-export async function getPackEntries(db: IDBDatabase, pack: PackRecord): Promise<PoolEntry[]> {
-  const entries = await Promise.all(pack.words.map((word) => getEntry(db, word.eid)))
-  return entries.filter((entry): entry is PoolEntry => Boolean(entry))
-}
-
-export async function getCard(db: IDBDatabase, cardKey: string) {
-  return get<Record<string, unknown>>(db, 'cards', cardKey)
-}
-
 export function packMetaOf(pack: PackRecord): PackMeta {
   const parts: PackPart[] = pack.parts ?? []
   const counts = new Map<string, number>()

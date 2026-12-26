@@ -1,7 +1,0 @@
-{
-  "check": { "files": 60, "tests": 254, "ok": true },
-  "typecheck": true,
-  "build": { "ok": true, "fingerprint": "assets/index-Y_t4fE2a.js" },
-  "pwaShell": { "ok": true, "entries": 52, "forbiddenHits": 0 },
-  "productionSmoke": { "passed": 20, "total": 20, "consoleErrors": 0 }
-}

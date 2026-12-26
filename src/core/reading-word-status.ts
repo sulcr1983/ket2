@@ -10,8 +10,6 @@
 
 export type ReadingWordState = 'learning' | 'known' | 'ignored'
 
-export const READING_WORD_STATES: readonly ReadingWordState[] = ['learning', 'known', 'ignored']
-
 export interface ReadingWordStatusItem {
   state: ReadingWordState
   /** 最近一次标记时间（ms）。 */

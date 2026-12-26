@@ -609,9 +609,3 @@ export function assertPackCoverage(pack: WordPack, pool: PoolData): void {
   const missing = pack.words.map((word) => word.eid).filter((eid) => !eids.has(eid))
   if (missing.length) fail(`pack entries missing from pool: ${missing.join(',')}`)
 }
-
-export function entryForEid(pool: PoolData, eid: string): PoolEntry {
-  const entry = pool.entries.find((item) => item.eid === eid)
-  if (!entry) fail(`entry not found: ${eid}`)
-  return entry
-}
