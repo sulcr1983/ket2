@@ -21,7 +21,7 @@
 
 | 状态 | 数量 | 说明 |
 |---|---:|---|
-| 已完成 | 174 | T-001～T-181 归档 141 项（`docs/archive/TASKS-已完成-2026-12-17.md`）+ TASKS.md 当前 33 项（含 2026-12-23～24 T-201 / T-202 / T-204 / T-205 / T-206 / T-207 / T-208 / T-209 / T-210 / T-211 / T-212、2026-12-27 T-233 听音连单词、T-235 / T-236 平板可读性与布局修复） |
+| 已完成 | 175 | T-001～T-181 归档 141 项（`docs/archive/TASKS-已完成-2026-12-17.md`）+ TASKS.md 当前 34 项（含 2026-12-23～24 T-201 / T-202 / T-204 / T-205 / T-206 / T-207 / T-208 / T-209 / T-210 / T-211 / T-212、2026-12-27 T-233 听音连单词、T-235 / T-236 / T-237 平板可读性与布局修复） |
 | 待办 | 0 | — |
 | 阻塞 | 2 | T-104（仅缺 T-104c 真实双设备验证）、T-106（真机验收待用户执行） |
 | 末位验收 | 0 | — |
@@ -32,7 +32,7 @@
 
 **时间盒**：D-064 目标 2026-12-20 全量 MVP-1（目标非承诺；未达只调日期不砍功能，改期需用户确认）。
 
-**状态口径**（D-092）：完成数与测试数以实测为准；`npm run check` 当前 **153 文件 / 936 项全过**（7 步：`check:static` + `typecheck` + `test` 三路并行；2026-12-27 实测，含 D-329 R2 内容分发、D-330 / D-331 平板可读性与布局修复）。
+**状态口径**（D-092）：完成数与测试数以实测为准；`npm run check` 当前 **153 文件 / 936 项**（7 步：`check:static` + `typecheck` + `test`；2026-12-27 实测，含 D-329 R2 内容分发、D-330～D-332 平板可读性与布局修复）。注：`scripts/lib/content-plan.test.mjs`、`src/services/system/first-run.test.ts` 两个重测试（17–27s）在全量 153-worker 并发下偶发超时抖动，单独重跑 13/13 通过；`check:static`（version/layout/classes/inline/css）与 `typecheck` 稳定通过。
 
 ---
 
@@ -82,6 +82,17 @@
     - [x] 冒烟门禁稳定性：`scripts/check-prod.mjs` 的 `waitUntil` 由 `networkidle` 改 `domcontentloaded`（修首启装池导致的 30s 超时）
   - 验收：`npm run check` 145 文件 / 848 项全绿；`vite build`+`prepare-pool-gz`+`prune-audio-core` 后 dist 104MB；统计页浏览器加载 `stats.worker` 正常、无报错。
   - 证据：`npm run check` 全绿；`npm run check:prod` **14/14**（版本显示 v0.1.79、更新记录 v0.1.79·80 条、入口一致、缺失 404、媒体 200）；生产浏览器走查六模块 0 console error、统计页加载 `stats.worker` 正常；dist 裁剪前后 161MB→104MB；**已部署 0.1.79 / deployment `485f4bc6`**（回滚目标 0.1.78 `d68665b6`）。
+
+### 2026-12-27 听音连单词竖屏（768）改造为紧凑积木式居中（T-237，D-332）
+
+- [x] **T-237 听音连单词平板竖屏改「紧凑积木式居中」、控件放大到平板尺寸（D-332）** — DONE 2026-12-27
+  - 依据：用户 2026-12-27 反馈「听音连单词（768 竖屏）太丑了，用 ui-ux-pro-max skill 诊断」；D-332；ui-ux-pro-max 检索（Kids Learning → Claymorphism + Vibrant & Block-based；触控 ≥44px / ≥8px 间距）。
+  - 交付物：
+    - [x] `src/ui/components.css`：竖屏（768–1023）不再纵向拉伸（去 `flex:1`/`space-evenly`，改 `justify-content: safe center` + `flex:0 0 auto` 紧凑居中）；`--lm-row: calc(var(--tap-opt)*2 + var(--space-2))`（62→132）、单词 `--fs-h1`、喇叭图标 36、内边距/列距放大；顶部工具行/状态条同步放大（按钮 ≥44、chip/进度点/字号加大）。
+    - [x] `src/ui/pages/tablet-ui-fixes.test.ts`：竖屏断言更新为「紧凑居中 + 平板放大 + 无 `space-evenly`」。
+    - [x] 同步 `docs/spec/18` §4 / AC-LM31、`docs/spec/14` 三端布局表、`DECISIONS.md` D-332。
+  - 验收：768 竖屏棋盘 704×638、左右两列各 323、四行 y≈290/442/594/746（行距 ~20）、喇叭 133px、内容居中（起 y≈161）、无横向溢出、0 console error；`npm run check:css` 通过；`tablet-ui-fixes.test.ts` 4/4。**未部署**。
+  - 证据：`tests/results/ui-fix-20261227/listen-match-768-d332.png`；`DECISIONS.md` D-332；`npx vitest run src/ui/pages/tablet-ui-fixes.test.ts`。
 
 ### 2026-12-27 真题解析可滚动 + 听音连单词竖屏单列（T-236，D-331）
 

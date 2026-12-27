@@ -58,7 +58,7 @@ describe('tablet legibility & listening-match balance (D-330)', () => {
     )
   })
 
-  it('portrait tablet listening-match is single column with tools/status on top and fills height (D-331)', () => {
+  it('portrait tablet listening-match is single column, chunky and centered (D-331 / D-332)', () => {
     const components = read('src/ui/components.css')
     const at768 = components.indexOf('@container app (min-width: 768px) {', components.indexOf('.lm-screen {'))
     const atPortrait = components.indexOf('@container app (min-width: 768px) and (max-width: 1023px) {', at768)
@@ -73,8 +73,12 @@ describe('tablet legibility & listening-match balance (D-330)', () => {
     expect(block768).not.toContain('.lm-side { display: flex; }')
     expect(block768).toContain('.lm-layout { display: flex; flex-direction: column;')
     const portrait = components.slice(atPortrait, at1024)
-    expect(portrait).toContain('flex: 1 1 auto;')
-    expect(portrait).toContain('justify-content: space-evenly;')
+    // D-332：紧凑积木式居中（不再纵向拉伸、不再 space-evenly 撑大间距）
+    expect(portrait).toContain('--lm-row: calc(var(--tap-opt) * 2 + var(--space-2));')
+    expect(portrait).toContain('justify-content: safe center;')
+    expect(portrait).toContain('flex: 0 0 auto;')
+    expect(portrait).toContain('.lm-word { font-size: var(--fs-h1); }')
+    expect(portrait).not.toContain('justify-content: space-evenly;')
     const block1024 = components.slice(at1024)
     expect(block1024).toContain('.lm-status--main { display: none; }')
     expect(block1024).toContain('.lm-head-tools { display: none; }')

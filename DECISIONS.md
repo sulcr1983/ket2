@@ -2073,6 +2073,18 @@
 - **验证（2026-12-27 实测）**：768 竖屏 → 棋盘卡 704×792、左右两列各 323、四行 y≈280/454/628/801 均分、`sideDisplay none`、`statusMain flex`、`headTools flex`、`bodyH === viewportH 1024`；1024 横屏保持两栏（卡 650×414、左右各 296、side flex）。真题「看解析」→ `.qcard__side` `overflow-y: auto`、滚动后解析完整进入视口（底 667 < 底栏 684），截图 `tests/results/ui-fix-20261227/`（`listen-match-768-d331b.png`、`exam-explain-1024-after.png` / `-scrolled.png`）。
 - **关联**：D-292、D-296、D-330、D-322；T-235、T-236；spec 18 §4、spec 14 三端布局表。
 
+#### D-332　听音连单词平板竖屏（768–1023）改「紧凑积木式居中」、控件放大到平板尺寸（2026-12-27，ui-ux-pro-max 诊断；取代 D-331 的纵向拉伸形态）
+
+- **状态**：已实施（2026-12-27）。`src/ui/components.css`、`src/ui/pages/tablet-ui-fixes.test.ts`、`docs/spec/18`、`docs/spec/14`。**未部署**。
+- **背景**：用户 2026-12-27 反馈 D-331 后的 768 竖屏「太丑了」，要求用 `ui-ux-pro-max` skill 诊断。
+- **诊断（ui-ux-pro-max 本地检索）**：产品类型命中 **Kids Learning (ABC & Math)** → 推荐风格 **Claymorphism + Vibrant & Block-based**（soft 3D / chunky / 厚边 3–4px / 圆角 16–24px / 双阴影 / 糖果色）；触控规则要求相邻目标 ≥8px 间距、最小 44px。对照 D-331 实现：棋盘被硬拉成 792 高整屏卡片、4 个 78px 控件被 `space-evenly` 撑出 100–170px 间距 → **控件偏小 + 行距过大 + 顶上留白 ~170px，空散不像积木**；顶部工具行/状态条仍为手机尺寸（小 chip、小按钮、小进度点），768 宽上显小气。
+- **决策**（取代 D-331 竖屏形态，横屏两栏与真题解析滚动不变）：
+  1. 竖屏不再纵向拉伸：去掉 `flex: 1 1 auto` / `justify-content: space-evenly`，改 `.lm-content { justify-content: safe center }`（溢出退贴顶）、`.lm-layout/.lm-main-col > .lm-card { flex: 0 0 auto }`，棋盘为**紧凑积木式卡片**整体居中。
+  2. 控件放大到平板尺寸：`--lm-row: calc(var(--tap-opt) * 2 + var(--space-2))`（62 → 132）、单词字号 `--fs-h1`、喇叭图标 `calc(var(--icon-lg) + var(--space-2))`（28 → 36）、内边距 `--space-6 / --space-5`、列距 `--space-6`、行距受控 `--space-5`。
+  3. 顶部工具行/状态条同放大：按钮 `min-height: var(--tap-min)`、chip 加大、进度点 `--space-4`、轮次/最快字号 `--fs-body`。
+- **验证（2026-12-27 实测）**：768 竖屏 → 棋盘卡 704×638、左右各 323、四行 y≈290/442/594/746（行距 ~20）、喇叭 133px、内容起 y≈161（居中、上下留白均衡），`sideDisplay none`、`statusMain flex`、`headTools flex`、无横向溢出、0 console error。截图 `tests/results/ui-fix-20261227/listen-match-768-d332.png`。`npm run check:css` 通过（1630 块 / 0 裸 px / 0 未登记 !important）；`tablet-ui-fixes.test.ts` 断言更新为「紧凑居中 + 平板放大」并 4/4 通过。
+- **关联**：D-317 / D-318 / D-321 / D-324（布局与令牌）、D-330（两列等宽）、D-331（横屏两栏 / 解析滚动保留）；T-236、T-237；spec 18 §4 / AC-LM31、spec 14 三端布局表。
+
 ## 3. 变更协议
 
 1. 新需求/修正先追加一条 D-xxx，注明“取代/补充 D-xxx”；不改写旧条目。

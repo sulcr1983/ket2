@@ -7086,12 +7086,24 @@ button.slot {
   /* D-324：平板提示条一行展示（单词 · 中文 · 大概内容），太长再自动折行居中 */
   .lm-hint { flex-direction: row; flex-wrap: wrap; align-items: baseline; justify-content: center; gap: var(--space-1) var(--space-3); padding: var(--space-2) var(--space-4); }
 }
-/* D-331：平板竖屏（768–1023）单列后，棋盘纵向吃满剩余高度、四行均分，避免棋盘下方大片留白 */
+/* D-332（ui-ux-pro-max 诊断：Kids Learning → Claymorphism / Vibrant & Block-based，chunky、厚边、圆角、糖果色）：
+   平板竖屏（768–1023）不再把棋盘硬拉满整屏（4 个 78px 控件被撑出 100–170px 间距，空散）；改「紧凑积木式居中」：
+   控件放大到平板尺寸（行高 94、单词 --fs-h1、喇叭图标 --icon-lg）、行距受控、整体安全居中（溢出退贴顶）；
+   顶部工具行/状态条同步放大（最小 44 触控）。 */
 @container app (min-width: 768px) and (max-width: 1023px) {
-  .lm-content { min-height: 0; }
-  .lm-layout { flex: 1 1 auto; min-height: 0; }
-  .lm-main-col { flex: 1 1 auto; min-height: 0; }
-  .lm-col { justify-content: space-evenly; }
+  .lm-screen { --lm-row: calc(var(--tap-opt) * 2 + var(--space-2)); }
+  .lm-content { justify-content: safe center; }
+  .lm-layout { flex: 0 0 auto; }
+  .lm-main-col { flex: 0 0 auto; gap: var(--space-4); }
+  .lm-main-col > .lm-card { flex: 0 0 auto; }
+  .lm-card { padding: var(--space-6) var(--space-5); column-gap: var(--space-6); }
+  .lm-col { gap: var(--space-5); }
+  .lm-audio svg { width: calc(var(--icon-lg) + var(--space-2)); height: calc(var(--icon-lg) + var(--space-2)); }
+  .lm-word { font-size: var(--fs-h1); }
+  .lm-head-tools .btn { min-height: var(--tap-min); padding-inline: var(--space-4); font-size: var(--fs-body); }
+  .lm-head-tools .lm-pack-chip { padding: var(--space-2) var(--space-4); font-size: var(--fs-body); }
+  .lm-pip { width: var(--space-4); height: var(--space-4); }
+  .lm-round, .lm-best { font-size: var(--fs-body); }
 }
 
 @container app (min-width: 1024px) and (orientation: landscape) {
