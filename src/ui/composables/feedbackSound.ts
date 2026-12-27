@@ -74,3 +74,77 @@ export function playCorrectSound(): void {
     // 音频不可用不影响答题流程
   }
 }
+
+/**
+ * 答错提示音：低沉双音「咚咚」（D-314）。
+ *
+ * 参考 ClassManagementSuite `lt-audio-fx.js` 的 bad 音效参数：
+ * 三角波 220→170Hz（0.16s）与 155→125Hz（0.22s），间隔 0.12s，音量克制，
+ * 与答对上行「叮」明显区分。无 AudioContext 时静默降级，不抛错。
+ */
+export function playWrongSound(): void {
+  const c = getCtx()
+  if (!c) return
+  try {
+    if (c.state === 'suspended') void c.resume().catch(() => undefined)
+    const now = c.currentTime
+    const notes = [
+      { from: 220, to: 170, start: 0, dur: 0.16, gain: 0.11 },
+      { from: 155, to: 125, start: 0.12, dur: 0.22, gain: 0.1 },
+    ]
+    for (const note of notes) {
+      const osc = c.createOscillator()
+      osc.type = 'triangle'
+      const t0 = now + note.start
+      osc.frequency.setValueAtTime(note.from, t0)
+      osc.frequency.exponentialRampToValueAtTime(note.to, t0 + note.dur)
+      const env = c.createGain()
+      env.gain.setValueAtTime(0.0001, t0)
+      env.gain.exponentialRampToValueAtTime(note.gain, t0 + 0.012)
+      env.gain.exponentialRampToValueAtTime(0.0001, t0 + note.dur)
+      osc.connect(env)
+      env.connect(c.destination)
+      osc.start(t0)
+      osc.stop(t0 + note.dur + 0.02)
+    }
+  } catch {
+    // 音频不可用不影响游戏流程
+  }
+}
+
+/**
+ * 完成提示音：四音上行和弦（D-318）。
+ *
+ * 仅在 4 组全部配对成功时播放，与单次答对的「叮」明显区分：
+ * 523.25 → 659.25 → 783.99 → 1046.5Hz 依次轻响，音量克制。无 AudioContext 时静默降级。
+ */
+export function playRoundCompleteSound(): void {
+  const c = getCtx()
+  if (!c) return
+  try {
+    if (c.state === 'suspended') void c.resume().catch(() => undefined)
+    const now = c.currentTime
+    const notes = [
+      { freq: 523.25, start: 0, dur: 0.28 },
+      { freq: 659.25, start: 0.09, dur: 0.28 },
+      { freq: 783.99, start: 0.18, dur: 0.3 },
+      { freq: 1046.5, start: 0.27, dur: 0.34 },
+    ]
+    for (const note of notes) {
+      const osc = c.createOscillator()
+      osc.type = 'sine'
+      const t0 = now + note.start
+      osc.frequency.setValueAtTime(note.freq, t0)
+      const env = c.createGain()
+      env.gain.setValueAtTime(0.0001, t0)
+      env.gain.exponentialRampToValueAtTime(0.13, t0 + 0.014)
+      env.gain.exponentialRampToValueAtTime(0.0001, t0 + note.dur)
+      osc.connect(env)
+      env.connect(c.destination)
+      osc.start(t0)
+      osc.stop(t0 + note.dur + 0.02)
+    }
+  } catch {
+    // 音频不可用不影响游戏流程
+  }
+}
