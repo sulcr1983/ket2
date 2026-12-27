@@ -28,6 +28,11 @@ const routes: RouteRecordRaw[] = [
   { path: '/learn/:packId/card', name: 'card', component: () => import('@/ui/pages/CardPage.vue') },
   { path: '/learn/:packId/read', name: 'read', component: () => import('@/ui/pages/ReadPage.vue') },
   { path: '/learn/:packId/spell', name: 'spell', component: () => import('@/ui/pages/SpellPage.vue') },
+  {
+    path: '/learn/:packId/listen-match',
+    name: 'listenMatch',
+    component: () => import('@/ui/pages/ListeningMatchPage.vue'),
+  },
 
   // ---- 结果 / 奖励 ----
   { path: '/result', name: 'result', component: () => import('@/ui/pages/ResultPage.vue') },

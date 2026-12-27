@@ -49,6 +49,7 @@ const WORDS_SUBPAGES = new Set([
   'reward',
   'vocab',
   'wrongbook',
+  'listenMatch',
 ])
 
 /** 这些子页面归属「真题」tab 高亮 */

@@ -340,6 +340,13 @@ function goStoreFromLib(): void {
   void router.push({ name: 'packs' })
 }
 
+/** 听音连单词：进入直接用当前背单词包开局（D-318） */
+function goListenMatch(): void {
+  const packId = current.value?.packId
+  if (!packId) return
+  void router.push({ name: 'listenMatch', params: { packId } })
+}
+
 onMounted(load)
 </script>
 
@@ -506,6 +513,10 @@ onMounted(load)
               <img class="ill" src="/assets/generated/wrongbook@2x.webp" alt="" loading="lazy" decoding="async" />
               <span class="entry__name">错题本</span>
               <span class="entry__sub">把错的捡回来</span>
+            </button>
+            <button class="card card--tile card--amber" type="button" @click="goListenMatch">
+              <span class="wordcard__icon wordcard__icon--amber"><UIcon name="i-ph-speaker-high" /></span>
+              <span class="entry__name">听音连单词</span>
             </button>
           </div>
         </section>
