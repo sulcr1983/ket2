@@ -19,7 +19,13 @@ describe('tablet legibility & listening-match balance (D-330)', () => {
     expect(components).toMatch(
       /\.opt\.is-correct \{[\s\S]{0,160}background: var\(--color-accent-mint-container\);[\s\S]{0,120}color: var\(--color-primary-deep\);/,
     )
-    // 字母徽标跟随语义色（patterns 同容器块后声明，覆盖四色徽标）
+    // 字母徽标跟随语义色：真题 .opts--single 在 components.css，小屏四色徽标在 patterns.css 同容器块后声明
+    expect(components).toMatch(
+      /\.opts--single \.opt\.is-wrong \.opt__key \{\s*background: var\(--color-danger-container-strong\);\s*color: var\(--color-on-danger\);/,
+    )
+    expect(components).toMatch(
+      /\.opts--single \.opt\.is-correct \.opt__key \{\s*background: var\(--color-primary-container\);\s*color: var\(--color-primary-deep\);/,
+    )
     const patterns = read('src/ui/patterns.css')
     expect(patterns).toMatch(
       /\.opt\.is-wrong \.opt__key \{[\s\S]{0,120}background: var\(--color-danger-container-strong\);[\s\S]{0,80}color: var\(--color-on-danger\);/,

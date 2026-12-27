@@ -804,6 +804,15 @@
   background: var(--color-accent-violet-container);
   color: var(--color-accent-violet);
 }
+/* D-330：答对/答错时字母徽标跟随语义色（覆盖上面的三色徽标；同特异性、后声明生效）。 */
+.opts--single .opt.is-wrong .opt__key {
+  background: var(--color-danger-container-strong);
+  color: var(--color-on-danger);
+}
+.opts--single .opt.is-correct .opt__key {
+  background: var(--color-primary-container);
+  color: var(--color-primary-deep);
+}
 @container app (min-width: 1024px) and (orientation: landscape) {
   .wd-pair {
     grid-template-columns: 1fr 1fr;

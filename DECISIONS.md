@@ -2051,7 +2051,7 @@
   2. **棋盘左右失衡**：听音连单词 768+ 棋盘三轨 `var(--lm-row) / 1fr / 36–44%`，1024 横屏实测左列 70px（x 137–207）、右列 222px（x 531–753）、中间空白 323px；768 竖屏 70 / 199 / 空白 183。`.lm-layout` 为 `align-items: start`，主卡 374 高 vs 侧栏 398 高，底不齐。
 - **决策**：
   1. `.opt:disabled` 收窄为 `.opt:disabled:not(.is-wrong):not(.is-correct)`——仅普通禁用项保持灰色；答错/答对仍走原 `.opt.is-wrong` / `.opt.is-correct` 语义容器。
-  2. `patterns.css` 在同一 `@container app (max-width: 1023px)` 块的四色徽标规则之后追加 `.opt.is-wrong .opt__key`（coral-200 底 + coral-900 字）与 `.opt.is-correct .opt__key`（mint-200 底 + brand-900 字），同特异性后声明生效。
+  2. 字母徽标同理：`components.css` 的 `.opts--single .opt:nth-child(n) .opt__key` 三色徽标（真题）与 `patterns.css` 同一 `@container app (max-width: 1023px)` 块的四色徽标（小屏）盖过 `.opt.is-wrong .opt__key`；分别在其后补 `.opts--single .opt.is-wrong/.is-correct .opt__key`（components.css）与 `.learn-col .opts:not(.opts--image) .opt.is-wrong/.is-correct .opt__key`（patterns.css），语义色：错 coral-200 底 + coral-900 字、对 mint-200 底 + brand-900 字。
   3. 听音连单词 768+：`.lm-layout { align-items: stretch }`；`.lm-card` 改两列等宽 `minmax(0, 1fr) minmax(0, 1fr)`（gap/padding `var(--space-5)`）；`.lm-col--right { grid-column: 2 }`；`.lm-main-col > .lm-card { flex: 1 1 auto }` 让主卡吃满主列高度与侧栏底对齐；`--lm-row` 提到 `calc(var(--tap-opt) + var(--space-4))`（70→78，喇叭/单词同步）；1024 横屏块只保留 `lm-content` 与 `lm-layout` 间距，不再覆盖棋盘为三轨。
 - **不改**：手机档（<768）棋盘保持不变；`.opt` 其余状态（`is-picked`、普通 disabled）与既有语义 token 不变；不新增依赖。
 - **验证（2026-12-27 实测）**：
