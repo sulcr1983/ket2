@@ -50,7 +50,7 @@
     "^cloudflare/README\\.md$",
     "^cloudflare/worker/(src/.+\\.ts|wrangler\\.toml)$",
     "^scripts/.+\\.mjs$",
-    "^design/.+\\.(md|json|html|css|js)$"
+    "^design/.+\\.(md|json|html|css|js|webp|png|jpg|jpeg|svg)$"
   ],
   "forbidden": [
     "^(\\.env(?!\\.example$)|\\.dev\\.vars)",
