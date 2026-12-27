@@ -1,5 +1,6 @@
 import { get } from '@/platform/idb'
 import { AUDIO_BASE } from '@/platform/audio-base'
+import { contentUrl } from '@/platform/content-base'
 
 export interface MediaEntry {
   image?: string
@@ -25,7 +26,7 @@ export type MediaIndexLoader = () => Promise<MediaIndex | undefined>
 let cached: Promise<MediaIndex | undefined> | null = null
 
 export function loadMediaIndexFromPublic(): Promise<MediaIndex | undefined> {
-  cached ??= fetch('/content/media-index.json')
+  cached ??= fetch(contentUrl('/content/media-index.json'))
     .then((response) => (response.ok ? (response.json() as Promise<MediaIndex>) : undefined))
     .catch(() => undefined)
   return cached
@@ -42,9 +43,14 @@ export function createWordMediaResolver(loadIndex: MediaIndexLoader = loadMediaI
     const media = index?.entries?.[entry.slug]
     return {
       slug: entry.slug,
-      image: media?.image,
-      wordAudio: media?.wordAudio ?? (index ? undefined : `${AUDIO_BASE}/w/${entry.slug}.mp3`),
-      exampleAudio: media?.exampleAudio,
+      image: media?.image === undefined ? undefined : contentUrl(media.image),
+      wordAudio:
+        media?.wordAudio === undefined
+          ? index
+            ? undefined
+            : `${AUDIO_BASE}/w/${entry.slug}.mp3`
+          : contentUrl(media.wordAudio),
+      exampleAudio: media?.exampleAudio === undefined ? undefined : contentUrl(media.exampleAudio),
     }
   }
 }

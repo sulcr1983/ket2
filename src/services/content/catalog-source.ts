@@ -1,4 +1,5 @@
 import { getAll } from '@/platform/idb'
+import { contentUrl } from '@/platform/content-base'
 import { compareVersions, hasWordModule } from '@/core/pack'
 import type { PackRecord } from './read'
 
@@ -73,7 +74,7 @@ let cachedCatalog: Promise<PackCatalog | undefined> | null = null
 
 /** 拉取在线目录；失败返回 undefined（页面走"目录不可用"空态，不报错）。 */
 export function loadPackCatalogFromPublic(): Promise<PackCatalog | undefined> {
-  cachedCatalog ??= fetch('/content/pack-catalog.json')
+  cachedCatalog ??= fetch(contentUrl('/content/pack-catalog.json'))
     .then((response) => (response.ok ? (response.json() as Promise<PackCatalog>) : undefined))
     .catch(() => undefined)
   return cachedCatalog

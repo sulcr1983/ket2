@@ -9,6 +9,7 @@ import {
 } from '@/core/pack'
 import { fetchBytes, fetchJson, sha256Hex } from '@/platform/http'
 import { get, getAll, idbRequest, txDone } from '@/platform/idb'
+import { contentUrl } from '@/platform/content-base'
 
 /** `packs` 店里的口语包记录：与词包 / 真题 / 课文共用店，场景本体在 `speakingScenes`。 */
 export interface SpeakingPackRecord {
@@ -58,7 +59,7 @@ export function speakingAudioUrl(path: string, baseUrl = AUDIO_BASE): string {
 
 /** Part 2 场景图地址：`img` 是包内相对路径（`img/<name>.jpg`），按包目录解析。 */
 export function speakingImageUrl(img: string, packBaseUrl: string): string {
-  return `${packBaseUrl.replace(/\/$/, '')}/${img.replace(/^\//, '')}`
+  return `${contentUrl(packBaseUrl).replace(/\/$/, '')}/${img.replace(/^\//, '')}`
 }
 
 export function speakingPackMetaOf(pack: SpeakingPackRecord): SpeakingPackMeta {
@@ -326,9 +327,9 @@ export async function installSpeakingPackFromUrl(
   options: InstallSpeakingFromUrlOptions,
 ): Promise<SpeakingInstallResult> {
   const baseUrl = options.baseUrl.replace(/\/$/, '')
-  const manifest = await fetchJson<SpeakingPackManifest>(`${baseUrl}/manifest.json`)
+  const manifest = await fetchJson<SpeakingPackManifest>(contentUrl(`${baseUrl}/manifest.json`))
   assertSpeakingPackManifest(manifest)
-  const bytes = await fetchBytes(`${baseUrl}/${manifest.path}`)
+  const bytes = await fetchBytes(contentUrl(`${baseUrl}/${manifest.path}`))
   if (bytes.byteLength !== manifest.rawBytes) throw new Error('pack rawBytes mismatch')
   if ((await sha256Hex(bytes)) !== manifest.sha256) throw new Error('pack sha256 mismatch')
   const pack = JSON.parse(new TextDecoder().decode(bytes)) as SpeakingPack

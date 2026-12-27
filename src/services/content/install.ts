@@ -12,6 +12,7 @@ import {
 } from '@/core/pack'
 import { idbRequest, txDone } from '@/platform/idb'
 import { fetchBytes, fetchJson, gunzip, sha256Hex, type FetchProgress } from '@/platform/http'
+import { contentUrl } from '@/platform/content-base'
 
 export interface InstallData {
   pack: WordPack
@@ -267,10 +268,10 @@ export async function installPackFromUrl(
   options: InstallFromUrlOptions = {},
 ): Promise<InstallResult> {
   const baseUrl = (options.baseUrl ?? '/content/packs/ket-core/2026.12.6.1').replace(/\/$/, '')
-  const manifest = await fetchJson<PackManifest>(`${baseUrl}/manifest.json`)
+  const manifest = await fetchJson<PackManifest>(contentUrl(`${baseUrl}/manifest.json`))
   assertPackManifest(manifest)
 
-  const packBytes = await fetchBytes(`${baseUrl}/${manifest.path}`, (p) =>
+  const packBytes = await fetchBytes(contentUrl(`${baseUrl}/${manifest.path}`), (p) =>
     options.onProgress?.({ phase: 'pack', ...p }),
   )
   if (packBytes.byteLength !== manifest.rawBytes) throw new Error('pack rawBytes mismatch')
@@ -279,12 +280,13 @@ export async function installPackFromUrl(
   assertPack(pack)
   assertPackMatchesManifest(pack, manifest)
 
-  const poolManifest = await fetchJson<PoolManifest>(manifest.pool.manifestPath)
+  const poolManifest = await fetchJson<PoolManifest>(contentUrl(manifest.pool.manifestPath))
   assertPoolManifest(poolManifest)
   // D-242：池以 gzip 发布（绕开 Pages 单文件 25MiB 上限）；下载 .gz 后透明解压，校验仍对原始字节
   const gzipped = poolManifest.encoding === 'gzip'
-  const poolBytes = await fetchBytes(gzipped ? `${manifest.pool.path}.gz` : manifest.pool.path, (p) =>
-    options.onProgress?.({ phase: 'pool', ...p }),
+  const poolBytes = await fetchBytes(
+    contentUrl(gzipped ? `${manifest.pool.path}.gz` : manifest.pool.path),
+    (p) => options.onProgress?.({ phase: 'pool', ...p }),
   )
   const rawPoolBytes = gzipped ? await gunzip(poolBytes) : poolBytes
   if (rawPoolBytes.byteLength !== poolManifest.rawBytes) throw new Error('pool rawBytes mismatch')
@@ -338,7 +340,7 @@ export async function installPoolFromUrl(
   options: InstallPoolOptions = {},
 ): Promise<PoolInstallResult> {
   const manifestPath = options.manifestPath ?? DEFAULT_POOL_MANIFEST
-  const poolManifest = await fetchJson<PoolManifest>(manifestPath)
+  const poolManifest = await fetchJson<PoolManifest>(contentUrl(manifestPath))
   assertPoolManifest(poolManifest)
 
   const explicitPath = (poolManifest as { path?: unknown }).path
@@ -349,7 +351,7 @@ export async function installPoolFromUrl(
 
   // D-242：池以 gzip 发布（绕开 Pages 单文件 25MiB 上限）；下载 .gz 后透明解压，校验仍对原始字节
   const gzipped = poolManifest.encoding === 'gzip'
-  const poolBytes = await fetchBytes(gzipped ? `${poolPath}.gz` : poolPath, (p) =>
+  const poolBytes = await fetchBytes(contentUrl(gzipped ? `${poolPath}.gz` : poolPath), (p) =>
     options.onProgress?.({
       loaded: p.loaded,
       total: gzipped ? p.total || poolManifest.gzipBytes || poolManifest.rawBytes : poolManifest.rawBytes,

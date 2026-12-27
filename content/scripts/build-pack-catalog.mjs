@@ -86,6 +86,9 @@ function loadTaxonomy() {
     if (meta.intro !== undefined && typeof meta.intro !== 'string') {
       throw new Error(`invalid intro for ${packId}`)
     }
+    if (meta.hidden !== undefined && typeof meta.hidden !== 'boolean') {
+      throw new Error(`invalid hidden for ${packId}`)
+    }
   }
   return taxonomy
 }
@@ -133,6 +136,7 @@ function readPartCount(versionDir) {
 }
 
 const skipped = []
+const hiddenPacks = []
 const packs = []
 
 if (!existsSync(packsDir)) {
@@ -179,6 +183,10 @@ for (const packId of packIds.sort()) {
 
   const partCount = readPartCount(versionDir)
   const meta = taxonomy.packs[packId]
+  if (meta?.hidden === true) {
+    hiddenPacks.push(packId)
+    continue
+  }
   packs.push({
     packId,
     version,
@@ -215,6 +223,8 @@ const report = {
   taxonomy: 'content/source/pack-taxonomy.json',
   scannedPacks: packIds.length,
   published: packs.length,
+  hidden: hiddenPacks.length,
+  hiddenDetail: hiddenPacks,
   skipped: skipped.length,
   skippedDetail: skipped,
   withPartCount: packs.filter((pack) => pack.partCount !== undefined).length,

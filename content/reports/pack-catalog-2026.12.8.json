@@ -1,11 +1,51 @@
 {
-  "generatedAt": "2026-12-22T08:10:54.083Z",
+  "generatedAt": "2026-12-27T00:39:15.581Z",
   "path": "/content/pack-catalog.json",
   "taxonomy": "content/source/pack-taxonomy.json",
-  "scannedPacks": 86,
-  "published": 83,
-  "skipped": 3,
+  "scannedPacks": 92,
+  "published": 66,
+  "hidden": 17,
+  "hiddenDetail": [
+    "bec-3",
+    "cet4-2",
+    "cet4-3",
+    "cet6-2",
+    "cet6-3",
+    "chuzhong-3",
+    "gaozhong-3",
+    "gmat-3",
+    "gre-3",
+    "ielts-3",
+    "kaoyan-2",
+    "kaoyan-3",
+    "ket-core",
+    "level4-2",
+    "level8-2",
+    "sat-3",
+    "toefl-3"
+  ],
+  "skipped": 9,
   "skippedDetail": [
+    {
+      "packId": "a2-mocktest",
+      "version": "2026.12.24.1",
+      "reason": "invalid poolRef.ver"
+    },
+    {
+      "packId": "a2key-2022-sample",
+      "version": "2026.12.24.1",
+      "reason": "invalid poolRef.ver"
+    },
+    {
+      "packId": "cloze-passages-a2",
+      "version": "2026.12.24.1",
+      "reason": "invalid poolRef.ver"
+    },
+    {
+      "packId": "elllo-speaking-2026",
+      "version": "2026.12.24.2",
+      "reason": "invalid poolRef.ver"
+    },
     {
       "packId": "ket-passages-2026",
       "version": "2026.12.15.2",
@@ -13,21 +53,31 @@
     },
     {
       "packId": "ket-reading-2026",
-      "version": "2026.12.14.1",
+      "version": "2026.12.24.1",
+      "reason": "invalid poolRef.ver"
+    },
+    {
+      "packId": "ket-reading-a2-2026",
+      "version": "2026.12.24.2",
+      "reason": "invalid poolRef.ver"
+    },
+    {
+      "packId": "ket-reading-b1-2026",
+      "version": "2026.12.24.2",
       "reason": "invalid poolRef.ver"
     },
     {
       "packId": "ket-speaking-2026",
-      "version": "2026.12.15.1",
+      "version": "2026.12.24.2",
       "reason": "invalid poolRef.ver"
     }
   ],
   "withPartCount": 3,
-  "withStage": 83,
-  "withCategory": 83,
-  "withIntro": 83,
-  "withGroup": 83,
-  "withSub": 83,
+  "withStage": 66,
+  "withCategory": 66,
+  "withIntro": 66,
+  "withGroup": 66,
+  "withSub": 66,
   "missingMeta": [],
-  "totalWords": 125772
+  "totalWords": 61675
 }

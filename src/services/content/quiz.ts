@@ -9,6 +9,7 @@ import {
 import { isAnswerable, partIdOf, type QuizPackPart, type QuizQuestion } from '@/core/quiz'
 import { fetchBytes, fetchJson, sha256Hex } from '@/platform/http'
 import { get, getAll, getMany, idbRequest, txDone } from '@/platform/idb'
+import { contentUrl } from '@/platform/content-base'
 
 export interface QuizPackPartRecord extends QuizPackPart {
   /** 本 Part 可作答题数（不含文本块）。 */
@@ -72,7 +73,7 @@ export function quizQuestionRange(packId: string, version: string): IDBKeyRange 
 }
 
 export function quizMediaUrl(baseUrl: string, path: string): string {
-  return `${baseUrl.replace(/\/$/, '')}/${path}`
+  return `${contentUrl(baseUrl).replace(/\/$/, '')}/${path}`
 }
 
 export function quizPackMetaOf(pack: QuizPackRecord): QuizPackMeta {
@@ -305,9 +306,9 @@ export async function installQuizPackFromUrl(
   options: InstallQuizFromUrlOptions,
 ): Promise<QuizInstallResult> {
   const baseUrl = options.baseUrl.replace(/\/$/, '')
-  const manifest = await fetchJson<QuizPackManifest>(`${baseUrl}/manifest.json`)
+  const manifest = await fetchJson<QuizPackManifest>(contentUrl(`${baseUrl}/manifest.json`))
   assertQuizPackManifest(manifest)
-  const bytes = await fetchBytes(`${baseUrl}/${manifest.path}`)
+  const bytes = await fetchBytes(contentUrl(`${baseUrl}/${manifest.path}`))
   if (bytes.byteLength !== manifest.rawBytes) throw new Error('pack rawBytes mismatch')
   if ((await sha256Hex(bytes)) !== manifest.sha256) throw new Error('pack sha256 mismatch')
   const pack = JSON.parse(new TextDecoder().decode(bytes)) as QuizPack

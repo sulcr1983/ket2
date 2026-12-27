@@ -1,12 +1,12 @@
 {
   "name": "ket2",
-  "version": "0.1.79",
+  "version": "0.1.81",
   "private": true,
   "type": "module",
   "description": "小S英语 V3 · 家庭自用英语学习 PWA",
   "scripts": {
     "dev": "vite",
-    "build": "node scripts/check-release.mjs && node scripts/build-changelog-json.mjs && node content/scripts/build-module-catalogs.mjs && node scripts/sync-public-assets.mjs && vite build && node scripts/prepare-pool-gz.mjs && node scripts/prune-audio-core.mjs --apply",
+    "build": "node scripts/check-release.mjs && node scripts/build-changelog-json.mjs && node content/scripts/build-module-catalogs.mjs && node scripts/sync-public-assets.mjs && vite build && node scripts/copy-public.mjs && node scripts/prepare-pool-gz.mjs && node scripts/prune-audio-core.mjs --apply",
     "deploy": "node scripts/check-release.mjs && npm run check && npm run build && npx wrangler pages deploy dist --project-name=ket2 --branch=main",
     "preview": "vite preview",
     "test": "vitest run",

@@ -105,9 +105,95 @@ const uiTheme = {
   },
 }
 
+/**
+ * Phase 4B：R2 音频/媒体运行时缓存白名单（按路径首段）。
+ *
+ * 旧规则直接用 `audioBase` 整域名生成 RegExp，一旦内容目录（pack-catalog / media-index
+ * 等根目录 catalog，或 /packs/、/pool/）也走同一 R2 域，会被 CacheFirst 长期缓存。
+ * 这里改为只匹配同源且首段属于白名单的 URL；`/img/` 是词图，保留原有缓存能力。
+ */
+export const AUDIO_RUNTIME_CACHE_PATH_PREFIXES = ['w', 'e2', 'passage', 's', 'q', 'img'] as const
+
+/**
+ * 生成 audioBase（音频/媒体域）的 `runtimeCaching.urlPattern`。
+ *
+ * - `^` 锚定开头并逐字符转义 `audioBase`，保证 origin（协议/主机/端口）与路径前缀都必须一致；
+ * - 白名单目录后必须紧跟 `/`，形成路径段边界：`/w/` 不匹配 `/words/`、`/w2/`，`/img/` 不匹配 `/images/`；
+ * - 目录后须还有至少一个字符（`/.+/`），目录根 `/w/` 本身不匹配；
+ * - 只匹配白名单目录，根目录 catalog、`/packs/`、`/pool/` 等都不匹配；
+ * - 允许 query/hash（不锚定结尾，与 Workbox 对完整 request.url 的测试一致）。
+ */
+export function createAudioRuntimeCachePattern(audioBase: string): RegExp {
+  const escaped = audioBase.replace(/\/+$/, '').replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
+  return new RegExp(`^${escaped}/(?:${AUDIO_RUNTIME_CACHE_PATH_PREFIXES.join('|')})/.+`)
+}
+
+/**
+ * Phase 4B.2：把 `VITE_CONTENT_BASE` 规范化为可用于 SW 正则的绝对 origin+path。
+ *
+ * 只接受无 query/hash/空白的绝对 http(s) 地址（规则与 `src/platform/content-base.ts` 的
+ * `parseContentBase` 对齐：去尾斜杠，保留 origin + pathname）。
+ * 未配置（默认 `/content`）、相对路径或非法值 → null：
+ * - 默认 `/content` 的同源图片由既有 `/content/(images|audio)/` 规则覆盖；
+ * - 不把 `VITE_AUDIO_BASE` 当作内容域兜底（两个 base 可能不同，不能擅自假设）。
+ */
+export function normalizeContentBaseForRuntimeCache(raw: string | undefined): string | null {
+  const value = typeof raw === 'string' ? raw.trim() : ''
+  if (!value || /\s/.test(value)) return null
+  if (!/^https?:\/\//i.test(value)) return null
+  try {
+    const url = new URL(value)
+    if ((url.protocol !== 'http:' && url.protocol !== 'https:') || !url.host || url.search || url.hash) {
+      return null
+    }
+    const path = url.pathname.replace(/\/+$/, '')
+    return `${url.origin}${path}`
+  } catch {
+    return null
+  }
+}
+
+/**
+ * Phase 4B.2：内容域上相对图片的 `runtimeCaching.urlPattern`。
+ *
+ * `media-index` 中 820 条相对图片（`/content/images/w/...`）与 `image-choice-words` 中 96 条
+ * 相对图片会经 `contentUrl()` 映射到 `CONTENT_BASE + '/images/...'`，所以规则必须以
+ * `VITE_CONTENT_BASE`（而非 `VITE_AUDIO_BASE`）为 origin。
+ *
+ * - `^` 锚定 origin（逐字符转义），不同 origin 不匹配；
+ * - 只匹配 `<contentBase>/images/` 且目录下至少一个字符（`/images/` 目录根不匹配）；
+ * - `/images2/`、`/images-old/`、catalog、`/packs/`、`/pool/` 都不匹配；
+ * - query/hash 不锚定结尾，正常匹配。
+ */
+export function createContentImagesRuntimeCachePattern(contentBase: string): RegExp {
+  const escaped = contentBase.replace(/\/+$/, '').replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
+  return new RegExp(`^${escaped}/images/.+`)
+}
+
+/**
+ * Phase 4B.2：内容域相对图片的独立 runtimeCaching 规则。
+ *
+ * 独立于音频白名单规则，沿用原图片策略：CacheFirst + `content-media-v1` +
+ * 8000 条 / 30 天 + statuses [0, 200]（不继承音频的 20000 条 / 90 天）。
+ * 与 `src/services/content/media-warm.ts` 的预热缓存名一致，使预热图片能被 SW 路由命中。
+ */
+export function createContentImagesRuntimeCachingRule(contentBase: string) {
+  return {
+    urlPattern: createContentImagesRuntimeCachePattern(contentBase),
+    handler: 'CacheFirst' as const,
+    options: {
+      cacheName: 'content-media-v1',
+      expiration: { maxEntries: 8000, maxAgeSeconds: 60 * 60 * 24 * 30 },
+      cacheableResponse: { statuses: [0, 200] },
+    },
+  }
+}
+
 export default defineConfig(({ mode }) => {
   const env = loadEnv(mode, process.cwd(), '')
   const audioBase = String(env.VITE_AUDIO_BASE || '').replace(/\/+$/, '')
+  // Phase 4B.2：内容域（图片走这里）与音频域分别解析；没有绝对 VITE_CONTENT_BASE 时不生成规则。
+  const contentBase = normalizeContentBaseForRuntimeCache(env.VITE_CONTENT_BASE)
   return {
   plugins: [
     vue(),
@@ -260,7 +346,9 @@ export default defineConfig(({ mode }) => {
           ...(audioBase
             ? [
                 {
-                  urlPattern: new RegExp(audioBase.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')),
+                  // Phase 4B：只匹配同源 + 白名单目录（/w/ /e2/ /passage/ /s/ /q/ /img/），
+                  // 避免把根目录 catalog、/packs/、/pool/ 也 CacheFirst 长期缓存。
+                  urlPattern: createAudioRuntimeCachePattern(audioBase),
                   handler: 'CacheFirst' as const,
                   options: {
                     cacheName: 'content-media-v1',
@@ -270,6 +358,9 @@ export default defineConfig(({ mode }) => {
                 },
               ]
             : []),
+          // Phase 4B.2：内容域（VITE_CONTENT_BASE）下的相对图片；独立参数（8000 条 / 30 天），
+          // 与音频规则分开。未配置绝对 VITE_CONTENT_BASE 时不生成（默认 /content 由第 1 条覆盖）。
+          ...(contentBase ? [createContentImagesRuntimeCachingRule(contentBase)] : []),
         ],
       },
     }),
@@ -280,6 +371,15 @@ export default defineConfig(({ mode }) => {
     },
   },
   build: {
+    /**
+     * D-322：不再让 Vite 自动复制整个 public/ → dist/。
+     *
+     * public/content/audio（606MB / 33,484 文件）D-257 后只作 R2 上传源、不进 Pages；
+     * public/content/pool（222MB / 11 个历史版本）只有被引用的版本以 .json.gz 进 dist。
+     * 自动复制会把它们先全量拷进 dist 再删掉（vite:prepare-out-dir 104s 的主因），
+     * 改为 `scripts/copy-public.mjs` 跳过这两个目录 + `prepare-pool-gz` 按引用压缩输出。
+     */
+    copyPublicDir: false,
     /**
      * D-224：单包输出（inlineDynamicImports）。
      * 应用总 JS 仅 ~800KB（gzip ~300KB），而默认按路由拆成 75 个 chunk 后，

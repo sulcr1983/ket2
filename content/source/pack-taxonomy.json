@@ -30,7 +30,8 @@
       "category": "考试备考",
       "intro": "剑桥商务英语（BEC）词汇：新东方BEC词汇",
       "group": "exam-abroad",
-      "sub": "bec"
+      "sub": "bec",
+      "hidden": true
     },
     "beishigaozhong-1": {
       "stage": "高中",
@@ -121,14 +122,16 @@
       "category": "考试备考",
       "intro": "大学英语四级词汇：四级英语词汇（正序版）",
       "group": "exam-cn",
-      "sub": "cet4"
+      "sub": "cet4",
+      "hidden": true
     },
     "cet4-3": {
       "stage": "大学",
       "category": "考试备考",
       "intro": "大学英语四级词汇：新东方四级词汇",
       "group": "exam-cn",
-      "sub": "cet4"
+      "sub": "cet4",
+      "hidden": true
     },
     "cet6-1": {
       "stage": "大学",
@@ -142,14 +145,16 @@
       "category": "考试备考",
       "intro": "大学英语六级词汇：六级英语词汇",
       "group": "exam-cn",
-      "sub": "cet6"
+      "sub": "cet6",
+      "hidden": true
     },
     "cet6-3": {
       "stage": "大学",
       "category": "考试备考",
       "intro": "大学英语六级词汇：新东方六级词汇",
       "group": "exam-cn",
-      "sub": "cet6"
+      "sub": "cet6",
+      "hidden": true
     },
     "chuzhong-2": {
       "stage": "初中",
@@ -163,7 +168,8 @@
       "category": "综合词汇",
       "intro": "初中英语词汇：新东方初中词汇",
       "group": "exam-cn",
-      "sub": "zhongkao-gaokao"
+      "sub": "zhongkao-gaokao",
+      "hidden": true
     },
     "gaozhong-2": {
       "stage": "高中",
@@ -177,7 +183,8 @@
       "category": "综合词汇",
       "intro": "高中英语词汇：新东方高中词汇",
       "group": "exam-cn",
-      "sub": "zhongkao-gaokao"
+      "sub": "zhongkao-gaokao",
+      "hidden": true
     },
     "gmat-2": {
       "stage": "出国",
@@ -191,7 +198,8 @@
       "category": "考试备考",
       "intro": "GMAT 考试词汇：新东方GMAT词汇",
       "group": "exam-abroad",
-      "sub": "gmat"
+      "sub": "gmat",
+      "hidden": true
     },
     "gre-2": {
       "stage": "出国",
@@ -205,7 +213,8 @@
       "category": "考试备考",
       "intro": "GRE 考试词汇：新东方GRE词汇",
       "group": "exam-abroad",
-      "sub": "gre"
+      "sub": "gre",
+      "hidden": true
     },
     "ielts-2": {
       "stage": "出国",
@@ -219,7 +228,8 @@
       "category": "考试备考",
       "intro": "雅思（IELTS）考试词汇：新东方雅思词汇",
       "group": "exam-abroad",
-      "sub": "ielts"
+      "sub": "ielts",
+      "hidden": true
     },
     "kaoyan-1": {
       "stage": "大学",
@@ -233,14 +243,16 @@
       "category": "考试备考",
       "intro": "考研英语词汇：考研英语词汇",
       "group": "exam-cn",
-      "sub": "kaoyan"
+      "sub": "kaoyan",
+      "hidden": true
     },
     "kaoyan-3": {
       "stage": "大学",
       "category": "考试备考",
       "intro": "考研英语词汇：新东方考研词汇",
       "group": "exam-cn",
-      "sub": "kaoyan"
+      "sub": "kaoyan",
+      "hidden": true
     },
     "ket-1500": {
       "stage": "剑桥",
@@ -254,7 +266,8 @@
       "category": "考试备考",
       "intro": "从 KET 官方词表抽出的 82 个高频核心词，适合冲刺速记",
       "group": "cambridge",
-      "sub": "ket"
+      "sub": "ket",
+      "hidden": true
     },
     "ket-core-parts": {
       "stage": "剑桥",
@@ -282,7 +295,8 @@
       "category": "考试备考",
       "intro": "英语专业四级（TEM-4）词汇：专四核心词汇（正序版）",
       "group": "exam-cn",
-      "sub": "zhuan4-8"
+      "sub": "zhuan4-8",
+      "hidden": true
     },
     "level8-1": {
       "stage": "大学",
@@ -296,7 +310,8 @@
       "category": "考试备考",
       "intro": "英语专业八级（TEM-8）词汇：专八核心词汇（正序版）",
       "group": "exam-cn",
-      "sub": "zhuan4-8"
+      "sub": "zhuan4-8",
+      "hidden": true
     },
     "pep-chuzhong-7-1": {
       "stage": "初中",
@@ -492,7 +507,8 @@
       "category": "考试备考",
       "intro": "SAT 考试词汇：新东方SAT词汇",
       "group": "exam-abroad",
-      "sub": "sat"
+      "sub": "sat",
+      "hidden": true
     },
     "sight-dolch": {
       "stage": "小学",
@@ -527,7 +543,8 @@
       "category": "考试备考",
       "intro": "托福（TOEFL）考试词汇：新东方TOEFL词汇",
       "group": "exam-abroad",
-      "sub": "toefl"
+      "sub": "toefl",
+      "hidden": true
     },
     "vocab": {
       "stage": "基础",

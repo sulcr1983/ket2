@@ -9,6 +9,7 @@ import {
 import type { ReadingPassage } from '@/core/reading'
 import { fetchBytes, fetchJson, sha256Hex } from '@/platform/http'
 import { get, getAll, idbRequest, txDone } from '@/platform/idb'
+import { contentUrl } from '@/platform/content-base'
 
 /** `packs` 店里的课文包记录：与词包 / 真题包共用店，课文本体在 `readingPassages`。 */
 export interface ReadingPackRecord {
@@ -315,9 +316,9 @@ export async function installReadingPackFromUrl(
   options: InstallReadingFromUrlOptions,
 ): Promise<ReadingInstallResult> {
   const baseUrl = options.baseUrl.replace(/\/$/, '')
-  const manifest = await fetchJson<ReadingPackManifest>(`${baseUrl}/manifest.json`)
+  const manifest = await fetchJson<ReadingPackManifest>(contentUrl(`${baseUrl}/manifest.json`))
   assertReadingPackManifest(manifest)
-  const bytes = await fetchBytes(`${baseUrl}/${manifest.path}`)
+  const bytes = await fetchBytes(contentUrl(`${baseUrl}/${manifest.path}`))
   if (bytes.byteLength !== manifest.rawBytes) throw new Error('pack rawBytes mismatch')
   if ((await sha256Hex(bytes)) !== manifest.sha256) throw new Error('pack sha256 mismatch')
   const pack = JSON.parse(new TextDecoder().decode(bytes)) as ReadingPack

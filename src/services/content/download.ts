@@ -11,6 +11,7 @@ import {
 } from '@/core/pack'
 import { fetchJson, sha256Hex } from '@/platform/http'
 import { get, put } from '@/platform/idb'
+import { contentUrl } from '@/platform/content-base'
 import { getStorageInfo } from '@/services/system/storage'
 import {
   canUseContentWorker,
@@ -155,9 +156,9 @@ export async function downloadPack(
   }
 
   throwIfAborted(options.signal)
-  const manifest = await fetchJson<PackManifest>(`${baseUrl}/manifest.json`, options.signal)
+  const manifest = await fetchJson<PackManifest>(contentUrl(`${baseUrl}/manifest.json`), options.signal)
   assertPackManifest(manifest)
-  const poolManifest = await fetchJson<PoolManifest>(manifest.pool.manifestPath, options.signal)
+  const poolManifest = await fetchJson<PoolManifest>(contentUrl(manifest.pool.manifestPath), options.signal)
   assertPoolManifest(poolManifest)
   throwIfAborted(options.signal)
 
@@ -190,7 +191,7 @@ export async function downloadPack(
   }
 
   const packBytes = await fetchWithProgress(
-    `${baseUrl}/${manifest.path}`,
+    contentUrl(`${baseUrl}/${manifest.path}`),
     'pack',
     manifest.rawBytes,
     options.onProgress,
@@ -212,7 +213,7 @@ export async function downloadPack(
         pack,
         packManifest: manifest,
         poolManifest,
-        poolPath: manifest.pool.path,
+        poolPath: contentUrl(manifest.pool.path),
         deferApply: options.deferApply === true,
         onProgress: options.onProgress,
         ...(options.signal ? { signal: options.signal } : {}),
@@ -233,7 +234,7 @@ export async function downloadPack(
   }
   if (!reusePool) {
     const poolBytes = await fetchWithProgress(
-      manifest.pool.path,
+      contentUrl(manifest.pool.path),
       'pool',
       poolManifest.rawBytes,
       options.onProgress,

@@ -1,5 +1,6 @@
 import { compareVersions, hasSpeakingModule } from '@/core/pack'
 import { getAll } from '@/platform/idb'
+import { contentUrl } from '@/platform/content-base'
 import { speakingPackMetaOf, type SpeakingPackMeta, type SpeakingPackRecord } from './speaking'
 
 /**
@@ -57,7 +58,7 @@ let cachedSources: Promise<readonly SpeakingPackSource[]> | null = null
 
 /** 拉取口语包目录；失败或为空时回退常量（保证模块首页/商店不至于空白）。 */
 export function loadSpeakingPackSourcesFromPublic(): Promise<readonly SpeakingPackSource[]> {
-  cachedSources ??= fetch('/content/speaking-catalog.json')
+  cachedSources ??= fetch(contentUrl('/content/speaking-catalog.json'))
     .then((response) => (response.ok ? (response.json() as Promise<SpeakingPackCatalog>) : undefined))
     .then((catalog) => {
       const packs = (catalog?.packs ?? []).filter(isValidSource)

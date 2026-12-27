@@ -1,5 +1,6 @@
 import { compareVersions, hasReadingModule } from '@/core/pack'
 import { getAll } from '@/platform/idb'
+import { contentUrl } from '@/platform/content-base'
 import { readingPackMetaOf, type ReadingPackMeta, type ReadingPackRecord } from './reading'
 
 /**
@@ -57,7 +58,7 @@ let cachedSources: Promise<readonly ReadingPackSource[]> | null = null
 
 /** 拉取课文包目录；失败或为空时回退常量（保证模块首页/商店不至于空白）。 */
 export function loadReadingPackSourcesFromPublic(): Promise<readonly ReadingPackSource[]> {
-  cachedSources ??= fetch('/content/reading-catalog.json')
+  cachedSources ??= fetch(contentUrl('/content/reading-catalog.json'))
     .then((response) => (response.ok ? (response.json() as Promise<ReadingPackCatalog>) : undefined))
     .then((catalog) => {
       const packs = (catalog?.packs ?? []).filter(isValidSource)
