@@ -1,0 +1,321 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>游戏 · 首页原型（design/preview）</title>
+<style>
+:root{
+  /* 同步 ket2 src/ui/tokens.css 语义令牌（原型独立打开，内联一份） */
+  --color-bg:#f2f5f3; --color-surface:#ffffff; --color-surface-muted:#e3efe9;
+  --color-line:#e2e8e4; --color-line-strong:#d4ddd7; --color-text:#131d19;
+  --color-text-muted:#4d5c55; --color-text-subtle:#58645f;
+  --color-primary:#0d3b2e; --color-primary-deep:#08291f; --color-on-primary:#ffffff;
+  --color-on-dark-highlight:#a7e3c6; --color-on-dark-base:rgba(255,255,255,.86);
+  --color-on-dark-soft:rgba(255,255,255,.7); --color-on-dark-faint:rgba(255,255,255,.16);
+  --color-accent-mint-container:#eaf4ee; --color-accent-mint-border:#cfe7db;
+  --color-accent-sky:#1e4e79; --color-accent-sky-container:#eaf2fb; --color-accent-sky-border:#cfe0f5;
+  --color-accent-amber:#8a5210; --color-accent-amber-container:#fdf3e3; --color-accent-amber-border:#f7e2bc;
+  --color-accent-violet:#4a3f86; --color-accent-violet-container:#f0eefa; --color-accent-violet-border:#dcd7f2;
+  --color-accent-gold:#a66314;
+  --radius-ctl:14px; --radius-row:16px; --radius-card:24px; --radius-hero:30px; --radius-pill:999px;
+  --shadow-card:0 1px 2px rgba(8,41,31,.06),0 10px 22px -12px rgba(8,41,31,.28);
+  --shadow-float:0 2px 4px rgba(8,41,31,.08),0 20px 36px -16px rgba(8,41,31,.36);
+  --space-1:4px; --space-2:8px; --space-3:12px; --space-4:16px; --space-5:20px; --space-6:24px;
+  --fs-tab:12px; --fs-meta:13px; --fs-body:16px; --fs-h2:20px; --fs-h1:26px; --fs-num:34px;
+  --font-sans:"PingFang SC","HarmonyOS Sans SC","Microsoft YaHei",system-ui,sans-serif;
+  --dur-fast:140ms; --ease-out:cubic-bezier(.22,.61,.36,1);
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;min-height:100%;font-family:var(--font-sans);color:var(--color-text);background:var(--color-bg)}
+body{background:radial-gradient(900px 560px at 10% -8%,#dff0e7 0%,transparent 62%),radial-gradient(760px 480px at 100% 0%,#e6edfb 0%,transparent 56%),linear-gradient(180deg,#f6faf7 0%,var(--color-bg) 100%)}
+.app{display:flex;flex-direction:column;min-height:100vh;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+.topbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:12px var(--space-4);background:rgba(255,255,255,.78);backdrop-filter:blur(18px);border-bottom:1px solid var(--color-line);position:sticky;top:0;z-index:5}
+.brand{display:flex;align-items:center;gap:var(--space-2);font-weight:700;font-size:var(--fs-h2);color:var(--color-primary);white-space:nowrap}
+.brand__mark{width:34px;height:34px;border-radius:11px;background:linear-gradient(135deg,var(--color-primary),var(--color-primary-deep));color:var(--color-on-dark-highlight);display:grid;place-items:center;font-size:17px}
+.backbtn{display:inline-flex;align-items:center;gap:6px;min-height:38px;padding:0 12px;border-radius:var(--radius-pill);border:1px solid var(--color-line);background:var(--color-surface);color:var(--color-text-muted);font-family:inherit;font-size:var(--fs-meta);font-weight:600;cursor:pointer}
+.backbtn:hover{border-color:var(--color-line-strong);color:var(--color-primary)}
+.spacer{flex:1}
+.packbar{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.packbar__label{font-size:var(--fs-meta);color:var(--color-text-muted);white-space:nowrap}
+select{font-family:inherit;font-size:var(--fs-meta);font-weight:700;color:var(--color-primary);background:var(--color-surface);border:1px solid #b3c0b9;border-radius:var(--radius-pill);padding:7px 30px 7px 12px;min-height:38px;max-width:min(260px,52vw);cursor:pointer}
+.pill{display:inline-flex;align-items:center;gap:6px;padding:5px 11px;border-radius:var(--radius-pill);background:var(--color-accent-mint-container);color:var(--color-primary);font-size:var(--fs-meta);font-weight:700;border:1px solid var(--color-accent-mint-border);white-space:nowrap}
+.scroll{flex:1;min-height:0;overflow-y:auto;padding:var(--space-5) var(--space-4) var(--space-6)}
+.wrap{max-width:1120px;margin:0 auto;display:flex;flex-direction:column;gap:var(--space-6)}
+.section-title{margin:0 0 var(--space-3);font-size:var(--fs-h2);font-weight:700;color:var(--color-text);display:flex;align-items:center;gap:8px}
+.section-title::before{content:"";width:4px;height:18px;border-radius:4px;background:var(--color-primary)}
+.section-head{display:flex;align-items:baseline;justify-content:space-between;gap:var(--space-3);flex-wrap:wrap}
+.section-head__hint{font-size:var(--fs-meta);color:var(--color-text-muted)}
+
+/* 主推 Hero */
+.hero{position:relative;overflow:hidden;border-radius:var(--radius-hero);background:linear-gradient(150deg,var(--color-primary) 0%,var(--color-primary-deep) 100%);color:var(--color-on-primary);box-shadow:var(--shadow-float);display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:var(--space-4);align-items:center;padding:var(--space-6);min-height:256px}
+.hero::after{content:"";position:absolute;right:-80px;top:-90px;width:340px;height:340px;border-radius:50%;background:radial-gradient(circle,rgba(167,227,198,.18),transparent 66%);pointer-events:none}
+.hero__body{position:relative;z-index:1;display:flex;flex-direction:column;gap:var(--space-3)}
+.hero__tag{align-self:flex-start;padding:5px 12px;border-radius:var(--radius-pill);background:var(--color-on-dark-faint);color:var(--color-on-dark-highlight);font-size:var(--fs-tab);font-weight:700;letter-spacing:.4px}
+.hero__title{margin:0;font-size:var(--fs-h1);font-weight:700;line-height:1.25}
+.hero__desc{margin:0;font-size:var(--fs-meta);color:var(--color-on-dark-base);line-height:1.65;max-width:42ch}
+.hero__meta{display:flex;gap:var(--space-2);flex-wrap:wrap}
+.hero__meta span{padding:5px 10px;border-radius:var(--radius-ctl);background:var(--color-on-dark-faint);font-size:var(--fs-tab);color:var(--color-on-dark-base)}
+.hero__cta{align-self:flex-start;display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 20px;border:none;border-radius:var(--radius-pill);background:var(--color-on-dark-highlight);color:var(--color-primary-deep);font-family:inherit;font-size:var(--fs-body);font-weight:700;cursor:pointer;transition:transform var(--dur-fast) var(--ease-out)}
+.hero__cta:hover{transform:translateY(-2px)}
+.hero__cta:active{transform:translateY(0)}
+.hero__art{position:relative;z-index:1;display:grid;place-items:center;min-height:180px}
+.hero__art svg{width:100%;max-width:390px;height:auto;filter:drop-shadow(0 18px 22px rgba(0,0,0,.22))}
+
+/* 游戏宫格 */
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--space-3)}
+.gcard{display:flex;flex-direction:column;gap:var(--space-2);padding:var(--space-3);border-radius:var(--radius-card);background:var(--color-surface);border:1px solid var(--color-line);box-shadow:var(--shadow-card);font-family:inherit;color:var(--color-text);text-align:left;cursor:pointer;text-decoration:none;transition:transform var(--dur-fast) var(--ease-out),box-shadow var(--dur-fast) var(--ease-out)}
+.gcard:hover{transform:translateY(-3px);box-shadow:var(--shadow-float)}
+.gcard__art{width:100%;height:136px;border-radius:var(--radius-row);display:grid;place-items:center;overflow:hidden}
+.gcard__art--mint{background:linear-gradient(145deg,#eaf4ee,#d3f1e2)}
+.gcard__art--sky{background:linear-gradient(145deg,#eaf2fb,#cfe0f5)}
+.gcard__art svg{width:100%;height:100%;max-width:320px}
+.gcard__row{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.gcard__name{font-size:var(--fs-body);font-weight:700}
+.gcard__badge{padding:3px 9px;border-radius:var(--radius-pill);font-size:var(--fs-tab);font-weight:700;white-space:nowrap}
+.gcard__badge--mint{background:var(--color-accent-mint-container);color:var(--color-primary)}
+.gcard__badge--sky{background:var(--color-accent-sky-container);color:var(--color-accent-sky)}
+.gcard__desc{margin:0;font-size:var(--fs-meta);color:var(--color-text-muted);line-height:1.55}
+.gcard__foot{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:var(--fs-tab);color:var(--color-text-subtle)}
+.gcard__foot b{color:var(--color-accent-amber);font-weight:700}
+
+/* 预留新增游戏位 */
+.gcard--slot{border:1.5px dashed var(--color-line-strong);background:rgba(255,255,255,.55);box-shadow:none;justify-content:center;align-items:center;text-align:center;min-height:236px;gap:10px}
+.gcard--slot:hover{box-shadow:var(--shadow-card);border-color:var(--color-accent-mint-border)}
+.slot__icon{width:52px;height:52px;border-radius:var(--radius-row);background:var(--color-surface-muted);color:var(--color-text-subtle);display:grid;place-items:center;font-size:24px;font-weight:700}
+.slot__name{font-size:var(--fs-body);font-weight:700;color:var(--color-text-muted)}
+.slot__meta{font-size:var(--fs-meta);color:var(--color-text-subtle);line-height:1.5}
+.slot__index{position:absolute;right:12px;top:12px;font-size:var(--fs-tab);color:var(--color-text-subtle)}
+.gcard--slot{position:relative}
+
+/* 成绩汇总 */
+.scorecard{background:var(--color-surface);border:1px solid var(--color-line);border-radius:var(--radius-card);box-shadow:var(--shadow-card);padding:var(--space-5)}
+.scorecard__top{display:flex;align-items:center;justify-content:space-between;gap:var(--space-3);flex-wrap:wrap;margin-bottom:var(--space-4)}
+.scorecard__top h2{margin:0;font-size:var(--fs-h2);font-weight:700}
+.scorecard__top p{margin:0;font-size:var(--fs-meta);color:var(--color-text-muted)}
+.scores{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--space-3)}
+.score{background:var(--color-bg);border:1px solid var(--color-line);border-radius:var(--radius-row);padding:var(--space-3) var(--space-4);display:flex;flex-direction:column;gap:4px}
+.score span{font-size:var(--fs-tab);color:var(--color-text-muted)}
+.score b{font-size:var(--fs-num);line-height:1.08;color:var(--color-primary);font-weight:700}
+.score small{font-size:var(--fs-tab);color:var(--color-text-subtle)}
+.note{margin:0;padding:var(--space-3) var(--space-4);border-radius:var(--radius-row);background:var(--color-accent-amber-container);border:1px solid var(--color-accent-amber-border);color:var(--color-accent-amber);font-size:var(--fs-meta);line-height:1.6}
+.footbar{display:flex;gap:8px;align-items:center;justify-content:center;flex-wrap:wrap;padding:10px var(--space-4);background:rgba(255,255,255,.78);backdrop-filter:blur(18px);border-top:1px solid var(--color-line)}
+.footbar a{font-size:var(--fs-meta);font-weight:700;color:var(--color-primary);text-decoration:none;padding:7px 12px;border-radius:var(--radius-pill);border:1px solid var(--color-accent-mint-border);background:var(--color-accent-mint-container)}
+.footbar a:hover{background:var(--color-accent-mint-border)}
+.toast{position:fixed;left:50%;bottom:76px;transform:translateX(-50%);background:rgba(8,41,31,.94);color:#fff;padding:9px 16px;border-radius:var(--radius-pill);font-size:var(--fs-meta);z-index:40;opacity:0;transition:opacity .2s;pointer-events:none;white-space:nowrap;max-width:92vw;overflow:hidden;text-overflow:ellipsis}
+.toast.on{opacity:1}
+@media (max-width:900px){
+  .hero{grid-template-columns:1fr;padding:var(--space-5)}
+  .hero__art{min-height:150px}
+  .hero__art svg{max-width:300px}
+  .scores{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media (max-width:600px){
+  .topbar{padding:10px var(--space-3);gap:8px}
+  .brand{font-size:var(--fs-body)}
+  .scroll{padding:var(--space-4) var(--space-3) var(--space-5)}
+  .wrap{gap:var(--space-5)}
+  .hero{padding:var(--space-4);gap:var(--space-2);min-height:0}
+  .hero__title{font-size:var(--fs-h2)}
+  .hero__art{min-height:120px}
+  .grid{grid-template-columns:1fr}
+  .gcard__art{height:104px}
+  .gcard--slot{min-height:150px}
+  .scores{grid-template-columns:1fr;gap:var(--space-2)}
+  .score{flex-direction:row;align-items:baseline;justify-content:space-between;gap:8px}
+  .score b{font-size:var(--fs-h2)}
+}
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="topbar">
+    <button class="backbtn" type="button" id="btnBack" aria-label="返回主首页">‹ 返回首页</button>
+    <div class="brand"><span class="brand__mark">🎮</span><span>游戏</span></div>
+    <span class="spacer"></span>
+    <div class="packbar">
+      <span class="packbar__label">练习词包</span>
+      <select id="packSel" aria-label="切换游戏练习词包"></select>
+      <span class="pill" id="packHint">独立指针 · 默认跟随</span>
+    </div>
+  </header>
+
+  <main class="scroll">
+    <div class="wrap">
+      <section class="hero" aria-label="主推游戏">
+        <div class="hero__body">
+          <span class="hero__tag">一期 · 推荐先玩</span>
+          <h1 class="hero__title">3D 单词连连看</h1>
+          <p class="hero__desc">转动立体棋盘，把英文与中文义项配成一对。消除后即时听 ket2 真实词音，边玩边把本局单词过一遍。</p>
+          <div class="hero__meta">
+            <span id="heroPack">入门核心词</span>
+            <span id="heroWords">18 个可玩词</span>
+            <span>提示 / 洗牌 / 冰冻</span>
+          </div>
+          <button class="hero__cta" type="button" id="btnPlayBoard">开始玩 →</button>
+        </div>
+        <div class="hero__art" aria-hidden="true">
+          <svg viewBox="0 0 360 230" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <ellipse cx="180" cy="194" rx="146" ry="24" fill="#052319" opacity=".42"/>
+            <g transform="translate(0,8)">
+              <!-- 等距棋盘底座 -->
+              <path d="M180 34 L334 106 L180 178 L26 106 Z" fill="#3f8a6b" stroke="#a7e3c6" stroke-width="2"/>
+              <path d="M26 106 L180 178 L180 194 L26 122 Z" fill="#0b3026"/>
+              <path d="M334 106 L180 178 L180 194 L334 122 Z" fill="#08291f"/>
+              <!-- 网格线 -->
+              <path d="M66 88 L220 160 M106 70 L260 142 M146 52 L300 124 M66 124 L220 52 M106 142 L260 70 M146 160 L300 88" stroke="#a7e3c6" stroke-opacity=".35" stroke-width="1.5"/>
+              <!-- 立体词块 -->
+              <g transform="translate(112,66)">
+                <path d="M0 16 L28 2 L56 16 L28 30 Z" fill="#fdf3e3" stroke="#e0a526" stroke-width="1.5"/>
+                <path d="M0 16 L28 30 L28 42 L0 28 Z" fill="#e8c88c"/>
+                <path d="M56 16 L28 30 L28 42 L56 28 Z" fill="#d4ad6c"/>
+                <text x="28" y="20" text-anchor="middle" font-size="9" font-weight="700" fill="#8a5210" font-family="sans-serif">apple</text>
+              </g>
+              <g transform="translate(204,84)">
+                <path d="M0 16 L28 2 L56 16 L28 30 Z" fill="#eaf4ee" stroke="#a7e3c6" stroke-width="1.5"/>
+                <path d="M0 16 L28 30 L28 42 L0 28 Z" fill="#8dc9ad"/>
+                <path d="M56 16 L28 30 L28 42 L56 28 Z" fill="#6eb495"/>
+                <text x="28" y="20" text-anchor="middle" font-size="10" font-weight="700" fill="#0d3b2e" font-family="sans-serif">苹果</text>
+              </g>
+              <g transform="translate(152,118)">
+                <path d="M0 16 L28 2 L56 16 L28 30 Z" fill="#eaf2fb" stroke="#cfe0f5" stroke-width="1.5"/>
+                <path d="M0 16 L28 30 L28 42 L0 28 Z" fill="#8fb9e3"/>
+                <path d="M56 16 L28 30 L28 42 L56 28 Z" fill="#6a9ed3"/>
+                <text x="28" y="20" text-anchor="middle" font-size="8" font-weight="700" fill="#1e4e79" font-family="sans-serif">book</text>
+              </g>
+              <g transform="translate(60,106)">
+                <path d="M0 16 L28 2 L56 16 L28 30 Z" fill="#f0eefa" stroke="#dcd7f2" stroke-width="1.5"/>
+                <path d="M0 16 L28 30 L28 42 L0 28 Z" fill="#aaa0d6"/>
+                <path d="M56 16 L28 30 L28 42 L56 28 Z" fill="#8e82c4"/>
+                <text x="28" y="20" text-anchor="middle" font-size="10" font-weight="700" fill="#4a3f86" font-family="sans-serif">书</text>
+              </g>
+              <!-- 连线高亮 -->
+              <path d="M140 78 Q172 54 204 92" stroke="#a7e3c6" stroke-width="3" stroke-linecap="round" stroke-dasharray="6 5"/>
+            </g>
+          </svg>
+        </div>
+      </section>
+
+      <section aria-label="游戏列表">
+        <div class="section-head">
+          <h2 class="section-title">全部游戏</h2>
+          <span class="section-head__hint">入口与预留位 · 共用同一练习词包</span>
+        </div>
+        <div class="grid">
+          <a class="gcard" href="index.html">
+            <div class="gcard__art gcard__art--mint" aria-hidden="true">
+              <svg viewBox="0 0 240 136" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M120 22 L218 66 L120 110 L22 66 Z" fill="#2c5e4e"/>
+                <path d="M22 66 L120 110 L120 122 L22 78 Z" fill="#0d3b2e"/>
+                <path d="M218 66 L120 110 L120 122 L218 78 Z" fill="#08291f"/>
+                <path d="M70 44 L168 88 M96 33 L194 77 M70 88 L168 44 M96 99 L194 55" stroke="#a7e3c6" stroke-opacity=".4"/>
+                <rect x="74" y="50" width="34" height="24" rx="6" fill="#fdf3e3" stroke="#e0a526"/>
+                <rect x="132" y="62" width="34" height="24" rx="6" fill="#eaf4ee" stroke="#3f8a6b"/>
+                <text x="91" y="66" text-anchor="middle" font-size="9" font-weight="700" fill="#8a5210" font-family="sans-serif">apple</text>
+                <text x="149" y="78" text-anchor="middle" font-size="9" font-weight="700" fill="#0d3b2e" font-family="sans-serif">苹果</text>
+              </svg>
+            </div>
+            <div class="gcard__row"><span class="gcard__name">3D 单词连连看</span><span class="gcard__badge gcard__badge--mint">一期</span></div>
+            <p class="gcard__desc">立体棋盘配对消词，90 秒计时 + 道具 + 本局词表复读。</p>
+            <div class="gcard__foot"><span>棋盘 · 中英配对</span><b id="boardStat">最高 0 分</b></div>
+          </a>
+
+          <a class="gcard" href="town.html">
+            <div class="gcard__art gcard__art--sky" aria-hidden="true">
+              <svg viewBox="0 0 240 136" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <ellipse cx="120" cy="112" rx="106" ry="20" fill="#cfe0f5"/>
+                <ellipse cx="120" cy="104" rx="96" ry="17" fill="#a7e3c6"/>
+                <ellipse cx="120" cy="104" rx="72" ry="11" fill="#eaf2fb" stroke="#ffffff" stroke-width="3"/>
+                <path d="M50 74 L50 48 L70 36 L90 48 L90 74 Z" fill="#ffffff" stroke="#2f6fb5" stroke-width="2"/>
+                <path d="M46 50 L70 32 L94 50 Z" fill="#c43e2c"/>
+                <rect x="66" y="58" width="9" height="16" rx="2" fill="#8a5210"/>
+                <path d="M154 72 L154 52 L170 42 L186 52 L186 72 Z" fill="#ffffff" stroke="#2f6fb5" stroke-width="2"/>
+                <path d="M150 54 L170 38 L190 54 Z" fill="#2f6fb5"/>
+                <rect x="166" y="58" width="8" height="14" rx="2" fill="#8a5210"/>
+                <circle cx="106" cy="84" r="6" fill="#3f8a6b"/><path d="M106 90 L106 98" stroke="#6b5ba8" stroke-width="2"/>
+                <circle cx="194" cy="88" r="5" fill="#3f8a6b"/><path d="M194 93 L194 100" stroke="#6b5ba8" stroke-width="2"/>
+                <rect x="110" y="96" width="24" height="11" rx="4" fill="#e0a526"/>
+                <circle cx="116" cy="108" r="3" fill="#0d3b2e"/><circle cx="129" cy="108" r="3" fill="#0d3b2e"/>
+              </svg>
+            </div>
+            <div class="gcard__row"><span class="gcard__name">3D 小镇听音送货</span><span class="gcard__badge gcard__badge--sky">二期</span></div>
+            <p class="gcard__desc">听真实词音，给小镇居民送上正确词图；白天 / 黄昏 / 夜晚自由切换。</p>
+            <div class="gcard__foot"><span>小镇 · 听音二选一</span><b id="townStat">已送达 0 次</b></div>
+          </a>
+
+          <button class="gcard gcard--slot" type="button" data-slot="1">
+            <span class="slot__index">预留位 01</span>
+            <span class="slot__icon">＋</span>
+            <span class="slot__name">预留新游戏</span>
+            <span class="slot__meta">后续新增游戏直接挂入此位<br />共用切包 / 词音 / 词图 / 成绩底座</span>
+          </button>
+
+          <button class="gcard gcard--slot" type="button" data-slot="2">
+            <span class="slot__index">预留位 02</span>
+            <span class="slot__icon">＋</span>
+            <span class="slot__name">预留新游戏</span>
+            <span class="slot__meta">示例：听音配对 / 拼词闯关 / 场景寻词<br />不改动现有四模块</span>
+          </button>
+        </div>
+      </section>
+
+      <section class="scorecard" aria-label="纯游戏成绩">
+        <div class="scorecard__top">
+          <h2 class="section-title">本词包游戏成绩</h2>
+          <p>纯游戏成绩 · 只存 localStorage，不写 IDB / FSRS</p>
+        </div>
+        <div class="scores">
+          <div class="score"><span>棋盘最高分</span><b id="scoreBoard">0</b><small>90 秒 · 连击加成</small></div>
+          <div class="score"><span>小镇已送达</span><b id="scoreTown">0</b><small>按词包独立累计</small></div>
+          <div class="score"><span>小镇最佳连对</span><b id="scoreStreak">0</b><small>答错归零</small></div>
+        </div>
+      </section>
+
+      <p class="note">原型说明：这是独立「游戏」页首页的视觉与交互原型，零 CDN、不读写学习数据。顶栏词包下拉模拟独立指针 <code>settings.currentGamePackId</code>（默认跟随 <code>currentPackId</code>，不修改背词当前包）；图片与音效仍沿用 ket2 现有 R2 词图/词音，等上游开源资源成熟后再评估升级。</p>
+    </div>
+  </main>
+
+  <nav class="footbar" aria-label="原型快捷跳转">
+    <a href="index.html">进 3D 棋盘连连看</a>
+    <a href="town.html">进 3D 小镇听音送货</a>
+    <a href="README.md">测试清单</a>
+  </nav>
+</div>
+<div class="toast" id="toast"></div>
+<script>
+const PACKS=[
+  {id:'ket-core-parts',name:'入门核心词（美食与动物）',count:18},
+  {id:'bec-2',name:'商务英语词汇（家居与出行）',count:18},
+  {id:'cet4-1',name:'大学英语四级（综合具象词）',count:18},
+  {id:'beishigaozhong-1',name:'高中词汇（全主题）',count:36}
+];
+const $=id=>document.getElementById(id);
+function toast(msg){const t=$('toast');t.textContent=msg;t.classList.add('on');clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove('on'),1500)}
+let packIdx=+(localStorage.getItem('ket2:proto:pack')||0);
+if(!(packIdx>=0&&packIdx<PACKS.length))packIdx=0;
+$('packSel').innerHTML=PACKS.map((p,i)=>'<option value="'+i+'">'+p.name+'</option>').join('');
+$('packSel').value=String(packIdx);
+function render(){
+  const p=PACKS[packIdx];
+  $('heroPack').textContent=p.name;
+  $('heroWords').textContent=p.count+' 个可玩词';
+  const best=+(localStorage.getItem('ket2:proto:best:'+packIdx)||0);
+  const town=JSON.parse(localStorage.getItem('ket2:proto:town:prog:'+packIdx)||'{}');
+  $('scoreBoard').textContent=String(best);
+  $('scoreTown').textContent=String(town.delivered||0);
+  $('scoreStreak').textContent=String(town.streak||0);
+  $('boardStat').textContent='最高 '+best+' 分';
+  $('townStat').textContent='已送达 '+(town.delivered||0)+' 次';
+}
+$('packSel').addEventListener('change',e=>{
+  packIdx=+e.target.value;
+  localStorage.setItem('ket2:proto:pack',String(packIdx));
+  render();toast('已切换到 '+PACKS[packIdx].name+'（不影响背词词包）');
+});
+$('btnPlayBoard').addEventListener('click',()=>location.href='index.html');
+$('btnBack').addEventListener('click',()=>toast('产品版此处返回主首页；原型无上层页面'));
+document.querySelectorAll('[data-slot]').forEach(el=>el.addEventListener('click',()=>toast('预留位 '+el.dataset.slot+'：等待新增游戏接入')));
+render();
+</script>
+</body>
+</html>

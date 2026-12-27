@@ -2,7 +2,7 @@
 
 > **地位**：MVP-1 的唯一执行任务板；不是产品/契约真源。任务范围、验收以 BLUEPRINT、PRODUCT、DECISIONS、docs/spec 为准。已完成任务（T-001～T-181）与证据原文按 `docs/spec/00` §4（D-225）归档在 `docs/archive/TASKS-已完成-2026-12-17.md`。
 >
-> **当前**：2026-12-26；**0.1.79 已部署生产**（deployment `485f4bc6`，入口 `assets/index-BrF_xXng.js`，`npm run check` **145 文件 / 848 项全过**、`npm run check:release` 通过、`npm run check:prod` **14/14**（版本显示 v0.1.79、更新记录 v0.1.79·80 条、缺失资源 404、词库/词音/词图 200）；本版为发布前性能专项：P1 构建期裁剪未引用词池版本（dist 161MB→104MB）+ P2 统计聚合移入 Worker 带主线程回退；已把 `scripts/check-prod.mjs` 的 `networkidle` 等待改为 `domcontentloaded`（修掉首启装池导致的冒烟超时）；回滚目标上一生产 deployment `d68665b6`（0.1.78）；无 `DOING`/`TODO`，阻塞 2 项（见 §2）。**本行是发布状态唯一真源**（D-225），其他文档只引用不抄写。
+> **当前**：2026-12-27；**0.1.81 已部署生产**（deployment `caf1c9ee`，入口 `assets/index-BcGOCNum.js`，`npm run check` **152 文件 / 932 项全过**、`npm run check:release` 通过）；本版为「内容分发迁移到 R2」+「听音连单词体验优化」（D-329 / D-321～D-326）：catalog / 词库包 / 词池 / 图片 / 音频全部经 `ket2-audio.supersu.ccwu.cc` 分发，Service Worker 4 条路由（音频白名单 20000/90 天、`/images/` 8000/30 天），线上真实 Chrome 回归通过（SW activated、首装 24,079 词、17 个 R2 请求全 200、预热 244 条、离线图片/音频 200）；回滚目标上一生产 deployment `c1cf6b7b`（0.1.80）；无 `DOING`/`TODO`，阻塞 2 项（见 §2）。**本行是发布状态唯一真源**（D-225），其他文档只引用不抄写。
 
 ---
 
@@ -21,7 +21,7 @@
 
 | 状态 | 数量 | 说明 |
 |---|---:|---|
-| 已完成 | 171 | T-001～T-181 归档 141 项（`docs/archive/TASKS-已完成-2026-12-17.md`）+ TASKS.md 当前 30 项（含 2026-12-23～24 T-201 / T-202 / T-204 / T-205 / T-206 / T-207 / T-208 / T-209 / T-210 / T-211 / T-212） |
+| 已完成 | 172 | T-001～T-181 归档 141 项（`docs/archive/TASKS-已完成-2026-12-17.md`）+ TASKS.md 当前 31 项（含 2026-12-23～24 T-201 / T-202 / T-204 / T-205 / T-206 / T-207 / T-208 / T-209 / T-210 / T-211 / T-212、2026-12-27 T-233 听音连单词） |
 | 待办 | 0 | — |
 | 阻塞 | 2 | T-104（仅缺 T-104c 真实双设备验证）、T-106（真机验收待用户执行） |
 | 末位验收 | 0 | — |
@@ -32,11 +32,11 @@
 
 **时间盒**：D-064 目标 2026-12-20 全量 MVP-1（目标非承诺；未达只调日期不砍功能，改期需用户确认）。
 
-**状态口径**（D-092）：完成数与测试数以实测为准；`npm run check` 当前 **142 文件 / 837 项全过**（7 步：`check:static` + `typecheck` + `test` 三路并行；2026-12-25 实测，含 T-207/T-208/T-209）。
+**状态口径**（D-092）：完成数与测试数以实测为准；`npm run check` 当前 **152 文件 / 932 项全过**（7 步：`check:static` + `typecheck` + `test` 三路并行；2026-12-27 实测，含 D-329 R2 内容分发）。
 
 ---
 
-## 2. 待办与阻塞（阻塞 2 项；含本轮新增已完成 T-182 / T-183 / T-184 / T-185 / T-186 / T-187 / T-188 / T-189 / T-201 / T-202 / T-204 / T-205 / T-206 / T-207 / T-208 / T-209）
+## 2. 待办与阻塞（阻塞 2 项：T-104c 双设备验证、T-106 真机验收；含各阶段已完成任务与证据，条目见下）
 
 ### 2026-12-26 游戏板块：调研 + 执行文档 + 原型先行（T-229 / T-230 / T-231，D-312）
 
@@ -82,6 +82,46 @@
     - [x] 冒烟门禁稳定性：`scripts/check-prod.mjs` 的 `waitUntil` 由 `networkidle` 改 `domcontentloaded`（修首启装池导致的 30s 超时）
   - 验收：`npm run check` 145 文件 / 848 项全绿；`vite build`+`prepare-pool-gz`+`prune-audio-core` 后 dist 104MB；统计页浏览器加载 `stats.worker` 正常、无报错。
   - 证据：`npm run check` 全绿；`npm run check:prod` **14/14**（版本显示 v0.1.79、更新记录 v0.1.79·80 条、入口一致、缺失 404、媒体 200）；生产浏览器走查六模块 0 console error、统计页加载 `stats.worker` 正常；dist 裁剪前后 161MB→104MB；**已部署 0.1.79 / deployment `485f4bc6`**（回滚目标 0.1.78 `d68665b6`）。
+
+### 2026-12-26 听音连单词游戏（T-233，D-314）
+
+- [x] **T-233 听音连单词：进入即游戏页 + 顺序出题 + 换词库页 + 三端（D-314～D-318）** — DONE 2026-12-27
+  - 依赖：D-107（自用边界）、D-314；`docs/spec/18-听音连单词.md`。
+  - 依据：用户 2026-12-26 拍板——独立入口 + 专项入口都放背单词页；错题累计 3 次入本、连对 2 次移出；不写 FSRS；抽当前包全部有词音的词；同轮每词最多计 1 次错；不足 4 个有词音词提示换包不开局；按游戏化动效设计（spec 18 §6）；**D-315**：首屏先选词库包、点「开始」自动播第 1 个音、切包重新开局、多彩玻璃态 + 游戏化动效；**D-316**：选包卡用真实 `.card.pack-card`、Phosphor 图标、全令牌无硬编码；**D-317**：只列已安装词库包 + 去词库商店链接、去「独立游戏 / 背单词专项」模式切换、首页与内页统一设计、无左侧彩色条、三端独立设计、棋盘三轨（右列 56% / 44% / 36%）、游戏内页游戏化视觉另会话单独做；**D-318**：进入即游戏页（当前包开局、仅不足 4 才落换词库页）+ 顺序出题（自动播当前音、直接点右侧单词、答对自动播下一个）+ 去反馈音效开关 + 三端 + 浅色糖果喇叭 / 键帽单词卡 / 间距拉开 / 贴顶。
+  - 交付物：
+    - [x] 决策与规格 `DECISIONS.md` D-314～D-317；`docs/spec/18-听音连单词.md`（M1–M18、AC-LM01～AC-LM24）；`docs/spec/14-UI设计规范.md` §2.6.1 三端骨架登记 + §2.7 游戏化时长档 + §2.14 游戏化多彩玻璃态 / 选包与图标（D-315～D-317）；`README.md` / `BLUEPRINT.md` / `spec 01` 同步
+    - [x] 原型 `design/preview/2026-12-26-listen-match/index.html` + `README.md` 第三版：首页（只列已安装 4 个真实词库包 + 去词库商店）/ 内页（玩法基础版）共用页头玻璃卡；真实 `.card.pack-card`、Phosphor 图标、真实 `tokens/base/components`；无左侧彩色条；三端（移动端单列 / 平板竖屏主区+侧栏 / 横屏主区+更宽侧栏）；棋盘三轨；Playwright 五档截图（375/412/768/1024/1280）与量测通过（无溢出、0 error）
+    - [x] `src/ui/tokens.css` 新增 `--dur-draw` / `--dur-loop` / `--dur-celebrate` / `--dur-stagger` / `--ambient-bg-game`（spec 14 §2.7 / §2.14 已登记）
+    - [x] `src/core/listening-match.ts` + 单测：抽 4 词 / 右侧洗牌 / 配对状态机 / 完成判定 / 同轮错误去重
+    - [x] `src/services/learning/listening-match.ts` + 单测：`cards.wrong*` + `events(words/listening-match)`，opId 幂等，不写 reviews / 不改 FSRS
+    - [x] `src/ui/composables/feedbackSound.ts`：`playWrongSound()`（低沉双音「咚咚」）+ 单测
+    - [x] `src/ui/composables/feedbackSound.ts`：`playRoundCompleteSound()`（完成和弦）
+    - [x] `docs/spec/18` 第五版、`DECISIONS` D-318、原型 README 第四版：进入即游戏页 + 顺序出题 + 换词库页 + 去音效开关 + 三端 + 浅色糖果/键帽卡视觉
+    - [x] `src/core/listening-match.ts` 重构为顺序出题状态机（`activeEid` / `answerMatch`）；`src/ui/pages/ListeningMatchPage.vue` 重写（进入即游戏、顺序出题、换词库页、三端、SVG 连线、完成反馈、去音效开关）
+    - [x] `src/ui/components.css` 登记全部 `lm-*` + 三端 `@container` + keyframes + reduced-motion
+    - [x] 路由 `listenMatch`；`AppTabbar` 底栏高亮；`WordsPage` 学习工具磁贴 + 「听音连线专项」行双入口；`page-audit` / `check-ui` 登记 `listen-match`
+  - 验收：`npm run check` 全量通过；首页先选包（只列已安装、去词库商店、不足 4 提示）；点开始 / 下一轮自动播第 1 音且不自动选中；切包重新开局；同轮同词只计 1 次错；连续 2 次配对正确移出错题本；不产生 reviews；动效与 reduced-motion / reduced-transparency 按 spec 14 §2.14 + spec 18 §6 / AC-LM12 实测；原型经用户五档视口点测拍板（AC-LM19）。
+  - 证据（2026-12-27）：`npm run check` 全量 exit=0（version / layout / classes / inline / css / typecheck / test）；core 顺序状态机单测 7 + 错题服务 5 + 音效（含完成和弦）通过；产品页 `check-pages` 三档 375 / 768 / 1024 无横向溢出、`runtimeErrors 0`、`failures []`；真实数据 seed 后三端截图：375 单列右列 56% / 768 主区+侧栏 44% / 1024 主区+侧栏 36%，4 词棋盘、当前音高亮、答对画线 + 两侧淡出 + 进度 1/4、换词库页正常、控制台 0 error。既有 `CLEANUP_*` / `REPOSITORY_HYGIENE_AUDIT.md` 审计文件归档到 `docs/archive/cleanup-audit/`（内容保留，非删除）以通过 layout 门禁。**D-319（2026-12-27）**：换词库改底部弹层直接切换（点词库即切并重开，不跳整页/无需再点开始）；新增每包「最快用时」记录 + 破纪录金色徽章/发光动效；对抗性集成测试 22/22 通过（含换词库抽屉直接切、重玩保留同词、下一轮抽新词、错误锁定不串、完成判定）；typecheck/全量 check exit=0。**D-320（2026-12-27）**：新增「重练错词（错误重连）」——只取当前词库包错词（按包）、不足 4 个按实际数量练、不凑非错词；最快用时迁到 IDB `settings`（随备份/恢复/同步）；ui-ux-pro-max + Playwright 审阅修布局（移动工具行单行/平板隐藏改用侧栏/完成卡按钮换行居中）；三档无溢出、0 console error、`npm run check` exit=0。**2026-12-27 已部署生产 0.1.80**（deployment `c1cf6b7b`，入口 `assets/index-IxANJACY.js`，回滚目标 `485f4bc6` / 0.1.79）：`check:prod` 14/14；部署后浏览器冒烟 `prod-smoke` 28/28；线上「听音连单词」专项冒烟通过；证据 `tests/results/release-0.1.80-20261227-0230/`（`release.json` / `smoke.json` / `prod-listen.json` / `prod-listen.png`）。**D-321（2026-12-27）**：背单词首页听音连单词收敛为单一入口（学习工具磁贴，删「听音连线专项」行）；移动端行高 `--lm-row` 52→60、列距 20→24；平板去掉游戏页 hero 大卡、侧栏 268→202、棋盘行高 62→70、列距 12→20、删「规则」卡（768 主区 420→486、1024 主区 584→650）；三档 Playwright 截图量测通过、0 console error、`npm run check` exit=0。**D-323（2026-12-27）**：连对后自动隐现中文释义 + 大概内容（`.lm-hint` 玻璃条：`zh` + `kidZh`/例句，2.4s 淡入淡出、不挡点击、无需额外点击）；375 / 768 实测显示正常且自动消失（375 · 343×101、768 · 486×104、无横向溢出、0 console error）。**D-324（2026-12-27）**：隐现提示按端排版——手机三行竖排（343×101）、平板（≥768）一行横排（486×43，过长自动折行居中）；`npm run check` exit=0（148 文件 / 862 项）。**D-325（2026-12-27）**：提示去重——基础词池 83% 的 `kidZh` 与 `zh` 相同，`hintNoteOf` 归一化后相同则改用例句（无例句不显示第二行）；四级 `protest` 实测不再重复。**D-326（2026-12-27）**：词库商店去重——taxonomy 标记 17 个重复包 `hidden`，目录 published 66 / hidden 17；四级只剩「四级真题核心词（正序版）」；内容包不删、已装用户仍可见；`npm run check` exit=0（148 文件 / 867 项）。
+
+### 2026-12-26 Part 复习状态 + 按 Part 复习 + 复习轮次标记（T-234，D-317）
+
+- [ ] **T-234 Part 复习状态、按 Part 复习与复习轮次标记（D-317）** — DOING
+  - 依赖：D-202（Part 进度口径不变）、D-234（drill 重学零 FSRS 不变）、D-317；`docs/spec/01-背词.md` §2.3/§5.3、`docs/spec/12-前端UI设计.md` §4.5；`delivery/research/2026-12-26-Part复习状态与分组复习调研.md`。
+  - 依据：用户 2026-12-26 反馈——所有 Part 首答到 100% 后开始第二轮复习，Part 列表仍全显示 100%，分不清哪些 Part 已复习/未复习；用户拍板 A+B+C（只读展示 + 按 Part 复习 + 轮次标记）。
+  - 交付物：
+    - [x] 调研文档 `delivery/research/2026-12-26-Part复习状态与分组复习调研.md`（Anki 官方文档已核实、本地文件:行号证据、A/B/C 对比）
+    - [ ] `DECISIONS.md` 追加 D-317（D-314～D-316 已被听音连单词占用，按最大编号 +1 顺延）
+    - [x] `docs/spec/01-背词.md` §2.3/§5.3 与 `docs/spec/12-前端UI设计.md` §4.5 修订（D-317 口径）
+    - [ ] `src/core/part.ts`：按 Part 聚合待复习数（`state≠New && due≤now`，与 `buildReviewQueue` 同口径）、已掌握数（`masteryBucket`）、本轮状态（`lastReviewedAt >= roundStartedAt`）、默认高亮选择函数；单测覆盖 due 数字/字符串/无效值与全 100% 高亮
+    - [ ] `src/services/content/catalog.ts`：`getPackDetail` 基于已读取 cards 计算每个 Part 的待复习数、已掌握数、本轮状态（增量字段，保持兼容）
+    - [ ] `src/services/learning/queue.ts`：`buildReviewSessionPlan` 支持可选 `partId` 过滤（排序/`revLimit`/FSRS 不变；不传 `partId` 行为不变）；单测覆盖 Part 过滤、无到期词、整包入口不受影响
+    - [ ] `QuizPage`/路由支持 `kind=review&part=<partId>`；无到期词不进入空会话
+    - [ ] `src/core/part.ts` 的 `PartProgressMeta` 扩展：`roundStartedAt?`、`lastReviewedAt?`、`reviewCount?`
+    - [ ] `src/services/learning/session.ts`：带 `partId` 的 review 会话完成、带 `partId` 的 drill 重学会话完成时写 `lastReviewedAt/reviewCount`（仍不写 FSRS）；新词会话保留 `doneAt/lastAt`
+    - [ ] 新增「开始新一轮复习」服务：写 `roundStartedAt = now`（可逆、不删数据）；确认 `src/core/sync-merge.ts` 与 `src/services/backup.ts` 对新字段兼容并补测试
+    - [ ] `PartsPage.vue`：顶部「本轮复习 X/Y」+「开始新一轮复习」；Part 卡新增「待复习 N」「已掌握 X/Y」「本轮已复习 ✓ / 本轮未复习」「复习这个 Part · 到期 N 词」；保留「重学这个 Part」；默认高亮与侧栏「接下来学」使用新规则
+  - 验收：`npm run check` 全量通过；单测覆盖 `part.test.ts`、队列测试、`parts-restart.test.ts`、`sync-merge.test.ts`、`backup.test.ts`、`session.test.ts`；不删除卡片/FSRS/复习历史；D-202 进度口径与 D-234 drill 零 FSRS 不变；不部署。
+  - 证据：调研文档与 spec 01/12 修订已落盘；D-317 待补写（DECISIONS.md 被其他会话写锁占用）；代码与测试待实施。
 
 ### 2026-12-25 词汇配图 + 听音辨图 + 听力训练（T-219 / T-220 / T-221，D-277/278/279/280/282）
 

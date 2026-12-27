@@ -83,6 +83,7 @@ const PAGES = [
   ['pack', '/pack/ket-core-parts', '.card--row'],
   ['parts', '/pack/ket-core-parts/parts', '.parts-grid'],
   ['quiz', '/learn/ket-core-parts/quiz?kind=new', '.card--stem'],
+  ['listen-match', '/learn/ket-core-parts/listen-match', '.lm-screen'],
   ['card', '/learn/ket-core-parts/card?kind=new', '.stem__word'],
   ['read', '/learn/ket-core-parts/read?kind=new', '.mic'],
   ['spell', '/learn/ket-core-parts/spell?kind=new', '.slot-row'],

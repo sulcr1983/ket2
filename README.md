@@ -7,7 +7,7 @@
   一台平板，一套真正能每天坚持下来的英语学习系统</p>
 
   <p>
-    <img alt="version" src="https://img.shields.io/badge/version-0.1.36-0d3b2e?style=flat-square" />
+    <img alt="version" src="https://img.shields.io/badge/version-0.1.79-0d3b2e?style=flat-square" />
     <img alt="PWA" src="https://img.shields.io/badge/PWA-可安装-2f7d5f?style=flat-square" />
     <img alt="offline" src="https://img.shields.io/badge/offline-离线可用-7a9b5a?style=flat-square" />
     <img alt="local first" src="https://img.shields.io/badge/data-本地优先-c9a24b?style=flat-square" />
@@ -196,7 +196,7 @@
 | 关键决策与取舍 | [DECISIONS.md](DECISIONS.md)（§1 全量索引；§2 活跃正文 D-190 起；更早全文在 `docs/archive/`） |
 | 架构、数据与存储设计 | [DESIGN.md](DESIGN.md) |
 | 工程规范、测试与发布 | [ENGINEERING.md](ENGINEERING.md) |
-| 分模块施工规格 | [docs/spec/](docs/spec/)：`00` 目录约定、`01`–`04` 四模块、`05`–`09` 数据与服务、`10` 验收、`11` 工程运行、`12` 信息架构、`13` AI 审计、`14` UI 规范、`15` 服务层契约 |
+| 分模块施工规格 | [docs/spec/](docs/spec/)：`00` 目录约定、`01`–`04` 四模块、`05`–`09` 数据与服务、`10` 验收、`11` 工程运行、`12` 信息架构、`13` AI 审计、`14` UI 规范、`15` 服务层契约、`16` 基础词汇知识库、`17` 游戏模块、`18` 听音连单词 |
 | 已完成任务 / 历史决策 / 阶段记录 | `docs/archive/`（只读；D-225 滚动归档在 `TASKS-已完成-2026-12-17.md`、`决策记录-D-059-D-189.md`、`阶段进度记录-2026-12-17.md`） |
 | 一次性诊断 / 审计快照 | `delivery/`（本地物，不进 Git；如 `delivery/ux-audit-20261217/`） |
 | AI 协作约束 | [AGENTS.md](AGENTS.md) |

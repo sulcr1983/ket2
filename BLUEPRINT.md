@@ -40,7 +40,7 @@
 - 口语：已进底部导航；对话轮次与统一反馈仍隐藏底栏（学习壳 / 结果页口径）
 - 我的：首页右上角，定位为设置与管理中心，不展示昵称/头像/资料区
 
-**MVP-1 形态**：只显示已实现入口——首页 / 背单词 / 统计；我的在右上。首页四个模块入口中，背单词可用，真题/读课文/口语为锁定态（可见、不可点、明示「即将开放」，D-087），不放可点但无内容的死入口。
+**当前形态（四模块均已上线）**：底部导航 首页 / 背单词 / 真题 / 读课文 / 口语 / 统计 六项均可点；我的在右上。首页四个模块入口（背词/真题/读课文/口语）均已上线可点，不放可点但无内容的死入口（D-087）。
 
 ### 2.2 内容包优先
 
@@ -191,7 +191,7 @@
 
 ### 5.2 数据层
 
-IndexedDB `xiaos3` 现有店：`meta`、`entries`、`packs`、`cards`、`reviews`、`events`、`pet`、`settings`、`secrets`、`backups`。新增/扩展：
+IndexedDB `xiaos3`（`DB_VERSION = 5`）现有 **19 个店**：`meta`、`entries`、`packs`、`cards`、`reviews`、`events`、`quizQuestions`、`quizSessions`、`quizResults`、`readingPassages`、`readingProgress`、`speakingScenes`、`speakingSessions`、`speakingResults`、`pet`、`settings`、`secrets`、`backups`、`sync`。要点：
 
 - `meta.partProgress:<packId>`：Part 首学完成状态，由 learning 服务写。
 - `events` 新增 `words/session`、`words/drill` 等类型；仍 append-only。
@@ -262,7 +262,7 @@ Part 为可选分组：`parts[]`（partId/name/theme/order），words 可带 `pa
 - settings 不自动合并，保留本机+报告；installed packs 并集不自动安装。
 - 每次同步成功后自动备份，保留最新+上一份；主动备份只做本地导出。
 - 恢复前展示备份时间/概况/影响；默认合并，另提供完整替换；恢复前自动快照；删除云端数据二次确认。
-- MVP-1 不实现云同步；交替设备先用导出/导入换机。
+- 云同步已实现并部署（服务端 T-104a/b：Worker `ket2-cloud` + R2；客户端 `services/sync`）；双设备实测（T-104c）与真机验收（T-106）未做。
 
 ---
 
@@ -314,7 +314,7 @@ shell → ui → modules → services → platform → kernel
 |---|---|
 | 前端 | Vue 3.5 + Vite 8 + Tailwind CSS 4 + Nuxt UI 4 |
 | 本地数据 | IndexedDB `xiaos3` + Cache Storage |
-| PWA | vite-plugin-pwa 2.0.0 + Workbox 7.4.1（generateSW/prompt，D-083） |
+| PWA | vite-plugin-pwa 2.0.0 + Workbox（generateSW，`registerType: 'autoUpdate'`；D-083 经 D-162/D-224 修订） |
 | 静态部署 | Cloudflare Pages `ket2` |
 | 服务端 | Cloudflare Worker `ket2-cloud`（L7/S5） |
 | 内容/备份 | R2 `ket2-cloud-packs` / `ket2-cloud-backup` |
@@ -334,7 +334,7 @@ src/
   platform/  IDB/Cache/网络/设备
   kernel/    纯常量/工具/类型
   core/      共享纯函数（FSRS、队列、评分、拼写、合并）
-docs/spec/   00-目录约定 / 01-背词 … 10-UI与验收 / 11-工程运行 / 12-前端UI设计 / 13-AI上下文与规则审计 / 14-UI设计规范 / 15-服务层UI契约 / 16-基础词汇知识库
+docs/spec/   00-目录约定 / 01-背词 … 10-UI与验收 / 11-工程运行 / 12-前端UI设计 / 13-AI上下文与规则审计 / 14-UI设计规范 / 15-服务层UI契约 / 16-基础词汇知识库 / 17-游戏模块 / 18-听音连单词
 ```
 
 ## 11. 实施路线（L0–L10）
@@ -367,7 +367,7 @@ docs/spec/   00-目录约定 / 01-背词 … 10-UI与验收 / 11-工程运行 / 
 
 ### 11.2 进度记录（阶段里程碑 + 当前状态）
 
-- **当前（2026-12-17）**：0.1.31 已部署生产；背单词（MVP-1）、真题、阅读、口语、统计/宠物均已完成并上线；云同步服务端（T-104a/b）已完成，双设备实测未做；`npm run check` **119 文件 / 694 项全过**，`npm run check:browser` 五项全过，生产冒烟 28/28。
+- **当前状态**：版本、deployment、测试数与冒烟结果以根 `TASKS.md` 顶部为唯一真源（本文不抄写具体数字以免过期）；背单词（MVP-1）、真题、阅读、口语、统计/宠物均已完成并上线；云同步服务端（T-104a/b）已完成，双设备实测（T-104c）未做。
 - **剩余未完成**：T-104c 双设备验证、T-106 真机验收（均 BLOCKED，见 `TASKS.md` §2）；真机/离线/讯飞真实录音仍属未验证，见 PRODUCT §8。
 - **历史阶段记录**（S3-2～S3-11、内容清洗与媒体管线、MVP-1 收口、0.1.1～0.1.23 发布）原文移入 `docs/archive/阶段进度记录-2026-12-17.md`（D-225）。
 - 当前剩余项、验收与证据以根 `TASKS.md` 为唯一执行入口。
@@ -396,7 +396,7 @@ docs/spec/   00-目录约定 / 01-背词 … 10-UI与验收 / 11-工程运行 / 
 | 星星/能量数值 | 沿用 D-022 | 不提前设计经济系统 |
 | 释义卡 2 秒推进 | MVP-1 不采用 | 后续体验验证 |
 | 普通云存储安全 | 已选不加密 | 产品文案诚实、访问控制审计 |
-| 媒体覆盖 | 词音 3,704/24,079、例句音 3,630、词图 2,477（质检后；原生 + Mulberry/OpenMoji/ARASAAC，2026-12-07 报告）；逐词映射 4,498 词；教学层词音≈100%、KET 词图 73.3% | 发布前按包补齐或接受缺失 |
+| 媒体覆盖 | 2026-12-26 按 `public/content/media-index.json` 复核：词音 24,078、词图 7,871、例句音 3,343；非全部词条有图/音，不得宣称全覆盖 | 发布前按包补齐或接受缺失 |
 | Part 任务与额度细节 | 本蓝图定义 | MVP-1 实机验证 |
 
 ---
@@ -429,6 +429,8 @@ docs/spec/   00-目录约定 / 01-背词 … 10-UI与验收 / 11-工程运行 / 
 | `docs/spec/14-UI设计规范.md` | 视觉令牌、组件变体、插画规则、响应式与扩展协议（D-085/D-086） |
 | `docs/spec/15-服务层UI契约.md` | 服务层对 UI 的公开签名、出参、错误码与页面调用顺序 |
 | `docs/spec/16-基础词汇知识库.md` | 基础词汇知识库需求、字段、数据源、展示/分包与验收（D-242） |
+| `docs/spec/17-游戏模块.md` | 游戏板块双 3D 分期、独立切包指针、纯游戏成绩与原型先行验收（D-312） |
+| `docs/spec/18-听音连单词.md` | 听音连单词：入口、抽词、配对状态机、游戏化动效与验收（D-314） |
 | `docs/archive/` | 只读历史：旧文档与滚动归档（D-225：已完成任务 `TASKS-已完成-2026-12-17.md`、决策 `决策记录-D-059-D-189.md`、阶段进度 `阶段进度记录-2026-12-17.md`） |
 | `delivery/` | 一次性审计/交付快照（本地物，不进 Git；如 `delivery/ux-audit-20261217/`） |
 

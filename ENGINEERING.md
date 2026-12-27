@@ -9,12 +9,12 @@
 ## 1. 技术栈
 
 - Vue 3 + Vite + Tailwind CSS 4 + Nuxt UI 4（纯 Vite 插件 `@nuxt/ui/vite`）；hash 路由。
-- IndexedDB `xiaos3`；Cache Storage；PWA 壳：vite-plugin-pwa 2.0.0 + Workbox 7.4.1（generateSW/prompt，D-083）。
+- IndexedDB `xiaos3`；Cache Storage；PWA 壳：vite-plugin-pwa 2.0.0 + Workbox（generateSW，`registerType: 'autoUpdate'`；D-083 经 D-162/D-224 修订）。
 - Cloudflare Pages + 1 Worker（L7/S5）+ R2 内容/备份桶；服务端只存/转发，不计算 FSRS/不判分。
 - 同步为普通云存储、不做端到端加密（D-074）；产品文案不得宣称 E2E。
 - 不用 Pinia、CRDT；除统计页 `chart.js@4` 受控例外（D-246，按需注册、仅统计页）外不用图表库；页面不直写 IDB/FSRS/Cache。
 
-**实际锁定版本**：Vue `3.5.47`、Vite `8.4.1`、`@vitejs/plugin-vue` `6.1.1`、Tailwind CSS `4.3.5`、`@tailwindcss/vite` `4.3.5`、Nuxt UI `4.13.1`、Vue Router `5.6.1`、TypeScript `5.9.3`、Vitest `5.1.2`、ts-fsrs `5.4.2`。TypeScript 7 与 vue-tsc 3.4 不兼容，暂锁 5.9。
+**实际锁定版本**：Vue `3.5.47`、Vite `8.4.1`、`@vitejs/plugin-vue` `6.1.1`、Tailwind CSS `4.3.5`、`@tailwindcss/vite` `4.3.5`、Nuxt UI `4.13.1`、Vue Router `5.6.1`、`@tanstack/vue-virtual` `3.14.1`（虚拟滚动）、TypeScript `5.9.3`、Vitest `5.1.2`、ts-fsrs `5.4.2`。TypeScript 7 与 vue-tsc 3.4 不兼容，暂锁 5.9。
 
 **目录（六层 + core，D-065/D-067/D-069/D-075）**：`src/{shell,ui,modules,services,platform,kernel}`；`src/core` 是共享纯函数模块，不是第 7 层；`core` 可 import `kernel` 和纯第三方库（当前 `ts-fsrs`），`services`/`modules` 可 import `core`，`core` 不碰 platform/DOM/IDB。模块 = 1 目录 + 1 行常量注册；不建插件/生命周期。不新增 stores/database/sync 顶层。
 
@@ -84,10 +84,10 @@ AGENTS.md            AI 编程基准（原则/硬约束/治理）
 TASKS.md             唯一执行任务清单（T-xxx）
 BLUEPRINT.md         总蓝图
 PRODUCT.md           产品/验收
-DECISIONS.md         决策入口（D-001～D-170）
+DECISIONS.md         决策入口（D-001～D-313）
 DESIGN.md            架构/数据契约
 ENGINEERING.md       本文件：工程入口
-docs/spec/           00-目录约定 / 01-背词 … 10-UI与验收 / 11-工程运行 / 12-前端UI设计 / 13-AI上下文与规则审计
+docs/spec/           00-目录约定 / 01-背词 … 10-UI与验收 / 11-工程运行 / 12-前端UI设计 / 13-AI上下文与规则审计 / 14-UI设计规范 / 15-服务层UI契约 / 16-基础词汇知识库 / 17-游戏模块
 docs/layout.manifest.json  目录检查机器规则
 scripts/check-layout.mjs   npm run check:layout
 docs/archive/        只读历史
@@ -110,12 +110,13 @@ npm install
 npm run dev
 NODE_OPTIONS= npm run build          # 本机必须清空 NODE_OPTIONS；链含 sync→vite build→prepare-pool-gz（dist 池转 .json.gz，见 D-244）→prune-audio-core（只预存核心词音频）
 npm run typecheck
-npm test                             # 生产测试（当前 725/725，124 文件）
+npm test                             # 生产测试（当前 145 文件 / 848 项，见 TASKS.md 顶部）
 npm run test:affected                # 只跑受影响测试（本地内循环，不替代收尾全量；D-231）
 npm run check:layout                 # 目录/命名/白名单/脚本标记检查
 npm run check:static                 # version/layout/classes/inline/css（check 的第一路；D-232）
 npm run check                        # 7 步：check:static / typecheck / test 三路并行（D-231 / D-232）
 npm run check:browser                # 浏览器五门（需先 npm run dev；不在 check 链内，D-231）
+npm run check:prod                   # 生产冒烟（发布门禁，scripts/check-prod.mjs）
 node scripts/check-pages.mjs --page card --device 1024   # 浏览器门禁定向（D-232；font-lg 同）
 node scripts/deep-click.mjs --base <preview-url>          # 线上深度点击冒烟：四模块一路点到底 + 词库/词汇表/详情页/各按钮（D-244）
 node scripts/prepare-pool-gz.mjs                          # 手动重跑池 gz 化（build 已自动含）；核心口径纯函数见 scripts/lib/audio-core-policy.mjs（已单测）
@@ -195,7 +196,7 @@ ES="C:/Users/Administrator/AppData/Local/Microsoft/WindowsApps/es.exe"
 
 ## 4. 测试入口
 
-- 生产测试：`src/**/*.test.ts` 直接 import 生产代码；当前 **124 文件 / 725 项全过**（2026-12-18 实测，状态以 `TASKS.md` 顶部为准）。
+- 生产测试：`src/**/*.test.ts` 直接 import 生产代码；当前 **145 文件 / 848 项全过**（2026-12-26 实测，状态以 `TASKS.md` 顶部为准）。
 - 参考模型：`cd tests && npm test`，83/82/1；`tests/helpers` 冻结为 oracle（D-066）。
 - FSRS 期望值：`tests/fixtures/fsrs/expected-cards.json` 只读；生成脚本只在决策/版本变更时运行（D-067）。
 - 测试层、夹具清单、未运行项、证据规则：见 `docs/spec/11-工程运行规范.md` §2。
@@ -248,7 +249,7 @@ ES="C:/Users/Administrator/AppData/Local/Microsoft/WindowsApps/es.exe"
 | 2026-12-20 | 全量 MVP-1（内容包优先/Part、任务内增减、全量结果页 + phase1 全部功能）在真实浏览器可用（**目标，非承诺**；范围扩大，未达按 D-064 调日期，不砍功能） |
 | L7/S5 | 云同步（普通云存储，D-074）；MVP 用导出/导入换机 |
 
-**当前**（2026-12-17，D-225 对齐）：版本、deployment、门禁与冒烟结果以根 `TASKS.md` 顶部「当前」一行为唯一真源（当前 0.1.36；`npm run check` 124 文件 / 725 项全过）；工程命令见 §3–§7；S3-2～S3-11 等阶段记录见 `docs/archive/阶段进度记录-2026-12-17.md`。
+**当前**（2026-12-17，D-225 对齐）：版本、deployment、门禁与冒烟结果以根 `TASKS.md` 顶部「当前」一行为唯一真源（版本、deployment、测试数与冒烟结果以 `TASKS.md` 顶部为准，本文不抄写以免过期）；工程命令见 §3–§7；S3-2～S3-11 等阶段记录见 `docs/archive/阶段进度记录-2026-12-17.md`。
 
 ---
 

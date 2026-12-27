@@ -46,7 +46,7 @@
 ## 五、安全与操作边界
 
 - `.env` 不提交/打印/导出；`tests/fixtures/v1-idb/` 与真实学习数据只作本地夹具，不得公开或进入发布包。
-- 不碰 `ket` 与 V1 Cloudflare；应用 Pages `ket2` 已部署（2026-12-08 用户明确授权）；Worker/R2 未启用，不创建空部署；后续真实部署需用户明确授权。
+- 不碰 `ket` 与 V1 Cloudflare；应用 Pages `ket2` 已部署（2026-12-08 用户明确授权）；Worker `ket2-cloud` 已按 T-104b 授权部署（2026-12-15）、R2 `ket2-cloud-backup` 用于同步/备份（`ket2-cloud-packs` 已绑定但暂未使用）；后续真实部署需用户逐次授权。
 - **部署门禁（D-259）**：Pages 部署只能走 `NODE_OPTIONS= npm run deploy`（内置 `check-release`：本地版本号必须严格高于线上，且 `src/shell/changelog.ts` 顶部已写该版本的更新记录；`npm run build` 也内置同一门禁）；禁止直接 `npx wrangler pages deploy` 绕过。
 - 同步为普通云存储，产品文案不得宣称 E2E。
 - **内容使用边界（D-107，2026-12-09 用户明确铁律）**：本项目是家庭自用 PWA，内容仅供家庭内部学习、不对外分发、不商业化；**不以版权顾虑阻塞功能开发**，真题、教材、讲义、词表可直接入库并随内容包发布到本项目自有 Pages；若未来对外分发，需重新评估授权。

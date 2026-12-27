@@ -16,7 +16,7 @@ shell → ui → modules → services → platform → kernel
 |---|---|---|
 | shell | 启动、路由、PWA 壳、全局编排 | 业务规则、直写 IDB |
 | ui | 页面/组件/设计系统 | 直写 IDB/FSRS |
-| modules | 业务模块；当前 `words`；未来 quiz/speaking/reading | import 其他模块；写其他模块数据 |
+| modules | 业务模块；当前仅 `words`（真题/阅读/口语落在 `services`+`ui/pages`，未做成 modules） | import 其他模块；写其他模块数据 |
 | services | content / learning / events / audio / backup+sync / pet / settings+secrets | 业务 UI；绕过契约写别人的 store |
 | platform | IDB/Cache/网络/设备 | 业务语义 |
 | kernel | 纯常量/工具/类型；无业务词 | DOM/IDB/网络 |
@@ -32,9 +32,9 @@ shell → ui → modules → services → platform → kernel
 | 模块 | 负责 | 可写 | 禁止 |
 |---|---|---|---|
 | `modules/words` | 四关、队列、错词/收藏、结果、词汇表背词视图 | `w:` 卡（经 learning）、`words` events、`settings.learning` | 写 `pet`、import 宠物模块、改 entries/packs、写其他模块进度 |
-| `modules/exam`（未来） | 题目渲染、判分、练习/模拟考、错题 | `q:` 卡、`quiz` events、`settings.exam` | 读写 `w:` 卡、改背词设置、建全局题库 |
-| `modules/speaking`（未来） | 场景对话、录音、讯飞评分、反馈 | 口语会话/进度、`speaking` events | 写 `w:`/`q:` 卡、把录音放备份/云端明文 |
-| `modules/reading`（未来） | 课文、逐句、查词、加入背词 | 阅读进度、`passage` events | 写 `w:`/`q:` 卡、只把进度存 events 不物化 |
+| `services/quiz` + `ui/pages`（已上线，未做成 modules/exam） | 题目渲染、判分、练习/模拟考、错题 | `q:` 卡、`quiz` events、`settings.exam` | 读写 `w:` 卡、改背词设置、建全局题库 |
+| `services/speaking` + `ui/pages`（已上线，未做成 modules/speaking） | 场景对话、录音、讯飞评分、反馈 | 口语会话/进度、`speaking` events | 写 `w:`/`q:` 卡、把录音放备份/云端明文 |
+| `services/reading` + `ui/pages`（已上线，未做成 modules/reading） | 课文、逐句、查词、加入背词 | 阅读进度、`passage` events | 写 `w:`/`q:` 卡、只把进度存 events 不物化 |
 | `services/pet` | 能量/星级/连签、结算、公开状态 | `pet` 店、`pet` events | 写 cards/reviews/settings、阻断学习 |
 | `services/stats` | 只读聚合/统计缓存 | 自己的只读缓存区 | 写任何事实表、估算未记录时长 |
 
@@ -107,12 +107,21 @@ shell → ui → modules → services → platform → kernel
 | `cards` | `key` | words 经 learning | FSRS + 业务字段 |
 | `reviews` | `opId` | learning | 首答历史，append-only |
 | `events` | `opId` | 模块/events | 行为事实，append-only |
+| `quizQuestions` | `packId@version:qid` | 内容服务（真题） | 题目物化；不写 `entries`（D-183） |
+| `quizSessions` | `sessionId` | quiz 服务 | 练习/考试会话；索 `packId`、`status` |
+| `quizResults` | `sessionId` | quiz 服务 | 提交后成绩；不可改 |
+| `readingPassages` | `passageId` | 内容服务（课文） | 课文物化；不写 `entries`；索 `packId`（D-188） |
+| `readingProgress` | `packId:passageId` | reading 服务 | 停留句/完成时间/跟读摘要；索 `packId` |
+| `speakingScenes` | `sceneId` | 内容服务（口语） | 场景物化；不写 `entries`；索 `packId` |
+| `speakingSessions` | `sessionId` | speaking 服务 | 口语会话；索 `sceneId`、`packId`、`status` |
+| `speakingResults` | `sessionId` | speaking 服务 | 评分汇总+逐轮摘要；卸载仍可查 |
 | `pet` | `k='state'` | pet 服务 | 能量/连签/累计 |
 | `settings` | `k` | 对应服务 | learning/pet/ui 分区 |
 | `secrets` | `k='ise'` | secrets 服务 | 讯飞密钥；不备份/不同步 |
 | `backups` | `k` | backup | 本机归档；不进同步/导出 |
+| `sync` | `k` | sync 服务 | 同步检查点 `state`、待同步 `q:<kind>:<id>`、`lock` 租约、`report` 冲突（D-201） |
 
-`sync` 店 L7/S5 再建，不预造。未来 `personal`/`reading` 等不预建表。
+> 当前 `DB_VERSION = 5`，共 **19 个 object store**（`src/platform/idb.ts`）。`sync` 店随云同步（T-104a/D-201）已建，非"再建"；`personal` 等确不预建表。
 
 **`meta` 写权限（D-067 + D-073）**：`platform` 写 `schema/device/clock/lastExportAt` 及其他未授权 key；`learning` 只写 `wordDay:*`/`drillSession`/`partProgress:<packId>`；`install` 只写 `pool`/`migrations`。跨域必须经 platform 接口，页面/模块不得直写 IDB。
 
@@ -127,7 +136,7 @@ shell → ui → modules → services → platform → kernel
 
 ### 3.3 Review
 
-`opId, cardKey, module='words', ts, rating='good'|'again', mode, nextState, fsrsVersion, deviceId, poolVer, snapshot{w,zh,sid?,poolVer}, baseRef='empty'|'sha256:...'`
+`opId, cardKey, module='words'|'quiz'|'speaking'|'reading', ts, rating='good'|'again', mode, nextState, fsrsVersion, deviceId, poolVer, snapshot{...}, baseRef='empty'|'sha256:...'`
 
 - **仅 new/review** 每词每局首次识别首答一条；append-only（D-072）。
 - drill/browse 不写 review。
@@ -138,7 +147,7 @@ shell → ui → modules → services → platform → kernel
 
 `opId, ts, module, type, itemId?, mode?, stage?, spellMode?, correct?, score?, src?, dur?, deviceId, payload?`
 
-- phase1 `module ∈ {words,pet}`；words 类型：`read`/`spelling`/`skip`/`drill`/`session`/`setting`/`playback_error`；pet：`settlement`。
+- `module` 现含 `words`/`pet`/`quiz`/`speaking`/`passage` 等；words 类型：`read`/`spelling`/`skip`/`drill`/`session`/`setting`/`playback_error`；pet：`settlement`；真题/阅读/口语各有自己的事件类型。
 - 不写 answer；review 即首答事实。
 - append-only；`dur` 仅真实测量，缺失=未计时；朗读音频不落库。
 - 一次操作最多一条 event；未来一对多改 `(opId,type)` 复合键（D-065）。
@@ -198,7 +207,7 @@ shell → ui → modules → services → platform → kernel
 - 合并：reviews/events 按 opId 并集；cards 按 D-009 从基线按 `(ts,opId)` 重放；无法重放（基线不同/版本不同/历史缺失）保留双方+冲突报告，不静默 LWW。
 - 唯一 LWW 例外：无 reviews 的 legacy 卡取 `last_review` 较新整卡（V1 语义，D-065）。
 - settings 不自动合并，保留本机+报告；installed packs 并集不自动安装。
-- MVP 不实现云同步；交替设备先用导出/导入。切换 C（按卡 LWW）必须新增决策。
+- 云同步已实现并部署（服务端 T-104a/b：Worker `ket2-cloud` + R2；客户端 `services/sync`）；双设备实测（T-104c）与真机验收（T-106）尚未完成。切换 C（按卡 LWW）必须新增决策。
 
 ### 6.2 备份/恢复
 

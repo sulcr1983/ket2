@@ -1,0 +1,1202 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>听音连单词 · 原型（design/preview）</title>
+<!-- 设计真源：直接引用真实 tokens / base / components；本页只写布局与游戏专属动效，全部走语义令牌 -->
+<link rel="stylesheet" href="../../../src/ui/tokens.css" />
+<link rel="stylesheet" href="../../../src/ui/base.css" />
+<link rel="stylesheet" href="../../../src/ui/components.css" />
+<style>
+/* ===== 游戏化四色：按位置 / 装饰映射到语义令牌（不新增色值） ===== */
+.tone-mint{--tone:var(--color-accent-mint);--tone-bg:var(--color-accent-mint-container);--tone-line:var(--color-accent-mint-border);--tone-shadow:var(--shadow-tint-mint)}
+.tone-sky{--tone:var(--color-accent-sky);--tone-bg:var(--color-accent-sky-container);--tone-line:var(--color-accent-sky-border);--tone-shadow:var(--shadow-tint-sky)}
+.tone-amber{--tone:var(--color-accent-amber);--tone-bg:var(--color-accent-amber-container);--tone-line:var(--color-accent-amber-border);--tone-shadow:var(--shadow-tint-amber)}
+.tone-violet{--tone:var(--color-accent-violet);--tone-bg:var(--color-accent-violet-container);--tone-line:var(--color-accent-violet-border);--tone-shadow:var(--shadow-tint-violet)}
+.tone-gold{--tone:var(--color-accent-gold);--tone-bg:var(--color-accent-amber-container);--tone-line:var(--color-accent-amber-border);--tone-shadow:var(--shadow-tint-amber)}
+[hidden]{display:none !important}
+.app{
+  min-height:100dvh;display:flex;flex-direction:column;
+  background:var(--ambient-bg-game);background-attachment:fixed;
+  container:app / inline-size;
+}
+/* ===== 顶栏（实时玻璃：外壳层） ===== */
+.lm-topbar{
+  position:sticky;top:0;z-index:var(--z-sticky);display:flex;align-items:center;gap:var(--space-2);
+  padding:var(--space-2) var(--space-3);
+  background:var(--glass-fill-nav);backdrop-filter:var(--glass-blur-nav);-webkit-backdrop-filter:var(--glass-blur-nav);
+  border-bottom:var(--border-w) solid var(--glass-border);
+  box-shadow:inset 0 1px 0 var(--glass-highlight);
+}
+.lm-brand{display:flex;align-items:center;gap:var(--space-2);font-weight:var(--fw-bold);color:var(--color-primary);font-size:var(--fs-h2);white-space:nowrap}
+.lm-brand__mark{
+  width:calc(var(--space-6) + var(--space-2));height:calc(var(--space-6) + var(--space-2));
+  border-radius:var(--radius-ctl);display:grid;place-items:center;color:var(--color-on-primary);
+  background:linear-gradient(135deg,var(--color-primary) 0%,var(--color-accent-mint) 100%);
+  border:var(--border-w) solid var(--glass-border);
+  box-shadow:inset 0 1px 0 var(--glass-highlight),var(--shadow-card);
+}
+.lm-icon{width:var(--icon-md);height:var(--icon-md);display:block;flex:none}
+.lm-icon--xs{width:var(--icon-xs);height:var(--icon-xs)}
+.lm-icon--sm{width:var(--icon-sm);height:var(--icon-sm)}
+.lm-icon--lg{width:var(--icon-lg);height:var(--icon-lg)}
+.lm-spacer{flex:1}
+.chip .lm-icon{width:var(--icon-xs);height:var(--icon-xs)}
+/* ===== 页面布局 ===== */
+.lm-main{flex:1;display:flex;justify-content:center;padding:var(--space-3)}
+.lm-wrap{width:100%;margin:0 auto}
+.lm-layout{display:flex;flex-direction:column;gap:var(--space-3)}
+.lm-main-col{display:flex;flex-direction:column;gap:var(--space-3);min-width:0}
+.lm-side{display:none}
+.lm-side-card{gap:var(--space-2);padding:var(--space-4)}
+.lm-side-title{margin:0;font-size:var(--fs-meta);font-weight:var(--fw-bold);color:var(--color-text-muted)}
+.lm-side .lm-status--side{flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:var(--space-2)}
+.lm-side .btn{align-self:flex-start}
+/* ===== 首页 / 内页共用的页头玻璃卡（同一设计语言） ===== */
+.lm-page-hero{flex-direction:row;align-items:center;gap:var(--space-3);padding:var(--space-3) var(--space-4)}
+.lm-page-hero__mark{
+  width:var(--tap-btn);height:var(--tap-btn);flex:none;border-radius:var(--radius-row);
+  display:grid;place-items:center;color:var(--color-primary);background:var(--color-primary-container);
+  border:var(--border-w) solid var(--glass-border);
+  box-shadow:inset 0 1px 0 var(--glass-highlight),var(--shadow-card);
+}
+.lm-page-hero__body{display:flex;flex-direction:column;gap:var(--space-1);min-width:0}
+.lm-page-title{margin:0;font-size:var(--fs-h1);font-weight:var(--fw-bold);color:var(--color-primary);line-height:var(--lh-tight)}
+.lm-page-sub{margin:0;font-size:var(--fs-meta);color:var(--color-text-muted);line-height:var(--lh-body)}
+/* ===== 游戏首页：选择词库包（真实 .card.pack-card 列表，无左侧彩色条） ===== */
+.lm-pick,.lm-game{display:block}
+.lm-pick-bar{display:flex;align-items:center;justify-content:space-between;gap:var(--space-2);flex-wrap:wrap}
+.lm-pick-bar__title{margin:0;font-size:var(--fs-h2);font-weight:var(--fw-bold);color:var(--color-primary)}
+.lm-picks{display:flex;flex-direction:column;gap:var(--space-2)}
+.lm-pack{
+  width:100%;text-align:left;cursor:pointer;font-family:inherit;color:var(--color-text);
+  animation:lm-enter var(--dur-base) var(--ease-out) both;animation-delay:calc(var(--i,0) * var(--dur-stagger));
+  transition:transform var(--dur-fast) var(--ease-spring),border-color var(--dur-fast) var(--ease-out),box-shadow var(--dur-fast) var(--ease-out);
+  touch-action:manipulation;
+}
+.lm-pack:active{transform:scale(.99)}
+.lm-pack.is-picked{animation:lm-pick-pop var(--dur-base) var(--ease-spring) both}
+.lm-pack .pack-card__main{pointer-events:none}
+.lm-pack .pack-card__actions .lm-icon{color:var(--color-text-muted)}
+.lm-pick-actions{display:flex;align-items:center;gap:var(--space-3);flex-wrap:wrap}
+.lm-pick-actions .btn{min-height:var(--tap-opt)}
+.lm-start{flex:1;min-height:var(--tap-opt);padding:0 var(--space-5);font-size:var(--fs-h2);font-weight:var(--fw-bold)}
+.lm-start.is-ready{animation:lm-pulse var(--dur-enter) var(--ease-spring) both}
+.lm-pick-hint{margin:0;text-align:left;font-size:var(--fs-meta);color:var(--color-text-muted);min-height:var(--space-5)}
+/* 首页三步说明：仅平板竖屏 / 横屏显示，填充主列底部；与内页侧栏卡同款玻璃卡 */
+.lm-guide{display:none;flex-direction:column;gap:var(--space-2);padding:var(--space-4)}
+.lm-guide__list{display:flex;flex-direction:column;gap:var(--space-2);margin:0;padding:0;list-style:none}
+.lm-guide__item{display:flex;align-items:flex-start;gap:var(--space-2);font-size:var(--fs-meta);color:var(--color-text-muted);line-height:var(--lh-body)}
+.lm-guide__num{width:var(--space-5);height:var(--space-5);flex:none;border-radius:50%;display:grid;place-items:center;font-size:var(--fs-meta);font-weight:var(--fw-bold);color:var(--color-primary);background:var(--color-primary-container)}
+/* ===== 游戏内页 ===== */
+.lm-game-head__top{display:flex;align-items:center;justify-content:center;gap:var(--space-2);flex-wrap:wrap}
+.lm-head-tools{display:flex}
+.lm-pack-chip{
+  display:inline-flex;align-items:center;gap:var(--space-1);max-width:100%;
+  padding:var(--space-1) var(--space-3);border-radius:var(--radius-pill);
+  font-size:var(--fs-meta);font-weight:var(--fw-bold);color:var(--color-primary);
+  background:var(--glass-gloss),var(--glass-fill);border:var(--border-w) solid var(--glass-border);
+  box-shadow:inset 0 1px 0 var(--glass-highlight),var(--shadow-card);
+}
+.lm-pack-chip .lm-icon{color:var(--color-primary)}
+.lm-pack-chip span{overflow-wrap:anywhere}
+.lm-status{display:flex;align-items:center;justify-content:center;gap:var(--space-2);flex-wrap:wrap}
+.lm-status--side{display:none}
+.lm-pips{
+  display:inline-flex;align-items:center;gap:var(--space-1);
+  padding:var(--space-1) var(--space-3);border-radius:var(--radius-pill);
+  background:var(--glass-fill);border:var(--border-w) solid var(--glass-border);
+  box-shadow:inset 0 1px 0 var(--glass-highlight),var(--shadow-card);
+}
+.lm-pip{
+  width:var(--space-3);height:var(--space-3);border-radius:50%;
+  background:var(--color-surface);border:calc(var(--border-w) * 2) solid var(--color-line-strong);
+  transition:background var(--dur-base) var(--ease-out),border-color var(--dur-base) var(--ease-out),box-shadow var(--dur-base) var(--ease-out);
+}
+.lm-pip.on{
+  background:linear-gradient(135deg,var(--tone),color-mix(in srgb,var(--tone) 55%,var(--color-surface)));
+  border-color:var(--tone);
+  box-shadow:0 0 0 calc(var(--border-w) * 3) var(--tone-bg),var(--tone-shadow);
+  animation:lm-pip-pop var(--dur-base) var(--ease-spring);
+}
+.lm-status__text{font-size:var(--fs-meta);font-weight:var(--fw-bold);color:var(--color-primary)}
+.lm-card{position:relative}
+.lm-card.enter{animation:lm-enter var(--dur-base) var(--ease-out) both}
+/* ===== 棋盘：三轨（左喇叭 / 中间连线空隙 / 右单词，不占满列宽） ===== */
+.lm-board{position:relative;display:grid;grid-template-columns:var(--tap-btn) minmax(var(--space-5), 1fr) minmax(0, 56%);gap:var(--space-5) var(--space-3);padding:var(--space-2) 0}
+.lm-lines{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:var(--z-content);overflow:visible}
+.lm-col{position:relative;z-index:var(--z-sticky);display:flex;flex-direction:column;gap:var(--space-5);min-width:0}
+.lm-col--left{grid-column:1;align-items:center}
+.lm-col--right{grid-column:3}
+.lm-audio,.lm-word{animation:lm-enter var(--dur-base) var(--ease-out) both;animation-delay:calc(var(--i,0) * var(--dur-stagger));touch-action:manipulation}
+.lm-audio{
+  position:relative;width:var(--tap-btn);height:var(--tap-btn);flex:none;border-radius:var(--radius-pill);cursor:pointer;
+  display:grid;place-items:center;color:var(--color-on-primary);
+  background:linear-gradient(135deg,var(--tone) 0%,color-mix(in srgb,var(--tone) 58%,var(--color-surface)) 100%);
+  border:var(--border-w) solid var(--glass-border);
+  box-shadow:inset 0 1px 0 var(--glass-highlight),var(--tone-shadow);
+  transition:transform var(--dur-fast) var(--ease-spring),box-shadow var(--dur-fast) var(--ease-out),opacity var(--dur-base) var(--ease-out);
+}
+.lm-audio .lm-icon{width:var(--icon-md);height:var(--icon-md)}
+.lm-audio::before{
+  content:'';position:absolute;inset:calc(var(--space-1) * -1);border-radius:50%;pointer-events:none;
+  border:calc(var(--border-w) * 2) solid var(--tone-line);opacity:0;
+  animation:lm-breathe var(--dur-loop) var(--ease-in-out) calc(var(--i,0) * var(--dur-stagger) + var(--dur-base)) infinite;
+}
+.lm-audio::after{content:'';position:absolute;inset:0;border-radius:50%;pointer-events:none;border:calc(var(--border-w) * 2) solid var(--color-on-primary);opacity:0}
+.lm-audio.is-playing::after{animation:lm-ring var(--dur-enter) var(--ease-out)}
+.lm-audio.is-selected{transform:scale(1.06);box-shadow:0 0 0 calc(var(--border-w) * 4) var(--tone-bg),0 0 0 calc(var(--border-w) * 6) var(--tone),inset 0 1px 0 var(--glass-highlight),var(--tone-shadow)}
+.lm-audio.is-selected::before,.lm-audio.is-matched::before,.lm-audio.is-wrong::before{animation:none;opacity:0}
+.lm-audio.is-matched{animation:opt-pop var(--dur-base) var(--ease-spring) both;opacity:.35;pointer-events:none;box-shadow:none}
+.lm-audio.is-wrong{animation:opt-shake calc(var(--dur-base) * 2) var(--ease-out);background:var(--color-state-danger-container);color:var(--color-state-danger-on-container);box-shadow:none}
+.lm-audio.is-wrong::after{content:'';position:absolute;inset:calc(var(--space-1) * -1);border-radius:50%;border:calc(var(--border-w) * 2) solid var(--color-state-danger-border);pointer-events:none;animation:lm-ripple var(--dur-base) var(--ease-out)}
+.lm-word{
+  position:relative;width:100%;min-height:var(--tap-btn);justify-content:center;text-align:center;
+  font-size:var(--fs-h2);font-weight:var(--fw-bold);letter-spacing:.01em;color:var(--color-text);
+  background:linear-gradient(135deg,var(--color-surface) 0%,var(--tone-bg) 100%);
+  border-color:var(--tone-line);
+  box-shadow:inset 0 1px 0 var(--glass-highlight),var(--tone-shadow);
+  overflow-wrap:anywhere;
+  transition:transform var(--dur-fast) var(--ease-spring),border-color var(--dur-fast) var(--ease-out),box-shadow var(--dur-fast) var(--ease-out),background var(--dur-fast) var(--ease-out),opacity var(--dur-base) var(--ease-out);
+}
+@media (hover:hover){
+  .lm-word:hover{transform:translateY(calc(var(--space-1) * -0.5));border-color:var(--tone);box-shadow:inset 0 1px 0 var(--glass-highlight),var(--tone-shadow)}
+}
+.lm-word.is-selected{transform:scale(1.02);border-color:var(--tone);background:var(--color-surface);box-shadow:0 0 0 calc(var(--border-w) * 3) var(--tone-bg),0 0 0 calc(var(--border-w) * 5) var(--tone-line),var(--tone-shadow)}
+.lm-word.is-matched{animation:opt-pop var(--dur-base) var(--ease-spring) both;opacity:.35;pointer-events:none;background:var(--tone-bg);color:var(--tone);border-color:var(--tone-line);box-shadow:none}
+.lm-word.is-wrong{animation:opt-shake calc(var(--dur-base) * 2) var(--ease-out)}
+.lm-word.is-wrong::after{content:'';position:absolute;inset:calc(var(--space-1) * -0.5);border-radius:var(--radius-row);border:calc(var(--border-w) * 2) solid var(--color-state-danger-border);pointer-events:none;animation:lm-ripple var(--dur-base) var(--ease-out)}
+/* ===== 连线（四色渐变 + 端点脉冲） ===== */
+.lm-line{
+  fill:none;stroke-width:calc(var(--border-w) * 3);stroke-linecap:round;opacity:.68;
+  vector-effect:non-scaling-stroke;
+  filter:drop-shadow(0 var(--space-1) var(--space-2) color-mix(in srgb,var(--tone) 30%,transparent));
+  stroke-dasharray:1;stroke-dashoffset:1;animation:lm-line-draw var(--dur-draw) var(--ease-out) forwards;
+}
+.lm-stop-mint-a{stop-color:var(--color-accent-mint)}.lm-stop-mint-b{stop-color:color-mix(in srgb,var(--color-accent-mint) 55%,var(--color-surface))}
+.lm-stop-sky-a{stop-color:var(--color-accent-sky)}.lm-stop-sky-b{stop-color:color-mix(in srgb,var(--color-accent-sky) 55%,var(--color-surface))}
+.lm-stop-amber-a{stop-color:var(--color-accent-amber)}.lm-stop-amber-b{stop-color:color-mix(in srgb,var(--color-accent-amber) 55%,var(--color-surface))}
+.lm-stop-violet-a{stop-color:var(--color-accent-violet)}.lm-stop-violet-b{stop-color:color-mix(in srgb,var(--color-accent-violet) 55%,var(--color-surface))}
+.lm-dot{fill:var(--tone);opacity:0;transform-box:fill-box;transform-origin:center;animation:lm-dot var(--dur-base) var(--ease-spring) calc(var(--dur-base) + var(--space-1)) forwards}
+.lm-dot-ring{fill:none;stroke:var(--tone);stroke-width:calc(var(--border-w) * 2);opacity:0;transform-box:fill-box;transform-origin:center;animation:lm-dot-ring var(--dur-enter) var(--ease-out) calc(var(--dur-base) + var(--space-1)) forwards}
+.lm-spark{position:absolute;right:var(--space-3);top:calc(var(--space-2) * -1);color:var(--color-accent-gold);pointer-events:none;animation:lm-spark var(--dur-enter) var(--ease-out) var(--delay,0s) both}
+.lm-spark .lm-icon{width:var(--icon-xs);height:var(--icon-xs)}
+/* ===== 完成卡（浮层实时玻璃） ===== */
+.lm-done{
+  position:absolute;inset:var(--space-1);z-index:var(--z-sheet);display:none;flex-direction:column;align-items:center;justify-content:center;gap:var(--space-1);
+  padding:var(--space-3);border-radius:var(--radius-card);overflow:hidden;text-align:center;
+  background:var(--glass-gloss),var(--glass-fill);
+  backdrop-filter:var(--glass-blur);-webkit-backdrop-filter:var(--glass-blur);
+  border:var(--border-w) solid var(--glass-border-strong);
+  box-shadow:inset 0 1px 0 var(--glass-highlight),var(--shadow-float);
+}
+.lm-done.on{display:flex;animation:lm-done-enter calc(var(--dur-base) * 2) var(--ease-spring) both}
+.lm-done::before{
+  content:'';position:absolute;left:50%;top:calc(var(--space-6) * -2);width:80%;height:60%;transform:translateX(-50%);border-radius:50%;pointer-events:none;
+  background:radial-gradient(circle,color-mix(in srgb,var(--color-accent-gold) 28%,transparent) 0%,transparent 70%);
+  animation:lm-halo var(--dur-celebrate) var(--ease-out) both;
+}
+.lm-done>*:not(.lm-confetti){position:relative;z-index:var(--z-content)}
+.lm-stars{display:flex;gap:var(--space-1);color:var(--color-accent-gold)}
+.lm-star{display:inline-flex;opacity:0}
+.lm-done.on .lm-star{animation:lm-star-pop var(--dur-enter) var(--ease-spring) both}
+.lm-done.on .lm-star:nth-child(1){animation-delay:calc(var(--dur-stagger) * 1)}
+.lm-done.on .lm-star:nth-child(2){animation-delay:calc(var(--dur-stagger) * 3)}
+.lm-done.on .lm-star:nth-child(3){animation-delay:calc(var(--dur-stagger) * 5)}
+.lm-done__title{margin:0;font-size:var(--fs-h1);font-weight:var(--fw-bold);color:var(--color-primary)}
+.lm-done__sub{margin:0;font-size:var(--fs-meta);color:var(--color-text-muted)}
+.lm-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--space-1);width:100%;max-width:var(--content-max);margin:var(--space-1) 0 0}
+.lm-stat{display:flex;flex-direction:column;gap:var(--space-1);padding:var(--space-1);border-radius:var(--radius-row);border:var(--border-w) solid var(--glass-border);box-shadow:inset 0 1px 0 var(--glass-highlight)}
+.lm-stat--coral{background:var(--color-state-danger-container)}
+.lm-stat--sky{background:var(--color-accent-sky-container)}
+.lm-stat--violet{background:var(--color-accent-violet-container)}
+.lm-stat b{font-size:var(--fs-h2);color:var(--color-primary);line-height:var(--lh-tight)}
+.lm-stat span{font-size:var(--fs-meta);color:var(--color-text-muted)}
+.lm-done__actions{display:flex;gap:var(--space-2);justify-content:center;flex-wrap:wrap;margin-top:var(--space-1)}
+.lm-confetti{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:var(--z-deco);border-radius:var(--radius-card)}
+.lm-confetti i{position:absolute;top:calc(var(--space-4) * -1);left:var(--x,50%);background:var(--tone);opacity:1;transform:rotate(var(--r,0deg));animation:lm-confetti-fall var(--dur-celebrate) var(--ease-out) var(--delay,0s) forwards}
+.lm-confetti i.confetti-rect{width:var(--space-2);height:var(--space-3);border-radius:var(--border-w)}
+.lm-confetti i.confetti-dot{width:var(--space-2);height:var(--space-2);border-radius:50%}
+.lm-confetti i.confetti-tri{width:var(--space-3);height:var(--space-3);clip-path:polygon(50% 0,100% 100%,0 100%)}
+/* ===== 提示 ===== */
+.lm-note{font-size:var(--fs-meta);color:var(--color-text-muted);line-height:var(--lh-body);text-align:left;padding:0 var(--space-1)}
+.lm-toast{
+  position:fixed;left:50%;bottom:var(--space-6);transform:translateX(-50%) translateY(var(--space-2));
+  max-width:calc(100vw - var(--space-6) * 2);text-align:center;pointer-events:none;z-index:var(--z-toast);
+  padding:var(--space-2) var(--space-4);border-radius:var(--radius-pill);
+  background:var(--color-overlay-strong);color:var(--color-on-primary);font-size:var(--fs-meta);
+  opacity:0;transition:opacity var(--dur-fast) var(--ease-out),transform var(--dur-fast) var(--ease-out);
+}
+.lm-toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
+/* ===== 关键帧（仅新增游戏化动效；时长 / 缓动全部走令牌） ===== */
+@keyframes lm-enter{from{opacity:0;transform:translateY(var(--space-2)) scale(.98)}to{opacity:1;transform:none}}
+@keyframes lm-pick-pop{0%{transform:scale(1)}45%{transform:scale(1.02)}100%{transform:scale(1.01)}}
+@keyframes lm-pulse{0%{transform:scale(1)}45%{transform:scale(1.04)}100%{transform:scale(1)}}
+@keyframes lm-breathe{0%,100%{opacity:0;transform:scale(1)}45%{opacity:.46;transform:scale(1.12)}60%{opacity:0;transform:scale(1.16)}}
+@keyframes lm-ring{0%{opacity:.65;transform:scale(1)}100%{opacity:0;transform:scale(1.5)}}
+@keyframes lm-ripple{0%{opacity:.75;transform:scale(.96)}100%{opacity:0;transform:scale(1.2)}}
+@keyframes lm-pip-pop{0%{transform:scale(.6)}60%{transform:scale(1.25)}100%{transform:scale(1)}}
+@keyframes lm-line-draw{to{stroke-dashoffset:0}}
+@keyframes lm-dot{from{opacity:0;transform:scale(.2)}to{opacity:1;transform:scale(1)}}
+@keyframes lm-dot-ring{0%{opacity:.7;transform:scale(.6)}100%{opacity:0;transform:scale(2.4)}}
+@keyframes lm-spark{0%{opacity:0;transform:translate(0,var(--space-1)) scale(.4) rotate(-20deg)}30%{opacity:1;transform:translate(calc(var(--dx,0) * .4),calc(var(--dy,0) * .4)) scale(1.18) rotate(8deg)}100%{opacity:0;transform:translate(var(--dx,0),var(--dy,0)) scale(.7) rotate(24deg)}}
+@keyframes lm-done-enter{from{opacity:0;transform:translateY(var(--space-2)) scale(.92)}to{opacity:1;transform:none}}
+@keyframes lm-halo{0%{opacity:0;transform:translateX(-50%) scale(.7)}35%{opacity:1;transform:translateX(-50%) scale(1.05)}100%{opacity:.6;transform:translateX(-50%) scale(1)}}
+@keyframes lm-star-pop{0%{opacity:0;transform:scale(0) rotate(-40deg)}70%{opacity:1;transform:scale(1.28) rotate(10deg)}100%{opacity:1;transform:scale(1) rotate(0)}}
+@keyframes lm-confetti-fall{to{transform:translateY(70vh) rotate(calc(var(--r,0deg) + 340deg));opacity:0}}
+/* ===== 三端设计：基础 = 移动端（<768）；768 = 平板竖屏；1024 landscape = 平板横屏 ===== */
+/* 移动端：单列；选包卡两行；按钮一行；棋盘三轨右列 56%；无侧栏 */
+.lm-pick-actions{flex-wrap:nowrap}
+.lm-head-tools{display:flex}
+/* 平板竖屏：主区 + 右侧栏；棋盘三轨右列 44%；选包卡恢复真实单行 */
+@container app (min-width: 768px){
+  .lm-topbar{padding:var(--space-2) var(--space-4)}
+  .lm-main{padding:var(--space-5) var(--space-4)}
+  .lm-wrap{width:min(var(--content-max-wide),100%)}
+  .lm-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(calc(var(--tap-opt) * 3 + var(--space-4)), calc(var(--tap-opt) * 4 + var(--space-5)));gap:var(--space-4);align-items:start}
+  .lm-main-col{gap:var(--space-4)}
+  .lm-side{display:flex;flex-direction:column;gap:var(--space-3)}
+  .lm-guide{display:flex}
+  .lm-head-tools{display:none}
+  .lm-status--main{display:none}
+  .lm-status--side{display:flex}
+  .lm-page-hero{padding:var(--space-4) var(--space-5)}
+  .lm-page-hero__mark{width:var(--tap-opt);height:var(--tap-opt)}
+  .lm-pick-actions{flex-wrap:wrap}
+  .lm-start{flex:0 0 auto}
+  .lm-board{grid-template-columns:var(--tap-opt) minmax(var(--space-6), 1fr) minmax(0, 44%);gap:var(--space-3) var(--space-4)}
+  .lm-audio{width:var(--tap-opt);height:var(--tap-opt)}
+  .lm-audio .lm-icon{width:var(--icon-lg);height:var(--icon-lg)}
+  .lm-word{min-height:var(--tap-opt);font-size:var(--fs-h2)}
+  .lm-col{gap:var(--space-3)}
+  .lm-done{inset:var(--space-2);padding:var(--space-4);gap:var(--space-2)}
+  .lm-stats{gap:var(--space-2)}
+  .lm-stat{padding:var(--space-2)}
+}
+@container app (min-width: 1024px) and (orientation: landscape){
+  /* 平板横屏：主区更宽 + 右侧辅助栏更宽；棋盘右列收窄到 36%，左/右之间留出更长连线空隙 */
+  .lm-main{padding:var(--space-6) var(--space-5)}
+  .lm-layout{grid-template-columns:minmax(0,1fr) calc(var(--tap-opt) * 4 + var(--space-5));gap:var(--space-5)}
+  .lm-side{gap:var(--space-4)}
+  .lm-board{grid-template-columns:var(--tap-opt) minmax(var(--space-6), 1fr) minmax(0, 36%)}
+  .lm-done{inset:var(--space-3);padding:var(--space-5)}
+}
+@media (prefers-reduced-motion:reduce){
+  .lm-pack,.lm-pack.is-picked,.lm-start.is-ready,.lm-card.enter,.lm-audio,.lm-word,.lm-audio::before,.lm-audio::after,.lm-audio.is-matched,.lm-audio.is-wrong,.lm-audio.is-wrong::after,.lm-word.is-matched,.lm-word.is-wrong,.lm-word.is-wrong::after,.lm-line,.lm-dot,.lm-dot-ring,.lm-spark,.lm-done.on,.lm-done.on .lm-star,.lm-done::before,.lm-confetti i,.lm-pip.on{animation:none !important;transition:none !important}
+  .lm-line{stroke-dashoffset:0 !important}
+  .lm-dot,.lm-dot-ring,.lm-star{opacity:1 !important}
+  .lm-confetti,.lm-spark{display:none !important}
+}
+@media (prefers-reduced-transparency:reduce){
+  .lm-topbar,.lm-done{backdrop-filter:none !important;-webkit-backdrop-filter:none !important;background:var(--color-surface) !important}
+}
+/* ===== 活泼儿童向视觉增强（覆盖，全部走语义令牌，无硬编码） ===== */
+body{background:var(--ambient-bg-game);background-attachment:fixed}
+.lm-deco{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+.lm-deco__i{position:absolute;opacity:.5;animation:lm-deco-float var(--dur-loop) var(--ease-out) infinite alternate}
+.lm-deco .lm-icon{width:var(--space-6);height:var(--space-6)}
+.lm-deco__i--1{left:5%;top:16%;color:var(--color-accent-mint);animation-delay:calc(var(--dur-stagger) * 0)}
+.lm-deco__i--2{left:88%;top:12%;color:var(--color-accent-sky);animation-delay:calc(var(--dur-stagger) * 6)}
+.lm-deco__i--3{left:9%;top:72%;color:var(--color-accent-amber);animation-delay:calc(var(--dur-stagger) * 12)}
+.lm-deco__i--4{left:92%;top:66%;color:var(--color-accent-violet);animation-delay:calc(var(--dur-stagger) * 3)}
+.lm-deco__i--5{left:50%;top:5%;color:var(--color-accent-gold);animation-delay:calc(var(--dur-stagger) * 9)}
+.lm-deco__i--6{left:80%;top:88%;color:var(--color-accent-mint);animation-delay:calc(var(--dur-stagger) * 15)}
+@keyframes lm-deco-float{from{transform:translateY(0) rotate(-6deg)}to{transform:translateY(calc(var(--space-4) * -1)) rotate(6deg)}}
+.lm-main{position:relative;z-index:1}
+.lm-page-hero{border-radius:calc(var(--radius-card) * 1.2);background:linear-gradient(135deg,var(--color-accent-mint-container),var(--color-accent-sky-container) 52%,var(--color-accent-violet-container));box-shadow:var(--shadow-tint-sky),inset 0 1px 0 var(--glass-highlight)}
+.lm-page-hero__mark{background:linear-gradient(135deg,var(--color-primary),var(--color-accent-sky));box-shadow:var(--shadow-tint-mint)}
+.lm-card,.lm-side-card,.lm-pack{border-radius:calc(var(--radius-card) * 1.12)}
+.lm-audio.is-current{box-shadow:0 0 0 calc(var(--border-w) * 4) var(--tone-bg),var(--tone-shadow);animation:lm-current-breathe var(--dur-loop) var(--ease-out) infinite}
+.lm-audio.is-current .lm-icon{color:var(--tone)}
+@keyframes lm-current-breathe{0%,100%{transform:scale(1)}50%{transform:scale(1.07)}}
+.lm-word{font-weight:var(--fw-bold)}
+.lm-word:hover{transform:translateY(calc(var(--space-1) * -1)) scale(1.02)}
+.btn:active{transform:scale(.96)}
+.lm-start{box-shadow:var(--shadow-tint-mint)}
+@media (prefers-reduced-motion:reduce){
+  .lm-deco__i,.lm-audio.is-current{animation:none !important}
+}
+/* ===== 移动优先精修（全部语义令牌，无裸值） ===== */
+body{background:var(--ambient-bg-game);background-attachment:fixed}
+.lm-main{position:relative;z-index:1}
+.lm-page-hero{display:none}
+.lm-note{display:none}
+.lm-game-head__top.lm-head-tools{flex-wrap:nowrap;justify-content:space-between;align-items:center;gap:var(--space-2)}
+.lm-head-tools .lm-pack-chip{flex:1;min-width:0;overflow:hidden}
+.lm-head-tools .lm-pack-chip span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.lm-status--main{flex-wrap:nowrap;justify-content:space-between;gap:var(--space-2)}
+.lm-status--main .lm-book-note{display:none}
+.lm-card,.lm-pack,.lm-side-card{border-radius:calc(var(--radius-card) * 1.15)}
+.lm-audio{color:var(--tone);background:var(--tone-bg);border:calc(var(--border-w) * 2) solid var(--tone-line);box-shadow:inset 0 1px 0 var(--glass-highlight),var(--tone-shadow)}
+.lm-audio::before{border-color:var(--tone);opacity:0}
+.lm-audio.is-current{box-shadow:0 0 0 calc(var(--border-w) * 4) var(--tone-bg),0 0 0 calc(var(--border-w) * 5) var(--tone),var(--tone-shadow);animation:lm-current-breathe var(--dur-loop) var(--ease-out) infinite}
+@keyframes lm-current-breathe{0%,100%{transform:scale(1)}50%{transform:scale(1.06)}}
+.lm-word{background:var(--color-surface);box-shadow:0 calc(var(--border-w) * 2) 0 var(--tone-line)}
+.btn:active{transform:scale(.96)}
+@container app (min-width:768px){
+  .lm-page-hero{display:flex}
+  .lm-status--main .lm-book-note{display:inline-flex}
+}
+@media (prefers-reduced-motion:reduce){ .lm-audio.is-current{animation:none !important} }
+/* ===== 游戏化质感强化（全部语义令牌，无裸色值） ===== */
+.lm-brand__mark{background:linear-gradient(135deg,var(--color-accent-mint),var(--color-accent-sky)) !important;color:var(--color-on-primary);border-radius:var(--radius-pill) !important;box-shadow:var(--shadow-tint-mint)}
+.lm-card{padding:var(--space-4);background:linear-gradient(160deg,var(--color-surface),var(--color-accent-sky-container));border:var(--border-w) solid var(--glass-border-strong);box-shadow:var(--shadow-tint-sky),inset 0 1px 0 var(--glass-highlight)}
+.lm-audio{color:var(--tone);background:var(--tone-bg);border:calc(var(--border-w) * 2) solid var(--tone-line);box-shadow:inset 0 1px 0 var(--glass-highlight),var(--tone-shadow)}
+.lm-audio.is-current{color:var(--tone);box-shadow:0 0 0 calc(var(--border-w) * 4) var(--tone-bg),0 0 0 calc(var(--border-w) * 5) var(--tone),var(--tone-shadow)}
+.lm-word{background:var(--color-surface);border:calc(var(--border-w) * 2) solid var(--tone-line);border-bottom-width:calc(var(--border-w) * 4);box-shadow:0 calc(var(--border-w) * 2) 0 var(--tone-line)}
+.lm-word.is-matched{border-bottom-width:calc(var(--border-w) * 2);box-shadow:none}
+.lm-word:active,.lm-audio:active{transform:translateY(calc(var(--border-w) * 2));box-shadow:0 0 0 var(--tone-line),var(--tone-shadow)}
+.lm-page-hero__mark{background:linear-gradient(135deg,var(--color-accent-sky),var(--color-accent-mint));color:var(--color-on-primary);border-radius:calc(var(--radius-ctl) * 1.3);box-shadow:var(--shadow-tint-sky)}
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="lm-topbar">
+    <div class="lm-brand"><span class="lm-brand__mark" data-icon="speaker-high" data-icon-class="lm-icon--sm"></span>听音连单词</div>
+    <div class="lm-spacer"></div>
+  </header>
+
+  <main class="lm-main">
+    <div class="lm-wrap">
+      <!-- 游戏首页：选择词库包（只列已安装包 + 去词库商店链接；与内页共用页头 / 玻璃 / 组件语言） -->
+      <section class="lm-pick" id="pickView">
+        <div class="lm-layout">
+          <div class="lm-main-col">
+            <div class="card lm-page-hero">
+              <span class="lm-page-hero__mark" data-icon="speaker-high" data-icon-class="lm-icon--lg"></span>
+              <div class="lm-page-hero__body">
+                <h1 class="lm-page-title">听音连单词</h1>
+                <p class="lm-page-sub">选一个词库包，听发音连单词。</p>
+              </div>
+            </div>
+            <div class="lm-pick-bar">
+              <h2 class="lm-pick-bar__title">换词库包</h2>
+              <button class="btn btn--sm btn--secondary" id="btnStore" type="button"><span data-icon="storefront" data-icon-class="lm-icon--sm"></span>去词库商店</button>
+            </div>
+            <div class="lm-picks" id="packList"></div>
+            <div class="lm-pick-actions">
+              <button class="btn btn--primary lm-start" id="btnStartGame" type="button" disabled>开始听音连线</button>
+              <button class="btn btn--secondary" id="btnPickBack" type="button">返回游戏</button>
+            </div>
+            <p class="lm-pick-hint" id="pickHint" role="status" aria-live="polite"></p>
+          </div>
+          <aside class="lm-side">
+            <section class="card lm-side-card">
+              <p class="lm-side-title">当前背单词词库</p>
+              <p class="pack__name" id="sideCurrentPackName">—</p>
+              <p class="meta" id="sideCurrentPackMeta">—</p>
+            </section>
+            <section class="card lm-side-card">
+              <p class="lm-side-title">更多词库</p>
+              <p class="meta">其他词库请先到词库商店安装，安装后会出现在这里。</p>
+              <button class="btn btn--sm btn--secondary" id="btnStoreSide" type="button"><span data-icon="storefront" data-icon-class="lm-icon--sm"></span>去词库商店</button>
+            </section>
+          </aside>
+        </div>
+      </section>
+
+      <!-- 游戏内页（基础版；游戏化视觉由另一会话单独做） -->
+      <section class="lm-game" id="gameView" hidden>
+        <div class="lm-layout">
+          <div class="lm-main-col">
+            <div class="card lm-page-hero">
+              <span class="lm-page-hero__mark" data-icon="speaker-high" data-icon-class="lm-icon--lg"></span>
+              <div class="lm-page-hero__body">
+                <h1 class="lm-page-title" id="gameTitle">听音连单词</h1>
+                <p class="lm-page-sub" id="gameSub">听发音，点右边对应的单词。</p>
+              </div>
+            </div>
+
+            <div class="lm-game-head__top lm-head-tools">
+              <span class="lm-pack-chip" id="gamePackChip"></span>
+              <button class="btn btn--sm btn--secondary" id="btnChangePack" type="button">换词库</button>
+            </div>
+
+            <div class="lm-status lm-status--main">
+              <div class="lm-pips" aria-hidden="true">
+                <span class="lm-pip tone-mint"></span><span class="lm-pip tone-sky"></span>
+                <span class="lm-pip tone-amber"></span><span class="lm-pip tone-violet"></span>
+              </div>
+              <span class="lm-status__text lm-round-text" aria-live="polite">第 1 轮 · 已配对 0/4</span>
+              <span class="chip chip--coral lm-round-err">本轮错词 0</span>
+              <span class="chip chip--outline lm-book-note">错题本（模拟）0 词</span>
+            </div>
+
+            <div class="card lm-card" id="lmCard">
+              <div class="lm-board" id="board">
+                <svg class="lm-lines" id="lines" aria-hidden="true">
+                  <defs>
+                    <linearGradient id="lm-grad-mint" x1="0" y1="0" x2="1" y2="0"><stop class="lm-stop-mint-a" offset="0"/><stop class="lm-stop-mint-b" offset="1"/></linearGradient>
+                    <linearGradient id="lm-grad-sky" x1="0" y1="0" x2="1" y2="0"><stop class="lm-stop-sky-a" offset="0"/><stop class="lm-stop-sky-b" offset="1"/></linearGradient>
+                    <linearGradient id="lm-grad-amber" x1="0" y1="0" x2="1" y2="0"><stop class="lm-stop-amber-a" offset="0"/><stop class="lm-stop-amber-b" offset="1"/></linearGradient>
+                    <linearGradient id="lm-grad-violet" x1="0" y1="0" x2="1" y2="0"><stop class="lm-stop-violet-a" offset="0"/><stop class="lm-stop-violet-b" offset="1"/></linearGradient>
+                  </defs>
+                </svg>
+                <div class="lm-col lm-col--left" id="leftCol"></div>
+                <div class="lm-col lm-col--right" id="rightCol"></div>
+              </div>
+
+              <div class="lm-done" id="doneCard" role="status" aria-live="polite">
+                <div class="lm-confetti" id="confetti" aria-hidden="true"></div>
+                <div class="lm-stars" aria-hidden="true">
+                  <span class="lm-star" data-icon="star" data-icon-class="lm-icon--lg"></span>
+                  <span class="lm-star" data-icon="star" data-icon-class="lm-icon--lg"></span>
+                  <span class="lm-star" data-icon="star" data-icon-class="lm-icon--lg"></span>
+                </div>
+                <h2 class="lm-done__title">本轮完成！</h2>
+                <p class="lm-done__sub">4 组全部配对成功</p>
+                <div class="lm-stats">
+                  <div class="lm-stat lm-stat--coral"><b id="doneWrong">0</b><span>本轮错词</span></div>
+                  <div class="lm-stat lm-stat--sky"><b id="doneTime">0s</b><span>用时</span></div>
+                  <div class="lm-stat lm-stat--violet"><b id="doneBook">0</b><span>错题本（模拟）</span></div>
+                </div>
+                <div class="lm-done__actions">
+                  <button class="btn btn--primary" id="btnNext" type="button">下一轮</button>
+                  <button class="btn btn--secondary" id="btnAgain" type="button">重玩本轮</button>
+                </div>
+              </div>
+            </div>
+
+            <p class="lm-note">原型说明：零 CDN、离线可打开；词音直连 ket2 现有 R2 预生成音频（离线/失败时回退为合成提示音）；错题本与成绩仅存浏览器本地 <code>ket2:proto:lm-*</code>，不写学习数据。进入即用当前背单词包开局（不足 4 个有词音词才落换词库页）；顺序出题：自动播当前音、直接点右侧单词、答对自动播下一个音。词库包名称 / 简介 / 词数来自真实 <code>pack-catalog.json</code>；抽词使用 32 个真实词条样本。游戏内页为交互基础版，游戏化视觉由另一会话单独设计。</p>
+          </div>
+          <aside class="lm-side">
+            <section class="card lm-side-card">
+              <p class="lm-side-title">本轮信息</p>
+              <div class="lm-status lm-status--side">
+                <div class="lm-pips" aria-hidden="true">
+                  <span class="lm-pip tone-mint"></span><span class="lm-pip tone-sky"></span>
+                  <span class="lm-pip tone-amber"></span><span class="lm-pip tone-violet"></span>
+                </div>
+                <span class="lm-status__text lm-round-text" aria-live="polite">第 1 轮 · 已配对 0/4</span>
+                <span class="chip chip--coral lm-round-err">本轮错词 0</span>
+                <span class="chip chip--outline lm-book-note">错题本（模拟）0 词</span>
+              </div>
+            </section>
+            <section class="card lm-side-card">
+              <p class="lm-side-title">当前词库</p>
+              <p class="pack__name" id="sidePackName">—</p>
+              <p class="meta" id="sidePackIntro">—</p>
+              <button class="btn btn--sm btn--secondary" id="btnChangePackSide" type="button">换词库</button>
+            </section>
+            <section class="card lm-side-card">
+              <p class="lm-side-title">规则</p>
+              <p class="meta">听发音点对应单词，配错进错题本，4 组完成进入下一轮。</p>
+            </section>
+          </aside>
+        </div>
+      </section>
+    </div>
+  </main>
+</div>
+<div class="lm-toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function () {
+  'use strict'
+
+  const $ = (id) => document.getElementById(id)
+  const AUDIO_BASE = 'https://ket2-audio.supersu.ccwu.cc'
+  const STORAGE = { sound: 'ket2:proto:lm-sound', wrongbook: 'ket2:proto:lm-wrongbook' }
+  const SVG_NS = 'http://www.w3.org/2000/svg'
+  const TONE_KEYS = ['mint', 'sky', 'amber', 'violet']
+  const CURRENT_WORD_PACK_ID = 'ket-core-parts'
+
+  /* Phosphor Icons（@iconify-json/ph，MIT）：原型内联真实 path；产品页面用 <UIcon name="i-ph-*"> */
+  const PH = {
+    'speaker-high': '<path fill="currentColor" d="M155.51 24.81a8 8 0 0 0-8.42.88L77.25 80H32a16 16 0 0 0-16 16v64a16 16 0 0 0 16 16h45.25l69.84 54.31A8 8 0 0 0 160 224V32a8 8 0 0 0-4.49-7.19M32 96h40v64H32Zm112 111.64l-56-43.55V91.91l56-43.55Zm54-106.08a40 40 0 0 1 0 52.88a8 8 0 0 1-12-10.58a24 24 0 0 0 0-31.72a8 8 0 0 1 12-10.58M248 128a79.9 79.9 0 0 1-20.37 53.34a8 8 0 0 1-11.92-10.67a64 64 0 0 0 0-85.33a8 8 0 1 1 11.92-10.67A79.83 79.83 0 0 1 248 128"/>',
+    star: '<path fill="currentColor" d="M239.18 97.26A16.38 16.38 0 0 0 224.92 86l-59-4.76l-22.78-55.09a16.36 16.36 0 0 0-30.27 0L90.11 81.23L31.08 86a16.46 16.46 0 0 0-9.37 28.86l45 38.83L53 211.75a16.38 16.38 0 0 0 24.5 17.82l50.5-31.08l50.53 31.08A16.4 16.4 0 0 0 203 211.75l-13.76-58.07l45-38.83a16.43 16.43 0 0 0 4.94-17.59m-15.34 5.47l-48.7 42a8 8 0 0 0-2.56 7.91l14.88 62.8a.37.37 0 0 1-.17.48c-.18.14-.23.11-.38 0l-54.72-33.65a8 8 0 0 0-8.38 0l-54.72 33.67c-.15.09-.19.12-.38 0a.37.37 0 0 1-.17-.48l14.88-62.8a8 8 0 0 0-2.56-7.91l-48.7-42c-.12-.1-.23-.19-.13-.5s.18-.27.33-.29l63.92-5.16a8 8 0 0 0 6.72-4.94l24.62-59.61c.08-.17.11-.25.35-.25s.27.08.35.25L153 91.86a8 8 0 0 0 6.75 4.92l63.92 5.16c.15 0 .24 0 .33.29s0 .4-.16.5"/>',
+    sparkle: '<path fill="currentColor" d="M197.58 129.06L146 110l-19-51.62a15.92 15.92 0 0 0-29.88 0L78 110l-51.62 19a15.92 15.92 0 0 0 0 29.88L78 178l19 51.62a15.92 15.92 0 0 0 29.88 0L146 178l51.62-19a15.92 15.92 0 0 0 0-29.88ZM137 164.22a8 8 0 0 0-4.74 4.74L112 223.85L91.78 169a8 8 0 0 0-4.78-4.78L32.15 144L87 123.78a8 8 0 0 0 4.78-4.78L112 64.15L132.22 119a8 8 0 0 0 4.74 4.74L191.85 144ZM144 40a8 8 0 0 1 8-8h16V16a8 8 0 0 1 16 0v16h16a8 8 0 0 1 0 16h-16v16a8 8 0 0 1-16 0V48h-16a8 8 0 0 1-8-8m104 48a8 8 0 0 1-8 8h-8v8a8 8 0 0 1-16 0v-8h-8a8 8 0 0 1 0-16h8v-8a8 8 0 0 1 16 0v8h8a8 8 0 0 1 8 8"/>',
+    'download-simple': '<path fill="currentColor" d="M224 144v64a8 8 0 0 1-8 8H40a8 8 0 0 1-8-8v-64a8 8 0 0 1 16 0v56h160v-56a8 8 0 0 1 16 0m-101.66 5.66a8 8 0 0 0 11.32 0l40-40a8 8 0 0 0-11.32-11.32L136 124.69V32a8 8 0 0 0-16 0v92.69L93.66 98.34a8 8 0 0 0-11.32 11.32Z"/>',
+    'check-circle': '<path fill="currentColor" d="M173.66 98.34a8 8 0 0 1 0 11.32l-56 56a8 8 0 0 1-11.32 0l-24-24a8 8 0 0 1 11.32-11.32L112 148.69l50.34-50.35a8 8 0 0 1 11.32 0M232 128A104 104 0 1 1 128 24a104.11 104.11 0 0 1 104 104m-16 0a88 88 0 1 0-88 88a88.1 88.1 0 0 0 88-88"/>',
+    'caret-right': '<path fill="currentColor" d="m181.66 133.66l-80 80a8 8 0 0 1-11.32-11.32L164.69 128L90.34 53.66a8 8 0 0 1 11.32-11.32l80 80a8 8 0 0 1 0 11.32"/>',
+    storefront: '<path fill="currentColor" d="M232 96a8 8 0 0 0-.3-2.2l-14.35-50.2A16.07 16.07 0 0 0 202 32H54a16.07 16.07 0 0 0-15.35 11.6L24.31 93.8A8 8 0 0 0 24 96v16a40 40 0 0 0 16 32v72a8 8 0 0 0 8 8h160a8 8 0 0 0 8-8v-72a40 40 0 0 0 16-32zM54 48h148l11.42 40H42.61Zm50 56h48v8a24 24 0 0 1-48 0Zm-16 0v8a24 24 0 0 1-35.12 21.26a8 8 0 0 0-1.82-1.06A24 24 0 0 1 40 112v-8Zm112 104H56v-56.8a40.6 40.6 0 0 0 8 .8a40 40 0 0 0 32-16a40 40 0 0 0 64 0a40 40 0 0 0 32 16a40.6 40.6 0 0 0 8-.8Zm4.93-75.8a8 8 0 0 0-1.8 1.05A24 24 0 0 1 168 112v-8h48v8a24 24 0 0 1-11.07 20.2"/>',
+  }
+  function icon(name, cls) {
+    return '<svg class="lm-icon ' + (cls || '') + '" viewBox="0 0 256 256" aria-hidden="true">' + (PH[name] || '') + '</svg>'
+  }
+
+  /* ===== 真实 ket2 词池样本（public/content/image-choice-words.json，2026-12-25） ===== */
+  const RAW = [
+    ['apple', 'e_lhqdimuo', 'apple'], ['banana', 'e_t4lralam', 'banana'], ['bread', 'e_exaozwln', 'bread'],
+    ['burger', 'e_4hnvedjb', 'burger'], ['biscuit', 'e_igvx57ua', 'biscuit'], ['cookie', 'e_cm2lnb6w', 'cookie'],
+    ['corn', 'e_g5miumsg', 'corn'], ['butter', 'e_h7fujmkz', 'butter'], ['bacon', 'e_fodmvvnc', 'bacon'],
+    ['carrot', 'e_onzjqmke', 'carrot'], ['bean', 'e_ussamtwz', 'bean'], ['berry', 'e_ksh4kjmh', 'berry'],
+    ['bird', 'e_7ylyvjqh', 'bird'], ['cow', 'e_zjj6acox', 'cow'], ['butterfly', 'e_c2icapb5', 'butterfly'],
+    ['chick', 'e_vf3mcnf4', 'chick'], ['bug', 'e_3356z4xp', 'bug'], ['bat', 'e_sgedum2x', 'bat'],
+    ['bed', 'e_3fdy2p2y', 'bed'], ['bedroom', 'e_36d7hg6d', 'bedroom'], ['book', 'e_x4fsu6kp', 'book'],
+    ['bookcase', 'e_d7pvvari', 'bookcase'], ['bookshelf', 'e_c7uuwuuw', 'bookshelf'], ['bottle', 'e_qfeypqlz', 'bottle'],
+    ['box', 'e_lwgs3dey', 'box'], ['bell', 'e_i4zjqmyj', 'bell'], ['blanket', 'e_7dyb4dn4', 'blanket'],
+    ['blouse', 'e_kmzykd7d', 'blouse'], ['boot', 'e_sptquwyt', 'boot'], ['bucket', 'e_2xysh7iu', 'bucket'],
+    ['airplane', 'e_jilypdh5', 'airplane'], ['automobile', 'e_vzpwaeia', 'automobile'],
+  ].map(([w, eid, slug]) => ({ w, eid, slug, audio: AUDIO_BASE + '/w/' + slug + '.mp3' }))
+
+  /* 真实词库包目录样本（public/content/pack-catalog.json，2026-12-22）；只列已安装包 */
+  const PACKS = [
+    { id: 'ket-core-parts', name: '强化词 · KET Part1 必背核心词 · 多 Part', intro: '从 KET 官方词表抽出的 82 个高频核心词，按 Part 分段学习，适合冲刺速记。', count: 82, words: RAW.slice(0, 16) },
+    { id: 'bec-2', name: '商务英语词汇', intro: '剑桥商务英语（BEC）词汇：商务英语词汇', count: 2752, words: RAW.slice(16, 32) },
+    { id: 'cet4-1', name: '四级真题核心词（正序版）', intro: '大学英语四级词汇：四级真题核心词（正序版）', count: 1162, words: RAW.slice(8, 24) },
+    { id: 'beishigaozhong-1', name: '北师大版高中必修一', intro: '北师大版高中英语教材同步词表：北师大版高中必修一', count: 226, words: RAW.slice(0, 16) },
+  ]
+
+  function lsGet(key) { try { return localStorage.getItem(key) } catch { return null } }
+  function lsSet(key, val) { try { localStorage.setItem(key, val) } catch {} }
+  function packById(id) { return PACKS.find((p) => p.id === id) }
+  function usablePack(pack) { return Boolean(pack && pack.words.length >= 4) }
+
+  const state = {
+    soundOn: true,
+    selectedPackId: CURRENT_WORD_PACK_ID,
+    packId: '',
+    round: 0,
+    left: [],
+    right: [],
+    matched: new Set(),
+    matchedOrder: [],
+    selection: null,
+    resolving: false,
+    wrongPair: null,
+    roundErrors: new Set(),
+    roundCorrects: new Set(),
+    startedAt: 0,
+    completed: false,
+    activeEid: null,
+  }
+
+  function loadWrongBook() {
+    try {
+      const raw = JSON.parse(lsGet(STORAGE.wrongbook) || '{}')
+      return raw && typeof raw === 'object' ? raw : {}
+    } catch { return {} }
+  }
+  let wrongBook = loadWrongBook()
+  function saveWrongBook() { lsSet(STORAGE.wrongbook, JSON.stringify(wrongBook)) }
+
+  /* ===== Web Audio 合成反馈音 ===== */
+  let audioCtx = null
+  function getCtx() {
+    const AC = window.AudioContext || window.webkitAudioContext
+    if (!AC) return null
+    if (!audioCtx) { try { audioCtx = new AC() } catch { return null } }
+    return audioCtx
+  }
+  function primeAudio() {
+    const c = getCtx()
+    if (c && c.state === 'suspended') c.resume().catch(() => {})
+  }
+  function tone(freq, start, dur, type, peak, endFreq) {
+    const c = getCtx()
+    if (!c) return
+    const osc = c.createOscillator()
+    const gain = c.createGain()
+    osc.connect(gain)
+    gain.connect(c.destination)
+    osc.type = type || 'sine'
+    const t0 = c.currentTime + (start || 0)
+    osc.frequency.setValueAtTime(freq, t0)
+    if (endFreq && endFreq !== freq) osc.frequency.exponentialRampToValueAtTime(Math.max(20, endFreq), t0 + dur)
+    const g = Math.max(0.0001, peak || 0.12)
+    gain.gain.setValueAtTime(0.0001, t0)
+    gain.gain.exponentialRampToValueAtTime(g, t0 + 0.012)
+    gain.gain.exponentialRampToValueAtTime(0.0001, t0 + dur)
+    osc.start(t0)
+    osc.stop(t0 + dur + 0.02)
+  }
+  function playCorrect() { if (!state.soundOn) return; try { tone(880, 0, 0.12, 'sine', 0.16); tone(1318.5, 0.07, 0.14, 'sine', 0.16) } catch {} }
+  function playWrong() { if (!state.soundOn) return; try { tone(220, 0, 0.16, 'triangle', 0.11, 170); tone(155, 0.12, 0.22, 'triangle', 0.1, 125) } catch {} }
+  function playComplete() { if (!state.soundOn) return; try { [523.25, 659.25, 783.99, 1046.5].forEach((f, i) => tone(f, i * 0.09, 0.28, 'sine', 0.14)) } catch {} }
+  function playFallbackTone(eid) {
+    if (!state.soundOn) return
+    try {
+      const hash = [...String(eid)].reduce((sum, ch) => sum + ch.charCodeAt(0), 0)
+      const freq = 330 + (hash % 6) * 55
+      tone(freq, 0, 0.18, 'sine', 0.12)
+      tone(freq * 1.25, 0.12, 0.2, 'sine', 0.1)
+    } catch {}
+  }
+
+  /* ===== 词音 ===== */
+  let currentAudio = null
+  function stopAudio() {
+    if (!currentAudio) return
+    currentAudio.pause()
+    currentAudio.onended = null
+    currentAudio = null
+  }
+  function playWord(word, opts) {
+    if (!word) return
+    const silent = Boolean(opts && opts.silent)
+    stopAudio()
+    const a = new Audio(word.audio)
+    currentAudio = a
+    a.play().catch(() => {
+      if (currentAudio !== a) return
+      currentAudio = null
+      playFallbackTone(word.eid)
+      if (!silent) toast('词音不可用（离线或加载失败），已用提示音代替')
+    })
+    a.onended = () => { if (currentAudio === a) currentAudio = null }
+  }
+
+  /* ===== 洗牌 / 抽词 / 右侧防同序 ===== */
+  function shuffle(items) {
+    const out = [...items]
+    for (let i = out.length - 1; i > 0; i -= 1) {
+      const j = Math.floor(Math.random() * (i + 1))
+      const tmp = out[i]
+      out[i] = out[j]
+      out[j] = tmp
+    }
+    return out
+  }
+  function pickRound(words) {
+    const unique = []
+    const seen = new Set()
+    for (const w of words) {
+      if (!w || !w.eid || seen.has(w.eid)) continue
+      seen.add(w.eid)
+      unique.push(w)
+    }
+    if (unique.length < 4) return []
+    const prevKey = state.left.map((w) => w.eid).join(',')
+    let picked = shuffle(unique).slice(0, 4)
+    for (let i = 0; i < 6 && unique.length > 4 && picked.map((w) => w.eid).join(',') === prevKey; i += 1) picked = shuffle(unique).slice(0, 4)
+    return picked
+  }
+  function shuffleRight(words) {
+    if (words.length < 2) return [...words]
+    const identity = words.map((w) => w.eid).join('\u0000')
+    let out = shuffle(words)
+    for (let i = 0; i < 8; i += 1) {
+      if (out.map((w) => w.eid).join('\u0000') !== identity) return out
+      out = shuffle(words)
+    }
+    if (out.map((w) => w.eid).join('\u0000') === identity) {
+      const tmp = out[0]
+      out[0] = out[1]
+      out[1] = tmp
+    }
+    return out
+  }
+
+  /* ===== DOM 工具 ===== */
+  let resolvingTimer = null
+  let toastTimer = null
+  let lineRaf = 0
+  const lineEls = new Map()
+  function leftBtn(eid) { return $('leftCol').querySelector('.lm-audio[data-eid="' + eid + '"]') }
+  function rightBtn(eid) { return $('rightCol').querySelector('.lm-word[data-eid="' + eid + '"]') }
+  function toast(msg) {
+    const el = $('toast')
+    el.textContent = msg
+    el.classList.add('on')
+    if (toastTimer) clearTimeout(toastTimer)
+    toastTimer = setTimeout(() => el.classList.remove('on'), 1900)
+  }
+  function restartClass(el, cls, duration) {
+    if (!el) return
+    el.classList.remove(cls)
+    void el.offsetWidth
+    el.classList.add(cls)
+    if (duration > 0) setTimeout(() => el.classList.remove(cls), duration)
+  }
+  function clearTimers() {
+    if (resolvingTimer) { clearTimeout(resolvingTimer); resolvingTimer = null }
+    document.querySelectorAll('.lm-audio').forEach((btn) => {
+      if (btn._ringTimer) { clearTimeout(btn._ringTimer); btn._ringTimer = null }
+    })
+  }
+  function triggerRing(btn) {
+    if (!btn) return
+    if (btn._ringTimer) clearTimeout(btn._ringTimer)
+    restartClass(btn, 'is-playing')
+    btn._ringTimer = setTimeout(() => { btn.classList.remove('is-playing'); btn._ringTimer = null }, 640)
+  }
+  function ripple(btn, ev) {
+    if (!btn || typeof btn.getBoundingClientRect !== 'function') return
+    const rect = btn.getBoundingClientRect()
+    const ink = document.createElement('span')
+    ink.className = 'btn__ink btn__ink--light'
+    const size = Math.max(rect.width, rect.height) * 1.2
+    ink.style.width = size + 'px'
+    ink.style.height = size + 'px'
+    ink.style.left = (ev.clientX - rect.left - size / 2) + 'px'
+    ink.style.top = (ev.clientY - rect.top - size / 2) + 'px'
+    btn.appendChild(ink)
+    setTimeout(() => ink.remove(), 640)
+  }
+
+  /* ===== 游戏首页：已安装词库包列表（真实 .card.pack-card，无左侧彩色条） ===== */
+  function renderPick() {
+    const list = $('packList')
+    list.innerHTML = ''
+    PACKS.forEach((pack, index) => {
+      const card = document.createElement('button')
+      card.type = 'button'
+      card.className = 'card pack-card lm-pack'
+      card.dataset.packId = pack.id
+      card.style.setProperty('--i', String(index))
+      card.setAttribute('aria-pressed', 'false')
+      const status = pack.id === CURRENT_WORD_PACK_ID
+        ? '<span class="chip chip--mint">' + icon('check-circle') + '使用中</span>'
+        : '<span class="chip chip--outline">' + icon('check-circle') + '已安装</span>'
+      card.innerHTML =
+        '<img class="ill ill--cover pack-card__cover" src="../../../assets/generated/pack-64@2x.webp" alt="" width="44" height="44" loading="lazy" decoding="async" />' +
+        '<span class="pack-card__main">' +
+          '<span class="pack__name">' + pack.name + '</span>' +
+          '<span class="pack__desc">' + pack.count + ' 词 · ' + pack.intro + '</span>' +
+        '</span>' +
+        '<span class="pack-card__chips">' + status + '</span>' +
+        '<span class="pack-card__actions">' + icon('caret-right') + '</span>'
+      card.addEventListener('click', () => onPickPack(pack.id))
+      list.appendChild(card)
+    })
+  }
+  function updatePick(pulse) {
+    document.querySelectorAll('.lm-pack').forEach((card) => {
+      const on = card.dataset.packId === state.selectedPackId
+      card.setAttribute('aria-pressed', on ? 'true' : 'false')
+      card.classList.toggle('card--current', on)
+      if (on) {
+        if (!card.classList.contains('is-picked')) restartClass(card, 'is-picked')
+      } else {
+        card.classList.remove('is-picked')
+      }
+    })
+    const pack = packById(state.selectedPackId)
+    const can = usablePack(pack)
+    const btn = $('btnStartGame')
+    btn.disabled = !can
+    $('pickHint').textContent = can
+      ? '已选：' + pack.name + ' · 共 ' + pack.count + ' 词（原型样本抽词）'
+      : '请选择一个已安装且至少 4 个有词音词的词库'
+    if (can && pulse) restartClass(btn, 'is-ready', 650)
+  }
+  function onPickPack(id) {
+    const pack = packById(id)
+    if (!pack) return
+    if (pack.words.length < 4) {
+      toast('「' + pack.name + '」有词音的词不足 4 个，请换一个词库')
+      return
+    }
+    state.selectedPackId = pack.id
+    updatePick(true)
+  }
+  function showPick() {
+    clearTimers()
+    stopAudio()
+    state.selectedPackId = usablePack(packById(state.packId)) ? state.packId : CURRENT_WORD_PACK_ID
+    $('gameView').hidden = true
+    $('pickView').hidden = false
+    renderPick()
+    updatePick()
+    window.scrollTo(0, 0)
+  }
+
+  /* ===== 游戏内页 ===== */
+  function renderBoard() {
+    const leftCol = $('leftCol')
+    const rightCol = $('rightCol')
+    leftCol.innerHTML = ''
+    rightCol.innerHTML = ''
+    state.left.forEach((word, index) => {
+      const btn = document.createElement('button')
+      btn.type = 'button'
+      btn.className = 'audio lm-audio tone-' + TONE_KEYS[index % 4]
+      btn.dataset.eid = word.eid
+      btn.style.setProperty('--i', String(index))
+      btn.setAttribute('aria-label', '听第 ' + (index + 1) + ' 个发音')
+      btn.setAttribute('aria-pressed', 'false')
+      btn.innerHTML = icon('speaker-high')
+      btn.addEventListener('click', () => onLeft(word.eid))
+      leftCol.appendChild(btn)
+    })
+    state.right.forEach((word, index) => {
+      const btn = document.createElement('button')
+      btn.type = 'button'
+      btn.className = 'opt lm-word tone-' + TONE_KEYS[(index + 2) % 4]
+      btn.dataset.eid = word.eid
+      btn.style.setProperty('--i', String(index + 4))
+      btn.textContent = word.w
+      btn.addEventListener('click', () => onRight(word.eid))
+      rightCol.appendChild(btn)
+    })
+  }
+  function updatePackChip() {
+    const pack = packById(state.packId)
+    if (!pack) return
+    $('gamePackChip').innerHTML = icon('storefront', 'lm-icon--sm') + '<span>' + pack.name + '</span>'
+    $('sidePackName').textContent = pack.name
+    $('sidePackIntro').textContent = '共 ' + pack.count + ' 词 · 已安装'
+  }
+  function updateStatus() {
+    document.querySelectorAll('.lm-pips').forEach((pips) => {
+      pips.querySelectorAll('.lm-pip').forEach((pip, index) => {
+        const on = index < state.matched.size
+        if (on && !pip.classList.contains('on')) {
+          pip.classList.remove('on')
+          void pip.offsetWidth
+          pip.classList.add('on')
+        } else if (!on) {
+          pip.classList.remove('on')
+        }
+      })
+    })
+    const total = state.left.length
+    const roundText = total ? '第 ' + state.round + ' 轮 · 已配对 ' + state.matched.size + '/' + total : '第 ' + Math.max(1, state.round) + ' 轮'
+    document.querySelectorAll('.lm-round-text').forEach((el) => { el.textContent = roundText })
+    document.querySelectorAll('.lm-round-err').forEach((el) => { el.textContent = '本轮错词 ' + state.roundErrors.size })
+    const bookCount = Object.values(wrongBook).filter((x) => x && x.wrong).length
+    document.querySelectorAll('.lm-book-note').forEach((el) => { el.textContent = '错题本（模拟）' + bookCount + ' 词' })
+  }
+  function updateSelection() {
+    document.querySelectorAll('.lm-audio').forEach((btn) => {
+      const on = Boolean(state.selection && state.selection.side === 'left' && state.selection.eid === btn.dataset.eid)
+      btn.classList.toggle('is-selected', on)
+      btn.setAttribute('aria-pressed', on ? 'true' : 'false')
+    })
+    document.querySelectorAll('.lm-word').forEach((btn) => {
+      const on = Boolean(state.selection && state.selection.side === 'right' && state.selection.eid === btn.dataset.eid)
+      btn.classList.toggle('is-selected', on)
+    })
+  }
+
+  /* ===== 连线（四色渐变 + 端点脉冲） ===== */
+  function computeLine(eid) {
+    const board = $('board')
+    const l = leftBtn(eid)
+    const r = rightBtn(eid)
+    if (!board || !l || !r) return null
+    const base = board.getBoundingClientRect()
+    const lr = l.getBoundingClientRect()
+    const rr = r.getBoundingClientRect()
+    const x1 = lr.right - base.left
+    const y1 = lr.top + lr.height / 2 - base.top
+    const x2 = rr.left - base.left
+    const y2 = rr.top + rr.height / 2 - base.top
+    const mid = (x1 + x2) / 2
+    return {
+      d: 'M ' + x1.toFixed(1) + ' ' + y1.toFixed(1) + ' C ' + mid.toFixed(1) + ' ' + y1.toFixed(1) + ', ' + mid.toFixed(1) + ' ' + y2.toFixed(1) + ', ' + x2.toFixed(1) + ' ' + y2.toFixed(1),
+      x1, y1, x2, y2,
+    }
+  }
+  function applyLineGeo(entry, geo) {
+    entry.path.setAttribute('d', geo.d)
+    entry.dot1.setAttribute('cx', geo.x1); entry.dot1.setAttribute('cy', geo.y1)
+    entry.dot2.setAttribute('cx', geo.x2); entry.dot2.setAttribute('cy', geo.y2)
+    entry.ring1.setAttribute('cx', geo.x1); entry.ring1.setAttribute('cy', geo.y1)
+    entry.ring2.setAttribute('cx', geo.x2); entry.ring2.setAttribute('cy', geo.y2)
+  }
+  function drawLine(eid, toneKey) {
+    const geo = computeLine(eid)
+    if (!geo) return
+    let entry = lineEls.get(eid)
+    if (!entry) {
+      const g = document.createElementNS(SVG_NS, 'g')
+      const path = document.createElementNS(SVG_NS, 'path')
+      path.setAttribute('class', 'lm-line tone-' + toneKey)
+      path.setAttribute('pathLength', '1')
+      path.setAttribute('stroke', 'url(#lm-grad-' + toneKey + ')')
+      const dot1 = document.createElementNS(SVG_NS, 'circle')
+      const dot2 = document.createElementNS(SVG_NS, 'circle')
+      dot1.setAttribute('class', 'lm-dot tone-' + toneKey); dot2.setAttribute('class', 'lm-dot tone-' + toneKey)
+      dot1.setAttribute('r', '4.5'); dot2.setAttribute('r', '4.5')
+      const ring1 = document.createElementNS(SVG_NS, 'circle')
+      const ring2 = document.createElementNS(SVG_NS, 'circle')
+      ring1.setAttribute('class', 'lm-dot-ring tone-' + toneKey); ring2.setAttribute('class', 'lm-dot-ring tone-' + toneKey)
+      ring1.setAttribute('r', '6'); ring2.setAttribute('r', '6')
+      g.append(path, ring1, dot1, ring2, dot2)
+      $('lines').appendChild(g)
+      entry = { path, dot1, dot2, ring1, ring2 }
+      lineEls.set(eid, entry)
+    }
+    applyLineGeo(entry, geo)
+  }
+  function updateLines() {
+    for (const [eid, entry] of lineEls) {
+      const geo = computeLine(eid)
+      if (geo) applyLineGeo(entry, geo)
+    }
+  }
+  function scheduleLines() {
+    if (lineRaf) return
+    lineRaf = requestAnimationFrame(() => { lineRaf = 0; updateLines() })
+  }
+  function clearLines() {
+    lineEls.clear()
+    $('lines').querySelectorAll('g').forEach((g) => g.remove())
+  }
+
+  /* ===== 错题本（模拟，不写学习数据） ===== */
+  function recordAttempt(eid, correct) {
+    const cur = wrongBook[eid] || { count: 0, streak: 0, wrong: false }
+    if (correct) {
+      if (cur.wrong) {
+        cur.streak = (cur.streak || 0) + 1
+        if (cur.streak >= 2) { cur.wrong = false; cur.streak = 0 }
+      } else {
+        cur.streak = 0
+      }
+    } else {
+      cur.count = (cur.count || 0) + 1
+      cur.streak = 0
+      cur.wrong = cur.count >= 3
+    }
+    wrongBook[eid] = cur
+    saveWrongBook()
+  }
+
+  /* ===== 反馈动效 ===== */
+  function spawnSparks(btn) {
+    const names = ['sparkle', 'star', 'sparkle', 'star']
+    for (let i = 0; i < 4; i += 1) {
+      const spark = document.createElement('span')
+      spark.className = 'lm-spark'
+      spark.innerHTML = icon(names[i])
+      spark.setAttribute('aria-hidden', 'true')
+      spark.style.setProperty('--dx', 'calc(var(--space-2) * ' + (Math.round(Math.random() * 6 - 3)) + ')')
+      spark.style.setProperty('--dy', 'calc(var(--space-2) * -' + (2 + Math.round(Math.random() * 2)) + ')')
+      spark.style.setProperty('--delay', 'calc(var(--dur-stagger) * ' + i + ')')
+      btn.appendChild(spark)
+      setTimeout(() => spark.remove(), 820)
+    }
+  }
+  function spawnConfetti() {
+    const box = $('confetti')
+    box.innerHTML = ''
+    const shapes = ['confetti-rect', 'confetti-dot', 'confetti-tri']
+    const tones = ['mint', 'sky', 'amber', 'violet', 'gold']
+    for (let i = 0; i < 24; i += 1) {
+      const piece = document.createElement('i')
+      piece.className = shapes[i % shapes.length] + ' tone-' + tones[i % tones.length]
+      piece.style.setProperty('--x', (6 + Math.random() * 88).toFixed(1) + '%')
+      piece.style.setProperty('--r', Math.round(Math.random() * 90 - 45) + 'deg')
+      piece.style.setProperty('--delay', 'calc(var(--dur-stagger) * ' + Math.round(Math.random() * 5) + ')')
+      box.appendChild(piece)
+    }
+  }
+  function applyCorrect(eid) {
+    const l = leftBtn(eid)
+    const r = rightBtn(eid)
+    if (l) {
+      l.classList.remove('is-selected', 'is-wrong', 'is-playing')
+      l.classList.add('is-matched')
+      l.disabled = true
+      l.setAttribute('aria-pressed', 'false')
+    }
+    if (r) {
+      r.classList.remove('is-selected', 'is-wrong')
+      r.classList.add('is-matched')
+      r.disabled = true
+      spawnSparks(r)
+    }
+    const orderIndex = Math.max(0, state.matchedOrder.indexOf(eid))
+    drawLine(eid, TONE_KEYS[orderIndex % 4])
+    playCorrect()
+    updateStatus()
+  }
+  function applyWrong(leftEid, rightEid) {
+    const l = leftBtn(leftEid)
+    const r = rightBtn(rightEid)
+    if (l) {
+      l.classList.remove('is-selected', 'is-playing')
+      l.classList.add('is-wrong')
+    }
+    if (r) {
+      r.classList.remove('is-selected')
+      r.classList.add('is-wrong')
+    }
+    playWrong()
+    toast('再听一次试试')
+    updateStatus()
+    if (resolvingTimer) clearTimeout(resolvingTimer)
+    resolvingTimer = setTimeout(() => {
+      resolvingTimer = null
+      if (l) l.classList.remove('is-wrong')
+      if (r) r.classList.remove('is-wrong')
+      state.wrongPair = null
+      state.resolving = false
+    }, 450)
+  }
+  function completeRound() {
+    state.completed = true
+    const seconds = Math.max(1, Math.round((Date.now() - state.startedAt) / 1000))
+    $('doneWrong').textContent = String(state.roundErrors.size)
+    $('doneTime').textContent = seconds + 's'
+    $('doneBook').textContent = String(Object.values(wrongBook).filter((x) => x && x.wrong).length)
+    spawnConfetti()
+    playComplete()
+    const done = $('doneCard')
+    done.classList.remove('on')
+    void done.offsetWidth
+    done.classList.add('on')
+    updateStatus()
+  }
+
+  /* ===== 交互（顺序出题：自动播当前音，直接点右侧单词，答对自动播下一个） ===== */
+  function currentWord() { return state.left.find((w) => w.eid === state.activeEid) || null }
+  function updateCurrent() {
+    document.querySelectorAll('.lm-audio').forEach((btn) => {
+      const on = btn.dataset.eid === state.activeEid
+      btn.classList.toggle('is-current', on)
+      btn.setAttribute('aria-pressed', on ? 'true' : 'false')
+    })
+  }
+  function autoplayCurrent() {
+    const word = currentWord()
+    if (!word) return
+    playWord(word, { silent: true })
+    triggerRing(leftBtn(word.eid))
+  }
+  function advanceActive() {
+    if (state.matched.size === state.left.length) {
+      state.activeEid = null
+      updateCurrent()
+      completeRound()
+      return
+    }
+    const next = state.left.find((w) => !state.matched.has(w.eid))
+    state.activeEid = next ? next.eid : null
+    updateCurrent()
+    if (next) setTimeout(() => { if (!state.completed) autoplayCurrent() }, 420)
+  }
+  function resolveCorrect(eid) {
+    if (state.matched.has(eid)) return
+    state.matched.add(eid)
+    state.matchedOrder.push(eid)
+    if (!state.roundCorrects.has(eid)) { state.roundCorrects.add(eid); recordAttempt(eid, true) }
+    applyCorrect(eid)
+    advanceActive()
+  }
+  function resolveWrong(rightEid) {
+    const leftEid = state.activeEid
+    if (!leftEid) return
+    state.resolving = true
+    if (!state.roundErrors.has(leftEid)) { state.roundErrors.add(leftEid); recordAttempt(leftEid, false) }
+    applyWrong(leftEid, rightEid)
+  }
+  function onLeft(eid) {
+    primeAudio()
+    if (state.completed || state.matched.has(eid)) return
+    const word = state.left.find((w) => w.eid === eid)
+    if (!word) return
+    playWord(word)
+    triggerRing(leftBtn(eid))
+  }
+  function onRight(eid) {
+    primeAudio()
+    if (state.completed || state.resolving) return
+    if (state.matched.has(eid)) return
+    if (!state.activeEid) return
+    if (eid === state.activeEid) resolveCorrect(eid)
+    else resolveWrong(eid)
+  }
+
+  /* ===== 轮次 ===== */
+  function startRound(words, options) {
+    const opts = options || {}
+    clearTimers()
+    stopAudio()
+    const pack = packById(state.packId)
+    if (!pack) { showPick(); return }
+    const picked = words ? words.slice(0, 4) : pickRound(pack.words)
+    if (!picked || picked.length < 4) {
+      toast('当前词库有词音的词不足 4 个，请换一个词库')
+      showPick()
+      return
+    }
+    if (!opts.keepRound) state.round += 1
+    state.left = picked
+    state.right = shuffleRight(picked)
+    state.matched = new Set()
+    state.matchedOrder = []
+    state.selection = null
+    state.resolving = false
+    state.wrongPair = null
+    state.roundErrors = new Set()
+    state.roundCorrects = new Set()
+    state.startedAt = Date.now()
+    state.completed = false
+    state.activeEid = state.left[0] ? state.left[0].eid : null
+    clearLines()
+    $('doneCard').classList.remove('on')
+    renderBoard()
+    updateStatus()
+    updateSelection()
+    updateCurrent()
+    restartClass($('lmCard'), 'enter')
+    requestAnimationFrame(scheduleLines)
+    if (opts.autoplay) autoplayCurrent()
+  }
+  function showGame() {
+    $('pickView').hidden = true
+    $('gameView').hidden = false
+    updatePackChip()
+    window.scrollTo(0, 0)
+  }
+  function onStartGame(ev) {
+    primeAudio()
+    ripple(ev.currentTarget, ev)
+    const pack = packById(state.selectedPackId)
+    if (!usablePack(pack)) return
+    state.packId = pack.id
+    state.round = 0
+    showGame()
+    startRound(null, { autoplay: true })
+  }
+
+  /* ===== 顶部控件 ===== */
+  function fillDataIcons() {
+    document.querySelectorAll('[data-icon]').forEach((el) => {
+      el.innerHTML = icon(el.dataset.icon, el.dataset.iconClass || '')
+    })
+  }
+  function goStore() {
+    toast('前往词库商店（原型模拟；产品版跳转 packs）')
+  }
+
+  function init() {
+    fillDataIcons()
+    const currentPack = packById(CURRENT_WORD_PACK_ID)
+    $('sideCurrentPackName').textContent = currentPack.name
+    $('sideCurrentPackMeta').textContent = '共 ' + currentPack.count + ' 词 · 使用中'
+    state.selectedPackId = CURRENT_WORD_PACK_ID
+    state.packId = CURRENT_WORD_PACK_ID
+    renderPick()
+    updatePick()
+    if (usablePack(packById(CURRENT_WORD_PACK_ID))) {
+      showGame()
+      startRound(null, { autoplay: true })
+    } else {
+      showPick()
+    }
+
+    $('btnStartGame').addEventListener('click', onStartGame)
+    $('btnPickBack').addEventListener('click', () => { if (state.left.length) showGame(); else toast('返回背单词（原型模拟）') })
+    $('btnStore').addEventListener('click', goStore)
+    $('btnStoreSide').addEventListener('click', goStore)
+    $('btnChangePack').addEventListener('click', showPick)
+    $('btnChangePackSide').addEventListener('click', showPick)
+    $('btnNext').addEventListener('click', (ev) => {
+      primeAudio()
+      ripple(ev.currentTarget, ev)
+      startRound(null, { autoplay: true })
+    })
+    $('btnAgain').addEventListener('click', (ev) => {
+      primeAudio()
+      ripple(ev.currentTarget, ev)
+      startRound(state.left, { keepRound: true, autoplay: true })
+    })
+
+    window.addEventListener('resize', scheduleLines)
+    window.addEventListener('scroll', scheduleLines, true)
+    if (typeof ResizeObserver !== 'undefined') {
+      try { new ResizeObserver(scheduleLines).observe($('board')) } catch {}
+    }
+  }
+
+  init()
+})()
+</script>
+</body>
+</html>

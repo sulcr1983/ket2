@@ -1,0 +1,422 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>3D 小镇听音送货 · 原型（design/preview）</title>
+<style>
+:root{
+  --brand:#0d3b2e; --brand-2:#2f7d5f; --brand-50:#e8f3ec;
+  --mint:#3f8f68; --sky:#3d6fb0; --sky-bg:#e8f0fb;
+  --amber:#b6791f; --amber-bg:#fbf1de; --coral:#bd5142; --coral-bg:#fbe7e3;
+  --ink:#14211b; --muted:#5f6d64; --line:#dfe6e1; --glass-fill:rgba(255,255,255,.78);
+  --glass-line:rgba(255,255,255,.85); --shadow:0 12px 32px rgba(20,45,35,.10);
+  --r-lg:22px; --r-md:16px; --r-sm:12px;
+  --fs-h1:26px; --fs-h2:20px; --fs-body:16px; --fs-meta:13px;
+  --font:"PingFang SC","Microsoft YaHei",-apple-system,"Segoe UI",Roboto,system-ui,sans-serif;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;overflow:hidden;font-family:var(--font);color:var(--ink);background:#f2f5f3}
+body{background:radial-gradient(900px 600px at 10% -10%,#dff0e7 0%,transparent 60%),radial-gradient(800px 500px at 100% 0%,#e6edfb 0%,transparent 55%),linear-gradient(180deg,#f6faf7 0%,#f2f5f3 100%)}
+.app{display:flex;flex-direction:column;height:100%;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+.topbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:10px 14px;background:var(--glass-fill);backdrop-filter:blur(18px);border-bottom:1px solid var(--line);z-index:5}
+.brand{display:flex;align-items:center;gap:8px;font-weight:800;color:var(--brand);font-size:var(--fs-h2);white-space:nowrap}
+.brand__mark{width:32px;height:32px;border-radius:10px;background:linear-gradient(135deg,var(--brand),var(--brand-2));color:#fff;display:grid;place-items:center;font-size:16px}
+.pill{display:inline-flex;align-items:center;gap:6px;padding:5px 11px;border-radius:999px;background:var(--brand-50);color:var(--brand);font-size:var(--fs-meta);font-weight:700;border:1px solid #cfe4d7;white-space:nowrap}
+select{font-family:inherit;font-size:var(--fs-meta);font-weight:700;color:var(--brand);background:#fff;border:1px solid #cfe4d7;border-radius:999px;padding:7px 28px 7px 12px;min-height:36px;max-width:42vw}
+.btn{font-family:inherit;font-weight:700;color:var(--ink);background:#fff;border:1px solid var(--line);border-radius:var(--r-sm);min-height:44px;padding:0 14px;font-size:var(--fs-body);cursor:pointer;white-space:nowrap;transition:transform .12s,box-shadow .12s}
+.btn:hover{box-shadow:var(--shadow)}
+.btn:active{transform:translateY(2px)}
+.btn--primary{background:linear-gradient(135deg,var(--brand),var(--brand-2));color:#fff;border-color:transparent}
+.btn--sm{min-height:36px;padding:0 10px;font-size:var(--fs-meta)}
+.spacer{flex:1}
+.hud{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.stat{display:flex;flex-direction:column;line-height:1.15;background:var(--glass-fill);border:1px solid var(--line);border-radius:var(--r-sm);padding:6px 12px;min-width:64px}
+.stat b{font-size:var(--fs-h2);color:var(--brand)}
+.stat span{font-size:11px;color:var(--muted)}
+.main{position:relative;flex:1;min-height:0;display:flex;overflow:hidden}
+.stage{position:relative;flex:1;min-width:0;min-height:0;touch-action:none;cursor:grab}
+.stage:active{cursor:grabbing}
+#town{display:block;width:100%;height:100%}
+.stage__hint{position:absolute;left:50%;bottom:10px;transform:translateX(-50%);font-size:12px;color:var(--muted);background:var(--glass-fill);border:1px solid var(--line);border-radius:999px;padding:5px 12px;pointer-events:none;white-space:nowrap;max-width:92%;overflow:hidden;text-overflow:ellipsis}
+.side{width:326px;flex:none;display:flex;flex-direction:column;gap:10px;padding:12px;overflow-y:auto;background:var(--glass-fill);backdrop-filter:blur(18px);border-left:1px solid var(--line)}
+.request{background:rgba(255,255,255,.94);border:1px solid var(--line);border-radius:var(--r-md);padding:14px;box-shadow:0 4px 14px rgba(20,45,35,.06)}
+.request__tag{font-size:11px;font-weight:800;color:var(--mint);letter-spacing:.6px}
+.request__title{margin:6px 0 4px;font-size:var(--fs-h2);color:var(--brand)}
+.request__sub{font-size:var(--fs-meta);color:var(--muted);line-height:1.5;margin:0}
+.playrow{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+.choicebox{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.choice{display:flex;flex-direction:column;align-items:center;gap:6px;padding:8px;border-radius:var(--r-md);border:2px solid var(--line);background:#fff;cursor:pointer;font-family:inherit;color:var(--ink);transition:transform .12s,border-color .12s,box-shadow .12s}
+.choice:hover{border-color:var(--mint);box-shadow:var(--shadow)}
+.choice:active{transform:scale(.97)}
+.choice img{width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:12px;background:#eef3ef}
+.choice__ph{width:100%;aspect-ratio:1/1;border-radius:12px;background:var(--brand-50);display:grid;place-items:center;font-size:34px}
+.choice b{font-size:var(--fs-meta);color:var(--brand)}
+.choice.wrong{border-color:var(--coral);background:var(--coral-bg)}
+.choice.right{border-color:var(--mint);background:var(--mint-bg)}
+.dayrow{display:flex;gap:6px;flex-wrap:wrap}
+.daybtn{flex:1;min-height:36px;border-radius:10px;border:1px solid var(--line);background:#fff;font-family:inherit;font-size:var(--fs-meta);font-weight:700;color:var(--muted);cursor:pointer}
+.daybtn.on{background:var(--brand);color:#fff;border-color:var(--brand)}
+.note{font-size:11px;color:var(--muted);line-height:1.5;padding:2px 0}
+.footbar{display:flex;gap:8px;align-items:center;justify-content:center;padding:8px 12px;background:var(--glass-fill);border-top:1px solid var(--line);flex-wrap:wrap}
+.toast{position:fixed;left:50%;bottom:74px;transform:translateX(-50%);background:rgba(20,59,46,.92);color:#fff;padding:8px 16px;border-radius:999px;font-size:var(--fs-meta);z-index:40;opacity:0;transition:opacity .2s;pointer-events:none;max-width:90vw;text-align:center}
+.toast.on{opacity:1}
+.bubble{position:absolute;z-index:6;pointer-events:none;background:rgba(255,255,255,.95);border:1px solid var(--line);border-radius:12px;padding:6px 10px;font-size:var(--fs-meta);font-weight:800;color:var(--brand);box-shadow:var(--shadow);opacity:0;transition:opacity .3s,transform .3s;transform:translate(-50%,-100%)}
+.bubble.on{opacity:1;transform:translate(-50%,-125%)}
+@media (max-width:900px){
+  .main{flex-direction:column}
+  .side{width:100%;border-left:none;border-top:1px solid var(--line);flex-direction:column;align-items:stretch;padding:8px;gap:8px;overflow-x:hidden;overflow-y:auto}
+  .request,.choicebox,.daybox{min-width:0;width:100%}
+  .choicebox{grid-template-columns:repeat(2,minmax(110px,1fr))}
+  .choice img,.choice__ph{height:84px;aspect-ratio:auto}
+  .daybox{min-width:170px}
+}
+@media (max-width:520px){
+  .brand{font-size:var(--fs-h2)}
+  .topbar{padding:8px 10px;gap:6px}
+  .stat{padding:4px 8px;min-width:54px}
+  .stat b{font-size:var(--fs-body)}
+  .footbar{padding:6px 8px}
+}
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="topbar">
+    <div class="brand"><span class="brand__mark">🏠</span>小镇听音送货</div>
+    <select id="packSel" aria-label="切换词库包"></select>
+    <span class="pill" id="packCount">—</span>
+    <div class="spacer"></div>
+    <div class="hud">
+      <div class="stat"><b id="delivered">0</b><span>已送达</span></div>
+      <div class="stat"><b id="streak">0</b><span>连对</span></div>
+      <div class="stat"><b id="trees">0</b><span>新增树</span></div>
+    </div>
+  </header>
+  <div class="main">
+    <div class="stage" id="stage">
+      <canvas id="town"></canvas>
+      <div class="bubble" id="bubble"></div>
+      <div class="stage__hint" id="stageHint">拖动旋转 · 滚轮/双指缩放 · 点居民听请求 · 选对应图卡送货</div>
+    </div>
+    <aside class="side">
+      <div class="request">
+        <div class="request__tag" id="reqTag">居民请求 #1</div>
+        <div class="request__title">🔊 听音，帮居民找对东西</div>
+        <p class="request__sub" id="reqSub">点「播放请求」听英文单词，再从两张图卡中选出正确的一张。点小镇里的居民也可以切换任务。</p>
+        <div class="playrow">
+          <button class="btn btn--primary btn--sm" id="btnPlay">🔊 播放请求</button>
+          <button class="btn btn--sm" id="btnAsk">👋 找下一位居民</button>
+        </div>
+      </div>
+      <div class="choicebox">
+        <button class="choice" id="ch0"><img alt="" /><b></b></button>
+        <button class="choice" id="ch1"><img alt="" /><b></b></button>
+      </div>
+      <div class="request daybox">
+        <div class="request__tag">小镇时间</div>
+        <div class="dayrow" style="margin-top:8px">
+          <button class="daybtn on" data-day="0">☀️ 白天</button>
+          <button class="daybtn" data-day="1">🌇 黄昏</button>
+          <button class="daybtn" data-day="2">🌙 夜晚</button>
+        </div>
+      </div>
+      <div class="note">原型说明：零 CDN，手写 3D 投影；提取 LittleBuilders 的 town.mjs 环形道路 + house.mjs 三色屋顶思路。词音/词图直连 ket2 R2，进度只存 localStorage，不写学习数据。</div>
+    </aside>
+  </div>
+  <div class="footbar">
+    <button class="btn btn--primary" id="btnSwitch">‹ 切回棋盘原型</button>
+    <button class="btn" id="btnResetView">视角回正</button>
+    <button class="btn" id="btnRestart">重置本包进度</button>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+<script>
+/* ===== ket2 真实词条样本（image-choice-words.json 子集） ===== */
+const AUDIO='https://ket2-audio.supersu.ccwu.cc';
+const RAW=[
+ ['apple','e_lhqdimuo','苹果','apple'],['banana','e_t4lralam','香蕉','banana'],
+ ['bread','e_exaozwln','面包','bread'],['burger','e_4hnvedjb','汉堡包','burger'],
+ ['biscuit','e_igvx57ua','饼干','biscuit'],['cookie','e_cm2lnb6w','曲奇','cookie'],
+ ['corn','e_g5miumsg','玉蜀黍','corn'],['butter','e_h7fujmkz','奶油','butter'],
+ ['bacon','e_fodmvvnc','熏肉','bacon'],['carrot','e_onzjqmke','胡萝卜','carrot'],
+ ['bean','e_ussamtwz','豆子','bean'],['berry','e_ksh4kjmh','浆果','berry'],
+ ['bird','e_7ylyvjqh','鸟','bird'],['cow','e_zjj6acox','母牛','cow'],
+ ['butterfly','e_c2icapb5','蝴蝶','butterfly'],['chick','e_vf3mcnf4','小鸡','chick'],
+ ['bug','e_3356z4xp','虫','bug'],['bat','e_sgedum2x','蝙蝠','bat'],
+ ['bed','e_3fdy2p2y','床','bed'],['bedroom','e_36d7hg6d','卧室','bedroom'],
+ ['book','e_x4fsu6kp','书','book'],['bottle','e_qfeypqlz','瓶子','bottle'],
+ ['box','e_lwgs3dey','盒子','box'],['bell','e_i4zjqmyj','铃','bell'],
+ ['balloon','e_gcpykrbt','气球','balloon'],['ball','e_65y7vntb','球','ball'],
+ ['camera','e_4j2vpc2f','照相机','camera'],['clock','e_6h243ztv','时钟','clock'],
+ ['computer','e_m2stpvrh','电脑','computer'],['carpet','e_2bgyzzd7','地毯','carpet'],
+ ['chair','e_x4fsu7kp','椅子','chair'],['backpack','e_orkmlk7j','双肩背包','backpack']
+].map(([w,eid,zh,slug])=>({w,eid,zh,slug,image:AUDIO+'/img/'+slug+'.webp',audio:AUDIO+'/w/'+slug+'.mp3'}));
+const PACKS=[
+ {id:'ket-core-parts',name:'入门核心词（美食与动物）',words:RAW.slice(0,16)},
+ {id:'bec-2',name:'商务英语词汇（家居与出行）',words:RAW.slice(16,32)},
+ {id:'cet4-1',name:'大学英语四级（综合具象词）',words:RAW.slice(4,24)},
+ {id:'beishigaozhong-1',name:'高中词汇（全主题）',words:RAW}
+];
+const ROOFS=['#ed493a','#2485de','#119f80']; // LittleBuilders src/house.mjs
+const $=id=>document.getElementById(id);
+let packIdx=+(localStorage.getItem('ket2:proto:town:pack')||0);
+let day=0, delivered=0, streak=0, trees=0, busy=false, current=null, choices=[], activeStop=0;
+let truck={t:0,target:null,phase:0};
+const RESIDENTS=6;
+const HOUSES=Array.from({length:RESIDENTS},(_,i)=>({
+  t:i/RESIDENTS+0.05, roof:ROOFS[i%3], name:['Amy','Ben','Coco','Dan','Eva','Finn'][i]
+}));
+
+function toast(msg){const t=$('toast');t.textContent=msg;t.classList.add('on');clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove('on'),1600)}
+function sfx(kind){
+  try{
+    const C=window.AudioContext||window.webkitAudioContext;if(!C)return;
+    const ac=sfx.ac??=new C();if(ac.state==='suspended')ac.resume();
+    const o=ac.createOscillator(),g=ac.createGain(),now=ac.currentTime;
+    o.type='sine';const f=kind==='ok'?[523,659,784]:[260,190];
+    o.frequency.setValueAtTime(f[0],now);o.frequency.exponentialRampToValueAtTime(f[1],now+.18);
+    g.gain.setValueAtTime(.0001,now);g.gain.linearRampToValueAtTime(.06,now+.02);g.gain.exponentialRampToValueAtTime(.0001,now+.26);
+    o.connect(g);g.connect(ac.destination);o.start(now);o.stop(now+.27);
+  }catch{}
+}
+function playAudio(item,label){
+  if(!item)return;
+  try{
+    const a=new Audio(item.audio);
+    a.play().catch(()=>{
+      if(window.speechSynthesis){const u=new SpeechSynthesisUtterance(item.w);u.lang='en-US';u.rate=.85;speechSynthesis.cancel();speechSynthesis.speak(u)}
+      toast('音频离线，已改用系统朗读：'+item.w);
+    });
+  }catch{toast(label||'音频不可用')}
+}
+function saveProgress(){localStorage.setItem('ket2:proto:town:prog:'+packIdx,JSON.stringify({delivered,streak,trees}))}
+function loadProgress(){
+  try{const d=JSON.parse(localStorage.getItem('ket2:proto:town:prog:'+packIdx)||'{}');delivered=d.delivered||0;streak=d.streak||0;trees=d.trees||0}
+  catch{delivered=0;streak=0;trees=0}
+}
+function syncHud(){
+  $('delivered').textContent=delivered;$('streak').textContent=streak;$('trees').textContent=trees;
+  $('packCount').textContent=PACKS[packIdx].words.length+' 词 · 已送达 '+delivered;
+  $('reqTag').textContent='居民请求 #'+(delivered+1)+' · '+HOUSES[activeStop].name;
+}
+function nextTask(){
+  busy=false;
+  const pool=PACKS[packIdx].words;
+  const idx=(delivered*5+activeStop*3)%pool.length;
+  const right=pool[idx];
+  const others=pool.filter(w=>w.eid!==right.eid);
+  const wrong=others[(delivered*7+activeStop)%others.length];
+  current={right,wrong,stop:activeStop};
+  choices=[Math.random()<.5?right:wrong,Math.random()<.5?right:wrong];
+  if(choices[0].eid===choices[1].eid)choices=[right,wrong];
+  $('reqSub').textContent='点「播放请求」听 '+HOUSES[activeStop].name+' 要什么，再从两张图卡里挑出对应的一张。';
+  choices.forEach((w,i)=>{
+    const b=$('ch'+i);b.className='choice';
+    b.querySelector('img').src=w.image;
+    b.querySelector('img').onerror=()=>{b.querySelector('img').outerHTML='<span class="choice__ph">🎁</span>'};
+    b.querySelector('b').textContent=w.w;
+    b.onclick=()=>answer(i);
+  });
+  syncHud();
+}
+function answer(i){
+  if(busy)return;
+  const w=choices[i];
+  if(w.eid===current.right.eid){
+    busy=true;streak++;delivered++;trees++;saveProgress();sfx('ok');
+    const b=$('ch'+i);b.classList.add('right');
+    toast('送达成功！'+HOUSES[current.stop].name+' 说：'+current.right.w+'！');
+    playAudio(current.right);
+    showBubble(HOUSES[current.stop].name+'：'+current.right.w+' ✅');
+    truck.target=HOUSES[current.stop].t;
+    setTimeout(()=>{activeStop=(activeStop+1)%RESIDENTS;nextTask()},1100);
+  }else{
+    streak=0;sfx('bad');
+    $('ch'+i).classList.add('wrong');
+    setTimeout(()=>$('ch'+i).classList.remove('wrong'),600);
+    toast('还不是这个哦，再听一次 🔊');
+    playAudio(current.right);
+    syncHud();
+  }
+}
+function showBubble(text,pos){
+  const b=$('bubble');b.textContent=text;
+  const pt=pos?project(pos.x,pos.y-46,pos.z):{x:window.innerWidth/2,y:120};
+  b.style.left=pt.x+'px';b.style.top=pt.y+'px';b.classList.add('on');
+  clearTimeout(b._t);b._t=setTimeout(()=>b.classList.remove('on'),1600);
+}
+$('btnPlay').onclick=()=>playAudio(current&&current.right);
+$('btnAsk').onclick=()=>{activeStop=(activeStop+1)%RESIDENTS;nextTask();toast('找到 '+HOUSES[activeStop].name+' 家')};
+$('btnRestart').onclick=()=>{delivered=0;streak=0;trees=0;activeStop=0;saveProgress();nextTask();toast('本包进度已重置')};
+$('btnSwitch').onclick=()=>location.href='index.html';
+$('btnResetView').onclick=()=>{view.yaw=-.55;view.pitch=.72;view.zoom=1};
+document.querySelectorAll('.daybtn').forEach(b=>b.onclick=()=>{
+  day=+b.dataset.day;document.querySelectorAll('.daybtn').forEach(x=>x.classList.toggle('on',x===b));
+  toast(['☀️ 白天','🌇 黄昏','🌙 夜晚'][day]);
+});
+$('packSel').onchange=e=>{
+  packIdx=+e.target.value;localStorage.setItem('ket2:proto:town:pack',String(packIdx));
+  activeStop=0;loadProgress();nextTask();toast('切换到 '+PACKS[packIdx].name);
+};
+PACKS.forEach((p,i)=>{const o=document.createElement('option');o.value=i;o.textContent=p.name;$('packSel').appendChild(o)});
+$('packSel').value=packIdx;
+
+/* ===== 手写 3D 投影小镇 ===== */
+const canvas=$('town'),ctx=canvas.getContext('2d');
+const view={yaw:-.55,pitch:.72,zoom:1};
+let W=0,H=0,DPR=1,residentPts=[];
+function resize(){
+  const r=canvas.getBoundingClientRect();DPR=Math.min(2,window.devicePixelRatio||1);
+  W=r.width;H=r.height;canvas.width=Math.round(W*DPR);canvas.height=Math.round(H*DPR);
+  ctx.setTransform(DPR,0,0,DPR,0,0);
+}
+window.addEventListener('resize',resize);resize();
+const SKY=[
+ ['#e5f3ea','#f7fbf8','#d9e8dc'],
+ ['#f8e1c8','#fcecdc','#e3cbb8'],
+ ['#1d3550','#243c58','#142437']
+];
+const ROAD=[['#b9c2bc','#a8b2ab','#3c4a43'],['#c3b3a4','#b19f90','#51443c'],['#59636b','#48515a','#232b33']];
+function project(x,y,z){
+  const cy=Math.cos(view.yaw),sy=Math.sin(view.yaw),cp=Math.cos(view.pitch),sp=Math.sin(view.pitch);
+  const x1=x*cy+z*sy, z1=-x*sy+z*cy;
+  const y2=y*cp-z1*sp, z2=y*sp+z1*cp;
+  const f=980, k=(f/(f-z2))*view.zoom;
+  return {x:W/2+x1*k, y:H*.50+y2*k, z:z2, k};
+}
+function poly(pts,fill,stroke,lw){
+  ctx.beginPath();pts.forEach((p,i)=>i?ctx.lineTo(p.x,p.y):ctx.moveTo(p.x,p.y));ctx.closePath();
+  if(fill){ctx.fillStyle=fill;ctx.fill()}
+  if(stroke){ctx.strokeStyle=stroke;ctx.lineWidth=lw||1;ctx.stroke()}
+}
+function roadPose(t){const a=t*Math.PI*2;return {x:Math.cos(a)*220,z:Math.sin(a)*175}}
+function box(cx,cy,cz,w,h,d,top,left,right){
+  const hx=w/2,hz=d/2;
+  const p=(x,y,z)=>project(cx+x,cy+y,cz+z);
+  const a=p(-hx,h,-hz),b=p(hx,h,-hz),c=p(hx,h,hz),e=p(-hx,h,hz);
+  const a0=p(-hx,0,-hz),b0=p(hx,0,-hz),c0=p(hx,0,hz),e0=p(-hx,0,hz);
+  const faces=[
+    {pts:[a,b,c,e],fill:top},{pts:[a0,b0,b,a],fill:left},{pts:[e0,c0,c,e],fill:right}
+  ];
+  faces.sort((f1,f2)=>(f1.pts[0].z+f1.pts[2].z)-(f2.pts[0].z+f2.pts[2].z));
+  faces.forEach(f=>poly(f.pts,f.fill,'rgba(20,45,35,.12)',1));
+  return {a,b,c,e};
+}
+function drawHouse(h,pos,i){
+  const x=Math.cos((h.t)*Math.PI*2)*270,z=Math.sin((h.t)*Math.PI*2)*215;
+  const wall=day===2?'#d9dfd5':'#f7f5ee';
+  const side=day===2?'#aeb8ae':'#dcdad0';
+  const top=box(x,0,z,62,48,54,wall,side,wall);
+  const apex=project(x,84,z);
+  poly([top.a,top.b,apex],h.roof,'rgba(0,0,0,.12)',1);
+  poly([top.b,top.c,apex],shade(h.roof,-18),'rgba(0,0,0,.12)',1);
+  poly([top.e,top.a,apex],shade(h.roof,10),'rgba(0,0,0,.12)',1);
+  // 居民站位（道路旁）
+  const rp=roadPose(h.t);
+  const r=project(rp.x,10,rp.z);
+  residentPts.push({i,x:r.x,y:r.y,h});
+  const active=i===activeStop;
+  ctx.beginPath();ctx.arc(r.x,r.y,active?14:10,0,Math.PI*2);
+  ctx.fillStyle=active?'#0d3b2e':'#ffffff';ctx.fill();
+  ctx.lineWidth=active?3:2;ctx.strokeStyle=active?'#fcd34d':'#0d3b2e';ctx.stroke();
+  ctx.fillStyle=active?'#fff':'#0d3b2e';ctx.font='800 11px sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';
+  ctx.fillText(String(i+1),r.x,r.y+1);
+}
+function shade(hex,delta){
+  const n=parseInt(hex.slice(1),16);
+  const c=[(n>>16)&255,(n>>8)&255,n&255].map(v=>Math.max(0,Math.min(255,v+delta)));
+  return 'rgb('+c.join(',')+')';
+}
+function drawTree(x,z,s){
+  const t=project(x,0,z),top=project(x,34*s,z);
+  ctx.fillStyle=day===2?'#314b3b':'#7d624a';
+  ctx.fillRect(t.x-3*s,t.y-18*s,6*s,18*s);
+  ctx.beginPath();ctx.arc(top.x,top.y,16*s,0,Math.PI*2);
+  ctx.fillStyle=day===2?'#2b5c42':'#3f8f68';ctx.fill();
+  ctx.beginPath();ctx.arc(top.x-6*s,top.y+4*s,11*s,0,Math.PI*2);ctx.fill();
+}
+function draw(){
+  const sky=SKY[day],road=ROAD[day];
+  const g=ctx.createLinearGradient(0,0,0,H);g.addColorStop(0,sky[0]);g.addColorStop(.55,sky[1]);g.addColorStop(1,sky[2]);
+  ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
+  // 地面椭圆
+  const ground=[];for(let i=0;i<48;i++){const a=i/48*Math.PI*2;ground.push(project(Math.cos(a)*360,0,Math.sin(a)*290))}
+  poly(ground,day===2?'#253b32':'#cfe5d5','rgba(20,45,35,.08)',2);
+  // 环形道路
+  const outer=[],inner=[];
+  for(let i=0;i<=60;i++){const t=i/60;const p=roadPose(t);outer.push(project(p.x*1.22,2,p.z*1.22));inner.push(project(p.x*.78,2,p.z*.78))}
+  poly([...outer,...inner.reverse()],road[0],road[1],2);
+  // 中线虚线
+  for(let i=0;i<30;i++){
+    const p1=roadPose(i/30),p2=roadPose((i+.4)/30);
+    const a=project(p1.x,3,p1.z),b=project(p2.x,3,p2.z);
+    ctx.strokeStyle=road[2];ctx.lineWidth=2;ctx.setLineDash([5,7]);
+    ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);ctx.stroke();ctx.setLineDash([]);
+  }
+  residentPts=[];
+  HOUSES.forEach((h,i)=>drawHouse(h,roadPose(h.t),i));
+  // 树：基础 6 棵 + 送达新增
+  for(let i=0;i<6+trees;i++){
+    const a=(i*1.618)*Math.PI*2;
+    const rad=315+(i%3)*22;
+    drawTree(Math.cos(a)*rad,Math.sin(a)*rad*.82,.85+(i%3)*.15);
+  }
+  // 卡车
+  let tt=truck.t;
+  if(truck.target!==null){
+    let diff=truck.target-tt;while(diff>Math.PI*2)diff-=Math.PI*2;while(diff<-Math.PI*2)diff+=Math.PI*2;
+    if(Math.abs(diff)<.008){tt=truck.target;truck.target=null;busy=false}
+    else tt+=diff*.09;
+  }else tt+=.0012;
+  truck.t=tt;
+  const tp=roadPose(tt);
+  box(tp.x,0,tp.z,34,20,22,'#fcd34d','#e5a93b','#f3bf4d');
+  const cab=project(tp.x,28,tp.z);
+  ctx.fillStyle='#0d3b2e';ctx.font='800 11px sans-serif';ctx.textAlign='center';ctx.fillText('🚚',cab.x,cab.y);
+  // 高亮当前任务居民气泡位置
+  if(residentPts[activeStop]){
+    const rp=residentPts[activeStop];
+    ctx.beginPath();ctx.arc(rp.x,rp.y,activeStop>=0?18:0,0,Math.PI*2);
+    ctx.strokeStyle='rgba(252,211,77,.65)';ctx.lineWidth=2;ctx.stroke();
+  }
+}
+let drag=null,pinch=null;
+function localPt(e){const r=canvas.getBoundingClientRect();return {x:e.clientX-r.left,y:e.clientY-r.top}}
+canvas.addEventListener('pointerdown',e=>{
+  canvas.setPointerCapture(e.pointerId);const p=localPt(e);
+  if(drag){pinch={dist:Math.hypot(p.x-drag.p.x,p.y-drag.p.y),zoom:view.zoom};return}
+  drag={id:e.pointerId,x:p.x,y:p.y,startX:p.x,startY:p.y,moved:false};
+});
+canvas.addEventListener('pointermove',e=>{
+  const p=localPt(e);
+  if(pinch&&drag){view.zoom=Math.max(.55,Math.min(1.8,pinch.zoom*Math.hypot(p.x-drag.p.x,p.y-drag.p.y)/Math.max(1,pinch.dist)));return}
+  if(!drag||drag.id!==e.pointerId)return;
+  view.yaw+=(p.x-drag.x)/180;view.pitch=Math.max(.25,Math.min(1.25,view.pitch+(p.y-drag.y)/220));
+  if(Math.hypot(p.x-drag.startX,p.y-drag.startY)>8)drag.moved=true;
+  drag.x=p.x;drag.y=p.y;
+});
+function endPointer(e){
+  if(pinch){pinch=null;drag=null;return}
+  if(!drag||drag.id!==e.pointerId)return;
+  if(!drag.moved){
+    const p=localPt(e);
+    const hit=residentPts.find(r=>Math.hypot(p.x-r.x,p.y-r.y)<24);
+    if(hit){activeStop=hit.i;nextTask();toast('找到 '+hit.h.name+' 家')}
+  }
+  drag=null;
+}
+canvas.addEventListener('pointerup',endPointer);canvas.addEventListener('pointercancel',endPointer);
+canvas.addEventListener('wheel',e=>{e.preventDefault();view.zoom=Math.max(.55,Math.min(1.8,view.zoom*(e.deltaY>0?.92:1.08)))},{passive:false});
+window.addEventListener('keydown',e=>{
+  const k=e.key.toLowerCase();
+  if(k==='a')view.yaw-=.12;else if(k==='d')view.yaw+=.12;
+  else if(k==='w')view.pitch=Math.min(1.25,view.pitch+.1);else if(k==='s')view.pitch=Math.max(.25,view.pitch-.1);
+  else if(k==='c'){view.yaw=-.55;view.pitch=.72;view.zoom=1}
+  else if(k===' '){e.preventDefault();$('btnPlay').click()}
+});
+loadProgress();nextTask();
+(function loop(){draw();requestAnimationFrame(loop)})();
+</script>
+</body>
+</html>

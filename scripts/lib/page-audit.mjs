@@ -73,6 +73,7 @@ export const PAGES = [
   { id: 'card', path: '/learn/ket-core-parts/card?kind=new' },
   { id: 'read', path: '/learn/ket-core-parts/read?kind=new' },
   { id: 'spell', path: '/learn/ket-core-parts/spell?kind=new' },
+  { id: 'listen-match', path: '/learn/ket-core-parts/listen-match' },
   { id: 'stats', path: '/stats' },
   { id: 'me', path: '/me' },
   // D-258：更新记录独立页（服务器分发数据）

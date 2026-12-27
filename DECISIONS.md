@@ -4,7 +4,7 @@
 >
 > **冲突**：按 `ENGINEERING.md` §2 冲突优先级（D-080 单一真源）；归档只读，仅用于追溯。
 >
-> **日期**：2026-12-25　**总数**：D-001～D-281（活跃正文 D-190～D-281；D-001～D-189 索引见 §1）。
+> **日期**：2026-12-27　**总数**：D-001～D-328（活跃正文 D-190～D-328；D-001～D-189 索引见 §1）。
 
 ---
 
@@ -217,7 +217,7 @@
 
 ---
 
-## 2. 活跃决策正文（D-190～D-230）
+## 2. 活跃决策正文（D-190～D-317）
 
 #### D-190　课文完成的结算口径：首次读完 2 星 +6，重读不结算
 - **状态**：已生效（2026-12-15，用户授权拍板；取代 D-189 第 6 条）
@@ -1887,6 +1887,160 @@
 - **依据**：`PERF-AUDIT.md`（环境/首屏/运行时/IDB/后端数据）、`OPTIMIZATION-RESULT.md`（前后对比与复测命令）。
 - **验证**：`npm run check` 145 文件 / 848 项全绿；`stats-worker.test.ts` 覆盖 worker 接线与主线程回退；`vite build` + `prepare-pool-gz` + `prune-audio-core` 后 dist 104MB。
 - **关联**：D-211、D-212、D-224、D-246、D-257。
+
+#### D-314　听音连单词游戏（独立页 + 背单词专项入口）（2026-12-26）
+
+- **背景**：用户要求新增「听音连单词」游戏化学习：每轮当前词库包随机 4 个词，左侧 4 个音频按钮（可重复播放），右侧 4 个打乱英文单词；点左侧听预生成发音，再点右侧配对；正确画连线、两项淡出并禁用、轻提示音；错误短暂错误态、低沉「咚咚」、取消选择可重配、计入现有错题本；4 组全配对后显示完成反馈并进入下一轮。
+- **用户拍板（2026-12-26）**：① 独立入口 + 专项入口都放背单词页（分别进独立页/专项模式），首页不动；② 错题沿用 `WRONG_BOOK_ENTER_COUNT=3` 累计 3 次入本、连续 2 次正确移出（复用 `core/rules`）；③ 不写 FSRS、不写 reviews，只写 `cards.wrong*` 与 `events(words/listening-match)`；④ 抽当前词库包内全部有词音的词（含未学词，未学词按 `seen: 0` 建最小卡）；⑤ 同一轮同一词最多计 1 次错误；⑥ 当前包有词音词不足 4 个时提示换包、不开局。
+- **复用与版权**：自用 PWA 按 D-107 不考虑版权；借鉴 `ClassManagementSuite` 的 `initMatchGame` 配对状态机与 `lt-audio-fx.js` 的 bad 音效参数、`word-matching-game` 的 `.word__paired` 淡出样式；不引入 React/jQuery/新依赖，改写为 Vue + 现有 `useWordAudioPlayer` / `feedbackSound` / `learning` 服务。
+- **实现边界**：纯规则进 `src/core/listening-match.ts`；错题写入 `src/services/learning/listening-match.ts`（事务只碰 cards/events/packs/entries，opId 幂等）；连线用 SVG overlay + `getBoundingClientRect`，`ResizeObserver`/resize/scroll 重算；页面类名登记 `components.css`；路由 `/learn/:packId/listen-match`，底栏归「背单词」；页面清单同步 `scripts/lib/page-audit.mjs`、`scripts/check-ui.mjs`。
+- **游戏化动效（文档驱动）**：完整交互与动效规格见 `docs/spec/18-听音连单词.md` §5–§6（状态机、M1–M12 动效清单、tokens 参数、reduced-motion 降级、验收 AC-LM01～AC-LM19）；页面实现按该册执行，动效复用现有 `opt-pop` / `opt-shake` / `star-pop` / `confetti-fall` / `result-check-draw` / `word-detail-play-ring` / `btn-ripple` 语言，新增仅以 `lm-` 前缀命名。
+- **原型先行（2026-12-26）**：用户要求先完成 HTML 原型与文档再拍板；原型 `design/preview/2026-12-26-listen-match/index.html` + `README.md`（零 CDN、双模式、切包、不足 4 词空态、模拟错题本、M1–M12 动效、五档视口与待拍板问题）；产品页面样式 / 动效 / 路由 / 入口接线待用户拍板原型后按 spec 18 继续。
+- **验证**：`npm run check` 全量通过；单测覆盖抽词/配对/错题幂等/入本与移出；未部署（真实部署需用户授权）。
+- **关联**：D-107、D-170、D-278、D-286；`docs/spec/18-听音连单词.md`；`TASKS.md` T-233。
+
+#### D-315　听音连单词：首屏选词库包 + 自动播第 1 音 + 多彩玻璃态动效升级（D-314 补充）（2026-12-26）
+
+- **用户拍板（2026-12-26）**：① 进入听音连单词后**首屏先选词库包**，再进入游戏；② 选择列表列出**已安装 + 可下载词库包**（未安装包提示先到词库商店安装；已安装但不足 4 个有词音词的包置灰并提示；默认高亮背单词当前包）；③ 点「开始」时**自动播放左侧第 1 个音**（用户手势内可靠解锁音频；不自动选中），之后「下一轮」「重玩本轮」也自动播第 1 个音；④ 游戏内**切包后重新开局**（第 1 轮），错题仍按包记录。
+- **视觉与动效升级**：用户反馈原型「太素、只有一种颜色、动效一般」，要求在设计规范内增加更多颜色、玻璃态与游戏化微动效；不改产品范围与数据口径。
+- **设计规范扩展**：`docs/spec/14-UI设计规范.md` 新增 §2.14 游戏化多彩玻璃态扩展与 §2.7 游戏化时长档（`--dur-draw` 360ms / `--dur-loop` 2400ms / `--dur-celebrate` 1400ms）；复用现有 mint/sky/amber/violet/coral/gold 语义色与 `--glass-*` 令牌；色相按**位置/装饰**分配，不按词 eid 对应（避免颜色泄露配对答案）；内容卡静态玻璃、实时模糊仅外壳/浮层、环境层静态多彩极光（`--ambient-bg-game`），遵循 §2.13 与 reduced-motion / reduced-transparency 降级。
+- **调研结论（2026-12-26）**：零新增依赖。现有 5 色玻璃令牌 + 7 组动画已覆盖；`motion-v@2.13.0` 依赖 `framer-motion`（虽经 `@nuxt/ui` 传递在 lock 中）不提升为直接依赖；`canvas-confetti@1.9.4` 为 ISC 许可、unpacked 92 KB，可选但原型不引；`@tsparticles/confetti` 895 KB 排除；`open-props` / `@radix-ui/colors` 只借鉴 token 结构不装包；H5P 为 GPL-3.0 仅可读样式。未核实项：gzip 体积、官方发布日期、gsap 条款全文、GitHub 活跃度（API 403）、`@vueuse/core` useSpring 导出、dist 主 chunk 现状。
+- **原型迭代**：`design/preview/2026-12-26-listen-match/index.html` 升级为「选包首屏 + 多彩玻璃态 + M1–M18 动效 + 自动播第 1 音 + 切包重开」；用户拍板后再完成产品页面样式/动效/路由/双入口接线。
+- **关联**：D-314、D-227、D-107；`docs/spec/14-UI设计规范.md` §2.7/§2.14；`docs/spec/18-听音连单词.md`；`TASKS.md` T-233。
+
+#### D-316　听音连单词原型修正：真实词库包样式 + Phosphor 图标 + 全令牌无硬编码（D-315 补充）（2026-12-26）
+
+- **用户反馈**：① 选包卡「词库包不是这样子的」——彩色竖条 / 光斑 / emoji 太 AI；② SVG 图标应使用开源图标库，不自己画；③ 完全符合设计规范，不硬编码颜色 / 时长 / 字号 / 圆角。
+- **修正**：选包首屏改用真实词库包卡片 `.card.pack-card`（`pack-64@2x.webp` 封面 + `.pack__name` + `.pack__desc` + `.pack-card__chips` 状态 chip + 操作区；选中 `.card--current`）；使用 `pack-catalog.json` 真实包（`ket-core-parts` 82 / `bec-2` 2752 / `cet4-1` 1162 / `beishigaozhong-1` 226；可下载 `bec-3` / `beishigaozhong-10`），移除 3 词假包与彩色边条 / emoji；图标统一 Phosphor `@iconify-json/ph`（MIT）——产品 `<UIcon name="i-ph-speaker-high">` 等，原型内联真实 path；原型引用真实 `src/ui/tokens.css` + `base.css` + `components.css`，全部颜色 / 时长 / 字号 / 圆角 / 间距 / 阴影 / 玻璃 / 图标尺寸走语义令牌，断点只用 640 / 768 / 1024 / 1280；新增 `--dur-draw` / `--dur-loop` / `--dur-celebrate` / `--dur-stagger` / `--ambient-bg-game` 令牌（spec 14 §2.7 / §2.14 登记）。
+- **不变**：玩法、选包流程（首屏选包、已安装 + 可下载、默认高亮背单词当前包）、自动播第 1 音、切包重开、错题与 FSRS 口径、M1–M18 动效语义。
+- **关联**：D-315、D-314、D-227；`docs/spec/14-UI设计规范.md` §2.7/§2.14；`docs/spec/18-听音连单词.md`；`TASKS.md` T-233。
+
+#### D-317　听音连单词首页定稿：只列已安装包 + 去词库商店；去模式切换；统一设计 + 三端 + 棋盘三轨（D-315 / D-316 补充）（2026-12-27）
+
+- **用户拍板（2026-12-27）**：① 选词库包页只列**已安装**词库包，不再列出未安装包，给「去词库商店」链接（产品跳 `packs`）；② 去掉「独立游戏 / 背单词专项」模式切换，页面就是「听音连单词」的游戏首页（选包）与内页（玩法）；③ 首页与内页保持同一设计语言（共用页头玻璃卡 `.lm-page-hero`、真实 `.card.pack-card` 词库包列表、侧栏卡、按钮 / chip）；④ **不允许任何左侧彩色条**；⑤ 三端独立设计：移动端 `<768` 单列、平板竖屏 `768–1023` 主区 + 侧栏、平板横屏 `≥1024 landscape` 主区 + 更宽侧栏；⑥ 棋盘改三轨（左音频列 / 中间连线空隙 / 右单词列），右列宽度 56% / 44% / 36%，加大连线可视空隙、收窄单词列；⑦ 游戏内页游戏化视觉由另一会话单独做，本轮内页保持基础交互版。
+- **设计依据**：`ui-ux-pro-max`（语义令牌、SVG 图标不用 emoji、44px 触控、移动优先、三端独立验证、reduced-motion、状态不只靠颜色）；沿用 D-316 的真实词库包 `.card.pack-card` + Phosphor 图标 + 全令牌；不新增依赖。
+- **Playwright 自测（2026-12-27，五档截图 + 量测）**：375×667 / 412×915 / 768×1024 / 1024×768 / 1280×800 无横向溢出；375/412 单列 `sideDisplay=none` / `layoutDisplay=flex`，768/1024/1280 `sideDisplay=flex` / `layoutDisplay=grid`（452/268 与 696/268）；棋盘右列 175/196（56%）、182（44%）、289（36%），中间空隙 86/102/170/~290；`.pack-card::before/::after` 均 `none`（无左侧彩色条），选中态 `.card--current`；375 开始按钮在首屏 y=553；配对 2 组 2 条连线 / 4 端点 / 4 脉冲环；完成卡 24 片彩带 / 3 星；控制台 0 error。截图与 `report.json` 在会话临时目录（不进 Git）。
+- **原型**：`design/preview/2026-12-26-listen-match/index.html` 第三版 + `README.md`；用户拍板后再按 `docs/spec/18-听音连单词.md` 完成产品首页 / 路由 / 入口接线（内页视觉另会话）。
+- **关联**：D-314、D-315、D-316、D-227；`docs/spec/14-UI设计规范.md` §2.6.1/§2.14；`docs/spec/18-听音连单词.md`；`TASKS.md` T-233。
+
+#### D-318　听音连单词：进入即游戏页 + 顺序出题 + 去音效开关 + 三端与视觉落地（D-317 修正）（2026-12-27）
+
+- **用户拍板（2026-12-27 连续修正）**：
+  1. **进入即游戏页**：从背单词页点「听音连单词」**直接用当前背单词词库包开局**（含自动播第一个音），不再每次先选包；仅当当前包「有词音的词 < 4」时落到「换词库」页并提示原因；「换词库」改为游戏内二级入口。**取代 D-315 / D-317 的「首屏先选词库包」**。
+  2. **顺序出题**：进入自动播**当前**词的发音，用户**不需再点左侧喇叭**，直接点右侧对应单词；答对后自动播**下一个**词的音；左侧喇叭仍可点开重听；答错停在当前词可重试。**取代「点左听音再点右配对」**。
+  3. **去掉反馈音效开关**：自用给孩子玩，反馈音效**常开**，顶栏不再有「反馈音效」开关。
+  4. **三端独立设计**：移动端单列 / 平板竖屏主区 + 侧栏 / 平板横屏更宽主区 + 右辅助栏，须分别设计与验收。
+  5. **视觉落地（原型）**：浅色「糖果」圆喇叭（彩色描边 + 彩色图标，非深色实心）、白底彩色「键帽」单词卡、四行之间**拉开间距**（不是把卡撑高）、内容**贴顶**（守 D-159，不做垂直居中）。
+  6. **复核**：干净标签静置无自动配对（旧标签串读为误判），交互逻辑无自增 bug。
+- **不变**：错题 3 入 2 出、不写 FSRS / reviews、抽当前包全部有词音词、同轮每词 1 错、M1–M18 动效语义、全令牌无硬编码、真实词库包样式、Phosphor 图标、无左侧彩色条。
+- **原型**：`design/preview/2026-12-26-listen-match/index.html` 第四版 + `README.md`；三端截图（375 / 768 / 1024）已自测。
+- **关联**：D-314、D-315、D-316、D-317、D-159、D-227；`docs/spec/18-听音连单词.md`；`TASKS.md` T-233。
+
+#### D-319　听音连单词：换词库改底部弹层直接切换；新增「最快用时」记录与破纪录动效（D-318 补充）（2026-12-27）
+
+- **用户反馈 / 拍板**：
+  1. **换词库太绕**：原来点「换词库」跳整页选包再点「开始」，太麻烦。改为：游戏页「换词库」→ 弹出**底部选择抽屉**（`SheetShell`，列已安装词库），**点某个词库即直接切换并重开本局**（一步到位，不再跳整页、无需再点开始）；保留「去词库商店」；仅当某包「有词音词 < 4」时回退到整页提示换包。
+  2. **最快用时记录 + 破纪录动效**：每个词库包记录「最快用时」（本机 `localStorage`，键 `ket2:lm:best:<packId>`，**不写 FSRS / 不进学习数据**）；一轮完成时若用时严格小于历史最快 → 判为破纪录：完成卡显示金色「新纪录！」徽章（弹入动效）+ 标题金色发光；否则显示「最快 Xs」。侧栏「当前词库」也显示最快用时。
+- **不变**：错题 3 入 2 出、不写 FSRS / reviews、全令牌、Phosphor 图标、顺序出题、进入即游戏。
+- **验证**：`npm run check` 全量 exit=0；对抗性集成测试 22/22（含换词库抽屉直接切换、重玩保留同词、下一轮新词、错误锁定、完成判定）；破纪录截图确认首次=新纪录、再次=最快用时。
+- **关联**：D-318、D-227；`docs/spec/18-听音连单词.md`；`TASKS.md` T-233。
+
+#### D-320　听音连单词：重练错词（错误重连）+ 错题按包 + 最快记录进备份 + 布局审阅修正（D-319 补充）（2026-12-27）
+
+- **用户拍板 / 问题**：
+  1. **重练错词（错误重连）**：取该词库包**全部有词音的错词**（`listWrongBook({ packId })`），每轮抽最多 4 个练；**不足 4 个就有几题练几题**（不凑非错词；1 个也能练这 1 对）。答对/答错沿用现有错题规则（连对 2 次移出），**不写 FSRS / reviews**。入口：完成卡 + 侧栏（移动端不放顶部工具行，避免拥挤）。
+  2. **错题按词库包区分**：确认沿用 `cards` 的 `w:<packId>:<eid>` 键；重练只取当前包 `listWrongBook({ packId })`，不跨包混。
+  3. **最快用时进备份**：从 `localStorage` 迁到 IDB `settings`（key `ket2:lm:best:<packId>`，经 service `getListeningBest/setListeningBest`）；`exportBackup/importBackup` 全量包含 `settings` → **备份/恢复/同步自动带上**（验证 `inBackup=true`、localStorage 无残留）。
+  4. **UI/UX 审阅（ui-ux-pro-max + Playwright 三档）**：修布局错乱——移动端顶部工具行**单行**（词库 chip 可收缩省略 + 换词库按钮不折行），平板/横屏**隐藏顶部工具行改用侧栏**，完成卡按钮区 `flex-wrap` 居中、不溢出；三档 `scrollWidth===innerWidth`、0 console error。
+- **不变**：错题 3 入 2 出、不写 FSRS、全令牌、Phosphor 图标、顺序出题、破纪录动效。
+- **验证**：`npm run check` 全量 exit=0；三档截图量测干净；重练错词 / 备份包含最快记录 脚本通过；重练错词脚本造 3 错词→进入「错词重练」并练完。
+- **关联**：D-319、D-318、D-227；`docs/spec/18-听音连单词.md`；`TASKS.md` T-233。
+
+#### D-321　听音连单词：首页入口去重（只留学习工具一个入口）；移动端行高放大；平板精简重排（2026-12-27）
+
+- **用户反馈**：① 背单词首页「听音连单词」出现两处（主卡下方「听音连线专项」行 + 学习工具磁贴），重复；② 移动端游戏页四行挤在一起、行高偏小；③ 平板端页面难看。
+- **改动**：
+  1. **单入口**：背单词页只保留「学习工具」区 `.card--tile`「听音连单词」磁贴入口，删除主卡下方「听音连线专项」`card--row` 行（D-314 的双入口收敛为单入口）。
+  2. **移动端行高**：新增 `--lm-row: calc(var(--tap-btn) + var(--space-2))`（52 → 60），单词卡 `min-height` / 喇叭宽高同用；列间距 `--space-5` → `--space-6`（20 → 24）。
+  3. **平板重排**：移除平板游戏页 `.lm-hero--game` 大页头（顶部栏已有品牌，重复）；侧栏宽度固定 `calc(var(--tap-opt) * 3 + var(--space-4))` = 202（768 主区 420 → 486；1024 主区 584 → 650）；平板 `--lm-row: calc(var(--tap-opt) + var(--space-2))`（62 → 70）、列间距 12 → 20；删除侧栏「规则」卡。
+- **验证**：`npm run check` exit=0；Playwright 三档量测（375 行高 60 / 列距 24 / 卡片 346；768 主区 486 / 侧栏 202 / 行高 70；1024 主区 650）；背单词首页听音入口数=1；无横向溢出、0 console error。
+- **关联**：D-314、D-317、D-318、D-320；`docs/spec/18-听音连单词.md`；`TASKS.md` T-233。
+
+#### D-322　构建提速：dist 不再复制 public/content/audio 与 content/pool 源池（606MB / 3.3 万文件不进构建）（2026-12-27）
+
+- **问题**：`NODE_OPTIONS= npm run build` 约 2.5 分钟，其中 `vite:prepare-out-dir` 104s（93%）。根因：Vite 默认 `copyPublicDir` 把整个 `public/`（916MB / 38,546 文件）先复制进 dist；其中 `public/content/audio` 606MB / 33,484 文件（D-257 后仅作 R2 上传源、不进 Pages）随后被 `prune-audio-core --apply` 删除；`public/content/pool` 222MB / 11 个历史版本也先全量复制，再由 prepare-pool-gz gzip 后裁到 1 个（8.3MB gz）。等于每次构建白复制 606MB + 222MB 再删。
+- **决策**：
+  1. `vite.config.ts`：`build.copyPublicDir: false`（dev server 仍正常服务 public）。
+  2. 新增 `scripts/copy-public.mjs`：把 `public/` 复制到 `dist/`，跳过 `content/audio`、`content/pool`，其余照常。
+  3. `scripts/prepare-pool-gz.mjs`：改为**直接从 `public/content/pool` 读取、只压缩「被引用」池版本**（pack-catalog + 包 manifest 的 pool.manifestPath + `DEFAULT_POOL_MANIFEST`）写入 `dist/content/pool`（`.json.gz` + manifest 带 `encoding/gzip` / `gzipBytes`）。
+  4. `package.json` build 链：`vite build` 后接入 `node scripts/copy-public.mjs`；`prune-audio-core --apply` 保留为兜底（无 dist/content/audio 时只复制 404.html）。
+- **验证（2026-12-27 实测）**：`NODE_OPTIONS= npm run build` 总耗时 **48s**（原约 2.5 分钟），`vite:prepare-out-dir` 4.5s（原 104s）；`prepare-pool-gz` 只压 1 个池（8.3MB，`prunedPoolVersions:10`）；dist 与优化前等价：**5,065 文件 / 104MB**、无 `dist/content/audio`、`dist/content/pool` 为 `2026.12.22.6.json.gz` + manifest、`index.html` / `sw.js` / `_headers` / `404.html` / `pack-catalog.json` / `changelog.json` / `media-index.json` / `packs` / `images` / `quiz` 齐全。
+- **关联**：D-242、D-257、D-259；`vite.config.ts`、`scripts/copy-public.mjs`（新增）、`scripts/prepare-pool-gz.mjs`、`package.json`。
+
+#### D-323　听音连单词：连对后隐现中文释义 + 大概内容（D-321 补充）（2026-12-27）
+
+- **用户需求**：光听声音学不到什么；连接对了之后，用「隐现」方式提示中文和大概内容；交互上不增加点击。
+- **实现**：
+  - `MatchWord`（`src/core/listening-match.ts`）新增可选 `zh?` / `note?`，抽词时从词条带出：`zh`（中文释义，词池 24,079 全覆盖）、`note` 取 `kidZh`（儿童化解释，99.97%），没有则回退第一条例句（英文 + 中文）。
+  - 答对时 `showHint(eid)`：在棋盘卡下方渲染 `.lm-hint` 玻璃条（单词 + 中文释义 + 大概内容），`lm-hint-fade calc(var(--dur-enter) * 4)`（2.4s）自动淡入淡出，`pointer-events: none` 不挡点击；`role="status" aria-live="polite"`；新一轮 / 换词库 / 卸载时清除定时器与提示；`prefers-reduced-motion` 下停用动画。
+  - 错词重练走同一 `onRight` 路径，同样生效。
+- **验证**：`npm run check` 全量通过（含 typecheck）；Playwright 375 / 768 实测：连对后提示显示（375 · 343×101、768 · 486×104，无横向溢出）、2.4s 后自动消失、0 console error。
+- **关联**：D-318、D-321；`docs/spec/18-听音连单词.md`；`TASKS.md` T-233。
+
+#### D-324　听音连单词：连对隐现提示——平板一行展示、手机三行（D-323 补充）（2026-12-27）
+
+- **用户反馈 / UX 判断**：手机 343px 窄，一行放不下「单词 + 中文 + 大概内容」，竖排三行居中更好读；平板（≥768）提示条 486 / 650px 宽，竖排三行浪费空间，应横排一行（太长时自动折行居中，不截断）。
+- **实现**：`@container app (min-width: 768px)` 内 `.lm-hint { flex-direction: row; flex-wrap: wrap; align-items: baseline; justify-content: center; gap: var(--space-1) var(--space-3); padding: var(--space-2) var(--space-4); }`；手机基础规则保持 `flex-direction: column`。
+- **验证**：Playwright 复测：768 提示条 486×43（原 104 三行 → 一行）、375 保持 343×101（三行）；无横向溢出、2.4s 自动消失、0 console error；`npm run check` 148 文件 / 862 项全过。
+- **关联**：D-323、D-321；`docs/spec/18-听音连单词.md`；`TASKS.md` T-233。
+
+#### D-325　听音连单词：连对提示去重（基础词池 kidZh 与 zh 重复时改用例句）（D-324 补充）（2026-12-27）
+
+- **问题**：四级词库提示条出现两行相同中文（`adj. 无穷的，无限的` / `无穷的，无限的`）。根因在**基础词池数据**：24,079 条里 19,959 条（约 83%）的 `kidZh` 与 `zh` 完全相同（仅少词性前缀），不是排版问题。
+- **实现（展示层去重，不改内容池）**：`core/listening-match.ts` 新增 `normalizeZhText` / `hintZhOf` / `hintNoteOf`；`kidZh` 归一化后与 `zh` 相同 → 改用第一条例句（英文 + 中文）；没有例句则不显示第二行；不同则保留 `kidZh`。
+- **验证**：core 单测 12 项通过（含 5 项提示文本用例）；四级词库实测 `protest`（`zh="n. 抗议"`、`kidZh="抗议"`）提示改为例句「Residents held a peaceful protest… 居民在市政厅外…」，不再重复；`npm run check` 148 文件 / 867 项全过。
+- **关联**：D-323、D-324；`docs/spec/18-听音连单词.md`；`TASKS.md` T-233。
+
+#### D-326　词库商店去重：同考纲只保留一套（taxonomy `hidden`，保留内容包不删）（2026-12-27）
+
+- **问题**：商店 83 个词库包里有大量类同：四级 3 套（真题核心 / 正序版 / 新东方）、六级 3 套、考研 3 套、初中/高中各 2 套、专四/专八各 2 套、BEC/GMAT/GRE/IELTS/SAT/TOEFL 各 2 套，词表重叠率 47%–97%。
+- **决策**：同一考试只保留一套、**权威优先**（真题核心/真题高频 > 正序版 > 新东方）；`content/source/pack-taxonomy.json` 给重复包加 `"hidden": true`（17 个：cet4-2/3、cet6-2/3、kaoyan-2/3、chuzhong-3、gaozhong-3、level4-2、level8-2、bec-3、gmat-3、gre-3、ielts-3、sat-3、toefl-3、ket-core）；`content/scripts/build-pack-catalog.mjs` 校验 `hidden` 并在生成商店目录时跳过（报告 `hiddenDetail`）；**内容包本身不动**（版本不可变），已安装用户仍能在商店看到本地包（`listAvailablePacks` 本地兜底）。
+- **验证**：`node content/scripts/build-pack-catalog.mjs` → published 66 / hidden 17；商店实测四级只剩「四级真题核心词（正序版）」、六级只剩「六级真题核心词（正序版）」；`npm run check` 148 文件 / 867 项全过。
+- **关联**：D-100、D-101、D-107；`docs/spec/06-内容包与Part.md`；`TASKS.md` T-233。
+
+#### D-327　3D 图标与 2D 图标分工及生成规范（2026-12-27）
+
+- **问题**：全站盘点（`delivery/icon-audit-20261227/report.html`）发现 126 种图标、229 个 UIcon 插槽中，3D 柔光图标只铺到首页与三模块入口；功能入口（15 处）、词卡锚点（23 处）、成绩 KPI（7 处）、音频大按钮（14 处）、导航模块标识（2 处插槽）仍用 2D 线性 Phosphor，甚至「词汇表 / 错题本 / 词库商店 / 奖牌」出现 3D 与 2D 双版本并存；原 `docs/spec/14` §2.11 的分工口径已与现状冲突。
+- **决策**（用户 2026-12-27 确认样例与规范后授权全量实施）：
+  1. **分工**：功能入口（`.tileicon` 44px）、词卡信息锚点（`.wordcard__icon` 24px）、成绩 KPI（28px）、音频/麦克风大按钮（44/132px）、底部导航与侧栏模块标识（22–24px）统一使用 3D 图标；方向/操控符号、状态提示、数据/动效图形保留 2D Phosphor。禁止把 2D 线框塞进彩色方块，禁止全站 3D 化。
+  2. **风格**：沿用 D-085 与 §2.9「3D 柔光渲染」——深墨玉 `#0D3B2E` + 薄荷 `#A7E3C6` + 暖金 `#E0A526` + 奶白 `#FFFFFF`、极浅薄荷渐变底 `#EAF4EE→#FFFFFF`、单一主体居中、顶部柔光 + 底部柔和投影、圆润倒角无描边；无文字/字母/数字/logo/水印。
+  3. **生成与交付**：必须同时传 ≥2 张基准图（`flashcards/exam/reading/speaking@2x.webp`）参考生成；已有 3D 资产优先复用，禁止同概念重复造图；命名 `<name>-<显示尺寸>@1x|2x.webp`、`@2x` 真实 2 倍像素、一图一用、WebP 质量 0.86、≤300KB；登记 `assets/generated/NOTICE-generated-images.md`。
+  4. **文档**：修订 `docs/spec/14-UI设计规范.md` §2.8「图标」、§2.9「3D 图标硬规则」、§2.11「图标与插画的分工」；规范全文见 `delivery/icon-audit-20261227/ICON-3D-SPEC.md`。
+- **验证**：**未实施，已由 D-328 撤销**（2026-12-27 当日回滚）。
+- **关联**：D-085、D-128、D-227；`docs/spec/14-UI设计规范.md` §2.8/§2.9/§2.11；`assets/generated/NOTICE-generated-images.md`；`delivery/icon-audit-20261227/report.html`。
+
+#### D-328　撤销 D-327 的图标替换实施；3D 图标升级降级为「先验收后落地」提案（2026-12-27）
+
+- **背景**：D-327 授权后当日批量生成 67 套 3D 图标并替换 88 处。实测发现模型不支持原生透明底，改用本地色差抠图后成品出现边缘残底、锯齿、投影残片，24/28px 档轮廓糊化；且为追求替换数量，覆盖了 22 个原有可用资产（`flashcards` / `exam` / `reading` / `speaking` / `vocab` / `wrongbook` / `pack` / `pack-64` / `medal` / `calendar` / `emptyshelf-96` 的 `@1x`/`@2x`）。用户判定「太丑」，要求停止并另想办法。
+- **决策**：
+  1. **撤销实施**：全部图标替换回滚到 D-327 之前的状态——22 个原始资产从 git 恢复，代码中 3D 图标引用全部回到 Phosphor（含导航、词卡锚点、KPI、音频/麦克风按钮、宠物徽章、听音连单词页），`docs/spec/14` 的 3D 图标条款回退；新增的 134 个图标文件保留在 `assets/generated/` 但**未接入、不得引用**。
+  2. **禁止本地抠图**：3D 图标**不得**用色差/阈值抠图去底；需要透明底时只能用支持 alpha 输出的生成能力，或直接沿用模型原生的统一浅底 + 容器圆角裁切。
+  3. **先验收后落地**：任何图标升级必须先出 3–5 枚成品，在手机 / 平板竖屏 / 平板横屏三端用 Playwright 有头浏览器截图目检，用户确认「更好看」后才允许批量生成与替换；未验收不得改产品代码。
+  4. **不得为替代而替代**：判定标准是页面观感，不是替换数量；同屏冲突优先，≤22px 操控与状态符号保留 2D。
+- **验证**：回滚后 `src/` 内无 `assets/generated/*-{22,24,28,44,132}@*.webp` 引用；`git status` 中 `assets/generated/` 只剩新增未跟踪文件，无已跟踪资产被改动。
+- **关联**：取代 D-327 的实施部分；`delivery/icon-audit-20261227/`（盘点报告、样例、回滚脚本）。
+
+#### D-329　学习内容与程序分离：内容全部经 R2 公共域分发，Pages 只留应用壳与 changelog（2026-12-27）
+
+- **背景**：词库包、词池、词图、音频已托管 Cloudflare R2（D-257），但构建仍把内容复制进 Pages，新增内容必须重新部署前端；五个 catalog 与 4,806 个不可变对象已上传并完成引用/结构审计。
+- **决策**：
+  1. **统一内容根**：`src/platform/content-base.ts` 是唯一读取 `VITE_CONTENT_BASE` 的出口；`contentUrl()` 把旧 `/content/...` 路径映射到内容根（未配置时保持 `/content`，行为不变），绝对 URL 原样返回；`src/platform/audio-base.ts` 继续只负责音频基址。
+  2. **生产配置**：`VITE_CONTENT_BASE` 与 `VITE_AUDIO_BASE` 同为 `https://ket2-audio.supersu.ccwu.cc`（本机 `.env.local`，gitignored；换机器或远程构建必须显式配置，否则回退 `/content`）。
+  3. **Service Worker 缓存**：只缓存 R2 同源白名单目录 `/w/ /e2/ /passage/ /s/ /q/ /img/`（`content-media-v1`，20000 条 / 90 天）与内容域 `/images/`（8000 条 / 30 天）；catalog、`packs/`、`pool/` 不进 SW 缓存（catalog 必须回源）。
+  4. **发布工具**：`scripts/content-r2-stage.mjs` 生成清单（清单引用源文件 + 派生 pool gzip，不复制 290MB）；`scripts/content-r2-upload.mjs` 默认 dry-run、SHA256 增量、catalog 最后发布，且发布前对清单内**全部不可变对象**做 HEAD 门禁（失败即跳过 catalog）。
+  5. **兼容**：Pages `/content/**` 在兼容期内保留不删；`/content/changelog.json` 永久留在 Pages（`no-cache`）；旧 PWA 通过 SW 升级自动接管，`content-media-v1` 跨版本保留。
+- **验证**：0.1.81 已部署（deployment `caf1c9ee`）；真实 Chrome 线上回归：SW activated、首装 24,079 词、17 个 R2 请求全 200、预热 244 条、离线 `images/`·`img/`·`w/` 全 200、`#/learn/:packId/listen-match` 正常；`npm run check` 152 文件 / 932 项通过。
+- **关联**：D-257、D-239、D-242、D-322；`scripts/content-r2-stage.mjs`、`scripts/content-r2-upload.mjs`；`delivery/r2-deploy-preflight-phase4e.md`、`delivery/r2-deploy-release-phase4f.md`。
 
 ## 3. 变更协议
 

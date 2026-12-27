@@ -40,7 +40,7 @@ phase1 不建口语表（真题 / 课文表见 §2.1），但冻结命名空间�
 | `task` | `[a-z0-9-]{1,24}` | 包内 | 同包同词独立训练维度 |
 
 - 包内 ID 不得用数组下标；重排不改 ID。
-- 未来进度键预留：`q:<packId>:<qid>`、口语按 `spid` 聚合；课文进度键按 `docs/spec/04` §10.3 用 `packId:passageId`（D-188）；口语 phase1 不建店。
+- 进度键：`q:<packId>:<qid>`（真题）、口语按 `spid` 聚合、课文 `packId:passageId`（D-188）；口语已建 `speakingScenes`/`speakingSessions`/`speakingResults` 三店（不再是"phase1 不建店"）。
 - 卡键只允许 `w:`；未来模块各自键空间，不混用。
 
 ### 1.3 ID 校验汇总
@@ -76,6 +76,9 @@ phase1 不建口语表（真题 / 课文表见 §2.1），但冻结命名空间�
 | `quizResults` | `sessionId` | quiz 服务 | 提交后的成绩；不可改 |
 | `readingPassages` | `passageId` | 内容服务（课文） | 课文物化；不写 `entries`；索 `packId`；新版本覆盖同 id 并删掉已下架的篇（D-188） |
 | `readingProgress` | `packId:passageId` | reading 服务 | 停留句 / 完成时间 / 跟读摘要；索 `packId` |
+| `speakingScenes` | `sceneId` | 内容服务（口语） | 场景物化；不写 `entries`；索 `packId` |
+| `speakingSessions` | `sessionId` | speaking 服务 | 口语会话；索 `sceneId`、`packId`、`status` |
+| `speakingResults` | `sessionId` | speaking 服务 | 评分汇总 + 逐轮摘要；卸载口语包后仍可查看 |
 | `pet` | `k='state'` | pet 服务 | 能量/连签/累计 |
 | `settings` | `k` | 对应服务 | learning/pet/ui 分区 |
 | `secrets` | `k='ise'` | secrets 服务 | 讯飞密钥；不备份/不同步 |
