@@ -2042,6 +2042,24 @@
 - **验证**：0.1.81 已部署（deployment `caf1c9ee`）；真实 Chrome 线上回归：SW activated、首装 24,079 词、17 个 R2 请求全 200、预热 244 条、离线 `images/`·`img/`·`w/` 全 200、`#/learn/:packId/listen-match` 正常；`npm run check` 152 文件 / 932 项通过。
 - **关联**：D-257、D-239、D-242、D-322；`scripts/content-r2-stage.mjs`、`scripts/content-r2-upload.mjs`；`delivery/r2-deploy-preflight-phase4e.md`、`delivery/r2-deploy-release-phase4f.md`。
 
+#### D-330　平板端可读性与听音连单词对称布局：答错/答对语义色不被禁用态覆盖 + 棋盘两列等宽（2026-12-27，用户反馈）
+
+- **状态**：已实施（2026-12-27）。`src/ui/components.css`、`src/ui/patterns.css`、新增 `src/ui/pages/tablet-ui-fixes.test.ts`（2 项）。**未部署**。
+- **背景**：用户 2026-12-27 反馈两点：①「真题页里面，平板端的错误提示，根本看不清」；②「背单词页，听音连单词平板端左右都不对称，页面很难看，为啥不能对齐卡片」。
+- **根因（实测）**：
+  1. **答错变灰**：练习模式答错后该选项同时带 `is-wrong` + `disabled`；`components.css` 后部的 `.opt:disabled { opacity: 1; background: var(--color-surface-sunken); color: var(--color-text-subtle); }` 与 `.opt.is-wrong`（coral-100 底 + coral-900 字）同特异性且后声明，把红底红字洗成灰底灰字（实测 color `rgb(88,100,95)`、bg `rgb(242,245,243)`，只剩 1.43:1 的极淡粉边）——几乎看不出选了哪项。答对（`is-correct`）同理。另 `patterns.css` 的 `.learn-col .opts:not(.opts--image) .opt:nth-child(n) .opt__key` 四色字母徽标（小屏/容器 <1024）盖过 `.opt.is-wrong .opt__key`。
+  2. **棋盘左右失衡**：听音连单词 768+ 棋盘三轨 `var(--lm-row) / 1fr / 36–44%`，1024 横屏实测左列 70px（x 137–207）、右列 222px（x 531–753）、中间空白 323px；768 竖屏 70 / 199 / 空白 183。`.lm-layout` 为 `align-items: start`，主卡 374 高 vs 侧栏 398 高，底不齐。
+- **决策**：
+  1. `.opt:disabled` 收窄为 `.opt:disabled:not(.is-wrong):not(.is-correct)`——仅普通禁用项保持灰色；答错/答对仍走原 `.opt.is-wrong` / `.opt.is-correct` 语义容器。
+  2. `patterns.css` 在同一 `@container app (max-width: 1023px)` 块的四色徽标规则之后追加 `.opt.is-wrong .opt__key`（coral-200 底 + coral-900 字）与 `.opt.is-correct .opt__key`（mint-200 底 + brand-900 字），同特异性后声明生效。
+  3. 听音连单词 768+：`.lm-layout { align-items: stretch }`；`.lm-card` 改两列等宽 `minmax(0, 1fr) minmax(0, 1fr)`（gap/padding `var(--space-5)`）；`.lm-col--right { grid-column: 2 }`；`.lm-main-col > .lm-card { flex: 1 1 auto }` 让主卡吃满主列高度与侧栏底对齐；`--lm-row` 提到 `calc(var(--tap-opt) + var(--space-4))`（70→78，喇叭/单词同步）；1024 横屏块只保留 `lm-content` 与 `lm-layout` 间距，不再覆盖棋盘为三轨。
+- **不改**：手机档（<768）棋盘保持不变；`.opt` 其余状态（`is-picked`、普通 disabled）与既有语义 token 不变；不新增依赖。
+- **验证（2026-12-27 实测）**：
+  - 听音连单词（真实 dev + fixture）：1024 → `.lm-card` 650×414、左右两列各 **296px** 等宽、侧栏 202×414 与主卡同高底对齐；768 → 左右各 **214px**、主卡/侧栏同为 414 高。截图 `tests/results/ui-fix-20261227/listen-match-{1024,768}-after.png`。
+  - 真题练习答错（1024）：`.opt.is-wrong`（disabled）计算样式 color `rgb(122,31,20)`、bg `rgb(253,236,233)`、键帽 bg `rgb(245,207,200)` color `rgb(122,31,20)`；答对 `rgb(8,41,31)` / `rgb(234,244,238)`；普通禁用仍灰。截图 `tests/results/ui-fix-20261227/exam-practice-1024-wrong-after.png`。
+  - `npm run check:css` 通过；定向 `tablet-ui-fixes.test.ts` 2 项 + `exam-reading-speaking-unify.test.ts` 5 项通过；全量 `npm run check` 结果见 T-235。
+- **关联**：D-292（答错只标红可重选）、D-312 / D-314～D-326（听音连单词）、spec 14 §状态；T-233、T-235。
+
 ## 3. 变更协议
 
 1. 新需求/修正先追加一条 D-xxx，注明“取代/补充 D-xxx”；不改写旧条目。

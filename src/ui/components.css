@@ -6096,7 +6096,9 @@ button.slot {
   opacity: 1;
 }
 
-.opt:disabled {
+/* D-330：禁用态不得盖掉答对/答错语义色。.opt:disabled 与 .opt.is-wrong / .opt.is-correct 同特异性，
+   原先写在文件后部会把答错的红底红字洗成灰底灰字（答错即 disabled），平板上几乎看不出选错哪项。 */
+.opt:disabled:not(.is-wrong):not(.is-correct) {
   opacity: 1;
   background: var(--color-surface-sunken);
   color: var(--color-text-subtle);
@@ -7058,13 +7060,17 @@ button.slot {
 @keyframes lm-done-in { from { opacity: 0; transform: scale(.92); } to { opacity: 1; transform: scale(1); } }
 
 @container app (min-width: 768px) {
-  .lm-screen { --lm-row: calc(var(--tap-opt) + var(--space-2)); }
+  .lm-screen { --lm-row: calc(var(--tap-opt) + var(--space-4)); }
   .lm-content { padding: var(--space-5) var(--space-4); }
   .lm-status--main { display: none; }
   .lm-head-tools { display: none; }
-  .lm-layout { display: grid; grid-template-columns: minmax(0, 1fr) calc(var(--tap-opt) * 3 + var(--space-4)); gap: var(--space-4); align-items: start; }
+  .lm-layout { display: grid; grid-template-columns: minmax(0, 1fr) calc(var(--tap-opt) * 3 + var(--space-4)); gap: var(--space-4); align-items: stretch; }
   .lm-side { display: flex; }
-  .lm-card { grid-template-columns: var(--lm-row) minmax(var(--space-6), 1fr) minmax(0, 44%); gap: var(--space-5) var(--space-4); }
+  /* D-330：棋盘左右两列等宽对称（原为 固定 70px 左列 + 36–44% 右列 + 中间大片空白，平板端左右失衡）；
+     两列各占一半、左列喇叭居中；主卡吃满主列高度，与右侧栏卡片底部对齐。 */
+  .lm-card { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--space-5); padding: var(--space-5); }
+  .lm-col--right { grid-column: 2; }
+  .lm-main-col > .lm-card { flex: 1 1 auto; }
   .lm-audio { width: var(--lm-row); height: var(--lm-row); }
   .lm-word { min-height: var(--lm-row); }
   .lm-col { gap: var(--space-5); }
@@ -7074,7 +7080,6 @@ button.slot {
 @container app (min-width: 1024px) and (orientation: landscape) {
   .lm-content { padding: var(--space-6) var(--space-5); }
   .lm-layout { grid-template-columns: minmax(0, 1fr) calc(var(--tap-opt) * 3 + var(--space-4)); gap: var(--space-5); }
-  .lm-card { grid-template-columns: var(--lm-row) minmax(var(--space-6), 1fr) minmax(0, 36%); }
 }
 
 @media (prefers-reduced-motion: reduce) {

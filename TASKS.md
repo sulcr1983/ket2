@@ -21,7 +21,7 @@
 
 | 状态 | 数量 | 说明 |
 |---|---:|---|
-| 已完成 | 172 | T-001～T-181 归档 141 项（`docs/archive/TASKS-已完成-2026-12-17.md`）+ TASKS.md 当前 31 项（含 2026-12-23～24 T-201 / T-202 / T-204 / T-205 / T-206 / T-207 / T-208 / T-209 / T-210 / T-211 / T-212、2026-12-27 T-233 听音连单词） |
+| 已完成 | 173 | T-001～T-181 归档 141 项（`docs/archive/TASKS-已完成-2026-12-17.md`）+ TASKS.md 当前 32 项（含 2026-12-23～24 T-201 / T-202 / T-204 / T-205 / T-206 / T-207 / T-208 / T-209 / T-210 / T-211 / T-212、2026-12-27 T-233 听音连单词、T-235 平板可读性修复） |
 | 待办 | 0 | — |
 | 阻塞 | 2 | T-104（仅缺 T-104c 真实双设备验证）、T-106（真机验收待用户执行） |
 | 末位验收 | 0 | — |
@@ -32,7 +32,7 @@
 
 **时间盒**：D-064 目标 2026-12-20 全量 MVP-1（目标非承诺；未达只调日期不砍功能，改期需用户确认）。
 
-**状态口径**（D-092）：完成数与测试数以实测为准；`npm run check` 当前 **152 文件 / 932 项全过**（7 步：`check:static` + `typecheck` + `test` 三路并行；2026-12-27 实测，含 D-329 R2 内容分发）。
+**状态口径**（D-092）：完成数与测试数以实测为准；`npm run check` 当前 **153 文件 / 934 项全过**（7 步：`check:static` + `typecheck` + `test` 三路并行；2026-12-27 实测，含 D-329 R2 内容分发与 D-330 平板可读性修复）。
 
 ---
 
@@ -82,6 +82,18 @@
     - [x] 冒烟门禁稳定性：`scripts/check-prod.mjs` 的 `waitUntil` 由 `networkidle` 改 `domcontentloaded`（修首启装池导致的 30s 超时）
   - 验收：`npm run check` 145 文件 / 848 项全绿；`vite build`+`prepare-pool-gz`+`prune-audio-core` 后 dist 104MB；统计页浏览器加载 `stats.worker` 正常、无报错。
   - 证据：`npm run check` 全绿；`npm run check:prod` **14/14**（版本显示 v0.1.79、更新记录 v0.1.79·80 条、入口一致、缺失 404、媒体 200）；生产浏览器走查六模块 0 console error、统计页加载 `stats.worker` 正常；dist 裁剪前后 161MB→104MB；**已部署 0.1.79 / deployment `485f4bc6`**（回滚目标 0.1.78 `d68665b6`）。
+
+### 2026-12-27 平板可读性与听音连单词对称布局（T-235，D-330）
+
+- [x] **T-235 真题答错提示可读性 + 听音连单词平板左右对称（D-330）** — DONE 2026-12-27
+  - 依据：用户 2026-12-27 反馈「真题页里面，平板端的错误提示，根本看不清」「背单词页，听音连单词平板端左右都不对称。页面很难看。为啥不能对齐卡片？」；D-330；D-292（答错只标红可重选）、spec 14 状态语义。
+  - 交付物：
+    - [x] `src/ui/components.css`：`.opt:disabled` 收窄为 `.opt:disabled:not(.is-wrong):not(.is-correct)`，禁用灰不再洗掉答错（红底红字）/答对（绿底深绿字）语义色（根因：同特异性、后声明覆盖；答错即 disabled）。
+    - [x] `src/ui/patterns.css`：四色字母徽标之后补 `.opt.is-wrong .opt__key` / `.opt.is-correct .opt__key` 语义色（同特异性、后声明生效）。
+    - [x] 听音连单词 768+：棋盘两列等宽 `minmax(0,1fr) minmax(0,1fr)`、右列 `grid-column: 2`、主卡 `flex: 1 1 auto` 与侧栏底对齐、`--lm-row` 70→78；1024 横屏块不再覆盖三轨。
+    - [x] 回归测试 `src/ui/pages/tablet-ui-fixes.test.ts`（2 项）；`DECISIONS.md` D-330。
+  - 验收：`npm run check:css` 通过；定向 `tablet-ui-fixes.test.ts` 2 项 + `exam-reading-speaking-unify.test.ts` 5 项通过；全量 `npm run check` **153 文件 / 934 项全过**；真实 dev + fixture 实测：听音连单词 1024 左右各 296px 等宽、主卡/侧栏同高 414 底对齐；768 左右各 214px、同为 414 高；真题答错项 color `rgb(122,31,20)` / bg `rgb(253,236,233)` / 键帽 coral-200。**未部署**。
+  - 证据：`tests/results/ui-fix-20261227/`（`listen-match-1024-before/after.png`、`listen-match-768-before/after.png`、`exam-practice-1024-wrong-before/after.png`）、`DECISIONS.md` D-330；`npx vitest run src/ui/pages/tablet-ui-fixes.test.ts` 2/2；`npm run check` 153/934。
 
 ### 2026-12-26 听音连单词游戏（T-233，D-314）
 

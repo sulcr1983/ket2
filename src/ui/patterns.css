@@ -3005,6 +3005,15 @@
     background: var(--color-accent-violet-container);
     color: var(--color-accent-violet);
   }
+  /* D-330：答对/答错时字母徽标跟随语义色，不被上面的四色徽标盖住（同特异性，后声明生效）。 */
+  .learn-col .opts:not(.opts--image) .opt.is-wrong .opt__key {
+    background: var(--color-danger-container-strong);
+    color: var(--color-on-danger);
+  }
+  .learn-col .opts:not(.opts--image) .opt.is-correct .opt__key {
+    background: var(--color-primary-container);
+    color: var(--color-primary-deep);
+  }
   .learn-main .card--stem {
     background: var(--glass-gloss),
       linear-gradient(160deg, color-mix(in srgb, var(--color-accent-mint-container) 55%, var(--color-surface)) 0%, var(--color-surface) 72%);
