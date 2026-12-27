@@ -2060,6 +2060,19 @@
   - `npm run check:css` 通过；定向 `tablet-ui-fixes.test.ts` 2 项 + `exam-reading-speaking-unify.test.ts` 5 项通过；全量 `npm run check` 结果见 T-235。
 - **关联**：D-292（答错只标红可重选）、D-312 / D-314～D-326（听音连单词）、spec 14 §状态；T-233、T-235。
 
+#### D-331　真题「看解析」右栏可滚动 + 听音连单词竖屏（768–1023）单列吃满高度（2026-12-27，用户反馈）
+
+- **状态**：已实施（2026-12-27）。`src/ui/patterns.css`、`src/ui/components.css`、`src/ui/pages/tablet-ui-fixes.test.ts`、`docs/spec/18`、`docs/spec/14`。**未部署**。
+- **背景**：用户 2026-12-27 反馈：①「真题部分的，看解析这个也是有问题的，你看看显示不齐全」；②「听音练单词这个，竖屏还是太空荡荡了。没有其他办法吗？譬如改为单列/右侧放在最上面？这样下面的就占据更多的位置？」
+- **根因（实测）**：
+  1. 横屏（≥1024 landscape）`.learn-main:has(.qcard) { overflow: hidden }` + 左卡 `.qcard { max-height: 100%; overflow-y: auto }`，但右栏 `.qcard__side` 没有滚动；点「看解析」展开后右栏高于可用高度被裁掉下半截（实测 clientHeight 578 / scrollHeight 599，解析底被切）。
+  2. 听音连单词 768 竖屏仍用「主区 486 + 右侧栏 202」两栏：棋盘被挤窄、下方约 400px 留白。
+- **决策**：
+  1. 横屏 `.learn-col:has(> .qcard) > .qcard__side` 增加 `min-height: 0; max-height: 100%; overflow-y: auto;`（与左卡同口径，超出时右栏自己滚，解析完整可达）。
+  2. 听音连单词：主区 + 侧栏两栏只在 **`≥1024 landscape`** 启用（`.lm-status--main/.lm-head-tools` 隐藏、`.lm-layout` 两列 grid、`.lm-side { display:flex }` 移入 1024 landscape 块）；**768–1023 竖屏改单列**：工具行 + 状态条回到顶部，棋盘独占整宽（704），无右侧栏。新增 `@container app (min-width: 768px) and (max-width: 1023px)` 块：`.lm-content/.lm-layout/.lm-main-col` 纵向 `flex: 1`、`.lm-col { justify-content: space-evenly }`，棋盘纵向吃满剩余高度、四行均分。
+- **验证（2026-12-27 实测）**：768 竖屏 → 棋盘卡 704×792、左右两列各 323、四行 y≈280/454/628/801 均分、`sideDisplay none`、`statusMain flex`、`headTools flex`、`bodyH === viewportH 1024`；1024 横屏保持两栏（卡 650×414、左右各 296、side flex）。真题「看解析」→ `.qcard__side` `overflow-y: auto`、滚动后解析完整进入视口（底 667 < 底栏 684），截图 `tests/results/ui-fix-20261227/`（`listen-match-768-d331b.png`、`exam-explain-1024-after.png` / `-scrolled.png`）。
+- **关联**：D-292、D-296、D-330、D-322；T-235、T-236；spec 18 §4、spec 14 三端布局表。
+
 ## 3. 变更协议
 
 1. 新需求/修正先追加一条 D-xxx，注明“取代/补充 D-xxx”；不改写旧条目。

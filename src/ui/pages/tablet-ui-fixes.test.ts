@@ -49,4 +49,38 @@ describe('tablet legibility & listening-match balance (D-330)', () => {
     expect(components).not.toContain('minmax(0, 44%)')
     expect(components).not.toContain('minmax(0, 36%)')
   })
+
+  it('landscape exam side column scrolls so the full explain is reachable (D-331)', () => {
+    const patterns = read('src/ui/patterns.css')
+    // 横屏 .learn-main:has(.qcard) 是 overflow: hidden；右栏必须自己可滚，否则看解析被裁下半截
+    expect(patterns).toMatch(
+      /\.learn-col:has\(> \.qcard\) > \.qcard__side \{[\s\S]{0,220}max-height: 100%;[\s\S]{0,120}overflow-y: auto;/,
+    )
+  })
+
+  it('portrait tablet listening-match is single column with tools/status on top and fills height (D-331)', () => {
+    const components = read('src/ui/components.css')
+    const at768 = components.indexOf('@container app (min-width: 768px) {', components.indexOf('.lm-screen {'))
+    const atPortrait = components.indexOf('@container app (min-width: 768px) and (max-width: 1023px) {', at768)
+    const at1024 = components.indexOf('@container app (min-width: 1024px) and (orientation: landscape) {', atPortrait)
+    expect(at768).toBeGreaterThan(-1)
+    expect(atPortrait).toBeGreaterThan(at768)
+    expect(at1024).toBeGreaterThan(atPortrait)
+    const block768 = components.slice(at768, atPortrait)
+    // 768 块不再隐藏顶部工具/状态行、不再展示右侧栏（竖屏改单列）
+    expect(block768).not.toContain('.lm-status--main { display: none; }')
+    expect(block768).not.toContain('.lm-head-tools { display: none; }')
+    expect(block768).not.toContain('.lm-side { display: flex; }')
+    expect(block768).toContain('.lm-layout { display: flex; flex-direction: column;')
+    const portrait = components.slice(atPortrait, at1024)
+    expect(portrait).toContain('flex: 1 1 auto;')
+    expect(portrait).toContain('justify-content: space-evenly;')
+    const block1024 = components.slice(at1024)
+    expect(block1024).toContain('.lm-status--main { display: none; }')
+    expect(block1024).toContain('.lm-head-tools { display: none; }')
+    expect(block1024).toContain('.lm-side { display: flex; }')
+    expect(block1024).toMatch(
+      /\.lm-layout \{ display: grid; grid-template-columns: minmax\(0, 1fr\) calc\(var\(--tap-opt\) \* 3 \+ var\(--space-4\)\);/,
+    )
+  })
 })

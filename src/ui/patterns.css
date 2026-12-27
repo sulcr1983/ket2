@@ -1336,10 +1336,15 @@
   }
 
   /* D-296：右栏容器（说明条 → 音频 → 题目 → 答错提示 → 选项 → 解析）第 2 列纵向紧凑排列，
-     左栏题卡多高都不撑开右栏（此前题卡 grid-row: span 3 会把右栏行高拉出大空档）。 */
+     左栏题卡多高都不撑开右栏（此前题卡 grid-row: span 3 会把右栏行高拉出大空档）。
+     D-331：展开「看解析」后右栏会高于可用高度，而 .learn-main:has(.qcard) 是 overflow: hidden；
+     右栏缺内部滚动会被直接裁掉下半截——与左卡同口径，超出时右栏自己滚。 */
   .learn-col:has(> .qcard) > .qcard__side {
     grid-column: 2;
     min-width: 0;
+    min-height: 0;
+    max-height: 100%;
+    overflow-y: auto;
   }
 
   /* Part 2/3/4 共用文本：正文是主要阅读对象，左栏加宽、右栏收窄，避免正文被挤成细长条 */

@@ -7071,12 +7071,12 @@ button.slot {
 @container app (min-width: 768px) {
   .lm-screen { --lm-row: calc(var(--tap-opt) + var(--space-4)); }
   .lm-content { padding: var(--space-5) var(--space-4); }
-  .lm-status--main { display: none; }
-  .lm-head-tools { display: none; }
-  .lm-layout { display: grid; grid-template-columns: minmax(0, 1fr) calc(var(--tap-opt) * 3 + var(--space-4)); gap: var(--space-4); align-items: stretch; }
-  .lm-side { display: flex; }
+  /* D-331：竖屏平板（768–1023）改单列——右侧「本轮信息/当前词库」不再占右栏，
+     工具行与状态行回到顶部（原本只在手机档显示），棋盘独占整宽、下面更充实；
+     主区 + 侧栏两栏只在横屏（1024+ landscape）启用（见下方块）。 */
+  .lm-layout { display: flex; flex-direction: column; gap: var(--space-4); }
   /* D-330：棋盘左右两列等宽对称（原为 固定 70px 左列 + 36–44% 右列 + 中间大片空白，平板端左右失衡）；
-     两列各占一半、左列喇叭居中；主卡吃满主列高度，与右侧栏卡片底部对齐。 */
+     两列各占一半、左列喇叭居中；主卡吃满主列高度。 */
   .lm-card { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--space-5); padding: var(--space-5); }
   .lm-col--right { grid-column: 2; }
   .lm-main-col > .lm-card { flex: 1 1 auto; }
@@ -7086,9 +7086,21 @@ button.slot {
   /* D-324：平板提示条一行展示（单词 · 中文 · 大概内容），太长再自动折行居中 */
   .lm-hint { flex-direction: row; flex-wrap: wrap; align-items: baseline; justify-content: center; gap: var(--space-1) var(--space-3); padding: var(--space-2) var(--space-4); }
 }
+/* D-331：平板竖屏（768–1023）单列后，棋盘纵向吃满剩余高度、四行均分，避免棋盘下方大片留白 */
+@container app (min-width: 768px) and (max-width: 1023px) {
+  .lm-content { min-height: 0; }
+  .lm-layout { flex: 1 1 auto; min-height: 0; }
+  .lm-main-col { flex: 1 1 auto; min-height: 0; }
+  .lm-col { justify-content: space-evenly; }
+}
+
 @container app (min-width: 1024px) and (orientation: landscape) {
   .lm-content { padding: var(--space-6) var(--space-5); }
-  .lm-layout { grid-template-columns: minmax(0, 1fr) calc(var(--tap-opt) * 3 + var(--space-4)); gap: var(--space-5); }
+  /* D-331：横屏才显示右侧栏、隐藏顶部工具/状态行（与 D-321 同口径） */
+  .lm-status--main { display: none; }
+  .lm-head-tools { display: none; }
+  .lm-layout { display: grid; grid-template-columns: minmax(0, 1fr) calc(var(--tap-opt) * 3 + var(--space-4)); gap: var(--space-5); align-items: stretch; }
+  .lm-side { display: flex; }
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -21,7 +21,7 @@
 
 | 状态 | 数量 | 说明 |
 |---|---:|---|
-| 已完成 | 173 | T-001～T-181 归档 141 项（`docs/archive/TASKS-已完成-2026-12-17.md`）+ TASKS.md 当前 32 项（含 2026-12-23～24 T-201 / T-202 / T-204 / T-205 / T-206 / T-207 / T-208 / T-209 / T-210 / T-211 / T-212、2026-12-27 T-233 听音连单词、T-235 平板可读性修复） |
+| 已完成 | 174 | T-001～T-181 归档 141 项（`docs/archive/TASKS-已完成-2026-12-17.md`）+ TASKS.md 当前 33 项（含 2026-12-23～24 T-201 / T-202 / T-204 / T-205 / T-206 / T-207 / T-208 / T-209 / T-210 / T-211 / T-212、2026-12-27 T-233 听音连单词、T-235 / T-236 平板可读性与布局修复） |
 | 待办 | 0 | — |
 | 阻塞 | 2 | T-104（仅缺 T-104c 真实双设备验证）、T-106（真机验收待用户执行） |
 | 末位验收 | 0 | — |
@@ -32,7 +32,7 @@
 
 **时间盒**：D-064 目标 2026-12-20 全量 MVP-1（目标非承诺；未达只调日期不砍功能，改期需用户确认）。
 
-**状态口径**（D-092）：完成数与测试数以实测为准；`npm run check` 当前 **153 文件 / 934 项全过**（7 步：`check:static` + `typecheck` + `test` 三路并行；2026-12-27 实测，含 D-329 R2 内容分发与 D-330 平板可读性修复）。
+**状态口径**（D-092）：完成数与测试数以实测为准；`npm run check` 当前 **153 文件 / 936 项全过**（7 步：`check:static` + `typecheck` + `test` 三路并行；2026-12-27 实测，含 D-329 R2 内容分发、D-330 / D-331 平板可读性与布局修复）。
 
 ---
 
@@ -82,6 +82,17 @@
     - [x] 冒烟门禁稳定性：`scripts/check-prod.mjs` 的 `waitUntil` 由 `networkidle` 改 `domcontentloaded`（修首启装池导致的 30s 超时）
   - 验收：`npm run check` 145 文件 / 848 项全绿；`vite build`+`prepare-pool-gz`+`prune-audio-core` 后 dist 104MB；统计页浏览器加载 `stats.worker` 正常、无报错。
   - 证据：`npm run check` 全绿；`npm run check:prod` **14/14**（版本显示 v0.1.79、更新记录 v0.1.79·80 条、入口一致、缺失 404、媒体 200）；生产浏览器走查六模块 0 console error、统计页加载 `stats.worker` 正常；dist 裁剪前后 161MB→104MB；**已部署 0.1.79 / deployment `485f4bc6`**（回滚目标 0.1.78 `d68665b6`）。
+
+### 2026-12-27 真题解析可滚动 + 听音连单词竖屏单列（T-236，D-331）
+
+- [x] **T-236 真题「看解析」右栏可滚动 + 听音连单词竖屏改单列并纵向吃满（D-331）** — DONE 2026-12-27
+  - 依据：用户 2026-12-27 反馈「真题看解析显示不齐全」「听音连单词竖屏还是太空荡荡，能否改单列/右侧放最上面」；D-331；D-296（横屏两栏与裁切）、D-330。
+  - 交付物：
+    - [x] `src/ui/patterns.css`：1024 横屏 `.qcard__side` 增 `min-height: 0; max-height: 100%; overflow-y: auto;`（与左卡同口径，解析不再被 `overflow:hidden` 裁掉）。
+    - [x] `src/ui/components.css`：主区+侧栏两栏只在 `≥1024 landscape` 启用；768–1023 竖屏单列（工具行/状态条回顶部、无侧栏）；新增 768–1023 块让棋盘纵向 `flex:1`、`.lm-col { justify-content: space-evenly }` 四行均分。
+    - [x] 同步 `docs/spec/18` §4 / AC-LM31、`docs/spec/14` 三端布局表；回归测试 `tablet-ui-fixes.test.ts` 增至 4 项。
+  - 验收：`npm run check` 全绿；`check:css` 通过；真实 dev+fixture 实测：768 竖屏棋盘 704×792、左右各 323、`sideDisplay none`、工具/状态行可见；1024 横屏保持两栏（650×414、左右 296）；真题看解析右栏 `overflow-y:auto` 可滚、滚动后解析完整入屏。**未部署**。
+  - 证据：`tests/results/ui-fix-20261227/listen-match-768-d331b.png`、`exam-explain-1024-after.png` / `exam-explain-1024-scrolled.png`；`DECISIONS.md` D-331；`npx vitest run src/ui/pages/tablet-ui-fixes.test.ts` 4/4；`npx vitest run` **153 文件 / 936 项全过**；`npm run typecheck` 通过；`check:version` / `check:classes` / `check:inline` / `check:css` 通过。**check:layout 当时被另一会话根目录临时文件 `.tmp-sentence-drill-prototype.html` 阻塞（非本改动）**。
 
 ### 2026-12-27 平板可读性与听音连单词对称布局（T-235，D-330）
 
