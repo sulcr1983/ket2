@@ -31,6 +31,8 @@ export interface LearningSettings {
   currentReadingPackId?: string
   /** D-268：口语模块当前选中的内容包（不覆盖词库指针 currentPackId）。 */
   currentSpeakingPackId?: string
+  /** D-337：游戏中心当前选中的词库包（不覆盖词库指针 currentPackId，切包不影响背词进度）。 */
+  currentGamePackId?: string
 }
 
 export const DEFAULT_LEARNING_SETTINGS: LearningSettings = {
@@ -92,6 +94,10 @@ function normalize(value: unknown): LearningSettings {
     currentSpeakingPackId:
       typeof raw.currentSpeakingPackId === 'string' && raw.currentSpeakingPackId
         ? raw.currentSpeakingPackId
+        : undefined,
+    currentGamePackId:
+      typeof raw.currentGamePackId === 'string' && raw.currentGamePackId
+        ? raw.currentGamePackId
         : undefined,
   }
 }

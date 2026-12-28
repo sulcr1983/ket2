@@ -139,4 +139,37 @@ describe('complete session service', () => {
     const parts = progress?.parts as Record<string, { doneAt?: number; lastAt: number }>
     expect(parts.p2).toEqual({ lastAt: 6000 })
   })
+
+  it('records lastReviewedAt/reviewCount for part-scoped review and drill sessions (D-333)', async () => {
+    await completeSession(db, {
+      packId: 'parts-test',
+      partId: 'p1',
+      kind: 'review',
+      summary,
+      opId: 'op_dev_0012_dddddd',
+      deviceId: 'dev-test',
+      now: 8000,
+    })
+    let progress = await get<Record<string, unknown>>(db, 'meta', 'partProgress:parts-test')
+    let parts = progress?.parts as Record<string, { lastReviewedAt?: number; reviewCount?: number; doneAt?: number }>
+    expect(parts.p1.lastReviewedAt).toBe(8000)
+    expect(parts.p1.reviewCount).toBe(1)
+    expect(parts.p1.doneAt).toBeUndefined()
+
+    await completeSession(db, {
+      packId: 'parts-test',
+      partId: 'p1',
+      kind: 'drill',
+      summary,
+      opId: 'op_dev_0013_eeeeee',
+      deviceId: 'dev-test',
+      now: 9000,
+    })
+    progress = await get<Record<string, unknown>>(db, 'meta', 'partProgress:parts-test')
+    parts = progress?.parts as Record<string, { lastReviewedAt?: number; reviewCount?: number }>
+    expect(parts.p1.lastReviewedAt).toBe(9000)
+    expect(parts.p1.reviewCount).toBe(2)
+    // review / drill 均不写 reviews（零 FSRS）
+    expect(await count(db, 'reviews')).toBe(0)
+  })
 })

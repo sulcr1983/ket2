@@ -1,0 +1,669 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>3D 小镇听音送货 · 小S英语 V3（系统内页原型）</title>
+<link rel="stylesheet" href="css/tokens.css" />
+<link rel="stylesheet" href="css/base.css" />
+<link rel="stylesheet" href="css/components.css" />
+<script src="vendor/three.min.js"></script>
+<script src="vendor/OrbitControls.js"></script>
+<script src="vendor/GLTFLoader.js"></script>
+<style>
+/* ket2 系统内页外壳：与 home.html 三端一致；本段仅补小镇舞台与任务栏 */
+[hidden]{display:none !important}
+.game-app{min-height:100dvh;background:var(--ambient-bg-game);background-attachment:fixed;container:app / inline-size}
+.game-body{min-height:100dvh;display:flex;flex-direction:column}
+.game-topbar{position:sticky;top:0;z-index:var(--z-sticky);display:flex;align-items:center;gap:var(--space-2);padding:var(--space-2) var(--space-4);min-height:var(--topbar-h);background:var(--glass-fill-nav);backdrop-filter:var(--glass-blur-nav);-webkit-backdrop-filter:var(--glass-blur-nav);border-bottom:var(--border-w) solid var(--glass-border);box-shadow:inset 0 1px 0 var(--glass-highlight)}
+.game-topbar__title{font-size:var(--fs-h2);font-weight:var(--fw-bold);color:var(--color-primary);display:flex;align-items:center;gap:var(--space-2);white-space:nowrap}
+.game-topbar__spacer{flex:1}
+.game-packselect{font-family:inherit;font-size:var(--fs-meta);font-weight:var(--fw-bold);color:var(--color-primary);background:var(--color-surface);border:1px solid var(--color-control-border);border-radius:var(--radius-pill);padding:6px 28px 6px 12px;min-height:40px;max-width:min(280px,46vw);cursor:pointer}
+.game-main{flex:1;padding:var(--space-3) var(--page-pad) calc(var(--tabbar-h) + var(--space-6));display:flex;justify-content:center}
+.game-wrap{width:100%;max-width:1120px;display:flex;flex-direction:column;gap:var(--space-3)}
+/* 小镇主舞台 */
+.town-stage{position:relative;width:100%;height:min(46dvh,360px);min-height:260px;border-radius:var(--radius-hero);overflow:hidden;background:var(--color-accent-mint-container);box-shadow:var(--shadow-card);border:var(--border-w) solid var(--glass-border)}
+.town-stage canvas{display:block;width:100%;height:100%;touch-action:none;cursor:grab}
+.town-stage canvas:active{cursor:grabbing}
+.town-stage__hint{position:absolute;left:50%;bottom:var(--space-2);transform:translateX(-50%);padding:5px 12px;border-radius:var(--radius-pill);background:var(--glass-fill-nav);color:var(--color-text-muted);font-size:var(--fs-tab);font-weight:var(--fw-bold);pointer-events:none;white-space:nowrap;max-width:92%;overflow:hidden;text-overflow:ellipsis}
+.town-bubble{position:absolute;z-index:4;pointer-events:none;transform:translate(-50%,-125%);padding:6px 11px;border-radius:var(--radius-row);background:var(--color-surface);color:var(--color-primary);border:var(--border-w) solid var(--color-control-border);box-shadow:var(--shadow-float);font-size:var(--fs-meta);font-weight:var(--fw-bold);opacity:0;transition:opacity var(--dur-base) var(--ease-out),transform var(--dur-base) var(--ease-out);white-space:nowrap}
+.town-bubble.on{opacity:1;transform:translate(-50%,-155%)}
+.town-side{display:flex;flex-direction:column;gap:var(--space-3)}
+.town-card{padding:var(--space-3);border-radius:var(--radius-card);background:var(--glass-fill);border:var(--border-w) solid var(--glass-border);box-shadow:var(--shadow-card)}
+.town-hud{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--space-2)}
+.town-stat{display:flex;flex-direction:column;gap:2px;padding:var(--space-2) var(--space-3);border-radius:var(--radius-row);background:var(--color-surface);border:var(--border-w) solid var(--color-line)}
+.town-stat span{font-size:var(--fs-tab);color:var(--color-text-subtle)}
+.town-stat b{font-size:var(--fs-h2);font-weight:var(--fw-bold);line-height:1;color:var(--color-primary)}
+.town-request__top{display:flex;align-items:center;justify-content:space-between;gap:var(--space-2)}
+.town-request__top b{font-size:var(--fs-body);font-weight:var(--fw-bold)}
+.town-request p{margin:var(--space-1) 0 0;font-size:var(--fs-meta);color:var(--color-text-muted);line-height:var(--lh-body)}
+.town-play{margin-top:var(--space-3);width:100%;min-height:48px}
+.town-choices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--space-2);margin-top:var(--space-3)}
+.town-choice{display:flex;flex-direction:column;align-items:center;gap:var(--space-1);padding:var(--space-2);min-height:132px;border-radius:var(--radius-row);background:var(--color-surface);border:2px solid var(--color-control-border);font-family:inherit;cursor:pointer;color:var(--color-text);transition:transform var(--dur-fast) var(--ease-out),border-color var(--dur-fast) var(--ease-out)}
+.town-choice img{width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:var(--radius-ctl);background:var(--color-surface-muted);opacity:0;transition:opacity 260ms var(--ease-out)}
+.town-choice img.loaded{opacity:1}
+.town-choice__ph{position:relative;width:100%;aspect-ratio:1/1;border-radius:var(--radius-ctl);background:var(--color-surface-muted);overflow:hidden}
+.town-choice__ph::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 20%,rgba(255,255,255,.6) 50%,transparent 80%);transform:translateX(-100%);animation:town-shimmer 1200ms var(--ease-out) infinite}
+.town-choice.has-img .town-choice__ph{display:none}
+.town-choice__label{font-size:var(--fs-meta);font-weight:var(--fw-bold);color:var(--color-primary)}
+.town-choice__state{min-height:18px;font-size:var(--fs-tab);font-weight:var(--fw-bold)}
+.town-choice.is-right{border-color:var(--color-primary);background:var(--color-primary-container)}
+.town-choice.is-wrong{border-color:var(--color-state-danger);background:var(--color-state-danger-container);animation:town-shake 320ms var(--ease-out)}
+.town-choice:disabled{opacity:.65;cursor:default}
+.town-choice.img-failed .town-choice__ph::after{animation:none}
+.town-choice.img-failed img{display:none}
+@keyframes town-shimmer{to{transform:translateX(100%)}}
+@keyframes town-shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.town-feedback{margin-top:var(--space-2);min-height:24px;font-size:var(--fs-meta);font-weight:var(--fw-bold);color:var(--color-primary)}
+.town-feedback.is-bad{color:var(--color-state-danger)}
+.town-row{display:flex;gap:var(--space-2);flex-wrap:wrap}
+.town-row .btn{flex:1;min-width:88px;min-height:44px}
+.town-chiprow{display:flex;gap:var(--space-1);flex-wrap:wrap}
+.town-daybtn{flex:1;min-height:44px;border-radius:var(--radius-ctl);border:1px solid var(--color-control-border);background:var(--color-surface);font-family:inherit;font-size:var(--fs-meta);font-weight:var(--fw-bold);color:var(--color-text-muted);cursor:pointer}
+.town-daybtn.is-on{background:var(--color-primary);color:var(--color-on-primary);border-color:var(--color-primary)}
+.town-note{font-size:var(--fs-tab);color:var(--color-text-subtle);line-height:var(--lh-body);margin:var(--space-1) 0 0}
+.town-toast{position:fixed;left:50%;bottom:calc(var(--tabbar-h) + 24px);transform:translateX(-50%);z-index:var(--z-sticky);padding:8px 16px;border-radius:var(--radius-pill);background:var(--color-primary);color:var(--color-on-primary);font-size:var(--fs-meta);font-weight:var(--fw-bold);opacity:0;pointer-events:none;transition:opacity var(--dur-base) var(--ease-out)}
+.town-toast.on{opacity:1}
+.game-app :is(a,button,select):focus-visible{outline:3px solid var(--color-primary);outline-offset:2px;border-radius:var(--radius-ctl)}
+.game-app :is(a,button,select){touch-action:manipulation}
+/* 移动端：单列 */
+/* 平板竖屏 768–1023：主区 + 右侧辅助栏，保留底部 tabbar */
+@container app (min-width: 640px){
+  .game-wrap{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(0,1fr);gap:var(--space-4);align-items:start}
+  .town-stage{height:min(64dvh,540px);min-height:380px}
+  .town-card{padding:var(--space-4)}
+}
+/* 平板横屏：左 rail 常驻、隐藏 tabbar；主区 + 右侧任务栏。
+   阈值用 900 留余量（spec14 §2.6.2）：宿主 .rail 占 88px，iframe 内宽只有 936，写死 1024 会永不命中。
+   iframe 内不含导航 DOM（.game-rail/.game-tabbar 为原型遗留死样式），故不再为 rail 让位。 */
+@container app (min-width: 900px) and (orientation: landscape){
+  .game-main{padding:var(--space-5) 28px var(--space-6)}
+  .game-wrap{display:grid;grid-template-columns:minmax(0,1fr) calc(var(--tap-opt) * 4 + var(--space-5));gap:var(--space-5);align-items:start}
+  .town-stage{height:min(74dvh,620px);min-height:440px}
+}
+@media (max-width: 767px){
+  .game-topbar{gap:6px;padding:var(--space-2) var(--space-3);flex-wrap:nowrap}
+  .game-topbar .chip,.game-topbar .chip--mint{display:none}
+  .game-topbar .btn--sm{width:36px;height:36px;min-height:36px;flex:none;padding:0;overflow:hidden}
+  .game-topbar .btn--sm span,.game-topbar .btn--sm b{display:none}
+  .game-topbar__title{font-size:var(--fs-body);gap:4px;white-space:nowrap}
+  .game-packselect{max-width:min(140px,42vw);font-size:var(--fs-tab)}
+  .game-main{padding-bottom:calc(var(--tabbar-h) + var(--space-8))}
+}
+@media (prefers-reduced-motion: reduce){.town-choice__ph::after{animation:none!important}.town-choice img{transition:none!important}.town-choice.is-wrong{animation:none!important}.town-bubble,.town-toast{transition:none!important}}
+@media (prefers-reduced-transparency: reduce){.game-topbar{backdrop-filter:none!important;background:var(--color-surface)!important}}
+
+/* ===== G5 iframe 模式：宿主提供外壳（返回/标题/导航），这里只保留 3D 舞台与任务面板 ===== */
+body{overflow:hidden}
+.game-app{height:100dvh;min-height:0}
+.game-app .game-main{flex:1;min-height:0;padding:var(--space-3);overflow:auto}
+.game-app .game-main{padding-bottom:var(--space-3)}
+@media (max-width: 639px){
+  .game-app .game-main{padding:var(--space-2)}
+  .town-stage{height:min(30dvh,220px);min-height:160px}
+  .town-card{padding:var(--space-2)}
+  .town-choices{margin-top:var(--space-2)}
+  .town-play{margin-top:var(--space-2)}
+  .town-choice{min-height:0;padding:var(--space-1)}
+  .town-choice img{aspect-ratio:4/3}
+}
+</style>
+</head>
+<body>
+<div class="game-app app">
+  <div class="game-body">
+    <main id="main" class="game-main">
+      <div class="game-wrap">
+        <section class="town-stage" id="stage" aria-label="3D 小镇场景，可拖动旋转与缩放">
+          <div id="scene"></div>
+          <div class="town-bubble" id="bubble" aria-live="polite"></div>
+          <div class="town-stage__hint">单指拖动旋转 · 双指/滚轮缩放 · 点居民切换订单</div>
+        </section>
+        <aside class="town-side" aria-label="送货任务与成绩">
+          <div class="town-card">
+            <div class="town-hud">
+              <div class="town-stat"><span>已送达</span><b id="statDelivered">0</b></div>
+              <div class="town-stat"><span>连对</span><b id="statStreak">0</b></div>
+              <div class="town-stat"><span>最佳连对</span><b id="statBest">0</b></div>
+            </div>
+          </div>
+          <div class="town-card">
+            <div class="town-request__top"><b id="residentName">居民订单</b><span class="chip chip--sky" id="taskIndex">第 1 单</span></div>
+            <p>听真实词音，把对应的词图送给<b id="residentNameInline">居民</b>。</p>
+            <button class="btn btn--primary town-play" type="button" id="btnPlay"><svg class="ph-icon" width="20" height="20" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path fill="currentColor" d="M155.51 24.81a8 8 0 0 0-8.42.88L77.25 80H32a16 16 0 0 0-16 16v64a16 16 0 0 0 16 16h45.25l69.84 54.31A8 8 0 0 0 160 224V32a8 8 0 0 0-4.49-7.19M32 96h40v64H32Zm112 111.64l-56-43.55V91.91l56-43.55Zm54-106.08a40 40 0 0 1 0 52.88a8 8 0 0 1-12-10.58a24 24 0 0 0 0-31.72a8 8 0 0 1 12-10.58M248 128a79.9 79.9 0 0 1-20.37 53.34a8 8 0 0 1-11.92-10.67a64 64 0 0 0 0-85.33a8 8 0 1 1 11.92-10.67A79.83 79.83 0 0 1 248 128"/></svg> 听一听</button>
+            <div class="town-choices" id="choices"></div>
+            <div class="town-feedback" id="feedback" role="status" aria-live="polite">请选择正确的词图</div>
+          </div>
+          <div class="town-card">
+                        <div class="town-row">
+              <button class="btn btn--sm" type="button" id="btnResetView" title="把镜头拉回默认角度"><svg class="ph-icon" width="20" height="20" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path fill="currentColor" d="M214.62 101.04a8 8 0 0 0-8.62 1.7 8 8 0 0 0 .7 11.33A80.06 80.06 0 1 1 152 48v-8a8 8 0 0 0 0-16v.1A95.93 95.93 0 1 0 224 128a8 8 0 0 0-9.38-26.96ZM216 24a8 8 0 0 0-8 8v39.9a8 8 0 0 0 16 0V32a8 8 0 0 0-8-8Z"/></svg> 复位视角</button>
+            </div>
+            <div class="town-chiprow" style="margin-top:var(--space-2)">
+              <button class="town-daybtn is-on" type="button" data-day="0">白天</button>
+              <button class="town-daybtn" type="button" data-day="1">黄昏</button>
+              <button class="town-daybtn" type="button" data-day="2">夜晚</button>
+            </div>
+            <p class="town-note">词图 / 词音来自小S英语词库；按词包独立记录送达进度。</p>
+          </div>
+        </aside>
+      </div>
+    </main>
+  </div>
+</div>
+<div class="town-toast" id="toast" role="status" aria-live="polite"></div>
+<script>
+let LAUNCH = null;
+const PACKS = [];
+const $ = id => document.getElementById(id);
+const ICON_CHECK = '<svg class="ph-icon" width="16" height="16" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path fill="currentColor" d="m229.66 77.66l-128 128a8 8 0 0 1-11.32 0l-56-56a8 8 0 0 1 11.32-11.32L96 188.69L218.34 66.34a8 8 0 0 1 11.32 11.32"/></svg>';
+const ICON_X = '<svg class="ph-icon" width="16" height="16" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path fill="currentColor" d="M208.49 191.51a12 12 0 0 1-17 17L128 145l-63.51 63.49a12 12 0 0 1-17-17L111 128L47.51 64.49a12 12 0 0 1 17-17L128 111l63.51-63.52a12 12 0 0 1 17 17L145 128Z"/></svg>';
+const ICON_SPEAKER = '<svg class="ph-icon" width="20" height="20" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path fill="currentColor" d="M155.51 24.81a8 8 0 0 0-8.42.88L77.25 80H32a16 16 0 0 0-16 16v64a16 16 0 0 0 16 16h45.25l69.84 54.31A8 8 0 0 0 160 224V32a8 8 0 0 0-4.49-7.19M32 96h40v64H32Zm112 111.64l-56-43.55V91.91l56-43.55Zm54-106.08a40 40 0 0 1 0 52.88a8 8 0 0 1-12-10.58a24 24 0 0 0 0-31.72a8 8 0 0 1 12-10.58M248 128a79.9 79.9 0 0 1-20.37 53.34a8 8 0 0 1-11.92-10.67a64 64 0 0 0 0-85.33a8 8 0 1 1 11.92-10.67A79.83 79.83 0 0 1 248 128"/></svg>';
+
+/* ---------- 词包与纯游戏成绩（不影响背词） ---------- */
+let packIdx = 0;
+let delivered = 0, streak = 0, bestStreak = 0, busy = false, dayMode = 0, taskLocked = false;
+let queue = [], qPos = 0, current = null, choices = [], activeStop = 0, taskNo = 0;
+let audioCtx = null, muted = false;
+
+const RESIDENTS = [
+  { name: '小熊', angle: 0.35 }, { name: '小兔', angle: 1.4 },
+  { name: '小猫', angle: 2.45 }, { name: '小狗', angle: 3.5 },
+  { name: '松鼠', angle: 4.55 }, { name: '小鹿', angle: 5.6 },
+];
+const ROOF_COLORS = ['#2f6fb5', '#0d3b2e', '#a66314', '#6b5ba8', '#c43e2c', '#3f8a6b'];
+
+function toast(msg) {
+  const t = $('toast'); t.textContent = msg; t.classList.add('on');
+  clearTimeout(t._t); t._t = setTimeout(() => t.classList.remove('on'), 1600);
+}
+function sfx(kind) {
+  if (muted) return;
+  try {
+    audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
+    const now = audioCtx.currentTime;
+    const notes = kind === 'right' ? [523.25, 659.25, 783.99]
+      : kind === 'wrong' ? [220, 174.61]
+      : kind === 'deliver' ? [587.33, 880]
+      : [659.25];
+    notes.forEach((freq, i) => {
+      const o = audioCtx.createOscillator(), g = audioCtx.createGain();
+      o.type = kind === 'wrong' ? 'triangle' : 'sine';
+      o.frequency.setValueAtTime(freq, now + i * 0.075);
+      g.gain.setValueAtTime(0.0001, now + i * 0.075);
+      g.gain.exponentialRampToValueAtTime(0.055, now + i * 0.075 + 0.015);
+      g.gain.exponentialRampToValueAtTime(0.0001, now + i * 0.075 + 0.18);
+      o.connect(g); g.connect(audioCtx.destination);
+      o.start(now + i * 0.075); o.stop(now + i * 0.075 + 0.2);
+    });
+  } catch (e) {}
+}
+function playWord(word) {
+  if (!word) return;
+  try {
+    if (muted) { toast('音效已静音，可点顶栏开关恢复'); return; }
+    const a = new Audio(word.wordAudio);
+    a.play().catch(() => fallbackSpeak(word.en));
+  } catch (e) { fallbackSpeak(word.en); }
+}
+function fallbackSpeak(en) {
+  try {
+    if (muted || !('speechSynthesis' in window)) return;
+    speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(en);
+    u.lang = 'en-US'; u.rate = 0.92;
+    speechSynthesis.speak(u);
+  } catch (e) {}
+}
+function postToHost(type, payload) {
+  try {
+    if (window.parent && window.parent !== window) {
+      window.parent.postMessage({ source: 'ket2-game', type, payload }, window.location.origin);
+    }
+  } catch (e) {}
+}
+function saveProgress() {
+  postToHost('progress', {
+    gameId: 'town-3d',
+    packId: LAUNCH ? LAUNCH.packId : '',
+    sessionId: LAUNCH ? LAUNCH.sessionId : '',
+    delivered, streak, bestStreak
+  });
+}
+function loadProgress() {}
+function syncHud() {
+  $('statDelivered').textContent = String(delivered);
+  $('statStreak').textContent = String(streak);
+  $('statBest').textContent = String(bestStreak);
+}
+function shuffled(list) {
+  const a = list.slice();
+  for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; }
+  return a;
+}
+function buildQueue() {
+  const words = (LAUNCH && LAUNCH.words) || [];
+  queue = shuffled(words);
+  qPos = 0;
+}
+function nextWord() {
+  if (!queue.length) buildQueue();
+  if (qPos >= queue.length) { buildQueue(); }
+  return queue[qPos++];
+}
+function nextTask() {
+  if (busy) return;
+  taskLocked = false;
+  current = nextWord();
+  const others = queue.filter(w => w.en.toLowerCase() !== current.en.toLowerCase());
+  const distractor = others[Math.floor(Math.random() * others.length)] || current;
+  choices = shuffled([current, distractor]);
+  activeStop = (activeStop + 1) % RESIDENTS.length;
+  taskNo++;
+  $('residentName').textContent = RESIDENTS[activeStop].name + '的订单';
+  $('residentNameInline').textContent = RESIDENTS[activeStop].name;
+  $('taskIndex').textContent = '第 ' + taskNo + ' 单';
+  $('feedback').textContent = '听词音，选出正确的词图';
+  $('feedback').classList.remove('is-bad');
+  $('choices').innerHTML = choices.map((w, i) =>
+    '<button class="town-choice" type="button" data-choice="' + i + '" aria-label="选择 ' + w.zh + '">' +
+      '<span class="town-choice__ph" aria-hidden="true"></span>' +
+      '<img src="' + w.image + '" alt="' + w.zh + '" loading="eager" decoding="async" />' +
+      '<span class="town-choice__label">' + w.zh + '</span>' +
+      '<span class="town-choice__state" data-state="' + i + '"></span>' +
+    '</button>'
+  ).join('');
+  $('choices').querySelectorAll('.town-choice').forEach(b => b.addEventListener('click', () => answer(+b.dataset.choice)));
+  $('choices').querySelectorAll('.town-choice').forEach(card => {
+    const im = card.querySelector('img');
+    if (!im) return;
+    const mark = () => { card.classList.add('has-img'); im.classList.add('loaded'); };
+    if (im.complete && im.naturalWidth > 0) mark();
+    else {
+      im.addEventListener('load', mark, { once: true });
+      im.addEventListener('error', () => card.classList.add('img-failed'), { once: true });
+    }
+  });
+  highlightResident();
+  syncHud();
+}
+function answer(i) {
+  if (busy || taskLocked || !current) return;
+  const picked = choices[i];
+  const stateEl = $('choices').querySelector('[data-state="' + i + '"]');
+  const card = $('choices').querySelector('[data-choice="' + i + '"]');
+  if (picked.en.toLowerCase() === current.en.toLowerCase()) {
+    busy = true; taskLocked = true;
+    delivered++; streak++; bestStreak = Math.max(bestStreak, streak);
+    saveProgress(); syncHud(); sfx('right');
+    $('choices').querySelectorAll('.town-choice').forEach(b => { b.disabled = true; });
+    card.classList.add('is-right');
+    stateEl.innerHTML = ICON_CHECK + ' 已送达';
+    $('feedback').textContent = '送达成功！' + current.en + ' = ' + current.zh;
+    $('feedback').classList.remove('is-bad');
+    truck.target = RESIDENTS[activeStop].angle;
+    burstAt(RESIDENTS[activeStop].angle);
+    playWord(current);
+    setTimeout(() => {
+      sfx('deliver');
+      showBubble(RESIDENTS[activeStop].name + '：' + current.en + ' · 已送达', RESIDENTS[activeStop].angle);
+      busy = false;
+      nextTask();
+    }, 1150);
+  } else {
+    streak = 0; saveProgress(); syncHud(); sfx('wrong');
+    card.classList.add('is-wrong');
+    stateEl.innerHTML = ICON_X + ' 再听一次';
+    $('feedback').textContent = '这不是「' + current.en + '」，再点「听一听」听一次';
+    $('feedback').classList.add('is-bad');
+    setTimeout(() => { card.classList.remove('is-wrong'); stateEl.textContent = ''; }, 650);
+  }
+}
+
+/* ---------- Three.js 真 3D 小镇 ---------- */
+const stage = $('stage');
+const scene = new THREE.Scene();
+const camera = new THREE.PerspectiveCamera(46, 1, 0.1, 120);
+camera.position.set(0, 15, 25);
+const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: false });
+renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+renderer.outputEncoding = THREE.sRGBEncoding;
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.12;
+$('scene').appendChild(renderer.domElement);
+const controls = new THREE.OrbitControls(camera, renderer.domElement);
+controls.enableDamping = true; controls.dampingFactor = 0.08;
+controls.enablePan = false; controls.minDistance = 14; controls.maxDistance = 42;
+controls.minPolarAngle = 0.35; controls.maxPolarAngle = Math.PI / 2.25;
+controls.target.set(0, 0, 0);
+
+const hemi = new THREE.HemisphereLight(0xffffff, 0x88b49a, 0.9); scene.add(hemi);
+const sun = new THREE.DirectionalLight(0xfff8e8, 0.95);
+sun.position.set(10, 18, 8); sun.castShadow = true;
+const fill = new THREE.DirectionalLight(0xbfe3ff, 0.38); fill.position.set(-9, 7, -7); scene.add(fill);
+const rim = new THREE.DirectionalLight(0xffe6b0, 0.28); rim.position.set(-4, 6, 12); scene.add(rim);
+sun.shadow.mapSize.set(1024, 1024); scene.add(sun);
+const grassCanvas = document.createElement('canvas'); grassCanvas.width = grassCanvas.height = 128;
+const gctx = grassCanvas.getContext('2d');
+gctx.fillStyle = '#7bbea0'; gctx.fillRect(0, 0, 128, 128);
+for (let i = 0; i < 1800; i++) { gctx.fillStyle = Math.random() > 0.5 ? 'rgba(255,255,255,0.06)' : 'rgba(13,59,46,0.08)'; gctx.fillRect(Math.random()*128, Math.random()*128, 2, 2); }
+const grassTex = new THREE.CanvasTexture(grassCanvas); grassTex.wrapS = grassTex.wrapT = THREE.RepeatWrapping; grassTex.repeat.set(7, 7); grassTex.encoding = THREE.sRGBEncoding;
+const ground = new THREE.Mesh(
+  new THREE.CircleGeometry(24, 72),
+  new THREE.MeshStandardMaterial({ color: 0xffffff, map: grassTex, roughness: 0.96 })
+);
+ground.rotation.x = -Math.PI / 2; ground.receiveShadow = true; scene.add(ground);
+const road = new THREE.Mesh(
+  new THREE.RingGeometry(5.0, 7.0, 64),
+  new THREE.MeshStandardMaterial({ color: 0xf2f5f3, roughness: 0.9 })
+);
+road.rotation.x = -Math.PI / 2; road.position.y = 0.02; road.receiveShadow = true; scene.add(road);
+const center = new THREE.Mesh(
+  new THREE.CircleGeometry(4.95, 64),
+  new THREE.MeshStandardMaterial({ color: 0x5ea586, roughness: 0.92 })
+);
+center.rotation.x = -Math.PI / 2; center.position.y = 0.03; center.receiveShadow = true; scene.add(center);
+
+const houseGroups = [], windows = [], residentMarkers = [];
+function createHouse(i, angle) {
+  const x = Math.cos(angle) * 9.2, z = Math.sin(angle) * 9.2;
+  const g = new THREE.Group(); g.position.set(x, 0, z);
+  g.lookAt(0, 0, 0);
+  const wall = new THREE.Mesh(new THREE.BoxGeometry(2.3, 1.8, 2.1),
+    new THREE.MeshStandardMaterial({ color: 0xfdf3e3, roughness: 0.85 }));
+  wall.position.y = 0.9; wall.castShadow = true; wall.receiveShadow = true; g.add(wall);
+  const eave = new THREE.Mesh(new THREE.BoxGeometry(2.6, 0.16, 2.4),
+    new THREE.MeshStandardMaterial({ color: 0xe6d9bd, roughness: 0.82 }));
+  eave.position.y = 1.86; eave.castShadow = true; g.add(eave);
+  const roofColor = ROOF_COLORS[i % ROOF_COLORS.length];
+  const roof = new THREE.Mesh(new THREE.ConeGeometry(2.0, 1.5, 4),
+    new THREE.MeshStandardMaterial({ color: roofColor, roughness: 0.58 }));
+  roof.position.y = 2.68; roof.rotation.y = Math.PI / 4; roof.castShadow = true; g.add(roof);
+  const chimney = new THREE.Mesh(new THREE.BoxGeometry(0.3, 0.8, 0.3),
+    new THREE.MeshStandardMaterial({ color: 0xc07a5b, roughness: 0.82 }));
+  chimney.position.set(0.66, 2.9, -0.5); chimney.castShadow = true; g.add(chimney);
+  const doorFrame = new THREE.Mesh(new THREE.BoxGeometry(0.74, 1.18, 0.06),
+    new THREE.MeshStandardMaterial({ color: 0x8a5210, roughness: 0.72 }));
+  doorFrame.position.set(0, 0.59, 1.05); g.add(doorFrame);
+  const door = new THREE.Mesh(new THREE.BoxGeometry(0.56, 1.0, 0.08),
+    new THREE.MeshStandardMaterial({ color: 0x0d3b2e, roughness: 0.7 }));
+  door.position.set(0, 0.5, 1.08); g.add(door);
+  [-0.7, 0.7].forEach(dx => {
+    const frame = new THREE.Mesh(new THREE.BoxGeometry(0.6, 0.6, 0.05),
+      new THREE.MeshStandardMaterial({ color: 0x8a5210, roughness: 0.72 }));
+    frame.position.set(dx, 1.16, 1.05); g.add(frame);
+    const winMat = new THREE.MeshStandardMaterial({ color: 0xcfe0f5, emissive: 0x000000, emissiveIntensity: 0 });
+    const win = new THREE.Mesh(new THREE.BoxGeometry(0.46, 0.46, 0.06), winMat);
+    win.position.set(dx, 1.16, 1.08); g.add(win); windows.push(winMat);
+  });
+  const marker = new THREE.Mesh(new THREE.SphereGeometry(0.26, 18, 14),
+    new THREE.MeshStandardMaterial({ color: 0x0d3b2e, emissive: 0xa7e3c6, emissiveIntensity: 0.18 }));
+  marker.position.set(0, 3.75, 0); g.add(marker); residentMarkers.push(marker);
+  scene.add(g); houseGroups.push(g);
+}
+RESIDENTS.forEach((r, i) => createHouse(i, r.angle));
+function createTree(x, z, s) {
+  const g = new THREE.Group(); g.position.set(x, 0, z); g.rotation.y = Math.random() * Math.PI;
+  const trunk = new THREE.Mesh(new THREE.CylinderGeometry(0.15 * s, 0.2 * s, 0.95 * s, 8),
+    new THREE.MeshStandardMaterial({ color: 0x8a5210, roughness: 0.9 }));
+  trunk.position.y = 0.47 * s; trunk.castShadow = true; g.add(trunk);
+  const greens = [0x3f8a6b, 0x4f9e78, 0x357a5e];
+  const gc = () => new THREE.MeshStandardMaterial({ color: greens[Math.floor(Math.random() * 3)], roughness: 0.86 });
+  const c1 = new THREE.Mesh(new THREE.SphereGeometry(0.7 * s, 14, 11), gc());
+  c1.position.y = 1.2 * s; c1.castShadow = true; g.add(c1);
+  const c2 = new THREE.Mesh(new THREE.SphereGeometry(0.48 * s, 12, 10), gc());
+  c2.position.set(0.34 * s, 1.62 * s, 0.12 * s); c2.castShadow = true; g.add(c2);
+  const c3 = new THREE.Mesh(new THREE.SphereGeometry(0.42 * s, 12, 10), gc());
+  c3.position.set(-0.3 * s, 1.5 * s, -0.16 * s); c3.castShadow = true; g.add(c3);
+  scene.add(g);
+}
+for (let i = 0; i < 14; i++) {
+  const a = i / 14 * Math.PI * 2 + 0.2, rad = i % 2 ? 3.6 : 11.4;
+  createTree(Math.cos(a) * rad, Math.sin(a) * rad, 0.85 + (i % 3) * 0.14);
+}
+const truck = new THREE.Group();
+const cargo = new THREE.Mesh(new THREE.BoxGeometry(1.2, 0.8, 0.85),
+  new THREE.MeshStandardMaterial({ color: 0x0d3b2e, roughness: 0.6 }));
+cargo.position.set(-0.35, 0.75, 0); cargo.castShadow = true; truck.add(cargo);
+const cab = new THREE.Mesh(new THREE.BoxGeometry(0.6, 0.6, 0.8),
+  new THREE.MeshStandardMaterial({ color: 0xa7e3c6, roughness: 0.6 }));
+cab.position.set(0.55, 0.65, 0); cab.castShadow = true; truck.add(cab);
+[[-0.6, -0.45], [-0.6, 0.45], [0.55, -0.45], [0.55, 0.45]].forEach(([x, z]) => {
+  const wheel = new THREE.Mesh(new THREE.CylinderGeometry(0.22, 0.22, 0.14, 12),
+    new THREE.MeshStandardMaterial({ color: 0x131d19 }));
+  wheel.rotation.x = Math.PI / 2; wheel.position.set(x, 0.22, z); truck.add(wheel);
+});
+scene.add(truck);
+
+/* ---------- 场景美化：渐变天空 / 云 / 远山 / 花 / 太阳月亮 / 送达粒子（D-335） ---------- */
+const skyCanvas = document.createElement('canvas');
+skyCanvas.width = 4; skyCanvas.height = 256;
+const skyTex = new THREE.CanvasTexture(skyCanvas);
+skyTex.encoding = THREE.sRGBEncoding;
+scene.background = skyTex;
+function paintSky(top, bottom) {
+  const ctx = skyCanvas.getContext('2d');
+  const g = ctx.createLinearGradient(0, 0, 0, 256);
+  g.addColorStop(0, top); g.addColorStop(1, bottom);
+  ctx.fillStyle = g; ctx.fillRect(0, 0, 4, 256);
+  skyTex.needsUpdate = true;
+}
+const clouds = [];
+(function makeClouds() {
+  const mat = new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 1, transparent: true, opacity: 0.92 });
+  for (let i = 0; i < 7; i++) {
+    const g = new THREE.Group();
+    const n = 3 + (i % 2);
+    for (let k = 0; k < n; k++) {
+      const s = 0.5 + ((i + k) % 3) * 0.22;
+      const m = new THREE.Mesh(new THREE.SphereGeometry(s, 10, 8), mat);
+      m.position.set(k * s * 1.1 - s, (k % 2) * 0.18, 0);
+      g.add(m);
+    }
+    const a = i / 7 * Math.PI * 2;
+    g.position.set(Math.cos(a) * 13, 8.5 + (i % 3) * 1.1, Math.sin(a) * 13);
+    g.userData.speed = 0.04 + (i % 3) * 0.02;
+    scene.add(g); clouds.push(g);
+  }
+})();
+(function makeHills() {
+  const mat = new THREE.MeshStandardMaterial({ color: 0x7fc7a6, roughness: 1 });
+  for (let i = 0; i < 8; i++) {
+    const a = i / 8 * Math.PI * 2 + 0.3;
+    const h = 2.4 + (i % 3) * 1.0;
+    const m = new THREE.Mesh(new THREE.ConeGeometry(3.2 + (i % 2) * 0.8, h, 8), mat);
+    m.position.set(Math.cos(a) * 18.5, h / 2 - 0.5, Math.sin(a) * 18.5);
+    m.rotation.y = i;
+    scene.add(m);
+  }
+})();
+(function makeFlowers() {
+  const colors = [0xffd166, 0xef476f, 0xffffff, 0xf78fb3];
+  for (let i = 0; i < 26; i++) {
+    const a = i * 2.399, r = 2.4 + (i % 7) * 1.7;
+    const m = new THREE.Mesh(new THREE.SphereGeometry(0.07 + (i % 3) * 0.02, 6, 5),
+      new THREE.MeshStandardMaterial({ color: colors[i % colors.length], roughness: 0.8 }));
+    m.position.set(Math.cos(a) * r, 0.08, Math.sin(a) * r);
+    scene.add(m);
+  }
+})();
+const sunOrb = new THREE.Mesh(new THREE.SphereGeometry(1.1, 16, 12),
+  new THREE.MeshBasicMaterial({ color: 0xffe27a }));
+sunOrb.position.set(9, 13, -8);
+scene.add(sunOrb);
+
+/* GLB 送货卡车（LittleBuilders CementTanker.glb；失败保留几何卡车） */
+(function loadTruckModel() {
+  if (!THREE.GLTFLoader) return;
+  try {
+    new THREE.GLTFLoader().load('models/cement-tanker.glb', (gltf) => {
+      const model = gltf.scene;
+      const box = new THREE.Box3().setFromObject(model);
+      const size = box.getSize(new THREE.Vector3());
+      const len = Math.max(size.x, size.z) || 1;
+      model.scale.setScalar(1.9 / len);
+      box.setFromObject(model);
+      const center = box.getCenter(new THREE.Vector3());
+      model.position.x -= center.x; model.position.z -= center.z; model.position.y -= box.min.y;
+      model.traverse((o) => { if (o.isMesh) { o.castShadow = true; o.receiveShadow = true; } });
+      truck.children.forEach((c) => { c.visible = false; });
+      truck.add(model);
+    }, undefined, () => {});
+  } catch (e) {}
+})();
+
+/* 送达粒子 */
+const bursts = [];
+function burstAt(angle) {
+  const x = Math.cos(angle) * 9.2, z = Math.sin(angle) * 9.2;
+  for (let i = 0; i < 14; i++) {
+    const m = new THREE.Mesh(new THREE.SphereGeometry(0.09, 6, 5),
+      new THREE.MeshBasicMaterial({ color: i % 2 ? 0xffd166 : 0x7be0a3 }));
+    m.position.set(x, 3.2, z);
+    const a = Math.random() * Math.PI * 2, sp = 0.6 + Math.random() * 1.2;
+    m.userData.v = new THREE.Vector3(Math.cos(a) * sp, 1.2 + Math.random() * 1.4, Math.sin(a) * sp);
+    m.userData.life = 0.9 + Math.random() * 0.4;
+    scene.add(m); bursts.push(m);
+  }
+}
+const truckState = { t: 0.1, target: null };
+function roadPose(t) { return { x: Math.cos(t) * 6.0, z: Math.sin(t) * 6.0 }; }
+function highlightResident() {
+  residentMarkers.forEach((m, i) => {
+    m.material.color.setHex(i === activeStop ? 0xe0a526 : 0x0d3b2e);
+    m.material.emissiveIntensity = i === activeStop ? 0.65 : 0.12;
+  });
+}
+const bubble = $('bubble');
+let bubbleTimer = 0;
+function showBubble(text, angle) {
+  bubble.textContent = text; bubble._angle = angle;
+  bubble.classList.add('on');
+  clearTimeout(bubbleTimer); bubbleTimer = setTimeout(() => bubble.classList.remove('on'), 1400);
+}
+function setDay(mode) {
+  dayMode = mode;
+  const cfg = [
+    { bg: 0xdff0e7, hemi: 0xffffff, ground: 0x5ea586, hi: 0.92, sun: 0.92, win: 0x000000, fog: 0xdff0e7 },
+    { bg: 0xf7e2bc, hemi: 0xffe2b8, ground: 0x8a5210, hi: 0.72, sun: 0.75, win: 0xe0a526, fog: 0xf7e2bc },
+    { bg: 0x08291f, hemi: 0x7bb6d4, ground: 0x061e17, hi: 0.32, sun: 0.25, win: 0xf7e2bc, fog: 0x08291f },
+  ][mode];
+  const sky = [['#8fd8f0', '#e3f5ec'], ['#f6b26b', '#f7e2bc'], ['#0b2a3f', '#08291f']][mode];
+  paintSky(sky[0], sky[1]);
+  sunOrb.material.color.setHex(mode === 2 ? 0xcfe4ff : mode === 1 ? 0xffb347 : 0xffe27a);
+  sunOrb.position.set(mode === 2 ? -9 : 9, mode === 2 ? 15 : 13, -8);
+  scene.fog = new THREE.Fog(cfg.fog, 22, 48);
+  hemi.color.setHex(cfg.hemi); hemi.groundColor.setHex(cfg.ground); hemi.intensity = cfg.hi;
+  sun.intensity = cfg.sun;
+  windows.forEach(m => { m.emissive.setHex(cfg.win); m.emissiveIntensity = cfg.win ? 0.75 : 0; });
+  document.querySelectorAll('[data-day]').forEach(b => b.classList.toggle('is-on', +b.dataset.day === mode));
+}
+function resize() {
+  const r = stage.getBoundingClientRect();
+  if (!r.width || !r.height) return;
+  camera.aspect = r.width / r.height; camera.updateProjectionMatrix();
+  renderer.setSize(r.width, r.height, false);
+}
+new ResizeObserver(resize).observe(stage);
+resize(); setDay(0);
+
+const clock = new THREE.Clock();
+function animate() {
+  requestAnimationFrame(animate);
+  const dt = Math.min(clock.getDelta(), 0.05);
+  if (truckState.target !== null) {
+    let diff = truckState.target - truckState.t;
+    while (diff > Math.PI) diff -= Math.PI * 2;
+    while (diff < -Math.PI) diff += Math.PI * 2;
+    if (Math.abs(diff) < 0.01) truckState.target = null;
+    else truckState.t += diff * Math.min(1, dt * 5.5);
+  } else truckState.t += dt * 0.18;
+  const p = roadPose(truckState.t);
+  truck.position.set(p.x, 0, p.z);
+  truck.lookAt(Math.cos(truckState.t + 0.05) * 6.0, 0, Math.sin(truckState.t + 0.05) * 6.0);
+  residentMarkers.forEach((m, i) => {
+    const s = i === activeStop ? 1 + Math.sin(performance.now() / 320) * 0.12 : 1;
+    m.scale.setScalar(s);
+  });
+  clouds.forEach((c) => { c.position.x += c.userData.speed * dt; if (c.position.x > 15) c.position.x = -15; });
+  for (let i = bursts.length - 1; i >= 0; i--) {
+    const b = bursts[i];
+    b.userData.life -= dt;
+    if (b.userData.life <= 0) { scene.remove(b); bursts.splice(i, 1); continue; }
+    b.userData.v.y -= dt * 2.2;
+    b.position.addScaledVector(b.userData.v, dt);
+    b.scale.setScalar(Math.max(0.01, b.userData.life));
+  }
+  controls.update();
+  renderer.render(scene, camera);
+  if (bubble.classList.contains('on') && bubble._angle !== undefined) {
+    const v = new THREE.Vector3(Math.cos(bubble._angle) * 9.2, 4.2, Math.sin(bubble._angle) * 9.2).project(camera);
+    bubble.style.left = ((v.x * 0.5 + 0.5) * stage.clientWidth) + 'px';
+    bubble.style.top = ((-v.y * 0.5 + 0.5) * stage.clientHeight) + 'px';
+  }
+}
+animate();
+
+/* ---------- 交互与切包 ---------- */
+$('btnPlay').addEventListener('click', () => { sfx('click'); playWord(current); });
+document.querySelectorAll('[data-day]').forEach(b => b.addEventListener('click', () => { sfx('click'); setDay(+b.dataset.day); toast('已切换到' + b.textContent); }));
+$('btnResetView').addEventListener('click', () => { camera.position.set(0, 15, 25); controls.target.set(0, 0, 0); controls.update(); sfx('click'); });
+renderer.domElement.addEventListener('pointerup', e => {
+  if (controls._townMoved) return;
+  const rect = renderer.domElement.getBoundingClientRect();
+  const x = (e.clientX - rect.left) / rect.width * 2 - 1;
+  const y = -(e.clientY - rect.top) / rect.height * 2 + 1;
+  const ray = new THREE.Raycaster(); ray.setFromCamera(new THREE.Vector2(x, y), camera);
+  const hit = ray.intersectObjects(residentMarkers, false)[0];
+  if (hit) {
+    const idx = residentMarkers.indexOf(hit.object);
+    if (idx >= 0) { activeStop = idx; highlightResident(); toast('找到 ' + RESIDENTS[idx].name + ' 家'); }
+  }
+});
+renderer.domElement.addEventListener('pointerdown', () => { controls._townMoved = false; });
+renderer.domElement.addEventListener('pointermove', e => { if (e.buttons) controls._townMoved = true; });
+window.addEventListener('keydown', e => {
+  const k = e.key.toLowerCase();
+  if (k === ' ') { e.preventDefault(); $('btnPlay').click(); }
+  else if (k === '1' || k === '2') answer(+k - 1);
+  else if (k === 'c') $('btnResetView').click();
+
+});
+function applyLaunchConfig(payload) {
+  if (!payload || !Array.isArray(payload.words)) return false;
+  const words = payload.words
+    .map(w => ({
+      en: String((w && w.word) || '').trim(),
+      zh: String((w && w.zh) || '').trim(),
+      image: String((w && w.imageUrl) || ''),
+      wordAudio: String((w && w.audioUrl) || '')
+    }))
+    .filter(w => w.en && w.zh && w.image && w.wordAudio);
+  if (words.length < 2) return false;
+  LAUNCH = {
+    gameId: 'town-3d',
+    packId: String(payload.packId || ''),
+    sessionId: String(payload.sessionId || ''),
+    words
+  };
+  delivered = 0; streak = 0; bestStreak = 0; taskNo = 0; busy = false;
+  buildQueue(); nextTask(); syncHud();
+  return true;
+}
+window.addEventListener('message', (event) => {
+  if (event.origin !== window.location.origin) return;
+  const data = event.data || {};
+  if (!data || data.source !== 'ket2-game') return;
+  if (data.type === 'launch') {
+    if (!applyLaunchConfig(data.payload)) {
+      postToHost('error', { message: '可用词条不足，至少需要 2 个有图有音的单词' });
+    }
+  }
+});
+window.onload = function () {
+  try { postToHost('ready', { gameId: 'town-3d' }); } catch (e) {}
+};
+</script>
+</body>
+</html>

@@ -2,7 +2,10 @@
 /**
  * 底部导航（原型 jade-v3.html `.tabbar > .tab`）
  *
- * - 六项：首页 / 背单词 / 真题 / 读课文 / 口语 / 统计（D-179）；「我的」在首页右上角与横屏 `.rail`
+ * - 七项：首页 / 背单词 / 游戏 / 真题 / 读课文 / 口语 / 统计（D-337 在 D-179 六项基础上新增「游戏」）；
+ *   「我的」在首页右上角与横屏 `.rail`
+ * - 游戏独立成顶层 tab（D-337）：3D 连连看 / 小镇等游戏子页归属「游戏」高亮；
+ *   听音连单词仍是背单词的学习工具，归属「背单词」
  * - 读课文（T-156）与口语（T-160）都已上线：可点；对话轮次与统一反馈是沉浸页，不显示底栏
  * - 图标 Phosphor（spec 14 §7）；结构/类名来自原型，样式来自 `src/ui/components.css`
  * - 本组件不写 scoped（spec 14 §8.2 第 9 条）
@@ -20,6 +23,7 @@ interface Tab {
 const TABS: Tab[] = [
   { name: 'home', label: '首页', icon: 'i-ph-house', iconOn: 'i-ph-house-fill' },
   { name: 'words', label: '背单词', icon: 'i-ph-books', iconOn: 'i-ph-books-fill' },
+  { name: 'games', label: '游戏', icon: 'i-ph-game-controller', iconOn: 'i-ph-game-controller-fill' },
   { name: 'exam', label: '真题', icon: 'i-ph-exam', iconOn: 'i-ph-exam-fill' },
   {
     name: 'reading',
@@ -52,6 +56,9 @@ const WORDS_SUBPAGES = new Set([
   'listenMatch',
 ])
 
+/** 这些子页面归属「游戏」tab 高亮（D-337） */
+const GAMES_SUBPAGES = new Set(['wordConnect3d', 'town3d', 'memoryMatch', 'imageChoice'])
+
 /** 这些子页面归属「真题」tab 高亮 */
 const EXAM_SUBPAGES = new Set(['examPack', 'examPractice', 'examMock', 'examReport'])
 
@@ -66,6 +73,7 @@ const router = useRouter()
 const current = computed(() => {
   const name = String(route.name ?? '')
   if (WORDS_SUBPAGES.has(name)) return 'words'
+  if (GAMES_SUBPAGES.has(name)) return 'games'
   if (EXAM_SUBPAGES.has(name)) return 'exam'
   if (READING_SUBPAGES.has(name)) return 'reading'
   if (SPEAKING_SUBPAGES.has(name)) return 'speaking'

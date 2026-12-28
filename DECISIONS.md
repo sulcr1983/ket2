@@ -4,7 +4,7 @@
 >
 > **冲突**：按 `ENGINEERING.md` §2 冲突优先级（D-080 单一真源）；归档只读，仅用于追溯。
 >
-> **日期**：2026-12-27　**总数**：D-001～D-328（活跃正文 D-190～D-328；D-001～D-189 索引见 §1）。
+> **日期**：2026-12-28　**总数**：D-001～D-339（活跃正文 D-190～D-339；D-001～D-189 索引见 §1）。
 
 ---
 
@@ -1869,11 +1869,11 @@
 - **状态**：已定规格（执行文档与原型先行，产品代码未实施；未部署）。
 - **背景**：用户要求评估 `https://github.com/Mickxuanyuan/LittleBuilders` 与 `https://ccuchange.github.io/cakehu-3d/` 是否可融入 ket2，并明确「不考虑版权、自己用、关键是复用」「先完成整体调研和执行文档，不要动手写代码，最好先出原型图我测试过」「务必结合现在的系统状态，不同的词库包可以切换练习那种」。调研见 `delivery/research/2026-12-26-游戏板块开源调研.md`（不进 Git）。
 - **决策**：
-  1. **双 3D 都做、分两期、共用同一底座**：一期 3D 棋盘单词连连看（cakehu-3d 玩法，C 级参考自研）；二期 3D 小镇听音送货（LittleBuilders `town.mjs` + `island.ts` 单场景，B 级提取）。不移植 LittleBuilders 13 章 130 步、React/R3F 壳、`lb:*` 存档与内嵌 base64 音频。
+  1. **双 3D 都做、分两期、共用同一底座**：一期 3D 棋盘单词连连看（cakehu-3d 玩法）；二期 3D 小镇听音送货（LittleBuilders 场景方向）。**D-335 已解除自我设限**：可按需复用 LittleBuilders 的模型、素材与代码，不再限制依赖、体积与素材来源。
   2. **切包口径**：`settings` 新增独立指针 `currentGamePackId`，默认跟随 `currentPackId`；游戏内可切换 92 个已安装词库包（只列已安装），**不调用 `setCurrentPack`**，不影响背词当前包与关卡配置。切包后重抽题/重置送货题序。
   3. **成绩口径**：纯游戏成绩（最高分、通关进度、本局词表）存 localStorage 纯 UI 偏好，**不写 IDB / FSRS / `card+review` 事务**，页面不直写 IDB。
-  4. **依赖与离线**：两期共享 `three@0.179.1` 一个依赖（与 LittleBuilders 上游同版本）；不引 Tone.js / Tailwind CDN / Google Fonts / React；程序化音效走 Web Audio 原生合成；词库、词音、词图以 ket2 为真源（优先 `image-choice-words.json` 570 条可图白名单 + `media-index.json` + `getWordAudio`），音频与可选模型走 R2 与 `content-media-v1` 运行时缓存，不进 Workbox 预缓存。
-  5. **门禁与原型先行**：纯规则进 `src/core/`，供词进 `src/services/content/`，渲染进 `src/ui/`；新页面类名登记到 `src/ui/components.css`/`patterns.css`，内联样式仅 CSS 自定义属性；`scripts/lib/page-audit.mjs` 与 `check-ui.mjs` 同步页面清单；实现前先在 `design/preview/2026-12-26-games/` 出两份零 CDN 可点测原型供用户验收。
+  4. **依赖与离线**：依赖与素材按需引入（D-335：不设体积/依赖/素材上限）；程序化音效走 Web Audio 原生合成；词库、词音、词图以 ket2 为真源（优先 `image-choice-words.json` 570 条可图白名单 + `media-index.json` + `getWordAudio`），音频与可选模型走 R2 与 `content-media-v1` 运行时缓存，不进 Workbox 预缓存。
+  5. **门禁与原型先行**：纯规则进 `src/core/`，供词进 `src/services/content/`，渲染进 `src/ui/`；新页面类名登记到 `src/ui/components.css`/`patterns.css`，内联样式仅 CSS 自定义属性；`scripts/lib/page-audit.mjs` 与 `check-ui.mjs` 同步页面清单；实现前先在 `design/preview/2026-12-26-games/` 出两份可点测原型供用户验收。
 - **调研结论**：cakehu-3d 单文件 240,096 B / 4282 行、1 commit（2026-12-25）、0 stars、无 LICENSE、CDN 强依赖离线不可用 → C 级参考自研；LittleBuilders 19 stars、1 commit、React 19 + three 0.179.1 + R3F 9，最小 3D 闭包 `town.mjs` 2,616 B + `island.ts` 8,746 B + `house.mjs` 的 `roofs` → B 级提取适配。两仓库均无 LICENSE，按 D-107 家庭自用边界不阻塞开发，不对外分发。
 - **验证**：原型阶段在 375/412/768/1024/1280 五档视口点测；产品实现后 `npm run check` 全量通过、`check:browser` 五档与 `NODE_OPTIONS= npm run build` PWA 体积实测；未验证项不得标 DONE。
 - **关联**：D-107、D-174、D-268、D-283、D-311；`docs/spec/17-游戏模块.md`；`PRODUCT.md` §3.10；`TASKS.md` T-229～T-231。
@@ -2084,6 +2084,93 @@
   3. 顶部工具行/状态条同放大：按钮 `min-height: var(--tap-min)`、chip 加大、进度点 `--space-4`、轮次/最快字号 `--fs-body`。
 - **验证（2026-12-27 实测）**：768 竖屏 → 棋盘卡 704×638、左右各 323、四行 y≈290/442/594/746（行距 ~20）、喇叭 133px、内容起 y≈161（居中、上下留白均衡），`sideDisplay none`、`statusMain flex`、`headTools flex`、无横向溢出、0 console error。截图 `tests/results/ui-fix-20261227/listen-match-768-d332.png`。`npm run check:css` 通过（1630 块 / 0 裸 px / 0 未登记 !important）；`tablet-ui-fixes.test.ts` 断言更新为「紧凑居中 + 平板放大」并 4/4 通过。
 - **关联**：D-317 / D-318 / D-321 / D-324（布局与令牌）、D-330（两列等宽）、D-331（横屏两栏 / 解析滚动保留）；T-236、T-237；spec 18 §4 / AC-LM31、spec 14 三端布局表。
+
+#### D-333　Part 复习状态、按 Part 复习与复习轮次标记（2026-12-28，T-234 实施；原 spec 暂记为 D-317，按最大编号 +1 顺延）
+
+- **状态**：已实施（2026-12-28）。`src/core/part.ts`、`src/services/content/catalog.ts`、`src/services/learning/queue.ts`、`src/services/learning/session.ts`、`src/services/learning/part-review.ts`、`src/ui/pages/PartsPage.vue`、`src/ui/composables/useLearningSession.ts`、`src/core/sync-merge.ts`、`docs/spec/01-背词.md`、`docs/spec/12-前端UI设计.md`。**未部署**。
+- **背景**：用户 2026-12-26 反馈——所有 Part 首答到 100% 后开始第二轮复习，Part 列表仍全显示 100%，分不清哪些 Part 已复习 / 未复习；用户拍板 A+B+C（只读展示 + 按 Part 复习 + 轮次标记）。调研见 `delivery/research/2026-12-26-Part复习状态与分组复习调研.md`（本地物，不进 Git）。
+- **决策**：
+  1. **只读展示（A）**：`getPackDetail` 基于已读 cards + `partProgress:<packId>` 计算每个 Part 的「待复习 N」（`state≠New && due≤now`，与 `buildReviewQueue` 同口径）、「已掌握 X/Y」（`masteryBucket`，state=2）、本轮状态（`lastReviewedAt >= roundStartedAt` → 本轮已复习，否则本轮未复习；未开始轮次时只显示完成状态）。只读，不改任何卡片。
+  2. **按 Part 复习（B）**：`buildReviewSessionPlan` 支持可选 `partId`，只收该 Part 的到期卡（排序、`revLimit`、FSRS 语义不变；不传 `partId` 行为不变）；路由 `kind=review&part=<partId>`；入口在 Part 卡片「复习这个 Part · 到期 N 词」，到期 0 显示「暂无到期词」且不进入空会话。`buildDrillSessionPlan` / `useLearningSession` 同步透传 `partId`。
+  3. **轮次标记（C）**：`partProgress:<packId>` 记 `roundStartedAt?`，各 Part 记 `lastReviewedAt?`、`reviewCount?`；「开始新一轮复习」服务 `startReviewRound` 写 `roundStartedAt = now`（可逆、不删数据、不写 FSRS）；带 `partId` 的 review / drill 会话完成时写 `lastReviewedAt = now` 且 `reviewCount + 1`（drill 仍零 FSRS、不写 review、不改掌握度）。Part 列表顶部显示「本轮复习 X/Y」+「开始新一轮复习」按钮；默认高亮改用 `pickFocusPartId`（进行中 → 第一个未完成 → 到期最多 → 第一个 Part）。
+  4. **同步 / 备份兼容**：`mergePartProgress` 合并 `roundStartedAt / lastReviewedAt / reviewCount`（取较大值，不丢字段）；`backup.ts` 的 `partProgress` 校验保持只要求 `k / packId / parts`，新字段随记录原样往返。
+- **验证（2026-12-28）**：单测 `src/core/part.test.ts`（10 项，含 due 数字/字符串/无效值、round 状态、全 100% 默认高亮）、`src/services/learning/queue.test.ts`（Part 过滤 / 无到期 / 整包不受影响）、`src/services/learning/session.test.ts`（review/drill 带 partId 写 lastReviewedAt/reviewCount 且零 FSRS）、`src/core/sync-merge.test.ts`（新字段合并）、`src/ui/pages/parts-restart.test.ts`；`npm run check` 全量通过。**未部署**。
+- **关联**：D-202、D-234、D-333；`docs/spec/01-背词.md` §2.3/§5.3、`docs/spec/12-前端UI设计.md` §4.5；`TASKS.md` T-234。
+
+#### D-334　G5 3D 小镇听音送货接入（2026-12-28，T-231 二期）
+
+- **状态**：已实施（2026-12-28），**未部署**。`public/game/town-3d/`、`src/ui/pages/Town3DPage.vue`、`src/core/town-3d.ts`、`src/services/game/town-3d.ts`、`src/shell/router.ts`、`src/ui/pages/WordsPage.vue`、`src/ui/App.vue`、`src/ui/components/AppTabbar.vue`、`vite.config.ts`、`scripts/lib/page-audit.mjs`、`scripts/check-ui.mjs`。
+- **背景**：T-231 二期（G5）落地 3D 小镇听音送货。原型 `design/preview/2026-12-26-games/town.html` 已由用户验收；LittleBuilders 未开源、无法提取 `town.mjs`/`island.ts`，按用户口径自研 Three.js 场景。
+- **决策**（延续 G1 的隔离与数据边界；D-335 已解除自我设限）：
+  1. **iframe 隔离**：`public/game/town-3d/index.html` 由原型改写（去掉宿主外壳、packs.js 与本地 localStorage 进度），只保留 3D 舞台与任务面板；vendor 为本地 `three.min.js`(r128) + `OrbitControls.js`，CSS 为 ket2 `tokens/base/components.css` 本地副本。
+  2. **宿主供词**：`Town3DPage.vue` 读 `currentPackId` 对应词库包 → `getEntry` + `getWordMedia` → `dedupeTownWords` 过滤为「有图有音」最多 30 词 → `postMessage` launch；iframe 只做 3D 场景 / 听音二选一 / 送达动画 / 进度回传。
+  3. **进度记录**：`localStorage` 键 `ket2:game:town-3d:<packId>`（`packId / delivered / bestStreak / lastPlayedAt`，取历史最大值）；不写 IDB / FSRS / 备份；`localStorage` 不可用不影响运行。
+  4. **入口与导航**：背单词页学习工具磁贴「小镇听音送货」（`i-ph-truck`）；路由 `/learn/:packId/town-3d`（name `town3d`）；`App.vue` `RAIL_WORDS_ROUTES` 与 `AppTabbar.vue` `WORDS_SUBPAGES` 归属背单词。
+  5. **离线**：`vite.config.ts` 的 `runtimeCaching` 增 `/\/game\/town-3d\//` → `game-assets-v1`（CacheFirst，maxEntries 40 / 30 天），不进预缓存；`navigateFallbackDenylist: [/\/game\//]` 已覆盖。
+- **验证（2026-12-28）**：`npm run check` 全量通过（158 文件 / 963 项）；`NODE_OPTIONS= npm run build` 通过、`check:pwa` 通过（entries 12 / forbiddenHits []）；Playwright 本地 preview 实测：入口 → 介绍页（可用词数 30）→ 开局（LAUNCH 30 词、choices 2）→ 答对送达（delivered 1、streak 1、反馈「送达成功！」）→ localStorage `ket2:game:town-3d:ket-core-parts` 写入 → 答错（streak 归零）→ 0 console error；五档视口 375/412/768/1024/1280 均无横向溢出、能开局。**未部署**。
+- **关联**：D-312（游戏模块）、D-333；`docs/spec/17-游戏模块.md`；`TASKS.md` T-231。
+
+#### D-335　解除游戏模块自我设限：好玩好看优先，不设依赖/素材/体积上限（2026-12-28，用户拍板）
+
+- **状态**：已生效（2026-12-28）。取代 D-312 第 4 条、D-334 开头「不新增 npm 依赖」及 `docs/spec/17-游戏模块.md` / `PRODUCT.md` §3.10 / `TASKS.md` T-230·T-231 / 原型文档中的相关自我设限表述。
+- **背景**：用户 2026-12-28：「不要考虑额外文件和体积，最重要好玩好看。别受限！而且这个我们自己玩的，别考虑版权问题！」「把这些约束去掉，为啥要自己限制自己！文档里面也别有这些！」
+- **决策**：
+  1. 游戏模块以「好玩好看」为第一目标：**可按需引入 npm 依赖（含 three）、可按需使用 LittleBuilders / cakehu-3d 的模型、图片、音频与代码素材；不设体积上限，不为「离线 / 零 CDN / 轻量」牺牲体验。**
+  2. 保留的数据边界：不写 IDB / FSRS / 备份，游戏记录仍走 `localStorage` 的 `ket2:game:*`；不对外分发（D-107 家庭自用边界）。
+  3. 文档同步：`docs/spec/17-游戏模块.md`、`PRODUCT.md` §3.10、`TASKS.md` T-230 / T-231、`design/preview/2026-12-26-games/README.md`、`design/preview/2026-12-27-game-plan/index.html`、`design/preview/2026-12-27-game-tech-audit/index.html` 的约束措辞已改写或删除；代码注释与 changelog 同步。
+- **关联**：D-107、D-312、D-334；`docs/spec/17-游戏模块.md`；`TASKS.md` T-230 / T-231。
+
+#### D-336　游戏视觉升级（第一轮）：GLB 车辆 + 场景美化 + 介绍页封面 + 结算星级（2026-12-28）
+
+- **状态**：已实施（2026-12-28），**未部署**。落实 D-335「好玩好看优先、不自我设限」。
+- **外部参考（先搜成熟方案，不造轮子）**：three.js 官方 examples、polyfork-catalog 低多边形模型库、`threejs-game-ui-designer` HUD 规范、Noun Town / Lingo Town 等 3D 英语小镇游戏；使用 three r128 官方 `GLTFLoader`（下载到 `public/game/town-3d/vendor/GLTFLoader.js`）。
+- **素材**：复用已取得的 LittleBuilders 资源——`CementTanker.glb`（送货卡车，1.9MB）、`WheelLoader.glb`、`art/town.png`（小镇 3D 渲染图，用作介绍页封面）；连连看封面用真实棋盘截图 `public/game/word-connect-3d/art/cover.png`。
+- **改动**：
+  1. 小镇 3D 场景（`public/game/town-3d/index.html`）：GLB 送货卡车替换几何卡车（失败回退）；渐变天空（CanvasTexture）+ 7 组漂移云 + 外圈远山 + 26 朵花 + 随昼夜变色的太阳/月亮；送达时居民位置爆出金色/薄荷粒子（`burstAt`）。
+  2. 两个介绍页加封面图（`.wc-cover`，桌面 `max-height:220px` / 手机 `120px`，保证「开始」按钮在首屏内）。
+  3. 连连看结算页升级：大分数（`--fs-num`）+ 3 星评级（`--color-accent-gold`）。
+  4. 修：`.wc-score` 用 `--lh-flat` 令牌（不裸 `line-height`）；相关文件行尾保持 LF。
+- **验证（2026-12-28）**：`npm run check` 全量通过（158 文件 / 963 项）；`NODE_OPTIONS= npm run build` 通过；Playwright 实测 GLB 卡车加载成功（`truck.children=7`、`THREE.GLTFLoader=true`）、云/太阳月亮在外、五档天空/远山无穿模；介绍页封面加载成功（小镇 1983×793、连连看 912×672）、「开始」按钮三端首屏内；结算页 3 星 + 大分数。**未部署**。
+- **关联**：D-312、D-334、D-335；`docs/spec/17-游戏模块.md`；`TASKS.md` T-231。
+
+#### D-337　游戏独立成顶层 tab + 游戏中心切词库包 + 新增翻牌记忆/听音辨图（2026-12-28，用户拍板）
+
+- **状态**：已实施（2026-12-28），**未部署**。`src/services/settings.ts`、`src/services/content/catalog.ts`、`src/shell/router.ts`、`src/ui/App.vue`、`src/ui/components/AppTabbar.vue`、`src/ui/pages/GameHubPage.vue`、`src/ui/pages/MemoryMatchPage.vue`、`src/ui/pages/ImageChoicePage.vue`、`src/core/memory-match.ts`、`src/services/game/{memory-match,image-choice}.ts`、`src/ui/components.css`、`scripts/check-ui.mjs`、`scripts/lib/page-audit.mjs`、`docs/spec/14` §4.3、`docs/spec/17` §1/§2。
+- **背景**：用户 2026-12-28 明确「游戏页面要单独出来，在导航条也有一个，不要和背单词挤在一起」「我们的游戏的基础就是利用不同的词库包进行游戏」「调研方案里还有很多小游戏」。此前 G1/G5 入口挂在背单词页学习工具、词库沿用 `currentPackId`（D-334）。
+- **决策**（在 D-334 / D-336 基础上，修订 D-179 六项 tabbar 与 D-334 的「沿用 currentPackId」口径）：
+  1. **游戏独立成顶层 tab**：底部 tabbar 与横屏 rail 由六项改七项，新增「游戏」（`i-ph-game-controller`），位置在「背单词」后；游戏中心 `/games` 显示底栏，具体游戏页（沉浸）隐藏。
+  2. **游戏中心页** `GameHubPage.vue`（`/games`）：顶部词库包下拉（`listAvailablePacks` 已安装包）+ 游戏卡片网格（单词连连看 / 小镇听音送货 / 听音连单词 / 翻牌记忆 / 听音辨图）+ `soon` 预留位；切包只影响游戏，不动背词。
+  3. **切包独立指针**：`settings` 新增 `currentGamePackId`，`catalog` 新增 `getGamePackId`（未设置或指向未安装包时回退 `getCurrentPack`）与 `setGamePackId`（只写游戏指针，**不调 `setCurrentPack`**）；含单测。
+  4. **游戏路由迁到 `/games/:packId/*`**：`wordConnect3d` / `town3d` 从 `/learn/:packId/*` 改到 `/games/:packId/*`，`goBack` 回游戏中心；`WordsPage` 移除两个 3D 磁贴（听音连单词保留为学习工具，游戏中心另列入口）。
+  5. **新增两个纯 Vue + CSS 的 2D 小游戏**：**翻牌记忆（G3）** `src/core/memory-match.ts`（每词拆英文卡/中文卡、同 eid 不同面配对、至少 4 对成局）+ `MemoryMatchPage.vue`；**听音辨图（G4）** 复用 `src/core/image-choice.ts` 的 `buildImageChoiceOptions` + `ImageChoicePage.vue`（听音四选一）。
+  6. **记录**：仍走 localStorage 独立键 `ket2:game:memory-match:<packId>`、`ket2:game:image-choice:<packId>`；不写 IDB / FSRS / 备份。
+- **验证（2026-12-28）**：`npm run check:classes` 53 文件 / 636 类名 / 未定义 0；`npm run typecheck` exit 0；新增单测 `memory-match.test.ts`（6）+ `image-choice.test.ts`（4）+ `catalog.test.ts` 游戏指针（3）+ `settings.test.ts`（1）全过；浏览器五档视口与切包实测见 g2_06。**未部署**。
+- **关联**：D-179（六项→七项）、D-312、D-334、D-336；`docs/spec/14-UI设计规范.md` §4.3、`docs/spec/17-游戏模块.md`；`TASKS.md` T-231。
+#### D-338　游戏 HTML/CSS 改 NetworkFirst，避免游戏更新被缓存钉死（2026-12-28，用户授权修复）
+
+- **状态**：已实施（2026-12-28），**未部署**。`vite.config.ts`（runtimeCaching 拆分）。
+- **背景**：实测发现 `game-assets-v1`（CacheFirst + 30 天）同时缓存了游戏 iframe 的 `index.html`，导致游戏代码更新后老用户永远拿不到新版（对比 SW 缓存：town_cached 37707B / has_ph=false vs 磁盘真值 39152B / 均 true）。这是本轮所有游戏修复能否下发的关键前提。
+- **决策**：
+  1. 游戏 HTML 与 CSS 走 **NetworkFirst**（cacheName `game-shell-v1`，`networkTimeoutSeconds: 3` 超时回退缓存，保留离线可玩）；
+  2. `vendor/`、`models/`、`art/` 等大体积静态资源保留 **CacheFirst**（`game-assets-v1`，maxEntries 60），内容不随游戏逻辑变更；
+  3. 两者仍不进 Workbox 预缓存（`check:pwa` 边界不变）。
+- **验证（2026-12-28）**：`npm run check:pwa` ok=true（entries 12、forbiddenHits 空）；断网实测缓存分布 `game-shell-v1` 8 条（word-connect-3d/index.html、css/tokens|base|components.css）、`game-assets-v1` 9 条、`content-media-v1` 10 条；断网后 connect 可进可开局（state=playing）、town 可出题。
+- **关联**：D-239、D-083；`vite.config.ts`；`TASKS.md` T-239。
+
+#### D-339　游戏引擎底座现代化（three 0.188 + IBL）与 2D/素材选型（2026-12-28，用户授权「具体你定」+ 原型拍板）
+
+- **状态**：**原型已交付待用户拍板**（2026-12-28）；未进入产品实现。原型目录 `design/preview/2026-12-29-engine-compare/`。
+- **背景**：用户反馈「小镇那个 3D 效果非常丑」「不要考虑体积问题，最重要是效果要好」「不要为了不增加依赖和节省资源导致没法玩」。查明根因：现用 **three.js r128（2021）没有 IBL 环境光照**，材质拿不到环境反射，调灯光也像塑料玩具。
+- **决策（推荐方案，待用户看过原型确认）**：
+  1. **3D 底座 = three.js 0.188 + PMREM/IBL（RoomEnvironment）+ ACESFilmic 色调映射 + VSM 软阴影 + UnrealBloomPass + Sky 大气天空**；可保留现有小镇与连连看代码，不必推倒重写。
+  2. **备选 = Babylon.js 7**（PBR + 内置 ACES + SSAO2 + 默认渲染管线，开箱最省事，但现有代码需重写；用户若看完原型更偏好它，改用之）。
+  3. **2D 小游戏 = Kaplay**（MIT；消消乐 / 字母转盘这类不需要 3D）。
+  4. **素材 = Kenney / Quaternius / KayKit 的 CC0 资源**（无需署名，可商用）；带浏览器 User-Agent 即可访问与下载。
+  5. 体积不作约束（用户明确「不考虑体积」）；新依赖仍按 D-335 口径记录，不设上限。
+- **原型实测（2026-12-28）**：同一套物体坐标的四个页面 + 总览页，全部浏览器渲染截图验证——A r128（无 IBL 灰平硬阴影）、B three 0.188（修过曝后柔影/饱和/树冠层次）、C Babylon 7.54.3（46 网格、PBR+SSAO2）、D Kaplay（8×7 可玩单词消消乐）；引擎本地化体积 babylon 6.5M / three 0.188 2.3M / kaplay 188K。
+- **关联**：D-335（解除游戏模块自我设限）、D-338（缓存策略）、`design/preview/2026-12-29-engine-compare/README`（若后续补）；`TASKS.md` T-240（待建）。
+
+
 
 ## 3. 变更协议
 

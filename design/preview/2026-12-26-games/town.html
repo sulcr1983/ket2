@@ -3,420 +3,509 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-<title>3D 小镇听音送货 · 原型（design/preview）</title>
+<title>3D 小镇听音送货 · 小S英语 V3（系统内页原型）</title>
+<link rel="stylesheet" href="../../../src/ui/tokens.css" />
+<link rel="stylesheet" href="../../../src/ui/base.css" />
+<link rel="stylesheet" href="../../../src/ui/components.css" />
+<script src="packs.js"></script>
+<script src="vendor/three.min.js"></script>
+<script src="vendor/OrbitControls.js"></script>
 <style>
-:root{
-  --brand:#0d3b2e; --brand-2:#2f7d5f; --brand-50:#e8f3ec;
-  --mint:#3f8f68; --sky:#3d6fb0; --sky-bg:#e8f0fb;
-  --amber:#b6791f; --amber-bg:#fbf1de; --coral:#bd5142; --coral-bg:#fbe7e3;
-  --ink:#14211b; --muted:#5f6d64; --line:#dfe6e1; --glass-fill:rgba(255,255,255,.78);
-  --glass-line:rgba(255,255,255,.85); --shadow:0 12px 32px rgba(20,45,35,.10);
-  --r-lg:22px; --r-md:16px; --r-sm:12px;
-  --fs-h1:26px; --fs-h2:20px; --fs-body:16px; --fs-meta:13px;
-  --font:"PingFang SC","Microsoft YaHei",-apple-system,"Segoe UI",Roboto,system-ui,sans-serif;
+/* ket2 系统内页外壳：与 home.html 三端一致；本段仅补小镇舞台与任务栏 */
+[hidden]{display:none !important}
+.game-app{min-height:100dvh;background:var(--ambient-bg-game);background-attachment:fixed;container:app / inline-size}
+.game-rail{position:fixed;left:0;top:0;bottom:0;width:var(--rail-w);display:none;flex-direction:column;align-items:center;gap:var(--space-1);padding:var(--space-3) 0;background:var(--glass-fill-nav);backdrop-filter:var(--glass-blur-nav);-webkit-backdrop-filter:var(--glass-blur-nav);border-right:var(--border-w) solid var(--glass-border);z-index:var(--z-sticky)}
+.game-rail__item{width:72px;min-height:66px;border:none;border-radius:var(--radius-ctl);background:transparent;color:var(--color-text-muted);font-family:inherit;font-size:var(--fs-tab);font-weight:var(--fw-bold);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;cursor:pointer}
+.game-rail__item.is-on{color:var(--color-primary);background:var(--color-primary-container)}
+.game-body{min-height:100dvh;display:flex;flex-direction:column}
+.game-topbar{position:sticky;top:0;z-index:var(--z-sticky);display:flex;align-items:center;gap:var(--space-2);padding:var(--space-2) var(--space-4);min-height:var(--topbar-h);background:var(--glass-fill-nav);backdrop-filter:var(--glass-blur-nav);-webkit-backdrop-filter:var(--glass-blur-nav);border-bottom:var(--border-w) solid var(--glass-border);box-shadow:inset 0 1px 0 var(--glass-highlight)}
+.game-topbar__title{font-size:var(--fs-h2);font-weight:var(--fw-bold);color:var(--color-primary);display:flex;align-items:center;gap:var(--space-2);white-space:nowrap}
+.game-topbar__spacer{flex:1}
+.game-packselect{font-family:inherit;font-size:var(--fs-meta);font-weight:var(--fw-bold);color:var(--color-primary);background:var(--color-surface);border:1px solid var(--color-control-border);border-radius:var(--radius-pill);padding:6px 28px 6px 12px;min-height:40px;max-width:min(280px,46vw);cursor:pointer}
+.game-main{flex:1;padding:var(--space-3) var(--page-pad) calc(var(--tabbar-h) + var(--space-6));display:flex;justify-content:center}
+.game-wrap{width:100%;max-width:1120px;display:flex;flex-direction:column;gap:var(--space-3)}
+.game-tabbar{position:fixed;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom));z-index:var(--z-sticky);height:var(--tabbar-h);display:flex;align-items:center;justify-content:space-around;border-radius:var(--radius-card);background:var(--glass-fill-nav);backdrop-filter:var(--glass-blur-nav);-webkit-backdrop-filter:var(--glass-blur-nav);border:var(--border-w) solid var(--glass-border);box-shadow:var(--shadow-card)}
+.game-tabbar .tab{flex:1;min-height:48px;border:none;background:transparent;color:var(--color-text-muted);font-family:inherit;font-size:var(--fs-tab);font-weight:var(--fw-bold);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;cursor:pointer}
+.game-tabbar .tab.is-active{color:var(--color-primary)}
+/* 小镇主舞台 */
+.town-stage{position:relative;width:100%;height:min(46dvh,360px);min-height:260px;border-radius:var(--radius-hero);overflow:hidden;background:var(--color-accent-mint-container);box-shadow:var(--shadow-card);border:var(--border-w) solid var(--glass-border)}
+.town-stage canvas{display:block;width:100%;height:100%;touch-action:none;cursor:grab}
+.town-stage canvas:active{cursor:grabbing}
+.town-stage__hint{position:absolute;left:50%;bottom:var(--space-2);transform:translateX(-50%);padding:5px 12px;border-radius:var(--radius-pill);background:var(--glass-fill-nav);color:var(--color-text-muted);font-size:var(--fs-tab);font-weight:var(--fw-bold);pointer-events:none;white-space:nowrap;max-width:92%;overflow:hidden;text-overflow:ellipsis}
+.town-bubble{position:absolute;z-index:4;pointer-events:none;transform:translate(-50%,-125%);padding:6px 11px;border-radius:var(--radius-row);background:var(--color-surface);color:var(--color-primary);border:var(--border-w) solid var(--color-control-border);box-shadow:var(--shadow-float);font-size:var(--fs-meta);font-weight:var(--fw-bold);opacity:0;transition:opacity var(--dur-base) var(--ease-out),transform var(--dur-base) var(--ease-out);white-space:nowrap}
+.town-bubble.on{opacity:1;transform:translate(-50%,-155%)}
+.town-side{display:flex;flex-direction:column;gap:var(--space-3)}
+.town-card{padding:var(--space-3);border-radius:var(--radius-card);background:var(--glass-fill);border:var(--border-w) solid var(--glass-border);box-shadow:var(--shadow-card)}
+.town-hud{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--space-2)}
+.town-stat{display:flex;flex-direction:column;gap:2px;padding:var(--space-2) var(--space-3);border-radius:var(--radius-row);background:var(--color-surface);border:var(--border-w) solid var(--color-line)}
+.town-stat span{font-size:var(--fs-tab);color:var(--color-text-subtle)}
+.town-stat b{font-size:var(--fs-h2);font-weight:var(--fw-bold);line-height:1;color:var(--color-primary)}
+.town-request__top{display:flex;align-items:center;justify-content:space-between;gap:var(--space-2)}
+.town-request__top b{font-size:var(--fs-body);font-weight:var(--fw-bold)}
+.town-request p{margin:var(--space-1) 0 0;font-size:var(--fs-meta);color:var(--color-text-muted);line-height:var(--lh-body)}
+.town-play{margin-top:var(--space-3);width:100%;min-height:48px}
+.town-choices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--space-2);margin-top:var(--space-3)}
+.town-choice{display:flex;flex-direction:column;align-items:center;gap:var(--space-1);padding:var(--space-2);min-height:132px;border-radius:var(--radius-row);background:var(--color-surface);border:2px solid var(--color-control-border);font-family:inherit;cursor:pointer;color:var(--color-text);transition:transform var(--dur-fast) var(--ease-out),border-color var(--dur-fast) var(--ease-out)}
+.town-choice img{width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:var(--radius-ctl);background:var(--color-surface-muted)}
+.town-choice__label{font-size:var(--fs-meta);font-weight:var(--fw-bold);color:var(--color-primary)}
+.town-choice__state{min-height:18px;font-size:var(--fs-tab);font-weight:var(--fw-bold)}
+.town-choice.is-right{border-color:var(--color-primary);background:var(--color-primary-container)}
+.town-choice.is-wrong{border-color:var(--color-state-danger);background:var(--color-state-danger-container);animation:town-shake 320ms var(--ease-out)}
+.town-choice:disabled{opacity:.65;cursor:default}
+@keyframes town-shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.town-feedback{margin-top:var(--space-2);min-height:24px;font-size:var(--fs-meta);font-weight:var(--fw-bold);color:var(--color-primary)}
+.town-feedback.is-bad{color:var(--color-state-danger)}
+.town-row{display:flex;gap:var(--space-2);flex-wrap:wrap}
+.town-row .btn{flex:1;min-width:88px;min-height:44px}
+.town-chiprow{display:flex;gap:var(--space-1);flex-wrap:wrap}
+.town-daybtn{flex:1;min-height:44px;border-radius:var(--radius-ctl);border:1px solid var(--color-control-border);background:var(--color-surface);font-family:inherit;font-size:var(--fs-meta);font-weight:var(--fw-bold);color:var(--color-text-muted);cursor:pointer}
+.town-daybtn.is-on{background:var(--color-primary);color:var(--color-on-primary);border-color:var(--color-primary)}
+.town-note{font-size:var(--fs-tab);color:var(--color-text-subtle);line-height:var(--lh-body);margin:var(--space-1) 0 0}
+.town-toast{position:fixed;left:50%;bottom:calc(var(--tabbar-h) + 24px);transform:translateX(-50%);z-index:var(--z-sticky);padding:8px 16px;border-radius:var(--radius-pill);background:var(--color-primary);color:var(--color-on-primary);font-size:var(--fs-meta);font-weight:var(--fw-bold);opacity:0;pointer-events:none;transition:opacity var(--dur-base) var(--ease-out)}
+.town-toast.on{opacity:1}
+.game-app :is(a,button,select):focus-visible{outline:3px solid var(--color-primary);outline-offset:2px;border-radius:var(--radius-ctl)}
+.game-app :is(a,button,select){touch-action:manipulation}
+/* 移动端：单列 */
+/* 平板竖屏 768–1023：主区 + 右侧辅助栏，保留底部 tabbar */
+@container app (min-width: 768px){
+  .game-wrap{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(0,1fr);gap:var(--space-4);align-items:start}
+  .town-stage{height:min(64dvh,540px);min-height:380px}
+  .town-card{padding:var(--space-4)}
 }
-*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-html,body{margin:0;height:100%;overflow:hidden;font-family:var(--font);color:var(--ink);background:#f2f5f3}
-body{background:radial-gradient(900px 600px at 10% -10%,#dff0e7 0%,transparent 60%),radial-gradient(800px 500px at 100% 0%,#e6edfb 0%,transparent 55%),linear-gradient(180deg,#f6faf7 0%,#f2f5f3 100%)}
-.app{display:flex;flex-direction:column;height:100%;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
-.topbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:10px 14px;background:var(--glass-fill);backdrop-filter:blur(18px);border-bottom:1px solid var(--line);z-index:5}
-.brand{display:flex;align-items:center;gap:8px;font-weight:800;color:var(--brand);font-size:var(--fs-h2);white-space:nowrap}
-.brand__mark{width:32px;height:32px;border-radius:10px;background:linear-gradient(135deg,var(--brand),var(--brand-2));color:#fff;display:grid;place-items:center;font-size:16px}
-.pill{display:inline-flex;align-items:center;gap:6px;padding:5px 11px;border-radius:999px;background:var(--brand-50);color:var(--brand);font-size:var(--fs-meta);font-weight:700;border:1px solid #cfe4d7;white-space:nowrap}
-select{font-family:inherit;font-size:var(--fs-meta);font-weight:700;color:var(--brand);background:#fff;border:1px solid #cfe4d7;border-radius:999px;padding:7px 28px 7px 12px;min-height:36px;max-width:42vw}
-.btn{font-family:inherit;font-weight:700;color:var(--ink);background:#fff;border:1px solid var(--line);border-radius:var(--r-sm);min-height:44px;padding:0 14px;font-size:var(--fs-body);cursor:pointer;white-space:nowrap;transition:transform .12s,box-shadow .12s}
-.btn:hover{box-shadow:var(--shadow)}
-.btn:active{transform:translateY(2px)}
-.btn--primary{background:linear-gradient(135deg,var(--brand),var(--brand-2));color:#fff;border-color:transparent}
-.btn--sm{min-height:36px;padding:0 10px;font-size:var(--fs-meta)}
-.spacer{flex:1}
-.hud{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
-.stat{display:flex;flex-direction:column;line-height:1.15;background:var(--glass-fill);border:1px solid var(--line);border-radius:var(--r-sm);padding:6px 12px;min-width:64px}
-.stat b{font-size:var(--fs-h2);color:var(--brand)}
-.stat span{font-size:11px;color:var(--muted)}
-.main{position:relative;flex:1;min-height:0;display:flex;overflow:hidden}
-.stage{position:relative;flex:1;min-width:0;min-height:0;touch-action:none;cursor:grab}
-.stage:active{cursor:grabbing}
-#town{display:block;width:100%;height:100%}
-.stage__hint{position:absolute;left:50%;bottom:10px;transform:translateX(-50%);font-size:12px;color:var(--muted);background:var(--glass-fill);border:1px solid var(--line);border-radius:999px;padding:5px 12px;pointer-events:none;white-space:nowrap;max-width:92%;overflow:hidden;text-overflow:ellipsis}
-.side{width:326px;flex:none;display:flex;flex-direction:column;gap:10px;padding:12px;overflow-y:auto;background:var(--glass-fill);backdrop-filter:blur(18px);border-left:1px solid var(--line)}
-.request{background:rgba(255,255,255,.94);border:1px solid var(--line);border-radius:var(--r-md);padding:14px;box-shadow:0 4px 14px rgba(20,45,35,.06)}
-.request__tag{font-size:11px;font-weight:800;color:var(--mint);letter-spacing:.6px}
-.request__title{margin:6px 0 4px;font-size:var(--fs-h2);color:var(--brand)}
-.request__sub{font-size:var(--fs-meta);color:var(--muted);line-height:1.5;margin:0}
-.playrow{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
-.choicebox{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.choice{display:flex;flex-direction:column;align-items:center;gap:6px;padding:8px;border-radius:var(--r-md);border:2px solid var(--line);background:#fff;cursor:pointer;font-family:inherit;color:var(--ink);transition:transform .12s,border-color .12s,box-shadow .12s}
-.choice:hover{border-color:var(--mint);box-shadow:var(--shadow)}
-.choice:active{transform:scale(.97)}
-.choice img{width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:12px;background:#eef3ef}
-.choice__ph{width:100%;aspect-ratio:1/1;border-radius:12px;background:var(--brand-50);display:grid;place-items:center;font-size:34px}
-.choice b{font-size:var(--fs-meta);color:var(--brand)}
-.choice.wrong{border-color:var(--coral);background:var(--coral-bg)}
-.choice.right{border-color:var(--mint);background:var(--mint-bg)}
-.dayrow{display:flex;gap:6px;flex-wrap:wrap}
-.daybtn{flex:1;min-height:36px;border-radius:10px;border:1px solid var(--line);background:#fff;font-family:inherit;font-size:var(--fs-meta);font-weight:700;color:var(--muted);cursor:pointer}
-.daybtn.on{background:var(--brand);color:#fff;border-color:var(--brand)}
-.note{font-size:11px;color:var(--muted);line-height:1.5;padding:2px 0}
-.footbar{display:flex;gap:8px;align-items:center;justify-content:center;padding:8px 12px;background:var(--glass-fill);border-top:1px solid var(--line);flex-wrap:wrap}
-.toast{position:fixed;left:50%;bottom:74px;transform:translateX(-50%);background:rgba(20,59,46,.92);color:#fff;padding:8px 16px;border-radius:999px;font-size:var(--fs-meta);z-index:40;opacity:0;transition:opacity .2s;pointer-events:none;max-width:90vw;text-align:center}
-.toast.on{opacity:1}
-.bubble{position:absolute;z-index:6;pointer-events:none;background:rgba(255,255,255,.95);border:1px solid var(--line);border-radius:12px;padding:6px 10px;font-size:var(--fs-meta);font-weight:800;color:var(--brand);box-shadow:var(--shadow);opacity:0;transition:opacity .3s,transform .3s;transform:translate(-50%,-100%)}
-.bubble.on{opacity:1;transform:translate(-50%,-125%)}
-@media (max-width:900px){
-  .main{flex-direction:column}
-  .side{width:100%;border-left:none;border-top:1px solid var(--line);flex-direction:column;align-items:stretch;padding:8px;gap:8px;overflow-x:hidden;overflow-y:auto}
-  .request,.choicebox,.daybox{min-width:0;width:100%}
-  .choicebox{grid-template-columns:repeat(2,minmax(110px,1fr))}
-  .choice img,.choice__ph{height:84px;aspect-ratio:auto}
-  .daybox{min-width:170px}
+/* 平板横屏 ≥1024 landscape：左 rail 常驻、隐藏 tabbar；主区 + 右侧任务栏 */
+@media (min-width: 1024px) and (orientation: landscape){
+  .game-rail{display:flex}
+  .game-body{padding-left:var(--rail-w)}
+  .game-tabbar{display:none}
 }
-@media (max-width:520px){
-  .brand{font-size:var(--fs-h2)}
-  .topbar{padding:8px 10px;gap:6px}
-  .stat{padding:4px 8px;min-width:54px}
-  .stat b{font-size:var(--fs-body)}
-  .footbar{padding:6px 8px}
+@container app (min-width: 1024px) and (orientation: landscape){
+  .game-main{padding:var(--space-5) 28px var(--space-6)}
+  .game-wrap{display:grid;grid-template-columns:minmax(0,1fr) calc(var(--tap-opt) * 4 + var(--space-5));gap:var(--space-5);align-items:start}
+  .town-stage{height:min(74dvh,620px);min-height:440px}
 }
+@media (max-width: 767px){
+  .game-topbar{gap:6px;padding:var(--space-2) var(--space-3);flex-wrap:nowrap}
+  .game-topbar .chip,.game-topbar .chip--mint{display:none}
+  .game-topbar .btn--sm{width:36px;height:36px;min-height:36px;flex:none;padding:0;overflow:hidden}
+  .game-topbar .btn--sm span,.game-topbar .btn--sm b{display:none}
+  .game-topbar__title{font-size:var(--fs-body);gap:4px;white-space:nowrap}
+  .game-packselect{max-width:min(140px,42vw);font-size:var(--fs-tab)}
+  .game-main{padding-bottom:calc(var(--tabbar-h) + var(--space-8))}
+}
+@media (prefers-reduced-motion: reduce){.town-choice.is-wrong{animation:none!important}.town-bubble,.town-toast{transition:none!important}}
+@media (prefers-reduced-transparency: reduce){.game-topbar,.game-rail,.game-tabbar{backdrop-filter:none!important;background:var(--color-surface)!important}}
 </style>
 </head>
 <body>
-<div class="app">
-  <header class="topbar">
-    <div class="brand"><span class="brand__mark">🏠</span>小镇听音送货</div>
-    <select id="packSel" aria-label="切换词库包"></select>
-    <span class="pill" id="packCount">—</span>
-    <div class="spacer"></div>
-    <div class="hud">
-      <div class="stat"><b id="delivered">0</b><span>已送达</span></div>
-      <div class="stat"><b id="streak">0</b><span>连对</span></div>
-      <div class="stat"><b id="trees">0</b><span>新增树</span></div>
-    </div>
-  </header>
-  <div class="main">
-    <div class="stage" id="stage">
-      <canvas id="town"></canvas>
-      <div class="bubble" id="bubble"></div>
-      <div class="stage__hint" id="stageHint">拖动旋转 · 滚轮/双指缩放 · 点居民听请求 · 选对应图卡送货</div>
-    </div>
-    <aside class="side">
-      <div class="request">
-        <div class="request__tag" id="reqTag">居民请求 #1</div>
-        <div class="request__title">🔊 听音，帮居民找对东西</div>
-        <p class="request__sub" id="reqSub">点「播放请求」听英文单词，再从两张图卡中选出正确的一张。点小镇里的居民也可以切换任务。</p>
-        <div class="playrow">
-          <button class="btn btn--primary btn--sm" id="btnPlay">🔊 播放请求</button>
-          <button class="btn btn--sm" id="btnAsk">👋 找下一位居民</button>
-        </div>
+<div class="game-app app">
+  <a class="skip-link" href="#main">跳到主要内容</a>
+  <nav class="game-rail" aria-label="侧边主导航">
+    <button class="game-rail__item" type="button" data-nav="home" aria-label="首页"><svg class="ph-icon" width="20" height="20" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path fill="currentColor" d="m219.31 108.68l-80-80a16 16 0 0 0-22.62 0l-80 80A15.87 15.87 0 0 0 32 120v96a8 8 0 0 0 8 8h64a8 8 0 0 0 8-8v-56h32v56a8 8 0 0 0 8 8h64a8 8 0 0 0 8-8v-96a15.87 15.87 0 0 0-4.69-11.32M208 208h-48v-56a8 8 0 0 0-8-8h-48a8 8 0 0 0-8 8v56H48v-88l80-80l80 80Z"/></svg><span>首页</span></button>
+    <button class="game-rail__item" type="button" data-nav="words" aria-label="背单词"><svg class="ph-icon" width="20" height="20" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path fill="currentColor" d="m231.65 194.55l-33.19-157.8a16 16 0 0 0-19-12.39l-46.81 10.06a16.08 16.08 0 0 0-12.3 19l33.19 157.8A16 16 0 0 0 169.16 224a16.3 16.3 0 0 0 3.38-.36l46.81-10.06a16.09 16.09 0 0 0 12.3-19.03M136 50.15v-.09l46.8-10l3.33 15.87L139.33 66Zm6.62 31.47l46.82-10.05l3.34 15.9L146 97.53Zm6.64 31.57l46.82-10.06l13.3 63.24l-46.82 10.06ZM216 197.94l-46.8 10l-3.33-15.87l46.8-10.07l3.33 15.85zM104 32H56a16 16 0 0 0-16 16v160a16 16 0 0 0 16 16h48a16 16 0 0 0 16-16V48a16 16 0 0 0-16-16M56 48h48v16H56Zm0 32h48v96H56Zm48 128H56v-16h48z"/></svg><span>背单词</span></button>
+    <button class="game-rail__item is-on" type="button" data-nav="games" aria-label="游戏"><svg class="ph-icon" width="20" height="20" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path fill="currentColor" d="M176 112h-24a8 8 0 0 1 0-16h24a8 8 0 0 1 0 16m-72-16h-8v-8a8 8 0 0 0-16 0v8h-8a8 8 0 0 0 0 16h8v8a8 8 0 0 0 16 0v-8h8a8 8 0 0 0 0-16m137.48 104.65a36 36 0 0 1-54.94 4.81c-.12-.12-.24-.24-.35-.37L146.48 160h-37l-39.67 45.09l-.35.37A36.08 36.08 0 0 1 44 216a36 36 0 0 1-35.44-42.25a.7.7 0 0 1 0-.14l16.37-84.09A59.88 59.88 0 0 1 83.89 40H172a60.08 60.08 0 0 1 59 49.25v.18l16.37 84.17a.7.7 0 0 1 0 .14a35.74 35.74 0 0 1-5.89 26.91M172 144a44 44 0 0 0 0-88H83.89a43.9 43.9 0 0 0-43.21 36.37v.13L24.3 176.59A20 20 0 0 0 58 194.3l41.92-47.59a8 8 0 0 1 6-2.71Zm59.7 32.59l-8.74-45A60 60 0 0 1 172 160h-4.2l30.2 34.31a20.09 20.09 0 0 0 17.46 5.39a20 20 0 0 0 16.23-23.11Z"/></svg><span>游戏</span></button>
+    <button class="game-rail__item" type="button" data-nav="stats" aria-label="统计"><svg class="ph-icon" width="20" height="20" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path fill="currentColor" d="M224 200h-8V40a8 8 0 0 0-8-8h-56a8 8 0 0 0-8 8v40H96a8 8 0 0 0-8 8v40H48a8 8 0 0 0-8 8v64h-8a8 8 0 0 0 0 16h192a8 8 0 0 0 0-16M160 48h40v152h-40Zm-56 48h40v104h-40Zm-48 48h32v56H56Z"/></svg><span>统计</span></button>
+    <button class="game-rail__item" type="button" data-nav="me" aria-label="我的"><svg class="ph-icon" width="20" height="20" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path fill="currentColor" d="M128 80a48 48 0 1 0 48 48a48.05 48.05 0 0 0-48-48m0 80a32 32 0 1 1 32-32a32 32 0 0 1-32 32m88-29.84q.06-2.16 0-4.32l14.92-18.64a8 8 0 0 0 1.48-7.06a107.2 107.2 0 0 0-10.88-26.25a8 8 0 0 0-6-3.93l-23.72-2.64q-1.48-1.56-3-3L186 40.54a8 8 0 0 0-3.94-6a107.7 107.7 0 0 0-26.25-10.87a8 8 0 0 0-7.06 1.49L130.16 40h-4.32L107.2 25.11a8 8 0 0 0-7.06-1.48a107.6 107.6 0 0 0-26.25 10.88a8 8 0 0 0-3.93 6l-2.64 23.76q-1.56 1.49-3 3L40.54 70a8 8 0 0 0-6 3.94a107.7 107.7 0 0 0-10.87 26.25a8 8 0 0 0 1.49 7.06L40 125.84v4.32L25.11 148.8a8 8 0 0 0-1.48 7.06a107.2 107.2 0 0 0 10.88 26.25a8 8 0 0 0 6 3.93l23.72 2.64q1.49 1.56 3 3L70 215.46a8 8 0 0 0 3.94 6a107.7 107.7 0 0 0 26.25 10.87a8 8 0 0 0 7.06-1.49L125.84 216q2.16.06 4.32 0l18.64 14.92a8 8 0 0 0 7.06 1.48a107.2 107.2 0 0 0 26.25-10.88a8 8 0 0 0 3.93-6l2.64-23.72q1.56-1.48 3-3l23.78-2.8a8 8 0 0 0 6-3.94a107.7 107.7 0 0 0 10.87-26.25a8 8 0 0 0-1.49-7.06Zm-16.1-6.5a74 74 0 0 1 0 8.68a8 8 0 0 0 1.74 5.48l14.19 17.73a91.6 91.6 0 0 1-6.23 15l-22.6 2.56a8 8 0 0 0-5.1 2.64a74 74 0 0 1-6.14 6.14a8 8 0 0 0-2.64 5.1l-2.51 22.58a91.3 91.3 0 0 1-15 6.23l-17.74-14.19a8 8 0 0 0-5-1.75h-.48a74 74 0 0 1-8.68 0a8 8 0 0 0-5.48 1.74l-17.78 14.2a91.6 91.6 0 0 1-15-6.23L82.89 187a8 8 0 0 0-2.64-5.1a74 74 0 0 1-6.14-6.14a8 8 0 0 0-5.1-2.64l-22.58-2.52a91.3 91.3 0 0 1-6.23-15l14.19-17.74a8 8 0 0 0 1.74-5.48a74 74 0 0 1 0-8.68a8 8 0 0 0-1.74-5.48L40.2 100.45a91.6 91.6 0 0 1 6.23-15L69 82.89a8 8 0 0 0 5.1-2.64a74 74 0 0 1 6.14-6.14A8 8 0 0 0 82.89 69l2.51-22.57a91.3 91.3 0 0 1 15-6.23l17.74 14.19a8 8 0 0 0 5.48 1.74a74 74 0 0 1 8.68 0a8 8 0 0 0 5.48-1.74l17.77-14.19a91.6 91.6 0 0 1 15 6.23L173.11 69a8 8 0 0 0 2.64 5.1a74 74 0 0 1 6.14 6.14a8 8 0 0 0 5.1 2.64l22.58 2.51a91.3 91.3 0 0 1 6.23 15l-14.19 17.74a8 8 0 0 0-1.74 5.53Z"/></svg><span>我的</span></button>
+  </nav>
+  <div class="game-body">
+    <header class="game-topbar">
+      <a class="btn btn--sm" href="home.html" aria-label="返回游戏首页"><svg class="ph-icon" width="20" height="20" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path fill="currentColor" d="M224 128a8 8 0 0 1-8 8H59.31l58.35 58.34a8 8 0 0 1-11.32 11.32l-72-72a8 8 0 0 1 0-11.32l72-72a8 8 0 0 1 11.32 11.32L59.31 120H216a8 8 0 0 1 8 8"/></svg> 返回</a>
+      <div class="game-topbar__title"><svg class="ph-icon" width="20" height="20" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path fill="currentColor" d="m219.31 108.68l-80-80a16 16 0 0 0-22.62 0l-80 80A15.87 15.87 0 0 0 32 120v96a8 8 0 0 0 8 8h64a8 8 0 0 0 8-8v-56h32v56a8 8 0 0 0 8 8h64a8 8 0 0 0 8-8v-96a15.87 15.87 0 0 0-4.69-11.32M208 208h-48v-56a8 8 0 0 0-8-8h-48a8 8 0 0 0-8 8v56H48v-88l80-80l80 80Z"/></svg><span>3D 小镇听音送货</span></div>
+      <div class="game-topbar__spacer"></div>
+      <label class="chip" for="packSel">练习词包</label>
+      <select id="packSel" class="game-packselect" aria-label="切换游戏练习词包"></select>
+      <span class="chip chip--mint" id="packHint">独立指针 · 不影响背词</span>
+    </header>
+    <main id="main" class="game-main">
+      <div class="game-wrap">
+        <section class="town-stage" id="stage" aria-label="3D 小镇场景，可拖动旋转与缩放">
+          <div id="scene"></div>
+          <div class="town-bubble" id="bubble" aria-live="polite"></div>
+          <div class="town-stage__hint">单指拖动旋转 · 双指/滚轮缩放 · 点居民切换订单</div>
+        </section>
+        <aside class="town-side" aria-label="送货任务与成绩">
+          <div class="town-card">
+            <div class="town-hud">
+              <div class="town-stat"><span>已送达</span><b id="statDelivered">0</b></div>
+              <div class="town-stat"><span>连对</span><b id="statStreak">0</b></div>
+              <div class="town-stat"><span>最佳连对</span><b id="statBest">0</b></div>
+            </div>
+          </div>
+          <div class="town-card">
+            <div class="town-request__top"><b id="residentName">居民订单</b><span class="chip chip--sky" id="taskIndex">第 1 单</span></div>
+            <p>听真实词音，把对应的词图送给 <b id="residentNameInline">居民</b>。</p>
+            <button class="btn btn--primary town-play" type="button" id="btnPlay"><svg class="ph-icon" width="20" height="20" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path fill="currentColor" d="M155.51 24.81a8 8 0 0 0-8.42.88L77.25 80H32a16 16 0 0 0-16 16v64a16 16 0 0 0 16 16h45.25l69.84 54.31A8 8 0 0 0 160 224V32a8 8 0 0 0-4.49-7.19M32 96h40v64H32Zm112 111.64l-56-43.55V91.91l56-43.55Zm54-106.08a40 40 0 0 1 0 52.88a8 8 0 0 1-12-10.58a24 24 0 0 0 0-31.72a8 8 0 0 1 12-10.58M248 128a79.9 79.9 0 0 1-20.37 53.34a8 8 0 0 1-11.92-10.67a64 64 0 0 0 0-85.33a8 8 0 1 1 11.92-10.67A79.83 79.83 0 0 1 248 128"/></svg> 播放请求</button>
+            <div class="town-choices" id="choices"></div>
+            <div class="town-feedback" id="feedback" role="status" aria-live="polite">请选择正确的词图</div>
+          </div>
+          <div class="town-card">
+            <div class="town-row">
+              <button class="btn btn--sm" type="button" id="btnResetView"><svg class="ph-icon" width="20" height="20" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path fill="currentColor" d="M128 24a104 104 0 1 0 104 104A104.11 104.11 0 0 0 128 24m0 192a88 88 0 1 1 88-88a88.1 88.1 0 0 1-88 88m44.42-143.16l-64 32a8.05 8.05 0 0 0-3.58 3.58l-32 64A8 8 0 0 0 80 184a8.1 8.1 0 0 0 3.58-.84l64-32a8.05 8.05 0 0 0 3.58-3.58l32-64a8 8 0 0 0-10.74-10.74M138 138l-40.11 20.11L118 118l40.15-20.07Z"/></svg> 回正</button>
+              <button class="btn btn--sm" type="button" id="btnZoomIn"><svg class="ph-icon" width="20" height="20" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path fill="currentColor" d="M224 128a8 8 0 0 1-8 8h-80v80a8 8 0 0 1-16 0v-80H40a8 8 0 0 1 0-16h80V40a8 8 0 0 1 16 0v80h80a8 8 0 0 1 8 8"/></svg> 放大</button>
+              <button class="btn btn--sm" type="button" id="btnZoomOut"><svg class="ph-icon" width="20" height="20" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path fill="currentColor" d="M224 128a8 8 0 0 1-8 8H40a8 8 0 0 1 0-16h176a8 8 0 0 1 8 8"/></svg> 缩小</button>
+            </div>
+            <div class="town-chiprow" style="margin-top:var(--space-2)">
+              <button class="town-daybtn is-on" type="button" data-day="0">白天</button>
+              <button class="town-daybtn" type="button" data-day="1">黄昏</button>
+              <button class="town-daybtn" type="button" data-day="2">夜晚</button>
+            </div>
+            <p class="town-note">3D 场景由 Three.js + OrbitControls 驱动；词图 / 词音来自 ket2 R2；纯游戏成绩按词包独立保存于 localStorage，不写 IDB / FSRS。</p>
+          </div>
+        </aside>
       </div>
-      <div class="choicebox">
-        <button class="choice" id="ch0"><img alt="" /><b></b></button>
-        <button class="choice" id="ch1"><img alt="" /><b></b></button>
-      </div>
-      <div class="request daybox">
-        <div class="request__tag">小镇时间</div>
-        <div class="dayrow" style="margin-top:8px">
-          <button class="daybtn on" data-day="0">☀️ 白天</button>
-          <button class="daybtn" data-day="1">🌇 黄昏</button>
-          <button class="daybtn" data-day="2">🌙 夜晚</button>
-        </div>
-      </div>
-      <div class="note">原型说明：零 CDN，手写 3D 投影；提取 LittleBuilders 的 town.mjs 环形道路 + house.mjs 三色屋顶思路。词音/词图直连 ket2 R2，进度只存 localStorage，不写学习数据。</div>
-    </aside>
-  </div>
-  <div class="footbar">
-    <button class="btn btn--primary" id="btnSwitch">‹ 切回棋盘原型</button>
-    <button class="btn" id="btnResetView">视角回正</button>
-    <button class="btn" id="btnRestart">重置本包进度</button>
+    </main>
+    <nav class="game-tabbar tabbar--six" aria-label="底部主导航">
+      <button class="tab" type="button" data-nav="home"><svg class="ph-icon" width="20" height="20" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path fill="currentColor" d="m219.31 108.68l-80-80a16 16 0 0 0-22.62 0l-80 80A15.87 15.87 0 0 0 32 120v96a8 8 0 0 0 8 8h64a8 8 0 0 0 8-8v-56h32v56a8 8 0 0 0 8 8h64a8 8 0 0 0 8-8v-96a15.87 15.87 0 0 0-4.69-11.32M208 208h-48v-56a8 8 0 0 0-8-8h-48a8 8 0 0 0-8 8v56H48v-88l80-80l80 80Z"/></svg><span>首页</span></button>
+      <button class="tab" type="button" data-nav="words"><svg class="ph-icon" width="20" height="20" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path fill="currentColor" d="m231.65 194.55l-33.19-157.8a16 16 0 0 0-19-12.39l-46.81 10.06a16.08 16.08 0 0 0-12.3 19l33.19 157.8A16 16 0 0 0 169.16 224a16.3 16.3 0 0 0 3.38-.36l46.81-10.06a16.09 16.09 0 0 0 12.3-19.03M136 50.15v-.09l46.8-10l3.33 15.87L139.33 66Zm6.62 31.47l46.82-10.05l3.34 15.9L146 97.53Zm6.64 31.57l46.82-10.06l13.3 63.24l-46.82 10.06ZM216 197.94l-46.8 10l-3.33-15.87l46.8-10.07l3.33 15.85zM104 32H56a16 16 0 0 0-16 16v160a16 16 0 0 0 16 16h48a16 16 0 0 0 16-16V48a16 16 0 0 0-16-16M56 48h48v16H56Zm0 32h48v96H56Zm48 128H56v-16h48z"/></svg><span>背单词</span></button>
+      <button class="tab is-active" type="button" data-nav="games"><svg class="ph-icon" width="20" height="20" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path fill="currentColor" d="M176 112h-24a8 8 0 0 1 0-16h24a8 8 0 0 1 0 16m-72-16h-8v-8a8 8 0 0 0-16 0v8h-8a8 8 0 0 0 0 16h8v8a8 8 0 0 0 16 0v-8h8a8 8 0 0 0 0-16m137.48 104.65a36 36 0 0 1-54.94 4.81c-.12-.12-.24-.24-.35-.37L146.48 160h-37l-39.67 45.09l-.35.37A36.08 36.08 0 0 1 44 216a36 36 0 0 1-35.44-42.25a.7.7 0 0 1 0-.14l16.37-84.09A59.88 59.88 0 0 1 83.89 40H172a60.08 60.08 0 0 1 59 49.25v.18l16.37 84.17a.7.7 0 0 1 0 .14a35.74 35.74 0 0 1-5.89 26.91M172 144a44 44 0 0 0 0-88H83.89a43.9 43.9 0 0 0-43.21 36.37v.13L24.3 176.59A20 20 0 0 0 58 194.3l41.92-47.59a8 8 0 0 1 6-2.71Zm59.7 32.59l-8.74-45A60 60 0 0 1 172 160h-4.2l30.2 34.31a20.09 20.09 0 0 0 17.46 5.39a20 20 0 0 0 16.23-23.11Z"/></svg><span>游戏</span></button>
+      <button class="tab" type="button" data-nav="exam"><svg class="ph-icon" width="20" height="20" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path fill="currentColor" d="M216 40H40a16 16 0 0 0-16 16v160a8 8 0 0 0 11.58 7.16L64 208.94l28.42 14.22a8 8 0 0 0 7.16 0L128 208.94l28.42 14.22a8 8 0 0 0 7.16 0L192 208.94l28.42 14.22A8 8 0 0 0 232 216V56a16 16 0 0 0-16-16m0 163.06l-20.42-10.22a8 8 0 0 0-7.16 0L160 207.06l-28.42-14.22a8 8 0 0 0-7.16 0L96 207.06l-28.42-14.22a8 8 0 0 0-7.16 0L40 203.06V56h176Zm-155.58-35.9a8 8 0 0 0 10.74-3.58L76.94 152h38.12l5.78 11.58a8 8 0 1 0 14.32-7.16l-32-64a8 8 0 0 0-14.32 0l-32 64a8 8 0 0 0 3.58 10.74M96 113.89L107.06 136H84.94ZM136 128a8 8 0 0 1 8-8h16v-16a8 8 0 0 1 16 0v16h16a8 8 0 0 1 0 16h-16v16a8 8 0 0 1-16 0v-16h-16a8 8 0 0 1-8-8"/></svg><span>真题</span></button>
+      <button class="tab" type="button" data-nav="reading"><svg class="ph-icon" width="20" height="20" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path fill="currentColor" d="M232 48h-72a40 40 0 0 0-32 16a40 40 0 0 0-32-16H24a8 8 0 0 0-8 8v144a8 8 0 0 0 8 8h72a24 24 0 0 1 24 24a8 8 0 0 0 16 0a24 24 0 0 1 24-24h72a8 8 0 0 0 8-8V56a8 8 0 0 0-8-8M96 192H32V64h64a24 24 0 0 1 24 24v112a39.8 39.8 0 0 0-24-8m128 0h-64a39.8 39.8 0 0 0-24 8V88a24 24 0 0 1 24-24h64Z"/></svg><span>读课文</span></button>
+      <button class="tab" type="button" data-nav="stats"><svg class="ph-icon" width="20" height="20" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path fill="currentColor" d="M224 200h-8V40a8 8 0 0 0-8-8h-56a8 8 0 0 0-8 8v40H96a8 8 0 0 0-8 8v40H48a8 8 0 0 0-8 8v64h-8a8 8 0 0 0 0 16h192a8 8 0 0 0 0-16M160 48h40v152h-40Zm-56 48h40v104h-40Zm-48 48h32v56H56Z"/></svg><span>统计</span></button>
+    </nav>
   </div>
 </div>
-<div class="toast" id="toast"></div>
+<div class="town-toast" id="toast" role="status" aria-live="polite"></div>
 <script>
-/* ===== ket2 真实词条样本（image-choice-words.json 子集） ===== */
-const AUDIO='https://ket2-audio.supersu.ccwu.cc';
-const RAW=[
- ['apple','e_lhqdimuo','苹果','apple'],['banana','e_t4lralam','香蕉','banana'],
- ['bread','e_exaozwln','面包','bread'],['burger','e_4hnvedjb','汉堡包','burger'],
- ['biscuit','e_igvx57ua','饼干','biscuit'],['cookie','e_cm2lnb6w','曲奇','cookie'],
- ['corn','e_g5miumsg','玉蜀黍','corn'],['butter','e_h7fujmkz','奶油','butter'],
- ['bacon','e_fodmvvnc','熏肉','bacon'],['carrot','e_onzjqmke','胡萝卜','carrot'],
- ['bean','e_ussamtwz','豆子','bean'],['berry','e_ksh4kjmh','浆果','berry'],
- ['bird','e_7ylyvjqh','鸟','bird'],['cow','e_zjj6acox','母牛','cow'],
- ['butterfly','e_c2icapb5','蝴蝶','butterfly'],['chick','e_vf3mcnf4','小鸡','chick'],
- ['bug','e_3356z4xp','虫','bug'],['bat','e_sgedum2x','蝙蝠','bat'],
- ['bed','e_3fdy2p2y','床','bed'],['bedroom','e_36d7hg6d','卧室','bedroom'],
- ['book','e_x4fsu6kp','书','book'],['bottle','e_qfeypqlz','瓶子','bottle'],
- ['box','e_lwgs3dey','盒子','box'],['bell','e_i4zjqmyj','铃','bell'],
- ['balloon','e_gcpykrbt','气球','balloon'],['ball','e_65y7vntb','球','ball'],
- ['camera','e_4j2vpc2f','照相机','camera'],['clock','e_6h243ztv','时钟','clock'],
- ['computer','e_m2stpvrh','电脑','computer'],['carpet','e_2bgyzzd7','地毯','carpet'],
- ['chair','e_x4fsu7kp','椅子','chair'],['backpack','e_orkmlk7j','双肩背包','backpack']
-].map(([w,eid,zh,slug])=>({w,eid,zh,slug,image:AUDIO+'/img/'+slug+'.webp',audio:AUDIO+'/w/'+slug+'.mp3'}));
-const PACKS=[
- {id:'ket-core-parts',name:'入门核心词（美食与动物）',words:RAW.slice(0,16)},
- {id:'bec-2',name:'商务英语词汇（家居与出行）',words:RAW.slice(16,32)},
- {id:'cet4-1',name:'大学英语四级（综合具象词）',words:RAW.slice(4,24)},
- {id:'beishigaozhong-1',name:'高中词汇（全主题）',words:RAW}
-];
-const ROOFS=['#ed493a','#2485de','#119f80']; // LittleBuilders src/house.mjs
-const $=id=>document.getElementById(id);
-let packIdx=+(localStorage.getItem('ket2:proto:town:pack')||0);
-let day=0, delivered=0, streak=0, trees=0, busy=false, current=null, choices=[], activeStop=0;
-let truck={t:0,target:null,phase:0};
-const RESIDENTS=6;
-const HOUSES=Array.from({length:RESIDENTS},(_,i)=>({
-  t:i/RESIDENTS+0.05, roof:ROOFS[i%3], name:['Amy','Ben','Coco','Dan','Eva','Finn'][i]
-}));
+const PACKS = window.KET_GAME_PACKS || [];
+const $ = id => document.getElementById(id);
+const ICON_CHECK = '<svg class="ph-icon" width="16" height="16" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path fill="currentColor" d="m229.66 77.66l-128 128a8 8 0 0 1-11.32 0l-56-56a8 8 0 0 1 11.32-11.32L96 188.69L218.34 66.34a8 8 0 0 1 11.32 11.32"/></svg>';
+const ICON_X = '<svg class="ph-icon" width="16" height="16" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path fill="currentColor" d="M208.49 191.51a12 12 0 0 1-17 17L128 145l-63.51 63.49a12 12 0 0 1-17-17L111 128L47.51 64.49a12 12 0 0 1 17-17L128 111l63.51-63.52a12 12 0 0 1 17 17L145 128Z"/></svg>';
+const ICON_SPEAKER = '<svg class="ph-icon" width="20" height="20" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path fill="currentColor" d="M155.51 24.81a8 8 0 0 0-8.42.88L77.25 80H32a16 16 0 0 0-16 16v64a16 16 0 0 0 16 16h45.25l69.84 54.31A8 8 0 0 0 160 224V32a8 8 0 0 0-4.49-7.19M32 96h40v64H32Zm112 111.64l-56-43.55V91.91l56-43.55Zm54-106.08a40 40 0 0 1 0 52.88a8 8 0 0 1-12-10.58a24 24 0 0 0 0-31.72a8 8 0 0 1 12-10.58M248 128a79.9 79.9 0 0 1-20.37 53.34a8 8 0 0 1-11.92-10.67a64 64 0 0 0 0-85.33a8 8 0 1 1 11.92-10.67A79.83 79.83 0 0 1 248 128"/></svg>';
 
-function toast(msg){const t=$('toast');t.textContent=msg;t.classList.add('on');clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove('on'),1600)}
-function sfx(kind){
-  try{
-    const C=window.AudioContext||window.webkitAudioContext;if(!C)return;
-    const ac=sfx.ac??=new C();if(ac.state==='suspended')ac.resume();
-    const o=ac.createOscillator(),g=ac.createGain(),now=ac.currentTime;
-    o.type='sine';const f=kind==='ok'?[523,659,784]:[260,190];
-    o.frequency.setValueAtTime(f[0],now);o.frequency.exponentialRampToValueAtTime(f[1],now+.18);
-    g.gain.setValueAtTime(.0001,now);g.gain.linearRampToValueAtTime(.06,now+.02);g.gain.exponentialRampToValueAtTime(.0001,now+.26);
-    o.connect(g);g.connect(ac.destination);o.start(now);o.stop(now+.27);
-  }catch{}
+/* ---------- 词包与纯游戏成绩（不影响背词） ---------- */
+const urlPack = parseInt(new URLSearchParams(location.search).get('pack') || '', 10);
+let packIdx = Number.isInteger(urlPack) && urlPack >= 0 && urlPack < PACKS.length
+  ? urlPack
+  : Math.min(Math.max(parseInt(localStorage.getItem('ket2:proto:pack') || '0', 10) || 0, 0), PACKS.length - 1);
+let delivered = 0, streak = 0, bestStreak = 0, busy = false, dayMode = 0;
+let queue = [], qPos = 0, current = null, choices = [], activeStop = 0, taskNo = 1;
+let audioCtx = null, muted = localStorage.getItem('ket2:proto:mute') === '1';
+
+const RESIDENTS = [
+  { name: '小熊', angle: 0.35 }, { name: '小兔', angle: 1.4 },
+  { name: '小猫', angle: 2.45 }, { name: '小狗', angle: 3.5 },
+  { name: '松鼠', angle: 4.55 }, { name: '小鹿', angle: 5.6 },
+];
+const ROOF_COLORS = ['#2f6fb5', '#0d3b2e', '#a66314', '#6b5ba8', '#c43e2c', '#3f8a6b'];
+
+function toast(msg) {
+  const t = $('toast'); t.textContent = msg; t.classList.add('on');
+  clearTimeout(t._t); t._t = setTimeout(() => t.classList.remove('on'), 1600);
 }
-function playAudio(item,label){
-  if(!item)return;
-  try{
-    const a=new Audio(item.audio);
-    a.play().catch(()=>{
-      if(window.speechSynthesis){const u=new SpeechSynthesisUtterance(item.w);u.lang='en-US';u.rate=.85;speechSynthesis.cancel();speechSynthesis.speak(u)}
-      toast('音频离线，已改用系统朗读：'+item.w);
+function sfx(kind) {
+  if (muted) return;
+  try {
+    audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
+    const now = audioCtx.currentTime;
+    const notes = kind === 'right' ? [523.25, 659.25, 783.99]
+      : kind === 'wrong' ? [220, 174.61]
+      : kind === 'deliver' ? [587.33, 880]
+      : [659.25];
+    notes.forEach((freq, i) => {
+      const o = audioCtx.createOscillator(), g = audioCtx.createGain();
+      o.type = kind === 'wrong' ? 'triangle' : 'sine';
+      o.frequency.setValueAtTime(freq, now + i * 0.075);
+      g.gain.setValueAtTime(0.0001, now + i * 0.075);
+      g.gain.exponentialRampToValueAtTime(0.055, now + i * 0.075 + 0.015);
+      g.gain.exponentialRampToValueAtTime(0.0001, now + i * 0.075 + 0.18);
+      o.connect(g); g.connect(audioCtx.destination);
+      o.start(now + i * 0.075); o.stop(now + i * 0.075 + 0.2);
     });
-  }catch{toast(label||'音频不可用')}
+  } catch (e) {}
 }
-function saveProgress(){localStorage.setItem('ket2:proto:town:prog:'+packIdx,JSON.stringify({delivered,streak,trees}))}
-function loadProgress(){
-  try{const d=JSON.parse(localStorage.getItem('ket2:proto:town:prog:'+packIdx)||'{}');delivered=d.delivered||0;streak=d.streak||0;trees=d.trees||0}
-  catch{delivered=0;streak=0;trees=0}
+function playWord(word) {
+  if (!word) return;
+  try {
+    if (muted) { toast('音效已静音，可点顶栏开关恢复'); return; }
+    const a = new Audio(word.wordAudio);
+    a.play().catch(() => fallbackSpeak(word.en));
+  } catch (e) { fallbackSpeak(word.en); }
 }
-function syncHud(){
-  $('delivered').textContent=delivered;$('streak').textContent=streak;$('trees').textContent=trees;
-  $('packCount').textContent=PACKS[packIdx].words.length+' 词 · 已送达 '+delivered;
-  $('reqTag').textContent='居民请求 #'+(delivered+1)+' · '+HOUSES[activeStop].name;
+function fallbackSpeak(en) {
+  try {
+    if (muted || !('speechSynthesis' in window)) return;
+    speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(en);
+    u.lang = 'en-US'; u.rate = 0.92;
+    speechSynthesis.speak(u);
+  } catch (e) {}
 }
-function nextTask(){
-  busy=false;
-  const pool=PACKS[packIdx].words;
-  const idx=(delivered*5+activeStop*3)%pool.length;
-  const right=pool[idx];
-  const others=pool.filter(w=>w.eid!==right.eid);
-  const wrong=others[(delivered*7+activeStop)%others.length];
-  current={right,wrong,stop:activeStop};
-  choices=[Math.random()<.5?right:wrong,Math.random()<.5?right:wrong];
-  if(choices[0].eid===choices[1].eid)choices=[right,wrong];
-  $('reqSub').textContent='点「播放请求」听 '+HOUSES[activeStop].name+' 要什么，再从两张图卡里挑出对应的一张。';
-  choices.forEach((w,i)=>{
-    const b=$('ch'+i);b.className='choice';
-    b.querySelector('img').src=w.image;
-    b.querySelector('img').onerror=()=>{b.querySelector('img').outerHTML='<span class="choice__ph">🎁</span>'};
-    b.querySelector('b').textContent=w.w;
-    b.onclick=()=>answer(i);
-  });
+function saveProgress() {
+  localStorage.setItem('ket2:proto:town:prog:' + packIdx, JSON.stringify({ delivered, streak, bestStreak, trees: delivered }));
+}
+function loadProgress() {
+  const p = JSON.parse(localStorage.getItem('ket2:proto:town:prog:' + packIdx) || '{}');
+  delivered = p.delivered || 0; streak = p.streak || 0; bestStreak = p.bestStreak || Math.max(streak, p.streak || 0);
+}
+function syncHud() {
+  $('statDelivered').textContent = String(delivered);
+  $('statStreak').textContent = String(streak);
+  $('statBest').textContent = String(bestStreak);
+}
+function shuffled(list) {
+  const a = list.slice();
+  for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; }
+  return a;
+}
+function buildQueue() {
+  const words = (PACKS[packIdx] && PACKS[packIdx].words) || [];
+  queue = shuffled(words);
+  qPos = 0;
+}
+function nextWord() {
+  if (!queue.length) buildQueue();
+  if (qPos >= queue.length) { buildQueue(); }
+  return queue[qPos++];
+}
+function nextTask() {
+  if (busy) return;
+  current = nextWord();
+  const others = queue.filter(w => w.en.toLowerCase() !== current.en.toLowerCase());
+  const distractor = others[Math.floor(Math.random() * others.length)] || current;
+  choices = shuffled([current, distractor]);
+  activeStop = (activeStop + 1) % RESIDENTS.length;
+  taskNo++;
+  $('residentName').textContent = RESIDENTS[activeStop].name + ' 的订单';
+  $('residentNameInline').textContent = RESIDENTS[activeStop].name;
+  $('taskIndex').textContent = '第 ' + taskNo + ' 单';
+  $('feedback').textContent = '听词音，选出正确的词图';
+  $('feedback').classList.remove('is-bad');
+  $('choices').innerHTML = choices.map((w, i) =>
+    '<button class="town-choice" type="button" data-choice="' + i + '" aria-label="选择 ' + w.zh + '">' +
+      '<img src="' + w.image + '" alt="' + w.zh + '" loading="lazy" />' +
+      '<span class="town-choice__label">' + w.zh + '</span>' +
+      '<span class="town-choice__state" data-state="' + i + '"></span>' +
+    '</button>'
+  ).join('');
+  $('choices').querySelectorAll('.town-choice').forEach(b => b.addEventListener('click', () => answer(+b.dataset.choice)));
+  highlightResident();
   syncHud();
 }
-function answer(i){
-  if(busy)return;
-  const w=choices[i];
-  if(w.eid===current.right.eid){
-    busy=true;streak++;delivered++;trees++;saveProgress();sfx('ok');
-    const b=$('ch'+i);b.classList.add('right');
-    toast('送达成功！'+HOUSES[current.stop].name+' 说：'+current.right.w+'！');
-    playAudio(current.right);
-    showBubble(HOUSES[current.stop].name+'：'+current.right.w+' ✅');
-    truck.target=HOUSES[current.stop].t;
-    setTimeout(()=>{activeStop=(activeStop+1)%RESIDENTS;nextTask()},1100);
-  }else{
-    streak=0;sfx('bad');
-    $('ch'+i).classList.add('wrong');
-    setTimeout(()=>$('ch'+i).classList.remove('wrong'),600);
-    toast('还不是这个哦，再听一次 🔊');
-    playAudio(current.right);
-    syncHud();
+function answer(i) {
+  if (busy || !current) return;
+  const picked = choices[i];
+  const stateEl = $('choices').querySelector('[data-state="' + i + '"]');
+  const card = $('choices').querySelector('[data-choice="' + i + '"]');
+  if (picked.en.toLowerCase() === current.en.toLowerCase()) {
+    busy = true;
+    delivered++; streak++; bestStreak = Math.max(bestStreak, streak);
+    saveProgress(); syncHud(); sfx('right');
+    card.classList.add('is-right'); card.disabled = true;
+    stateEl.innerHTML = ICON_CHECK + ' 已送达';
+    $('feedback').textContent = '送达成功！' + current.en + ' = ' + current.zh;
+    $('feedback').classList.remove('is-bad');
+    truck.target = RESIDENTS[activeStop].angle;
+    playWord(current);
+    setTimeout(() => {
+      sfx('deliver');
+      showBubble(RESIDENTS[activeStop].name + '：' + current.en + ' · 已送达', RESIDENTS[activeStop].angle);
+      busy = false;
+      nextTask();
+    }, 1150);
+  } else {
+    streak = 0; saveProgress(); syncHud(); sfx('wrong');
+    card.classList.add('is-wrong');
+    stateEl.innerHTML = ICON_X + ' 再听一次';
+    $('feedback').textContent = '这不是「' + current.en + '」，再点播放请求听一次';
+    $('feedback').classList.add('is-bad');
+    setTimeout(() => { card.classList.remove('is-wrong'); stateEl.textContent = ''; }, 650);
   }
 }
-function showBubble(text,pos){
-  const b=$('bubble');b.textContent=text;
-  const pt=pos?project(pos.x,pos.y-46,pos.z):{x:window.innerWidth/2,y:120};
-  b.style.left=pt.x+'px';b.style.top=pt.y+'px';b.classList.add('on');
-  clearTimeout(b._t);b._t=setTimeout(()=>b.classList.remove('on'),1600);
-}
-$('btnPlay').onclick=()=>playAudio(current&&current.right);
-$('btnAsk').onclick=()=>{activeStop=(activeStop+1)%RESIDENTS;nextTask();toast('找到 '+HOUSES[activeStop].name+' 家')};
-$('btnRestart').onclick=()=>{delivered=0;streak=0;trees=0;activeStop=0;saveProgress();nextTask();toast('本包进度已重置')};
-$('btnSwitch').onclick=()=>location.href='index.html';
-$('btnResetView').onclick=()=>{view.yaw=-.55;view.pitch=.72;view.zoom=1};
-document.querySelectorAll('.daybtn').forEach(b=>b.onclick=()=>{
-  day=+b.dataset.day;document.querySelectorAll('.daybtn').forEach(x=>x.classList.toggle('on',x===b));
-  toast(['☀️ 白天','🌇 黄昏','🌙 夜晚'][day]);
-});
-$('packSel').onchange=e=>{
-  packIdx=+e.target.value;localStorage.setItem('ket2:proto:town:pack',String(packIdx));
-  activeStop=0;loadProgress();nextTask();toast('切换到 '+PACKS[packIdx].name);
-};
-PACKS.forEach((p,i)=>{const o=document.createElement('option');o.value=i;o.textContent=p.name;$('packSel').appendChild(o)});
-$('packSel').value=packIdx;
 
-/* ===== 手写 3D 投影小镇 ===== */
-const canvas=$('town'),ctx=canvas.getContext('2d');
-const view={yaw:-.55,pitch:.72,zoom:1};
-let W=0,H=0,DPR=1,residentPts=[];
-function resize(){
-  const r=canvas.getBoundingClientRect();DPR=Math.min(2,window.devicePixelRatio||1);
-  W=r.width;H=r.height;canvas.width=Math.round(W*DPR);canvas.height=Math.round(H*DPR);
-  ctx.setTransform(DPR,0,0,DPR,0,0);
+/* ---------- Three.js 真 3D 小镇 ---------- */
+const stage = $('stage');
+const scene = new THREE.Scene();
+const camera = new THREE.PerspectiveCamera(46, 1, 0.1, 120);
+camera.position.set(0, 15, 25);
+const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: false });
+renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+renderer.outputEncoding = THREE.sRGBEncoding;
+$('scene').appendChild(renderer.domElement);
+const controls = new THREE.OrbitControls(camera, renderer.domElement);
+controls.enableDamping = true; controls.dampingFactor = 0.08;
+controls.enablePan = false; controls.minDistance = 14; controls.maxDistance = 42;
+controls.minPolarAngle = 0.35; controls.maxPolarAngle = Math.PI / 2.25;
+controls.target.set(0, 0, 0);
+
+const hemi = new THREE.HemisphereLight(0xffffff, 0x88b49a, 0.9); scene.add(hemi);
+const sun = new THREE.DirectionalLight(0xfff8e8, 0.95);
+sun.position.set(10, 18, 8); sun.castShadow = true;
+sun.shadow.mapSize.set(1024, 1024); scene.add(sun);
+const ground = new THREE.Mesh(
+  new THREE.CircleGeometry(15, 64),
+  new THREE.MeshStandardMaterial({ color: 0x7bbea0, roughness: 0.95 })
+);
+ground.rotation.x = -Math.PI / 2; ground.receiveShadow = true; scene.add(ground);
+const road = new THREE.Mesh(
+  new THREE.RingGeometry(5.0, 7.0, 64),
+  new THREE.MeshStandardMaterial({ color: 0xf2f5f3, roughness: 0.9 })
+);
+road.rotation.x = -Math.PI / 2; road.position.y = 0.02; road.receiveShadow = true; scene.add(road);
+const center = new THREE.Mesh(
+  new THREE.CircleGeometry(4.95, 64),
+  new THREE.MeshStandardMaterial({ color: 0x5ea586, roughness: 0.92 })
+);
+center.rotation.x = -Math.PI / 2; center.position.y = 0.03; center.receiveShadow = true; scene.add(center);
+
+const houseGroups = [], windows = [], residentMarkers = [];
+function createHouse(i, angle) {
+  const x = Math.cos(angle) * 9.2, z = Math.sin(angle) * 9.2;
+  const g = new THREE.Group(); g.position.set(x, 0, z);
+  g.lookAt(0, 0, 0);
+  const wall = new THREE.Mesh(new THREE.BoxGeometry(2.3, 1.8, 2.1),
+    new THREE.MeshStandardMaterial({ color: 0xfdf3e3, roughness: 0.8 }));
+  wall.position.y = 0.9; wall.castShadow = true; wall.receiveShadow = true; g.add(wall);
+  const roof = new THREE.Mesh(new THREE.ConeGeometry(1.9, 1.35, 4),
+    new THREE.MeshStandardMaterial({ color: ROOF_COLORS[i % ROOF_COLORS.length], roughness: 0.65 }));
+  roof.position.y = 2.45; roof.rotation.y = Math.PI / 4; roof.castShadow = true; g.add(roof);
+  const door = new THREE.Mesh(new THREE.BoxGeometry(0.55, 1.0, 0.08),
+    new THREE.MeshStandardMaterial({ color: 0x0d3b2e, roughness: 0.7 }));
+  door.position.set(0, 0.5, 1.08); g.add(door);
+  [-0.68, 0.68].forEach(dx => {
+    const winMat = new THREE.MeshStandardMaterial({ color: 0xcfe0f5, emissive: 0x000000, emissiveIntensity: 0 });
+    const win = new THREE.Mesh(new THREE.BoxGeometry(0.45, 0.45, 0.06), winMat);
+    win.position.set(dx, 1.15, 1.08); g.add(win); windows.push(winMat);
+  });
+  const marker = new THREE.Mesh(new THREE.SphereGeometry(0.24, 16, 12),
+    new THREE.MeshStandardMaterial({ color: 0x0d3b2e, emissive: 0xa7e3c6, emissiveIntensity: 0.15 }));
+  marker.position.set(0, 3.45, 0); g.add(marker); residentMarkers.push(marker);
+  scene.add(g); houseGroups.push(g);
 }
-window.addEventListener('resize',resize);resize();
-const SKY=[
- ['#e5f3ea','#f7fbf8','#d9e8dc'],
- ['#f8e1c8','#fcecdc','#e3cbb8'],
- ['#1d3550','#243c58','#142437']
-];
-const ROAD=[['#b9c2bc','#a8b2ab','#3c4a43'],['#c3b3a4','#b19f90','#51443c'],['#59636b','#48515a','#232b33']];
-function project(x,y,z){
-  const cy=Math.cos(view.yaw),sy=Math.sin(view.yaw),cp=Math.cos(view.pitch),sp=Math.sin(view.pitch);
-  const x1=x*cy+z*sy, z1=-x*sy+z*cy;
-  const y2=y*cp-z1*sp, z2=y*sp+z1*cp;
-  const f=980, k=(f/(f-z2))*view.zoom;
-  return {x:W/2+x1*k, y:H*.50+y2*k, z:z2, k};
+RESIDENTS.forEach((r, i) => createHouse(i, r.angle));
+function createTree(x, z, s) {
+  const g = new THREE.Group(); g.position.set(x, 0, z);
+  const trunk = new THREE.Mesh(new THREE.CylinderGeometry(0.12 * s, 0.16 * s, 0.8 * s, 8),
+    new THREE.MeshStandardMaterial({ color: 0x8a5210 }));
+  trunk.position.y = 0.4 * s; trunk.castShadow = true; g.add(trunk);
+  const crown = new THREE.Mesh(new THREE.SphereGeometry(0.65 * s, 12, 10),
+    new THREE.MeshStandardMaterial({ color: 0x3f8a6b, roughness: 0.85 }));
+  crown.position.y = 1.2 * s; crown.castShadow = true; g.add(crown);
+  scene.add(g);
 }
-function poly(pts,fill,stroke,lw){
-  ctx.beginPath();pts.forEach((p,i)=>i?ctx.lineTo(p.x,p.y):ctx.moveTo(p.x,p.y));ctx.closePath();
-  if(fill){ctx.fillStyle=fill;ctx.fill()}
-  if(stroke){ctx.strokeStyle=stroke;ctx.lineWidth=lw||1;ctx.stroke()}
+for (let i = 0; i < 14; i++) {
+  const a = i / 14 * Math.PI * 2 + 0.2, rad = i % 2 ? 3.6 : 11.4;
+  createTree(Math.cos(a) * rad, Math.sin(a) * rad, 0.85 + (i % 3) * 0.14);
 }
-function roadPose(t){const a=t*Math.PI*2;return {x:Math.cos(a)*220,z:Math.sin(a)*175}}
-function box(cx,cy,cz,w,h,d,top,left,right){
-  const hx=w/2,hz=d/2;
-  const p=(x,y,z)=>project(cx+x,cy+y,cz+z);
-  const a=p(-hx,h,-hz),b=p(hx,h,-hz),c=p(hx,h,hz),e=p(-hx,h,hz);
-  const a0=p(-hx,0,-hz),b0=p(hx,0,-hz),c0=p(hx,0,hz),e0=p(-hx,0,hz);
-  const faces=[
-    {pts:[a,b,c,e],fill:top},{pts:[a0,b0,b,a],fill:left},{pts:[e0,c0,c,e],fill:right}
-  ];
-  faces.sort((f1,f2)=>(f1.pts[0].z+f1.pts[2].z)-(f2.pts[0].z+f2.pts[2].z));
-  faces.forEach(f=>poly(f.pts,f.fill,'rgba(20,45,35,.12)',1));
-  return {a,b,c,e};
-}
-function drawHouse(h,pos,i){
-  const x=Math.cos((h.t)*Math.PI*2)*270,z=Math.sin((h.t)*Math.PI*2)*215;
-  const wall=day===2?'#d9dfd5':'#f7f5ee';
-  const side=day===2?'#aeb8ae':'#dcdad0';
-  const top=box(x,0,z,62,48,54,wall,side,wall);
-  const apex=project(x,84,z);
-  poly([top.a,top.b,apex],h.roof,'rgba(0,0,0,.12)',1);
-  poly([top.b,top.c,apex],shade(h.roof,-18),'rgba(0,0,0,.12)',1);
-  poly([top.e,top.a,apex],shade(h.roof,10),'rgba(0,0,0,.12)',1);
-  // 居民站位（道路旁）
-  const rp=roadPose(h.t);
-  const r=project(rp.x,10,rp.z);
-  residentPts.push({i,x:r.x,y:r.y,h});
-  const active=i===activeStop;
-  ctx.beginPath();ctx.arc(r.x,r.y,active?14:10,0,Math.PI*2);
-  ctx.fillStyle=active?'#0d3b2e':'#ffffff';ctx.fill();
-  ctx.lineWidth=active?3:2;ctx.strokeStyle=active?'#fcd34d':'#0d3b2e';ctx.stroke();
-  ctx.fillStyle=active?'#fff':'#0d3b2e';ctx.font='800 11px sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';
-  ctx.fillText(String(i+1),r.x,r.y+1);
-}
-function shade(hex,delta){
-  const n=parseInt(hex.slice(1),16);
-  const c=[(n>>16)&255,(n>>8)&255,n&255].map(v=>Math.max(0,Math.min(255,v+delta)));
-  return 'rgb('+c.join(',')+')';
-}
-function drawTree(x,z,s){
-  const t=project(x,0,z),top=project(x,34*s,z);
-  ctx.fillStyle=day===2?'#314b3b':'#7d624a';
-  ctx.fillRect(t.x-3*s,t.y-18*s,6*s,18*s);
-  ctx.beginPath();ctx.arc(top.x,top.y,16*s,0,Math.PI*2);
-  ctx.fillStyle=day===2?'#2b5c42':'#3f8f68';ctx.fill();
-  ctx.beginPath();ctx.arc(top.x-6*s,top.y+4*s,11*s,0,Math.PI*2);ctx.fill();
-}
-function draw(){
-  const sky=SKY[day],road=ROAD[day];
-  const g=ctx.createLinearGradient(0,0,0,H);g.addColorStop(0,sky[0]);g.addColorStop(.55,sky[1]);g.addColorStop(1,sky[2]);
-  ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
-  // 地面椭圆
-  const ground=[];for(let i=0;i<48;i++){const a=i/48*Math.PI*2;ground.push(project(Math.cos(a)*360,0,Math.sin(a)*290))}
-  poly(ground,day===2?'#253b32':'#cfe5d5','rgba(20,45,35,.08)',2);
-  // 环形道路
-  const outer=[],inner=[];
-  for(let i=0;i<=60;i++){const t=i/60;const p=roadPose(t);outer.push(project(p.x*1.22,2,p.z*1.22));inner.push(project(p.x*.78,2,p.z*.78))}
-  poly([...outer,...inner.reverse()],road[0],road[1],2);
-  // 中线虚线
-  for(let i=0;i<30;i++){
-    const p1=roadPose(i/30),p2=roadPose((i+.4)/30);
-    const a=project(p1.x,3,p1.z),b=project(p2.x,3,p2.z);
-    ctx.strokeStyle=road[2];ctx.lineWidth=2;ctx.setLineDash([5,7]);
-    ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);ctx.stroke();ctx.setLineDash([]);
-  }
-  residentPts=[];
-  HOUSES.forEach((h,i)=>drawHouse(h,roadPose(h.t),i));
-  // 树：基础 6 棵 + 送达新增
-  for(let i=0;i<6+trees;i++){
-    const a=(i*1.618)*Math.PI*2;
-    const rad=315+(i%3)*22;
-    drawTree(Math.cos(a)*rad,Math.sin(a)*rad*.82,.85+(i%3)*.15);
-  }
-  // 卡车
-  let tt=truck.t;
-  if(truck.target!==null){
-    let diff=truck.target-tt;while(diff>Math.PI*2)diff-=Math.PI*2;while(diff<-Math.PI*2)diff+=Math.PI*2;
-    if(Math.abs(diff)<.008){tt=truck.target;truck.target=null;busy=false}
-    else tt+=diff*.09;
-  }else tt+=.0012;
-  truck.t=tt;
-  const tp=roadPose(tt);
-  box(tp.x,0,tp.z,34,20,22,'#fcd34d','#e5a93b','#f3bf4d');
-  const cab=project(tp.x,28,tp.z);
-  ctx.fillStyle='#0d3b2e';ctx.font='800 11px sans-serif';ctx.textAlign='center';ctx.fillText('🚚',cab.x,cab.y);
-  // 高亮当前任务居民气泡位置
-  if(residentPts[activeStop]){
-    const rp=residentPts[activeStop];
-    ctx.beginPath();ctx.arc(rp.x,rp.y,activeStop>=0?18:0,0,Math.PI*2);
-    ctx.strokeStyle='rgba(252,211,77,.65)';ctx.lineWidth=2;ctx.stroke();
-  }
-}
-let drag=null,pinch=null;
-function localPt(e){const r=canvas.getBoundingClientRect();return {x:e.clientX-r.left,y:e.clientY-r.top}}
-canvas.addEventListener('pointerdown',e=>{
-  canvas.setPointerCapture(e.pointerId);const p=localPt(e);
-  if(drag){pinch={dist:Math.hypot(p.x-drag.p.x,p.y-drag.p.y),zoom:view.zoom};return}
-  drag={id:e.pointerId,x:p.x,y:p.y,startX:p.x,startY:p.y,moved:false};
+const truck = new THREE.Group();
+const cargo = new THREE.Mesh(new THREE.BoxGeometry(1.2, 0.8, 0.85),
+  new THREE.MeshStandardMaterial({ color: 0x0d3b2e, roughness: 0.6 }));
+cargo.position.set(-0.35, 0.75, 0); cargo.castShadow = true; truck.add(cargo);
+const cab = new THREE.Mesh(new THREE.BoxGeometry(0.6, 0.6, 0.8),
+  new THREE.MeshStandardMaterial({ color: 0xa7e3c6, roughness: 0.6 }));
+cab.position.set(0.55, 0.65, 0); cab.castShadow = true; truck.add(cab);
+[[-0.6, -0.45], [-0.6, 0.45], [0.55, -0.45], [0.55, 0.45]].forEach(([x, z]) => {
+  const wheel = new THREE.Mesh(new THREE.CylinderGeometry(0.22, 0.22, 0.14, 12),
+    new THREE.MeshStandardMaterial({ color: 0x131d19 }));
+  wheel.rotation.x = Math.PI / 2; wheel.position.set(x, 0.22, z); truck.add(wheel);
 });
-canvas.addEventListener('pointermove',e=>{
-  const p=localPt(e);
-  if(pinch&&drag){view.zoom=Math.max(.55,Math.min(1.8,pinch.zoom*Math.hypot(p.x-drag.p.x,p.y-drag.p.y)/Math.max(1,pinch.dist)));return}
-  if(!drag||drag.id!==e.pointerId)return;
-  view.yaw+=(p.x-drag.x)/180;view.pitch=Math.max(.25,Math.min(1.25,view.pitch+(p.y-drag.y)/220));
-  if(Math.hypot(p.x-drag.startX,p.y-drag.startY)>8)drag.moved=true;
-  drag.x=p.x;drag.y=p.y;
-});
-function endPointer(e){
-  if(pinch){pinch=null;drag=null;return}
-  if(!drag||drag.id!==e.pointerId)return;
-  if(!drag.moved){
-    const p=localPt(e);
-    const hit=residentPts.find(r=>Math.hypot(p.x-r.x,p.y-r.y)<24);
-    if(hit){activeStop=hit.i;nextTask();toast('找到 '+hit.h.name+' 家')}
-  }
-  drag=null;
+scene.add(truck);
+const truckState = { t: 0.1, target: null };
+function roadPose(t) { return { x: Math.cos(t) * 6.0, z: Math.sin(t) * 6.0 }; }
+function highlightResident() {
+  residentMarkers.forEach((m, i) => {
+    m.material.color.setHex(i === activeStop ? 0xe0a526 : 0x0d3b2e);
+    m.material.emissiveIntensity = i === activeStop ? 0.65 : 0.12;
+  });
 }
-canvas.addEventListener('pointerup',endPointer);canvas.addEventListener('pointercancel',endPointer);
-canvas.addEventListener('wheel',e=>{e.preventDefault();view.zoom=Math.max(.55,Math.min(1.8,view.zoom*(e.deltaY>0?.92:1.08)))},{passive:false});
-window.addEventListener('keydown',e=>{
-  const k=e.key.toLowerCase();
-  if(k==='a')view.yaw-=.12;else if(k==='d')view.yaw+=.12;
-  else if(k==='w')view.pitch=Math.min(1.25,view.pitch+.1);else if(k==='s')view.pitch=Math.max(.25,view.pitch-.1);
-  else if(k==='c'){view.yaw=-.55;view.pitch=.72;view.zoom=1}
-  else if(k===' '){e.preventDefault();$('btnPlay').click()}
+const bubble = $('bubble');
+let bubbleTimer = 0;
+function showBubble(text, angle) {
+  bubble.textContent = text; bubble._angle = angle;
+  bubble.classList.add('on');
+  clearTimeout(bubbleTimer); bubbleTimer = setTimeout(() => bubble.classList.remove('on'), 1400);
+}
+function setDay(mode) {
+  dayMode = mode;
+  const cfg = [
+    { bg: 0xdff0e7, hemi: 0xffffff, ground: 0x5ea586, hi: 0.92, sun: 0.92, win: 0x000000, fog: 0xdff0e7 },
+    { bg: 0xf7e2bc, hemi: 0xffe2b8, ground: 0x8a5210, hi: 0.72, sun: 0.75, win: 0xe0a526, fog: 0xf7e2bc },
+    { bg: 0x08291f, hemi: 0x7bb6d4, ground: 0x061e17, hi: 0.32, sun: 0.25, win: 0xf7e2bc, fog: 0x08291f },
+  ][mode];
+  scene.background = new THREE.Color(cfg.bg);
+  scene.fog = new THREE.Fog(cfg.fog, 22, 48);
+  hemi.color.setHex(cfg.hemi); hemi.groundColor.setHex(cfg.ground); hemi.intensity = cfg.hi;
+  sun.intensity = cfg.sun;
+  windows.forEach(m => { m.emissive.setHex(cfg.win); m.emissiveIntensity = cfg.win ? 0.75 : 0; });
+  document.querySelectorAll('[data-day]').forEach(b => b.classList.toggle('is-on', +b.dataset.day === mode));
+}
+function resize() {
+  const r = stage.getBoundingClientRect();
+  if (!r.width || !r.height) return;
+  camera.aspect = r.width / r.height; camera.updateProjectionMatrix();
+  renderer.setSize(r.width, r.height, false);
+}
+new ResizeObserver(resize).observe(stage);
+resize(); setDay(0);
+
+const clock = new THREE.Clock();
+function animate() {
+  requestAnimationFrame(animate);
+  const dt = Math.min(clock.getDelta(), 0.05);
+  if (truckState.target !== null) {
+    let diff = truckState.target - truckState.t;
+    while (diff > Math.PI) diff -= Math.PI * 2;
+    while (diff < -Math.PI) diff += Math.PI * 2;
+    if (Math.abs(diff) < 0.01) truckState.target = null;
+    else truckState.t += diff * Math.min(1, dt * 5.5);
+  } else truckState.t += dt * 0.18;
+  const p = roadPose(truckState.t);
+  truck.position.set(p.x, 0, p.z);
+  truck.lookAt(Math.cos(truckState.t + 0.05) * 6.0, 0, Math.sin(truckState.t + 0.05) * 6.0);
+  residentMarkers.forEach((m, i) => {
+    const s = i === activeStop ? 1 + Math.sin(performance.now() / 320) * 0.12 : 1;
+    m.scale.setScalar(s);
+  });
+  controls.update();
+  renderer.render(scene, camera);
+  if (bubble.classList.contains('on') && bubble._angle !== undefined) {
+    const v = new THREE.Vector3(Math.cos(bubble._angle) * 9.2, 4.2, Math.sin(bubble._angle) * 9.2).project(camera);
+    bubble.style.left = ((v.x * 0.5 + 0.5) * stage.clientWidth) + 'px';
+    bubble.style.top = ((-v.y * 0.5 + 0.5) * stage.clientHeight) + 'px';
+  }
+}
+animate();
+
+/* ---------- 交互与切包 ---------- */
+$('packSel').innerHTML = PACKS.map((p, i) => '<option value="' + i + '">' + p.name + '（' + p.words.length + ' 词）</option>').join('');
+$('packSel').value = String(packIdx);
+$('packSel').addEventListener('change', e => {
+  packIdx = +e.target.value;
+  localStorage.setItem('ket2:proto:pack', String(packIdx));
+  location.href = 'town.html?pack=' + packIdx;
 });
-loadProgress();nextTask();
-(function loop(){draw();requestAnimationFrame(loop)})();
+$('btnPlay').addEventListener('click', () => { sfx('click'); playWord(current); });
+document.querySelectorAll('[data-day]').forEach(b => b.addEventListener('click', () => { sfx('click'); setDay(+b.dataset.day); toast('已切换到' + b.textContent); }));
+$('btnResetView').addEventListener('click', () => { camera.position.set(0, 15, 25); controls.target.set(0, 0, 0); controls.update(); sfx('click'); });
+$('btnZoomIn').addEventListener('click', () => { camera.position.multiplyScalar(0.88); controls.update(); sfx('click'); });
+$('btnZoomOut').addEventListener('click', () => { camera.position.multiplyScalar(1.12); controls.update(); sfx('click'); });
+renderer.domElement.addEventListener('pointerup', e => {
+  if (controls._townMoved) return;
+  const rect = renderer.domElement.getBoundingClientRect();
+  const x = (e.clientX - rect.left) / rect.width * 2 - 1;
+  const y = -(e.clientY - rect.top) / rect.height * 2 + 1;
+  const ray = new THREE.Raycaster(); ray.setFromCamera(new THREE.Vector2(x, y), camera);
+  const hit = ray.intersectObjects(residentMarkers, false)[0];
+  if (hit) {
+    const idx = residentMarkers.indexOf(hit.object);
+    if (idx >= 0) { activeStop = idx; highlightResident(); toast('找到 ' + RESIDENTS[idx].name + ' 家'); }
+  }
+});
+renderer.domElement.addEventListener('pointerdown', () => { controls._townMoved = false; });
+renderer.domElement.addEventListener('pointermove', e => { if (e.buttons) controls._townMoved = true; });
+document.querySelectorAll('[data-nav]').forEach(b => b.addEventListener('click', () => {
+  if (b.dataset.nav === 'games') { location.href = 'home.html'; return; }
+  toast('产品版此处跳到「' + b.textContent.trim() + '」；当前是游戏板块原型');
+}));
+window.addEventListener('keydown', e => {
+  const k = e.key.toLowerCase();
+  if (k === ' ') { e.preventDefault(); $('btnPlay').click(); }
+  else if (k === '1' || k === '2') answer(+k - 1);
+  else if (k === 'c') $('btnResetView').click();
+  else if (k === '=' || k === '+') $('btnZoomIn').click();
+  else if (k === '-') $('btnZoomOut').click();
+});
+loadProgress(); buildQueue(); nextTask(); syncHud();
 </script>
 </body>
 </html>

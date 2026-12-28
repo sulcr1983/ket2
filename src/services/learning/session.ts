@@ -53,27 +53,46 @@ export async function completeSession(
     }
 
     let partCompleted: boolean | undefined
-    if (input.kind === 'new' && input.partId) {
-      const words = pack.words?.filter((word) => word.partId === input.partId) ?? []
-      const seen = await Promise.all(
-        words.map(async (word) => {
-          const card = (await idbRequest(cards.get(cardKeyFor(input.packId, word)))) as
-            | { seen?: number | boolean }
-            | undefined
-          return Boolean(card?.seen)
-        }),
-      )
-      partCompleted = words.length > 0 && seen.every(Boolean)
-
+    if (input.partId && (input.kind === 'new' || input.kind === 'review' || input.kind === 'drill')) {
       const key = `partProgress:${input.packId}`
       const existingProgress = (await idbRequest(meta.get(key))) as PartProgressRecord | undefined
       const parts = { ...(existingProgress?.parts ?? {}) }
-      parts[input.partId] = {
-        ...parts[input.partId],
-        lastAt: now,
-        ...(partCompleted ? { doneAt: parts[input.partId]?.doneAt ?? now } : {}),
+      const prev = parts[input.partId] ?? { lastAt: now }
+      if (input.kind === 'new') {
+        const words = pack.words?.filter((word) => word.partId === input.partId) ?? []
+        const seen = await Promise.all(
+          words.map(async (word) => {
+            const card = (await idbRequest(cards.get(cardKeyFor(input.packId, word)))) as
+              | { seen?: number | boolean }
+              | undefined
+            return Boolean(card?.seen)
+          }),
+        )
+        partCompleted = words.length > 0 && seen.every(Boolean)
+        parts[input.partId] = {
+          ...prev,
+          lastAt: now,
+          ...(partCompleted ? { doneAt: prev.doneAt ?? now } : {}),
+        }
+      } else {
+        // D-333：带 partId 的复习会话 / 重学（drill）会话完成 → 记为「本轮已复习」。
+        // drill 仍零 FSRS、不写 review、不改掌握度。
+        parts[input.partId] = {
+          ...prev,
+          lastAt: now,
+          lastReviewedAt: now,
+          reviewCount: (prev.reviewCount ?? 0) + 1,
+        }
       }
-      await idbRequest(meta.put({ k: key, packId: input.packId, parts, updatedAt: now }))
+      await idbRequest(
+        meta.put({
+          ...(existingProgress ?? {}),
+          k: key,
+          packId: input.packId,
+          parts,
+          updatedAt: now,
+        }),
+      )
     }
 
     await idbRequest(

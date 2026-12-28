@@ -21,9 +21,9 @@
 
 | 状态 | 数量 | 说明 |
 |---|---:|---|
-| 已完成 | 175 | T-001～T-181 归档 141 项（`docs/archive/TASKS-已完成-2026-12-17.md`）+ TASKS.md 当前 34 项（含 2026-12-23～24 T-201 / T-202 / T-204 / T-205 / T-206 / T-207 / T-208 / T-209 / T-210 / T-211 / T-212、2026-12-27 T-233 听音连单词、T-235 / T-236 / T-237 平板可读性与布局修复） |
+| 已完成 | 177 | T-001～T-181 归档 141 项（`docs/archive/TASKS-已完成-2026-12-17.md`）+ TASKS.md 当前 34 项（含 2026-12-23～24 T-201 / T-202 / T-204 / T-205 / T-206 / T-207 / T-208 / T-209 / T-210 / T-211 / T-212、2026-12-27 T-233 听音连单词、T-235 / T-236 / T-237 平板可读性与布局修复、2026-12-28 T-238 游戏中心独立 tab + 切词库包 + 两个小游戏、T-239 游戏真实流程走查与缺陷修复） |
 | 待办 | 0 | — |
-| 阻塞 | 2 | T-104（仅缺 T-104c 真实双设备验证）、T-106（真机验收待用户执行） |
+| 阻塞 | 3 | T-104（仅缺 T-104c 真实双设备验证）、T-106（真机验收待用户执行）、T-240（引擎底座调研，用户要求暂停并新会话从头接手） |
 | 末位验收 | 0 | — |
 | 后置 | 0 | — |
 | 下一阶段 | 0 | — |
@@ -40,7 +40,7 @@
 
 ### 2026-12-26 游戏板块：调研 + 执行文档 + 原型先行（T-229 / T-230 / T-231，D-312）
 
-- [ ] **T-229 游戏板块整体调研与执行文档（D-312）** — 待办（文档已落地，待用户签核原型）
+- [x] **T-229 游戏板块整体调研与执行文档（D-312）** — DONE 2026-12-27（调研 + D-312 + spec 17 + PRODUCT §3.10 + BLUEPRINT 分册；用户已签核并进入产品实现）
   - 依赖：用户拍板「双 3D 都做 / 独立切包指针 / 纯游戏成绩」；D-107、D-174、D-268、D-283、D-311。
   - 依据：D-312；`docs/spec/17-游戏模块.md`；`PRODUCT.md` §3.10；`delivery/research/2026-12-26-游戏板块开源调研.md`（本地物，不进 Git）。
   - 交付物：
@@ -48,27 +48,89 @@
     - [x] 决策 D-312 + `docs/spec/17-游戏模块.md` + `PRODUCT.md` §3.10 + `BLUEPRINT.md` 分册登记
     - [x] 本任务 T-229～T-231 验收登记
   - 验收：调研结论有真实源码依据；文档与门禁不冲突（`npm run check` 全绿）；**不写产品代码、不部署**。
-  - 证据：待签核。
+  - 证据（2026-12-27）：调研文档 `delivery/research/2026-12-26-游戏板块开源调研.md`、`DECISIONS.md` D-312、`docs/spec/17-游戏模块.md`、`PRODUCT.md` §3.10、`BLUEPRINT.md` 分册登记均已落盘；用户签核后进入 T-231 产品实现。
 
-- [ ] **T-230 两份 3D 游戏可点测原型（D-312）** — 待办（原型先行）
+- [x] **T-230 两份 3D 游戏可点测原型（D-312）** — DONE 2026-12-27
   - 依赖：T-229 规格签核。
   - 依据：D-312；`docs/spec/17-游戏模块.md` §6；`design/preview/2026-12-26-games/`。
   - 交付物：
-    - [ ] `index.html`：3D 棋盘连连看（中英配对、旋转/缩放、提示/洗牌/冰冻、计时连击、本局词表复读、切包下拉、完成页，零 CDN）
-    - [ ] `town.html`：3D 小镇送货（视角旋转/缩放/昼夜、居民听音二选一、真实词音与词图、送达反馈、切包下拉、本地进度模拟）
-    - [ ] `README.md`：五档视口（375/412/768/1024/1280）与交互测试清单、待用户确认问题
-  - 验收：零 CDN、离线可打开；覆盖五档视口；字体/配色沿用 ket2 tokens；**不碰 `src/` 生产代码**。
-  - 证据：待用户实测签核。
+    - [x] `index.html`（初版）/ `cakehu-full.html`（本地化真实 Three.js 棋盘引擎，取代初版手写投影）：3D 棋盘连连看（中英配对、旋转/缩放、提示/洗牌/冰冻、计时连击、本局词表复读、切包下拉、完成页）
+    - [x] `town.html`：3D 小镇送货（Three.js + OrbitControls 绕过/缩放/昼夜、居民听音二选一、真实词音与词图、送达反馈、切包下拉、本地进度模拟）
+    - [x] `README.md`：五档视口（375/412/768/1024/1280）与交互测试清单、待用户确认问题；`home.html` 系统内页形态游戏首页（10 包切换、听音连单词入口、三端布局）
+  - 验收：离线可打开；覆盖五档视口；字体/配色沿用 ket2 tokens；**不碰 `src/` 生产代码**。
+  - 证据（2026-12-27）：`design/preview/2026-12-26-games/` 下 `home.html` / `cakehu-full.html` / `town.html` / `README.md` / `packs.js` / `vendor/`（本地 three/Tone/OrbitControls/tailwind-browser）；`check-layout.mjs` 通过；用户实测后拍板进入产品实现（G1）。
 
-- [ ] **T-231 游戏板块产品实现（D-312；原型验收后开工）** — 待办
-  - 依赖：T-230 用户原型验收通过；`three@0.179.1` 引入后的 PWA 体积评估。
-  - 依据：D-312；`docs/spec/17-游戏模块.md`。
+- [x] **T-231 游戏板块产品实现（D-312；一期 G1 + 二期 G5）** — DONE 2026-12-28（**未部署**，待用户本地验收）
+  - 依赖：T-230 用户原型验收通过。（D-335：不再为体积/依赖设限。）
+  - 依据：D-312；`docs/spec/17-游戏模块.md`；D-334。
   - 交付物（分期）：
-    - [ ] 底座：`settings.currentGamePackId` 独立指针默认跟随 `currentPackId`；`src/core/` 纯规则；`src/services/content/` 供词与媒体；共享 `three@0.179.1` + Web Audio 合成音效；成绩仅 localStorage
-    - [ ] 一期：3D 棋盘单词连连看（路由、首页入口、类名登记、页面清单同步）
-    - [ ] 二期：3D 小镇听音送货（提取 `town.mjs` + `island.ts` + `house.mjs` 的 `roofs`，Vue 化渲染循环与 `dispose()`）
-  - 验收：`npm run check` 全量通过；`check:browser` 五档视口；`NODE_OPTIONS= npm run build` 核 PWA 体积与离线；Playwright 实测 412/1024 拾取、旋转缩放、词音播放、切包；不部署（真实部署需用户明确授权）。
-  - 证据：待实施。
+    - [x] 底座：**沿用 `currentPackId`（用户裁定不新增 `currentGamePackId`）**；`src/core/` 纯规则（`word-connect.ts`、`town-3d.ts`）；`src/services/content/` 供词与媒体（`getEntry` / `getWordMedia`）；iframe + 本地 vendor；成绩仅 `localStorage`（`ket2:game:*`）
+    - [x] 一期：3D 棋盘单词连连看（G1）— `public/game/word-connect-3d/`、`WordConnect3DPage.vue`、路由 `/learn/:packId/word-connect-3d`、背单词页入口、`wc-*` 类名、页面清单同步、`game-assets-v1` 运行时缓存、`navigateFallbackDenylist`
+    - [x] 二期：3D 小镇听音送货（G5）— `public/game/town-3d/`（自研 Three.js 场景 + OrbitControls，因 LittleBuilders 未开源）、`Town3DPage.vue`、路由 `/learn/:packId/town-3d`、背单词页入口、`/game/town-3d/` 运行时缓存、页面清单同步
+  - 验收：`npm run check` 全量通过；Playwright 本地 preview 五档视口（375/412/768/1024/1280）无横向溢出、能开局、0 console error；`NODE_OPTIONS= npm run build` 通过、`check:pwa` 通过；不部署（真实部署需用户明确授权）。
+  - 证据（2026-12-28）：
+    - G1：`npm run check` 155 文件 / 952 项通过；build + check:pwa 通过；Playwright 端到端（入口→介绍页 63 词→开局 16 块→配对得分 100→结算→localStorage `ket2:game:word-connect-3d:ket-core-parts`→中途退出记 abandoned）；断网离线（`game-assets-v1` 缓存 7 条、断网重载可进可开局）；三端视口 375/768/1024 无溢出、0 error。
+    - G5：`npm run check` 158 文件 / 963 项通过（含 `src/core/town-3d.test.ts` 4 项、`src/services/game/town-3d.test.ts` 4 项）；build + check:pwa 通过（entries 12 / forbiddenHits []，dist 含 `game/town-3d/{index.html,vendor,css}`）；Playwright 本地 preview：入口→介绍页（可用词数 30）→开局（LAUNCH 30 词、choices 2）→答对送达（delivered 1、streak 1）→localStorage `ket2:game:town-3d:ket-core-parts` 写入→答错（streak 归零）→0 console error；五档视口 375/412/768/1024/1280 均无溢出、能开局。
+    - 文档：`DECISIONS.md` D-334；`docs/spec/17-游戏模块.md` 按实际实现修订；changelog 0.1.82 补 G5 条目（未部署）。
+    - 视觉升级第一轮（D-336，2026-12-28）：小镇接入 LittleBuilders `CementTanker.glb` 送货卡车 + 渐变天空/云/远山/花/太阳月亮/送达粒子；两介绍页加封面（小镇 `art/town.png`、连连看真实棋盘截图）；连连看结算页加 3 星评级 + 大分数。`npm run check` 158 文件 / 963 项通过；playwright 实测 GLB 加载成功、开始按钮三端首屏内。
+
+### 2026-12-28 游戏中心独立成顶层 tab + 切词库包 + 两个小游戏（T-238，D-335 / D-337）
+
+- [x] **T-238 游戏独立成顶层 tab：游戏中心切词库包 + 翻牌记忆 + 听音辨图 + 画面交互打磨（D-337）** — DONE 2026-12-28（**未部署**，待用户本地验收）
+  - 依赖：T-231（一期 G1 连连看 / 二期 G5 小镇已落地）。
+  - 交付物：
+    - [x] 导航七项：`AppTabbar.vue` 六项→七项（新增「游戏」）、`App.vue` `RAIL_ITEMS` / `TAB_ROUTES` / `RAIL_GAMES_ROUTES` 同步；`docs/spec/14-UI设计规范.md` §4.3 改七项
+    - [x] 切包指针：`settings.currentGamePackId` + `getGamePackId` / `setGamePackId`（只写游戏指针，不调 `setCurrentPack`，默认跟随背词包）
+    - [x] 游戏中心：`GameHubPage.vue`（`/games`）顶部切词库包 + 五张游戏卡 + 真实 3D 封面带（`public/game/hub/*.webp`）+ 本包成绩 chip + 窄屏 chip 约束
+    - [x] 路由迁移：3D 游戏与两个小游戏改挂 `/games/:packId/*`，宿主页返回目标改「返回游戏中心」；`WordsPage` 移除 3D 磁贴（保留听音连单词学习工具）
+    - [x] 新游戏：翻牌记忆（`core/memory-match` + `services/game/memory-match` + `MemoryMatchPage`）、听音辨图（复用 `core/image-choice` + `services/game/image-choice` + `ImageChoicePage`）
+    - [x] 打磨：听音辨图答对自动欢呼（`playCorrectSound`）+ 显示中英翻译 + 1.5s 自动下一题（去掉手动「下一题」）；小镇删掉「放大 / 缩小」按钮、复位改「复位视角」；小镇渲染升级（ACES 色调映射 + 补光/轮廓光 + 程序化草地纹理 + 房子屋檐/烟囱/门窗框 + 双层树冠）
+    - [x] 文档：`DECISIONS.md` D-335（解除游戏模块自我设限）/ D-336 / D-337；`docs/spec/17-游戏模块.md` §1 / §2 改游戏中心与独立切包指针
+  - 验收：`npm run check` 全量通过；Playwright 实测「切包真的换词」「切游戏包不动背词」「听音辨图自动推进」「五档视口零溢出」「零 console error」；`NODE_OPTIONS= npm run build` + `check:pwa` 通过；不部署（真实部署需用户明确授权）。
+  - 证据（2026-12-28）：
+    - 门禁：`npm run check` **161 文件 / 981 项通过**；`check:static` 全绿（version v0.1.82 / layout 4136 paths / classes 53 Vue **643 类名未定义 0** / inline 违规 0 / css 声明块 1720、裸 px 0、`!important` 0、跨层 0、非标准断点 0）；`npm run typecheck` 通过；`git diff --check` 无空白错误。
+    - 单测：`src/core/memory-match.test.ts` 6 项、`src/services/game/memory-match.test.ts` 4 项、`src/services/game/image-choice.test.ts` 4 项、`src/services/content/catalog.test.ts` 10 项（含 D-337 切包三例）、`src/services/settings.test.ts` 9 项（含 `currentGamePackId` 保留）。
+    - Playwright（`report6.json`，本地 preview 4174）：① tabbar 七项「首页/背单词/游戏/真题/读课文/口语/统计」、rail 八项（含「我的」）、`games_active` true、五张卡齐全；② **切包真的换词**——`KET 官方词库` 听音辨图可用图词 **39** vs `强化词 · KET Part1` **38**，包名标签各自正确（`B_pack_changes_words` / `B_labels_distinct` true）；③ **切游戏包不动背词**——游戏包切到 `ket-1500` 后背单词页仍「正在使用 强化词 · KET Part1…」，背词页已无 3D 磁贴且保留听音连单词；④ 听音辨图无手动「下一题」按钮，答对显示「答对啦！ keep vt. 保持…」并从第 4/8 题自动进到第 5/8 题；⑤ 五档视口 375/412/768/1024/1280 × 5 页溢出量全 **0**，移动端+平板竖屏 `tabbar:flex / rail:none`、横屏 `tabbar:none / rail:flex`；⑥ pageerror / console error 为空。
+    - 构建：`NODE_OPTIONS= npm run build` 通过（发布门禁 v0.1.82 > 线上 v0.1.81；PWA precache 12 entries；`dist/game/hub/` 五张 webp 与 `dist/game/{town-3d,word-connect-3d}/` 均产出）；`check:pwa` 通过（themeColor / backgroundColor 三处一致、missingIcons 空）。
+    - 小镇 dist 静态核对：`btnZoomIn` / `btnZoomOut` 出现 **0** 次、复位按钮文案「复位视角」、`ACESFilmicToneMapping` / `grassCanvas` / `chimney` / 补光与轮廓光均在产物内。
+    - 浏览器复核（375×667）：`.gh-grid` 单列、封面五张全部加载、卡片高 360px、溢出 0；窄屏词库 chip 加 `max-width` 与省略号约束后 `check:css` 仍全绿。
+  - 遗留：真机（iPad / Android 平板）手感仍待用户验收（T-106 同类）；本轮**未部署**，线上仍是 0.1.81。
+
+### 2026-12-28 游戏板块真实用户流程走查与缺陷修复（T-239，D-335 / D-337 / D-338）
+
+- [x] **T-239 以玩家视角真跑游戏全流程，修复交互缺陷并落实三端/资源测试铁律（D-338）** — DONE 2026-12-28（**未部署**，待用户本地验收）
+  - 依赖：T-238（游戏中心独立 tab 已落地）。
+  - 方法论（先调研再动手，不造轮子）：采用 **Model-Based Testing**（玩法写成状态机，穷举「状态 × 事件」并断言不变量，参考 Stately/XState MBT 与 css-tricks 实践）、**SBTM charter**（qaskills / qapractices，规避 aimless clicking）、**fast-check** 属性测试思路、**Playwright 测 canvas** 的游戏坐标→CSS 像素换算（foundry-playwright / canvas-grid）。
+  - 修复清单：
+    - [x] 连连看提示：`useHint()` 增加 toggle 取消入口（再点=取消且**不扣次数**）、8s 自动清除高亮、`hintTimer` 声明与切关清理、`updateHUD` 使取消按钮始终可点
+    - [x] 小镇重复计分：新增 `taskLocked` 一次性提交锁 + 答对后**禁用全部选项**（原先只禁用被点那一张，狂点可重复计分）
+    - [x] 小镇首屏空框：词图加 `.town-choice__ph` 骨架 + shimmer + 加载淡入 + `img-failed` 兜底，`loading="eager"` 与 `new Image()` 预热，reduced-motion 归零
+    - [x] 缓存策略（D-338）：游戏 HTML/CSS 由 `CacheFirst` 改 **`NetworkFirst`（game-shell-v1，3s 超时回退）**，vendor/models/art 保留 `CacheFirst`（game-assets-v1）——原策略会把游戏 HTML 钉死 30 天，更新对老用户永不生效
+    - [x] 三端骨架：新增 `gm-layout/gm-main/gm-side` 系列，游戏中心 / 翻牌 / 辨图在平板竖屏起为「主区 + 侧栏」、横屏侧栏更宽，并按 D-186 与移动端 HUD 互斥不重复显示
+    - [x] 三端阈值留余量：iframe 内横屏由写死 1024 改 **900**、竖屏由 768 改 **700**（spec14 §2.6.1 / §2.6.2 明确留余量口径；宿主 rail 占 88px 使 iframe 内宽仅 936，写死值永不命中，导致横屏 pc-sidebar 与竖屏侧栏都不出现）
+    - [x] 清理 iframe 内原型遗留假导航死样式（`.board-rail`/`.board-tabbar`/`.game-rail`/`.game-tabbar` 无对应 DOM）与为不存在 rail 的让位
+    - [x] 退出意图统一：`WordConnect3DPage.handleResult` 把 `abandoned + reason==='exit'` 与宿主返回按钮同等处理，回游戏中心（原先停在结算页，因紧随的 exit 消息会因 iframe 先卸载而通不过 `event.source` 校验）
+  - 验收与证据（2026-12-28）：
+    - 门禁：`npm run check` **161 文件 / 982 项全部通过**（新增 `src/core/word-connect.test.ts` 用例「保留 exit 原因」使总数 +1）；`check:static` 全绿（version v0.1.82 / layout 4136 paths / classes 53 Vue **651 类名未定义 0** / inline 违规 0 / css 声明块 1734、裸 px 0、`!important` 0、跨层 0、非标准断点 0）；`npm run typecheck` 通过；`NODE_OPTIONS= npm run build` 通过（PWA precache 12 entries）；`npm run check:pwa` ok=true（forbiddenHits 空、主题色三处一致）；`git diff --check` 无空白错误。
+    - 真实点击遍历（有头 Chromium + `page.mouse.click` 打 canvas 投影坐标，非调内部函数）：连连看提示 toggle 严格序列四项判定全绿（首次扣 1、再点取消不扣且黄框清零、第三次重新扣、8s 超时清除不退次数）；小镇状态机遍历 **violations_total=0**（狂点 5 次 delivered 0→1、`delivered === taskNo-1` 全程成立、订单号单调递增、退出回 /#/games、iframe 残留 0）；翻牌四项不变量全绿（重复点同一张不计步、连点 4 张未配对翻开数 ≤2、不配对正确翻回、中途返回正常）；辨图 **violations_total=0**（8 题全程自动推进、答后选项全禁用、原生 click 连点四选项题目不跳变、进结算并落库）。
+    - 三端布局实测（15 张逐视口截图）：hub / memory / choice / connect / town **五页 distinct=3 全部通过**，横向溢出全为 0。例：hub 1轨无侧栏 → 2轨侧栏248 → 3轨侧栏320+rail；town wrapTracks 1 → 2（437px/264px）→ 2（541px/328px），stage 160/540/429；connect 横屏 platform 由 mobile 变 **pc** 且 `#pc-sidebar` 出现。
+    - 资源占用量化：12 轮真实进出 3D 页，每轮 during `iframes=1/iframeCanvas=1`、after_leave 全部归零；**webgl_warning_count=0**（未逼近桌面 16 / 移动 8 上限）；DOM 节点零增长（177→177）；堆内存 20.6~34MB 波动无单调增长；rAF 连续换关 5 次后 renders/s 为 5/5/4/4/4、**比值 1.25**（远低于 2 倍叠加阈值），代码侧佐证 `animate()` 全局仅一处启动。
+    - 边界与离线：切包后重进供词随包变化（**37 vs 39**）；四游戏返回均回 /#/games 且无 iframe 残留；游戏内「退出本局」与宿主返回意图一致；断网后 connect `state=playing`、town `current=members` 均可开局，缓存实测 game-shell-v1 8 条（含 index.html 与 css）+ game-assets-v1 9 条 + content-media-v1 10 条。
+    - 假阳性排除（记录方法教训）：翻牌「4 张同时翻开」是 `isFlipped` 对已配对卡也返回 true 的正常表现；辨图「作答期间跳题」是 Playwright `locator.click` 的 actionability 等待越过自动推进点，改用 DOM 原生 click 后消失；离线「无法开局」是我在脚本开头 unregister 了 SW 自行摧毁缓存前提；三端「仅列数变化」初判是我 sig 未纳入 grid 轨道数与舞台高度。
+  - 遗留：真机 iPad / Android 平板手感仍待用户验收（同 T-106 类）；本轮**未部署**，线上仍是 0.1.81；`game-shell-v1` 新缓存需部署后由新 SW 下发才对老用户生效。
+
+### 2026-12-28 游戏引擎底座升级调研（T-240，暂停待新会话接手）
+
+- [ ] **T-240 引擎底座现代化 + CC0 素材接入 + 四个新游戏（用户拍板：四个全做、小镇重做效果、不考虑体积）** — **BLOCKED / 已停手 2026-12-28（用户要求暂停，新开会话从头做）**
+  - 停手原因（如实记录）：引擎对比原型虽已跑通，但**未能证明新底座优于现状**——用户看完直接判断「现在最好效果是 a（r128 现状），其他都差不多」，且 Kaplay 页因我凭记忆猜 API 连续返工。调研目标未达成，不带着未验证的结论往下做产品代码。
+  - 已完成并可信的部分（有落盘数据）：
+    - [x] 引擎本地化与真实 API 探测（three 0.188 / Babylon 7.54.3 / Kaplay 3001.0.19），结论见交接文档 §2.1
+    - [x] 加载性能实测：localhost 上 gzip 反而更慢，瓶颈是 JS 解析与着色器编译，非网络传输
+    - [x] 关键根因定位：小镇「塑料感」来自 **three r128 无 IBL（PMREM 环境反射）**，不是调参问题；`ACESFilmicToneMapping` 会吃饱和度，明亮卡通风应改用 `NeutralToneMapping`（已在 0.188 实测存在）
+    - [x] 测试与调研脚本抢救进 `delivery/qa-2026-12-28-game/`（14 脚本 + 8 份实测 JSON，会话结束 $TMPDIR 会被删）
+  - 未完成（新会话接手）：素材源实际下载验证（Kenney 官网 curl 403 但浏览器可访问，需带 UA 或用浏览器下载；KayKit/Quaternius 真实仓库名待用 GitHub API 枚举）、D-339 选型决策、CC0 素材本地化、小镇效果重做、四个新游戏、MBT + 三端 + 资源回归。
+  - **接手必读**：`delivery/handover-2026-12-28-游戏板块交接.md`（含 §1.1b 证据强度自评、§4 经验教训与踩坑、§6 复现命令）。
+  - 未部署：线上仍 0.1.81；本轮 0.1.82 全部改动待用户本地验收后另行授权部署。
 
 ### 2026-12-26 发布前全链路性能审计 + P1/P2 优化（T-232，D-313）
 
@@ -139,23 +201,23 @@
 
 ### 2026-12-26 Part 复习状态 + 按 Part 复习 + 复习轮次标记（T-234，D-317）
 
-- [ ] **T-234 Part 复习状态、按 Part 复习与复习轮次标记（D-317）** — DOING
+- [x] **T-234 Part 复习状态、按 Part 复习与复习轮次标记（D-333）** — DONE 2026-12-28
   - 依赖：D-202（Part 进度口径不变）、D-234（drill 重学零 FSRS 不变）、D-317；`docs/spec/01-背词.md` §2.3/§5.3、`docs/spec/12-前端UI设计.md` §4.5；`delivery/research/2026-12-26-Part复习状态与分组复习调研.md`。
   - 依据：用户 2026-12-26 反馈——所有 Part 首答到 100% 后开始第二轮复习，Part 列表仍全显示 100%，分不清哪些 Part 已复习/未复习；用户拍板 A+B+C（只读展示 + 按 Part 复习 + 轮次标记）。
   - 交付物：
     - [x] 调研文档 `delivery/research/2026-12-26-Part复习状态与分组复习调研.md`（Anki 官方文档已核实、本地文件:行号证据、A/B/C 对比）
-    - [ ] `DECISIONS.md` 追加 D-317（D-314～D-316 已被听音连单词占用，按最大编号 +1 顺延）
+    - [x] `DECISIONS.md` 追加 D-333（D-317 已被听音连单词占用，按最大编号 +1 顺延；spec 01/12 引用已同步改为 D-333）
     - [x] `docs/spec/01-背词.md` §2.3/§5.3 与 `docs/spec/12-前端UI设计.md` §4.5 修订（D-317 口径）
-    - [ ] `src/core/part.ts`：按 Part 聚合待复习数（`state≠New && due≤now`，与 `buildReviewQueue` 同口径）、已掌握数（`masteryBucket`）、本轮状态（`lastReviewedAt >= roundStartedAt`）、默认高亮选择函数；单测覆盖 due 数字/字符串/无效值与全 100% 高亮
-    - [ ] `src/services/content/catalog.ts`：`getPackDetail` 基于已读取 cards 计算每个 Part 的待复习数、已掌握数、本轮状态（增量字段，保持兼容）
-    - [ ] `src/services/learning/queue.ts`：`buildReviewSessionPlan` 支持可选 `partId` 过滤（排序/`revLimit`/FSRS 不变；不传 `partId` 行为不变）；单测覆盖 Part 过滤、无到期词、整包入口不受影响
-    - [ ] `QuizPage`/路由支持 `kind=review&part=<partId>`；无到期词不进入空会话
-    - [ ] `src/core/part.ts` 的 `PartProgressMeta` 扩展：`roundStartedAt?`、`lastReviewedAt?`、`reviewCount?`
-    - [ ] `src/services/learning/session.ts`：带 `partId` 的 review 会话完成、带 `partId` 的 drill 重学会话完成时写 `lastReviewedAt/reviewCount`（仍不写 FSRS）；新词会话保留 `doneAt/lastAt`
-    - [ ] 新增「开始新一轮复习」服务：写 `roundStartedAt = now`（可逆、不删数据）；确认 `src/core/sync-merge.ts` 与 `src/services/backup.ts` 对新字段兼容并补测试
-    - [ ] `PartsPage.vue`：顶部「本轮复习 X/Y」+「开始新一轮复习」；Part 卡新增「待复习 N」「已掌握 X/Y」「本轮已复习 ✓ / 本轮未复习」「复习这个 Part · 到期 N 词」；保留「重学这个 Part」；默认高亮与侧栏「接下来学」使用新规则
+    - [x] `src/core/part.ts`：按 Part 聚合待复习数（`state≠New && due≤now`，与 `buildReviewQueue` 同口径）、已掌握数（`masteryBucket`）、本轮状态（`lastReviewedAt >= roundStartedAt`）、默认高亮选择函数；单测覆盖 due 数字/字符串/无效值与全 100% 高亮
+    - [x] `src/services/content/catalog.ts`：`getPackDetail` 基于已读取 cards 计算每个 Part 的待复习数、已掌握数、本轮状态（增量字段，保持兼容）
+    - [x] `src/services/learning/queue.ts`：`buildReviewSessionPlan` 支持可选 `partId` 过滤（排序/`revLimit`/FSRS 不变；不传 `partId` 行为不变）；单测覆盖 Part 过滤、无到期词、整包入口不受影响
+    - [x] `QuizPage`/路由支持 `kind=review&part=<partId>`；无到期词不进入空会话
+    - [x] `src/core/part.ts` 的 `PartProgressMeta` 扩展：`roundStartedAt?`、`lastReviewedAt?`、`reviewCount?`
+    - [x] `src/services/learning/session.ts`：带 `partId` 的 review 会话完成、带 `partId` 的 drill 重学会话完成时写 `lastReviewedAt/reviewCount`（仍不写 FSRS）；新词会话保留 `doneAt/lastAt`
+    - [x] 新增「开始新一轮复习」服务：写 `roundStartedAt = now`（可逆、不删数据）；确认 `src/core/sync-merge.ts` 与 `src/services/backup.ts` 对新字段兼容并补测试
+    - [x] `PartsPage.vue`：顶部「本轮复习 X/Y」+「开始新一轮复习」；Part 卡新增「待复习 N」「已掌握 X/Y」「本轮已复习 ✓ / 本轮未复习」「复习这个 Part · 到期 N 词」；保留「重学这个 Part」；默认高亮与侧栏「接下来学」使用新规则
   - 验收：`npm run check` 全量通过；单测覆盖 `part.test.ts`、队列测试、`parts-restart.test.ts`、`sync-merge.test.ts`、`backup.test.ts`、`session.test.ts`；不删除卡片/FSRS/复习历史；D-202 进度口径与 D-234 drill 零 FSRS 不变；不部署。
-  - 证据：调研文档与 spec 01/12 修订已落盘；D-317 待补写（DECISIONS.md 被其他会话写锁占用）；代码与测试待实施。
+  - 证据（2026-12-28）：`npm run check` 全量通过 — 155 文件 / 952 项；新增/更新单测：`src/core/part.test.ts` 10 项（due 数字/字符串/无效值、round 状态、全 100% 默认高亮）、`src/services/learning/queue.test.ts`（Part 过滤 / 无到期 / 整包不受影响）、`src/services/learning/session.test.ts`（review/drill 带 partId 写 lastReviewedAt/reviewCount、零 FSRS）、`src/services/learning/part-review.test.ts` 3 项（startReviewRound 写 roundStartedAt、保留既有 parts、空 packId 拒绝）、`src/core/sync-merge.test.ts` 26 项（新字段合并）；`DECISIONS.md` D-333；spec 01 §2.3/§5.3 与 spec 12 §4.5 引用改为 D-333；`PartsPage.vue` 顶部「本轮复习 X/Y」+「开始新一轮复习」、Part 卡新增「待复习 N」「已掌握 X/Y」「本轮已复习/本轮未复习」「复习这个 Part · 到期 N 词」/「暂无到期词」；`backup.test.ts` 11 项确认 partProgress 兼容。未部署。
 
 ### 2026-12-25 词汇配图 + 听音辨图 + 听力训练（T-219 / T-220 / T-221，D-277/278/279/280/282）
 

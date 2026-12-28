@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>游戏引擎选型对比 · 拍板页</title>
+<link rel="stylesheet" href="../../../src/ui/tokens.css" />
+<link rel="stylesheet" href="../../../src/ui/base.css" />
+<link rel="stylesheet" href="../../../src/ui/components.css" />
+<style>
+  body { background: var(--color-bg); }
+  .ec-wrap { max-width: 1080px; margin: 0 auto; padding: var(--space-6) var(--space-4) var(--space-8); }
+  .ec-hero { padding: var(--space-5); border-radius: var(--radius-card); background: var(--color-surface);
+    border: var(--border-w) solid var(--glass-border); box-shadow: var(--shadow-card); }
+  .ec-kicker { font-size: var(--fs-meta); font-weight: var(--fw-bold); color: var(--color-accent-mint); }
+  .ec-title { margin: var(--space-2) 0 var(--space-2); font-size: var(--fs-h1); font-weight: var(--fw-bold); color: var(--color-text); }
+  .ec-lead { margin: 0; font-size: var(--fs-body); line-height: var(--lh-body); color: var(--color-text-muted); }
+  .ec-why { margin-top: var(--space-4); padding: var(--space-4); border-radius: var(--radius-ctl);
+    background: var(--color-warning-container); border: var(--border-w) solid var(--color-accent-amber); }
+  .ec-why b { color: var(--color-text); }
+  .ec-why p { margin: 0; font-size: var(--fs-meta); line-height: var(--lh-body); color: var(--color-text-muted); }
+  .ec-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-3); margin-top: var(--space-4); }
+  .ec-card { display: block; padding: var(--space-4); border-radius: var(--radius-card); text-decoration: none;
+    background: var(--color-surface); border: var(--border-w) solid var(--glass-border); box-shadow: var(--shadow-card); color: var(--color-text); }
+  .ec-card__tag { display: inline-flex; align-items: center; gap: var(--space-1); padding: 4px 10px; border-radius: var(--radius-pill);
+    font-size: var(--fs-tab); font-weight: var(--fw-bold); background: var(--color-primary-container); color: var(--color-primary); }
+  .ec-card__tag--warn { background: var(--color-state-danger-container); color: var(--color-state-danger); }
+  .ec-card__tag--pick { background: var(--color-accent-amber); color: var(--color-text); }
+  .ec-card h2 { margin: var(--space-2) 0 var(--space-1); font-size: var(--fs-h2); font-weight: var(--fw-bold); }
+  .ec-card p { margin: 0; font-size: var(--fs-meta); line-height: var(--lh-body); color: var(--color-text-muted); }
+  .ec-card__go { display: inline-block; margin-top: var(--space-3); font-size: var(--fs-meta); font-weight: var(--fw-bold); color: var(--color-primary); }
+  .ec-table { width: 100%; margin-top: var(--space-4); border-collapse: collapse; font-size: var(--fs-meta);
+    background: var(--color-surface); border-radius: var(--radius-card); overflow: hidden; box-shadow: var(--shadow-card); }
+  .ec-table th, .ec-table td { padding: var(--space-3); text-align: left; border-bottom: var(--border-w) solid var(--glass-border); line-height: var(--lh-body); }
+  .ec-table th { font-weight: var(--fw-bold); color: var(--color-text-muted); background: var(--color-surface-muted); }
+  .ec-table td { color: var(--color-text); }
+  .ec-table tr:last-child td { border-bottom: none; }
+  .ec-yes { color: var(--color-primary); font-weight: var(--fw-bold); }
+  .ec-no { color: var(--color-state-danger); font-weight: var(--fw-bold); }
+  .ec-note { margin-top: var(--space-4); padding: var(--space-4); border-radius: var(--radius-card);
+    background: var(--color-surface); border: var(--border-w) solid var(--glass-border); }
+  .ec-note h3 { margin: 0 0 var(--space-2); font-size: var(--fs-meta); font-weight: var(--fw-bold); color: var(--color-text-muted); }
+  .ec-note ul { margin: 0; padding-left: var(--space-4); font-size: var(--fs-meta); line-height: var(--lh-body); color: var(--color-text-muted); }
+  .ec-note code { background: var(--color-surface-muted); padding: 2px 6px; border-radius: 6px; color: var(--color-text); }
+  @container body (min-width: 768px) { .ec-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+</style>
+</head>
+<body>
+<div class="ec-wrap">
+  <section class="ec-hero">
+    <p class="ec-kicker">先看清差异，再决定底座 · 四个页面用同一套物体坐标</p>
+    <h1 class="ec-title">游戏引擎选型对比</h1>
+    <p class="ec-lead">
+      你不需要懂引擎名字。下面四个页面渲染的是<b>完全相同的场景</b>（同样的房子、树、小车、词块、同样机位），
+      唯一的变量是引擎能力。逐个点开看，哪个顺眼就选哪个。
+    </p>
+    <div class="ec-why">
+      <p><b>小镇为什么"丑"——根因已查明：</b>现在用的是 three.js r128（2021 年版本），它<b>没有环境光照（IBL）</b>。
+      材质拿不到周围环境反射，所以无论怎么调灯光，看起来都像塑料玩具。这不是调参数能救的，必须换引擎底座。</p>
+    </div>
+  </section>
+
+  <div class="ec-grid">
+    <a class="ec-card" href="a-three-r128.html">
+      <span class="ec-card__tag ec-card__tag--warn">A · 现状对照组</span>
+      <h2>three.js r128（小镇现在用的）</h2>
+      <p>无环境反射、无电影级色调映射、无泛光、硬边阴影。先看这个，才知道问题在哪。</p>
+      <span class="ec-card__go">打开看效果 →</span>
+    </a>
+    <a class="ec-card" href="b-three-modern.html">
+      <span class="ec-card__tag ec-card__tag--pick">B · 我的推荐</span>
+      <h2>three.js 0.188 + 环境光照 + 泛光</h2>
+      <p>与 A 页坐标完全相同，只升级引擎能力：环境反射、ACES 色调映射、柔和阴影、泛光、真实大气天空。能复用现有小镇与连连看代码。</p>
+      <span class="ec-card__go">打开看效果 →</span>
+    </a>
+    <a class="ec-card" href="c-babylon.html">
+      <span class="ec-card__tag">C · 效果上限更高</span>
+      <h2>Babylon.js 7（微软维护）</h2>
+      <p>把 PBR、色调映射、环境光遮蔽（SSAO）、泛光、抗锯齿做成了默认管线，开箱最省事，但现有代码要重写、体积最大。</p>
+      <span class="ec-card__go">打开看效果 →</span>
+    </a>
+    <a class="ec-card" href="d-kaplay-2d.html">
+      <span class="ec-card__tag">D · 2D 路线（可玩）</span>
+      <h2>Kaplay 2D + 单词消消乐雏形</h2>
+      <p>2D 路线能做到什么效果。<b>这一页真的能玩</b>：点相邻两块交换，三连同色消除计分，可看到手感与动效水平。</p>
+      <span class="ec-card__go">打开玩一下 →</span>
+    </a>
+  </div>
+
+  <table class="ec-table">
+    <thead>
+      <tr><th>对比项</th><th>A 现状 r128</th><th>B three 新版</th><th>C Babylon</th><th>D Kaplay 2D</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>环境光照 IBL</td><td class="ec-no">无</td><td class="ec-yes">有</td><td class="ec-yes">有</td><td>不适用</td></tr>
+      <tr><td>电影级色调映射</td><td class="ec-no">无</td><td class="ec-yes">ACES</td><td class="ec-yes">ACES</td><td>不适用</td></tr>
+      <tr><td>柔和阴影</td><td class="ec-no">硬边</td><td class="ec-yes">VSM</td><td class="ec-yes">Blur 指数</td><td>不适用</td></tr>
+      <tr><td>泛光 Bloom</td><td class="ec-no">需自己拼</td><td class="ec-yes">已接</td><td class="ec-yes">默认管线</td><td>不适用</td></tr>
+      <tr><td>环境光遮蔽 SSAO</td><td class="ec-no">需自己拼</td><td>可加</td><td class="ec-yes">默认管线</td><td>不适用</td></tr>
+      <tr><td>复用现有游戏代码</td><td class="ec-yes">100%</td><td class="ec-yes">大部分可留</td><td class="ec-no">需重写</td><td class="ec-no">2D 另做</td></tr>
+      <tr><td>上手成本</td><td>—</td><td>低</td><td>中</td><td>低</td></tr>
+      <tr><td>适合做什么</td><td>只适合当对照</td><td>小镇 / 跑酷 / 打地鼠 / 连连看</td><td>同左，效果更省事</td><td>消消乐 / 字母转盘</td></tr>
+    </tbody>
+  </table>
+
+  <section class="ec-note">
+    <h3>我的建议（一句话）</h3>
+    <ul>
+      <li><b>3D 走 B（three.js 0.188）</b>：效果已达"像游戏"的门槛，且能保留小镇与连连看的现有代码，不必推倒重写；你要的"不考虑体积"这里完全不受限。</li>
+      <li><b>C（Babylon）作为备选</b>：如果你看完 B 和 C，觉得 C 明显更好看，我就改用 C，代价是小镇要重写一遍。</li>
+      <li><b>2D 小游戏走 D（Kaplay）</b>：消消乐、字母转盘这类不需要 3D，用它更省事、动效更顺。</li>
+      <li>素材：Kenney / Quaternius / KayKit 均为 <b>CC0（无需署名、可自由使用）</b>，接进来做模型与音效，不必再等上游开源。</li>
+    </ul>
+  </section>
+
+  <section class="ec-note">
+    <h3>打开方式（重要）</h3>
+    <ul>
+      <li>B 页用了 ES module，<b>必须用 http 打开</b>，直接双击 <code>file://</code> 会被浏览器拦截。</li>
+      <li>我这边已起好服务：<code>http://127.0.0.1:4177/design/preview/2026-12-29-engine-compare/index.html</code></li>
+      <li>复现方式：<b>必须在项目根目录</b>起服务（本页要引用 <code>src/ui/tokens.css</code> 等真源样式，服务根设错会导致样式 404）：<code>cd D:/test/ket2 &amp;&amp; python -m http.server 4177</code>。</li>
+      <li>四个页面都能拖转视角、缩放；D 页可以真点着玩。</li>
+    </ul>
+  </section>
+</div>
+</body>
+</html>

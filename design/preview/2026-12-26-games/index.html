@@ -127,7 +127,7 @@ select{font-family:inherit;font-size:var(--fs-meta);font-weight:700;color:var(--
         <h3>本局已斩获单词（点击复读）</h3>
         <div class="words" id="wordList"><div class="note">消除一组中英方块后出现</div></div>
       </div>
-      <div class="note">原型说明：零 CDN，手写 3D 投影；词音/词图直连 ket2 R2，离线时降级为文字与系统朗读。成绩只存浏览器本地，不写学习数据。</div>
+      <div class="note">原型说明：手写 3D 投影；词音/词图直连 ket2 R2，离线时降级为文字与系统朗读。成绩只存浏览器本地，不写学习数据。</div>
     </aside>
   </div>
   <div class="footbar">
@@ -321,7 +321,7 @@ $('packSel').onchange=e=>{
 PACKS.forEach((p,i)=>{const o=document.createElement('option');o.value=i;o.textContent=p.name;$('packSel').appendChild(o)});
 $('packSel').value=packIdx;
 
-/* ===== 手写 3D 投影棋盘（零 CDN） ===== */
+/* ===== 手写 3D 投影棋盘 ===== */
 const canvas=$('board'),ctx=canvas.getContext('2d');
 const view={yaw:-.18,pitch:.52,zoom:1};
 let W=0,H=0,DPR=1,tiles2d=[];

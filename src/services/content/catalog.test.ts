@@ -1,9 +1,16 @@
 import 'fake-indexeddb/auto'
 import { afterEach, beforeEach, describe, expect, it } from 'vitest'
 import { closeDatabase, deleteDatabase, openDatabase } from '@/platform/idb'
-import { getCurrentPack, getPackDetail, listPacks, setCurrentPack } from '@/services/content/catalog'
+import {
+  getCurrentPack,
+  getGamePackId,
+  getPackDetail,
+  listPacks,
+  setCurrentPack,
+  setGamePackId,
+} from '@/services/content/catalog'
 import { getPackMeta } from '@/services/content/read'
-import { getLearningSettings } from '@/services/settings'
+import { getLearningSettings, updateLearningSettings } from '@/services/settings'
 import { installPackData } from '@/services/content/install'
 import { submitFirstAnswer } from '@/services/learning/answer'
 import { completeSession } from '@/services/learning/session'
@@ -153,5 +160,29 @@ describe('content catalog service', () => {
     await expect(setCurrentPack(db, 'not-installed')).rejects.toThrow('pack not installed: not-installed')
     // 失败不得改动既有选择
     expect((await getLearningSettings(db)).currentPackId).toBe(before)
+  })
+
+  it('game pack pointer follows the learning pack until set (D-337)', async () => {
+    // 未设置游戏指针时跟随背单词当前包
+    await setCurrentPack(db, 'catalog-test')
+    expect(await getGamePackId(db)).toBe('catalog-test')
+    // 切游戏包只写 currentGamePackId，不动背词指针
+    await setGamePackId(db, 'catalog-test')
+    const settings = await getLearningSettings(db)
+    expect(settings.currentGamePackId).toBe('catalog-test')
+    expect(settings.currentPackId).toBe('catalog-test')
+  })
+
+  it('game pack falls back to the learning pack when the stored pack is gone (D-337)', async () => {
+    await setCurrentPack(db, 'catalog-test')
+    await updateLearningSettings(db, { currentGamePackId: 'ghost-pack' })
+    expect(await getGamePackId(db)).toBe('catalog-test')
+  })
+
+  it('refuses to switch the game pack to an uninstalled pack (D-337)', async () => {
+    await setCurrentPack(db, 'catalog-test')
+    const before = (await getLearningSettings(db)).currentGamePackId
+    await expect(setGamePackId(db, 'not-installed')).rejects.toThrow('pack not installed: not-installed')
+    expect((await getLearningSettings(db)).currentGamePackId).toBe(before)
   })
 })

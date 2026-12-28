@@ -331,6 +331,27 @@ describe('meta merges', () => {
     expect(merged.conflicts).toHaveLength(1)
     expect(merged.conflicts[0]).toMatchObject({ kind: 'partProgress', reason: 'part-progress' })
   })
+
+  it('merges review-round fields (D-333) without losing them', () => {
+    const merged = mergePartProgress(
+      {
+        k: 'partProgress:ket-core',
+        packId: 'ket-core',
+        roundStartedAt: 100,
+        parts: { p1: { lastAt: 400, lastReviewedAt: 200, reviewCount: 1 } },
+        updatedAt: 400,
+      },
+      {
+        k: 'partProgress:ket-core',
+        packId: 'ket-core',
+        roundStartedAt: 300,
+        parts: { p1: { lastAt: 500, lastReviewedAt: 350, reviewCount: 2 } },
+        updatedAt: 500,
+      },
+    )
+    expect(merged.record.roundStartedAt).toBe(300)
+    expect((merged.record.parts as Rec).p1).toMatchObject({ lastReviewedAt: 350, reviewCount: 2 })
+  })
 })
 
 describe('settings / module records', () => {

@@ -49,6 +49,8 @@ const TAB_ROUTES = new Set([
   // T-160：口语模块首页与场景说明显示底栏；对话轮次与统一反馈是沉浸页，隐藏
   'speaking',
   'speakingScene',
+  // D-337：游戏中心是顶层 tab，显示底栏；具体游戏页（沉浸）仍隐藏
+  'games',
 ])
 
 const route = useRoute()
@@ -59,6 +61,7 @@ const showTabbar = computed(() => TAB_ROUTES.has(String(route.name ?? '')))
 const RAIL_ITEMS: Array<{ name: string; label: string; icon: string }> = [
   { name: 'home', label: '首页', icon: 'i-ph-house' },
   { name: 'words', label: '背单词', icon: 'i-ph-books' },
+  { name: 'games', label: '游戏', icon: 'i-ph-game-controller' },
   { name: 'exam', label: '真题', icon: 'i-ph-exam' },
   { name: 'reading', label: '读课文', icon: 'i-ph-book-open' },
   { name: 'speaking', label: '口语', icon: 'i-ph-microphone' },
@@ -85,6 +88,8 @@ const RAIL_WORDS_ROUTES = new Set([
   'wrongbook',
   'wordSettings',
 ])
+/** D-337：游戏子页归「游戏」 */
+const RAIL_GAMES_ROUTES = new Set(['wordConnect3d', 'town3d', 'memoryMatch', 'imageChoice'])
 const RAIL_EXAM_ROUTES = new Set(['examPack', 'examPractice', 'examMock', 'examReport'])
 /** 阅读器归属「读课文」（T-156） */
 const RAIL_READING_ROUTES = new Set(['readingPassage'])
@@ -95,7 +100,9 @@ const RAIL_ME_ROUTES = new Set(['changelog'])
 const railActive = computed(() =>
   RAIL_WORDS_ROUTES.has(activeName.value)
     ? 'words'
-    : RAIL_EXAM_ROUTES.has(activeName.value)
+    : RAIL_GAMES_ROUTES.has(activeName.value)
+      ? 'games'
+      : RAIL_EXAM_ROUTES.has(activeName.value)
       ? 'exam'
       : RAIL_READING_ROUTES.has(activeName.value)
         ? 'reading'

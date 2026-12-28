@@ -1,4 +1,5 @@
 import { localDayKey } from '@/kernel/day'
+import { partWords } from '@/core/part'
 import type { PackWord, PoolEntry } from '@/core/pack'
 import type { DrillSessionRecord } from '@/core/session-state'
 import {
@@ -38,6 +39,8 @@ export interface NewSessionOptions {
 
 export interface ReviewSessionOptions {
   now?: number
+  /** D-333：只取该 Part 的到期卡（不传则整包） */
+  partId?: string
 }
 
 export async function loadPackCards(db: IDBDatabase, packId: string): Promise<SessionCard[]> {
@@ -128,7 +131,16 @@ export async function buildReviewSessionPlan(
   if (!pack) throw new Error(`pack not installed: ${packId}`)
   const settings = await getLearningSettings(db)
   const cards = await loadPackCards(db, packId)
-  const result = buildReviewQueue(pack, cards, {
+  // D-333：传 partId 时只收该 Part 的到期卡；排序、revLimit、FSRS 语义不变。
+  const scoped = options.partId
+    ? (() => {
+        const keys = new Set(
+          partWords(pack, options.partId).map((word) => cardKeyFor(pack.packId, word)),
+        )
+        return cards.filter((card) => keys.has(card.key))
+      })()
+    : cards
+  const result = buildReviewQueue(pack, scoped, {
     now: options.now ?? Date.now(),
     limit: settings.revLimit ?? Number.POSITIVE_INFINITY,
   })
@@ -139,19 +151,31 @@ export async function buildReviewSessionPlan(
     if (!word) continue
     items.push({ key: card.key, word, card, entry: await getEntry(db, word.eid) })
   }
-  return { kind: 'review', pack, items, more: result.more }
+  return {
+    kind: 'review',
+    pack,
+    ...(options.partId ? { partId: options.partId } : {}),
+    items,
+    more: result.more,
+  }
 }
 
 export async function buildDrillSessionPlan(
   db: IDBDatabase,
   packId: string,
   eids?: Iterable<string>,
+  partId?: string,
 ): Promise<SessionPlan> {
   const pack = await getInstalledPack(db, packId)
   if (!pack) throw new Error(`pack not installed: ${packId}`)
   const cards = await loadPackCards(db, packId)
   const words = buildDrillQueue(pack, eids)
-  return { kind: 'drill', pack, items: await toQueueItems(db, pack, words, cards) }
+  return {
+    kind: 'drill',
+    pack,
+    ...(partId ? { partId } : {}),
+    items: await toQueueItems(db, pack, words, cards),
+  }
 }
 
 export async function buildBrowseSessionPlan(

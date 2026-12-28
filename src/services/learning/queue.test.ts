@@ -115,6 +115,17 @@ describe('learning queue service', () => {
     expect(review.items.map((item) => item.card?.key)).toEqual(['w:queue-test:e_aaaaaaac'])
     expect(review.more).toBe(0)
 
+    const scoped = await buildReviewSessionPlan(db, 'queue-test', { now, partId: 'p2' })
+    expect(scoped.partId).toBe('p2')
+    expect(scoped.items.map((item) => item.card?.key)).toEqual(['w:queue-test:e_aaaaaaac'])
+    const otherPart = await buildReviewSessionPlan(db, 'queue-test', { now, partId: 'p1' })
+    expect(otherPart.items).toEqual([])
+    expect(otherPart.partId).toBe('p1')
+    const noDue = await buildReviewSessionPlan(db, 'queue-test', { now: Date.parse('1969-01-01T00:00:00.000Z'), partId: 'p2' })
+    expect(noDue.items).toEqual([])
+    const whole = await buildReviewSessionPlan(db, 'queue-test', { now })
+    expect(whole.items.map((item) => item.card?.key)).toEqual(['w:queue-test:e_aaaaaaac'])
+
     const drill = await buildDrillSessionPlan(db, 'queue-test', ['e_aaaaaaac'])
     expect(drill.items.map((item) => item.word.eid)).toEqual(['e_aaaaaaac'])
     const browse = await buildBrowseSessionPlan(db, 'queue-test')

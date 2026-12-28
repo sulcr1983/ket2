@@ -16,8 +16,9 @@ import { useApp } from '@/ui/composables/useApp'
 import { partTheme } from '@/ui/composables/partTheme'
 import { getPackDetail, type PackDetailView } from '@/services/content/catalog'
 import { remainingNewQuota } from '@/services/learning/queue'
+import { startReviewRound } from '@/services/learning/part-review'
 import { getLearningSettings } from '@/services/settings'
-import { partGapReason, partWords, type PartProgress } from '@/core/part'
+import { partGapReason, partWords, pickFocusPartId, type PartProgress } from '@/core/part'
 import { userText } from '@/ui/composables/errorText'
 
 const route = useRoute()
@@ -33,14 +34,17 @@ const wordPerDay = ref<number | null>(null)
 
 const packName = computed(() => detail.value?.pack.name ?? '')
 
-/** 默认高亮：优先进行中的 Part，否则第一个未完成 Part（spec 12 §4.5） */
-const currentPartId = computed(() => {
+/** 默认高亮（D-333）：进行中 → 第一个未完成 → 到期最多 → 第一个 Part */
+const currentPartId = computed(() => pickFocusPartId(detail.value?.parts ?? []))
+
+const roundStartedAt = computed(() => detail.value?.progressMeta?.roundStartedAt)
+const roundReviewing = ref(false)
+
+/** 本轮复习进度：已复习 Part 数 / Part 总数（未开始轮次时 X = 0） */
+const roundSummary = computed(() => {
   const parts = detail.value?.parts ?? []
-  return (
-    parts.find((p) => !p.done && p.seen > 0)?.partId ??
-    parts.find((p) => !p.done)?.partId ??
-    undefined
-  )
+  const reviewed = parts.filter((p) => p.round === 'reviewed').length
+  return { reviewed, total: parts.length, allDone: parts.length > 0 && reviewed >= parts.length }
 })
 
 const focusPart = computed(() => {
@@ -62,9 +66,48 @@ const quotaText = computed(() => {
   return `今日还剩 ${remaining.value} 个新词`
 })
 
+const roundHintText = computed(() => {
+  if (!roundStartedAt.value) return '还没有开始新一轮复习；点按钮把本轮起点记下来。'
+  if (roundSummary.value.allDone) return '本轮全部复习完成，可以开始下一轮。'
+  return `本轮已复习 ${roundSummary.value.reviewed}/${roundSummary.value.total} 个 Part。`
+})
+
 function partStatus(part: PartProgress): string {
   if (part.done) return '已完成 · 可重学'
   return part.seen > 0 ? '进行中' : '未开始'
+}
+
+/** 本轮状态（D-333）：未开始轮次返回空串（卡片只显示完成状态）。 */
+function roundStateText(part: PartProgress): string {
+  if (part.round === 'reviewed') return '本轮已复习'
+  if (part.round === 'pending') return '本轮未复习'
+  return ''
+}
+
+/** 按 Part 复习（D-333）：只取该 Part 的到期卡；到期 0 不进入空会话。 */
+function openReview(partId: string) {
+  const part = detail.value?.parts.find((p) => p.partId === partId)
+  if (!part || (part.due ?? 0) <= 0) return
+  router.push({
+    name: 'quiz',
+    params: { packId: packId.value },
+    query: { kind: 'review', part: partId },
+  })
+}
+
+/** 开始新一轮复习：写 roundStartedAt = now（可逆、不删数据、不写 FSRS）。 */
+async function startNewRound() {
+  const db = app.db.value
+  if (!db || roundReviewing.value) return
+  roundReviewing.value = true
+  try {
+    await startReviewRound(db, packId.value)
+    await load()
+  } catch (e) {
+    error.value = userText(e)
+  } finally {
+    roundReviewing.value = false
+  }
 }
 
 /** 查看词表：跳到词汇表页（按当前词库筛选），替代在侧栏平铺词 chip。 */
@@ -176,6 +219,21 @@ watch(packId, () => void load(), { immediate: true })
             </span>
           </section>
 
+          <section class="card card--tint card--row">
+            <span class="grow">
+              <span class="entry__name">本轮复习 {{ roundSummary.reviewed }}/{{ roundSummary.total }}</span>
+              <span class="entry__sub">{{ roundHintText }}</span>
+            </span>
+            <button
+              class="btn btn--secondary btn--sm"
+              type="button"
+              :disabled="roundReviewing"
+              @click="startNewRound"
+            >
+              开始新一轮复习
+            </button>
+          </section>
+
           <div class="parts-grid parts-grid--restart">
             <div
               v-for="p in detail.parts"
@@ -204,6 +262,23 @@ watch(packId, () => void load(), { immediate: true })
                   </span>
                   <span class="part__pct">{{ Math.round(p.ratio * 100) }}%</span>
                 </span>
+                <span class="row row--between">
+                  <span class="meta">
+                    待复习 {{ p.due ?? 0 }} · 已掌握 {{ p.mastered ?? 0 }}/{{ p.total }}
+                  </span>
+                  <span v-if="roundStateText(p)" class="chip" :class="{ 'chip--mint': p.round === 'reviewed' }">
+                    {{ roundStateText(p) }}
+                  </span>
+                </span>
+              </button>
+              <!-- 按 Part 复习（D-333）：到期 0 显示「暂无到期词」且不进入空会话 -->
+              <button
+                class="btn btn--secondary btn--sm btn--block"
+                type="button"
+                :disabled="(p.due ?? 0) <= 0"
+                @click="openReview(p.partId)"
+              >
+                {{ (p.due ?? 0) > 0 ? `复习这个 Part · 到期 ${p.due} 词` : '暂无到期词' }}
               </button>
               <!-- 已完成 Part 才给「重学」：整段 drill 重练，零 FSRS -->
               <button

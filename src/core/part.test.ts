@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import type { WordPack } from './pack'
-import { overallProgress, partGapReason, partProgress, partWords } from './part'
+import { overallProgress, partGapReason, partProgress, partReviewSummary, partRoundState, partWords, pickFocusPartId } from './part'
 
 const pack: WordPack = {
   packId: 'demo-pack',
@@ -65,5 +65,48 @@ describe('part progress', () => {
       { partId: 'p1', seen: 1, total: 2 },
       { partId: 'p2', seen: 1, total: 2 },
     ])
+  })
+})
+
+describe('part review summary / round state (D-333)', () => {
+  const now = Date.parse('2026-12-27T08:00:00.000Z')
+
+  it('aggregates due and mastered per part with the review-queue rule', () => {
+    const cards = new Map<string, { state?: number | null; due?: string | number | null; stability?: number | null; seen?: number | boolean }>([
+      ['e_aaaaaaaa', { state: 2, due: now - 1, seen: 1 }],
+      ['e_aaaaaaab', { state: 1, due: new Date(now - 1000).toISOString(), seen: 1 }],
+      ['e_aaaaaaac', { state: 2, due: now + 60_000, seen: 1 }],
+      ['e_aaaaaaad', { state: 0, due: now - 1, seen: 0 }],
+    ])
+    expect(partReviewSummary(pack, cards, now)).toEqual({
+      p1: { due: 2, mastered: 1 },
+      p2: { due: 0, mastered: 1 },
+    })
+  })
+
+  it('ignores invalid due values and missing cards', () => {
+    const cards = new Map<string, { state?: number | null; due?: string | number | null; seen?: number | boolean }>([
+      ['e_aaaaaaaa', { state: 2, due: 'not-a-date', seen: 1 }],
+      ['e_aaaaaaab', { state: 2, due: Number.NaN, seen: 1 }],
+    ])
+    expect(partReviewSummary(pack, cards, now)).toEqual({
+      p1: { due: 0, mastered: 2 },
+      p2: { due: 0, mastered: 0 },
+    })
+  })
+
+  it('derives round state from lastReviewedAt vs roundStartedAt', () => {
+    expect(partRoundState(500, undefined)).toBe('idle')
+    expect(partRoundState(500, 400)).toBe('reviewed')
+    expect(partRoundState(400, 500)).toBe('pending')
+    expect(partRoundState(undefined, 500)).toBe('pending')
+  })
+
+  it('picks focus: in-progress → first undone → most due → first (all 100% does not fall back to parts[0] if another has due)', () => {
+    expect(pickFocusPartId([{ partId: 'p1', done: true, seen: 2, due: 0 }, { partId: 'p2', done: true, seen: 2, due: 3 }])).toBe('p2')
+    expect(pickFocusPartId([{ partId: 'p1', done: false, seen: 0 }, { partId: 'p2', done: false, seen: 1 }])).toBe('p2')
+    expect(pickFocusPartId([{ partId: 'p1', done: false, seen: 0 }, { partId: 'p2', done: false, seen: 0, due: 5 }])).toBe('p1')
+    expect(pickFocusPartId([{ partId: 'p1', done: true, seen: 2 }, { partId: 'p2', done: true, seen: 2 }])).toBe('p1')
+    expect(pickFocusPartId([])).toBeUndefined()
   })
 })

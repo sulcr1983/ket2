@@ -35,7 +35,7 @@ KET_V1_POOL=content/source/pool/lex/2026.12.5.json node content/scripts/convert-
 | 无 senses | 12,321（生成最小回退义项并报告） |
 | 重复 word | 13（不合并） |
 | 重复 slug | 0 |
-| raw / gzip | 13,539,732 / 3,653,126 B（≤4MB 门禁） |
+| raw / gzip | 13,539,732 / 3,653,126 B（此行为 2026-12-06 S2.2 验证版快照；当前池见 `content/pool/2026.12.22.6.manifest.json`：raw 27,956,023 / gzip 8,300,012 B，门禁以 `docs/spec/11` §4 的 gzip ≤12MB 为准，早期 ≤4MB 口径已不再适用） |
 | 重复转换 | 输出 SHA 完全一致 |
 | 落盘格式 | 紧凑 JSON；文件字节 SHA/raw/gzip 与 manifest 一致，可先验 SHA 再解析 |
 

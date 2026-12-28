@@ -110,7 +110,7 @@ npm install
 npm run dev
 NODE_OPTIONS= npm run build          # 本机必须清空 NODE_OPTIONS；链含 sync→vite build→prepare-pool-gz（dist 池转 .json.gz，见 D-244）→prune-audio-core（只预存核心词音频）
 npm run typecheck
-npm test                             # 生产测试（当前 145 文件 / 848 项，见 TASKS.md 顶部）
+npm test                             # 生产测试（当前 152 文件 / 932 项，见 TASKS.md 顶部）
 npm run test:affected                # 只跑受影响测试（本地内循环，不替代收尾全量；D-231）
 npm run check:layout                 # 目录/命名/白名单/脚本标记检查
 npm run check:static                 # version/layout/classes/inline/css（check 的第一路；D-232）
@@ -196,7 +196,7 @@ ES="C:/Users/Administrator/AppData/Local/Microsoft/WindowsApps/es.exe"
 
 ## 4. 测试入口
 
-- 生产测试：`src/**/*.test.ts` 直接 import 生产代码；当前 **145 文件 / 848 项全过**（2026-12-26 实测，状态以 `TASKS.md` 顶部为准）。
+- 生产测试：`src/**/*.test.ts` 直接 import 生产代码；当前 **152 文件 / 932 项全过**（2026-12-27 实测，状态以 `TASKS.md` 顶部为准）。
 - 参考模型：`cd tests && npm test`，83/82/1；`tests/helpers` 冻结为 oracle（D-066）。
 - FSRS 期望值：`tests/fixtures/fsrs/expected-cards.json` 只读；生成脚本只在决策/版本变更时运行（D-067）。
 - 测试层、夹具清单、未运行项、证据规则：见 `docs/spec/11-工程运行规范.md` §2。

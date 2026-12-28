@@ -272,8 +272,10 @@ function createLearningSession() {
   })
 
   async function buildPlanFor(db: IDBDatabase, opts: OpenSessionOptions): Promise<SessionPlan> {
-    if (opts.kind === 'review') return buildReviewSessionPlan(db, opts.packId)
-    if (opts.kind === 'drill') return buildDrillSessionPlan(db, opts.packId, opts.eids)
+    if (opts.kind === 'review') {
+      return buildReviewSessionPlan(db, opts.packId, opts.partId ? { partId: opts.partId } : {})
+    }
+    if (opts.kind === 'drill') return buildDrillSessionPlan(db, opts.packId, opts.eids, opts.partId)
     if (opts.kind === 'browse') return buildBrowseSessionPlan(db, opts.packId)
     return buildNewSessionPlan(db, opts.packId, { partId: opts.partId })
   }

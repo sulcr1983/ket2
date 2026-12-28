@@ -1,6 +1,8 @@
 import {
   overallProgress,
   partProgress,
+  partReviewSummary,
+  partRoundState,
   type PartProgress,
   type PartProgressMeta,
 } from '@/core/part'
@@ -85,15 +87,38 @@ export async function getSeenEids(db: IDBDatabase, pack: PackRecord): Promise<Se
 export async function getPackDetail(
   db: IDBDatabase,
   packId: string,
+  now: number = Date.now(),
 ): Promise<PackDetailView | undefined> {
   const pack = await getPack(db, packId)
   if (!pack) return undefined
-  const seen = await getSeenEids(db, pack)
+  const progressMeta = await getPartProgressMeta(db, packId)
+  const keyToEid = new Map(pack.words.map((word) => [cardKeyFor(pack.packId, word), word.eid]))
+  const cards = await getAll<SessionCard>(
+    db,
+    'cards',
+    IDBKeyRange.bound(`w:${pack.packId}:`, `w:${pack.packId}:\uffff`),
+  )
+  const seen = new Set<string>()
+  const cardByEid = new Map<string, SessionCard>()
+  for (const card of cards) {
+    const eid = keyToEid.get(card.key)
+    if (!eid) continue
+    cardByEid.set(eid, card)
+    if (card.seen) seen.add(eid)
+  }
+  // D-333（T-234）：按 Part 聚合待复习 / 已掌握 / 本轮状态（只读，不改任何卡片）。
+  const review = partReviewSummary(pack, cardByEid, now)
+  const parts = partProgress(pack, seen).map((part) => ({
+    ...part,
+    due: review[part.partId]?.due ?? 0,
+    mastered: review[part.partId]?.mastered ?? 0,
+    round: partRoundState(progressMeta?.parts[part.partId]?.lastReviewedAt, progressMeta?.roundStartedAt),
+  }))
   return {
     pack,
     overall: overallProgress(pack, seen),
-    parts: partProgress(pack, seen),
-    progressMeta: await getPartProgressMeta(db, packId),
+    parts,
+    ...(progressMeta ? { progressMeta } : {}),
   }
 }
 
@@ -138,4 +163,23 @@ export async function setCurrentPack(
   const view = await viewOf(db, packId)
   if (!view) throw new Error(`pack not installed: ${packId}`)
   return view
+}
+
+/**
+ * D-337：游戏中心当前词库包（独立指针）。
+ * 未设置或指向未安装的包时回退到背单词当前包；`setGamePackId` 只写游戏指针，
+ * **不调用 `setCurrentPack`**，不影响背词进度与关卡配置。
+ */
+export async function getGamePackId(db: IDBDatabase): Promise<string | undefined> {
+  const settings = await getLearningSettings(db)
+  const game = settings.currentGamePackId
+  if (game && (await getPackMeta(db, game))) return game
+  const current = await getCurrentPack(db)
+  return current?.packId
+}
+
+export async function setGamePackId(db: IDBDatabase, packId: string): Promise<void> {
+  if (!packId) throw new Error('packId is required')
+  if (!(await getPackMeta(db, packId))) throw new Error(`pack not installed: ${packId}`)
+  await updateLearningSettings(db, { currentGamePackId: packId })
 }

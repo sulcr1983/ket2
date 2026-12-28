@@ -59,6 +59,13 @@ describe('learning settings service', () => {
     expect(next.wordPerDay).toBe(10)
   })
 
+  it('keeps currentGamePackId when another setting changes (D-337)', async () => {
+    await updateLearningSettings(db, { currentGamePackId: 'game-pack' })
+    const next = await updateLearningSettings(db, { wordPerDay: 12 })
+    expect(next.currentGamePackId).toBe('game-pack')
+    expect(next.wordPerDay).toBe(12)
+  })
+
   it('accepts manual quota values beyond the presets with no upper bound (D-206)', async () => {
     const next = await updateLearningSettings(db, { wordPerDay: 137, revLimit: 5000 })
     expect(next.wordPerDay).toBe(137)

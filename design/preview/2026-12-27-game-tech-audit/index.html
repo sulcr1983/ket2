@@ -1,0 +1,452 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>小S英语 V3 · 游戏技术架构 v1.1（融合评审）</title>
+<link rel="stylesheet" href="../../../src/ui/tokens.css" />
+<style>
+  :root{--doc-max:1080px}
+  *{box-sizing:border-box}
+  html,body{margin:0}
+  body{font-family:var(--font-sans);color:var(--color-text);line-height:var(--lh-body);-webkit-font-smoothing:antialiased;
+    background:
+      radial-gradient(1200px 520px at 12% -6%, var(--color-accent-mint-container) 0%, transparent 55%),
+      radial-gradient(1000px 480px at 92% 4%, var(--color-accent-sky-container) 0%, transparent 50%),
+      radial-gradient(900px 520px at 60% 100%, var(--color-accent-violet-container) 0%, transparent 55%),
+      var(--color-bg);
+    background-attachment:fixed}
+  a{color:var(--color-primary);text-decoration:none}
+  .wrap{max-width:var(--doc-max);margin:0 auto;padding:0 var(--space-5) 96px}
+
+  .topbar{position:sticky;top:0;z-index:var(--z-sticky);display:flex;align-items:center;gap:var(--space-3);
+    padding:10px var(--space-5);background:var(--glass-fill-nav);backdrop-filter:var(--glass-blur-nav);
+    -webkit-backdrop-filter:var(--glass-blur-nav);border-bottom:var(--border-w) solid var(--color-line)}
+  .topbar__brand{display:flex;align-items:center;gap:8px;font-weight:var(--fw-bold);color:var(--color-primary);white-space:nowrap}
+  .topbar__brand svg{width:22px;height:22px}
+  .topbar__toc{display:flex;gap:4px;flex-wrap:wrap;margin-left:auto}
+  .topbar__toc a{font-size:var(--fs-tab);color:var(--color-text-muted);padding:5px 9px;border-radius:var(--radius-pill);border:var(--border-w) solid transparent}
+  .topbar__toc a:hover{border-color:var(--color-control-border);color:var(--color-primary);background:var(--color-surface)}
+  @media (max-width:980px){.topbar__toc{display:none}}
+
+  .hero{margin-top:var(--space-6);padding:var(--space-6);border-radius:var(--radius-hero);
+    background:var(--glass-gloss),var(--glass-fill);border:var(--border-w) solid var(--glass-border);box-shadow:var(--shadow-card);overflow:hidden}
+  .hero__eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:var(--fs-tab);font-weight:var(--fw-bold);
+    color:var(--color-primary);background:var(--color-primary-container);padding:6px 12px;border-radius:var(--radius-pill)}
+  .hero h1{margin:var(--space-4) 0 var(--space-2);font-size:clamp(28px,4.6vw,42px);line-height:var(--lh-tight)}
+  .hero h1 .accent{color:var(--color-primary-deep)}
+  .hero__sub{max-width:64ch;color:var(--color-text-muted);font-size:var(--fs-lead);margin:0}
+  .hero__meta{display:flex;gap:10px;flex-wrap:wrap;margin-top:var(--space-4)}
+  .tag{font-size:var(--fs-tab);font-weight:var(--fw-bold);padding:5px 11px;border-radius:var(--radius-pill);
+    background:var(--color-surface);border:var(--border-w) solid var(--color-control-border);color:var(--color-text-muted)}
+  .tag--ok{background:var(--color-accent-mint-container);color:var(--color-primary);border-color:var(--color-accent-mint-border)}
+  .tag--warn{background:var(--color-state-warn-container);color:var(--color-state-warn-on-container);border-color:transparent}
+  .tag--bad{background:var(--color-danger-container-strong);color:var(--color-on-danger);border-color:transparent}
+
+  section{margin-top:calc(var(--space-6) + 8px)}
+  .sec-head{display:flex;align-items:baseline;gap:14px;margin-bottom:var(--space-4)}
+  .sec-head .no{font-size:var(--fs-h1);font-weight:var(--fw-bold);color:var(--color-primary);line-height:1;font-variant-numeric:tabular-nums}
+  .sec-head h2{margin:0;font-size:var(--fs-h1);line-height:var(--lh-tight)}
+  .sec-head p{margin:4px 0 0;color:var(--color-text-muted);font-size:var(--fs-meta)}
+
+  .card{background:var(--glass-gloss),var(--glass-fill);border:var(--border-w) solid var(--glass-border);
+    border-radius:var(--radius-card);box-shadow:var(--shadow-card);padding:var(--space-5)}
+  .card+.card{margin-top:var(--space-4)}
+  .grid-2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--space-4)}
+  .grid-3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--space-4)}
+  @media (max-width:860px){.grid-2,.grid-3{grid-template-columns:1fr}}
+  h3{margin:0 0 10px;font-size:var(--fs-h2);line-height:var(--lh-tight)}
+  h4{margin:var(--space-3) 0 6px;font-size:var(--fs-body);font-weight:var(--fw-bold)}
+  p{margin:0 0 10px}
+  .muted{color:var(--color-text-muted)}
+  .small{font-size:var(--fs-meta)}
+  ul.clean{margin:0;padding-left:18px}
+  ul.clean li{margin:5px 0}
+  strong.k{color:var(--color-primary-deep)}
+
+  table{width:100%;border-collapse:collapse;font-size:var(--fs-meta);border-radius:var(--radius-row);overflow:hidden}
+  th,td{text-align:left;padding:10px 12px;border-bottom:var(--border-w) solid var(--color-line);vertical-align:top}
+  th{background:var(--color-surface-muted);font-weight:var(--fw-bold)}
+  tr:last-child td{border-bottom:none}
+  code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.92em;
+    background:var(--color-surface-muted);border:var(--border-w) solid var(--color-line);border-radius:6px;padding:1px 6px;color:var(--color-primary-deep)}
+  pre{margin:0;font-size:calc(var(--fs-tab) + 1px);line-height:1.55;background:var(--color-surface-muted);
+    border:var(--border-w) solid var(--color-line);border-radius:var(--radius-row);padding:12px;overflow:auto;color:var(--color-primary-deep)}
+
+  .grade{display:inline-block;min-width:26px;text-align:center;font-weight:var(--fw-bold);font-size:var(--fs-tab);border-radius:6px;padding:2px 7px}
+  .g-a{background:var(--color-accent-mint-container);color:var(--color-primary)}
+  .g-b{background:var(--color-accent-sky-container);color:var(--color-primary-deep)}
+  .g-c{background:var(--color-accent-amber-container);color:#8a5210}
+  .g-d{background:var(--color-surface-muted);color:var(--color-text-muted)}
+  .g-e{background:var(--color-danger-container-strong);color:var(--color-on-danger)}
+  .yes{color:var(--color-primary);font-weight:var(--fw-bold)}
+  .no{color:var(--color-state-danger-on-container);font-weight:var(--fw-bold)}
+
+  .callout{border-radius:var(--radius-card);padding:var(--space-4) var(--space-5);border:var(--border-w) solid var(--color-control-border);
+    background:var(--color-state-warn-container);color:var(--color-state-warn-on-container);font-size:var(--fs-meta)}
+  .callout--info{background:var(--color-accent-sky-container);color:var(--color-primary-deep);border-color:var(--color-accent-sky-border)}
+  .callout--good{background:var(--color-accent-mint-container);color:var(--color-primary);border-color:var(--color-accent-mint-border)}
+  .callout--bad{background:var(--color-danger-container-strong);color:var(--color-on-danger);border-color:transparent}
+
+  .checks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  @media (max-width:860px){.checks{grid-template-columns:1fr}}
+  .chk{display:flex;gap:10px;align-items:flex-start;background:var(--color-surface);border:var(--border-w) solid var(--color-line);
+    border-radius:var(--radius-row);padding:10px 12px;font-size:var(--fs-meta)}
+  .chk svg{width:18px;height:18px;flex:0 0 auto;color:var(--color-primary);margin-top:1px}
+
+  .tl{display:flex;flex-direction:column;gap:0;margin-top:6px}
+  .tl-item{display:grid;grid-template-columns:86px 1fr;gap:var(--space-4);padding:0 0 var(--space-4)}
+  .tl-item .ph{font-weight:var(--fw-bold);color:var(--color-primary);font-size:var(--fs-meta);padding:4px 0}
+  .tl-item .body{border-left:2px solid var(--color-primary-container);padding:0 0 0 var(--space-4);position:relative}
+  .tl-item .body::before{content:"";position:absolute;left:-6px;top:8px;width:10px;height:10px;border-radius:50%;
+    background:var(--color-primary);box-shadow:0 0 0 4px var(--color-primary-container)}
+  .tl-item .body b{display:block;margin-bottom:2px}
+  .tl-item .body .tag{display:inline-block;margin:4px 6px 0 0}
+
+  .kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--space-3)}
+  @media (max-width:860px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+  .kpi{background:var(--color-surface);border:var(--border-w) solid var(--color-line);border-radius:var(--radius-row);padding:var(--space-3) var(--space-4)}
+  .kpi b{display:block;font-size:var(--fs-h1);line-height:var(--lh-num);color:var(--color-primary-deep)}
+  .kpi span{font-size:var(--fs-tab);color:var(--color-text-muted)}
+
+  .rev{border-color:var(--color-primary);background:var(--glass-gloss),var(--glass-fill)}
+  .rev-item{display:flex;gap:14px;padding:12px 0;border-bottom:1px dashed var(--color-line)}
+  .rev-item:last-child{border-bottom:none;padding-bottom:0}
+  .rev-no{flex:0 0 auto;width:30px;height:30px;border-radius:50%;background:var(--color-primary);color:var(--color-on-primary);
+    display:grid;place-items:center;font-weight:var(--fw-bold);font-size:var(--fs-meta)}
+  .rev-item .t{font-weight:var(--fw-bold);margin-bottom:2px}
+  .rev-item .d{font-size:var(--fs-meta);color:var(--color-text-muted)}
+
+  footer{margin-top:calc(var(--space-6) + 8px);color:var(--color-text-subtle);font-size:var(--fs-tab);text-align:center}
+  @media (prefers-reduced-motion: reduce){*{transition:none !important}}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar__brand">
+    <svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M176 112h-24a8 8 0 0 1 0-16h24a8 8 0 0 1 0 16m-72-16h-8v-8a8 8 0 0 0-16 0v8h-8a8 8 0 0 0 0 16h8v8a8 8 0 0 0 16 0v-8h8a8 8 0 0 0 0-16"/></svg>
+    <span>ket2 · 游戏技术架构 v1.1</span>
+  </div>
+  <nav class="topbar__toc" aria-label="目录">
+    <a href="#s0">融合裁定</a>
+    <a href="#s1">范围</a>
+    <a href="#s2">架构表</a>
+    <a href="#s4">评级</a>
+    <a href="#s5">Phaser</a>
+    <a href="#s7">技术架构</a>
+    <a href="#s8">路线 G1–G5</a>
+    <a href="#s9">待你拍板</a>
+  </nav>
+</header>
+
+<div class="wrap">
+
+  <div class="hero">
+    <span class="hero__eyebrow">v1.1 · 已融合 2026-12-27 架构评审 · 只读核查（未安装依赖、未改业务代码、未提交、未部署）</span>
+    <h1>小S英语 V3 · <span class="accent">游戏技术架构</span>（融合评审版）</h1>
+    <p class="hero__sub">在 v1.0 只读核查基础上，以高级架构师视角融合评审意见：<strong class="k">当前不引入 Phaser / Unity / Godot（D-335 后可按需再评估）</strong>；两套 3D 保留原引擎、各自独立；轻量 2D 用 Vue 3 + CSS + JS；<strong class="k">统一的是词库、媒体、入口与结算体验，不是技术栈</strong>。与 D-312 存在三处冲突，已列出待你拍板，不擅自改动既有决策。</p>
+    <div class="hero__meta">
+      <span class="tag tag--ok">已融合评审</span>
+      <span class="tag">不引 Phaser</span>
+      <span class="tag">两套 3D 独立保留</span>
+      <span class="tag tag--warn">3 处与 D-312 差异待拍板</span>
+      <span class="tag tag--bad">两仓库均无 LICENSE</span>
+    </div>
+  </div>
+
+  <!-- S0 融合裁定 -->
+  <section id="s0">
+    <div class="sec-head"><span class="no">00</span><div><h2>评审融合 · 架构裁定</h2><p>评审 7 条意见逐条采纳 / 补充 / 待拍板</p></div></div>
+
+    <div class="card rev">
+      <h3>裁定总览</h3>
+      <div class="rev-item">
+        <div class="rev-no">1</div>
+        <div><div class="t">cakehu-3d 优先接入，<strong>B 外围适配</strong></div>
+          <div class="d">采纳。保留棋盘/连线/关卡/音效/状态机，只替换词源、词图/词音、外壳与存储键。不重写 4281 行引擎。</div></div>
+      </div>
+      <div class="rev-item">
+        <div class="rev-no">2</div>
+        <div><div class="t">LittleBuilders 保留场景资产、重新接入，<strong>B 局部抽取</strong></div>
+          <div class="d">采纳，并补充：<strong>不是复制 3 个文件就完事</strong>——须先核查模型加载、场景资源、动画更新、渲染循环、销毁逻辑、R3F→原生 three 的迁移（见 §10）。</div></div>
+      </div>
+      <div class="rev-item">
+        <div class="rev-no">3</div>
+        <div><div class="t">轻量小游戏用 Vue 原生实现</div>
+          <div class="d">采纳。听音辨图、翻牌记忆、拼字母/拼拼乐、图片单词配对——卡片/网格/点击/拖动/计分，Vue 3 + CSS + JS 足够。</div></div>
+      </div>
+      <div class="rev-item">
+        <div class="rev-no">4</div>
+        <div><div class="t">不要急着统一 Three.js 版本</div>
+          <div class="d">采纳。cakehu 留 <code>r128</code>、town 留 <code>0.179.1</code>，先各自独立运行；升级涉及材质/渲染/几何体兼容风险，接入后再评估。<strong>与 D-312「共享 three@0.179.1」冲突 → 见 §09。</strong></div></div>
+      </div>
+      <div class="rev-item">
+        <div class="rev-no">5</div>
+        <div><div class="t">许可证不能忽略</div>
+          <div class="d">采纳。两仓库均无 LICENSE；代码、GLB、图、音需分别登记来源与授权（见 §10）。D-107 只覆盖家庭自用，不覆盖对外分发。</div></div>
+      </div>
+      <div class="rev-item">
+        <div class="rev-no">6</div>
+        <div><div class="t">路线顺序：G1 cakehu → G2 听音连单词 → G3 翻牌记忆 → G4 听音辨图/拼拼乐 → G5 小镇</div>
+          <div class="d">采纳，并记录为架构路线；与 D-312「一期棋盘→二期小镇」的顺序差异 → 见 §09。</div></div>
+      </div>
+      <div class="rev-item">
+        <div class="rev-no">7</div>
+        <div><div class="t">localStorage 只是候选，先核查存储/备份/隐私边界</div>
+          <div class="d">采纳。已完成只读核查（见 §09）：ket2 的 localStorage 仅用于纯 UI 偏好、不进备份/同步；<strong>游戏记录落点列为待你拍板</strong>，不当作已批准决定。</div></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>确定的技术判断（不变）</h3>
+      <div class="callout callout--good"><strong>当前无需引入新游戏引擎。</strong>现有源码 + Vue 3 + CSS + JS 足以支撑计划中的游戏；Phaser（2D 框架）对两套 3D 帮助有限。<strong>D-335 已解除自我设限</strong>：后续若好玩好看需要，可按需评估引入引擎、three 依赖与外部素材，不再以「不新增依赖 / 控制体积」为硬约束。</div>
+    </div>
+  </section>
+
+  <!-- S1 范围 -->
+  <section id="s1">
+    <div class="sec-head"><span class="no">01</span><div><h2>核查范围与已核实事实</h2><p>本机实际磁盘，只读</p></div></div>
+    <div class="card">
+      <div class="kpis">
+        <div class="kpi"><b>2</b><span>游戏源码（cakehu-3d / LittleBuilders）</span></div>
+        <div class="kpi"><b>1</b><span>图标库（game-icons）</span></div>
+        <div class="kpi"><b>4281</b><span>cakehu 单文件行数</span></div>
+        <div class="kpi"><b>0</b><span>本机拼写/翻牌游戏源码</span></div>
+      </div>
+      <p class="small muted" style="margin-top:12px">已核实：<code>D:/test</code> 顶层仅 <code>cakehu-3d</code>、<code>LittleBuilders</code>、<code>game-icons</code> 与本任务相关；<code>D:/test/download</code>、<code>~/Downloads</code> 无其它游戏源码；方案点名的 WordDrop / WordQuest / Robo-Monster / Word Association / Card Match / H5P / HangPerson / magic-english-buddy / word-atlas / Echo-Loop <strong>均不在本机</strong>。未安装依赖、未改任何代码、未提交、未部署。</p>
+    </div>
+  </section>
+
+  <!-- S2 架构表 -->
+  <section id="s2">
+    <div class="sec-head"><span class="no">02</span><div><h2>现有游戏源码技术架构表</h2><p>技术栈 / 引擎 / CDN / 可保留 / 耦合 / 嵌入 / 许可证</p></div></div>
+    <div class="card">
+      <table>
+        <thead><tr><th>项目</th><th>技术与引擎</th><th>可运行 / 外部依赖</th><th>可保留核心</th><th>词库 / 图片 / 音频耦合</th><th>嵌入 Vue 3 + Vite</th><th>许可证</th><th>评级</th></tr></thead>
+        <tbody>
+          <tr>
+            <td><strong>cakehu-3d</strong></td>
+            <td>单文件 4281 行 · Three.js <code>r128</code> · Tone.js <code>14.8.49</code> · Tailwind CDN · Google Fonts</td>
+            <td>可运行但依赖 CDN（tailwind / cdnjs / fonts.google）；音效与语音不走外网</td>
+            <td>Three.js 棋盘 + CanvasTexture 方块、两折连线 <code>findConnectPath</code>、关卡、提示/洗牌/冰冻、连击计分、粒子、<code>SoundEngine</code>、<code>EnglishLink3DGame</code></td>
+            <td>词库写死 <code>RAW_THEME_PACKS</code>（<code>parseVocabPack</code>）；无外部音频（Tone.js 合成 + <code>speechSynthesis</code>）；贴图 canvas 生成</td>
+            <td>独立容器/路由挂载；换本地 vendor、隔离全局样式（<strong>保留 r128</strong>）</td>
+            <td class="no">无 LICENSE</td>
+            <td><span class="grade g-b">B</span> 外围适配</td>
+          </tr>
+          <tr>
+            <td><strong>LittleBuilders</strong></td>
+            <td>React 19 · @react-three/fiber 9.3 · three <code>0.179.1</code> · Vite 7 · TS 5.9（pnpm）</td>
+            <td>需 pnpm 安装后运行；<strong>无 CDN</strong>；有 .glb、art 图、base64 音频</td>
+            <td><code>town.mjs</code>(2.6KB 纯函数无依赖) · <code>island.ts</code>(8.9KB，依赖 three + RoundedBoxGeometry) · <code>house.mjs</code>(873B 三色)</td>
+            <td>题目 <code>content/prompts.json</code>；音频 <code>clips.json</code> 17.3MB + <code>gentle.json</code> 20.1MB；.glb 16.5MB；art 9.2MB</td>
+            <td>不迁 React 壳；提取纯函数 + three 逻辑到 Vue 自建 renderer（<strong>保留 0.179.1</strong>）</td>
+            <td class="no">无 LICENSE<br/>HANDOFF 自述未核对素材授权</td>
+            <td><span class="grade g-b">B</span> 局部抽取</td>
+          </tr>
+          <tr>
+            <td><strong>game-icons</strong></td>
+            <td>4239 SVG</td>
+            <td>静态</td>
+            <td>图标参考</td>
+            <td>—</td>
+            <td>spec 14 定 Phosphor</td>
+            <td class="yes">CC BY 3.0 / 部分 CC0</td>
+            <td><span class="grade g-d">D</span> 仅参考</td>
+          </tr>
+          <tr>
+            <td><strong>其他点名项目</strong></td>
+            <td class="no">本机未找到</td><td>—</td><td>—</td><td>—</td><td>—</td><td>未知</td>
+            <td><span class="grade g-d">D</span> 待确认</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- S4 评级 -->
+  <section id="s4">
+    <div class="sec-head"><span class="no">04</span><div><h2>复用评级</h2><p>A 直接复用 / B 外围适配或局部抽取 / D 仅参考或待确认 / E 不采用</p></div></div>
+    <div class="card">
+      <table>
+        <thead><tr><th>项目</th><th>评级</th><th>理由</th></tr></thead>
+        <tbody>
+          <tr><td>cakehu-3d</td><td><span class="grade g-b">B</span> 外围适配</td><td>核心玩法与渲染完整；只换词源/词图/词音/外壳/存储键，不重写引擎。</td></tr>
+          <tr><td>LittleBuilders（town/island/house）</td><td><span class="grade g-b">B</span> 局部抽取</td><td>只取纯函数与场景生成闭包，Vue 自建渲染；不搬 React/R3F 壳与 37MB base64 音频。</td></tr>
+          <tr><td>LittleBuilders（React 壳 / 音频 / .glb 等）</td><td><span class="grade g-e">E</span> 不采用</td><td>技术栈与体量不匹配。</td></tr>
+          <tr><td>game-icons</td><td><span class="grade g-d">D</span> 仅参考</td><td>授权明确，但结构图标统一 Phosphor。</td></tr>
+          <tr><td>其他点名项目</td><td><span class="grade g-d">D</span> 待确认</td><td>本机无源码，无法评级。</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- S5 Phaser -->
+  <section id="s5">
+    <div class="sec-head"><span class="no">05</span><div><h2>Phaser 必要性</h2><p>与评审一致：不引入</p></div></div>
+    <div class="card">
+      <div class="grid-2">
+        <div><h4 style="margin-top:0">Phaser 能解决什么</h4><p class="small muted" style="margin:0">2D 框架：大量精灵、瓦片地图、物理（Arcade/Matter）、粒子、对象池、复杂 2D 碰撞与场景管理。</p></div>
+        <div><h4 style="margin-top:0">对当前计划</h4><ul class="clean small muted">
+          <li>两套 3D 是 Three.js，Phaser 帮不上、不能替换</li>
+          <li>候选 2D 小游戏是图片网格/字母/翻牌计时，Vue 3 + CSS + JS 足够</li>
+          <li>新增包体、第二套渲染模型、学成本；强行改造现有游戏违反复用优先</li>
+        </ul></div>
+      </div>
+      <div class="callout" style="margin-top:10px"><strong>结论：本阶段不引入、不安装 Phaser。</strong>将来若做复杂 2D（街机/物理/瓦片地图），再按「新增决策 → 评估 Phaser/原生 Canvas」单独拍板。</div>
+    </div>
+  </section>
+
+  <!-- S6 是否足够 -->
+  <section id="s6">
+    <div class="sec-head"><span class="no">06</span><div><h2>当前不引入 Phaser，现有源码 + Vue 是否足够</h2><p>逐类判断</p></div></div>
+    <div class="card">
+      <table>
+        <thead><tr><th>游戏</th><th>依赖</th><th>足够</th><th>建议</th></tr></thead>
+        <tbody>
+          <tr><td>3D 单词连连看</td><td>cakehu 引擎（Three r128）+ ket2 词库/媒体</td><td class="yes">足够</td><td>保留引擎，换词源/品牌/存储；版本先不动</td></tr>
+          <tr><td>3D 小镇听音送货</td><td>three 0.179.1 + town.mjs/island.ts/house.mjs</td><td class="yes">足够</td><td>Vue 内自建渲染 + dispose；换 ket2 词图/词音</td></tr>
+          <tr><td>听音辨图 / 拼拼乐 / 翻牌</td><td>Vue 3 + CSS + JS + ket2 媒体</td><td class="yes">足够</td><td>组件化最小实现；不需要 Phaser</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- S7 最小技术架构 -->
+  <section id="s7">
+    <div class="sec-head"><span class="no">07</span><div><h2>最小技术架构（融合评审）</h2><p>统一数据流，隔离各引擎；两套 Three 不强行合并</p></div></div>
+    <div class="card">
+      <pre><code>Vue 3 + Vite
+  ├── 游戏中心 / 页面外壳 / 词库选择 / 导航 / 结算
+  ├── 现有功能：听音连单词（/learn/:packId/listen-match，已上线，只加入口）
+  ├── 现有 3D 引擎（各自独立，不重写）
+  │     ├── cakehu 3D 棋盘（Three.js r128，独立容器/路由；换词源/词图/词音/外壳/存储）
+  │     └── 3D 小镇（three 0.179.1 + 抽取 town.mjs/island.ts/house.mjs，Vue 自建 renderer）
+  ├── 轻量 2D（Vue 3 + CSS + JS）：翻牌记忆 / 听音辨图 / 拼拼乐 / 图片单词配对
+  ├── 统一词库与媒体适配
+  │     pack.words[].eid → 中文释义 → R2 图片 / 预生成音频（services/content + services/audio）
+  └── 独立游戏成绩记录（候选落点待拍板；不写 FSRS / 不污染背词数据）</code></pre>
+      <div class="grid-2" style="margin-top:12px">
+        <div>
+          <h4 style="margin-top:0">两套 Three 版本的隔离策略</h4>
+          <ul class="clean small muted">
+            <li>cakehu 保留 <code>r128</code>，作为独立容器（iframe / 独立 HTML 或独立 chunk）引用自己的本地 vendor；<strong>不与 town 共享 window.THREE</strong></li>
+            <li>town 使用 npm <code>three@0.179.1</code>；不与 cakehu 混进同一 bundle（避免双份 three 体积叠加与全局冲突）</li>
+            <li>通信只走最小启动参数（<code>GameLaunchConfig</code>）与结束结果（<code>GameResult</code>），不共享内部状态机</li>
+            <li>three 体积不进 Workbox 预缓存，走运行时缓存（与 D-312 一致）</li>
+          </ul>
+        </div>
+        <div>
+          <h4 style="margin-top:0">已具备 / 待补</h4>
+          <ul class="clean small muted">
+            <li><span class="yes">已有</span>：词库读取、媒体索引、词音、图片白名单（<code>services/content</code>、<code>services/audio</code>）</li>
+            <li><span class="no">待补</span>：游戏记录接口（<code>src/</code> 无 <code>currentGamePackId</code>/<code>ket2:game</code>）；<code>three</code> 尚未在 <code>package.json</code>；落点待拍板</li>
+            <li><strong>不统一技术</strong>：统一的是词库、媒体、入口与结算体验</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- S8 路线 -->
+  <section id="s8">
+    <div class="sec-head"><span class="no">08</span><div><h2>实施路线 G1–G5（融合评审顺序）</h2><p>不同时开发两个 3D；先把一个做完整</p></div></div>
+    <div class="card">
+      <div class="tl">
+        <div class="tl-item"><div class="ph">G1</div><div class="body"><b>cakehu-3d 接入小S英语（首个游戏，做完整产品）</b>
+          <span class="small muted">保留：棋盘、连线算法、关卡、音效、3D 效果。替换：词源入口、词图/词音、品牌外壳、存储键、CDN→本地 vendor。测试：手机/平板/离线/多词库。改业务代码前须获授权。</span>
+          <div><span class="tag tag--warn">Phase G1 实施方案由评审者制定</span></div></div></div>
+        <div class="tl-item"><div class="ph">G2</div><div class="body"><b>现有听音连单词整合</b><span class="small muted">已上线，纳入游戏中心入口；路由沿用 <code>/learn/:packId/listen-match</code>，不重复实现。</span></div></div>
+        <div class="tl-item"><div class="ph">G3</div><div class="body"><b>翻牌记忆</b><span class="small muted">轻量游戏，用 Vue 组件实现，验证统一词库接口。</span></div></div>
+        <div class="tl-item"><div class="ph">G4</div><div class="body"><b>听音辨图、拼拼乐</b><span class="small muted">复用统一数据接入（词图/词音/词库）。</span></div></div>
+        <div class="tl-item"><div class="ph">G5</div><div class="body"><b>LittleBuilders 小镇</b><span class="small muted">独立阶段；先完成场景/渲染循环/销毁核查，再谈玩法适配与接入。</span></div></div>
+      </div>
+    </div>
+    <div class="card">
+      <h3>Phase G1 的架构边界（供评审者细化，不是完整方案）</h3>
+      <div class="grid-2">
+        <div><h4 style="margin-top:0">must 保留 / 替换</h4><ul class="clean small muted">
+          <li>保留：3D 棋盘与方块贴图、两折连线、关卡、提示/洗牌/冰冻、连击、粒子、<code>SoundEngine</code></li>
+          <li>替换：<code>RAW_THEME_PACKS</code> 词源 → ket2 当前游戏词库；<code>speakWord</code> 优先 R2 词音；方块中文字面 → R2 词图</li>
+          <li>替换：CDN → 本地 vendor；沿用 ket2 tokens 与 Phosphor；存储键与游戏记录落点待定</li>
+        </ul></div>
+        <div><h4 style="margin-top:0">待评审者明确</h4><ul class="clean small muted">
+          <li>游戏页面三端布局与游戏中心入口形态</li>
+          <li>开始 / 暂停 / 结束 / 成绩的事件与数据契约</li>
+          <li>如何读取用户选择的词库包、如何调用 ket2 图片与音频</li>
+          <li>测试矩阵（手机/平板/离线/多词库）与哪些操作需授权</li>
+        </ul></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- S9 与 D-312 差异 -->
+  <section id="s9">
+    <div class="sec-head"><span class="no">09</span><div><h2>与 D-312 的三处差异 · 待你拍板</h2><p>评审意见与既有决策冲突，不擅自改 D-312</p></div></div>
+    <div class="card">
+      <table>
+        <thead><tr><th>#</th><th>D-312 原文口径</th><th>评审意见 / 本次裁定</th><th>建议</th></tr></thead>
+        <tbody>
+          <tr><td>1</td><td>决策 4：两期<strong>共享 <code>three@0.179.1</code> 一个依赖</strong></td><td>不要急着统一版本；cakehu 保留 <code>r128</code>，先独立运行</td><td>建议采纳评审；以<b>追加 D-xxx</b> 修订 D-312 决策 4（版本策略）</td></tr>
+          <tr><td>2</td><td>决策 3：纯游戏成绩<strong>存 localStorage</strong></td><td>localStorage 只是候选，先核查现有存储/备份/隐私边界再定</td><td>见下方核查结果；落点交你拍板后再写决策</td></tr>
+          <tr><td>3</td><td>决策 1：<strong>一期棋盘 → 二期小镇</strong></td><td>顺序改为 G1 cakehu → G2 听音连单词 → G3 翻牌 → G4 听音辨图/拼拼乐 → G5 小镇</td><td>建议采纳评审；确认是否调整 D-312 分期编号</td></tr>
+        </tbody>
+      </table>
+
+      <h4>关于「游戏记录落点」的只读核查结果</h4>
+      <table>
+        <thead><tr><th>现有事实</th><th>含义</th></tr></thead>
+        <tbody>
+          <tr><td>ket2 的 <code>localStorage</code> 现仅用于纯 UI 偏好（如 <code>STARTER_HINT_KEY</code>、阅读难点标记），且注释处理了隐私模式不可写</td><td>把游戏记录放 localStorage 符合「纯 UI 偏好」的先例，但不随备份</td></tr>
+          <tr><td>学习数据与 settings 走 IDB；备份 <code>xiaos3-backup</code> v2（<code>src/services/backup.ts</code>）备份 IDB 表，<strong>不含 localStorage</strong>，也不参与同步</td><td>放 localStorage → 清站点数据/换机会丢，不进备份、不同步；但完全不污染学习数据与 FSRS</td></tr>
+        </tbody>
+      </table>
+      <div class="callout callout--info" style="margin-top:10px"><strong>候选三选一（待拍板）：</strong>A. <code>localStorage ket2:game:*</code>（纯本机、最小、不备份不同步、不写 FSRS，与 D-312 一致）；B. IDB 新表（进备份/同步，需评估数据面与隐私）；C. settings 字段（简单进备份，但游戏成绩混入 settings 语义）。本报告<strong>不预设答案</strong>。</div>
+    </div>
+  </section>
+
+  <!-- S10 待核实 -->
+  <section id="s10">
+    <div class="sec-head"><span class="no">10</span><div><h2>待核实与风险</h2><p>小镇前置清单 · 许可证台账 · 未取得源码</p></div></div>
+    <div class="card">
+      <h3>10.1 小镇「不是复制 3 个文件就够」——嵌入前置核查清单</h3>
+      <ul class="clean small muted">
+        <li>已确认：<code>island.ts</code> import <code>three</code> + <code>RoundedBoxGeometry</code> + <code>town.mjs</code> + <code>house.mjs</code>；<code>island(s)</code> 返回 <code>{root, update(dt,turn,period,delivering,count)}</code>；<code>town.mjs</code> 纯函数（<code>jobs/residents/times/townState/requestFor/generation/wrap/roadPose/roadLength/stops/cameraFit/visits/residentPoint</code>）。</li>
+        <li>本次 grep 未见 <code>island.ts</code> 使用 GLTFLoader / TextureLoader；场景为过程化几何 + <code>InstancedMesh</code>；<code>.glb</code> 5 个多是其它章节工程车（是否属小镇需确认）。</li>
+        <li>仍需核查/适配：场景资源、动画更新循环（<code>update</code> 参数来源）、渲染循环与相机（<code>cameraFit</code>）、<code>dispose</code>（几何/材质/纹理/InstancedMesh）、R3F→原生 three（<code>useFrame</code>/组件树/hooks）、昼夜与道路/居民/车辆、与 ket2 词图/词音接线、移动端帧率。</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>10.2 许可证台账（两仓库均无 LICENSE）</h3>
+      <table>
+        <thead><tr><th>资产</th><th>来源 / 现状</th><th>授权</th><th>处理</th></tr></thead>
+        <tbody>
+          <tr><td>cakehu 代码</td><td>单文件 4281 行；无 LICENSE</td><td class="no">未声明</td><td>D-107 家庭自用可用；对外分发需重评</td></tr>
+          <tr><td>cakehu 音效/语音</td><td>Tone.js 合成 + <code>speechSynthesis</code>，无外部音频文件</td><td>自生成 / 浏览器 API</td><td>无外部素材授权问题</td></tr>
+          <tr><td>LittleBuilders 代码（town/island/house）</td><td>仓库无 LICENSE</td><td class="no">未声明</td><td>同 D-107；对外分发需重评</td></tr>
+          <tr><td>LittleBuilders GLB（5 个）/ art PNG（4 张）/ base64 音频 / docs PDF·MP3 / content/prompts.json</td><td>HANDOFF 自述语音 Kokoro v1.0 合成；「家庭版未进行商业授权审查」；含孩子姓名不建议公开部署</td><td class="no">需逐项确认来源与授权</td><td>只抽代码、不打包素材风险可控；一旦随应用分发须逐项登记授权</td></tr>
+          <tr><td>game-icons</td><td>license.txt 明示 CC BY 3.0 / 部分 CC0</td><td class="yes">明确</td><td>仅参考，结构图标用 Phosphor</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="card">
+      <h3>10.3 其它风险与待确认</h3>
+      <ul class="clean small muted">
+        <li><strong>未取得源码</strong>：WordDrop / WordQuest / Robo-Monster / H5P / HangPerson / magic-english-buddy / word-atlas / Echo-Loop 需你提供位置后再评级。</li>
+        <li><strong>版本策略</strong>：cakehu r128 与 town 0.179.1 暂不统一；未来统一需单独任务 + 回归（材质/渲染/几何体）。</li>
+        <li><strong>离线</strong>：cakehu 现依赖 CDN，需本地 vendor 或改引 npm 依赖；运行时依赖可本地化或按需引入。</li>
+        <li><strong>PWA 体积</strong>：two 份 three（若都打包）体积叠加，需实测并按需懒加载/运行时缓存，不进预缓存。</li>
+        <li><strong>部署</strong>：任何真实部署需另行明确授权。</li>
+      </ul>
+    </div>
+  </section>
+
+  <footer>
+    ket2 · 游戏技术架构 v1.1（融合 2026-12-27 架构评审）· 只读核查（未安装依赖、未修改代码、未创建项目、未提交、未部署）<br/>
+    依据：本机 <code>D:/test/cakehu-3d</code>、<code>D:/test/LittleBuilders</code>、<code>D:/test/game-icons</code>、<code>ket2</code> 源码/依赖/备份与 <code>DECISIONS.md D-312</code> 只读核对；与 D-312 的差异见 §09，待你拍板。
+  </footer>
+</div>
+
+</body>
+</html>

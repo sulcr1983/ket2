@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>A · three.js r128（现状复刻）</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #0d3b2e; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; color: #f2f5f3; overflow: hidden; }
+  #stage { position: fixed; inset: 0; }
+  .badge { position: fixed; left: 14px; top: 14px; z-index: 5; padding: 10px 14px; border-radius: 14px;
+    background: rgba(13,59,46,.78); border: 1px solid rgba(255,255,255,.18); backdrop-filter: blur(10px); }
+  .badge b { display: block; font-size: 15px; }
+  .badge span { display: block; margin-top: 4px; font-size: 12px; opacity: .82; max-width: 320px; line-height: 1.5; }
+  .nav { position: fixed; right: 14px; top: 14px; z-index: 5; display: flex; gap: 8px; }
+  .nav a { padding: 9px 13px; min-height: 40px; border-radius: 12px; font-size: 13px; font-weight: 700;
+    color: #f2f5f3; text-decoration: none; background: rgba(13,59,46,.78); border: 1px solid rgba(255,255,255,.18); }
+  .nav a.on { background: #a7e3c6; color: #0d3b2e; border-color: transparent; }
+  .diag { position: fixed; left: 14px; bottom: 14px; z-index: 5; padding: 10px 12px; border-radius: 12px;
+    background: rgba(0,0,0,.55); font-size: 12px; line-height: 1.6; max-width: 380px; }
+  .diag em { color: #ffd479; font-style: normal; font-weight: 700; }
+</style>
+</head>
+<body>
+<div id="stage"></div>
+<div class="badge">
+  <b>A · three.js r128（现状复刻）</b>
+  <span>这就是小镇现在的引擎与写法：材质没有环境反射（无 IBL），所以不管怎么调灯都像塑料玩具。</span>
+</div>
+<div class="nav">
+  <a href="index.html">总览</a>
+  <a class="on" href="a-three-r128.html">A 现状 r128</a>
+  <a href="b-three-modern.html">B three 新版</a>
+  <a href="c-babylon.html">C Babylon</a>
+  <a href="d-kaplay-2d.html">D 2D 底座</a>
+</div>
+<div class="diag" id="diag">渲染自检中…</div>
+
+<script src="vendor/three-r128/three.min.js"></script>
+<script>
+/* 与 B/C 页使用完全相同的物体坐标，保证只有「引擎能力」这一个变量。 */
+const stage = document.getElementById('stage');
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(0x9fd8ff);
+scene.fog = new THREE.Fog(0x9fd8ff, 26, 60);
+
+const camera = new THREE.PerspectiveCamera(46, 1, 0.1, 200);
+camera.position.set(0, 15, 25);
+
+const renderer = new THREE.WebGLRenderer({ antialias: true });
+renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+renderer.outputEncoding = THREE.sRGBEncoding;
+stage.appendChild(renderer.domElement);
+
+/* r128 min 包不含 OrbitControls；本页用缓慢自转相机，B/C 页同样处理，保证对比只由引擎能力决定 */
+
+/* ---------- 光照：刻意只用一盏方向光 + 半球光（现状） ---------- */
+const hemi = new THREE.HemisphereLight(0xbfe3ff, 0x6f9f7a, 0.55);
+scene.add(hemi);
+const sun = new THREE.DirectionalLight(0xfff2d6, 1.05);
+sun.position.set(10, 18, 8);
+sun.castShadow = true;
+sun.shadow.mapSize.set(1024, 1024);
+scene.add(sun);
+
+/* ---------- 地面 ---------- */
+const ground = new THREE.Mesh(
+  new THREE.CircleGeometry(24, 64),
+  new THREE.MeshStandardMaterial({ color: 0x7bbea0, roughness: 0.95 }));
+ground.rotation.x = -Math.PI / 2;
+ground.receiveShadow = true;
+scene.add(ground);
+
+/* ---------- 房子（box + 四棱锥屋顶） ---------- */
+const ROOF = [0xd9534f, 0xe0a526, 0x4f8fdd];
+const houses = [[-6.2, 0, 4.4], [0.4, 0, 7.2], [6.6, 0, 3.2]];
+houses.forEach((p, i) => {
+  const g = new THREE.Group();
+  g.position.set(p[0], p[1], p[2]);
+  const wall = new THREE.Mesh(new THREE.BoxGeometry(2.3, 1.8, 2.1),
+    new THREE.MeshStandardMaterial({ color: 0xfdf3e3, roughness: 0.8 }));
+  wall.position.y = 0.9; wall.castShadow = true; wall.receiveShadow = true; g.add(wall);
+  const roof = new THREE.Mesh(new THREE.ConeGeometry(1.9, 1.35, 4),
+    new THREE.MeshStandardMaterial({ color: ROOF[i], roughness: 0.65 }));
+  roof.position.y = 2.45; roof.rotation.y = Math.PI / 4; roof.castShadow = true; g.add(roof);
+  const door = new THREE.Mesh(new THREE.BoxGeometry(0.55, 1.0, 0.08),
+    new THREE.MeshStandardMaterial({ color: 0x0d3b2e, roughness: 0.7 }));
+  door.position.set(0, 0.5, 1.08); g.add(door);
+  scene.add(g);
+});
+
+/* ---------- 树 ---------- */
+[[-9, -3], [-3.5, -7.5], [4.5, -6.5], [9.5, -2]].forEach(([x, z]) => {
+  const g = new THREE.Group(); g.position.set(x, 0, z);
+  const trunk = new THREE.Mesh(new THREE.CylinderGeometry(0.14, 0.18, 0.9, 8),
+    new THREE.MeshStandardMaterial({ color: 0x8a5210 }));
+  trunk.position.y = 0.45; trunk.castShadow = true; g.add(trunk);
+  const crown = new THREE.Mesh(new THREE.SphereGeometry(0.7, 12, 10),
+    new THREE.MeshStandardMaterial({ color: 0x3f8a6b, roughness: 0.85 }));
+  crown.position.y = 1.25; crown.castShadow = true; g.add(crown);
+  scene.add(g);
+});
+
+/* ---------- 小车 ---------- */
+const truck = new THREE.Group(); truck.position.set(0, 0, -1.5);
+const cargo = new THREE.Mesh(new THREE.BoxGeometry(1.9, 1.0, 1.1),
+  new THREE.MeshStandardMaterial({ color: 0x0d3b2e, roughness: 0.6 }));
+cargo.position.set(-0.3, 0.85, 0); cargo.castShadow = true; truck.add(cargo);
+const cab = new THREE.Mesh(new THREE.BoxGeometry(0.75, 0.7, 1.05),
+  new THREE.MeshStandardMaterial({ color: 0xa7e3c6, roughness: 0.6 }));
+cab.position.set(0.85, 0.7, 0); cab.castShadow = true; truck.add(cab);
+[[-0.7, -0.55], [-0.7, 0.55], [0.8, -0.55], [0.8, 0.55]].forEach(([x, z]) => {
+  const wheel = new THREE.Mesh(new THREE.CylinderGeometry(0.28, 0.28, 0.16, 14),
+    new THREE.MeshStandardMaterial({ color: 0x131d19 }));
+  wheel.rotation.x = Math.PI / 2; wheel.position.set(x, 0.28, z); truck.add(wheel);
+});
+scene.add(truck);
+
+/* ---------- 带单词的方块（游戏词块） ---------- */
+function wordTile(text, sub, x, z, hue) {
+  const cv = document.createElement('canvas'); cv.width = cv.height = 256;
+  const c = cv.getContext('2d');
+  c.fillStyle = '#fdf3e3'; c.fillRect(0, 0, 256, 256);
+  c.strokeStyle = hue; c.lineWidth = 16; c.strokeRect(8, 8, 240, 240);
+  c.fillStyle = '#0d3b2e'; c.font = 'bold 52px sans-serif'; c.textAlign = 'center';
+  c.fillText(text, 128, 120);
+  c.fillStyle = '#4a6b5c'; c.font = '30px sans-serif'; c.fillText(sub, 128, 176);
+  const tex = new THREE.CanvasTexture(cv);
+  if (THREE.sRGBEncoding) tex.encoding = THREE.sRGBEncoding;
+  const m = new THREE.Mesh(new THREE.BoxGeometry(1.5, 1.5, 0.4),
+    new THREE.MeshStandardMaterial({ map: tex, roughness: 0.75 }));
+  m.position.set(x, 0.78, z); m.castShadow = true; scene.add(m);
+  return m;
+}
+const tiles = [
+  wordTile('apple', '苹果', -4.2, -1.8, '#e0a526'),
+  wordTile('river', '河流', -1.4, -2.6, '#4f8fdd'),
+  wordTile('cloud', '云', 1.6, -2.4, '#3f8a6b'),
+  wordTile('lemon', '柠檬', 4.4, -1.6, '#d9534f'),
+];
+
+/* ---------- 自检 + 动画 ---------- */
+function resize() {
+  const w = stage.clientWidth, h = stage.clientHeight;
+  camera.aspect = w / h; camera.updateProjectionMatrix();
+  renderer.setSize(w, h);
+}
+window.addEventListener('resize', resize); resize();
+
+let t = 0, frames = 0;
+function loop() {
+  requestAnimationFrame(loop);
+  t += 0.004;
+  camera.position.set(Math.sin(t) * 25, 15, Math.cos(t) * 25);
+  camera.lookAt(0, 1, 0);
+  truck.position.x = Math.sin(t * 6) * 5.5;
+  truck.rotation.y = Math.cos(t * 6) > 0 ? 0 : Math.PI;
+  tiles.forEach((m, i) => { m.position.y = 0.78 + Math.sin(t * 40 + i) * 0.06; });
+  renderer.render(scene, camera);
+  frames++;
+  if (frames === 30) {
+    const gl = renderer.getContext();
+    document.getElementById('diag').innerHTML =
+      '引擎 <em>three.js r128</em>（2021 年版本）<br>' +
+      'WebGL 上下文：<em>' + (gl ? '已创建' : '失败') + '</em> ｜ 场景对象：<em>' + scene.children.length + '</em><br>' +
+      '关键缺失：<em>无 IBL 环境光照</em>、<em>无 ACES 色调映射</em>、<em>无后处理（泛光/抗锯齿/环境光遮蔽）</em>、硬边阴影<br>' +
+      '→ 与 B 页对比：B 页物体坐标完全相同，只换了引擎能力。';
+  }
+}
+loop();
+</script>
+</body>
+</html>

@@ -1,0 +1,668 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>小S英语 V3 · 游戏化学习模块 · 总体方案</title>
+<link rel="stylesheet" href="../../../src/ui/tokens.css" />
+<style>
+  :root{--doc-max:1080px}
+  *{box-sizing:border-box}
+  html,body{margin:0}
+  body{
+    font-family:var(--font-sans);color:var(--color-text);line-height:var(--lh-body);-webkit-font-smoothing:antialiased;
+    background:
+      radial-gradient(1200px 520px at 12% -6%, var(--color-accent-mint-container) 0%, transparent 55%),
+      radial-gradient(1000px 480px at 92% 4%, var(--color-accent-sky-container) 0%, transparent 50%),
+      radial-gradient(900px 520px at 60% 100%, var(--color-accent-violet-container) 0%, transparent 55%),
+      var(--color-bg);
+    background-attachment:fixed;
+  }
+  a{color:var(--color-primary);text-decoration:none}
+  .wrap{max-width:var(--doc-max);margin:0 auto;padding:0 var(--space-5) 96px}
+
+  .topbar{position:sticky;top:0;z-index:var(--z-sticky);display:flex;align-items:center;gap:var(--space-3);
+    padding:10px var(--space-5);background:var(--glass-fill-nav);backdrop-filter:var(--glass-blur-nav);
+    -webkit-backdrop-filter:var(--glass-blur-nav);border-bottom:var(--border-w) solid var(--color-line)}
+  .topbar__brand{display:flex;align-items:center;gap:8px;font-weight:var(--fw-bold);color:var(--color-primary);white-space:nowrap}
+  .topbar__brand svg{width:22px;height:22px}
+  .topbar__toc{display:flex;gap:4px;flex-wrap:wrap;margin-left:auto}
+  .topbar__toc a{font-size:var(--fs-tab);color:var(--color-text-muted);padding:5px 9px;border-radius:var(--radius-pill);border:var(--border-w) solid transparent}
+  .topbar__toc a:hover{border-color:var(--color-control-border);color:var(--color-primary);background:var(--color-surface)}
+  @media (max-width:900px){.topbar__toc{display:none}}
+
+  .hero{margin-top:var(--space-6);padding:var(--space-6);border-radius:var(--radius-hero);
+    background:var(--glass-gloss),var(--glass-fill);border:var(--border-w) solid var(--glass-border);box-shadow:var(--shadow-card);overflow:hidden}
+  .hero__eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:var(--fs-tab);font-weight:var(--fw-bold);
+    color:var(--color-primary);background:var(--color-primary-container);padding:6px 12px;border-radius:var(--radius-pill)}
+  .hero h1{margin:var(--space-4) 0 var(--space-2);font-size:clamp(28px,4.6vw,42px);line-height:var(--lh-tight)}
+  .hero h1 .accent{color:var(--color-primary-deep)}
+  .hero__sub{max-width:64ch;color:var(--color-text-muted);font-size:var(--fs-lead);margin:0}
+  .hero__meta{display:flex;gap:10px;flex-wrap:wrap;margin-top:var(--space-4)}
+  .tag{font-size:var(--fs-tab);font-weight:var(--fw-bold);padding:5px 11px;border-radius:var(--radius-pill);
+    background:var(--color-surface);border:var(--border-w) solid var(--color-control-border);color:var(--color-text-muted)}
+  .tag--ok{background:var(--color-accent-mint-container);color:var(--color-primary);border-color:var(--color-accent-mint-border)}
+  .tag--warn{background:var(--color-state-warn-container);color:var(--color-state-warn-on-container);border-color:transparent}
+
+  section{margin-top:calc(var(--space-6) + 8px)}
+  .sec-head{display:flex;align-items:baseline;gap:14px;margin-bottom:var(--space-4)}
+  .sec-head .no{font-size:var(--fs-h1);font-weight:var(--fw-bold);color:var(--color-primary);line-height:1;font-variant-numeric:tabular-nums}
+  .sec-head h2{margin:0;font-size:var(--fs-h1);line-height:var(--lh-tight)}
+  .sec-head p{margin:4px 0 0;color:var(--color-text-muted);font-size:var(--fs-meta)}
+
+  .card{background:var(--glass-gloss),var(--glass-fill);border:var(--border-w) solid var(--glass-border);
+    border-radius:var(--radius-card);box-shadow:var(--shadow-card);padding:var(--space-5)}
+  .card+.card{margin-top:var(--space-4)}
+  .grid-2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--space-4)}
+  .grid-3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--space-4)}
+  @media (max-width:860px){.grid-2,.grid-3{grid-template-columns:1fr}}
+
+  h3{margin:0 0 10px;font-size:var(--fs-h2);line-height:var(--lh-tight)}
+  h4{margin:var(--space-3) 0 6px;font-size:var(--fs-body);font-weight:var(--fw-bold)}
+  p{margin:0 0 10px}
+  .muted{color:var(--color-text-muted)}
+  .small{font-size:var(--fs-meta)}
+  ul.clean{margin:0;padding-left:18px}
+  ul.clean li{margin:5px 0}
+  strong.k{color:var(--color-primary-deep)}
+
+  table{width:100%;border-collapse:collapse;font-size:var(--fs-meta);border-radius:var(--radius-row);overflow:hidden}
+  th,td{text-align:left;padding:10px 12px;border-bottom:var(--border-w) solid var(--color-line);vertical-align:top}
+  th{background:var(--color-surface-muted);font-weight:var(--fw-bold)}
+  tr:last-child td{border-bottom:none}
+  code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.92em;
+    background:var(--color-surface-muted);border:var(--border-w) solid var(--color-line);border-radius:6px;padding:1px 6px;color:var(--color-primary-deep)}
+
+  .pills{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+  .pill{font-size:var(--fs-tab);font-weight:var(--fw-bold);padding:5px 10px;border-radius:var(--radius-pill)}
+  .pill--mint{background:var(--color-accent-mint-container);color:var(--color-primary)}
+  .pill--sky{background:var(--color-accent-sky-container);color:var(--color-primary-deep)}
+  .pill--amber{background:var(--color-accent-amber-container);color:#8a5210}
+  .pill--violet{background:var(--color-accent-violet-container);color:var(--color-primary-deep)}
+  .pill--coral{background:var(--color-danger-container-strong);color:var(--color-on-danger)}
+
+  /* revision card */
+  .revision{border-color:var(--color-primary);background:var(--glass-gloss),var(--glass-fill)}
+  .rev-item{display:flex;gap:14px;padding:12px 0;border-bottom:1px dashed var(--color-line)}
+  .rev-item:last-child{border-bottom:none;padding-bottom:0}
+  .rev-no{flex:0 0 auto;width:30px;height:30px;border-radius:50%;background:var(--color-primary);color:var(--color-on-primary);
+    display:grid;place-items:center;font-weight:var(--fw-bold);font-size:var(--fs-meta)}
+  .rev-item .t{font-weight:var(--fw-bold);margin-bottom:2px}
+  .rev-item .d{font-size:var(--fs-meta);color:var(--color-text-muted)}
+  .rev-item .old{color:var(--color-state-danger-on-container);text-decoration:line-through}
+  .rev-item .new{color:var(--color-primary-deep);font-weight:var(--fw-bold)}
+
+  /* grade badges */
+  .grade{display:inline-block;min-width:26px;text-align:center;font-weight:var(--fw-bold);font-size:var(--fs-tab);
+    border-radius:6px;padding:2px 7px}
+  .g-a{background:var(--color-accent-mint-container);color:var(--color-primary)}
+  .g-b{background:var(--color-accent-sky-container);color:var(--color-primary-deep)}
+  .g-c{background:var(--color-accent-amber-container);color:#8a5210}
+  .g-d{background:var(--color-surface-muted);color:var(--color-text-muted)}
+  .g-e{background:var(--color-danger-container-strong);color:var(--color-on-danger)}
+
+  /* wireframe */
+  .wf-row{display:flex;gap:var(--space-4);flex-wrap:wrap;align-items:flex-end;justify-content:center}
+  .wf{background:var(--color-surface);border:var(--border-w) solid var(--color-control-border);border-radius:14px;
+    box-shadow:var(--shadow-card);display:flex;flex-direction:column;gap:5px;padding:8px}
+  .wf .cap{font-size:var(--fs-tab);color:var(--color-text-muted);text-align:center;margin-top:6px}
+  .wf__bar{background:var(--color-primary-container);border-radius:6px;height:16px;display:grid;place-items:center;font-size:9px;color:var(--color-primary);font-weight:700}
+  .wf__stage{background:linear-gradient(160deg,var(--color-accent-mint-container),var(--color-accent-sky-container));
+    border-radius:8px;flex:1;display:grid;place-items:center;font-size:10px;color:var(--color-primary-deep);font-weight:700;min-height:92px;text-align:center;padding:4px}
+  .wf__dock{background:var(--color-accent-sky-container);border-radius:6px;height:22px;display:flex;align-items:center;justify-content:space-around;font-size:8px;color:var(--color-primary-deep);font-weight:700}
+  .wf__tab{background:var(--color-surface-muted);border-radius:6px;height:20px;display:flex;align-items:center;justify-content:space-around;font-size:8px;color:var(--color-text-muted);font-weight:700}
+  .wf--phone{width:130px;height:250px}
+  .wf--pad{width:250px;height:250px}
+
+  /* status table cell colors */
+  .yes{color:var(--color-primary);font-weight:var(--fw-bold)}
+  .no{color:var(--color-state-danger-on-container);font-weight:var(--fw-bold)}
+
+  /* checklist */
+  .checks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  @media (max-width:860px){.checks{grid-template-columns:1fr}}
+  .chk{display:flex;gap:10px;align-items:flex-start;background:var(--color-surface);border:var(--border-w) solid var(--color-line);
+    border-radius:var(--radius-row);padding:10px 12px;font-size:var(--fs-meta)}
+  .chk svg{width:18px;height:18px;flex:0 0 auto;color:var(--color-primary);margin-top:1px}
+
+  .callout{border-radius:var(--radius-card);padding:var(--space-4) var(--space-5);border:var(--border-w) solid var(--color-control-border);
+    background:var(--color-state-warn-container);color:var(--color-state-warn-on-container);font-size:var(--fs-meta)}
+  .callout--info{background:var(--color-accent-sky-container);color:var(--color-primary-deep);border-color:var(--color-accent-sky-border)}
+  .callout--bad{background:var(--color-danger-container-strong);color:var(--color-on-danger);border-color:transparent}
+
+  /* layout-diff cards */
+  .layout-set{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--space-3)}
+  @media (max-width:860px){.layout-set{grid-template-columns:1fr}}
+  .layout-set .li{border:var(--border-w) solid var(--glass-border);border-radius:var(--radius-row);padding:var(--space-3) var(--space-4);background:var(--color-surface)}
+  .layout-set .li b{display:block;margin-bottom:2px}
+  .layout-set .li .em{font-size:var(--fs-tab);color:var(--color-primary);font-weight:var(--fw-bold)}
+
+  footer{margin-top:calc(var(--space-6) + 8px);color:var(--color-text-subtle);font-size:var(--fs-tab);text-align:center}
+  @media (prefers-reduced-motion: reduce){*{transition:none !important}}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar__brand">
+    <svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M176 112h-24a8 8 0 0 1 0-16h24a8 8 0 0 1 0 16m-72-16h-8v-8a8 8 0 0 0-16 0v8h-8a8 8 0 0 0 0 16h8v8a8 8 0 0 0 16 0v-8h8a8 8 0 0 0 0-16"/></svg>
+    <span>ket2 · 游戏化学习总体方案</span>
+  </div>
+  <nav class="topbar__toc" aria-label="目录">
+    <a href="#s0">摘要</a>
+    <a href="#s1">原则</a>
+    <a href="#s2">源码盘点</a>
+    <a href="#s3">接入架构</a>
+    <a href="#s4">信息架构</a>
+    <a href="#s6">四个玩法</a>
+    <a href="#s7">交互规范</a>
+    <a href="#s11">分期</a>
+    <a href="#s12">验收</a>
+  </nav>
+</header>
+
+<div class="wrap">
+
+  <div class="hero">
+    <span class="hero__eyebrow">总体方案 v1.0 · 规划基线（不改业务代码、不构建、不部署）</span>
+    <h1>小S英语 V3 · <span class="accent">游戏化学习模块</span> 总体方案</h1>
+    <p class="hero__sub">不是一个独立游戏平台，而是现有词库学习体系上的一组<strong class="k">可切换词库、可快速开始、以重复练习为核心</strong>的游戏化训练工具。核心路线：<strong class="k">先复用成熟实现，再做最小适配</strong>；统一品牌与公共能力，但<strong class="k">不强制所有玩法套同一布局</strong>。</p>
+    <div class="hero__meta">
+      <span class="tag tag--ok">复用优先 · 最小适配</span>
+      <span class="tag">统一品牌 / 不统一玩法</span>
+      <span class="tag">独立游戏词库指针</span>
+      <span class="tag">不写 FSRS / IDB</span>
+      <span class="tag tag--warn">产品实现待你授权后另起</span>
+    </div>
+  </div>
+
+  <!-- 打磨说明 -->
+  <section id="revisions">
+    <div class="card revision">
+      <h3>打磨说明 · 相对上一版的关键修订</h3>
+      <p class="small muted" style="margin-bottom:6px">本方案以你的产品规划稿为基线，并结合 ket2 真实仓库核对后打磨。以下四点相对此前「统一 GameShell」草案做了纠偏：</p>
+      <div class="rev-item">
+        <div class="rev-no">1</div>
+        <div><div class="t">布局哲学纠偏：<span class="old">四页面强制统一 GameShell 三段结构</span> → <span class="new">统一品牌与公共能力，各玩法保留自己的最佳操作布局</span></div>
+        <div class="d">连连看棋盘是主角、小镇保留场景+任务面板、听音辨图让图片成为主操作区、拼写把字母区放中心、整句练习是学习工具不改成游戏棋盘。</div></div>
+      </div>
+      <div class="rev-item">
+        <div class="rev-no">2</div>
+        <div><div class="t">源码盘点落回事实：本机实际<strong>只取得 cakehu-3d / LittleBuilders / game-icons</strong></div>
+        <div class="d">规划稿点名的大量项目（WordDrop、WordQuest、Robo-Monster、H5P、HangPerson、magic-english-buddy、word-atlas、Echo-Loop 等）本地<strong>未找到</strong>，一律标「待确认」，不假设路径、不声称已集成。</div></div>
+      </div>
+      <div class="rev-item">
+        <div class="rev-no">3</div>
+        <div><div class="t">与既有决策 D-312 对齐，不推翻已确认分期</div>
+        <div class="d">一期 3D 连连看、二期 3D 小镇不变；「听音连单词」是<strong>已上线入口</strong>（<code>/learn/:packId/listen-match</code>），只做导航复用；听音辨图 / 拼拼乐列为<strong>后续候选</strong>，不急推。</div></div>
+      </div>
+      <div class="rev-item">
+        <div class="rev-no">4</div>
+        <div><div class="t">记录与词库边界固化</div>
+        <div class="d">游戏成绩只写 <code>localStorage</code> 游戏命名空间，<strong>不写 FSRS / IDB / 掌握度</strong>；<code>currentGamePackId</code> 独立指针，默认跟随背词当前包但绝不 <code>setCurrentPack</code>。</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- S0 摘要 -->
+  <section id="s0">
+    <div class="sec-head"><span class="no">00</span><div><h2>这份方案要解决什么</h2><p>盘点 → 设计入口与流程 → 统一品牌与数据 → 分步实施</p></div></div>
+    <div class="card">
+      <p class="small muted">ket2 已有词库、真实图片与预生成音频，也已取得部分游戏源码。任务不是重新发明游戏，也不是再画一套游戏 UI，而是：</p>
+      <div class="grid-3">
+        <div class="card" style="box-shadow:none"><h4>① 盘点复用</h4><p class="small muted" style="margin:0">把现有游戏源码盘点清楚，识别哪些玩法/场景/组件/交互可直接复用。</p></div>
+        <div class="card" style="box-shadow:none"><h4>② 设计入口</h4><p class="small muted" style="margin:0">为现成能力设计适合儿童的产品入口、游戏中心与使用流程。</p></div>
+        <div class="card" style="box-shadow:none"><h4>③ 统一底座</h4><p class="small muted" style="margin:0">统一品牌、词库接入、音频/图片调用、反馈、结算与记录方式，逐步实施。</p></div>
+      </div>
+      <p class="small muted" style="margin:14px 0 0">孩子的路径：<strong class="k">选词库（默认沿用上次游戏词库）→ 选一个喜欢的游戏 → 直接开始 → 即时反馈 → 结束后知道哪些词还要练。</strong></p>
+    </div>
+  </section>
+
+  <!-- S1 原则 -->
+  <section id="s1">
+    <div class="sec-head"><span class="no">01</span><div><h2>产品定位与设计原则</h2><p>三条 P0 + 两条 P1</p></div></div>
+    <div class="card">
+      <table>
+        <thead><tr><th>优先级</th><th>原则</th><th>含义</th></tr></thead>
+        <tbody>
+          <tr><td><strong class="k">P0</strong></td><td>复用优先</td><td>已取得源码优先盘点、运行、复用；不重写成熟玩法；仅当无法适配词库/设备/技术栈时才局部替换；不因代码风格不同就整体重写。</td></tr>
+          <tr><td><strong class="k">P0</strong></td><td>学习内容驱动</td><td>题目来自当前真实词库包；只用真实中文释义 / 图片 / 词音 / 例句；缺资源要明确降级；成绩只是游戏反馈，不等于掌握，与 FSRS 分离。</td></tr>
+          <tr><td><strong class="k">P0</strong></td><td>儿童优先</td><td>中文提示清晰、目标一句话看懂、主操作明显、热区够大；答错温和不羞辱；不引入广告/付费/社交/排行榜/体力/货币/复杂养成/强制 streak。</td></tr>
+          <tr><td>P1</td><td>统一品牌，不统一布局</td><td>统一颜色/字体/圆角/阴影/按钮/图标/弹层/反馈/音效开关，以及游戏中心卡片与开始/暂停/退出/结算体验；<strong>但每种玩法保留自身最佳操作布局</strong>。</td></tr>
+          <tr><td>P1</td><td>先可用，再精致</td><td>先确保真实题目、触控、音频、图片、反馈、退出正确；再打磨动效/粒子/主题。3D 是已有项目的呈现方式，不是所有游戏的默认路线；可按需引入框架/依赖，不为抽象加依赖。</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- S2 源码盘点 -->
+  <section id="s2">
+    <div class="sec-head"><span class="no">02</span><div><h2>真实源码盘点与复用策略</h2><p>以本机实际仓库为准，不假设路径、不声称已集成</p></div></div>
+
+    <div class="card">
+      <h3>2.1 本机实际取得（已核实）</h3>
+      <table>
+        <thead><tr><th>项目 / 资产</th><th>本地路径</th><th>技术栈</th><th>本方案定位</th><th>复用级别</th></tr></thead>
+        <tbody>
+          <tr><td><strong>cakehu-3d</strong></td><td><code>D:/test/cakehu-3d</code></td><td>单文件 HTML + Three.js + Tone.js（有 CDN）</td><td>3D 连连看玩法/引擎来源；原型已本地化为 <code>cakehu-full.html</code></td><td><span class="grade g-b">B</span> 外层适配</td></tr>
+          <tr><td><strong>LittleBuilders</strong></td><td><code>D:/test/LittleBuilders</code></td><td>React 19 + R3F + Vite（重，含 base64 音频）</td><td>3D 小镇：仅提取 <code>town.mjs</code> + <code>island.ts</code> + <code>house.mjs</code> 三色；原型 <code>town.html</code> 已自研 Three.js</td><td><span class="grade g-b">B</span> 局部提取</td></tr>
+          <tr><td><strong>game-icons</strong></td><td><code>D:/test/game-icons</code></td><td>4239 SVG（CC BY 3.0 / 部分 CC0）</td><td>图标参考；spec 14 已定 Phosphor 为结构图标，<strong>不采用其做结构图标</strong></td><td><span class="grade g-d">D</span> 仅参考</td></tr>
+        </tbody>
+      </table>
+      <p class="small muted" style="margin-top:10px">注：cakehu-3d 在 <code>docs/spec/17-游戏模块.md</code> 中定为一期「C 级参考自研」；原型阶段是本地化改造上游引擎（B）。产品落地以 spec17 的 C 级自研为准，可再评估是否提升到 B。</p>
+    </div>
+
+    <div class="card">
+      <h3>2.2 规划稿点名但本机未取得（待确认）</h3>
+      <table>
+        <thead><tr><th>项目</th><th>规划用途</th><th>本地状态</th><th>暂定级别</th></tr></thead>
+        <tbody>
+          <tr><td>WordDrop</td><td>拼写训练交互 / 题目组织</td><td class="no">未找到</td><td><span class="grade g-d">D</span> 待确认</td></tr>
+          <tr><td>WordQuest</td><td>世界地图 / 成长反馈（仅视觉参考）</td><td class="no">未找到</td><td><span class="grade g-e">E</span> 不引入养成</td></tr>
+          <tr><td>Robo-Monster Spelling Academy</td><td>拼写玩法 / 题型变化</td><td class="no">未找到</td><td><span class="grade g-d">D</span> 待确认</td></tr>
+          <tr><td>Word Association Challenge</td><td>词汇关联玩法</td><td class="no">未找到</td><td><span class="grade g-d">D</span> 待确认</td></tr>
+          <tr><td>Card Match</td><td>卡片匹配状态管理</td><td class="no">未找到</td><td><span class="grade g-d">D</span> 待确认</td></tr>
+          <tr><td>H5P Find the Words</td><td>字母方阵找词（GPL-3.0 待复核）</td><td class="no">未找到</td><td><span class="grade g-d">D</span> 待确认</td></tr>
+          <tr><td>HangPerson</td><td>猜词玩法（React）</td><td class="no">未找到</td><td><span class="grade g-d">D</span> 待确认</td></tr>
+          <tr><td>magic-english-buddy</td><td>图片/听音辨图/拼字</td><td class="no">未找到</td><td><span class="grade g-d">D</span> 待确认</td></tr>
+          <tr><td>word-atlas</td><td>图片释义资源与索引</td><td class="no">未找到</td><td><span class="grade g-d">D</span> 仅按授权用素材</td></tr>
+          <tr><td>Echo-Loop</td><td>音频精听/跟读流程参考</td><td class="no">未找到</td><td><span class="grade g-e">E</span> 本期不做听说系统</td></tr>
+        </tbody>
+      </table>
+      <div class="callout" style="margin-top:10px">这些是<strong>盘点线索</strong>，不是已集成事实。阶段 A 必须先在真实磁盘/分支/下载目录确认实际位置、技术栈与许可证，再决定 A/B/C/D/E。</div>
+    </div>
+
+    <div class="card">
+      <h3>2.3 复用决策五档 + 必须填的盘点表</h3>
+      <div class="grid-2">
+        <div>
+          <ul class="clean small muted">
+            <li><span class="grade g-a">A</span> 原样复用：玩法与资源可直接跑，只接词库与品牌外壳</li>
+            <li><span class="grade g-b">B</span> 外层适配：保留核心，替换入口/词源/资源加载/结算接口</li>
+            <li><span class="grade g-c">C</span> 局部抽取：只取独立玩法逻辑/组件，不搬整套应用</li>
+            <li><span class="grade g-d">D</span> 仅参考：设计与逻辑有价值，但技术/授权/耦合不宜直接复用</li>
+            <li><span class="grade g-e">E</span> 不采用：维护差/授权不清/质量差/重复造轮子/超范围</li>
+          </ul>
+          <p class="small muted" style="margin-top:8px">不要为了让代码「看起来统一」而把 A/B 级项目重写成统一组件。</p>
+        </div>
+        <div>
+          <h4 style="margin-top:0">每个项目至少记录</h4>
+          <p class="small muted" style="margin:0">名称与实际路径 · 技术栈 · 可运行状态 · 可复用范围（场景/模型/动画/规则/组件/音频/素材）· 词库耦合 · 资源耦合（是否写死/是否 CDN）· 视口与输入 · 许可证（源码/模型/图片/字体/音效分别）· 依赖成本 · 接入建议。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- S3 接入架构 -->
+  <section id="s3">
+    <div class="sec-head"><span class="no">03</span><div><h2>接入架构：游戏适配器，而非重做引擎</h2><p>适配层只把小S英语数据交给游戏、接收结果</p></div></div>
+    <div class="card">
+      <div class="grid-2">
+        <div>
+          <h4 style="margin-top:0">关键要求</h4>
+          <ul class="clean small muted">
+            <li>适配层只负责传数据与收结果，不统一各游戏内部状态机</li>
+            <li>游戏可保留自己的渲染、动画与内部玩法规则</li>
+            <li>对外只约定最少的<strong>启动参数 + 结束结果</strong></li>
+            <li>现有游戏已有词库接口就适配它，不造第二套</li>
+            <li>若成熟核心在 React/原生，用独立容器封装，不因 Vue 而重写</li>
+          </ul>
+        </div>
+        <div>
+          <h4 style="margin-top:0">最小数据契约（字段以真实代码核对为准）</h4>
+          <pre style="margin:0;font-size:calc(var(--fs-tab) + 1px);line-height:1.5;background:var(--color-surface-muted);border:var(--border-w) solid var(--color-line);border-radius:var(--radius-row);padding:12px;overflow:auto;color:var(--color-primary-deep)"><code>GameWord { eid, word, zh, imageUrl?, audioUrl?, example?, exampleAudioUrl? }
+GameLaunchConfig { gameId, packId, words[], questionCount, difficulty, timed }
+GameResult { gameId, packId, startedAt, durationMs,
+  correctCount, wrongCount, firstTryCorrectCount?,
+  assistedCount?, wrongEids[], playedEids[] }</code></pre>
+        </div>
+      </div>
+      <p class="small muted" style="margin-top:12px">产品层数据契约建议，不要求立即新增同名文件；先对照现有 <code>pack → eid → pool entry → slug → R2</code> 映射，尽量复用、不重复存储。</p>
+    </div>
+  </section>
+
+  <!-- S4 信息架构 -->
+  <section id="s4">
+    <div class="sec-head"><span class="no">04</span><div><h2>产品信息架构</h2><p>游戏中心 → 轻量开始 → 进行 → 结算</p></div></div>
+    <div class="card">
+      <pre style="margin:0;font-size:var(--fs-meta);line-height:1.6;background:var(--color-surface-muted);border:var(--border-w) solid var(--color-line);border-radius:var(--radius-row);padding:14px;overflow:auto;color:var(--color-text)"><code>游戏
+├── 游戏中心：今日推荐 / 继续·最近 / 全部游戏（配对·听力·拼写·句子） / 我的记录
+├── 开始设置（轻量，可并入开始弹层）：玩法说明 / 游戏词库 / 题量 / 难度·限时（仅支持的游戏显示）
+├── 游戏进行页（每种游戏自己的布局）：连连看 / 3D 小镇送货 / 听音连单词（现有） / 听音辨图（候选） / 拼拼乐（候选）
+└── 结算：本局表现 / 需要再练 / 再玩一次 / 换一个游戏</code></pre>
+    </div>
+    <div class="card">
+      <h3>4.1 游戏首页：推荐 + 最近 + 游戏库</h3>
+      <p class="small muted">不要一上来做复杂地图，也不要让所有卡片同等抢眼。卡片只放：名称、一句玩法说明、训练类型、真实时长/题量（有依据才显示）、最近状态（不支持继续就不伪装可继续）。封面优先用现有游戏截图/场景/插画，<strong>不为每张卡生成风格不一致的 AI 插画</strong>。</p>
+      <div class="grid-3">
+        <div><h4>手机竖屏 &lt;768</h4><p class="small muted" style="margin:0">单列：推荐大卡 → 最近玩过（双卡）→ 全部游戏（分类筛选）→ 我的记录；底部系统 <code>.tabbar</code>。</p></div>
+        <div><h4>平板竖屏 768–1023</h4><p class="small muted" style="margin:0">主区（推荐 + 游戏库两列）+ 右侧辅助栏（当前游戏词库 / 最近成绩 / 错词入口）；保留底部 <code>.tabbar</code>。</p></div>
+        <div><h4>平板横屏 ≥1024</h4><p class="small muted" style="margin:0">左 <code>.rail</code> + 中间主区 + 右辅助栏；隐藏 <code>.tabbar</code>。</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- S5 词库 -->
+  <section id="s5">
+    <div class="sec-head"><span class="no">05</span><div><h2>游戏词库选择（独立指针）</h2><p>与背词词库解耦</p></div></div>
+    <div class="card">
+      <div class="grid-2">
+        <div>
+          <ul class="clean small muted">
+            <li><code>currentGamePackId</code> 独立游戏词库指针，初始默认跟随背词当前包</li>
+            <li>在游戏模块切词库<strong>不改背词当前包</strong>（不调用 <code>setCurrentPack</code>）</li>
+            <li>只显示已安装、可用词库包；每局开始时固定本局 packId，中途切库不改进行中题目</li>
+            <li>结算按 packId 分开；词库被卸载/不可用时明确提示并回退，不静默换包</li>
+            <li><strong>不在每个游戏页重造词库选择器</strong>：首页统一选，游戏中只显示当前词库名</li>
+          </ul>
+        </div>
+        <div>
+          <h4 style="margin-top:0">供词优先级（对齐 spec17）</h4>
+          <p class="small muted" style="margin:0">当前包 eid ∩ <code>image-choice-words.json</code>（有图有音白名单）→ 其余有词音词条（英文 + 中文义项）→ 不足一局时明确提示「可切换词库包」或按白名单补足，<strong>不静默混入无音频词</strong>。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- S6 各玩法 -->
+  <section id="s6">
+    <div class="sec-head"><span class="no">06</span><div><h2>各游戏页面：按玩法分别设计</h2><p>不强制统一模板；统一的是品牌与公共能力</p></div></div>
+
+    <div class="card">
+      <div class="callout callout--info"><strong>核心判断：</strong>不同游戏用不同布局——连连看棋盘是主角；小镇保留场景 + 任务面板；听音辨图让图片成为主操作区；拼写把字母区放中心；整句练习是学习工具，不做成游戏棋盘。统一的是颜色/字体/圆角/按钮/图标/反馈/音效开关与「开始-暂停-退出-结算」的基础体验。</div>
+      <div class="layout-set" style="margin-top:12px">
+        <div class="li"><b>3D 单词连连看</b><span class="em">棋盘主角 + 底部道具 + 轻 HUD</span></div>
+        <div class="li"><b>3D 小镇听音送货</b><span class="em">3D 场景 + 任务卡（学习焦点）</span></div>
+        <div class="li"><b>听音连单词（已上线）</b><span class="em">复用现有页面，仅加入口</span></div>
+        <div class="li"><b>听音辨图（候选）</b><span class="em">图片网格成为主操作区</span></div>
+        <div class="li"><b>单词拼拼乐（候选）</b><span class="em">字母操作区放视觉中心</span></div>
+        <div class="li"><b>整句练习（学习工具）</b><span class="em">中央单题卡 + 底栏动作</span></div>
+      </div>
+    </div>
+
+    <!-- 6.1 -->
+    <div class="card">
+      <h3>6.1 3D 单词连连看 <span class="small muted">（一期 · 复用 cakehu-3d）</span></h3>
+      <div class="grid-2">
+        <div>
+          <h4 style="margin-top:0">复用原则</h4>
+          <ul class="clean small muted">
+            <li>保留现有 3D 棋盘、配对判定、关卡、洗牌、提示、冻结、音效与反馈</li>
+            <li>词库写死时只替换题目生成入口，不重写棋盘渲染与匹配</li>
+            <li>不因 Vue 就把核心重写成 Vue 组件，独立容器封装</li>
+            <li>视觉优先改外围 HUD/按钮/颜色 token，不大改引擎内部</li>
+          </ul>
+          <h4>交互规则</h4>
+          <ul class="clean small muted">
+            <li>点两块配对；成功消除 + 播真实词音；失败短暂反馈不阻塞</li>
+            <li>提示只给一组可配对；洗牌不改题目集合；冻结/暂停沿用现有</li>
+            <li>退出提示本局是否结束，不误触丢记录；完成进统一结算但保留本游戏通关动画</li>
+          </ul>
+        </div>
+        <div>
+          <div class="wf-row">
+            <div><div class="wf wf--phone"><div class="wf__bar">返回 连连看 暂停</div><div class="wf__bar" style="height:12px">KET·90s ███░░</div><div class="wf__bar" style="height:12px">SCORE 120 连击x3</div><div class="wf__stage">3D 配对棋盘<br/>英文 / 中文块</div><div class="wf__dock">提示 · 洗牌 · 暂停</div><div class="wf__tab">底部 tabbar</div></div><div class="cap">手机竖屏：棋盘为绝对主角</div></div>
+            <div><div class="wf wf--pad"><div style="display:flex;gap:4px;flex:1"><div style="writing-mode:vertical-rl;background:var(--color-accent-violet-container);border-radius:6px;width:14px;font-size:8px;display:grid;place-items:center;color:var(--color-primary-deep)">rail</div><div style="display:flex;flex-direction:column;gap:4px;flex:1"><div class="wf__bar">关卡 · SCORE · 倒计时</div><div class="wf__stage" style="flex:1">3D 棋盘舞台</div><div class="wf__dock">提示 · 洗牌 · 暂停</div></div><div style="width:46px;background:var(--color-accent-amber-container);border-radius:6px;font-size:8px;display:grid;place-items:center;color:#8a5210;text-align:center">词库/说明/快捷键</div></div></div><div class="cap">平板横屏：rail + 舞台 + 右辅助栏</div></div>
+          </div>
+          <p class="small muted" style="margin-top:10px">学习反馈记录：本局出现 eid、首次配对是否正确（引擎可靠才记）、错误配对次数、提示次数、完成耗时。<strong>引擎给不了就不侵入重写去凑统计。</strong></p>
+        </div>
+      </div>
+    </div>
+
+    <!-- 6.2 -->
+    <div class="card">
+      <h3>6.2 3D 小镇听音送货 <span class="small muted">（二期 · 复用 LittleBuilders 场景闭包）</span></h3>
+      <div class="grid-2">
+        <div>
+          <h4 style="margin-top:0">重点核查</h4>
+          <ul class="clean small muted">
+            <li>是否已有可点击居民/任务触发、车辆移动动画、镜头控制与拾取</li>
+            <li>题目能否从硬编码换成 ket2 词库；占位物品能否换真实词图</li>
+            <li>场景能否适配手机竖屏与平板横屏</li>
+          </ul>
+          <h4>关键设计判断</h4>
+          <ul class="clean small muted">
+            <li>场景是沉浸背景，<strong>任务卡才是学习焦点</strong>；场景里别放太多可点装饰</li>
+            <li>两个选项在移动端要足够大、清晰、不被场景遮挡</li>
+            <li>白天/黄昏/夜晚已有资产能力才保留；不做建造/金币/升级/体力/居民好感度</li>
+            <li>3D 性能差时任务仍能靠简化场景或静态背景完成</li>
+          </ul>
+        </div>
+        <div>
+          <div class="wf-row">
+            <div><div class="wf wf--phone"><div class="wf__bar">返回 小镇送货 暂停</div><div class="wf__bar" style="height:12px">已送达 3 / 10</div><div class="wf__stage" style="flex:1.4">3D 小镇场景<br/>（可拖动旋转）</div><div class="wf__stage" style="min-height:56px">任务卡：🔊 播放单词<br/>[图A] [图B]</div><div class="wf__tab">底部 tabbar</div></div><div class="cap">手机：场景 + 任务面板</div></div>
+            <div><div class="wf wf--pad"><div style="display:flex;gap:4px;flex:1"><div style="width:14px;background:var(--color-accent-violet-container);border-radius:6px"></div><div style="display:flex;flex-direction:column;gap:4px;flex:1"><div class="wf__bar">返回 · 送达进度 · 暂停</div><div class="wf__stage" style="flex:1">3D 小镇场景</div></div><div style="width:64px;background:var(--color-accent-amber-container);border-radius:6px;font-size:8px;display:grid;place-items:center;color:#8a5210;text-align:center">订单 🔊 <br/>图A 图B</div></div></div><div class="cap">平板横屏：场景 + 右订单栏</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 6.3 -->
+    <div class="card">
+      <h3>6.3 听音连单词 <span class="small muted">（已上线，直接纳入游戏中心）</span></h3>
+      <p class="small muted" style="margin:0">这是已上线功能，不是新增开发任务：游戏中心显示入口，路由与参数沿用现有 <code>/learn/:packId/listen-match</code>；<strong>不重复做第二套</strong>；先确认其词库参数、返回行为、成绩记录与游戏中心兼容；若它属背词/学习工具，新入口只做导航复用，不复制页面与业务逻辑。</p>
+    </div>
+
+    <!-- 6.4 -->
+    <div class="card">
+      <h3>6.4 听音辨图 <span class="small muted">（后续候选 · 本地源码待确认）</span></h3>
+      <div class="grid-2">
+        <div>
+          <h4 style="margin-top:0">题目规则</h4>
+          <ul class="clean small muted">
+            <li>简单 2 选项（差异明显）／普通 4 选项／挑战 4 选项（语义接近但无歧义）</li>
+            <li>干扰项须来自真实词库且有真实图片；缺图缺音的词不进本轮</li>
+            <li>允许重复播放；选错显示正确图 + 英/中释义并可听正确发音</li>
+          </ul>
+          <h4>复用判断</h4>
+          <p class="small muted" style="margin:0">先查 magic-english-buddy / WordDrop 等是否已有图片选择逻辑；若只是图片网格，不值得引入大型框架，用现有 Vue 组件做最小实现。</p>
+        </div>
+        <div>
+          <div class="wf wf--phone" style="margin:0 auto"><div class="wf__bar">返回 听音辨图 暂停</div><div class="wf__bar" style="height:12px">第 3/10 题 ██░░</div><div class="wf__stage" style="min-height:36px">🔊 播放（可重复）</div><div style="display:grid;grid-template-columns:1fr 1fr;gap:4px"><div class="wf__stage" style="min-height:44px">图A</div><div class="wf__stage" style="min-height:44px">图B</div><div class="wf__stage" style="min-height:44px">图C</div><div class="wf__stage" style="min-height:44px">图D</div></div><div class="wf__dock">再听一次</div></div>
+          <div class="cap">图片网格成为主操作区</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 6.5 -->
+    <div class="card">
+      <h3>6.5 单词拼拼乐 <span class="small muted">（后续候选 · 本地源码待确认）</span></h3>
+      <div class="grid-2">
+        <div>
+          <h4 style="margin-top:0">三种题型（同入口分模式）</h4>
+          <ul class="clean small muted">
+            <li>看中文/图片，排列字母组成英文</li>
+            <li>给缺失字母，补全单词</li>
+            <li>听词音，拼出听到的单词</li>
+          </ul>
+          <h4>规则</h4>
+          <ul class="clean small muted">
+            <li>优先用真实 word/zh/image/audio；字母干扰项由目标词字母 + 少量合理字母生成，<strong>不把错误拼写当正确词条存储</strong></li>
+            <li>字母别太小太密；答错保留输入并指出错处或给一次提示；允许重听；长词用合适布局不强行压一行</li>
+          </ul>
+        </div>
+        <div>
+          <div class="wf wf--phone" style="margin:0 auto"><div class="wf__bar">返回 拼拼乐 暂停</div><div class="wf__bar" style="height:12px">第 4/10 题</div><div class="wf__stage" style="min-height:48px">[真实图片] 苹果</div><div class="wf__bar" style="height:16px;letter-spacing:6px">_ _ _ _ _</div><div style="display:grid;grid-template-columns:repeat(3,1fr);gap:3px"><div class="wf__stage" style="min-height:24px;font-size:9px">A</div><div class="wf__stage" style="min-height:24px;font-size:9px">P</div><div class="wf__stage" style="min-height:24px;font-size:9px">L</div><div class="wf__stage" style="min-height:24px;font-size:9px">E</div><div class="wf__stage" style="min-height:24px;font-size:9px">P</div><div class="wf__stage" style="min-height:24px;font-size:9px">T</div></div><div class="wf__dock">删除 · 检查答案</div></div>
+          <div class="cap">字母操作区放视觉中心</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 6.6 -->
+    <div class="card">
+      <h3>6.6 整句练习 <span class="small muted">（学习工具，不进游戏中心）</span></h3>
+      <div class="grid-2">
+        <div>
+          <p class="small muted">位于背词学习工具体系，<strong>不搬到游戏中心，不显示积分/连击</strong>。采用中央单题卡聚焦：</p>
+          <ul class="clean small muted">
+            <li>顶栏只显示返回、进度、当前题数</li>
+            <li>中央单卡：中文句意优先 + 听例句（可重复）+ 逐词槽/输入 + 内嵌逐词反馈</li>
+            <li>答错逐词反馈、保留输入、不弹窗揭晓整句；答对短暂停留再下一句</li>
+            <li>统计移至完成页；题源沿用现有真实内容与例句音频</li>
+            <li>词库跟随<strong>背词当前包</strong>，不跟随游戏词库指针</li>
+          </ul>
+        </div>
+        <div>
+          <div class="wf wf--phone" style="margin:0 auto"><div class="wf__bar">返回 整句练习</div><div class="wf__bar" style="height:12px">第 3/12 句 ██░░</div><div class="wf__stage" style="flex:1;text-align:left;align-items:start;justify-items:start;font-weight:600">中文句意：我每天早上吃早餐。<br/><br/>🔊 听例句<br/><br/>[I] [have] [breakfast]<br/>[every] [morning]</div><div class="wf__dock">听例句 · 检查答案</div></div>
+          <div class="cap">中央单题卡 + 底栏动作</div>
+        </div>
+      </div>
+      <div class="callout" style="margin-top:12px">这同时解决了交接文档里「整句练习原型」未完成项 #1：去掉常驻侧栏统计卡，改单卡聚焦。</div>
+    </div>
+  </section>
+
+  <!-- S7 通用交互 -->
+  <section id="s7">
+    <div class="sec-head"><span class="no">07</span><div><h2>通用交互规范</h2><p>状态 · 反馈 · 音频 · 动效 3D · 图标视觉</p></div></div>
+    <div class="card">
+      <h3>7.1 页面状态（每个游戏至少明确）</h3>
+      <p class="small muted" style="margin:0">加载中（避免无限 spinner）· 资源缺失（说明并跳过/返回）· 开始前（任务与操作）· 进行中 · 暂停中（停计时与输入）· 答题反馈 · 结算 · 异常（加载失败/词库不可用/音频失败有恢复方式）。</p>
+    </div>
+    <div class="card">
+      <h3>7.2 反馈规范</h3>
+      <table>
+        <thead><tr><th>场景</th><th>反馈</th><th>避免</th></tr></thead>
+        <tbody>
+          <tr><td>答对</td><td>轻量动效、积极短提示、真实发音</td><td>长动画挡住下一题</td></tr>
+          <tr><td>答错</td><td>温和提示、指出正确答案、允许再试</td><td>红屏、惩罚扣分、羞辱文案</td></tr>
+          <tr><td>连续答对</td><td>小幅连击反馈</td><td>常驻大徽章强刺激</td></tr>
+          <tr><td>使用提示</td><td>明确消耗/次数</td><td>隐藏扣除</td></tr>
+          <tr><td>暂停</td><td>明确暂停态</td><td>后台继续倒计时</td></tr>
+          <tr><td>完成</td><td>一次性庆祝 + 结果摘要</td><td>自动跳转、强制分享</td></tr>
+          <tr><td>资源缺失</td><td>说明并跳过不可用题</td><td>显示错误图/音</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="card">
+      <h3>7.3 音频 · 7.4 动效与 3D · 7.5 图标视觉</h3>
+      <div class="grid-3">
+        <div><h4 style="margin-top:0">音频</h4><p class="small muted" style="margin:0">优先用已有预生成音频；词音/例句用途分清；播放按钮有播放态、防叠播；可重播；失败轻提示；BGM 与发音分开控制、发音优先；关闭状态按现有方式持久化；<strong>不引入新在线 TTS 作为默认</strong>。</p></div>
+        <div><h4 style="margin-top:0">动效与 3D</h4><p class="small muted" style="margin:0">复用现有高质量动效；UI 用 transform/opacity；遵守 <code>prefers-reduced-motion</code>；3D 不遮挡任务卡与主操作；手机优先稳定帧率；有旋转/缩放就给回正；<strong>不为普通 2D 游戏加 three.js</strong>。</p></div>
+        <div><h4 style="margin-top:0">图标视觉</h4><p class="small muted" style="margin:0">沿用 <code>tokens.css</code> + spec 14 真源；沿用墨玉/深绿/mint/cream/warm yellow 品牌；Phosphor 图标；不用 emoji 作结构图标；不新增另一套设计系统、不覆盖全局 token；玻璃质感只用于合适卡片/浮层；<strong>颜色不泄露答案</strong>。</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- S8 记录 -->
+  <section id="s8">
+    <div class="sec-head"><span class="no">08</span><div><h2>游戏成绩与学习记录</h2><p>回答三问：玩了什么 / 哪些词答错 / 哪些值得回背词练</p></div></div>
+    <div class="card">
+      <div class="grid-2">
+        <div>
+          <h4 style="margin-top:0">记录字段</h4>
+          <p class="small muted" style="margin:0"><code>gameId</code> · <code>packId</code> · <code>playedAt/startedAt</code> · <code>durationMs</code> · <code>playedEids</code> · <code>wrongEids</code> · <code>correctCount/wrongCount</code> · <code>firstTryCorrectCount</code>（可靠才记）· <code>assistedCount</code>（可靠才记）· <code>score</code>（可选）· <code>resultVersion</code>。</p>
+          <h4>存储边界</h4>
+          <ul class="clean small muted">
+            <li>纯游戏成绩用本地记录（<code>localStorage</code> 游戏命名空间，与现有实现核对）</li>
+            <li><strong>不写 FSRS、不改词库学习状态、不伪造复习日志、不复制整词库</strong>，只存 eid/packId 引用</li>
+            <li>不因游戏新增账户/云排行榜/同步；不授权直接写 FSRS</li>
+          </ul>
+        </div>
+        <div>
+          <h4 style="margin-top:0">结算页</h4>
+          <div class="wf wf--phone" style="margin:0 auto"><div class="wf__stage" style="min-height:34px">本局完成！</div><div class="wf__stage" style="min-height:34px;font-size:14px">8 / 10 · 答对 8 个</div><div class="wf__bar" style="height:12px">首次答对 7 · 需要再练 2 · 用时 2:35</div><div class="wf__stage" style="min-height:34px;font-size:9px">需要再练：[apple] [morning]</div><div class="wf__dock">再玩一次</div><div class="wf__tab">换一个游戏 / 返回游戏中心</div></div>
+          <p class="small muted" style="margin-top:8px">无可靠首次答对数据就不显示；错词只列本局真实答错词；不展示虚构「已掌握 X%」。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- S9 开始设置 -->
+  <section id="s9">
+    <div class="sec-head"><span class="no">09</span><div><h2>开始设置：默认轻量</h2><p>不要让孩子先填表</p></div></div>
+    <div class="card"><p class="small muted" style="margin:0">默认：词库=当前游戏词库、题量=10、难度=普通、限时由游戏自身决定（不支持就不显示）。能直接开始的游戏直接开始；只有需要题量/难度的才弹轻量面板；不要每次重复选词库；不要把 10 个词库包+题量+难度+计时+音效全塞首屏。</p></div>
+  </section>
+
+  <!-- S10 响应式 -->
+  <section id="s10">
+    <div class="sec-head"><span class="no">10</span><div><h2>响应式与视口</h2><p>沿用项目断点，不另造体系</p></div></div>
+    <div class="card">
+      <table>
+        <thead><tr><th>设备</th><th>页面骨架</th><th>重点</th></tr></thead>
+        <tbody>
+          <tr><td>手机竖屏 &lt;768</td><td>单列 + 底部 tabbar</td><td>舞台最大化，操作区靠近底部但避开导航</td></tr>
+          <tr><td>平板竖屏 768–1023</td><td>主区 + 右侧辅助栏 + 底部 tabbar</td><td>辅助信息放侧栏，不挤压主舞台</td></tr>
+          <tr><td>平板横屏 ≥1024</td><td>左 rail + 主区 + 右辅助栏</td><td>棋盘/3D 场景获足够横向空间</td></tr>
+        </tbody>
+      </table>
+      <p class="small muted" style="margin-top:10px">必测：<code>375×667</code> · <code>412×915</code> · <code>768×1024</code> · <code>1024×768</code> · <code>1280×800</code>。所有页面无横向滚动、重要操作不被 safe area/tabbar/rail 遮挡、点击 ≥44px、文字不被固定宽度截断、画布与触控用实际容器尺寸、竖横屏分别设计不靠缩放。</p>
+    </div>
+  </section>
+
+  <!-- S11 分期 -->
+  <section id="s11">
+    <div class="sec-head"><span class="no">11</span><div><h2>优先级与分期</h2><p>对齐 D-312，逐个接入不一次性重构</p></div></div>
+    <div class="card">
+      <div class="grid-2">
+        <div>
+          <h4 style="margin-top:0">推荐顺序</h4>
+          <p class="small muted"><strong>第一优先：</strong>游戏中心 + 已有游戏接入（入口卡片、独立词库指针、听音连单词入口复用、cakehu-3d 连连看、3D 小镇评估+最小适配）。</p>
+          <p class="small muted"><strong>第二优先：</strong>轻量听力/拼写（先看现有源码有无可接入，没有再考虑最小新实现，不同时启动多个）。</p>
+          <p class="small muted"><strong>第三优先：</strong>整句练习页面优化（单卡聚焦、减少常驻统计、保持背词词库与题源、不改造成游戏子游戏）。</p>
+        </div>
+        <div>
+          <h4 style="margin-top:0">四阶段交付</h4>
+          <ul class="clean small muted">
+            <li><strong>阶段 A 源码复用盘点（只读）</strong>：盘点表、可运行清单、A/B/C/D/E 评级、许可证与素材风险、真实截图、接入成本与阻塞项。不改代码/配置/依赖。</li>
+            <li><strong>阶段 B 产品原型收敛</strong>：游戏中心手机/平板原型、连连看外壳适配、小镇任务面板适配、（确认进入一期的）听音辨图/拼写原型、整句练习单卡原型；关键交互可点，不要求真实数据。</li>
+            <li><strong>阶段 C 用户验收</strong>：先看可点原型与现有游戏接入效果。</li>
+            <li><strong>阶段 D 产品实现</strong>：按确认范围建任务，先接现有源码再适配词库/资源，逐个接入验收，每个游戏独立测试；部署另行授权。</li>
+          </ul>
+        </div>
+      </div>
+      <div class="callout callout--info" style="margin-top:12px">与 D-312 的关系：本方案是 D-312 的<strong>上位产品规划</strong>；一期/二期分期、独立切包指针、纯游戏成绩边界不变。听音辨图/拼拼乐等列为候选，属 D-312 之外的新增范围，须先追加新决策再实施。</div>
+    </div>
+  </section>
+
+  <!-- S12 验收 -->
+  <section id="s12">
+    <div class="sec-head"><span class="no">12</span><div><h2>验收标准</h2><p>产品 / 技术 / 复用 三类</p></div></div>
+    <div class="card">
+      <h3>产品验收</h3>
+      <div class="checks">
+        <div class="chk"><svg viewBox="0 0 256 256" fill="currentColor"><path d="m232.49 80.49-128 128a12 12 0 0 1-17 0l-56-56a12 12 0 1 1 17-17L96 183 224 56a12 12 0 0 1 17 17Z"/></svg><span>孩子 10 秒内理解游戏中心怎么开始</span></div>
+        <div class="chk"><svg viewBox="0 0 256 256" fill="currentColor"><path d="m232.49 80.49-128 128a12 12 0 0 1-17 0l-56-56a12 12 0 1 1 17-17L96 183 224 56a12 12 0 0 1 17 17Z"/></svg><span>能看到并切换游戏词库，且不影响背词词库</span></div>
+        <div class="chk"><svg viewBox="0 0 256 256" fill="currentColor"><path d="m232.49 80.49-128 128a12 12 0 0 1-17 0l-56-56a12 12 0 1 1 17-17L96 183 224 56a12 12 0 0 1 17 17Z"/></svg><span>已上线的听音连单词未被重复实现</span></div>
+        <div class="chk"><svg viewBox="0 0 256 256" fill="currentColor"><path d="m232.49 80.49-128 128a12 12 0 0 1-17 0l-56-56a12 12 0 1 1 17-17L96 183 224 56a12 12 0 0 1 17 17Z"/></svg><span>每种游戏有符合自身玩法的布局，不被统一模板限制</span></div>
+        <div class="chk"><svg viewBox="0 0 256 256" fill="currentColor"><path d="m232.49 80.49-128 128a12 12 0 0 1-17 0l-56-56a12 12 0 1 1 17-17L96 183 224 56a12 12 0 0 1 17 17Z"/></svg><span>真实词图/词音正确加载，缺失时有合理降级</span></div>
+        <div class="chk"><svg viewBox="0 0 256 256" fill="currentColor"><path d="m232.49 80.49-128 128a12 12 0 0 1-17 0l-56-56a12 12 0 1 1 17-17L96 183 224 56a12 12 0 0 1 17 17Z"/></svg><span>答错反馈清楚温和能继续；结算只展示可靠数据；游戏记录不污染 FSRS</span></div>
+      </div>
+      <h3 style="margin-top:16px">技术 / 复用验收</h3>
+      <div class="checks">
+        <div class="chk"><svg viewBox="0 0 256 256" fill="currentColor"><path d="m232.49 80.49-128 128a12 12 0 0 1-17 0l-56-56a12 12 0 1 1 17-17L96 183 224 56a12 12 0 0 1 17 17Z"/></svg><span>现有检查/构建命令通过（以真实脚本为准，不假设存在）；无新增不必要框架/大依赖</span></div>
+        <div class="chk"><svg viewBox="0 0 256 256" fill="currentColor"><path d="m232.49 80.49-128 128a12 12 0 0 1-17 0l-56-56a12 12 0 1 1 17-17L96 183 224 56a12 12 0 0 1 17 17Z"/></svg><span>无 CDN 运行时依赖、无控制台错误、五档视口无横向滚动、热区 ≥44px、reduced-motion 生效</span></div>
+        <div class="chk"><svg viewBox="0 0 256 256" fill="currentColor"><path d="m232.49 80.49-128 128a12 12 0 0 1-17 0l-56-56a12 12 0 1 1 17-17L96 183 224 56a12 12 0 0 1 17 17Z"/></svg><span>3D 画布不遮挡导航与操作；切词库后题目/图片/音频/成绩归属一致；中途退出/暂停/重开正确</span></div>
+        <div class="chk"><svg viewBox="0 0 256 256" fill="currentColor"><path d="m232.49 80.49-128 128a12 12 0 0 1-17 0l-56-56a12 12 0 1 1 17-17L96 183 224 56a12 12 0 0 1 17 17Z"/></svg><span>每个接入游戏列出保留了哪些原项目代码、改了哪些文件与原因；未复用的写明原因；无许可证确认不复制代码/模型/字体/图片/音效</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- S13 不做 -->
+  <section id="s13">
+    <div class="sec-head"><span class="no">13</span><div><h2>明确不做</h2><p>本阶段边界</p></div></div>
+    <div class="card">
+      <div class="pills">
+        <span class="pill pill--coral">不重开发 cakehu-3d 已具备的连连看核心</span>
+        <span class="pill pill--coral">不重开发已有 3D 小镇场景/模型/动画</span>
+        <span class="pill pill--coral">不重写整个游戏引擎</span>
+        <span class="pill pill--coral">不强制所有游戏用同一 GameShell 布局</span>
+        <span class="pill pill--coral">不新增排行榜/社交/账号/支付/广告</span>
+        <span class="pill pill--coral">不新增货币/体力/复杂宠物养成/建造</span>
+        <span class="pill pill--coral">不引入新全局 UI 框架或设计系统</span>
+        <span class="pill pill--coral">不把游戏成绩写入 FSRS</span>
+        <span class="pill pill--coral">不为视觉把所有玩法改成 3D</span>
+        <span class="pill pill--coral">不一次性开发多个新游戏</span>
+        <span class="pill pill--coral">不擅自提交/推送/部署/清理 Git 工作区</span>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    ket2 · 游戏化学习模块 总体方案 v1.0 · 2026-12-27 · 规划基线（不改业务代码、不构建、不部署）<br/>
+    规划基线；执行前须以真实仓库、源码、许可证、依赖版本与现有路由为准复核，不得据本文猜测路径或声称已核查。<br/>
+    设计真源：<code>src/ui/tokens.css</code> · <code>docs/spec/14-UI设计规范.md</code> · <code>docs/spec/17-游戏模块.md</code> · <code>DECISIONS.md D-312</code>
+  </footer>
+</div>
+
+</body>
+</html>

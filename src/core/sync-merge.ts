@@ -468,18 +468,36 @@ export function mergePartProgress(local: Rec | undefined, remote: Rec | undefine
       part.doneAt = Math.min(doneA ?? Number.MAX_SAFE_INTEGER, doneB ?? Number.MAX_SAFE_INTEGER)
     }
     part.lastAt = Math.max(num(a.lastAt), num(b.lastAt))
+    // D-333：复习轮次字段合并——取较新/较大值，不丢字段。
+    const revA = a.lastReviewedAt === undefined ? undefined : num(a.lastReviewedAt)
+    const revB = b.lastReviewedAt === undefined ? undefined : num(b.lastReviewedAt)
+    if (revA !== undefined || revB !== undefined) {
+      part.lastReviewedAt = Math.max(revA ?? 0, revB ?? 0)
+    }
+    const cntA = a.reviewCount === undefined ? undefined : num(a.reviewCount)
+    const cntB = b.reviewCount === undefined ? undefined : num(b.reviewCount)
+    if (cntA !== undefined || cntB !== undefined) {
+      part.reviewCount = Math.max(cntA ?? 0, cntB ?? 0)
+    }
     parts[partId] = part
   }
 
+  const mergedRoundA = local.roundStartedAt === undefined ? undefined : num(local.roundStartedAt)
+  const mergedRoundB = remote.roundStartedAt === undefined ? undefined : num(remote.roundStartedAt)
+  const merged: Rec = {
+    ...local,
+    ...remote,
+    k: key,
+    packId: str(local.packId) || str(remote.packId),
+    parts,
+    updatedAt: Math.max(num(local.updatedAt), num(remote.updatedAt)),
+  }
+  if (mergedRoundA !== undefined || mergedRoundB !== undefined) {
+    merged.roundStartedAt = Math.max(mergedRoundA ?? 0, mergedRoundB ?? 0)
+  }
+
   return {
-    record: {
-      ...local,
-      ...remote,
-      k: key,
-      packId: str(local.packId) || str(remote.packId),
-      parts,
-      updatedAt: Math.max(num(local.updatedAt), num(remote.updatedAt)),
-    },
+    record: merged,
     conflicts,
   }
 }

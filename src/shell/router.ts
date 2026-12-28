@@ -10,6 +10,8 @@ const routes: RouteRecordRaw[] = [
   { path: '/', name: 'home', component: () => import('@/ui/pages/HomePage.vue') },
   { path: '/words', name: 'words', component: () => import('@/ui/pages/WordsPage.vue') },
   { path: '/stats', name: 'stats', component: () => import('@/ui/pages/StatsPage.vue') },
+  // D-337：游戏独立成顶层 tab，游戏中心先选词库包再进游戏
+  { path: '/games', name: 'games', component: () => import('@/ui/pages/GameHubPage.vue') },
 
   // ---- 内容包 ----
   { path: '/packs', name: 'packs', component: () => import('@/ui/pages/PacksPage.vue') },
@@ -32,6 +34,26 @@ const routes: RouteRecordRaw[] = [
     path: '/learn/:packId/listen-match',
     name: 'listenMatch',
     component: () => import('@/ui/pages/ListeningMatchPage.vue'),
+  },
+  {
+    path: '/games/:packId/word-connect-3d',
+    name: 'wordConnect3d',
+    component: () => import('@/ui/pages/WordConnect3DPage.vue'),
+  },
+  {
+    path: '/games/:packId/town-3d',
+    name: 'town3d',
+    component: () => import('@/ui/pages/Town3DPage.vue'),
+  },
+  {
+    path: '/games/:packId/memory-match',
+    name: 'memoryMatch',
+    component: () => import('@/ui/pages/MemoryMatchPage.vue'),
+  },
+  {
+    path: '/games/:packId/image-choice',
+    name: 'imageChoice',
+    component: () => import('@/ui/pages/ImageChoicePage.vue'),
   },
 
   // ---- 结果 / 奖励 ----

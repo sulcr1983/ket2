@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>C · Babylon.js 7</title>
+<style>
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; background: #0d3b2e; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; color: #f2f5f3; overflow: hidden; }
+  #stage { position: fixed; inset: 0; }
+  canvas { width: 100%; height: 100%; display: block; outline: none; touch-action: none; }
+  .badge { position: fixed; left: 14px; top: 14px; z-index: 5; padding: 10px 14px; border-radius: 14px;
+    background: rgba(13,59,46,.78); border: 1px solid rgba(255,255,255,.18); backdrop-filter: blur(10px); }
+  .badge b { display: block; font-size: 15px; }
+  .badge span { display: block; margin-top: 4px; font-size: 12px; opacity: .82; max-width: 340px; line-height: 1.5; }
+  .nav { position: fixed; right: 14px; top: 14px; z-index: 5; display: flex; gap: 8px; flex-wrap: wrap; justify-content: flex-end; }
+  .nav a { padding: 9px 13px; min-height: 40px; border-radius: 12px; font-size: 13px; font-weight: 700;
+    color: #f2f5f3; text-decoration: none; background: rgba(13,59,46,.78); border: 1px solid rgba(255,255,255,.18); }
+  .nav a.on { background: #a7e3c6; color: #0d3b2e; border-color: transparent; }
+  .diag { position: fixed; left: 14px; bottom: 14px; z-index: 5; padding: 10px 12px; border-radius: 12px;
+    background: rgba(0,0,0,.55); font-size: 12px; line-height: 1.6; max-width: 420px; }
+  .diag em { color: #ffd479; font-style: normal; font-weight: 700; }
+  .err { position: fixed; inset: 0; display: none; place-items: center; z-index: 9; background: rgba(13,59,46,.95); padding: 24px; text-align: center; }
+  .err.on { display: grid; }
+</style>
+</head>
+<body>
+<div id="stage"><canvas id="c"></canvas></div>
+<div class="badge">
+  <b>C · Babylon.js 7（微软维护，管线开箱最全）</b>
+  <span>同一套物体坐标。Babylon 把 PBR、ACES 色调映射、环境光遮蔽、泛光、抗锯齿做成了默认管线，不用自己拼。</span>
+</div>
+<div class="nav">
+  <a href="index.html">总览</a>
+  <a href="a-three-r128.html">A 现状 r128</a>
+  <a href="b-three-modern.html">B three 新版</a>
+  <a class="on" href="c-babylon.html">C Babylon</a>
+  <a href="d-kaplay-2d.html">D 2D 底座</a>
+</div>
+<div class="diag" id="diag">渲染自检中…</div>
+<div class="err" id="err"><p id="errText"></p></div>
+
+<script src="vendor/babylon/babylon.js"></script>
+<script>
+(function () {
+  const diag = document.getElementById('diag');
+  if (typeof BABYLON === 'undefined') {
+    document.getElementById('err').classList.add('on');
+    document.getElementById('errText').textContent = 'Babylon 未加载：请确认 vendor/babylon/babylon.js 已下载完成。';
+    return;
+  }
+  const canvas = document.getElementById('c');
+  const engine = new BABYLON.Engine(canvas, true, { stencil: true, antialias: true });
+  const scene = new BABYLON.Scene(engine);
+  scene.clearColor = new BABYLON.Color4(0.62, 0.85, 1, 1);
+
+  const camera = new BABYLON.ArcRotateCamera('cam', -Math.PI / 2, 1.06, 29.5, new BABYLON.Vector3(0, 1, 0), scene);
+  camera.lowerRadiusLimit = 14; camera.upperRadiusLimit = 60;
+  camera.attachControl(canvas, true);
+  camera.wheelPrecision = 20;
+
+  /* ---- 天空穹顶：反向球 + 垂直渐变（本包无 CreateSkyBox，故自建，离线零外部资源） ---- */
+  const skyTex = new BABYLON.DynamicTexture('skyTex', { width: 16, height: 256 }, scene, true);
+  const sg = skyTex.getContext();
+  const lg = sg.createLinearGradient(0, 0, 0, 256);
+  lg.addColorStop(0, '#2f74c8');
+  lg.addColorStop(0.45, '#8fd0f7');
+  lg.addColorStop(0.72, '#dff1ff');
+  lg.addColorStop(1, '#f6f1e4');
+  sg.fillStyle = lg; sg.fillRect(0, 0, 16, 256);
+  skyTex.update();
+  const dome = BABYLON.MeshBuilder.CreateSphere('dome', { diameter: 620, segments: 24, sideOrientation: BABYLON.Mesh.BACKSIDE }, scene);
+  const domeMat = new BABYLON.StandardMaterial('domeMat', scene);
+  domeMat.emissiveTexture = skyTex;
+  domeMat.disableLighting = true;
+  domeMat.backFaceCulling = false;
+  dome.material = domeMat;
+  dome.infiniteDistance = true;
+
+  /* ---- 光照 + 柔和阴影 ---- */
+  const hemi = new BABYLON.HemisphericLight('hemi', new BABYLON.Vector3(0, 1, 0), scene);
+  hemi.intensity = 0.62;
+  hemi.diffuse = new BABYLON.Color3(0.85, 0.93, 1);
+  hemi.groundColor = new BABYLON.Color3(0.34, 0.48, 0.38);
+  const sun = new BABYLON.DirectionalLight('sun', new BABYLON.Vector3(-0.45, -0.85, 0.35), scene);
+  sun.intensity = 2.6;
+  sun.diffuse = new BABYLON.Color3(1, 0.95, 0.86);
+  const shadow = new BABYLON.ShadowGenerator(2048, sun);
+  shadow.useBlurExponentialShadowMap = true;
+  shadow.blurKernel = 40;
+  shadow.darkness = 0.38;
+
+  function pbr(color, rough, metal, emissive) {
+    const m = new BABYLON.PBRMaterial('m_' + color.replace('#', ''), scene);
+    m.albedoColor = BABYLON.Color3.FromHexString(color);
+    m.metallic = metal;
+    m.roughness = rough;
+    if (emissive) m.emissiveColor = BABYLON.Color3.FromHexString(emissive);
+    return m;
+  }
+
+  /* ---- 地面 ---- */
+  const ground = BABYLON.MeshBuilder.CreateGround('ground', { width: 48, height: 48, subdivisions: 2 }, scene);
+  const grass = new BABYLON.DynamicTexture('grass', { width: 256, height: 256 }, scene, true);
+  const gx = grass.getContext();
+  gx.fillStyle = '#74b98d'; gx.fillRect(0, 0, 256, 256);
+  for (let i = 0; i < 5200; i++) {
+    gx.fillStyle = Math.random() > 0.5 ? 'rgba(255,255,255,.075)' : 'rgba(23,72,52,.11)';
+    gx.fillRect(Math.random() * 256, Math.random() * 256, 2, 2);
+  }
+  grass.update(); grass.uScale = grass.vScale = 8;
+  const gm = pbr('#ffffff', 0.92, 0.02);
+  gm.albedoTexture = grass;
+  ground.material = gm;
+  ground.receiveShadows = true;
+
+  /* ---- 房子（与 A/B 页同坐标） ---- */
+  const ROOF = ['#d9534f', '#e0a526', '#4f8fdd'];
+  const houses = [[-6.2, 4.4], [0.4, 7.2], [6.6, 3.2]];
+  houses.forEach((p, i) => {
+    const wall = BABYLON.MeshBuilder.CreateBox('wall' + i, { width: 2.3, height: 1.8, depth: 2.1 }, scene);
+    wall.position.set(p[0], 0.9, p[1]);
+    wall.material = pbr('#fdf3e3', 0.62, 0.04);
+    shadow.addShadowCaster(wall);
+    const roof = BABYLON.MeshBuilder.CreateCylinder('roof' + i, { diameter: 2.9, height: 1.5, tessellation: 4 }, scene);
+    roof.position.set(p[0], 2.55, p[1]);
+    roof.rotation.y = Math.PI / 4;
+    roof.material = pbr(ROOF[i], 0.42, 0.1);
+    shadow.addShadowCaster(roof);
+    const chim = BABYLON.MeshBuilder.CreateBox('chim' + i, { width: 0.3, height: 0.85, depth: 0.3 }, scene);
+    chim.position.set(p[0] + 0.66, 2.95, p[1] - 0.5);
+    chim.material = pbr('#c07a5b', 0.8, 0.03);
+    shadow.addShadowCaster(chim);
+    const door = BABYLON.MeshBuilder.CreateBox('door' + i, { width: 0.55, height: 1.0, depth: 0.08 }, scene);
+    door.position.set(p[0], 0.5, p[1] + 1.08);
+    door.material = pbr('#0d3b2e', 0.55, 0.05);
+    [-0.7, 0.7].forEach((dx, k) => {
+      const win = BABYLON.MeshBuilder.CreateBox('win' + i + k, { width: 0.46, height: 0.46, depth: 0.07 }, scene);
+      win.position.set(p[0] + dx, 1.16, p[1] + 1.08);
+      win.material = pbr('#bfe3ff', 0.08, 0.62, '#1a3550');
+    });
+  });
+
+  /* ---- 树 ---- */
+  const greens = ['#3f8a6b', '#4f9e78', '#357a5e'];
+  [[-9, -3], [-3.5, -7.5], [4.5, -6.5], [9.5, -2]].forEach(([x, z], i) => {
+    const trunk = BABYLON.MeshBuilder.CreateCylinder('trunk' + i, { diameterTop: 0.32, diameterBottom: 0.42, height: 0.98 }, scene);
+    trunk.position.set(x, 0.49, z);
+    trunk.material = pbr('#8a5210', 0.9, 0.02);
+    shadow.addShadowCaster(trunk);
+    [[0.72, 1.24, 0, 0, 0], [0.5, 1.66, 0.36, 0.12, 1], [0.44, 1.52, -0.3, -0.16, 2]].forEach(([r, y, ox, oz, ci], k) => {
+      const s = BABYLON.MeshBuilder.CreateSphere('crown' + i + k, { diameter: r * 2, segments: 18 }, scene);
+      s.position.set(x + ox, y, z + oz);
+      s.material = pbr(greens[(i + ci) % 3], 0.82, 0.02);
+      shadow.addShadowCaster(s);
+    });
+  });
+
+  /* ---- 小车 ---- */
+  const cargo = BABYLON.MeshBuilder.CreateBox('cargo', { width: 1.9, height: 1.0, depth: 1.1 }, scene);
+  cargo.position.set(-0.3, 0.85, -1.5);
+  cargo.material = pbr('#0d3b2e', 0.34, 0.28);
+  shadow.addShadowCaster(cargo);
+  const cab = BABYLON.MeshBuilder.CreateBox('cab', { width: 0.75, height: 0.7, depth: 1.05 }, scene);
+  cab.position.set(0.85, 0.7, -1.5);
+  cab.material = pbr('#a7e3c6', 0.22, 0.4);
+  shadow.addShadowCaster(cab);
+  const wheels = [];
+  [[-0.7, -0.55], [-0.7, 0.55], [0.8, -0.55], [0.8, 0.55]].forEach(([ox, oz], i) => {
+    const wheel = BABYLON.MeshBuilder.CreateCylinder('wheel' + i, { diameter: 0.56, height: 0.17, tessellation: 22 }, scene);
+    wheel.rotation.x = Math.PI / 2;
+    wheel.position.set(ox, 0.28, -1.5 + oz);
+    wheel.material = pbr('#131d19', 0.55, 0.15);
+    shadow.addShadowCaster(wheel);
+    wheels.push(wheel);
+  });
+
+  /* ---- 词块 ---- */
+  const tiles = [];
+  function wordTile(text, sub, x, z, hue) {
+    const d = new BABYLON.DynamicTexture('dt_' + text, { width: 256, height: 256 }, scene, true);
+    const c = d.getContext();
+    c.fillStyle = '#fdf3e3'; c.fillRect(0, 0, 256, 256);
+    c.strokeStyle = hue; c.lineWidth = 16; c.strokeRect(8, 8, 240, 240);
+    c.fillStyle = '#0d3b2e'; c.font = 'bold 52px sans-serif'; c.textAlign = 'center';
+    c.fillText(text, 128, 120);
+    c.fillStyle = '#4a6b5c'; c.font = '30px sans-serif'; c.fillText(sub, 128, 176);
+    d.update();
+    const m = new BABYLON.PBRMaterial('pm_' + text, scene);
+    m.albedoTexture = d; m.roughness = 0.45; m.metallic = 0.08;
+    const box = BABYLON.MeshBuilder.CreateBox('tile_' + text, { width: 1.5, height: 1.5, depth: 0.4 }, scene);
+    box.position.set(x, 0.78, z);
+    box.material = m;
+    shadow.addShadowCaster(box);
+    tiles.push(box);
+  }
+  wordTile('apple', '苹果', -4.2, -1.8, '#e0a526');
+  wordTile('river', '河流', -1.4, -2.6, '#4f8fdd');
+  wordTile('cloud', '云', 1.6, -2.4, '#3f8a6b');
+  wordTile('lemon', '柠檬', 4.4, -1.6, '#d9534f');
+
+  /* ---- 后处理管线：ACES 色调映射 + 泛光 + 抗锯齿 + SSAO ---- */
+  const pipeline = new BABYLON.DefaultRenderingPipeline('drp', true, scene, [camera]);
+  pipeline.imageProcessingEnabled = true;
+  pipeline.imageProcessing.toneMappingEnabled = true;   // Babylon 内置 ACES
+  pipeline.imageProcessing.exposure = 1.12;
+  pipeline.imageProcessing.contrast = 1.22;
+  pipeline.bloomEnabled = true;
+  pipeline.bloomThreshold = 0.82;
+  pipeline.bloomWeight = 0.2;
+  pipeline.bloomKernel = 48;
+  pipeline.samples = 4;
+  pipeline.fxaaEnabled = true;
+
+  const ssao = new BABYLON.SSAO2RenderingPipeline('ssao', scene, 1, [camera]);
+  ssao.radius = 1.7;
+  ssao.totalStrength = 0.9;
+  ssao.expansion = 1.2;
+  ssao.maxZ = 140;
+
+  let t = 0;
+  scene.onBeforeRenderObservable.add(() => {
+    t += 0.004;
+    camera.alpha = -Math.PI / 2 + t;
+    const dx = Math.sin(t * 6) * 5.5;
+    cargo.position.x = dx - 0.3;
+    cab.position.x = dx + 0.85;
+    wheels.forEach((w, i) => { w.position.x = dx + (i < 2 ? -0.7 : 0.8); w.rotation.y += 0.2; });
+    tiles.forEach((m, i) => { m.position.y = 0.78 + Math.sin(t * 40 + i) * 0.06; });
+  });
+
+  let ticks = 0;
+  engine.runRenderLoop(() => {
+    scene.render();
+    if (++ticks === 40) {
+      diag.innerHTML =
+        '引擎 <em>Babylon.js ' + BABYLON.Engine.Version + '</em>（开箱管线）<br>' +
+        '网格数：<em>' + scene.meshes.length + '</em> ｜ 阴影：<em>BlurExponential 柔和</em> ｜ 色调映射：<em>ACES（内置）</em><br>' +
+        '已启用：<em>PBR 金属度/粗糙度</em> + <em>泛光</em> + <em>SSAO2 环境光遮蔽</em> + <em>MSAA/FXAA</em><br>' +
+        '说明：本页天空用程序化穹顶（离线无外部 HDR），接真实 CC0 模型后 IBL 反射还会更强。';
+    }
+  });
+  window.addEventListener('resize', () => engine.resize());
+  window.addEventListener('error', (e) => {
+    document.getElementById('err').classList.add('on');
+    document.getElementById('errText').textContent = '本页出错：' + (e.message || 'unknown');
+  });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,269 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>小S英语 · 整句练习（Liquid Glass 3D 原型）</title>
+<link rel="stylesheet" href="../../../src/ui/tokens.css" />
+<link rel="stylesheet" href="../../../src/ui/base.css" />
+<link rel="stylesheet" href="../../../src/ui/components.css" />
+<style>
+/* 演示切换条（仅原型使用，业务页面不出现） */
+html,body{height:100%;margin:0;overflow:hidden}
+body{display:flex;flex-direction:column}
+.proto-bar{flex:0 0 auto;display:flex;align-items:center;gap:var(--space-3);padding:var(--space-2) var(--space-4);background:var(--color-surface);border-bottom:var(--border-w) solid var(--color-line);font-size:var(--fs-meta);color:var(--color-text-muted)}
+.proto-bar .seg{display:flex;gap:var(--space-1);margin-left:auto}
+.proto-bar .seg button{font:inherit;min-height:var(--tap-min);padding:0 var(--space-3);border:var(--border-w) solid var(--color-control-border);border-radius:var(--radius-pill);background:var(--color-surface);color:var(--color-text-muted);cursor:pointer}
+.proto-bar .seg button.on{background:var(--color-primary);color:var(--color-on-primary);border-color:var(--color-primary)}
+
+/* 真实应用外壳：环境层 + 左侧导航 + 主内容 */
+.demo-app{display:flex;height:calc(100dvh - var(--topbar-h));min-height:var(--content-max);overflow:hidden}
+.demo-rail{width:var(--rail-w);flex:0 0 var(--rail-w);display:flex;flex-direction:column;align-items:center;gap:var(--space-3);padding:var(--space-4) var(--space-2);border-right:var(--border-w) solid var(--glass-border);background:var(--glass-fill-nav)}
+.demo-rail .ic{width:var(--tap-btn);height:var(--tap-btn);display:grid;place-items:center;border-radius:var(--radius-ctl);color:var(--color-text-subtle)}
+.demo-rail .ic.on{background:var(--color-primary-container);color:var(--color-primary)}
+.demo-rail svg{width:var(--icon-md);height:var(--icon-md)}
+.demo-main{flex:1;min-width:0;display:flex;flex-direction:column;overflow:hidden;padding:var(--space-4) var(--space-5);gap:var(--space-4)}
+
+/* 玻璃层：直接复用 .card--float 的材质与 --glass-* 令牌，覆盖掉卡片默认竖向 flex */
+.glass-surface{background:var(--glass-gloss),var(--glass-fill);border:var(--border-w) solid var(--glass-border);border-top-color:var(--glass-border-strong);border-radius:var(--radius-card);box-shadow:inset 0 1px 0 var(--glass-highlight),inset 0 -1px 0 var(--glass-shade),var(--shadow-float);padding:var(--space-5);display:flex;flex-direction:column;gap:var(--space-4)}
+.glass-surface--mint{background:var(--glass-gloss),var(--glass-fill-mint)}
+.glass-surface--sky{background:var(--glass-gloss),var(--glass-fill-sky)}
+.glass-surface--violet{background:var(--glass-gloss),var(--glass-fill-violet)}
+.glass-surface--amber{background:var(--glass-gloss),var(--glass-fill-amber)}
+@media (hover:hover) and (pointer:fine){
+  .glass-surface[data-tilt]{transform-style:preserve-3d;will-change:transform;transition:transform var(--dur-mid) var(--ease-out)}
+}
+@media (prefers-reduced-motion:reduce){[data-tilt]{transition:none!important;transform:none!important}}
+
+/* 顶栏：横向一行，不继承 .card 竖排 */
+.drill-topbar{flex-direction:row;align-items:center;gap:var(--space-3);padding:var(--space-3) var(--space-4);min-height:var(--tap-btn)}
+.drill-topbar .close{width:var(--tap-btn);height:var(--tap-btn);flex:0 0 auto;border-radius:var(--radius-pill);border:var(--border-w) solid var(--glass-border);background:var(--glass-fill);display:grid;place-items:center;color:var(--color-text);cursor:pointer}
+.drill-topbar .close svg{width:var(--icon-md);height:var(--icon-md)}
+.drill-topbar .meta{min-width:0;display:flex;flex-direction:column;gap:var(--space-1)}
+.drill-topbar .meta b{font-size:var(--fs-body);color:var(--color-text)}
+.drill-topbar .meta span{font-size:var(--fs-meta);color:var(--color-text-muted)}
+.drill-topbar .progress{flex:1;min-width:var(--space-6);max-width:var(--content-max)}
+.drill-topbar .progress__fill{--p:0%}
+.drill-topbar .badge-chip{white-space:nowrap}
+
+/* 65/35 两栏；主练习卡是绝对主角，侧栏轻量支持 */
+.drill-layout{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:var(--space-4);flex:1;min-height:0}
+.drill-main{justify-content:center;gap:var(--space-4);padding:var(--space-6);min-height:0}
+.drill-side{justify-content:space-between;gap:var(--space-4);padding:var(--space-5);min-height:0}
+.drill-eyebrow{display:flex;align-items:center;gap:var(--space-2);font-size:var(--fs-meta);color:var(--color-text-muted)}
+.drill-zh{font-size:var(--fs-num);font-weight:var(--fw-bold);line-height:var(--lh-tight);color:var(--color-text)}
+.drill-answer{display:flex;flex-direction:column;gap:var(--space-3)}
+.drill-label{font-size:var(--fs-meta);font-weight:var(--fw-semibold);color:var(--color-text-muted)}
+.drill-words{display:flex;flex-wrap:wrap;gap:var(--space-2) var(--space-3)}
+.drill-word{display:flex;flex-direction:column;gap:var(--space-1);align-items:center}
+.drill-word .box{min-width:var(--tap-opt);min-height:var(--tap-btn);display:grid;place-items:center;padding:0 var(--space-3);border-radius:var(--radius-ctl);border:var(--border-w) solid var(--color-control-border);background:var(--color-surface);font-size:var(--fs-h2);font-weight:var(--fw-semibold);line-height:var(--lh-flat);color:var(--color-text-subtle);transition:background var(--dur-fast),border-color var(--dur-fast),color var(--dur-fast)}
+.drill-word .box.ok{border-color:var(--color-primary);background:var(--color-primary-container);color:var(--color-primary)}
+.drill-word .box.bad{border-color:var(--color-state-danger-border);background:var(--color-state-danger-container);color:var(--color-state-danger-on-container)}
+.drill-word .hint{font-size:var(--fs-tab);color:var(--color-state-danger-on-container);text-align:center;min-height:var(--space-4)}
+.drill-input{width:100%;min-height:var(--tap-opt);font:inherit;font-size:var(--fs-h2);padding:var(--space-3) var(--space-4);border-radius:var(--radius-ctl);border:var(--border-w) solid var(--color-control-border);background:var(--color-surface);color:var(--color-text);outline:none}
+.drill-input:focus{border-color:var(--color-primary);box-shadow:0 0 0 var(--space-1) var(--color-primary-container)}
+.drill-actions{display:flex;align-items:center;gap:var(--space-3);flex-wrap:wrap}
+.drill-actions .btn--primary{flex:1;min-width:var(--content-max)}
+.drill-actions .chip svg{width:var(--icon-sm);height:var(--icon-sm)}
+.drill-feedback{min-height:var(--tap-btn);display:flex;align-items:center;font-size:var(--fs-body);font-weight:var(--fw-semibold);border-radius:var(--radius-ctl);padding:var(--space-2) var(--space-4);color:var(--color-text-muted)}
+.drill-feedback.ok{background:var(--color-primary-container);color:var(--color-on-primary-container)}
+.drill-feedback.bad{background:var(--color-state-danger-container);color:var(--color-state-danger-on-container)}
+.drill-side .note{font-size:var(--fs-meta);color:var(--color-text-muted);line-height:var(--lh-body)}
+.drill-side .stat-num{font-size:var(--fs-num);font-weight:var(--fw-bold);line-height:var(--lh-num);color:var(--color-primary)}
+.drill-side .stat-box{align-items:center;gap:var(--space-1);padding:var(--space-4)}
+.hidden{display:none!important}
+
+/* 背单词首页：主学习区 2fr，学习工具 1fr；工具栏横向行，不用大色块 */
+.home-layout{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:var(--space-4);flex:1;min-height:0}
+.home-main{justify-content:center;gap:var(--space-5);padding:var(--space-6)}
+.home-side{gap:var(--space-3);padding:var(--space-5)}
+.home-stat{align-items:flex-start;gap:var(--space-2);padding:var(--space-5)}
+.home-stat .stat-num{font-size:var(--fs-word);color:var(--color-primary)}
+.tool-list{display:flex;flex-direction:column;gap:var(--space-3)}
+.tool-row{flex-direction:row;align-items:center;justify-content:flex-start;gap:var(--space-3);min-height:var(--tap-opt);padding:var(--space-3);border-radius:var(--radius-row);text-align:left;cursor:pointer;transition:transform var(--dur-fast),box-shadow var(--dur-fast)}
+.tool-row:hover{transform:translateY(calc(var(--space-1) * -1));box-shadow:var(--shadow-tint-mint)}
+.tool-row .tileicon{width:var(--tap-btn);height:var(--tap-btn);flex:0 0 auto}
+.tool-row .entry__name{font-size:var(--fs-body);font-weight:var(--fw-semibold);white-space:nowrap}
+.tool-row .tool-arrow{margin-left:auto;color:var(--color-text-subtle);font-size:var(--fs-h2)}
+
+/* 平板竖屏（768–1023）：主区在上吃满，侧栏一条横向摘要在下，不挤竖排文字 */
+@container app (min-width: 768px) and (max-width: 1023px){
+  .drill-layout,.home-layout{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,2fr) minmax(0,1fr)}
+  .drill-main,.home-main{padding:var(--space-5)}
+  .drill-side{flex-direction:row;align-items:center;flex-wrap:wrap}
+  .drill-side .note{flex:1 1 var(--content-max)}
+  .drill-side .stat-box{flex:0 0 auto;min-width:var(--content-max)}
+  .home-side .tool-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+/* 手机（<768）：单列紧凑，输入与提交一屏可达 */
+@container app (max-width: 767px){
+  .demo-rail{display:none}
+  .demo-main{padding:var(--space-3)}
+  .drill-layout,.home-layout{grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto}
+  .drill-main,.home-main{padding:var(--space-4);gap:var(--space-4)}
+  .drill-zh{font-size:var(--fs-h1)}
+  .drill-side,.home-side{padding:var(--space-4)}
+  .drill-actions .btn--primary{min-width:0}
+}
+</style>
+</head>
+<body>
+<div class="proto-bar">
+  <b>背单词 · 整句练习</b>
+  <span class="tag">Liquid Glass 3D · ui-ux-pro-max · 真实令牌</span>
+  <div class="seg">
+    <button id="pHome" class="on">背单词首页</button>
+    <button id="pPractice">整句练习</button>
+  </div>
+</div>
+
+<div class="app demo-app" id="app">
+  <nav class="demo-rail" aria-label="侧边主导航">
+    <div class="ic"><svg viewBox="0 0 256 256" aria-hidden="true"><path fill="currentColor" d="M224 120v96a8 8 0 0 1-8 8h-56v-64H96v64H40a8 8 0 0 1-8-8v-96l92-76a8 8 0 0 1 10 0Z"/></svg></div>
+    <div class="ic on"><svg viewBox="0 0 256 256" aria-hidden="true"><path fill="currentColor" d="M136 104H48a8 8 0 0 0-8 8v96a8 8 0 0 0 8 8h88a8 8 0 0 0 8-8v-96a8 8 0 0 0-8-8Zm-8 96H56v-80h72Zm88-96h-40a8 8 0 0 0 0 16h40a8 8 0 0 0 8-8v-48a8 8 0 0 0-16 0v40Z"/></svg></div>
+    <div class="ic"><svg viewBox="0 0 256 256" aria-hidden="true"><path fill="currentColor" d="M208 48H48a24 24 0 0 0-24 24v112a24 24 0 0 0 24 24h160a24 24 0 0 0 24-24V72a24 24 0 0 0-24-24Z"/></svg></div>
+    <div class="ic"><svg viewBox="0 0 256 256" aria-hidden="true"><path fill="currentColor" d="M128 24a72 72 0 0 0-72 72v48a72 72 0 0 0 144 0V96a72 72 0 0 0-72-72Z"/></svg></div>
+    <div class="ic"><svg viewBox="0 0 256 256" aria-hidden="true"><path fill="currentColor" d="M128 176a48 48 0 0 0 48-48V64a48 48 0 0 0-96 0v64a48 48 0 0 0 48 48Z"/></svg></div>
+    <div class="ic"><svg viewBox="0 0 256 256" aria-hidden="true"><path fill="currentColor" d="M224 208H32a8 8 0 0 1 0-16h192a8 8 0 0 1 0 16Z"/></svg></div>
+  </nav>
+
+  <main class="demo-main">
+    <!-- ① 背单词首页 -->
+    <div id="viewHome" class="home-layout">
+      <section class="glass-surface glass-surface--mint home-main" data-tilt>
+        <div class="row row--between">
+          <h2 class="wordcard__label">背单词</h2>
+          <span class="badge-chip">今日新词 15</span>
+        </div>
+        <div class="glass-surface glass-surface--mint home-stat">
+          <div class="stat-num">15</div>
+          <div class="meta-tip">今日新词 · 强化词 · KET Part1 必背核心词</div>
+        </div>
+        <button class="btn btn--primary btn--block" type="button">开始学习新词</button>
+        <p class="meta-tip">识别 · 词卡 · 朗读 · 拼写</p>
+      </section>
+      <aside class="glass-surface home-side" data-tilt>
+        <div class="wordcard__block-title"><span class="wordcard__label">学习工具</span></div>
+        <div class="tool-list">
+          <button class="glass-surface glass-surface--sky tool-row" type="button"><span class="tileicon tileicon--sky"><svg viewBox="0 0 256 256" aria-hidden="true"><path fill="currentColor" d="M232 48h-72a40 40 0 0 0-32 16a40 40 0 0 0-32-16H24a8 8 0 0 0-8 8v144a8 8 0 0 0 8 8h72a24 24 0 0 1 24 24a8 8 0 0 0 16 0a24 24 0 0 1 24-24h72a8 8 0 0 0 8-8V56a8 8 0 0 0-8-8M96 192H32V64h64a24 24 0 0 1 24 24v112a39.8 39.8 0 0 0-24-8m128 0h-64a39.8 39.8 0 0 0-24 8V88a24 24 0 0 1 24-24h64ZM160 88h40a8 8 0 0 1 0 16h-40a8 8 0 0 1 0-16m48 40a8 8 0 0 1-8 8h-40a8 8 0 0 1 0-16h40a8 8 0 0 1 8 8m0 32a8 8 0 0 1-8 8h-40a8 8 0 0 1 0-16h40a8 8 0 0 1 8 8"/></svg></span><span class="entry__name">词汇表</span><span class="tool-arrow">›</span></button>
+          <button class="glass-surface glass-surface--violet tool-row" type="button"><span class="tileicon tileicon--violet"><svg viewBox="0 0 256 256" aria-hidden="true"><path fill="currentColor" d="M224 48v48a8 8 0 0 1-8 8h-48a8 8 0 0 1 0-16h28.69l-14.63-14.63a79.56 79.56 0 0 0-56.13-23.43h-.45a79.52 79.52 0 0 0-55.89 22.77a8 8 0 0 1-11.18-11.44a96 96 0 0 1 135 .79L208 76.69V48a8 8 0 0 1 16 0m-37.59 135.29a80 80 0 0 1-112.47-.66L59.31 168H88a8 8 0 0 0 0-16H40a8 8 0 0 0-8 8v48a8 8 0 0 0 16 0v-28.69l14.63 14.63A95.43 95.43 0 0 0 130 222.06h.53a95.36 95.36 0 0 0 67.07-27.33a8 8 0 0 0-11.18-11.44Z"/></svg></span><span class="entry__name">错题本</span><span class="tool-arrow">›</span></button>
+          <button class="glass-surface glass-surface--amber tool-row" type="button"><span class="tileicon tileicon--amber"><svg viewBox="0 0 256 256" aria-hidden="true"><path fill="currentColor" d="M155.51 24.81a8 8 0 0 0-8.42.88L77.25 80H32a16 16 0 0 0-16 16v64a16 16 0 0 0 16 16h45.25l69.84 54.31A8 8 0 0 0 160 224V32a8 8 0 0 0-4.49-7.19M32 96h40v64H32Zm112 111.64l-56-43.55V91.91l56-43.55Zm54-106.08a40 40 0 0 1 0 52.88a8 8 0 0 1-12-10.58a24 24 0 0 0 0-31.72a8 8 0 0 1 12-10.58M248 128a79.9 79.9 0 0 1-20.37 53.34a8 8 0 0 1-11.92-10.67a64 64 0 0 0 0-85.33a8 8 0 1 1 11.92-10.67A79.83 79.83 0 0 1 248 128"/></svg></span><span class="entry__name">听音连单词</span><span class="tool-arrow">›</span></button>
+          <button class="glass-surface glass-surface--mint tool-row" type="button" id="openPractice"><span class="tileicon tileicon--mint"><svg viewBox="0 0 256 256" aria-hidden="true"><path fill="currentColor" d="m227.32 73.37l-44.69-44.68a16 16 0 0 0-22.63 0L36.69 152A15.86 15.86 0 0 0 32 163.31V208a16 16 0 0 0 16 16h168a8 8 0 0 0 0-16H115.32l112-112a16 16 0 0 0 0-22.63M136 75.31L152.69 92L68 176.69L51.31 160ZM48 208v-28.69L76.69 208Zm48-3.31L79.32 188L164 103.31L180.69 120Zm96-96L147.32 64l24-24L216 84.69Z"/></svg></span><span class="entry__name">整句练习</span><span class="tool-arrow">›</span></button>
+        </div>
+      </aside>
+    </div>
+
+    <!-- ② 整句练习页：一条直线，无模式/词库下拉 -->
+    <div id="viewPractice" class="hidden" style="display:flex;flex-direction:column;gap:var(--space-4);flex:1;min-height:0">
+      <header class="glass-surface drill-topbar" data-tilt>
+        <button class="close" title="返回背单词" aria-label="返回背单词" id="backHome"><svg viewBox="0 0 256 256" aria-hidden="true"><path fill="currentColor" d="M205.66 194.34a8 8 0 0 1-11.32 11.32L128 139.31l-66.34 66.35a8 8 0 0 1-11.32-11.32L116.69 128L50.34 61.66a8 8 0 0 1 11.32-11.32L128 116.69l66.34-66.35a8 8 0 0 1 11.32 11.32L139.31 128Z"/></svg></button>
+        <div class="meta"><b id="pager">第 1 / 4 句</b><span id="packName">培训机构 KET 阅读讲义</span></div>
+        <div class="progress"><span class="progress__fill" id="prog"></span></div>
+        <span class="badge-chip">整句练习</span>
+      </header>
+
+      <div class="drill-layout">
+        <section class="glass-surface drill-main" data-tilt>
+          <div class="drill-eyebrow"><span class="chip chip--mint">看中文，写英文</span><span class="meta-tip">逐词输入，空格分隔</span></div>
+          <h1 id="zh" class="drill-zh">一位大人帮助我。</h1>
+          <div class="drill-answer">
+            <label class="drill-label" for="inp">英文整句</label>
+            <div id="words" class="drill-words"></div>
+            <input id="inp" class="drill-input" type="text" autocomplete="off" spellcheck="false" placeholder="在这里逐词输入英文…" />
+            <div id="fb" class="drill-feedback" role="status" aria-live="polite"></div>
+            <div class="drill-actions">
+              <button class="chip" type="button" id="btnSpeak"><svg viewBox="0 0 256 256" aria-hidden="true"><path fill="currentColor" d="M155.51 24.81a8 8 0 0 0-8.42.88L77.25 80H32a16 16 0 0 0-16 16v64a16 16 0 0 0 16 16h45.25l69.84 54.31A8 8 0 0 0 160 224V32a8 8 0 0 0-4.49-7.19M32 96h40v64H32Zm112 111.64l-56-43.55V91.91l56-43.55Zm54-106.08a40 40 0 0 1 0 52.88a8 8 0 0 1-12-10.58a24 24 0 0 0 0-31.72a8 8 0 0 1 12-10.58M248 128a79.9 79.9 0 0 1-20.37 53.34a8 8 0 0 1-11.92-10.67a64 64 0 0 0 0-85.33a8 8 0 1 1 11.92-10.67A79.83 79.83 0 0 1 248 128"/></svg> 听例句</button>
+              <button class="btn btn--primary row-end" type="button" id="btnSubmit">提交答案</button>
+            </div>
+          </div>
+        </section>
+
+        <aside class="glass-surface drill-side" data-tilt>
+          <div><span class="wordcard__label">本轮进度</span></div>
+          <div class="glass-surface glass-surface--mint stat-box"><div class="stat-num" id="sDone">0</div><div class="meta-tip">已完成 / 共 <span id="sTotal">4</span> 句</div></div>
+          <p class="note">答对自动下一句；答错标红，改对后再提交。拿不准可听例句找语感。</p>
+          <p class="note">题源跟随当前词库包里「中英例句 + 预生成例句音频」的词。</p>
+        </aside>
+      </div>
+    </div>
+  </main>
+</div>
+
+<script>
+/* 真实取自 px-ket-read 词库包 + content/pool + media-index 的 4 句 */
+const PACKS = {
+  "px-ket-read": { name:"培训机构 KET 阅读讲义", sentences:[
+    { en:"An adult helps me.", zh:"一位大人帮助我。", audio:"https://ket2-audio.supersu.ccwu.cc/e2/adult_0.mp3" },
+    { en:"Listen to her advice.", zh:"听听她的建议。", audio:"https://ket2-audio.supersu.ccwu.cc/e2/advice_0.mp3" },
+    { en:"I eat a red apple.", zh:"我吃一个红苹果。", audio:"https://ket2-audio.supersu.ccwu.cc/e2/apple_0.mp3" },
+    { en:"Her performance impressed everyone.", zh:"她的表演给所有人留下了深刻印象。", audio:"https://ket2-audio.supersu.ccwu.cc/e2/performance_0.mp3" }
+  ]}
+};
+const norm = s => s.toLowerCase().replace(/[^a-z0-9'\- ]/g, "").replace(/\s+/g, " ").trim();
+let packId = "px-ket-read", idx = 0, done = 0;
+const $ = id => document.getElementById(id);
+const S = () => PACKS[packId].sentences;
+const words = () => S()[idx].en.split(" ");
+function speak(){
+  const u = S()[idx].audio;
+  if (u) { try { const a = new Audio(u); a.play(); return; } catch(e){} }
+  try { const s = new SpeechSynthesisUtterance(S()[idx].en); s.lang="en-GB"; s.rate=.9; speechSynthesis.cancel(); speechSynthesis.speak(s); } catch(e){}
+}
+function render(){
+  $("pager").textContent = `第 ${idx+1} / ${S().length} 句`;
+  $("packName").textContent = PACKS[packId].name;
+  $("prog").style.setProperty("--p", `${Math.round((idx/S().length)*100)}%`);
+  $("sDone").textContent = done; $("sTotal").textContent = S().length;
+  $("zh").textContent = S()[idx].zh;
+  $("words").innerHTML = words().map((w,i)=>`<div class="drill-word"><div class="box" id="bw${i}">${"·".repeat(Math.min(w.replace(/[^a-zA-Z0-9]/g,"").length,5))}</div><div class="hint" id="bh${i}"></div></div>`).join("");
+  $("fb").className = "drill-feedback"; $("fb").textContent = "";
+  $("inp").value = ""; $("inp").disabled = false; $("inp").focus();
+}
+function currentInputWords(){ return norm($("inp").value).split(" ").filter(Boolean); }
+function liveCheck(){
+  const ws = words(), got = currentInputWords();
+  ws.forEach((w,i)=>{
+    const el = $("bw"+i), t = $("bh"+i), target = norm(w), val = got[i] || "";
+    el.className = "box" + (val === target ? " ok" : val ? " bad" : "");
+    el.textContent = val || "·".repeat(Math.min(target.length,5));
+    t.textContent = val && val !== target ? "✓ " + target : "";
+  });
+}
+function submit(){
+  const ws = words(), got = currentInputWords(); let ok = true;
+  ws.forEach((w,i)=>{
+    const target = norm(w), val = got[i] || "", el = $("bw"+i);
+    if (val !== target) { ok = false; el.className = "box bad"; el.textContent = val || "___"; $("bh"+i).textContent = "正确：" + w.replace(/[.,!?;:]/g,""); }
+    else { el.className = "box ok"; el.textContent = w.replace(/[.,!?;:]/g,""); $("bh"+i).textContent = ""; }
+  });
+  if (ok) {
+    done++;
+    $("fb").className = "drill-feedback ok"; $("fb").textContent = idx === S().length - 1 ? "✓ 本轮完成！" : "✓ 整句正确！即将进入下一句…";
+    $("inp").disabled = true;
+    setTimeout(next, 900);
+  } else { $("fb").className = "drill-feedback bad"; $("fb").textContent = "有红色标出的词，改对后再提交"; }
+}
+function next(){ if (idx === S().length - 1) { idx = 0; done = 0; } else idx++; render(); }
+$("inp").addEventListener("input", liveCheck);
+$("inp").addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault(); submit(); } });
+$("btnSubmit").onclick = submit;
+$("btnSpeak").onclick = speak;
+function showHome(){ $("viewHome").classList.remove("hidden"); $("viewPractice").classList.add("hidden"); $("pHome").classList.add("on"); $("pPractice").classList.remove("on"); }
+function showPractice(){ $("viewHome").classList.add("hidden"); $("viewPractice").classList.remove("hidden"); $("pPractice").classList.add("on"); $("pHome").classList.remove("on"); render(); }
+$("pHome").onclick = showHome;
+$("pPractice").onclick = showPractice;
+$("openPractice").onclick = showPractice;
+$("backHome").onclick = showHome;
+if (matchMedia('(hover: hover) and (pointer: fine)').matches && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  document.querySelectorAll('[data-tilt]').forEach(el => {
+    el.addEventListener('pointermove', e => {
+      const r = el.getBoundingClientRect(), px=(e.clientX-r.left)/r.width-.5, py=(e.clientY-r.top)/r.height-.5;
+      el.style.transform = 'perspective(700px) rotateX('+(-py*6)+'deg) rotateY('+(px*8)+'deg) scale(1.01)';
+    });
+    el.addEventListener('pointerleave', () => { el.style.transform=''; });
+  });
+}
+render();
+</script>
+</body>
+</html>

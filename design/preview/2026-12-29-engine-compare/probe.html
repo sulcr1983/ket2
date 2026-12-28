@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head><meta charset="UTF-8" /><title>API probe</title></head>
+<body>
+<pre id="out">probing…</pre>
+<div id="kwrap" style="width:600px;height:400px"></div>
+<canvas id="kcanvas" width="600" height="400"></canvas>
+<script src="vendor/babylon/babylon.js"></script>
+<script src="vendor/kaplay/kaplay.js"></script>
+<script type="module">
+const out = [];
+const log = (t, v) => out.push(t + ': ' + JSON.stringify(v));
+
+/* ---------- three 0.188 ---------- */
+try {
+  const T = await import('./vendor/three-0.188/build/three.module.js');
+  log('three.REVISION', T.REVISION);
+  log('three.toneMapping', ['NoToneMapping','LinearToneMapping','ReinhardToneMapping','CineonToneMapping','ACESFilmicToneMapping','AgXToneMapping','NeutralToneMapping']
+    .filter(k => k in T).map(k => k + '=' + T[k]));
+  log('three.has.PMREMGenerator', 'PMREMGenerator' in T);
+  log('three.has.SRGBColorSpace', 'SRGBColorSpace' in T);
+  log('three.has.VSMShadowMap', 'VSMShadowMap' in T);
+  log('three.has.AmbientLightProbe', 'AmbientLightProbe' in T);
+  log('three.has.LightProbe', 'LightProbe' in T);
+  log('three.has.HemisphereLight', 'HemisphereLight' in T);
+  log('three.has.MeshPhysicalMaterial', 'MeshPhysicalMaterial' in T);
+  log('three.has.IORRefractionTexture', 'IORRefractionTexture' in T);
+  const Sky = await import('./vendor/three-0.188/examples/jsm/objects/Sky.js');
+  log('Sky.exports', Object.keys(Sky));
+  const sky = new Sky.Sky();
+  log('Sky.uniforms', Object.keys(sky.material.uniforms));
+  const RE = await import('./vendor/three-0.188/examples/jsm/environments/RoomEnvironment.js');
+  log('RoomEnvironment.exports', Object.keys(RE));
+  const OC = await import('./vendor/three-0.188/examples/jsm/postprocessing/OutputPass.js');
+  log('OutputPass.exports', Object.keys(OC));
+} catch (e) { log('three.ERROR', String(e).slice(0, 200)); }
+
+/* ---------- Babylon 7 ---------- */
+try {
+  log('babylon.version', BABYLON.Engine.Version);
+  const mb = Object.keys(BABYLON.MeshBuilder);
+  log('babylon.MeshBuilder.skybox?', mb.filter(k => /sky/i.test(k)));
+  log('babylon.MeshBuilder.sample', mb.slice(0, 24));
+  log('babylon.ToneMappingOperator', typeof BABYLON.ToneMappingOperator);
+  log('babylon.ImageProcessingConfiguration', 'ImageProcessingConfiguration' in BABYLON);
+  const ipc = new BABYLON.ImageProcessingConfiguration();
+  log('babylon.ipc.toneMappingEnabled', 'toneMappingEnabled' in ipc);
+  log('babylon.ipc.toneMappingOperator', 'toneMappingOperator' in ipc);
+  log('babylon.DefaultRenderingPipeline', 'DefaultRenderingPipeline' in BABYLON);
+  log('babylon.SSAO2RenderingPipeline', 'SSAO2RenderingPipeline' in BABYLON);
+  log('babylon.PBRMaterial', 'PBRMaterial' in BABYLON);
+  log('babylon.CubeTexture', 'CubeTexture' in BABYLON);
+} catch (e) { log('babylon.ERROR', String(e).slice(0, 200)); }
+
+/* ---------- Kaplay ---------- */
+try {
+  log('kaplay.globalFn', typeof window.kaplay);
+  const k = window.kaplay({ canvas: document.getElementById('kcanvas'), width: 600, height: 400, global: false, background: [10, 20, 30] });
+  log('kaplay.version', k.kaplayVersion ?? 'n/a');
+  log('kaplay.fns', ['tween','timer','easings','camPos','camScale','onResize','scene','wait','add','make','pos','color','rect','text','opacity','scale','anchor','outline','circle','onUpdate','mousePos','loadRoot','sprite','particles','shake','fadeIn','fadeOut','moveTo','moveBy','loop','wait','setTimeScale','shake'].filter(f => typeof k[f] !== 'undefined'));
+  log('kaplay.missing', ['tween','easings','timer','onResize','particles','shake','camScale'].filter(f => typeof k[f] === 'undefined'));
+  /* tween 真实签名：能不能全局用 */
+  try {
+    let got = null;
+    const c = k.tween(0, 1, 0.05, (v) => { got = v; });
+    log('kaplay.k.tween works', typeof c === 'object' ? Object.keys(c).slice(0, 12) : String(c));
+  } catch (e) { log('kaplay.k.tween ERROR', String(e).slice(0, 160)); }
+  /* timer 组件上的 tween */
+  try {
+    const n = k.add([k.pos(10, 10), k.rect(10, 10), k.timer(), k.opacity(1)]);
+    log('kaplay.timerComp.tween', typeof n.tween);
+    log('kaplay.timerComp.fns', ['tween','wait','loop','after','every'].filter(f => typeof n[f] !== 'undefined'));
+  } catch (e) { log('kaplay.timer ERROR', String(e).slice(0, 160)); }
+  try { log('kaplay.easings keys', k.easings ? Object.keys(k.easings).slice(0, 14) : null); } catch (e) {}
+} catch (e) { log('kaplay.ERROR', String(e).slice(0, 200)); }
+
+document.getElementById('out').textContent = out.join('\n');
+</script>
+</body>
+</html>

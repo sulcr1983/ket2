@@ -322,6 +322,8 @@ export default defineConfig(({ mode }) => {
         ],
         additionalManifestEntries: [{ url: '/', revision: String(Date.now()) }],
         navigateFallback: '/',
+        // G1：/game/ 下的独立 iframe 页面是真实静态 HTML，不能被 SPA navigateFallback 回退成根 index.html。
+        navigateFallbackDenylist: [/\/game\//],
         cleanupOutdatedCaches: true,
         // D-108（2026-12-09）：新 SW 安装后立即接管。
         // 原来是 false/false，导致新版本长期停在 waiting：用户每次打开都由旧 SW
@@ -334,6 +336,32 @@ export default defineConfig(({ mode }) => {
         // 仅运行时缓存**已实际访问**的资源，不进预缓存、不影响 SW 安装体积；
         // 修订 D-083「content 不进 Workbox」口径——该条只约束预缓存，图片/音频允许运行时缓存。
         runtimeCaching: [
+          {
+            // D-338：游戏 HTML / CSS 走 NetworkFirst。此前与 vendor 同用 CacheFirst（30 天），
+            // 实测导致游戏代码更新后老用户仍拿到旧 index.html（修复不生效）。
+            // 网络优先 + 超时回退缓存，既保证更新及时，也保留离线可玩。
+            urlPattern: ({ url }) =>
+              /^\/game\/[a-z0-9-]+\/(index\.html|css\/)/.test(url.pathname),
+            handler: 'NetworkFirst',
+            options: {
+              cacheName: 'game-shell-v1',
+              networkTimeoutSeconds: 3,
+              expiration: { maxEntries: 20, maxAgeSeconds: 60 * 60 * 24 * 30 },
+              cacheableResponse: { statuses: [0, 200] },
+            },
+          },
+          {
+            // D-338：游戏大体积静态资源（three vendor / GLB 模型 / 渲染图）仍 CacheFirst，
+            // 这类文件内容不随游戏逻辑改动，首次访问后离线秒开；不进 Workbox 预缓存。
+            urlPattern: ({ url }) =>
+              /^\/game\/[a-z0-9-]+\/(vendor|models|art)\//.test(url.pathname),
+            handler: 'CacheFirst',
+            options: {
+              cacheName: 'game-assets-v1',
+              expiration: { maxEntries: 60, maxAgeSeconds: 60 * 60 * 24 * 30 },
+              cacheableResponse: { statuses: [0, 200] },
+            },
+          },
           {
             urlPattern: /\/content\/(images|audio)\//,
             handler: 'CacheFirst',

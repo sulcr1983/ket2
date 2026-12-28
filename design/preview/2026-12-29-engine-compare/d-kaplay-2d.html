@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>D · Kaplay 2D 底座（单词消消乐雏形）</title>
+<style>
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; background: #0d3b2e; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; color: #f2f5f3; overflow: hidden; }
+  #wrap { position: fixed; inset: 0; }
+  #wrap canvas { display: block; width: 100%; height: 100%; touch-action: none; }
+  .badge { position: fixed; left: 14px; top: 14px; z-index: 5; padding: 10px 14px; border-radius: 14px;
+    background: rgba(13,59,46,.82); border: 1px solid rgba(255,255,255,.18); backdrop-filter: blur(10px); max-width: 340px; }
+  .badge b { display: block; font-size: 15px; }
+  .badge span { display: block; margin-top: 4px; font-size: 12px; opacity: .82; line-height: 1.5; }
+  .nav { position: fixed; right: 14px; top: 14px; z-index: 5; display: flex; gap: 8px; flex-wrap: wrap; justify-content: flex-end; }
+  .nav a { padding: 9px 13px; min-height: 40px; border-radius: 12px; font-size: 13px; font-weight: 700;
+    color: #f2f5f3; text-decoration: none; background: rgba(13,59,46,.82); border: 1px solid rgba(255,255,255,.18); }
+  .nav a.on { background: #a7e3c6; color: #0d3b2e; border-color: transparent; }
+  .diag { position: fixed; right: 14px; bottom: 14px; z-index: 5; padding: 10px 12px; border-radius: 12px;
+    background: rgba(0,0,0,.6); font-size: 12px; line-height: 1.6; max-width: 420px; }
+  .diag em { color: #ffd479; font-style: normal; font-weight: 700; }
+  .err { position: fixed; inset: 0; display: none; place-items: center; z-index: 9; background: rgba(13,59,46,.96); padding: 24px; text-align: center; }
+  .err.on { display: grid; }
+</style>
+</head>
+<body>
+<div id="wrap"><canvas id="kc"></canvas></div>
+<div class="badge">
+  <b>D · Kaplay 2D 底座（可玩：单词消消乐雏形）</b>
+  <span>2D 路线的效果与手感。<b>真的能玩</b>：点一块，再点相邻块交换，三连同色消除并连击计分。</span>
+</div>
+<div class="nav">
+  <a href="index.html">总览</a>
+  <a href="a-three-r128.html">A 现状 r128</a>
+  <a href="b-three-modern.html">B three 新版</a>
+  <a href="c-babylon.html">C Babylon</a>
+  <a class="on" href="d-kaplay-2d.html">D 2D 底座</a>
+</div>
+<div class="diag" id="diag">初始化中…</div>
+<div class="err" id="err"><p id="errText"></p></div>
+
+<script src="vendor/kaplay/kaplay.js"></script>
+<script>
+(function () {
+  const diag = document.getElementById('diag');
+  if (typeof kaplay === 'undefined') {
+    document.getElementById('err').classList.add('on');
+    document.getElementById('errText').textContent = 'Kaplay 未加载：请确认 vendor/kaplay/kaplay.js 已下载完成。';
+    return;
+  }
+
+  /* 官方文档：不传 width/height 时，Kaplay 用 canvas 自身尺寸作为游戏坐标系尺寸，
+     配合 CSS 100% 拉伸即可自适应，避免我上一版写死 900×620 导致的溢出与模糊。 */
+  const k = kaplay({
+    canvas: document.getElementById('kc'),
+    background: [13, 59, 46],
+    letterbox: false,
+    global: false,
+  });
+
+  /* 逻辑分辨率固定，按窗口做等比缩放，保证三端都不溢出 */
+  const VW = 900, VH = 640;
+  const COLS = 8, ROWS = 7, CELL = 72, OX = (VW - COLS * CELL) / 2, OY = 92;
+  const setScale = k.setCamScale || k.camScale;   // 新版用 setCamScale，camScale 已废弃
+  setScale.call(k, [1, 1]);
+
+  const KINDS = [
+    { rgb: [224, 165, 38], word: 'apple', zh: '苹果' },
+    { rgb: [79, 143, 221], word: 'river', zh: '河流' },
+    { rgb: [63, 138, 107], word: 'cloud', zh: '云' },
+    { rgb: [217, 83, 79], word: 'lemon', zh: '柠檬' },
+    { rgb: [155, 107, 214], word: 'storm', zh: '暴风雨' },
+  ];
+
+  let grid = [], score = 0, combo = 0, sel = null, busy = false, clears = 0, swaps = 0;
+  let hudScore, hudCombo, hudTitle;
+
+  function cellPos(c, r) { return k.vec2(OX + c * CELL + CELL / 2, OY + r * CELL + CELL / 2); }
+  function randKind() { return Math.floor(Math.random() * KINDS.length); }
+
+  /* 补间：用全局 k.tween（官方签名 tween(from,to,duration,setValue,easeFunc)） */
+  function tw(from, to, dur, set, done) {
+    return k.tween(from, to, dur, set, k.easings?.bounce ?? undefined).onEnd(() => done && done());
+  }
+
+  function makeTile(c, r, kind) {
+    const K = KINDS[kind];
+    const node = k.add([
+      k.rect(CELL - 8, CELL - 8, { radius: 16 }),
+      k.color(K.rgb),
+      k.outline(4, k.rgb(253, 243, 227)),
+      k.anchor('center'),
+      k.pos(cellPos(c, r)),
+      k.z(1),
+      k.opacity(0),
+      k.scale(0.6),
+    ]);
+    node.gx = c; node.gy = r; node.kindId = kind;
+    node.add([k.text(K.word, { size: 17 }), k.color([13, 29, 24]), k.anchor('center'), k.pos(0, -9), k.z(2)]);
+    node.add([k.text(K.zh, { size: 13 }), k.color([13, 29, 24]), k.anchor('center'), k.pos(0, 14), k.z(2), k.opacity(0.66)]);
+
+    /* 入场：淡入 + 弹性放大 */
+    tw(0, 1, 0.3, (v) => { node.opacity = v; });
+    tw(0.6, 1, 0.38, (v) => { node.scale = k.vec2(v, v); });
+    return node;
+  }
+
+  function fill() {
+    for (let c = 0; c < COLS; c++) {
+      grid[c] = [];
+      for (let r = 0; r < ROWS; r++) {
+        let kind;
+        do { kind = randKind(); }
+        while ((c >= 2 && grid[c - 1][r]?.kindId === kind && grid[c - 2][r]?.kindId === kind)
+            || (r >= 2 && grid[c][r - 1]?.kindId === kind && grid[c][r - 2]?.kindId === kind));
+        grid[c][r] = makeTile(c, r, kind);
+      }
+    }
+  }
+
+  function findRuns() {
+    const hit = new Set();
+    for (let r = 0; r < ROWS; r++) {
+      let run = 1;
+      for (let c = 1; c <= COLS; c++) {
+        const same = c < COLS && grid[c][r] && grid[c - 1][r] && grid[c][r].kindId === grid[c - 1][r].kindId;
+        if (same) run++;
+        else { if (run >= 3) for (let i = c - run; i < c; i++) hit.add(i + ',' + r); run = 1; }
+      }
+    }
+    for (let c = 0; c < COLS; c++) {
+      let run = 1;
+      for (let r = 1; r <= ROWS; r++) {
+        const same = r < ROWS && grid[c][r] && grid[c][r - 1] && grid[c][r].kindId === grid[c][r - 1].kindId;
+        if (same) run++;
+        else { if (run >= 3) for (let i = r - run; i < r; i++) hit.add(c + ',' + i); run = 1; }
+      }
+    }
+    return hit;
+  }
+
+  function burst(node) {
+    const p = node.pos.clone();
+    for (let i = 0; i < 10; i++) {
+      const ang = (Math.PI * 2 * i) / 10 + Math.random();
+      const bit = k.add([k.circle(6), k.color(node.color), k.anchor('center'), k.pos(p), k.z(9)]);
+      const dest = p.add(k.vec2(Math.cos(ang), Math.sin(ang)).scale(46 + Math.random() * 34));
+      tw(0, 1, 0.42, (v) => {
+        bit.pos = p.lerp(dest, v);
+        bit.opacity = 1 - v;
+        bit.scale = k.vec2(1 - v * 0.6, 1 - v * 0.6);
+      }, () => bit.destroy());
+    }
+    const pop = k.add([k.text('+', { size: 26 }), k.anchor('center'), k.color([255, 212, 121]), k.pos(p), k.z(10)]);
+    tw(0, 1, 0.5, (v) => { pop.pos = p.add(0, -44 * v); pop.opacity = 1 - v; }, () => pop.destroy());
+  }
+
+  function slideTo(node, c, r, dur) {
+    const from = node.pos.clone(), to = cellPos(c, r);
+    tw(0, 1, dur, (v) => { node.pos = from.lerp(to, v); });
+  }
+
+  async function resolveRuns() {
+    let chain = 0;
+    while (true) {
+      const hit = findRuns();
+      if (hit.size === 0) break;
+      chain++; combo = chain; clears += hit.size;
+      hit.forEach((key) => {
+        const [c, r] = key.split(',').map(Number);
+        const node = grid[c][r];
+        if (!node) return;
+        burst(node);
+        tw(1, 0, 0.2, (v) => { node.opacity = v; node.scale = k.vec2(1 + (1 - v) * 0.3, 1 + (1 - v) * 0.3); }, () => node.destroy());
+        grid[c][r] = null;
+      });
+      score += hit.size * 10 * chain;
+      hudScore.text = '得分 ' + score;
+      hudCombo.text = chain > 1 ? '连击 x' + chain + ' ！' : '';
+      await k.wait(0.26);
+
+      for (let c = 0; c < COLS; c++) {
+        let write = ROWS - 1;
+        for (let r = ROWS - 1; r >= 0; r--) {
+          if (grid[c][r]) {
+            if (write !== r) {
+              grid[c][write] = grid[c][r];
+              grid[c][r] = null;
+              const n = grid[c][write];
+              n.gx = c; n.gy = write;
+              slideTo(n, c, write, 0.18);
+            }
+            write--;
+          }
+        }
+        for (let r = write; r >= 0; r--) grid[c][r] = makeTile(c, r, randKind());
+      }
+      await k.wait(0.3);
+    }
+    if (chain === 0) { combo = 0; hudCombo.text = ''; }
+    return chain;
+  }
+
+  function swap(a, b) {
+    const ca = a.gx, ra = a.gy, cb = b.gx, rb = b.gy;
+    grid[ca][ra] = b; grid[cb][rb] = a;
+    a.gx = cb; a.gy = rb; b.gx = ca; b.gy = ra;
+    slideTo(a, cb, rb, 0.15); slideTo(b, ca, ra, 0.15);
+    swaps++;
+    k.wait(0.22).then(async () => {
+      const chain = await resolveRuns();
+      if (chain === 0) {
+        const t1 = grid[ca][ra], t2 = grid[cb][rb];
+        grid[cb][rb] = t1; grid[ca][ra] = t2;
+        t1.gx = cb; t1.gy = rb; t2.gx = ca; t2.gy = ra;
+        slideTo(t1, cb, rb, 0.15); slideTo(t2, ca, ra, 0.15);
+        await k.wait(0.2);
+      }
+      busy = false;
+    });
+  }
+
+  function pick() {
+    const mp = k.mousePos();
+    const c = Math.floor((mp.x - OX) / CELL);
+    const r = Math.floor((mp.y - OY) / CELL);
+    if (c < 0 || c >= COLS || r < 0 || r >= ROWS) return null;
+    return grid[c] ? grid[c][r] : null;
+  }
+
+  function highlight(node, on) {
+    if (!node || !node.outline) return;
+    node.outline.width = on ? 8 : 4;
+    node.outline.color = on ? k.rgb(255, 212, 121) : k.rgb(253, 243, 227);
+  }
+
+  k.onMousePress(() => {
+    if (busy) return;
+    const node = pick();
+    if (!node) return;
+    if (!sel) { sel = node; highlight(node, true); return; }
+    if (sel === node) { highlight(node, false); sel = null; return; }
+    const adjacent = Math.abs(sel.gx - node.gx) + Math.abs(sel.gy - node.gy) === 1;
+    const prev = sel;
+    highlight(prev, false);
+    sel = null;
+    if (!adjacent) return;
+    busy = true;
+    swap(prev, node);
+  });
+
+  /* 背景光斑：体现 2D 引擎也能做出层次与氛围 */
+  for (let i = 0; i < 14; i++) {
+    const dot = k.add([
+      k.circle(24 + Math.random() * 44),
+      k.color([167, 227, 198]),
+      k.anchor('center'),
+      k.pos(Math.random() * VW, Math.random() * VH),
+      k.opacity(0.05 + Math.random() * 0.05),
+      k.z(0),
+    ]);
+    k.onUpdate(() => {
+      dot.pos.x += 0.16;
+      if (dot.pos.x > VW + 60) dot.pos.x = -60;
+    });
+  }
+
+  function layout() {
+    /* 不依赖未确认的 k.gl：直接用 canvas 的 CSS 实际尺寸算等比缩放 */
+    const cv = document.getElementById('kc');
+    const w = (cv && cv.clientWidth) || window.innerWidth || VW;
+    const h = (cv && cv.clientHeight) || window.innerHeight || VH;
+    const sc = Math.min(w / VW, h / VH) || 1;
+    try { setScale.call(k, [sc, sc]); } catch (e) {}
+    try { (k.setCamPos || k.camPos).call(k, [VW / 2, VH / 2]); } catch (e) {}
+  }
+
+  k.scene('main', () => {
+    hudScore = k.add([k.text('得分 0', { size: 26 }), k.pos(24, 26), k.color([242, 245, 243]), k.z(6)]);
+    hudCombo = k.add([k.text('', { size: 20 }), k.pos(24, 62), k.color([255, 212, 121]), k.z(6)]);
+    hudTitle = k.add([k.text('单词消消乐 · 2D 底座演示（可点着玩）', { size: 17 }), k.pos(24, VH - 26), k.color([167, 227, 198]), k.z(6)]);
+    fill();
+    layout();
+    k.onResize(layout);
+    k.wait(0.8).then(() => {
+      diag.innerHTML =
+        '引擎 <em>Kaplay ' + (k.kaplayVersion || '3001.x') + '</em>（MIT，2D）<br>' +
+        '网格 <em>' + COLS + '×' + ROWS + '</em> ｜ 已消除 <em id="clearN">0</em> 块 ｜ 交换 <em id="swapN">0</em> 次<br>' +
+        '已用能力：<em>tween 补间</em> + <em>缓动</em> + <em>粒子爆裂</em> + <em>连击计分</em> + <em>相机自适应</em><br>' +
+        '→ 2D 适合消消乐 / 字母转盘；跑酷、打地鼠、小镇建议走 3D（B 或 C）。';
+      k.onUpdate(() => {
+        const cn = document.getElementById('clearN'), sn = document.getElementById('swapN');
+        if (cn) cn.textContent = clears;
+        if (sn) sn.textContent = swaps;
+      });
+    });
+  });
+  k.go('main');
+
+  window.addEventListener('error', (e) => {
+    document.getElementById('err').classList.add('on');
+    document.getElementById('errText').textContent = '本页出错：' + (e.message || 'unknown');
+  });
+})();
+</script>
+</body>
+</html>
