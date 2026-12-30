@@ -74,3 +74,9 @@ vibe_images/
 # ---- 测试/审计运行产物（可再生；历史快照已归档到仓库外，不入 Git）----
 # 见 CLEANUP_EXECUTION_REPORT.md / CLEANUP_ARCHIVE_MANIFEST.md
 tests/results/
+
+# ---- 开发探针（Phase 2A 引擎验证用；非正式游戏，不进发布包）----
+public/game/phaser-probe/
+
+# ---- 调研原型的第三方库副本（一次性引擎对比用；只保留原型 html/README）----
+design/preview/*/vendor/
