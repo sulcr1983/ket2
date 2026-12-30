@@ -337,15 +337,27 @@ export default defineConfig(({ mode }) => {
         // 修订 D-083「content 不进 Workbox」口径——该条只约束预缓存，图片/音频允许运行时缓存。
         runtimeCaching: [
           {
+            // 内容索引（2.5MB）首次进入游戏的主要耗时来源：StaleWhileRevalidate，
+            // 首次访问后缓存，之后秒开，同时后台静默更新。
+            urlPattern: ({ url }) => url.pathname === '/content/media-index.json',
+            handler: 'StaleWhileRevalidate',
+            options: {
+              cacheName: 'content-index-v1',
+              expiration: { maxEntries: 4, maxAgeSeconds: 60 * 60 * 24 * 7 },
+              cacheableResponse: { statuses: [0, 200] },
+            },
+          },
+          {
             // D-338：游戏 HTML / CSS 走 NetworkFirst。此前与 vendor 同用 CacheFirst（30 天），
             // 实测导致游戏代码更新后老用户仍拿到旧 index.html（修复不生效）。
             // 网络优先 + 超时回退缓存，既保证更新及时，也保留离线可玩。
+            // 同时匹配目录入口 `/game/<id>/`（避免 /index.html 的 308 重定向导致 SW 无法缓存）。
             urlPattern: ({ url }) =>
-              /^\/game\/[a-z0-9-]+\/(index\.html|css\/)/.test(url.pathname),
+              /^\/game\/[a-z0-9-]+\/(?:index\.html|css\/|$)/.test(url.pathname),
             handler: 'NetworkFirst',
             options: {
-              cacheName: 'game-shell-v1',
-              networkTimeoutSeconds: 3,
+              cacheName: 'game-shell-v2',
+              networkTimeoutSeconds: 8,
               expiration: { maxEntries: 20, maxAgeSeconds: 60 * 60 * 24 * 30 },
               cacheableResponse: { statuses: [0, 200] },
             },
