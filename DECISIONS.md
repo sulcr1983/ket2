@@ -4,7 +4,7 @@
 >
 > **冲突**：按 `ENGINEERING.md` §2 冲突优先级（D-080 单一真源）；归档只读，仅用于追溯。
 >
-> **日期**：2026-12-28　**总数**：D-001～D-339（活跃正文 D-190～D-339；D-001～D-189 索引见 §1）。
+> **日期**：2026-12-30　**总数**：D-001～D-349（活跃正文 D-190～D-349；D-001～D-189 索引见 §1）。
 
 ---
 
@@ -217,7 +217,7 @@
 
 ---
 
-## 2. 活跃决策正文（D-190～D-317）
+## 2. 活跃决策正文（D-190～D-342）
 
 #### D-190　课文完成的结算口径：首次读完 2 星 +6，重读不结算
 - **状态**：已生效（2026-12-15，用户授权拍板；取代 D-189 第 6 条）
@@ -2170,7 +2170,181 @@
 - **原型实测（2026-12-28）**：同一套物体坐标的四个页面 + 总览页，全部浏览器渲染截图验证——A r128（无 IBL 灰平硬阴影）、B three 0.188（修过曝后柔影/饱和/树冠层次）、C Babylon 7.54.3（46 网格、PBR+SSAO2）、D Kaplay（8×7 可玩单词消消乐）；引擎本地化体积 babylon 6.5M / three 0.188 2.3M / kaplay 188K。
 - **关联**：D-335（解除游戏模块自我设限）、D-338（缓存策略）、`design/preview/2026-12-29-engine-compare/README`（若后续补）；`TASKS.md` T-240（待建）。
 
+#### D-340　2D 小游戏统一底座采用 Phaser 4，沿用 iframe 隔离接入（2026-12-28，架构师拍板，取代 D-339 第 3 条）
 
+- **状态**：已拍板（2026-12-28），**仅技术选型**。未接入、未下载 vendor / 素材、未写游戏代码、未通过验收。
+- **背景**：Phase 1 只读审计（以本地 ket2 源码与 Phaser 4 / Kaplay 官方资料为依据）结论为「A：采用 Phaser 4」；Phaser 4.3.0（MIT）具备场景、物理、输入、音频、Tween 与 Playwright 验证能力，且现有游戏已是「Vue 宿主页 + iframe 独立页 + postMessage + 本地 vendor」模式（G1 连连看 / G5 小镇），可直接复用。
+- **决策**：
+  1. **新增 2D 游戏优先采用 Phaser 4.3.0**；Phaser 4 作为后续 2D 小游戏的统一底座。
+  2. **沿用现有 iframe 隔离模式**：Vue 宿主页负责读词库包、过滤词条、解析媒体与写入成绩；Phaser 游戏本体独立运行，**不直接把 Phaser 打进 Vue 主包**（`vite.config.ts` 为 `inlineDynamicImports: true` 单包构建，import phaser 会拖慢全站与 PWA 预缓存）。
+  3. **Phaser 使用本地 vendor 文件**：版本固定为 4.3.0（MIT），来源与文件校验值在落盘时记录（npm registry / jsDelivr 或官方发布包）；不依赖运行时 CDN。
+  4. **继续使用现有边界**：词库供词走 `getInstalledPack` / `getEntry` / `getWordMedia`；iframe 通信沿用 `source: 'ket2-game'` 与 `launch / ready / result / error / exit`；成绩只写 `localStorage` 的 `ket2:game:<gameId>:<packId>`。
+  5. **数据红线不变**：游戏不直接操作 IndexedDB 或 FSRS，不自行切换词库，不自行拼接 R2 媒体地址；词表与媒体 URL 由宿主下发，结果由宿主校验后保存。
+  6. **PWA 资源目录**：优先放入现有 runtimeCaching 覆盖的目录——游戏 HTML/CSS 归 `game-shell-v1`（NetworkFirst），`vendor/`、`models/`、`art/` 归 `game-assets-v1`（CacheFirst）；不进 Workbox 预缓存。若新增未被覆盖的目录（如 `js/`、`sound/`），须先扩规则并新增决策、通过 `check:pwa`。
+  7. **暂不建立完整 Game Kit**：消息协议、供词链路与结果校验按需复用；待第二款 2D 游戏出现真实重复代码后，再评估公共能力抽取。
+  8. **现有 Three.js 游戏不迁移、不重写**：G1 连连看、G5 小镇继续沿用现有 three.js r128 实现。
+- **边界说明**：本决策只确认 2D 技术选型与接入约束，**不代表 Phaser 已完成接入、已完成验证或已通过验收**；实施前仍需探针验证 R2 远程音频在 Phaser 中的 CORS 表现、销毁/内存与离线缓存。
+- **冲突标注**：**取代 D-339 第 3 条**（原「2D 小游戏 = Kaplay」）；D-339 第 1、2、4、5 条保持不变，不删除或改写 D-339 原文。D-335（可按需引入依赖、不设体积上限）与本决策不冲突。
+- **待验证事项（单独登记，不混入本决策）**：D-339 第 1 条写的 `ACESFilmic` 色调映射与交接文档实测结论（压高光、吃饱和度，明亮卡通风应改 `NeutralToneMapping`）存在矛盾；该修正另行验证并登记，**本次不修改现有 3D 游戏代码与 D-339 原文**。
+- **关联**：D-335、D-337、D-338、D-339（第 3 条被本决策取代）；`docs/spec/17-游戏模块.md`；`TASKS.md` T-240（仍为暂停 / 待接手，本次不改）。
+
+
+#### D-341　游戏视觉接入规范（三层边界）与打地鼠视觉收敛（2026-12-29，架构师授权 Phase 2C-C）
+
+- **状态**：已实施（Phase 2C-C）；仅视觉规范与最小整理，不改玩法 / 词库 / 成绩 / iframe 通信协议。
+- **背景**：设计体系审计（2026-12-29）确认：品牌层 `tokens.css` 与宿主页 `wc-*` 是唯一真源；打地鼠 Canvas 属于游戏专属美术，但存在散落 hex、功能性 emoji 图标、宿主页 `.wc-hero__hole` 硬编码颜色等偏差。
+- **决策**：
+  1. **三层边界**：品牌层（`tokens.css` / `base.css` / `components.css`：墨玉主色、Liquid Glass、Phosphor、`--font-sans`、三端布局）→ 模块层（游戏中心 `.gh-*`、宿主页 `wc-*`）→ 游戏层（iframe 内 Canvas / 游戏色板）。规范正文写入 `docs/spec/14-UI设计规范.md` §2.15；游戏模块落点与打地鼠登记写入 `docs/spec/17-游戏模块.md` §7–§8。
+  2. **游戏层色板**：Canvas 内颜色集中在脚本顶部 `PALETTE` 常量；宿主页游戏元素在 `.wc-hero` 等局部作用域用 `--<game>-*` CSS 变量声明；不新增 / 修改 `tokens.css` 语义层，不强制品牌主色用于游戏场景。
+  3. **图标**：功能性图标用 Phaser Graphics 矢量绘制或内联 SVG；**禁止 emoji 当图标**（§2.8）；奖励装饰（星星粒子、庆祝特效）与提示文案装饰 emoji 可保留，但不得替代功能图标或作为唯一状态表达。
+  4. **字体**：宿主页继承 `--font-sans`；Canvas 字体栈统一为 `FONT` 常量（打地鼠保持 `system-ui, sans-serif` 不改值，避免英文渲染变化）；改字体栈必须重测五档与长单词。
+  5. **打地鼠最小整理**：`public/game/whack-a-mole/index.html` 颜色收敛到 `PALETTE`（值不变）、分数星星 / 计时器 / 重听喇叭三处功能性 emoji 改矢量；`components.css` `.wc-hero` 增加 `--wc-hole-*` / `--wc-mole-*` 局部变量，宿主页 SVG 引用变量（值不变）。横向 4 洞布局、角色 / 场景 / HUD 风格、玩法 / 题目 / 词库 / 成绩 / 协议均不改。
+  6. **文档差异登记**：Phase 2C-A 原型为 2×2 四洞，正式实现为横向 4 洞；`spec 17` 按实现登记为横向 4 洞，不修改实现。
+- **不改变**：D-085 / D-086 视觉冻结方向、D-227 Liquid Glass、D-315 §2.14 游戏化扩展、D-340 Phaser / iframe 技术选型；现有 Three.js 游戏不迁移；不引入 UI 框架或第三方依赖。
+- **关联**：D-315、D-340、`docs/spec/14-UI设计规范.md` §2.15、`docs/spec/17-游戏模块.md` §7–§8。
+
+
+#### D-342　Phase 2C 完成并冻结；真机验收作为发布前置门禁（2026-12-29，架构师审核收尾报告后拍板）
+
+- **状态**：已生效（Phase 2C 正式冻结）；仅记录阶段状态与发布门禁，不改代码 / 视觉 / 玩法 / 布局 / 成绩 / iframe 通信协议。
+- **决策**：
+  1. **阶段冻结**：Phase 2C 完成并正式冻结；不再修改打地鼠代码、玩法、布局、成绩机制与 iframe 通信协议；保留当前全部 Git 修改与未跟踪文件，不清理、不回滚；不 commit / 不 push / 不部署。
+  2. **发布前置门禁**：iPad Safari（iPadOS Safari，含主屏幕 PWA 模式）与 Android Chrome（含主屏幕 PWA 模式）真机验收通过前不部署；测试范围见 `docs/spec/17-游戏模块.md` §8「发布前检查（真机验收）」。
+  3. **后续独立事项**（不在 Phase 2C 顺手修复）：离线时的预期网络错误（`ERR_INTERNET_DISCONNECTED`）、`check:css` 不检查硬编码 hex 的色值检查缺口、Canvas 字体栈 `system-ui, sans-serif` 与宿主 `--font-sans` 的差异；另行评估。
+  4. **布局差异**：Phase 2C-A 原型 2×2 四洞与正式横向 4 洞的差异继续如实记录，不为了形式一致修改正式布局。
+- **发布状态**：以 `TASKS.md` 头部为准；本阶段未部署。
+- **不改变**：D-340（Phaser / iframe 技术选型）、D-341（游戏视觉接入规范与打地鼠最小整理）、D-085 / D-086 视觉冻结方向；现有 Three.js 游戏不迁移。
+- **关联**：D-340、D-341、`docs/spec/14-UI设计规范.md` §2.15、`docs/spec/17-游戏模块.md` §7–§8、`TASKS.md`。
+
+#### D-343　打地鼠三端独立布局正式落地（2026-12-29，用户要求按三端铁律实施）
+
+- **状态**：已实施并本地验证；修订 D-342 第 4 条「布局差异」及 D-341 / `docs/spec/17-游戏模块.md` §8 的「横向 4 洞」登记。
+- **背景**：D-342 冻结后，用户按 §1 原则 9 / §2.6.1 指出「移动端 2×2，平板不能也是 2×2」；原实现所有端同一套横向 4 洞，不符合三端铁律。
+- **决策**：
+  1. 宿主页 `WhackAMolePage.vue` 接入项目既有 `.gm-layout / .gm-main / .gm-side` 三端骨架：移动端单列、无侧栏；平板竖屏主区 + 侧栏；平板横屏主区 + 右侧辅助栏，intro / result 主卡横向化（插画 / 奖杯左、内容右）。
+  2. 游戏层 `public/game/whack-a-mole/index.html` 由宿主通过 `?layout=mobile|tablet-portrait|tablet-landscape` 传入布局：移动端 2×2 四洞（画布 480×640）；平板竖屏 / 横屏横向 4 洞（画布 720×520）。仅新增布局提示参数，不改变题目、计分、成绩、会话与 iframe 消息语义。
+  3. 宿主侧栏承载当前词库、可用词数、历史最高分 / 已玩、玩法说明与返回；移动端侧栏隐藏，卡片内保留原信息与返回，避免同一屏重复。
+  4. 平板 playing 的游戏框按画布比例自然高度、顶部对齐，不再撑满整屏形成大块空框。
+- **验证（本地）**：五档视口 375/412/768/1024/1280 无横向溢出、0 console error；375/412 为 `layout=mobile`、`holeCols=2`、唯一 x/y 各 2；768/1024/1280 为 `tablet-*`、`holeCols=4`、唯一 x 4 / y 1；412 与 1024 点击正确项均 `correct=1`。`npm run check`、`vite build`、`check:pwa` 通过；真机（iPad Safari / Android Chrome，含主屏幕 PWA）仍未验证，D-342 发布前置门禁继续有效。
+- **不改变**：D-340 Phaser / iframe 技术选型；D-341 游戏视觉三层边界与 `PALETTE` 例外；成绩可信性、题目生成、词库来源、iframe 消息协议（仅新增 `layout` 查询参数）；不部署 / 不 commit / 不 push。
+- **关联**：D-340、D-341、D-342、`docs/spec/14-UI设计规范.md` §2.6.1 / §2.15、`docs/spec/17-游戏模块.md` §8。
+
+#### D-344　游戏页平板端取消右侧信息栏，改沉浸单列（2026-12-29，用户按游戏设计师视角指出右侧栏无价值且挤占画面）
+
+- **状态**：已实施并本地验证；修订 D-343 第 1 / 3 条与 `docs/spec/14-UI设计规范.md` §2.6.1 打地鼠行、`docs/spec/17-游戏模块.md` §8 的「平板主区 + 侧栏」登记。
+- **背景**：D-343 把业务页的 `.gm-layout / .gm-main / .gm-side` 三端骨架直接套到打地鼠宿主页，导致平板端游戏进行中右侧常驻一列「当前词库 / 可用词数 / 历史最佳 / 玩法 / 返回」文字信息。用户指出：这是游戏页，不是管理后台；这些元信息在开始页与结算页看即可，游戏进行中放一列文字只会抢走画面、把游戏压成窄条。
+- **决策**：
+  1. **游戏页沉浸单列**：打地鼠及后续 Phaser 游戏页在平板端取消 `.gm-side` 右侧栏，游戏 iframe 占满主区；词库 / 最高分 / 玩法 / 返回等元信息只在开始页与结算页出现，游戏进行中不再常驻右侧文字栏。
+  2. **三端差异改由游戏画布与 HUD 体现**：移动端 `<768` 为 2×2 四洞（画布按 iframe 比例自适应，约 480×831/1081）；平板竖屏 `768–1023` 与平板横屏 `≥1024 landscape` 均为横向 4 洞，画布 720×H 按宿主 iframe 自适应（竖屏约 720×900、横屏约 720×533）。
+  3. **开始页 / 结算页**：平板横屏仍保留主卡横向化（插画 / 奖杯左、内容右），但不再有右侧信息栏。
+  4. **不改变**：玩法、题目生成、词库来源、成绩可信性、iframe 消息语义（仅移除宿主侧栏与 iframe 动态类名，`?layout=` 参数保留）。
+- **验证（本地）**：五档 375/412/768/1024/1280 侧栏 `display:none`、iframe 铺满主区（768 为 680×884、1024 为 848×628、1280 为 892×660），0 横向溢出、0 控制台错误；412 与 1024 点击正确项 `correct=1`；`npm run check` 163 文件 / 1008 项通过（`content-plan` 一次 15s 超时为磁盘/CPU 抖动，单独复跑与重跑通过）；`vite build` 通过。真机（iPad Safari / Android Chrome，含主屏幕 PWA）仍未验证，D-342 发布前置门禁继续有效。
+- **不改变**：D-340 Phaser / iframe 技术选型；D-341 游戏视觉三层边界与 `PALETTE` 例外；成绩可信性、题目生成、词库来源、iframe 消息协议；不部署 / 不 commit / 不 push。
+- **关联**：D-340、D-341、D-342、D-343、`docs/spec/14-UI设计规范.md` §2.6.1 / §2.15、`docs/spec/17-游戏模块.md` §8。
+
+#### D-345　打地鼠 D-342 冻结后视觉变更补登记（2026-12-29，事后补登；非追认、非倒签授权）
+
+- **状态**：补登记。所涉变更已落盘并完成本机自动化验证；真机验收【未执行】。本决策只补记事实，不新增功能、不放宽任何门禁。
+- **时间线（可复核证据 + 局限说明）**：
+  - 决策登记日期：D-342 / D-343 / D-344 在本文档对应条目标题中登记的日期均为「2026-12-29」，**仅有日期、无精确时分**。
+  - 用户反馈时间（三类：2×2 拥挤截图、底部提示条与喇叭重叠截图、「难看 / 参考成熟游戏 UI」文字）：来自本项目交互对话，**对话发生时间无法从当前工作区文件记录确认**（对话不存于仓库、无可靠时间戳来源），故只记为「D-342 冻结之后、D-343 / D-344 前后」，不填具体时刻。
+  - 视觉改动代码修改时间：打地鼠相关文件**均未提交**——`git log --all -- public/game/whack-a-mole src/core/whack-a-mole.ts src/ui/pages/WhackAMolePage.vue` 无任何提交，HEAD 为 2026-12-28 20:04:46；工作区 `git diff` 可证明这些改动当前存在，但不含时间戳，**具体代码修改时间无法从现有记录精确确认**。
+  - 文件 mtime（**仅辅助证据，不能单独证明先后**）：`public/game/whack-a-mole/index.html` 2026-12-29 14:49:52；`WhackAMolePage.vue` 13:30:29；`components.css` 13:24:06；`GameHubPage.vue` 2026-12-29 00:03:23；`router.ts` 2026-12-28 21:01:55。mtime 只反映「最后一次写入」，无法区分改动轮次，不足以单独证明事件先后。
+  - 可确证结论：这些改动发生在 D-342 冻结（登记日期 2026-12-29）之后，全部未提交、未真机验收；但**无法用现有记录精确到时分地证明每轮用户反馈与每次代码改动的先后**，此处如实记录、不作推断。
+- **与 D-342 的关系**：D-342 原文与门禁保持不变，本决策不改写 D-342，也**不构成对 D-342 冻结条款的追认、不追溯授权**。这些改动发生在冻结之后，属「用户逐轮反馈 + 执行落地」的既成事实，此处只做事后如实记录，使决策链与代码现状一致。
+- **改动分类（区分用户提出的目标 vs 执行方决定的实现细节）**：
+  - 用户提出的目标（有真实对话依据）：
+    1.「太拥挤」——移动端 2×2 间距过密（附截图）。
+    2.「竖屏底部提示条与右下角喇叭重叠」——提示条过长压到喇叭按钮（附截图）。
+    3.「画面难看 / 按游戏设计师视角、参考成熟游戏 UI」——整体质感与构图需提升。
+  - 由执行方决定的实现细节（用户未逐条指定，是达成上述目标的实现选择）：
+    1. 玻璃拟态材质参数（半透填充、上沿高光、玻璃边、内暗边、斜向 gloss 的具体取值）——为呼应 spec14 §2.13 Liquid Glass 语义而做的实现选择，用户未逐字要求「玻璃态」。
+    2. 非移动端背景竖向渐变 + 地平线 + 前景草地带 / 草叶 + 洞口接触阴影（解决「浮在一片绿」的空旷感）。
+    3. 移动端间距微调（列 / 行位、洞口与地鼠缩放、单词牌上移）的具体数值。
+    4. 移动端顶部「听单词 / 连击」工具条、HUD 计时秒数；底部提示条收窄、长文案换行、去冗余「点右下角」指路。
+- **不重复登记**：三端布局结构（2×2 / 横向 4 洞）、平板取消右侧栏、画布按 iframe 自适应等已在 D-343 / D-344 登记，本节不重述。
+- **不改变**：题目生成、计分、成绩可信性、词库来源、iframe 消息协议（launch / ready / answer / result / exit / error）；D-343 / D-344 的布局口径。
+- **验证（分开表述）**：
+  - 本机自动化（已执行并通过）：五档 375/412/768/1024/1280 无横向溢出、0 控制台错误；长单词 unfortunately(13) 不溢出；12 轮 iframes=0 / canvases=0；离线可开局、伪造 result 被拒、真实 170 分落库；npm run check 163 文件 / 1008 项通过；check:pwa ok=true。
+  - 真机验收：【未执行】iPad Safari / Android Chrome（含主屏幕 PWA）——D-342 门禁仍有效，本决策不代表已验收、不代表可部署。
+- **关联**：D-341、D-342、D-343、D-344、`docs/spec/14-UI设计规范.md` §2.13 / §2.15、`docs/spec/17-游戏模块.md` §8。
+
+#### D-346　游戏中心采用纯游戏卡片网格（2026-12-29，产品决定：去掉平板侧栏）
+
+- **状态**：已登记；对应代码改动（`GameHubPage.vue` 去侧栏）已存在于工作区。本决策只登记产品方向，不新增/重复修改代码。
+- **背景**：游戏中心页此前（T-239）设计为平板端「主区 + 侧栏」三端骨架，侧栏放「当前词库 / 本包成绩 / 说明」。经产品确认：当前游戏数量有限，游戏中心的主要任务是**选词库 + 选游戏**，独立侧栏只会挤压卡片区域、分散重点。
+- **决定**：
+  1. 游戏中心以「词库包选择 + 游戏卡片网格」为核心，**平板端不保留侧栏**。
+  2. 「本包成绩」等信息通过**游戏卡片上的成绩信息（`gh-card__stat` chip）**呈现，不再依赖独立侧栏；顶栏词库下拉仍显示当前包名与词数。
+- **设计原因**：游戏数量有限，纯卡片网格让页面重点清晰（选包 → 选游戏两步），避免侧栏挤压卡片区域、消耗页面可用空间。
+- **与历史方案的关系**：T-239 曾为游戏中心设计「主区 + 侧栏」，本次是**明确调整产品方向**（去除侧栏）。**保留 T-239 原记录，不删除、不改写历史**。
+- **范围边界**：D-346 **只涉及 `GameHubPage.vue`（游戏中心页）**；**不涉及打地鼠游戏页（`WhackAMolePage.vue`，其去侧栏见 D-344）**；不改变六款游戏的玩法、成绩计算逻辑与词库机制。
+- **一致性核对**：当前 `GameHubPage.vue` 模板（`hunk3/4`）已为纯卡片网格（`content wc-content > gh-grid > 卡片`），无 `aside` / `gm-layout` / `gh-foot` / `gh-hint`，与本决定一致；因此**只登记决策，不重复修改代码**。
+- **信息承接核对（卡片 vs 原侧栏）**：
+  - 已承接：①当前词库名 + 词数（顶栏下拉选项「包名（N 词）」）；②各游戏本包成绩（卡片 `gh-card__stat` chip，仅在有记录时显示）。
+  - **信息差异（如实列出，不擅自增加新功能）**：原侧栏/被删内容中的两句说明性文案——「所有游戏都用「<包名>」练习；切换词库不影响背单词进度」（原 `gh-hint`）与「成绩只存本机，按词库包分别记录；游戏不改动背单词进度与学习记录」（原 aside 注 / `gh-foot`）——以及空状态提示「还没有成绩记录…」在纯卡片网格中**不再显示**。是否以其他方式补回，另行决策，本决策不包含。
+- **不改变**：D-337（游戏中心独立 tab + 切包指针）、D-343/D-344（打地鼠布局）、六款游戏玩法/成绩/词库、PWA 缓存、路由。
+- **关联**：D-337、D-344（打地鼠页去侧栏，范围不同）、`TASKS.md` T-239（历史方案，保留）、`src/ui/pages/GameHubPage.vue`。
+
+#### D-347　登记 `docs/reports/` 为正式目录，并固化游戏界面测试方法论（2026-12-29，用户拍板）
+
+- **背景**：游戏中心盘点报告按任务书写入 `docs/reports/游戏中心现状与后续开发路线规划.md` 后，`npm run check:static` 的 `check:layout` 报 `FAIL path not allowed by manifest`（`docs/layout.manifest.json` 的 `allow` 只覆盖 `^docs/spec/\d{2}-.+\.md$`）。按 AGENTS §三与 D-080，新增目录须先有决策并登记 manifest 与 `docs/spec/00`。用户拍板：登记为正式目录（而非移入 `delivery/`），并要求把本轮真正奏效的游戏测试方法固化进测试规范，避免下次再靠肉眼看缩放截图。
+- **决策**：
+  1. **新增目录 `docs/reports/`**：存放**长期保留**的阶段盘点、现状审计与路线规划类报告（与 `delivery/` 的一次性快照区分）。仅允许 Markdown；不进生产构建；不作为规格真源（真源仍是 `docs/spec/` 与 `DECISIONS.md`）。
+  2. **manifest 扩规则**：`allow` 增 `^docs/reports/.+\.md$`。
+  3. **spec00 同步登记**：目录表新增 `docs/reports/` 行；§2.3 AI 产出物表把「长期保留的阶段盘点/路线规划报告」指向本目录，与「一次性审计/评审报告 → `delivery/`」并列区分。
+  4. **固化游戏测试方法论**（写入 `docs/spec/11-工程运行规范.md` 新增 §2.6）：**不只记本轮**，而是整合本项目历次游戏测试的既成经验——T-239 的 MBT 状态机遍历与 SBTM charter、canvas 投影坐标真实点击（有头 + `page.mouse.click`，不调内部函数）、12 轮进出资源泄漏定位（iframe 在 message 回调内同步卸载导致文档被持有）、HTTPS 本地 CA 真机前置、`content-plan` 并发超时判别——并**优先复用已有脚本资产**（`delivery/qa-2026-12-28-game/scripts/`、`delivery/whack-a-mole-2026-12-28/scripts/`、`tests/browser/`），不另造测试框架。本轮新增的关键一条是「几何量化优先于截图目检」：靠它才发现肉眼看缩放截图完全看不出的缺陷（平板竖屏四洞净距仅 2px、洞口左右各超出画布 4px）。要点：
+     - **多设备模拟**：有头浏览器 + snake_case 参数（`has_touch` / `is_mobile` / `device_scale_factor`）+ iOS / Android / iPadOS 真实 UA，覆盖 iPhone SE/14、Pixel、iPad 竖/横、iPad Pro、桌面；触屏档用 `touchscreen.tap`，桌面档用 `page.mouse.click`。
+     - **几何量化**：计算洞口 / 地鼠 / 单词牌 / 提示条 / 按钮的包围盒，判横向净距、上下排净空、元素间隙、四边留白、是否越界；阈值净距 ≥14px、间隙 ≥6px、不越界、触控 ≥44 CSS px。
+     - **测量必须读真值**：Phaser `Graphics` 不计入 `getBounds()`，游戏须导出 `scene.HS/MS/moleLabelW/holePositions`；**测试脚本禁止自行假设实现常量**（本轮因脚本写死旧 `HS=1.08` 得出 -12px 的假结论）。
+     - **完整一轮玩法 + 退出断言**：进入 → 开始 → 核心交互命中并计分 → 结算 → 退出，退出后断言 `iframes=0 / canvases=0`；SBTM 先定 charter，避免 aimless clicking。
+     - **噪声白名单**：自签证书导致的 SW 注册 `SecurityError`、R2 内容域名（`ket2-audio.*`）请求、离线 `ERR_INTERNET_DISCONNECTED`、`content-plan.test.mjs` 并发 15s 超时（单跑数秒通过）均不计为游戏缺陷。
+     - **门禁失败先定真因**：`npm run check` 为三路并行（§3.6 / D-232），`check:static` 失败会连带 SIGTERM 使 typecheck/test 显示 exit 1，须单独复跑再下结论。
+  5. **游戏测试必含项**：任何新增游戏在宣布「视觉 / 交互通过」前，必须跑完 §2.6 的多设备几何诊断与历次经验清单；仅有五档「无溢出 + 无 console error」不算合格。真机项目另见 `docs/spec/10` §10 与 `docs/spec/17` §8。
+- **不改变**：既有目录契约其余条目、`delivery/` 的一次性快照定位、门禁脚本逻辑本身。
+- **验证**：`npm run check:layout` 通过；`npm run typecheck` 通过；`npm run test` 163 文件 / 1008 项通过；几何修复后 7 设备诊断 `issues` 全空（手机净距 66px、平板竖屏 16px、横屏 20px，无裁切，触控 145–260px）。
+- **关联**：D-080（单一真源）、D-174（design/preview 口径）、D-341（游戏视觉接入规范）、`docs/spec/00`、`docs/spec/11` §2.6、`docs/spec/17` §7–§8、`docs/layout.manifest.json`。
+
+#### D-348　Phase 3A：游戏中心唯一注册表、游戏词库独立与听音连单词归位（2026-12-30，用户审核通过后授权实施）
+
+- **背景**：Phase 3A 只读审查发现——游戏清单散落 7 处且漂移（`App.vue` 的 `RAIL_GAMES_ROUTES` 与 `AppTabbar.vue` 的 `GAMES_SUBPAGES` 漏 `whackAMole`、`listenMatch`）；听音连单词挂 `/learn/` 下且返回背单词；`currentGamePackId` 未初始化时隐式跟随背词包；听音辨图（G4）因图源质量差被用户下架；连连看退出路径有疑点。
+- **决定**：
+  1. **唯一游戏注册表** `src/services/game/registry.ts`（D-348）：`GAME_DEFS`（5 款：word-connect-3d / town-3d / listen-match / memory-match / whack-a-mole）、`GAME_ROUTE_NAMES`、`GAME_SHELL_IDS`。`router.ts` 由 `GAME_DEFS` 派生 `path` / `name`（页面组件仍在 `router.ts` 显式绑定，不做动态组件注册）；`GameHubPage` 卡片、`App.vue` `RAIL_GAMES_ROUTES`、`AppTabbar.vue` `GAMES_SUBPAGES` 均取自注册表；`scripts/check-ui.mjs`、`scripts/lib/page-audit.mjs` 保留静态镜像，由 `src/services/game/registry.test.ts` 断言一致（不为 `.mjs` 直接读 TS 引入构建工具）。
+  2. **游戏词库独立**：`getGamePackId` 改为纯读（只认有效 `currentGamePackId`，不再回退学习包）；新增 `ensureGamePackId(db)`——指针未初始化或指向已卸载词库时按「当前学习包（若已安装）→ 最早安装包」播种/修复并写回 `currentGamePackId`（绝不动 `currentPackId`）；新增 `resolveGamePackForRoute(db, routePackId)` 明确「路由参数与游戏指针」同步规则（有效路由参数为准并写回；无效则用 `ensureGamePackId`）。`router.beforeEach` 对全部游戏路由执行同步并重定向（无可用词库回 `/games`）；`GameHubPage` 加载时也调用 `ensureGamePackId`；游戏内换词库写 `setGamePackId`（听音连单词 `startWithPack` 已补）。
+  3. **听音连单词归入游戏中心**：路由迁到 `/games/:packId/listen-match`（name 仍 `listenMatch`），旧 `/learn/:packId/listen-match` 仅保留 `redirect` 兼容跳转；`goBack` 回游戏中心、按钮文案「返回游戏中心」；`AppTabbar.vue` 的 `WORDS_SUBPAGES` 移除 `listenMatch`（归 `GAME_ROUTE_NAMES`）；`WordsPage` 快捷入口改用 `ensureGamePackId` 取游戏词库，不覆盖游戏选择。
+  4. **听音辨图下架**：从注册表、游戏中心卡片、游戏路由与页面审计清单移除；旧 `/games/:packId/image-choice` 保留 redirect 回 `/games`；保留 `QuizPage` 的 `imageChoice` 题型、`src/core/image-choice*.ts`、`src/services/game/image-choice.ts` 与 `localStorage ket2:game:image-choice:*` 历史成绩；`ImageChoicePage.vue` 保留但不路由。
+  5. **连连看退出**：宿主「返回游戏中心」改为**立即离开**，不再等待 iframe 上报成绩（实测 3D 渲染占满主线程时，等待 + 兜底计时器会被拖到 0.8–6.8s，表现为「点了返回没反应」）；因此**宿主主动退出不落成绩**。游戏内「退出本局」仍上报 `abandoned + reason=exit`，经既有校验后落库并回游戏中心。`LEVEL_RESULT_SENT` 门禁保持不放宽，消息协议与来源校验不变。
+- **不改变**：游戏玩法、供词、成绩机制、iframe 消息协议安全边界、Three.js/Phaser 游戏内部实现；不建 GameShell（属 Phase 3B）。
+- **验证**：`npm run check`（164 文件 / 1015 项通过）、`npm run check:static` 0、`npm run typecheck` 0；有头浏览器验收结果见交付报告。
+- **关联**：D-337（本决策修订其「未初始化时跟随背词包」口径，其余保留）、D-341、D-347、`docs/spec/17-游戏模块.md`、`docs/spec/18-听音连单词.md`、`src/services/game/registry.ts`。
+
+#### D-349　引入 awesome-gamedev-agent-skills 的 Phaser 4 子集作为技术知识补充（2026-12-30，用户审核调研报告后批准部分引入）
+
+- **背景**：调研报告 `delivery/research/2026-12-30-awesome-gamedev-agent-skills-调研.md`（本地物，不进 Git）评估上游 `gamedev-skills/awesome-gamedev-agent-skills`（Apache-2.0，82 个技能 + router）：仅 `phaser-core`、`phaser-arcade-physics` 与项目 Phaser 4.3.0 精确匹配；其余引擎/玩法/工作流技能与项目不匹配，`threejs-*` 针对 r188 与项目 r128 不兼容，工作流技能与 `TASKS.md`/D-080 冲突。
+- **决定**：
+  1. **只引入 2 个常驻技能**：`phaser-core`、`phaser-arcade-physics`，复制完整目录（`SKILL.md` + `references/`：`scene-flow.md`、`bodies-and-collision.md`）到项目现有技能目录 `.reasonix/skills/`（与 `antislop-layoutmobile` / `better-layout` / `visual-design-foundations` 同目录）；**不引入** `router` 与其他 77 个技能；`game-feel`、`create-game-assets`、`audio-design` 按需暂缓，`threejs-*` 待 T-240 解冻 / three 0.188 落地后再评估。
+  2. **固定上游版本**：上游 `main` @ `07bce98d05ba2a91b191a1e5fc543d9ea53dc6d1`（2026-12-27，晚于 release v3.1.0，含 `phaser-arcade-physics` 的 Phaser 4.3.0 复测修正）；两个技能目录随附上游 `LICENSE`（Apache-2.0）与 `NOTICE` 归属副本。
+  3. **定位与边界**：技能只作 Phaser 4.3.0 API 与常见坑的技术参考，不是项目管理者；**不改变** `TASKS.md` 唯一任务清单、`DECISIONS.md`、D-347（`docs/spec/11` §2.6 游戏测试方法论）、D-340（Phaser 4.3.0 + iframe 隔离 + 本地 vendor，不把 Phaser 打进 Vue 主包）、D-341（游戏视觉三层边界）、D-342/D-343/D-344（阶段冻结与三端布局）。技能示例中的 ESM `import Phaser`、`node --test`、`window.game` 钩子不得照搬，须按项目全局 script + iframe + postMessage + Vitest + D-347 适配。
+  4. **目录与忽略规则**：`.reasonix/` 被 `.gitignore` 忽略（第 69 行），两个技能为本地技能（不进 Git）；`docs/layout.manifest.json` 当前无 `.reasonix` 规则，`check:layout` 不扫描被忽略文件。若未来需要版本化/共享技能，另立决策处理（取消忽略与 manifest 规则）。
+- **不改变**：`AGENTS.md`、`package.json`/依赖、游戏代码/CSS/UI/通信协议/规则；不启动 Phase 3B、不解冻 T-240。
+- **验证**：复制文件 SHA-256 与上游源文件一致；`npm run check:layout`、`npm run check` 结果见交付报告。
+- **关联**：D-098（开源复用与调研记录）、D-340、D-341、D-347、`delivery/research/2026-12-30-awesome-gamedev-agent-skills-调研.md`、`.reasonix/skills/phaser-core/`、`.reasonix/skills/phaser-arcade-physics/`。
+
+#### D-350　游戏体验修复与界面整理（0.1.85 / 0.1.86，2026-12-30，用户逐轮反馈后授权实施）
+
+- **背景**：0.1.84 上线后用户逐条反馈：小镇听音送货要手动点「听一听」且无下一关；打地鼠首次不自动读音、中文释义压在最底部、敲中后没有词义反馈；翻牌记忆牌面过小、右侧说明栏挤占面积；游戏中心顺序不符合使用频率；背单词首页仍保留已迁走的「听音连单词」入口，与游戏中心重复；听音连单词左侧喇叭在竖屏平板上达 132px、右上角词库入口为实底无玻璃质感。
+- **决定**：
+  1. **游戏中心展示顺序**（0.1.85）：以唯一来源 `src/services/game/registry.ts` 的 `GAME_DEFS` 数组顺序为准，调整为**听音连单词 → 英语打地鼠 → 单词连连看 → 小镇听音送货 → 翻牌记忆**；Hub 卡片、路由派生、Tab 高亮、preload 随之生效，`registry.test.ts` 顺序断言同步。不在页面层单独排序。
+  2. **小镇听音送货**（0.1.85）：`nextTask()` 末尾调用 `playWord(current)`，换题即自动朗读（被浏览器自动播放策略拦截时仍可点「听一听」重听）；`Town3DPage` 新增 `level` 状态与 `nextLevel()`，结算页标题带关号（「第 N 关送完啦！」），主按钮「下一关」推进关号，另留「再玩本关」「返回游戏中心」。单局目标仍为送达 10 单，不引入无尽关卡。
+  3. **英语打地鼠**（0.1.85）：移除首次进局时 `audioUnlocked` 的前置拦截，进题即自动朗读（`onBlocked` 回调保留手动重听提示）；中文释义提示条从屏幕最底部 `H - 33` 上移至 `HUD_DY + 84`（HUD 正下方），`hudBoxes.hintBox` 同步；`playHitFx` 新增 `zh` 参数，命中时在屏幕上部弹出大号中文释义卡片（新增 `PALETTE.zhCardBg`），命中即见词义。
+  4. **翻牌记忆布局**（0.1.85）：playing 阶段改单列——隐藏右侧 `.gm-side` 说明栏，步数与已配对回到顶部内联 `.mm-hud`；牌阵宽度上限由固定 `--content-max`（760px）改为按可用高度反推 `min(100%, calc(100dvh - 260px))`，保证 3:4 卡片尽量放大且不纵向溢出。
+  5. **去掉背单词首页重复入口**（0.1.86）：`WordsPage` 删除「学习工具」区的听音连单词卡片、`goListenMatch()` 及不再使用的 `ensureGamePackId` 导入。听音连单词已由 D-348 迁入游戏中心，**游戏中心是其唯一入口**；`.stats` 为 2 列网格，删除后「词汇表 + 错题本」两张卡正好填满。
+  6. **听音连单词喇叭尺寸解耦**（0.1.86）：新增局部令牌 `--lm-audio-size`，与行高令牌 `--lm-row` 解绑——喇叭原跟随行高在竖屏平板被放大到 `tap-opt × 2 + space-2`（132px），现三档分别为手机 `--tap-btn`、平板 `--tap-opt`、竖屏平板 `calc(--tap-opt + --space-2)`；`.lm-card` 第一列与 `.lm-audio` 同步改用该令牌，行高保持原宽松度。实测：竖屏平板 133 → 70px、横屏 62px、手机 56px，均高于 44px 触控下限。
+  7. **词库入口玻璃化**（0.1.86）：`.gh-packbar` 与 `.gp-pack__store` 由 `var(--color-surface)` 实底改为 §2.13 静态玻璃配方（`--glass-gloss, --glass-fill` + `--border-w solid --glass-border` + 上沿 `--glass-border-strong` + 内高光/内暗边 + `--shadow-card`），与全站 `.card` 一致；**不使用实时 `backdrop-filter`**（内容卡，背后是静态环境层）。
+  8. **仓库洁癖**：`.gitignore` 新增 `public/game/phaser-probe/`（Phase 2A 开发探针，1.6MB，非正式游戏）与 `design/preview/*/vendor/`（调研原型第三方库副本，10.8MB）两条规则；正式游戏资产（`public/game/<id>/` 的 art/css/models/vendor）仍入库。
+- **不改变**：游戏玩法与规则（小镇仍是送达 10 单 / 打地鼠题数节奏不变）、`answer` / `result` 通信协议、`gameSessionId`、成绩复算与一次性结算、iframe 60ms 延迟卸载；D-340（Phaser 4 + iframe 隔离 + 本地 vendor）、D-341（视觉三层边界）、D-348（唯一注册表与游戏词库独立）。
+- **验证**（实测）：`npm run check` **164 文件 / 1015 项全过**；`npm run typecheck`、`npm run check:static` 通过；`npm run build` 通过（0.1.86 入口 `assets/index-0o7N1py9.js`）；五款游戏冒烟 `scripts/game-smoke.mjs` 全 PASS（town 12 项含下一关/再玩本关、whack 缓冲×DPR=2、memory 配完进结算、listen 完成一轮、word-connect 退出回中心且 iframe 已卸载），`pageErrors: 0`；**0.1.86 已部署生产** `ket2.pages.dev`（三款游戏资源 200、探针 404）。
+- **关联**：D-340、D-341、D-347、D-348、`docs/spec/17-游戏模块.md` §7–§8、`docs/spec/14-UI设计规范.md` §2.15、`scripts/game-smoke.mjs`、`src/ui/components/GamePackSwitch.vue`。
 
 ## 3. 变更协议
 

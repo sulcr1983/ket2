@@ -37,6 +37,7 @@
     "^\\.(editorconfig|env\\.example|gitattributes|gitignore)$",
     "^(index\\.html|package(-lock)?\\.json|tsconfig\\.json|vite\\.config\\.ts|vitest\\.config\\.ts)$",
     "^docs/spec/\\d{2}-.+\\.md$",
+    "^docs/reports/.+\\.md$",
     "^docs/layout\\.manifest\\.json$",
     "^docs/archive/.+\\.md$",
     "^docs/assets/.+\\.(svg|png|jpg|jpeg|webp)$",
