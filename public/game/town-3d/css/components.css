@@ -1,0 +1,7154 @@
+/* ============================================================
+   小S英语 V3 · 墨玉方向（业务 UI 样式）
+   规格依据：docs/spec/12-前端UI设计.md + docs/spec/14-UI设计规范.md
+   约束：只允许引用语义令牌，禁止硬编码 hex / 裸 px 尺寸
+   外壳样式见 proto-shell.css（G1 拆分）
+   ============================================================ */
+
+/* ---------- 应用令牌（标准 / 大字体两档） ---------- */
+.app {
+  position: relative;
+  width: 100%;
+  /* 确定高度：容器查询（container-type: size）与 orientation 判定都依赖它 */
+  height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  /* D-227：静态极光环境层（无动画/无额外 DOM）；玻璃卡透过半透明填充与环境色叠色 */
+  background-color: var(--color-bg);
+  background-image: var(--ambient-bg);
+  background-repeat: no-repeat;
+  background-attachment: local;
+  color: var(--color-text);
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+  /* 三档响应式的查询锚点（spec 14 §6：断点一律用容器查询） */
+  container-type: size;
+  container-name: app;
+}
+
+.app h1,
+.app h2,
+.app h3,
+.app p {
+  margin: 0;
+}
+
+/* 跳转主内容（spec 14 §3.11，D-214）：默认移出视口，键盘聚焦时落回左上 */
+.skip-link {
+  position: absolute;
+  left: var(--space-3);
+  top: var(--space-2);
+  z-index: var(--z-sheet);
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-ctl);
+  background: var(--color-primary);
+  color: var(--color-on-primary);
+  font-size: var(--fs-meta);
+  font-weight: var(--fw-semibold);
+  text-decoration: none;
+  transform: translateY(calc(-100% - var(--space-6)));
+  transition: transform var(--dur-fast) var(--ease-out);
+}
+
+.skip-link:focus {
+  transform: translateY(0);
+}
+
+/* 主内容 landmark 包裹 RouterView，保持原 flex 高度链（D-214） */
+.app__main {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.app__main:focus {
+  outline: none;
+}
+
+/* ---------- 页面骨架 ---------- */
+/* 页面根容器（原型 .screen 的布局部分；演示用的 display:none / .is-on 不搬） */
+.screen {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+  min-height: 0;
+  height: 100%;
+}
+
+.hero {
+  position: relative;
+  flex: 0 0 auto;
+  padding: 14px var(--page-pad) 56px;
+  color: var(--color-on-primary);
+  background:
+    radial-gradient(120% 90% at 88% 0%, rgba(167, 227, 198, 0.16) 0%, rgba(167, 227, 198, 0) 60%),
+    linear-gradient(158deg, var(--color-primary) 0%, var(--c-brand-500) 100%);
+  border-radius: 0 0 30px 30px;
+  overflow: hidden;
+}
+
+.hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(circle at 1px 1px, rgba(167, 227, 198, 0.22) 1px, transparent 0);
+  background-size: 22px 22px;
+  opacity: 0.35;
+  pointer-events: none;
+}
+
+.hero > * {
+  position: relative;
+  z-index: var(--z-content);
+}
+
+.hero--plain {
+  padding-bottom: 40px;
+}
+
+.topbar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: var(--topbar-h);
+}
+
+.topbar__title {
+  flex: 1;
+  min-width: 0;
+  font-size: var(--fs-h2);
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.topbar__sub {
+  display: block;
+  font-size: var(--fs-meta);
+  font-weight: var(--fw-semibold);
+  opacity: 0.72;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.iconbtn {
+  width: var(--icon-btn);
+  height: var(--icon-btn);
+  border-radius: var(--radius-pill);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  background: var(--color-on-dark-faint);
+  color: inherit;
+}
+
+.iconbtn--plain {
+  background: var(--color-surface);
+  color: var(--color-text);
+  border: 1px solid var(--color-line);
+}
+
+.hero__eyebrow {
+  margin-top: 18px;
+  font-size: var(--fs-meta);
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: var(--color-primary-container);
+}
+
+.hero__headline {
+  margin-top: 6px;
+  font-size: var(--fs-h1);
+  line-height: var(--lh-tight);
+  letter-spacing: -0.02em;
+}
+
+.hero__meta {
+  font-size: var(--fs-body);
+  color: var(--color-on-dark-base);
+  text-wrap: pretty;
+}
+
+.content {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  /* 顶栏与首个内容块之间必须留白；上浮内容自带负外边距，不重复加 */
+  padding: var(--sticky-gap) var(--page-pad) 24px;
+}
+
+.content--float {
+  padding-top: 0;
+  /* D-110：上浮 34px 在 768 会把卡片顶部压进 hero 圆角被裁，降到 20px */
+  position: relative;
+  z-index: var(--z-content);
+}
+
+.content--page {
+  padding: 0;
+  gap: 0;
+}
+
+.content__body {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 0 var(--page-pad) 24px;
+  margin-top: -34px;
+  position: relative;
+  z-index: var(--z-content);
+}
+
+/* D-151：磨砂玻璃底 —— 半透明 + backdrop 模糊让内容从底下透出来，
+   配顶部内高光（模拟玻璃上沿受光）与朝内容的柔和外阴影（把导航从页面抬起）。
+   这里的 rgba 是磨砂玻璃所需的固定 alpha，不是随手硬编码的品牌色。 */
+/* D-151：磨砂玻璃底；D-227 Liquid Glass 升级为悬浮玻璃胶囊：
+   左右/下留 10px（下叠加 safe-area），四边 1px 白色高光边（上沿更亮）+
+   内高光/内暗边 + 上浮阴影；高度仍 --tabbar-h（check:pages 量 64px）。 */
+.tabbar {
+  flex: 0 0 auto;
+  display: flex;
+  height: var(--tabbar-h);
+  margin: 0 10px calc(10px + env(safe-area-inset-bottom, 0px));
+  padding-bottom: 0;
+  background: var(--glass-fill-nav);
+  -webkit-backdrop-filter: var(--glass-blur-nav);
+  backdrop-filter: var(--glass-blur-nav);
+  border: 1px solid var(--glass-border);
+  border-top-color: var(--glass-border-strong);
+  border-radius: var(--radius-card);
+  box-shadow:
+    inset 0 1px 0 var(--glass-highlight),
+    inset 0 -1px 0 var(--glass-shade),
+    0 12px 30px -14px rgba(8, 41, 31, 0.34);
+}
+
+.tab {
+  flex: 1;
+  position: relative;
+  /* isolation 建新堆叠上下文：激活胶囊伪元素用 z-index:-1 时只落在本按钮内，
+     不会穿到 tabbar 背景之后（否则胶囊会整块消失）。 */
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  font-size: var(--fs-tab);
+  font-weight: 600;
+  color: var(--color-text-subtle);
+  transition: color var(--dur-fast) var(--ease-out);
+}
+
+/* D-151：当前页 = 薄荷渐变胶囊底（用伪元素实现，不新增类名） */
+.tab.is-active::before {
+  content: "";
+  position: absolute;
+  inset: 6px 8px;
+  z-index: -1;
+  border-radius: 16px;
+  /* D-227：激活胶囊 = 玻璃白底（透出底栏玻璃），内高光 + 轻阴影 */
+  background: var(--glass-tab-on-bg);
+  box-shadow:
+    inset 0 1px 0 var(--glass-highlight),
+    inset 0 -1px 0 var(--glass-shade),
+    0 2px 6px rgba(8, 41, 31, 0.1);
+}
+
+.tab.is-active {
+  color: var(--color-primary);
+  font-weight: 700;
+}
+
+.tab svg {
+  width: 22px;
+  height: 22px;
+  transition: transform var(--dur-fast) var(--ease-out);
+}
+
+/* 激活时图标微微抬起并放大，与胶囊底呼应 */
+.tab.is-active svg {
+  transform: translateY(-1px) scale(1.06);
+}
+
+/* D-151：胶囊底已足够指示当前页；原来的 18×3 小横线与之叠加显得廉价，停用。
+   模板中的 .tab__dot 节点保留（不改 DOM），仅不再显示。 */
+.tab__dot {
+  display: none;
+}
+
+/* D-227 Liquid Glass：玻璃填充 + 斜向 gloss（多层 background，位于内容之下）
+   + 1px 白色高光边 + 上沿内高光 / 下沿内暗边 + 落地阴影。
+   内容卡不用实时 backdrop-filter（背后是静态 --ambient-bg，模糊无收益且耗 GPU）。 */
+.card {
+  background: var(--glass-gloss), var(--glass-fill);
+  border: 1px solid var(--glass-border);
+  border-top-color: var(--glass-border-strong);
+  border-radius: var(--radius-card);
+  box-shadow:
+    inset 0 1px 0 var(--glass-highlight),
+    inset 0 -1px 0 var(--glass-shade),
+    var(--shadow-card);
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.card--float {
+  box-shadow:
+    inset 0 1px 0 var(--glass-highlight),
+    inset 0 -1px 0 var(--glass-shade),
+    var(--shadow-float);
+}
+
+/* D-242：首页底部查词入口——Liquid Glass 半透明玻璃胶囊，复用 sky 色调卡片与 tileicon；
+   放在首页内容列末尾，靠 --glass-* 令牌形成半透明+高光边+上浮阴影，不硬编码色值。 */
+.lookup-dock {
+  width: 100%;
+  flex-direction: row;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-3) var(--space-4);
+  text-align: left;
+  color: var(--color-text);
+  cursor: pointer;
+}
+.lookup-dock .tileicon {
+  flex: 0 0 auto;
+}
+.lookup-dock .grow {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 2px;
+}
+.lookup-dock .entry__name {
+  font-size: var(--fs-h3);
+  font-weight: var(--fw-bold);
+}
+.lookup-dock .entry__sub {
+  font-size: var(--fs-meta);
+  color: var(--color-text-muted);
+}
+.lookup-dock > .ui-icon,
+.lookup-dock > svg {
+  flex: 0 0 auto;
+  color: var(--color-accent-sky);
+}
+
+/* ---------- 色调卡片：一套参数化，替代 4 个重复变体（S6） ----------
+   D-227：改为同色系半透明玻璃填充 + 同色轻外阴影（修订 D-152「无外阴影」）；
+   不再单色平涂。变体只赋 2 个变量（填充/阴影），玻璃边统一用 --glass-border；新增色调只加一行。 */
+.card--tint,
+.card--sky,
+.card--violet,
+.card--amber,
+.card--coral {
+  background: var(--glass-gloss), var(--card-tone-bg, var(--glass-fill-mint));
+  border-color: var(--glass-border);
+  border-top-color: var(--glass-border-strong);
+  box-shadow:
+    inset 0 1px 0 var(--glass-highlight),
+    inset 0 -1px 0 var(--glass-shade),
+    var(--card-tone-shadow, var(--shadow-tint-mint));
+}
+
+.card--tint {
+  --card-tone-bg: var(--glass-fill-mint);
+  --card-tone-shadow: var(--shadow-tint-mint);
+}
+
+.card--sky {
+  --card-tone-bg: var(--glass-fill-sky);
+  --card-tone-shadow: var(--shadow-tint-sky);
+}
+
+.card--violet {
+  --card-tone-bg: var(--glass-fill-violet);
+  --card-tone-shadow: var(--shadow-tint-violet);
+}
+
+.card--amber {
+  --card-tone-bg: var(--glass-fill-amber);
+  --card-tone-shadow: var(--shadow-tint-amber);
+}
+
+.card--coral {
+  --card-tone-bg: var(--glass-fill-coral);
+  --card-tone-shadow: var(--shadow-tint-coral);
+}
+
+.card--row {
+  flex-direction: row;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 16px;
+  text-align: left;
+  width: 100%;
+}
+
+.card__title {
+  font-size: var(--fs-h2);
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.section-title {
+  font-size: var(--fs-meta);
+  font-weight: 600;
+  color: var(--color-text-muted);
+  margin: 4px 2px 0;
+}
+
+.muted {
+  font-size: var(--fs-body);
+  color: var(--color-text-muted);
+}
+
+.meta {
+  font-size: var(--fs-meta);
+  color: var(--color-text-subtle);
+}
+
+/* 读屏专用文本（T-065）：视觉隐藏但仍被辅助技术朗读，用于给图标/按钮补充说明。
+   标准写法，不参与视觉布局，也不得用于承载可见正文。 */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ---------- 按钮 ---------- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  min-height: var(--tap-btn);
+  padding: 0 20px;
+  border-radius: var(--radius-ctl);
+  font-size: var(--fs-body);
+  font-weight: 700;
+  transition: transform var(--dur-fast) var(--ease-out), background var(--dur-fast) var(--ease-out);
+}
+
+.btn--block {
+  width: 100%;
+}
+
+.btn--primary {
+  background: var(--color-primary);
+  color: var(--color-on-primary);
+  /* D-227 Liquid Glass：主按钮保留实底（白字对比稳定），加内高光 + 接触/环境双层阴影 */
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.28),
+    0 2px 4px rgba(8, 41, 31, 0.1),
+    0 12px 22px -12px rgba(13, 59, 46, 0.55);
+  transition:
+    transform var(--dur-fast) var(--ease-out),
+    background var(--dur-fast) var(--ease-out),
+    box-shadow var(--dur-fast) var(--ease-out);
+}
+
+.btn--primary:active {
+  transform: translateY(1px);
+  background: var(--color-primary-deep);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.2),
+    0 1px 2px rgba(8, 41, 31, 0.12),
+    0 6px 12px -10px rgba(13, 59, 46, 0.5);
+}
+
+.btn--secondary {
+  background: var(--color-surface);
+  color: var(--color-primary);
+  border: 1px solid var(--color-control-border);
+  box-shadow: 0 1px 2px rgba(8, 41, 31, 0.05), 0 6px 14px -10px rgba(8, 41, 31, 0.2);
+}
+
+/* 列表项强调行动（D-125 / spec 14 §3.1）：浅主色底 + 主色字 + 主色描边。
+   用于列表/卡片内的关键行动（安装、更新），把实底主色让给页面级唯一 .btn--primary。
+   实测原状态同屏 19 个 .btn--primary，焦点完全分散。 */
+.btn--list {
+  background: var(--color-primary-container);
+  color: var(--color-primary);
+  border: 1px solid var(--color-primary);
+}
+
+.btn--ghost {
+  background: transparent;
+  color: var(--color-text-muted);
+  font-weight: 600;
+}
+
+.btn--danger {
+  background: var(--color-state-danger-container);
+  color: var(--color-on-danger);
+  border: 1px solid var(--color-state-danger-border);
+}
+
+.btn--sm {
+  min-height: var(--tap-min);
+  padding: 0 14px;
+  font-size: var(--fs-body);
+  border-radius: 12px;
+}
+
+/* D-254：按住才生效的按钮（拼写「看一眼」→「按住看拼写」）。
+   长按必须先屏蔽系统手势，否则移动端长按会触发文本选择 / 复制气泡 / 双击缩放，
+   「按住看」就变成了「长按选中」。`touch-action: manipulation` 保留滚动：
+   手指滑走时浏览器发 pointercancel，页面据此隐藏拼写，是期望行为。 */
+.btn--hold {
+  touch-action: manipulation;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+
+.btn--hold:active {
+  background: var(--color-primary-container);
+  color: var(--color-primary);
+}
+
+/* 按住期间揭示的完整拼写是当下唯一焦点，按 D-143 强调档处理（主色 + 粗体，不放大字号） */
+.meta.is-peeked {
+  color: var(--color-primary);
+  font-weight: var(--fw-bold);
+}
+
+.link {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  /* 2026-12-11：诊断发现「本次关卡 · 调整」按钮宽度 < 40px（只有 32px），
+     窄文字链接的触控面不够。补 min-width 而不是改字号。 */
+  min-width: var(--tap-min);
+  justify-content: center;
+  min-height: var(--tap-min);
+  font-size: var(--fs-body);
+  font-weight: 600;
+  color: var(--color-primary);
+}
+
+/* ---------- D-157：词汇详情（Sheet 内）----------
+   原来是一串平铺的 p 标签，没有层次。现在拆成「词头卡 → 例句卡 → KPI 小卡 → 折叠数据」。
+   词头卡用墨玉底反白，让单词本身成为唯一主角；例句卡用左侧竖线做成引用块。 */
+.word-detail__head {
+  position: relative;
+  overflow: hidden;
+  background-color: var(--color-primary);
+  background-image:
+    linear-gradient(
+      90deg,
+      var(--hero-scrim-strong) 0%,
+      var(--hero-scrim-medium) 45%,
+      var(--hero-scrim-subtle) 100%
+    ),
+    var(--wd-hero-img, url('/assets/generated/hero-word-detail@2x.webp'));
+  background-size: cover;
+  background-position: right center;
+  background-repeat: no-repeat;
+  border-color: transparent;
+  color: var(--color-on-primary);
+  padding: var(--space-5);
+  gap: var(--space-2);
+}
+
+.word-detail__head .stem__word {
+  color: var(--color-on-primary);
+}
+
+.word-detail__head .stem__ph {
+  color: rgba(255, 255, 255, 0.72);
+}
+
+.word-detail__head .stem__zh {
+  color: var(--color-on-primary);
+  font-size: var(--fs-h2);
+}
+
+.word-detail__head .muted {
+  color: rgba(255, 255, 255, 0.78);
+  font-size: var(--fs-meta);
+}
+
+/* 深底上的收藏 chip 需要反色，否则灰字看不见 */
+.word-detail__head .chip--outline {
+  border-color: rgba(255, 255, 255, 0.4);
+  color: var(--color-on-primary);
+  background: rgba(255, 255, 255, 0.12);
+}
+
+/* 播放中：按钮外扩淡出环，替代「正在播放单词…」文字提示（不新增文案） */
+.word-detail__play {
+  position: relative;
+}
+
+.word-detail__play.is-playing::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: var(--radius-pill);
+  border: calc(var(--border-w) * 2) solid var(--color-on-primary);
+  animation: word-detail-play-ring var(--dur-enter) var(--ease-out) infinite;
+  pointer-events: none;
+}
+
+@keyframes word-detail-play-ring {
+  0% {
+    opacity: 0.55;
+    transform: scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.22);
+  }
+}
+
+/* D-242 详情页词头 hero 同款：单词图作整图 cover 铺底 + 同款 scrim 渐变遮罩（见 .word-detail__head），
+   文字浮上层；无图时 background-image 回退墨玉渐变。此处仅提升文字层级。 */
+.word-detail__head > .row,
+.word-detail__head > .stem__zh,
+.word-detail__head > .muted {
+  position: relative;
+  z-index: var(--z-content);
+}
+
+/* 例句卡：左侧竖线做引用块，与其它正文区分开 */
+.word-detail__quote {
+  border-left: 3px solid var(--color-accent-mint-border);
+  border-radius: var(--radius-row);
+  gap: var(--space-2);
+}
+
+.word-detail__quote .ex__en {
+  font-size: var(--fs-h2);
+  line-height: var(--lh-tight);
+}
+
+/* 状态 KPI：两个小卡并排，数值突出 */
+.word-detail__stats {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-2);
+}
+
+.word-detail__stats .card--stat {
+  padding: var(--space-3) var(--space-4);
+  gap: 2px;
+}
+
+/* ============================================================
+   D-242 词卡视觉重设计（全部引用令牌，无硬编码色值）
+   目标：词图立体、信息块语义色锚点、主释义突出、例句引用感
+   ============================================================ */
+
+/* 词图玻璃浮片：配图从平贴变为有厚度的立体卡（Liquid Glass §2.13） */
+.wordcard__figure {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 176px;
+  height: 176px;
+  padding: var(--space-1);
+  box-sizing: border-box;
+  border-radius: var(--radius-card);
+  background: var(--glass-gloss), var(--glass-fill);
+  border: 1px solid var(--glass-border);
+  box-shadow:
+    inset 0 1px 0 var(--glass-highlight),
+    inset 0 -1px 0 var(--glass-shade),
+    0 10px 24px -12px rgba(0, 0, 0, 0.22);
+}
+.wordcard__figure .scene {
+  position: relative;
+  z-index: var(--z-content);
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  object-fit: contain;
+  border-radius: calc(var(--radius-card) - var(--space-1));
+}
+
+/* D-290：详情 hero 居中版式（右侧不再空荡）；多义项/考纲平板横屏一行两列 */
+.word-detail__head--center {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+.word-detail__head-actions {
+  width: 100%;
+  justify-content: flex-end;
+}
+.word-detail__hero-main {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-2);
+  width: 100%;
+}
+
+/* 平板起 hero 两列：左词图、右文字，避免整宽居中后两侧大片空白。
+   无词图时保持单列居中（:has 仅在图存在时切换网格）。 */
+@container app (min-width: 768px) {
+  .word-detail__head--center .word-detail__hero-main:has(.wordcard__figure) {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    grid-template-areas:
+      'figure word'
+      'figure ph'
+      'figure zh'
+      'figure kid';
+    align-items: center;
+    justify-items: start;
+    column-gap: var(--space-6);
+    row-gap: var(--space-1);
+    text-align: left;
+  }
+
+  .word-detail__head--center .word-detail__hero-main > .wordcard__figure {
+    grid-area: figure;
+  }
+
+  .word-detail__head--center .word-detail__hero-main > .stem__word {
+    grid-area: word;
+  }
+
+  .word-detail__head--center .word-detail__hero-main > .stem__ph {
+    grid-area: ph;
+  }
+
+  .word-detail__head--center .word-detail__hero-main > .stem__zh {
+    grid-area: zh;
+  }
+
+  .word-detail__head--center .word-detail__hero-main > .muted {
+    grid-area: kid;
+  }
+}
+.wd-pair {
+  display: grid;
+  gap: var(--space-3);
+}
+/* D-292：真题练习——答错提示 + 选项更大更舒展 */
+.pick-hint {
+  margin: 0 0 var(--space-3);
+  padding: var(--space-2) var(--space-4);
+  border-radius: var(--radius-pill);
+  background: var(--color-state-danger-container);
+  color: var(--color-on-danger);
+  font-size: var(--fs-body);
+  font-weight: var(--fw-semibold);
+}
+.pick-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin-bottom: var(--space-3);
+}
+.pick-row .pick-hint {
+  margin: 0;
+}
+.pick-hint--ok {
+  background: var(--color-accent-mint-container);
+  color: var(--color-primary-deep);
+}
+.opts--single .opt {
+  padding: var(--space-4);
+  border-radius: var(--radius-card);
+  font-size: var(--fs-body);
+  font-weight: var(--fw-semibold);
+  transition:
+    transform var(--dur-fast) var(--ease-out),
+    box-shadow var(--dur-fast) var(--ease-out),
+    border-color var(--dur-fast) var(--ease-out);
+}
+.opts--single .opt:not(:disabled):hover {
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-card);
+  border-color: color-mix(in srgb, var(--color-primary) 30%, var(--color-control-border));
+}
+.opts--single .opt__key {
+  width: var(--opt-key-lg);
+  height: var(--opt-key-lg);
+  border-radius: var(--radius-ctl);
+}
+/* D-296：选项字母徽标三色区分（A 薄荷 / B 浅蓝 / C 浅琥珀） */
+.opts--single .opt:nth-child(1) .opt__key {
+  background: var(--color-accent-mint-container);
+  color: var(--color-primary-deep);
+}
+.opts--single .opt:nth-child(2) .opt__key {
+  background: var(--color-accent-sky-container);
+  color: var(--color-accent-sky);
+}
+.opts--single .opt:nth-child(3) .opt__key {
+  background: var(--color-accent-amber-container);
+  color: var(--color-accent-amber);
+}
+.opts--single .opt:nth-child(4) .opt__key {
+  background: var(--color-accent-violet-container);
+  color: var(--color-accent-violet);
+}
+/* D-330：答对/答错时字母徽标跟随语义色（覆盖上面的三色徽标；同特异性、后声明生效）。 */
+.opts--single .opt.is-wrong .opt__key {
+  background: var(--color-danger-container-strong);
+  color: var(--color-on-danger);
+}
+.opts--single .opt.is-correct .opt__key {
+  background: var(--color-primary-container);
+  color: var(--color-primary-deep);
+}
+@container app (min-width: 1024px) and (orientation: landscape) {
+  .wd-pair {
+    grid-template-columns: 1fr 1fr;
+    align-items: stretch;
+  }
+}
+
+/* 信息块语义色图标锚点（tileicon 缩小版，小面积上色，spec14 §2.11） */
+.wordcard__block-title {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-width: 0;
+}
+.wordcard__icon {
+  display: inline-grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border-radius: var(--radius-ctl);
+  flex: 0 0 auto;
+  background: linear-gradient(160deg, var(--tile-from, transparent) 0%, var(--tile-to, transparent) 100%);
+  color: var(--tile-fg, var(--color-primary));
+  border: 1px solid var(--glass-border);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.75);
+}
+.wordcard__icon svg {
+  width: 15px;
+  height: 15px;
+}
+.wordcard__icon--mint {
+  --tile-from: var(--color-accent-mint-container);
+  --tile-to: var(--color-accent-mint-border);
+  --tile-fg: var(--color-primary);
+}
+.wordcard__icon--sky {
+  --tile-from: var(--color-accent-sky-container);
+  --tile-to: var(--color-accent-sky-border);
+  --tile-fg: var(--color-accent-sky);
+}
+.wordcard__icon--violet {
+  --tile-from: var(--color-accent-violet-container);
+  --tile-to: var(--color-accent-violet-border);
+  --tile-fg: var(--color-accent-violet);
+}
+.wordcard__icon--amber {
+  --tile-from: var(--color-accent-amber-container);
+  --tile-to: var(--color-accent-amber-border);
+  --tile-fg: var(--color-accent-amber);
+}
+
+/* 主释义用品牌深绿成为色彩焦点；例句卡加引用竖线（呼应 quote 语言） */
+.card--word .stem__zh {
+  color: var(--color-primary-deep);
+}
+.card--word .wordcard__example {
+  border-left: 3px solid var(--color-accent-amber-border);
+}
+
+/* 考纲 chip 组 */
+.wordcard__tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1);
+  padding: 0 var(--space-1);
+}
+
+/* ============================================================
+   D-242 词汇表视觉重设计（全部引用令牌）
+   列表行首字母图标锚点（掌握度上色，spec14 §2.11）+ 详情段图标
+   ============================================================ */
+.vlist__avatar {
+  width: 30px;
+  height: 30px;
+  border-radius: var(--radius-ctl);
+  display: none;
+  place-items: center;
+  flex: 0 0 auto;
+  font-weight: var(--fw-bold);
+  font-size: var(--fs-meta);
+  line-height: var(--lh-flat);
+  background: linear-gradient(160deg, var(--tile-from, transparent) 0%, var(--tile-to, transparent) 100%);
+  color: var(--tile-fg, var(--color-primary));
+  border: 1px solid var(--glass-border);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.75);
+}
+.vlist__avatar--new {
+  --tile-from: var(--color-accent-mint-container);
+  --tile-to: var(--color-accent-mint-border);
+  --tile-fg: var(--color-primary);
+}
+.vlist__avatar--learning {
+  --tile-from: var(--color-accent-sky-container);
+  --tile-to: var(--color-accent-sky-border);
+  --tile-fg: var(--color-accent-sky);
+}
+.vlist__avatar--mastered {
+  --tile-from: var(--color-accent-violet-container);
+  --tile-to: var(--color-accent-violet-border);
+  --tile-fg: var(--color-accent-violet);
+}
+
+/* 详情段图标标题：用图标锚点替代全局竖条，语义色分层 */
+.detail__title {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+.section-title.detail__title::before {
+  display: none;
+}
+
+/* 词汇表详情紧凑化：收紧卡间距、合并小字段，消除留白（D-242） */
+.word-detail__body {
+  gap: var(--space-2);
+}
+.wd-tags {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+.wd-tag-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--space-1) var(--space-2);
+  margin: 0;
+  font-size: var(--fs-meta);
+  line-height: var(--lh-tight);
+  color: var(--color-text);
+}
+/* 详情紧凑化（D-242）：信息卡收紧内边距与行距，词头卡保留呼吸、例句卡保留组间留白 */
+.word-detail__body .card:not(.word-detail__head) {
+  padding: var(--space-4);
+}
+.word-detail__body .card:not(.word-detail__head):not(.word-detail__quote) {
+  gap: var(--space-1);
+}
+.wd-ex {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+/* 例与例之间加分隔与留白，避免多条例句与译文糊成一段（whitespace-balance） */
+.word-detail__quote .wd-ex + .wd-ex {
+  margin-top: var(--space-2);
+  padding-top: var(--space-3);
+  border-top: var(--border-w) solid var(--color-line);
+}
+
+.wd-ex .ex__en {
+  font-size: var(--fs-body);
+  max-inline-size: 42ch;
+}
+
+/* 搭配用小标签呈现，与例句区分（chip-collection-reflow） */
+.wd-collocs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1);
+  margin-top: var(--space-2);
+}
+
+.wd-colloc {
+  display: inline-flex;
+  align-items: center;
+  padding: 0 var(--space-2);
+  border-radius: var(--radius-pill);
+  background: var(--color-surface-muted);
+  color: var(--color-text);
+  font-size: var(--fs-meta);
+  line-height: var(--lh-body);
+}
+.wd-tag-row .wordcard__label {
+  color: var(--color-text-muted);
+  flex: 0 0 auto;
+}
+.wd-tag-row .row {
+  gap: var(--space-1);
+}
+
+/* 词汇概览统计（D-242 修订：横屏第三栏改概览，详情跳独立页）：label-value 紧凑成行 */
+.wd-overview {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+.wd-overview__row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-2);
+  font-size: var(--fs-meta);
+  line-height: var(--lh-flat);
+  color: var(--color-text-muted);
+}
+.wd-overview__row b {
+  font-size: var(--fs-body);
+  font-weight: var(--fw-bold);
+  color: var(--color-text);
+}
+
+/* 独立单词详情页（D-242 修订）：详情独占整页，主内容限宽居中，避免超宽行难读 */
+.word-detail {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  width: 100%;
+  margin-inline: auto;
+}
+
+/* ---------- chip ---------- */
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 10px;
+  border-radius: var(--radius-pill);
+  font-size: var(--fs-meta);
+  font-weight: 600;
+  background: var(--color-surface-muted);
+  color: var(--color-accent-mint);
+  white-space: nowrap;
+}
+
+/* 状态 chip 是 span，可保持紧凑；可点击的筛选/关卡 chip 必须达到 44px 触控下限 */
+button.chip {
+  min-height: var(--tap-min);
+  /* D-126：命中区的**宽度**也必须 ≥44。实测「我的 / 背词设置」的额度与复习上限 chip
+     为 38×44——高度合格、宽度不足，儿童手指容易点到相邻档位。
+     字母条（44×44 / 48×44）与筛选（48×44 / 61×44）本已达标，此条不改变它们的视觉。 */
+  min-width: var(--tap-min);
+}
+
+/* D-110：关卡开关三态——开=实心、关=描边+「· 关」、必开=带锁且不可点 */
+button.chip:disabled {
+  cursor: not-allowed;
+  opacity: 0.9;
+}
+
+.chip--outline.is-fixed {
+  border-style: dashed;
+}
+
+.chip--amber {
+  background: var(--color-accent-amber-container);
+  color: var(--color-accent-amber);
+}
+
+.chip--coral {
+  background: var(--color-state-danger-container);
+  color: var(--color-on-danger);
+}
+
+.chip--mint {
+  background: var(--color-accent-mint-border);
+  color: var(--color-primary-deep);
+}
+
+.chip--outline {
+  background: transparent;
+  border: 1px solid var(--color-control-border);
+  color: var(--color-text-muted);
+}
+
+.chip--outline.is-on {
+  background: var(--color-primary);
+  border-color: var(--color-primary);
+  color: var(--color-on-primary);
+}
+
+/* ---------- 进度 ---------- */
+.progress {
+  display: block;
+  height: 8px;
+  border-radius: var(--radius-pill);
+  background: var(--color-surface-muted);
+  overflow: hidden;
+}
+
+.progress__fill {
+  display: block;
+  height: 100%;
+  width: var(--p, 40%);
+  border-radius: var(--radius-pill);
+  background: linear-gradient(90deg, var(--color-accent-mint), var(--color-primary));
+  transition: width var(--dur-base) var(--ease-out);
+}
+
+.ring {
+  position: relative;
+  width: 76px;
+  height: 76px;
+  flex: 0 0 auto;
+}
+
+.ring svg {
+  width: 100%;
+  height: 100%;
+  transform: rotate(-90deg);
+}
+
+.ring__track {
+  fill: none;
+  stroke: var(--color-surface-muted);
+  stroke-width: 7;
+}
+
+.ring__value {
+  fill: none;
+  stroke: var(--color-primary);
+  stroke-width: 7;
+  stroke-linecap: round;
+}
+
+.ring__label {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  font-size: var(--fs-meta);
+  font-weight: 700;
+  color: var(--color-primary);
+}
+
+/* ---------- 指标 ---------- */
+.stats {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.stat {
+  padding: 12px 14px;
+  border-radius: var(--radius-row);
+  background: var(--color-bg);
+}
+
+.stat__value {
+  font-size: var(--fs-num);
+  font-weight: 700;
+  line-height: var(--lh-num);
+  letter-spacing: -0.02em;
+  /* spec 14 §3.6.5：数值列等宽，保证上下行数字对齐 */
+  font-variant-numeric: tabular-nums;
+}
+
+.stat__label {
+  margin-top: 2px;
+  font-size: var(--fs-meta);
+  color: var(--color-text-muted);
+}
+
+/* ---------- 列表 ---------- */
+.list {
+  display: flex;
+  flex-direction: column;
+}
+
+/* D-217：列表摘要条（spec 14 §3.6.8）——列表列顶部的计数与清空筛选入口。
+   不新增卡片层级，避免与列表争焦点；清空按钮复用 .link（命中区 ≥44px）。 */
+.list-summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  min-height: var(--tap-min);
+}
+
+.list__item {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  width: 100%;
+  min-height: 58px;
+  padding: 12px 4px;
+  text-align: left;
+  font-size: var(--fs-body);
+}
+
+/* ---------- 首页「词库」工具箱（D-197） ----------
+   工具入口用宫格而不是设置式列表：同类背单词 App 的首页功能入口都是图标宫格，
+   列表读起来像设置菜单，和上面的主行动卡不是一套语言。每格带真实数字；
+   还没选词库时只留「词库商店」并改成整行行动条，不摆没有数据的死入口（D-087）。 */
+.vocab-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.tools {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-2);
+}
+
+.tools--single {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+/* 横向只留 --space-1：平板窄列（col-b ≈276px）里每格内容宽约 66–72px，
+   「已学 20 词」要排得下一行；再宽的内边距会把它挤成两行。
+   文字居中，留白本来就由格子宽度决定。 */
+.tool {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: 104px;
+  padding: var(--space-3) var(--space-1);
+  border-radius: var(--radius-row);
+  background: var(--color-surface-muted);
+  text-align: center;
+  /* 万一还是换行（大数字 / 更大的系统字号）：让两行等宽，避免「词库商 / 店」这种断法 */
+  text-wrap: balance;
+}
+
+.tool--row {
+  flex-direction: row;
+  align-items: center;
+  gap: var(--space-3);
+  min-height: 64px;
+  padding: var(--space-3);
+  text-align: left;
+}
+
+/* 整行态右侧有箭头：文字块撑满，箭头贴右边缘（与列表行一致） */
+.tool--row .tool__text {
+  flex: 1 1 auto;
+}
+
+.tool__text {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  min-width: 0;
+}
+
+.tool__name {
+  font-size: var(--fs-body);
+  font-weight: 700;
+}
+
+.tool__meta {
+  font-size: var(--fs-meta);
+  color: var(--color-text-muted);
+}
+
+/* ≥768 起首页分栏，词库卡落在窄列：四字名（实测 64px）贴着格边，
+   大字体档（19px）更会折行。窄列里名称降到 --fs-meta，靠字重与颜色区分主次。 */
+@container app (min-width: 768px) {
+  .tool__name {
+    font-size: var(--fs-meta);
+  }
+}
+
+.list__item + .list__item {
+  border-top: 1px solid var(--color-line);
+}
+
+/* D-154：修「四方框」—— .list__item 自身没有圆角，D-153 给它加的渐变光晕
+   会渲染成直角矩形色块，在 24px 圆角卡片里四角戳出边界，读起来就是「方框」。
+   首行/末行补上与卡片一致的圆角，让色晕贴合卡片轮廓。
+
+   注意：`.card` 与 `.list` 常常是**同一个元素**（实测 `class="card list list--compact"`），
+   所以必须用 `.list > .list__item` 这种父级直接匹配；写成 `.card > .list` 是后代
+   选择器、永远不命中（第一版就踩了这个坑，实测 radius 仍为 0px）。 */
+.list > .list__item:first-child {
+  border-radius: var(--radius-card) var(--radius-card) 0 0;
+}
+
+.list > .list__item:last-child {
+  border-radius: 0 0 var(--radius-card) var(--radius-card);
+}
+
+/* 单行列表（只有一项）四角都要圆 */
+.list > .list__item:only-child {
+  border-radius: var(--radius-card);
+}
+
+/* D-153 色彩层次：列表行按图标语义，从左侧（图标区）向右淡出同色光晕。
+   不用整行平涂——整行染色会让白卡片里出现明显色块、与 1px 分隔线打架；
+   渐变到白色透明既保留层次，又不会在边缘留下脏晕。
+   只匹配「带图标块」的行（:has 守卫），无图标的列表行（如我的页语音服务）保持原样。 */
+.list__item:has(.tileicon--mint) {
+  background-image: linear-gradient(
+    90deg,
+    var(--color-accent-mint-container) 0%,
+    rgba(255, 255, 255, 0) 62%
+  );
+}
+
+.list__item:has(.tileicon--sky) {
+  background-image: linear-gradient(
+    90deg,
+    var(--color-accent-sky-container) 0%,
+    rgba(255, 255, 255, 0) 62%
+  );
+}
+
+.list__item:has(.tileicon--amber) {
+  background-image: linear-gradient(
+    90deg,
+    var(--color-accent-amber-container) 0%,
+    rgba(255, 255, 255, 0) 62%
+  );
+}
+
+.list__item:has(.tileicon--violet) {
+  background-image: linear-gradient(
+    90deg,
+    var(--color-accent-violet-container) 0%,
+    rgba(255, 255, 255, 0) 62%
+  );
+}
+
+.list__sub {
+  display: block;
+  font-size: var(--fs-meta);
+  color: var(--color-text-subtle);
+}
+
+.grow {
+  flex: 1;
+  min-width: 0;
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+/* D-110：需要换行的 chip/按钮组显式允许 wrap；此前页面用了 .row--wrap 但组件层没有定义 */
+.row--wrap {
+  flex-wrap: wrap;
+}
+
+.row--between {
+  justify-content: space-between;
+}
+
+/* ---------- 模块入口 ---------- */
+.entry__icon {
+  width: 48px;
+  height: 48px;
+  border-radius: var(--radius-ctl);
+  display: grid;
+  place-items: center;
+  background: var(--color-surface-muted);
+  color: var(--color-primary);
+  flex: 0 0 auto;
+}
+
+.entry__name {
+  display: block;
+  font-size: var(--fs-body);
+  font-weight: 700;
+}
+
+.entry__sub {
+  display: block;
+  font-size: var(--fs-meta);
+  color: var(--color-text-muted);
+}
+
+/* ---------- 宠物 ---------- */
+.pet__img {
+  width: 64px;
+  height: 64px;
+  flex: 0 0 auto;
+}
+
+/* ---------- 学习壳 ---------- */
+.learnbar {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 14px;
+  min-height: 60px;
+  background: var(--color-surface);
+  border-bottom: 1px solid var(--color-line);
+}
+
+/* Nuxt UI 的 square 图标按钮实测只有 32px 宽；学习页头部两个按钮必须有 44×44 命中区 */
+.learnbar > button {
+  min-width: var(--tap-min);
+  min-height: var(--tap-min);
+}
+
+.learnbar__mid {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.learnbar__count {
+  font-size: var(--fs-meta);
+  font-weight: 600;
+  color: var(--color-text-muted);
+}
+
+.learn-main {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding: var(--space-2) var(--page-pad) var(--space-5);
+}
+
+.learn__deco {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  width: 100%;
+  height: 180px;
+  pointer-events: none;
+  z-index: var(--z-deco);
+}
+
+.learn-wrap {
+  position: relative;
+  z-index: 1;
+}
+
+.learn-foot {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: var(--space-2) var(--page-pad) var(--space-3);
+  background: var(--color-surface);
+  border-top: 1px solid var(--color-line);
+}
+.learn-foot__spacer {
+  flex: 1 1 auto;
+}
+
+.stem {
+  text-align: center;
+  padding: 8px 0 4px;
+}
+
+.stem__word {
+  font-size: var(--fs-word);
+  font-weight: 700;
+  line-height: var(--lh-num);
+  letter-spacing: -0.03em;
+}
+
+.stem__ph {
+  margin-top: var(--space-2);
+  /* 音标用 --fs-h2(20px)：原 16px 与选项同大，层级不清，
+     且单词之后直接跳到 16px 造成字阶断层（S5）。D-143 起 lead 档并入 h2。 */
+  font-family: var(--font-ipa);
+  font-size: var(--fs-h2);
+  font-weight: var(--fw-regular);
+  color: var(--color-text-subtle);
+  letter-spacing: 0.01em;
+}
+
+.stem__zh {
+  font-size: var(--fs-h1);
+  font-weight: 700;
+}
+
+.audio {
+  width: var(--tap-min);
+  height: var(--tap-min);
+  border-radius: var(--radius-pill);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--color-surface-muted);
+  color: var(--color-primary);
+}
+
+/* D-265：自绘喇叭图标（SpeakerGlyph）默认尺寸走图标令牌；.audio / .audio--lg 下由下方规则覆盖 */
+.speaker-glyph {
+  width: var(--icon-md);
+  height: var(--icon-md);
+  display: block;
+}
+
+/* D-264：喇叭图标必须用图标尺寸令牌，否则 UIcon 默认 1em 在 44/132 圆钮里显得过小难看 */
+.audio svg {
+  width: var(--icon-md);
+  height: var(--icon-md);
+}
+
+.audio--lg {
+  width: 88px;
+  height: 88px;
+  margin: 0 auto;
+}
+
+.audio--lg svg {
+  width: calc(var(--icon-lg) * 2);
+  height: calc(var(--icon-lg) * 2);
+}
+
+/* 音频胶囊（2026-12-11，D-165）。
+   参考图把题干卡里的发音入口做成「🔊 听发音」胶囊：宽度自适应、居中、带文字。
+   原来的 44×44 圆形图标按钮只有图标、且在 375 档靠左孤立，
+   孩子看不出那是"听发音"。
+   只用于题干卡的主发音入口；其他页面的图标式 `.audio` 不变。 */
+.audio--label {
+  width: auto;
+  padding: 0 var(--space-4);
+  gap: var(--space-2);
+  margin: 0 auto;
+  font-size: var(--fs-meta);
+  font-weight: var(--fw-bold);
+  border: var(--border-w) solid var(--color-control-border);
+  background: var(--color-surface);
+}
+
+.audio--label svg {
+  width: 18px;
+  height: 18px;
+}
+
+.audio.is-playing {
+  background: var(--color-primary);
+  color: var(--color-on-primary);
+}
+
+.opts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+/* D-281：真题答题（.qcard 场景）选项按参考图单列舒展（竖屏/横屏一致）；识别关（.card--stem）仍 2×2。 */
+.learn-col:has(> .qcard) .opts {
+  grid-template-columns: 1fr;
+}
+
+.opt {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-height: var(--tap-opt);
+  padding: 10px 14px;
+  border-radius: var(--radius-row);
+  background: var(--color-surface);
+  border: 1px solid var(--color-control-border);
+  font-size: var(--fs-body);
+  font-weight: 600;
+  text-align: left;
+  transition: transform var(--dur-fast) var(--ease-out), border-color var(--dur-fast) var(--ease-out),
+    background var(--dur-fast) var(--ease-out);
+}
+
+.opt:active {
+  transform: scale(0.985);
+}
+
+.opt__key {
+  width: var(--opt-key);
+  height: var(--opt-key);
+  border-radius: var(--radius-key);
+  display: grid;
+  place-items: center;
+  background: var(--color-surface-muted);
+  color: var(--color-accent-mint);
+  font-size: var(--fs-meta);
+  font-weight: 700;
+  flex: 0 0 auto;
+}
+
+.opt.is-wrong {
+  background: var(--color-state-danger-container);
+  border-color: var(--color-state-danger-border);
+  color: var(--color-on-danger);
+}
+
+.opt.is-wrong .opt__key {
+  background: var(--color-danger-container-strong);
+  color: var(--color-on-danger);
+}
+
+.opt.is-correct {
+  background: var(--color-accent-mint-container);
+  border-color: var(--color-primary-container);
+  color: var(--color-primary-deep);
+}
+
+.opt.is-correct .opt__key {
+  background: var(--color-primary-container);
+  color: var(--color-primary-deep);
+}
+
+/* D-282：听音选图选项（图片网格） */
+.opts--image {
+  align-items: stretch;
+}
+
+.opt--image {
+  flex-direction: column;
+  align-items: stretch;
+  gap: 6px;
+  padding: 8px;
+}
+
+.opt__img {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: contain;
+  border-radius: var(--radius-row);
+  background: var(--color-surface-muted);
+}
+
+/* D-279：听力训练「盲听」——隐藏正文，仅听 */
+.passage--blind .passage__para {
+  filter: blur(5px);
+  user-select: none;
+  pointer-events: none;
+}
+
+/* ---------- 反馈 / 提示 ---------- */
+.banner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 13px 14px;
+  border-radius: var(--radius-row);
+  font-size: var(--fs-body);
+  font-weight: 600;
+  background: var(--color-surface-muted);
+  color: var(--color-primary-deep);
+}
+
+/* 横幅里的操作按钮保持单行，空间不够时换到下一行而不是把文字挤成两行（D-251）。 */
+.banner > .btn {
+  flex: 0 0 auto;
+  white-space: nowrap;
+}
+
+.banner--warn {
+  background: var(--color-accent-amber-container);
+  color: var(--color-accent-amber);
+}
+
+.banner--error {
+  background: var(--color-state-danger-container);
+  color: var(--color-on-danger);
+}
+
+.banner--ok {
+  background: var(--color-accent-mint-container);
+  color: var(--color-primary-deep);
+}
+
+/* D-217：着色卡（.card--tint）内的成功反馈与卡底同色会消失；补白底 + 同色系描边。 */
+.card--tint .banner--ok {
+  background: var(--color-surface);
+  border: var(--border-w) solid var(--color-accent-mint-border);
+}
+
+/* D-217：多行提示块（说明 + 选项 + 操作）纵向堆叠。
+   .banner 是横排 flex，多块内容直接并列会被压成窄列并溢出（我的页待确认导入实测）。 */
+.banner--stack {
+  flex-direction: column;
+  align-items: stretch;
+  gap: var(--space-3);
+}
+
+.toast {
+  position: absolute;
+  left: 50%;
+  bottom: 96px;
+  transform: translate(-50%, 8px);
+  max-width: 86%;
+  padding: 11px 18px;
+  border-radius: var(--radius-pill);
+  background: var(--hero-scrim-strong);
+  color: var(--color-on-primary);
+  font-size: var(--fs-body);
+  font-weight: 600;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--dur-fast) var(--ease-out), transform var(--dur-fast) var(--ease-out);
+  z-index: var(--z-toast);
+}
+
+.toast.is-on {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+/* ---------- 表单 ---------- */
+.search {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: var(--tap-btn);
+  padding: 0 16px;
+  border-radius: var(--radius-ctl);
+  background: var(--color-surface);
+  border: 1px solid var(--color-control-border);
+  color: var(--color-text-subtle);
+}
+
+.input {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  font: inherit;
+  color: var(--color-text);
+}
+
+.stepper {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  padding: var(--space-1);
+  border-radius: var(--radius-pill);
+  background: var(--color-bg);
+}
+
+.stepper button {
+  border-radius: var(--radius-pill);
+  background: var(--color-surface);
+  border: 1px solid var(--color-control-border);
+  font-size: var(--icon-sm);
+  font-weight: 600;
+  color: var(--color-primary);
+}
+
+.stepper b {
+  min-width: 34px;
+  text-align: center;
+  font-size: var(--fs-body);
+}
+
+.switch {
+  width: 52px;
+  height: 44px;
+  background: transparent;
+  position: relative;
+  flex: 0 0 auto;
+}
+
+.switch::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 7px;
+  height: 30px;
+  border-radius: var(--radius-pill);
+  background: var(--color-control-border);
+  transition: background-color var(--dur-fast) var(--ease-out);
+}
+
+.switch::after {
+  content: "";
+  position: absolute;
+  top: 10px;
+  left: 3px;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: var(--color-surface);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
+  transition: transform var(--dur-fast) var(--ease-out);
+}
+
+.switch.is-on::before {
+  background: var(--color-primary);
+}
+
+.switch.is-on::after {
+  transform: translateX(22px);
+}
+
+.segmented {
+  display: inline-flex;
+  padding: 3px;
+  border-radius: var(--radius-pill);
+  /* D-227：玻璃凹槽（静态玻璃，无实时模糊）：半透明填充 + 白色玻璃边 + 上沿内暗/下沿内高光 */
+  background: var(--glass-fill-nav);
+  border: 1px solid var(--glass-border);
+  box-shadow:
+    inset 0 1px 2px rgba(8, 41, 31, 0.08),
+    inset 0 -1px 0 var(--glass-highlight);
+}
+
+.segmented button {
+  padding: 8px 10px;
+  border-radius: var(--radius-pill);
+  font-size: var(--fs-body);
+  font-weight: 600;
+  color: var(--color-text-muted);
+  white-space: nowrap;
+  flex: 0 0 auto;
+}
+
+.segmented button.is-on {
+  /* 审计修正：D-227 配方要求「深墨玉玻璃胶囊」，不是纯色块；用 inset 描边避免尺寸抖动 */
+  background: var(--glass-gloss-dark), var(--color-primary);
+  color: var(--color-on-primary);
+  box-shadow:
+    inset 0 0 0 1px var(--glass-border),
+    inset 0 1px 0 rgba(255, 255, 255, 0.24),
+    0 4px 10px -6px rgba(8, 41, 31, 0.5);
+}
+
+/* ---------- 内容包 ---------- */
+.pack__cover {
+  border-radius: var(--radius-row);
+  display: grid;
+  place-items: center;
+  color: var(--color-primary);
+  flex: 0 0 auto;
+}
+
+.pack__name {
+  display: block;
+  font-size: var(--fs-body);
+  font-weight: 700;
+}
+
+.pack__desc {
+  display: block;
+  font-size: var(--fs-meta);
+  color: var(--color-text-muted);
+}
+
+.card--current {
+  border-color: var(--color-primary);
+  box-shadow:
+    inset 0 0 0 1px var(--color-primary),
+    inset 0 1px 0 var(--glass-highlight),
+    var(--shadow-card);
+}
+
+/* ---------- 结果页 ---------- */
+.result-stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--space-2);
+}
+
+.result-stats .stat {
+  text-align: center;
+  padding: 12px 6px;
+}
+
+.result-stats .stat__value {
+  font-size: var(--fs-h2);
+}
+
+/* ---------- 图标 ---------- */
+.ico {
+  display: block;
+}
+
+.hide {
+  display: none !important;
+}
+
+/* ---------- 插画 ---------- */
+.hero__body {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 4px;
+}
+
+.hero__text {
+  flex: 1;
+  min-width: 0;
+}
+
+.hero__art {
+  width: var(--ill-hero-w);
+  flex: 0 0 auto;
+  display: block;
+}
+
+.ill {
+  display: block;
+  object-fit: contain;
+  flex: 0 0 auto;
+}
+
+.ill--plan {
+  width: 64px;
+  height: 64px;
+}
+
+.ill--entry {
+  object-fit: cover;
+  background: var(--color-accent-mint-container);
+}
+
+.ill--cover {
+  width: var(--ill-cover);
+  height: var(--ill-cover);
+}
+
+.ill--banner {
+  width: 100%;
+  height: 92px;
+  object-fit: cover;
+  border-radius: var(--radius-row);
+  background: var(--color-accent-mint-container);
+}
+
+.ill--result {
+  margin: 0 auto;
+}
+
+.ill--stats {
+  width: var(--ill-stats-w);
+  height: var(--ill-stats-h);
+}
+
+.ill--scene {
+  width: 100%;
+  height: 104px;
+  object-fit: cover;
+  border-radius: 20px;
+}
+
+.card--stem {
+  position: relative;
+  gap: var(--space-2);
+}
+
+/* D-113：词卡收紧——词图不再占满首屏，孩子说与释义优先露出 */
+/* 2026-12-11 紧凑化：140 → 112。词图源为 1:1 正方形，112 仍是完整展示（contain），
+   但为 375 档腾出 28px——原总高 731px 超过可用区 626px。 */
+.card--stem .scene {
+  max-width: 112px;
+}
+
+/* D-113：词卡“孩子说”气泡，替代低对比灰字 */
+.kid-say {
+  /* 2026-12-11 紧凑化：由「标签独占一行 + 文本」改为内联，省约 35px。
+     375 档词卡原先总高 731px、可用区仅 626px（超 105px），必须逐项瘦身。 */
+  display: flex;
+  flex-direction: row;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 2px 8px;
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-row);
+  background: var(--color-accent-amber-container);
+  border: var(--border-w) solid var(--color-accent-amber-border);
+}
+
+.kid-say__label {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  font-size: var(--fs-meta);
+  font-weight: var(--fw-bold);
+  color: var(--color-accent-amber);
+  white-space: nowrap;
+}
+
+.kid-say__text {
+  flex: 1 1 auto;
+  min-width: 0;
+  margin: 0;
+  font-size: var(--fs-body);
+  color: var(--color-text);
+  line-height: var(--lh-body);
+}
+
+.ill--stem {
+  margin: 2px auto 0;
+  /* 2026-12-11：词图是 1:1 正方形，容器也改正方形后不再裁切；
+     仍用 contain 兜底，避免将来混入非方形图时被切。 */
+  object-fit: contain;
+  background: var(--color-accent-mint-container);
+  /* 从「重做素材」组合选择器移出后，必须自行补齐圆角与描边，
+     否则会退回直角（实测 radius 变 0px 的回归）。 */
+  border-radius: var(--radius-row);
+  /* 用户反馈「没加边框」：用内描边而非 border，不占布局尺寸。 */
+  box-shadow: inset 0 0 0 1px var(--color-accent-mint-border);
+}
+
+.card--tile {
+  align-items: center;
+  text-align: center;
+  gap: var(--space-2);
+  padding: 16px 12px;
+}
+
+/* tile 内的插画统一 64px（原型词汇表/错题本入口） */
+.card--tile .ill {
+  width: var(--ill-card);
+  height: var(--ill-card);
+  /* 2026-12-11：诊断发现 tile 内插画无圆角（IMG_NO_RADIUS ×2），补齐 */
+  border-radius: var(--radius-ctl);
+}
+
+.card--center {
+  align-items: center;
+  text-align: center;
+}
+
+/* ---------- 色彩扩展：让每块内容有颜色，而不是满屏白 ---------- */
+
+.stat--mint {
+  background: var(--color-accent-mint-container);
+}
+
+.stat--mint .stat__value {
+  color: var(--color-primary);
+}
+
+.stat--amber {
+  background: var(--color-accent-amber-container);
+}
+
+.stat--amber .stat__value {
+  color: var(--color-accent-amber);
+}
+
+.stat--sky {
+  background: var(--color-accent-sky-container);
+}
+
+.stat--sky .stat__value {
+  color: var(--color-accent-sky);
+}
+
+.stat--violet {
+  background: var(--color-accent-violet-container);
+}
+
+.stat--violet .stat__value {
+  color: var(--color-accent-violet);
+}
+
+.card--stem {
+  background: linear-gradient(180deg, var(--color-surface) 0%, var(--color-accent-mint-container) 100%);
+  border-color: var(--color-accent-mint-border);
+}
+
+/* 识别关（用户反馈）：去掉词图后放大题干，避免卡片空洞，也防止孩子看图猜义。
+   词卡关仍保留 .ill--stem。 */
+.card--stem--quiz {
+  justify-content: center;
+}
+.card--stem--quiz .stem__word {
+  font-size: calc(var(--fs-word) * 1.16);
+  line-height: var(--lh-num);
+}
+.card--stem--quiz .stem__zh {
+  font-size: calc(var(--fs-h1) * 1.18);
+  line-height: var(--lh-tight);
+}
+
+/* D-153 色彩层次：图标块由「纯色平涂」升级为「浅→中浅渐变 + 内高光」。
+   参数化写法与 .card--tint 同源，变体只赋 3 个变量，不再各写一块背景。
+   注意 spec14:367 规定图标块「无描边」—— 本条不加 border，只加渐变与内高光。 */
+.tileicon {
+  width: 44px;
+  height: 44px;
+  border-radius: var(--radius-ctl);
+  display: grid;
+  place-items: center;
+  flex: 0 0 auto;
+  background: linear-gradient(
+    160deg,
+    var(--tile-from, transparent) 0%,
+    var(--tile-to, transparent) 100%
+  );
+  /* D-227：1px 玻璃边 + 上沿内高光 + 下沿内暗边 + 更深图标阴影 */
+  border: 1px solid var(--glass-border);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.75),
+    inset 0 -1px 0 var(--glass-shade),
+    0 6px 12px -7px rgba(13, 59, 46, 0.36);
+}
+
+/* 2026-12-11 T-136 审计修复：图标块内的 SVG 原先**没有尺寸规则**，
+   会继承父级 font-size（移动端 15px），在 44px 容器里占比仅 34%，视觉发空。
+   44px 容器配 22px 图标（50%）是 iOS/Material 的标准比例。
+   实测修前 icon 15px → 修后 22px。 */
+.tileicon svg {
+  width: 22px;
+  height: 22px;
+}
+
+.tileicon--mint {
+  --tile-from: var(--color-accent-mint-container);
+  --tile-to: var(--color-accent-mint-border);
+  color: var(--color-primary);
+}
+
+.tileicon--sky {
+  --tile-from: var(--color-accent-sky-container);
+  --tile-to: var(--color-accent-sky-border);
+  color: var(--color-accent-sky);
+}
+
+.tileicon--amber {
+  --tile-from: var(--color-accent-amber-container);
+  --tile-to: var(--color-accent-amber-border);
+  color: var(--color-accent-amber);
+}
+
+.tileicon--violet {
+  --tile-from: var(--color-accent-violet-container);
+  --tile-to: var(--color-accent-violet-border);
+  color: var(--color-accent-violet);
+}
+
+.section-title::before {
+  content: "";
+  display: inline-block;
+  width: 4px;
+  height: 14px;
+  border-radius: 2px;
+  background: var(--color-primary);
+  margin-right: 8px;
+  vertical-align: -2px;
+}
+
+.stars {
+  display: flex;
+  gap: var(--space-1);
+  justify-content: center;
+  color: var(--color-accent-gold);
+}
+
+.pack__cover {
+  border-radius: var(--radius-row);
+  object-fit: cover;
+  flex: 0 0 auto;
+}
+
+.hero__deco {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: var(--z-deco);
+}
+
+.pet-card {
+  background: linear-gradient(135deg, var(--color-accent-mint-border) 0%, var(--color-accent-mint-container) 55%, var(--color-surface) 100%);
+  border-color: var(--color-accent-mint-border);
+  /* D-152：与其它卡片统一 —— 无外阴影，但有内高光 */
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.65);
+}
+
+/* D-223：768 竖屏右栏 293px 下「宠物小屋」会被折成两行，按钮文字保持单行 */
+.pet-card .btn {
+  white-space: nowrap;
+  flex: 0 0 auto;
+}
+
+/* ---------- 模块入口：锁定态（D-087） ---------- */
+.mods-locked {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.mod--locked {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 14px 8px 12px;
+  border-radius: var(--radius-row);
+  border: 1px dashed var(--color-line-strong);
+  background: var(--color-surface);
+  text-align: center;
+  user-select: none;
+}
+
+.mod--locked img {
+  width: var(--ill-lock);
+  height: var(--ill-lock);
+  object-fit: contain;
+  /* 锁定态不加 grayscale：新素材是透明底极简矢量风，灰度后只剩灰糊团，
+     失去可辨识度。改用降低不透明度表达"未开放"。 */
+  opacity: 0.5;
+}
+
+.mod--locked b {
+  font-size: var(--fs-meta);
+  font-weight: 600;
+  color: var(--color-text-muted);
+}
+
+.mod-lock {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  font-size: var(--fs-meta);
+  color: var(--color-text-subtle);
+}
+
+/* ---------- 内页浅色顶栏 ---------- */
+.lightbar {
+  flex: 0 0 auto;
+  /* D-227：内页顶栏 = 实时玻璃条（填充 + 模糊 + 底部玻璃边 + 轻微下投影） */
+  background: var(--glass-fill-nav);
+  -webkit-backdrop-filter: var(--glass-blur-nav);
+  backdrop-filter: var(--glass-blur-nav);
+  border-bottom: 1px solid var(--glass-border);
+  box-shadow: inset 0 -1px 0 var(--glass-shade), 0 8px 20px -16px rgba(8, 41, 31, 0.28);
+  padding: 8px var(--page-pad);
+}
+
+.lightbar .topbar {
+  min-height: 48px;
+}
+
+.hero__deco {
+  display: none;
+}
+
+/* ---------- hero 主视觉（渐变底 + 右侧 --ill-hero-w 3D 插画） ----------
+   spec 14 §2.9：不得把 3:2 场景图用 cover 压成 96–150px 条。
+   背景只保留渐变；插画由页面用 .hero__art 显式放置，保证主体完整。
+   D-119：首页 `.hero--home` 例外，改整图铺底，见文件后段「首页 hero」。 */
+.hero--img {
+  background-size: cover;
+  background-position: right center;
+  background-repeat: no-repeat;
+}
+
+/* ---------- 五个 hero 变体：整图铺底（D-122 决策 1，对齐原型 v3） ----------
+   素材为专门按横幅比例裁切的整图（assets/generated/*@2x.webp），不属 spec 14 §2.9
+   禁止的「3:2 场景图压成窄条」；高度与内边距在 patterns.css 声明，此处只管背景，
+   避免跨层属性覆盖（npm run check:css 守护）。
+   渐变中点按原型 jade-v3.css:1222-1250 取 45%；size/position 由 .hero--img 提供。 */
+.hero--words {
+  background-image:
+    linear-gradient(
+      90deg,
+      var(--hero-scrim-strong) 0%,
+      var(--hero-scrim-medium) 45%,
+      var(--hero-scrim-subtle) 100%
+    ),
+    url('/assets/generated/words@2x.webp');
+}
+
+.hero--store {
+  background-image:
+    linear-gradient(
+      90deg,
+      var(--hero-scrim-strong) 0%,
+      var(--hero-scrim-medium) 45%,
+      var(--hero-scrim-subtle) 100%
+    ),
+    url('/assets/generated/store@2x.webp');
+}
+
+.hero--reward {
+  background-image:
+    linear-gradient(
+      90deg,
+      var(--hero-scrim-strong) 0%,
+      var(--hero-scrim-medium) 45%,
+      var(--hero-scrim-subtle) 100%
+    ),
+    url('/assets/generated/reward@2x.webp');
+}
+
+.hero--stats {
+  background-image:
+    linear-gradient(
+      90deg,
+      var(--hero-scrim-strong) 0%,
+      var(--hero-scrim-medium) 45%,
+      var(--hero-scrim-subtle) 100%
+    ),
+    url('/assets/generated/stats@2x.webp');
+}
+
+.hero--settings {
+  background-image:
+    linear-gradient(
+      90deg,
+      var(--hero-scrim-strong) 0%,
+      var(--hero-scrim-medium) 45%,
+      var(--hero-scrim-subtle) 100%
+    ),
+    url('/assets/generated/settings@2x.webp');
+}
+
+/* ---------- 三模块 hero：整图铺底两档（D-177，T-162） ----------
+   素材按 hero 实际渲染尺寸出图：手机 375×196（@2x 750×392）、平板 768×260（@2x 1536×520），
+   横屏沿用平板档。左侧压暗给标题留对比度，主体在右侧 1/3；高度在 patterns.css 声明。 */
+.hero--exam {
+  background-image:
+    linear-gradient(
+      90deg,
+      var(--hero-scrim-strong) 0%,
+      var(--hero-scrim-medium) 45%,
+      var(--hero-scrim-subtle) 100%
+    ),
+    url('/assets/generated/hero-exam-m@2x.webp');
+}
+
+.hero--reading {
+  background-image:
+    linear-gradient(
+      90deg,
+      var(--hero-scrim-strong) 0%,
+      var(--hero-scrim-medium) 45%,
+      var(--hero-scrim-subtle) 100%
+    ),
+    url('/assets/generated/hero-reading-m@2x.webp');
+}
+
+.hero--speaking {
+  background-image:
+    linear-gradient(
+      90deg,
+      var(--hero-scrim-strong) 0%,
+      var(--hero-scrim-medium) 45%,
+      var(--hero-scrim-subtle) 100%
+    ),
+    url('/assets/generated/hero-speaking-m@2x.webp');
+}
+
+@container app (min-width: 768px) {
+  .hero--exam {
+    background-image:
+      linear-gradient(
+        90deg,
+        var(--hero-scrim-strong) 0%,
+        var(--hero-scrim-medium) 45%,
+        var(--hero-scrim-subtle) 100%
+      ),
+      url('/assets/generated/hero-exam-t@2x.webp');
+  }
+
+  .hero--reading {
+    background-image:
+      linear-gradient(
+        90deg,
+        var(--hero-scrim-strong) 0%,
+        var(--hero-scrim-medium) 45%,
+        var(--hero-scrim-subtle) 100%
+      ),
+      url('/assets/generated/hero-reading-t@2x.webp');
+  }
+
+  .hero--speaking {
+    background-image:
+      linear-gradient(
+        90deg,
+        var(--hero-scrim-strong) 0%,
+        var(--hero-scrim-medium) 45%,
+        var(--hero-scrim-subtle) 100%
+      ),
+      url('/assets/generated/hero-speaking-t@2x.webp');
+  }
+}
+
+/* 题干卡淡背景（暂无专属素材，用语义令牌渐变） */
+.card--stem-photo {
+  background-image:
+    linear-gradient(180deg, var(--color-on-dark-strong) 0%, var(--color-on-dark-base) 60%, var(--color-on-dark-soft) 100%);
+  background-size: cover;
+  background-position: center;
+}
+
+/* 内容包封面 */
+.ill--packcover {
+  width: 96px;
+  height: 96px;
+  border-radius: var(--radius-row);
+  object-fit: cover;
+  flex: 0 0 auto;
+}
+
+/* ---------- 补充组件（全部引用令牌，无硬编码） ---------- */
+.col-a,
+.col-b {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-width: 0;
+}
+
+.states-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.stack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.stack--sm {
+  gap: var(--space-2);
+}
+
+.center {
+  text-align: center;
+}
+
+.scene {
+  width: 100%;
+  max-width: 200px;
+  aspect-ratio: 1;
+  margin: 0 auto;
+  display: block;
+  border-radius: var(--radius-row);
+  box-sizing: border-box;
+}
+
+/* D-111：词图缺失时用衬底占位，不显示“没有配图”文字 */
+.scene--empty {
+  background: var(--color-accent-mint-container);
+}
+
+/* D-111：hero 内的 3D 插画，绝对定位在右下，避开品牌栏与按钮 */
+.hero__art--float {
+  position: absolute;
+  right: var(--space-4);
+  bottom: var(--space-3);
+  width: var(--ill-hero-w);
+  height: auto;
+  object-fit: contain;
+  border-radius: var(--radius-row);
+  pointer-events: none;
+}
+
+.ex__en {
+  margin: 0;
+  font-size: var(--fs-body);
+  font-weight: var(--fw-semibold);
+}
+
+/* D-285/D-287：识别关「例句选词」的例句放大到最大字级（约 3 倍），提示做成胶囊 */
+.cloze-stem {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: var(--space-3);
+  width: 100%;
+}
+.cloze-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding: var(--space-4) var(--space-5);
+  border-radius: var(--radius-card);
+  background: var(--glass-gloss), var(--glass-fill);
+  border: var(--border-w) solid var(--glass-border);
+  border-top-color: var(--glass-border-strong);
+  box-shadow:
+    inset 0 1px 0 var(--glass-highlight),
+    inset 0 -1px 0 var(--glass-shade),
+    var(--shadow-card);
+  text-align: center;
+}
+.cloze-card--sentence {
+  border-color: var(--color-accent-mint-border);
+  border-top-color: var(--color-accent-mint-border);
+  box-shadow:
+    inset 0 1px 0 var(--glass-highlight),
+    inset 0 -1px 0 var(--glass-shade),
+    var(--shadow-tint-mint);
+}
+.cloze-card--zh {
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius-row);
+  background: var(--glass-gloss), var(--glass-fill-mint);
+  border-color: var(--color-accent-mint-border);
+  border-top-color: var(--color-accent-mint-border);
+  box-shadow: var(--shadow-tint-mint);
+}
+.stem-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-2);
+  width: 100%;
+  padding: var(--space-4) var(--space-5);
+  border-radius: var(--radius-card);
+  background: var(--glass-gloss), var(--glass-fill);
+  border: var(--border-w) solid var(--color-accent-mint-border);
+  box-shadow:
+    inset 0 1px 0 var(--glass-highlight),
+    inset 0 -1px 0 var(--glass-shade),
+    var(--shadow-tint-mint);
+  text-align: center;
+}
+.stem-card > .stem__ph {
+  margin-top: 0;
+}
+.stem-card > .opt__img {
+  max-width: var(--ill-question);
+}
+.cloze-stem .ex__en {
+  font-size: var(--fs-word);
+  line-height: var(--lh-tight);
+  font-weight: var(--fw-semibold);
+}
+
+.cloze-stem .muted {
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+}
+
+.cloze-stem .stem__ph {
+  align-self: center;
+  margin: var(--space-2) 0 0;
+  padding: var(--space-2) var(--space-4);
+  border-radius: var(--radius-pill);
+  background: linear-gradient(
+    90deg,
+    color-mix(in srgb, var(--color-accent-mint-container) 30%, transparent),
+    color-mix(in srgb, var(--color-accent-mint-container) 90%, transparent) 50%,
+    color-mix(in srgb, var(--color-accent-mint-container) 30%, transparent)
+  );
+  color: var(--color-primary-deep);
+  font-size: var(--fs-body);
+  font-weight: var(--fw-semibold);
+  line-height: var(--lh-tight);
+}
+
+.vocab-overview {
+  margin-top: var(--space-2);
+}
+
+.pet__img--lg {
+  width: 120px;
+  height: 120px;
+}
+
+.empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  padding: 20px 12px;
+  text-align: center;
+}
+
+.empty__art {
+  width: 96px;
+  height: 96px;
+}
+
+.empty__title {
+  margin: 0;
+  font-size: var(--fs-body);
+  font-weight: var(--fw-bold);
+}
+
+.skeleton {
+  height: 14px;
+  border-radius: var(--radius-ctl);
+  background: var(--color-surface-muted);
+  width: 100%;
+}
+
+.sheet {
+  position: absolute;
+  inset: 0;
+  display: none;
+  align-items: flex-end;
+  justify-content: center;
+  z-index: var(--z-sheet);
+  background: var(--color-overlay-subtle);
+}
+
+.sheet.is-on {
+  display: flex;
+}
+
+.sheet__panel {
+  width: 100%;
+  max-width: 440px;
+  padding: 20px 18px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  /* D-227：弹层 = 实时玻璃面板（gloss + 玻璃填充 + 1px 白色边 + 内高光 + float 阴影） */
+  background: var(--glass-gloss), var(--glass-fill-nav);
+  border: 1px solid var(--glass-border);
+  border-bottom: 0;
+  border-radius: var(--radius-card) var(--radius-card) 0 0;
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
+  box-shadow:
+    inset 0 1px 0 var(--glass-highlight),
+    var(--shadow-float);
+}
+
+.mic {
+  width: 92px;
+  height: 92px;
+  border-radius: var(--radius-pill);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto;
+  background: var(--glass-gloss), var(--glass-fill-mint);
+  color: var(--color-primary-deep);
+  border: var(--border-w) solid var(--color-accent-mint-border);
+  box-shadow:
+    inset 0 1px 0 var(--glass-highlight),
+    inset 0 -1px 0 var(--glass-shade),
+    var(--shadow-tint-mint);
+}
+
+.mic svg {
+  width: calc(var(--icon-lg) * 1.5);
+  height: calc(var(--icon-lg) * 1.5);
+  display: block;
+}
+
+.mic-glyph {
+  width: calc(var(--icon-lg) * 1.5);
+  height: calc(var(--icon-lg) * 1.5);
+  display: block;
+}
+
+.mic.is-recording {
+  background: var(--glass-gloss), var(--glass-fill-amber);
+  color: var(--color-accent-amber);
+  border-color: var(--color-accent-amber-border);
+  box-shadow:
+    inset 0 1px 0 var(--glass-highlight),
+    inset 0 -1px 0 var(--glass-shade),
+    var(--shadow-tint-amber);
+}
+
+.mic__state {
+  margin: 0;
+  font-size: var(--fs-body);
+  color: var(--color-text-muted);
+  font-weight: var(--fw-semibold);
+}
+
+.wave {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-1);
+  height: 36px;
+  color: var(--color-accent-amber);
+}
+
+.wave i {
+  display: block;
+  width: 5px;
+  border-radius: 3px;
+  background: currentColor;
+  height: var(--h, 30%);
+}
+
+.slot-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-2);
+}
+
+/* 词组分段：每个词段是一个不可拆分的组（2026-12-11，D-165）。
+   原先用 `.slot-gap` 占位 + flex-wrap，换行会落在任意字母之间——
+   `a glass of water` 可能变成 `a gla / ss of / water`，一个词被劈开。
+   现在每个词段包成 `.slot-group`，组内 `nowrap`，只允许组间换行。 */
+.slot-group {
+  display: inline-flex;
+  gap: var(--space-1);
+  white-space: nowrap;
+}
+
+/* 输入槽容器：组间居中、可换行 */
+.slot-row--slots {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-2);
+}
+
+/* 单词（单段）：槽位等分铺满一行，不留空洞。
+   实测 8 个槽 × 44 + 7×8 = 408px > 可用 297px，
+   等分后每个约 30px，一行放下不折行。 */
+.slot-row--single > .slot-group {
+  flex: 1 1 auto;
+  justify-content: center;
+}
+
+.slot-row--single .slot {
+  flex: 1 1 0;
+  min-width: 26px;
+  max-width: 44px;
+  width: auto;
+}
+
+/* 词组（多段）：每组按内容宽度紧凑排列，组间用较大间隙，
+   整体居中；放不下时整组换到下一行，绝不拆词。
+
+   2026-12-11 实测修正：`.slot-group` 作为 flex item 默认 `flex-shrink: 1`，
+   导致即使总宽只有 160px（`as well`）、远小于容器 287px，
+   组内槽位也被压到最小 22px。必须显式 `flex: 0 0 auto` 保持自然宽度。
+
+   边界：最长词段 `everything`（10 字母）自然宽 376px > 可用 287px，
+   由 `max-width: 100%` 截住，再靠组内槽位收缩（最小 22px）兜底。 */
+.slot-row--phrase {
+  gap: var(--space-3);
+}
+
+.slot-row--phrase > .slot-group {
+  /* 2026-12-11 实测：作为 flex item 时宽度被算成 min-content（2 槽只剩 48px），
+     槽位被压到 min-width 22px——即使总宽远小于容器。必须显式取 max-content。
+     超长词段（everything 10 字母 = 376px）由 max-width:100% 截住，
+     再靠组内槽位收缩到 min-width 22px 兜底。 */
+  flex: 0 0 auto;
+  width: max-content;
+  max-width: 100%;
+}
+
+.slot-row--phrase .slot {
+  /* 2026-12-11 实测：`.slot` 是空 span，内容宽度为 0。
+     用 `flex: 0 1 34px`（flex-basis）时，父组算 max-content 得到的是 0+min-width，
+     导致 2 个槽的组只有 48px、槽被压到 22px。改成真实 `width: 34px` 才成立。 */
+  flex: 0 1 auto;
+  width: 34px;
+  min-width: 22px;
+}
+
+/* 字母块按数量等分两行（2026-12-11）。
+   8 个字母若用 flex 自动折行会得到 5+3，第二行居中参差；
+   改为 grid 定列，--tile-cols 由页面按字母数算出（4 个 → 4+4 对齐）。 */
+.slot-row--tiles {
+  display: grid;
+  grid-template-columns: repeat(var(--tile-cols, 4), minmax(0, 1fr));
+  justify-items: center;
+  gap: var(--space-2);
+}
+
+.slot-row--tiles > .tile {
+  width: 100%;
+  max-width: 56px;
+}
+
+.slot {
+  width: 44px;
+  height: 52px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: var(--fs-h2);
+  font-weight: var(--fw-bold);
+  border-radius: var(--radius-ctl);
+  /* 2026-12-11（D-165）：空槽改虚线描边（参考图做法），
+     与实心字母块形成「空/实」对比，孩子一眼看出还差几个字母。 */
+  background: transparent;
+  border: var(--border-w) dashed var(--color-line-strong);
+  color: var(--color-text);
+}
+
+.slot.is-filled {
+  background: var(--color-primary-container);
+  border-style: solid;
+  border-color: var(--color-primary-container);
+  color: var(--color-on-primary-container);
+}
+
+.slot.is-answer {
+  background: var(--color-state-warn-container);
+  color: var(--color-state-warn-on-container);
+}
+
+/* D-115：已填输入槽是按钮，点它退回；重置 button 默认样式 */
+button.slot {
+  border: 0;
+  font-family: inherit;
+  cursor: pointer;
+}
+
+.tile {
+  width: 52px;
+  height: 56px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: var(--fs-h2);
+  font-weight: var(--fw-bold);
+  border-radius: var(--radius-ctl);
+  background: var(--color-surface);
+  border: var(--border-w) solid var(--color-control-border);
+  color: var(--color-text);
+  box-shadow: var(--shadow-card);
+}
+
+.tile.is-used {
+  opacity: 0.3;
+  pointer-events: none;
+}
+
+.input--lg {
+  /* 2026-12-11（D-165）：`.input` 基础规则带 `flex: 1`（为横向输入组设计），
+     但拼写卡片是纵向 flex 容器，直接子元素会被拉伸——实测输入框被撑到 282px。
+     这里复位为不伸缩，保持 70px 标准高度。 */
+  flex: 0 0 auto;
+  width: 100%;
+  min-height: var(--tap-opt);
+  padding: 0 16px;
+  border-radius: var(--radius-ctl);
+  background: var(--color-surface);
+  border: var(--border-w) solid var(--color-control-border);
+  text-align: center;
+  font-size: var(--fs-h2);
+  font-weight: var(--fw-bold);
+  letter-spacing: 0.06em;
+  color: var(--color-text);
+}
+
+.part__theme {
+  display: block;
+  font-size: var(--fs-meta);
+  color: var(--color-text-muted);
+}
+
+.part__right {
+  align-items: flex-end;
+}
+
+.part__pct {
+  font-weight: var(--fw-bold);
+  color: var(--color-text-muted);
+  /* spec 14 §3.6.5：进度数值等宽对齐 */
+  font-variant-numeric: tabular-nums;
+}
+
+.details summary {
+  cursor: pointer;
+  font-weight: var(--fw-semibold);
+  min-height: var(--tap-min);
+  display: flex;
+  align-items: center;
+}
+
+.week {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: var(--space-2);
+}
+
+.week__day {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  font-size: var(--fs-meta);
+  color: var(--color-text-subtle);
+}
+
+.week__day i {
+  width: 100%;
+  aspect-ratio: 1;
+  border-radius: var(--radius-ctl);
+  background: var(--color-surface-muted);
+}
+
+.week__day.is-done i {
+  background: var(--color-primary);
+}
+
+/* ---------- 补齐：上浮内容、卡片插画、学习列 ---------- */
+.content--float {
+  margin-top: -34px;
+  position: relative;
+  z-index: var(--z-content);
+}
+
+.ill--card {
+  width: var(--ill-card);
+  height: var(--ill-card);
+}
+
+.learn-col {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  min-width: 0;
+}
+
+/* ---------- 重做素材：统一裁切与圆角 ----------
+   2026-12-11：`.ill--stem` 已从本列表移除。
+   识别关词图是 1:1 正方形、容器也改正方形，且需要 `object-fit: contain` 兜底；
+   若留在这里会被本段的 `cover` 覆盖（同特异性、本文档更靠后），
+   导致 132×90 时代「上下裁掉 32%」的问题复发。 */
+.ill--card,
+.ill--mini,
+.ill--entry,
+.ill--result,
+.pack__cover,
+.scene,
+.empty__art,
+.pet__img {
+  object-fit: cover;
+  border-radius: var(--radius-row);
+  background: var(--color-accent-mint-container);
+}
+
+.ill--card {
+  width: var(--ill-card);
+  height: var(--ill-card);
+}
+
+.ill--mini {
+  width: var(--ill-mini);
+  height: var(--ill-mini);
+  border-radius: var(--radius-ctl);
+}
+
+.ill--entry {
+  width: var(--ill-entry-w);
+  height: var(--ill-entry-h);
+}
+
+.ill--stem {
+  width: var(--ill-stem-w);
+  height: var(--ill-stem-h);
+}
+
+.ill--result {
+  width: var(--ill-result);
+  height: var(--ill-result);
+  border-radius: var(--radius-card);
+}
+
+.ill--banner {
+  object-fit: cover;
+  border-radius: var(--radius-row);
+}
+
+.pack__cover {
+  width: var(--ill-cover);
+  height: var(--ill-cover);
+}
+
+.scene {
+  width: 100%;
+  max-width: 200px;
+  height: var(--ill-scene-h);
+  padding: 0;
+}
+
+.empty__art {
+  width: 96px;
+  height: 96px;
+}
+
+.pet__img {
+  width: 64px;
+  height: 64px;
+}
+
+.pet__img--lg {
+  width: 120px;
+  height: 120px;
+  border-radius: var(--radius-card);
+}
+
+.mod--locked img {
+  width: var(--ill-lock);
+  height: var(--ill-lock);
+  /* contain 而非 cover：图标不能被裁掉边缘（cover 会把 44px 方图裁掉主体） */
+  object-fit: contain;
+  border-radius: var(--radius-ctl);
+  opacity: 0.5;
+}
+
+/* ---------- 修复：横屏才出现的详情面板，默认必须隐藏 ---------- */
+.col-b--detail {
+  display: none;
+}
+
+/* ---------- 修复：底部导航文字使用 --fs-tab ---------- */
+.tab {
+  font-size: var(--fs-tab);
+}
+
+/* ---------- 修复：触控目标 ≥ --tap-min ---------- */
+.stepper button {
+  width: var(--tap-min);
+  height: var(--tap-min);
+}
+
+.segmented button {
+  min-height: var(--tap-min);
+}
+
+/* 开关的 44px 命中区已由 .switch 自身高度提供，无需伪元素扩展 */
+
+/* ---------- 组合式横幅：按槽位尺寸设计，不裁切整图 ---------- */
+.card-banner {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  height: var(--ill-banner-h);
+  padding: 0 var(--space-5);
+  border-radius: var(--radius-row);
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 86% 46%, var(--color-on-dark-soft) 0, var(--color-on-dark-none) 58%),
+    linear-gradient(100deg, var(--color-accent-mint-container) 0%, var(--color-primary-container) 100%);
+}
+
+.card-banner__label {
+  font-size: var(--fs-body);
+  font-weight: var(--fw-bold);
+  color: var(--color-on-primary-container);
+}
+
+.card-banner__art {
+  width: 68px;
+  height: 68px;
+  object-fit: contain;
+  flex: 0 0 auto;
+  /* 2026-12-11：诊断发现该图无圆角（IMG_NO_RADIUS），补齐与卡片一致的圆角 */
+  border-radius: var(--radius-ctl);
+}
+
+/* ---------- 词汇表 / 错题本 ---------- */
+.fav {
+  color: var(--color-accent-gold);
+  display: inline-flex;
+  align-items: center;
+}
+
+/* 2026-12-11：弹窗面板必须有高度上限与内部滚动。
+   原规则只发给死代码 `#detailSheet`（全库无此 id），导致**所有** Sheet 内容超高时
+   直接溢出视口且无法滚动——实测 375×667 小屏 + 4 义项词条会顶出屏幕。
+   改为通用规则：面板最高 86dvh、内部滚动，底部留 safe-area。 */
+.sheet__panel {
+  max-height: 86dvh;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* ---------- Logo（spec 14 §3.13） ---------- */
+.logo {
+  width: 96px;
+  height: 96px;
+  border-radius: var(--radius-card);
+  object-fit: cover;
+  display: block;
+  margin: 0 auto;
+}
+
+/* ---------- 欢迎页 ---------- */
+.content--center {
+  /* 2026-12-11 修复：原为 justify-content: center（垂直居中），
+     实测 Parts 页首块距顶 394px、1024 档 298px，读起来像页面没加载完。
+     用户明确要求「内容在最上面」。改为贴顶；水平居中（align-items/text-align）保留。 */
+  justify-content: flex-start;
+  align-items: center;
+  text-align: center;
+  gap: var(--space-4);
+}
+
+.welcome__title {
+  margin: 0;
+  font-size: var(--fs-h1);
+  font-weight: var(--fw-bold);
+  color: var(--color-text);
+}
+
+.welcome__points {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  font-size: var(--fs-body);
+  color: var(--color-text-muted);
+}
+
+/* ---------- 宠物呼吸动效：只在首页宠物区；奖励页不播放动画 ---------- */
+.pet-card .pet__img {
+  animation: pet-breathe 3.2s var(--ease-out) infinite;
+}
+
+@keyframes pet-breathe {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.04); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pet-card .pet__img {
+    animation: none;
+  }
+}
+
+/* ---------- 入场动效（spec 14 §2.7.1） ----------
+   只有在 <html class="js"> 时才隐藏：脚本没跑起来时内容照常可见，
+   绝不出现「页面空白」。观察器见 src/ui/composables/useReveals.ts。 */
+.js [data-reveal] {
+  opacity: 0;
+  transform: translate3d(0, 16px, 0);
+  transition:
+    opacity var(--dur-enter) var(--ease-out),
+    transform var(--dur-enter) var(--ease-out);
+  transition-delay: calc(var(--i, 0) * 70ms);
+}
+
+.js [data-reveal].is-in {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .js [data-reveal] {
+    opacity: 1;
+    transform: none;
+    transition: none;
+    transition-delay: 0s;
+  }
+}
+
+/* ---------- 品牌栏（spec 14 §3.13） ---------- */
+.topbar--brand {
+  gap: var(--space-3);
+}
+
+.brand__logo {
+  border-radius: var(--radius-ctl);
+  object-fit: cover;
+  flex: 0 0 auto;
+}
+
+.brand__logo--lg {
+  width: 48px;
+  height: 48px;
+  border-radius: var(--radius-row);
+}
+
+/* ---------- hero 内的图标按钮：压在亮区主视觉上也要有足够对比度 ---------- */
+.hero .iconbtn {
+  /* 审计修正：D-227 §2.13 要求实时模糊面统一走玻璃令牌，禁止散落裸数值 */
+  background: var(--color-overlay-subtle);
+  -webkit-backdrop-filter: var(--glass-blur-nav);
+  backdrop-filter: var(--glass-blur-nav);
+  border-color: var(--glass-border);
+  box-shadow: inset 0 1px 0 var(--glass-highlight), 0 6px 14px -8px rgba(8, 41, 31, 0.4);
+}
+
+/* ---------- 品牌 logo：上传版已含字标，按比例显示 ---------- */
+.brand__logo {
+  width: 44px;
+  height: 44px;
+  border-radius: var(--radius-ctl);
+  object-fit: cover;
+}
+
+/* ---------- 平板：词汇表 / 错题本列表两列，避免整行拉满 ---------- */
+@container app (min-width: 768px) {
+  .list--grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0 var(--space-5);
+  }
+
+  .list--grid .list__item + .list__item {
+    border-top: 0;
+  }
+
+  .list--grid .list__item {
+    border-bottom: var(--border-w) solid var(--color-line);
+  }
+}
+
+/* ---------- 横屏：右列内容避开 hero 底部重叠区（D-181 修正） ----------
+   原规则无条件给 `.content--split > .col-b` 加 34px 顶距，导致两类问题：
+   1) 无 hero 的内页（lightbar：内容包详情 / 词汇表 / 套题详情 / 阅读器…）也白白低 34px，三列顶不对齐；
+   2) 只给 `.col-b`，右侧辅助栏 `.col-b--detail` 没有这段顶距，三列里只有中间一列低一截。
+   现在只有「压在 hero 上的上浮页」才避让，且侧栏与右侧辅助栏一起避让（两列顶对齐）；
+   主区主卡继续浮在 hero 上，是既定设计，不改。 */
+@container app (min-width: 1024px) {
+  .content--float.content--split > .col-b,
+  .content--float.content--split > .col-b--detail {
+    padding-top: 34px;
+  }
+
+  .content--split > .col-a {
+    padding-top: 0;
+  }
+}
+
+/* ---------- 品牌 slogan：logo 已含字标，只补一行 slogan ---------- */
+.brand__text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.brand__name {
+  font-size: var(--fs-body);
+  font-weight: var(--fw-bold);
+  color: var(--color-on-primary);
+  line-height: var(--lh-tight);
+  white-space: nowrap;
+}
+
+.brand__slogan {
+  font-size: var(--fs-meta);
+  font-weight: var(--fw-semibold);
+  color: var(--color-on-dark-base);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* D-117 归并：padding-bottom / min-height 由 patterns.css 顶层统一覆盖，
+   此处不再重复声明（删除被覆盖的死声明，视觉零变化）。 */
+
+/* ---------- 表单字段 ---------- */
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.field__label {
+  font-size: var(--fs-meta);
+  color: var(--color-text-muted);
+  font-weight: var(--fw-semibold);
+}
+
+.input--line {
+  min-height: var(--tap-btn);
+  padding: 0 var(--space-4);
+  border-radius: var(--radius-ctl);
+  background: var(--color-surface);
+  border: var(--border-w) solid var(--color-control-border);
+  font-size: var(--fs-body);
+  color: var(--color-text);
+  width: 100%;
+}
+
+/* 数字输入（D-206，2026-12-15）：设置里的额度/上限手动填写。
+   与 .input--line 同一套外观，宽度收紧到 96px、右对齐，方便与左侧标签同行。 */
+.input--num {
+  flex: 0 0 auto;
+  width: 96px;
+  min-height: var(--tap-btn);
+  padding: 0 var(--space-3);
+  border-radius: var(--radius-ctl);
+  background: var(--color-surface);
+  border: var(--border-w) solid var(--color-control-border);
+  font-size: var(--fs-body);
+  color: var(--color-text);
+  text-align: right;
+}
+
+/* ---------- 规模化列表：虚拟滚动容器 ---------- */
+.vlist {
+  position: relative;
+  overflow-y: auto;
+  border-radius: var(--radius-card);
+  background: var(--color-surface);
+  border: var(--border-w) solid var(--color-line);
+}
+
+/* 列表行：与 .list__item 对齐为同一套基线（S6）
+   原实现先写死 height:64px + padding:0，再在别处覆盖成 auto/56px，
+   属于"写一版再打补丁"，这里直接写最终值。 */
+.vlist__row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  width: 100%;
+  min-height: 56px;
+  padding: var(--space-2) var(--space-4);
+  text-align: left;
+  border-bottom: var(--border-w) solid var(--color-line);
+  cursor: pointer;
+}
+
+.vlist__row .vlist__meta {
+  flex: 1;
+}
+
+/* 行内收藏（spec 12 §4.13）；星标是按钮，其余行是可键盘触发的 role=button */
+.vlist__fav {
+  background: transparent;
+  color: var(--color-accent-gold);
+}
+
+/* D-212：末行去底线改由 --last 类控制，虚拟滚动插入/移除行时不再用 :last-child
+   （后者会让浏览器把所有兄弟行加入样式失效集合，滚动时整表重算样式）。 */
+.vlist__row.vlist__row--last {
+  border-bottom: 0;
+}
+
+.vlist__spacer {
+  width: 100%;
+}
+
+/* ---------- 字母索引：横向可滚动，触控 44px ----------
+   独立组件类，**不得**与 `.row--scroll` 叠加：后者的 flex-wrap/滚动条规则
+   会覆盖本类的隐藏滚动条与间距，把字母条压成一条带原生滚动条的窄条（P0-1）。
+   26 个字母超出视口时横滑，滚动条隐藏，靠边缘渐隐提示可滑。 */
+.alpha-bar {
+  display: flex;
+  align-items: center;
+  /* D-126：改为换行而不是单行横滑。原 nowrap + overflow-x:auto 在 412 档只露出前 8 个字母，
+     其余要靠横滑才能看到，且没有任何滚动提示（儿童不会去滑）。flex-wrap 在空间不足时自动
+     换行、空间足够时仍是单行，因此 412/768/1024 三档都无需再写断点。 */
+  flex-wrap: wrap;
+  /* flex-shrink: 0 必须显式给：.content 是 flex column，换行后本条约 3 行高，
+     默认 shrink 会把它压回 min-height 44px，导致按钮溢出容器（实测 outside=21）。 */
+  flex-shrink: 0;
+  gap: var(--space-1);
+  min-height: var(--tap-min);
+  padding: var(--space-1) 0;
+  /* 换行后不再横滑，故移除 overflow-x / overscroll / mask：
+     边缘渐隐会把首尾字母（「全部」「Z」）淡掉。 */
+}
+
+.alpha-bar::-webkit-scrollbar {
+  display: none;
+}
+
+.alpha-bar button {
+  flex: 0 0 auto;
+  min-width: var(--tap-min);
+  height: var(--tap-min);
+  border-radius: var(--radius-ctl);
+  font-size: var(--fs-meta);
+  font-weight: var(--fw-semibold);
+  color: var(--color-text-muted);
+}
+
+.alpha-bar button.is-on {
+  background: var(--color-primary-container);
+  color: var(--color-on-primary-container);
+}
+
+/* ---------- 今日任务行（模块中立） ---------- */
+.task-row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  width: 100%;
+  min-height: var(--tap-btn);
+  padding: var(--space-2) 0;
+  text-align: left;
+  border-top: var(--border-w) solid var(--color-line);
+}
+
+.task-row:first-of-type {
+  border-top: 0;
+}
+
+/* ---------- 模块入口网格（四模块态） ---------- */
+.mods-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-3);
+}
+
+.mod-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding: var(--space-4) var(--space-3);
+  border-radius: var(--radius-card);
+  background: var(--color-surface);
+  border: var(--border-w) solid var(--color-line);
+  box-shadow: var(--shadow-card);
+}
+
+.mod-card img {
+  border-radius: var(--radius-row);
+  object-fit: cover;
+}
+
+.mod-card b {
+  font-size: var(--fs-body);
+  font-weight: var(--fw-bold);
+}
+
+/* ---------- 六项底部导航（D-179） ----------
+   首页 / 背单词 / 真题 / 读课文 / 口语 / 统计：375 宽每项 62.5px。
+   min-width 兜住更窄的屏（每项仍 ≥ --tap-min）；字号固定 --fs-tab，不随大字体档放大。 */
+.tabbar--six .tab {
+  font-size: var(--fs-tab);
+  min-width: var(--tap-min);
+}
+
+/* 尚未上线的模块（读课文 / 口语）：不可点、不可聚焦，弱化但仍占位（D-179 第 2 条） */
+.tab:disabled,
+.rail__item:disabled {
+  color: var(--color-text-subtle);
+  opacity: 0.55;
+  pointer-events: none;
+}
+/* ---------- 关卡排序行 ---------- */
+.gate-row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-height: var(--tap-btn);
+  border-top: var(--border-w) solid var(--color-line);
+}
+
+.gate-row:first-child {
+  border-top: 0;
+}
+
+.gate-row__name {
+  flex: 1;
+  font-size: var(--fs-body);
+  font-weight: var(--fw-semibold);
+}
+
+.gate-row__lock {
+  font-size: var(--fs-meta);
+  color: var(--color-text-subtle);
+}
+
+.gate-row__order {
+  display: inline-flex;
+  gap: var(--space-1);
+}
+
+.gate-row__order button {
+  width: var(--tap-min);
+  height: var(--tap-min);
+  border-radius: var(--radius-ctl);
+  background: var(--color-surface-muted);
+  color: var(--color-text-muted);
+  font-size: var(--fs-body);
+}
+
+/* ---------- 模块主入口卡 ---------- */
+.mod-entry {
+  align-items: flex-start;
+}
+
+.mod-entry__art {
+  width: 72px;
+  height: 72px;
+  border-radius: var(--radius-row);
+  object-fit: cover;
+  flex: 0 0 auto;
+}
+
+/* ---------- 每页四态（spec 10 §2.4） ---------- */
+.state-view {
+  display: none;
+  /* display:none 已脱离布局；补 gap:0 防止某些 UA 仍计算间隔导致居中偏移 */
+}
+
+.app[data-state="loading"] .content > *:not(.state-view),
+.app[data-state="empty"] .content > *:not(.state-view),
+.app[data-state="error"] .content > *:not(.state-view),
+.app[data-state="loading"] .learn-main > .learn-wrap > .learn-col > *:not(.state-view),
+.app[data-state="empty"] .learn-main > .learn-wrap > .learn-col > *:not(.state-view),
+.app[data-state="error"] .learn-main > .learn-wrap > .learn-col > *:not(.state-view) {
+  display: none !important;
+}
+
+.app[data-state="loading"] .state-view[data-state="loading"],
+.app[data-state="empty"] .state-view[data-state="empty"],
+.app[data-state="error"] .state-view[data-state="error"] {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  /* 状态块占满内容区剩余高度并垂直居中（S2）：content 是 flex 列容器，
+     用 flex:1 撑开比 min-height:100% 可靠（后者在滚动容器里失效） */
+  flex: 1 1 auto;
+  justify-content: center;
+  align-items: center;
+  padding: var(--space-6) 0;
+  text-align: center;
+}
+
+/* 加载态骨架屏需要占满宽度，不能被 center 收窄 */
+.app[data-state="loading"] .state-view[data-state="loading"] {
+  align-items: stretch;
+  text-align: left;
+}
+
+.app[data-state="loading"] .state-view[data-state="loading"] .skeleton {
+  width: 100%;
+}
+
+/* 空态 / 错误态的主体保持居中列布局 */
+.state-view .empty {
+  width: 100%;
+  max-width: 360px;
+}
+
+.offline-bar {
+  display: none;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-2) var(--space-4);
+  font-size: var(--fs-meta);
+  font-weight: var(--fw-semibold);
+  background: var(--color-state-warn-container);
+  color: var(--color-state-warn-on-container);
+}
+
+.app[data-state="offline"] .offline-bar {
+  display: flex;
+}
+
+/* 页面级离线提示（spec 14 §3.10）：不依赖全局 data-state，
+   由 App 直接按 navigator.onLine 切换 is-on，避免全局单值状态互相干扰。 */
+.offline-bar.is-on {
+  display: flex;
+}
+
+/* ---------- 首页 hero：整图铺底（D-119，对齐原型 v3） ----------
+   素材为专门按横幅比例裁切的两档（手机 hero-home-m / 平板 hero-home-t），
+   不属 spec 14 §2.9 禁止的「3:2 场景图压成窄条」；但高度必须手机 ≥196px、
+   平板 ≥260px，由 patterns.css 统一声明，不得回落到 96–150px 区间。
+   顶部压暗渐变保证 logo/slogan 对比度；不叠加 .hero__art 单体插画。 */
+.hero--home {
+  background-image:
+    linear-gradient(
+      180deg,
+      var(--hero-scrim-strong) 0%,
+      var(--hero-scrim-subtle) 52%,
+      var(--hero-scrim-medium) 100%
+    ),
+    url('/assets/generated/hero-home-m@2x.webp');
+  background-size: cover;
+  background-position: center;
+}
+
+@container app (min-width: 768px) {
+  .hero--home {
+    background-image:
+      linear-gradient(
+        180deg,
+        var(--hero-scrim-strong) 0%,
+        var(--hero-scrim-subtle) 52%,
+        var(--hero-scrim-medium) 100%
+      ),
+      url('/assets/generated/hero-home-t@2x.webp');
+  }
+}
+
+/* ---------- 首页主行动卡：深色实底，作为唯一视觉焦点 ---------- */
+.card--primary {
+  /* D-227：深墨玉玻璃主卡 —— 墨玉渐变 + 弱斜向 gloss + 内高光 + float 阴影 */
+  background: var(--glass-gloss-dark), linear-gradient(150deg, var(--color-primary) 0%, var(--color-primary-deep) 100%);
+  border-color: transparent;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.26),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.06),
+    var(--shadow-float);
+  color: var(--color-on-primary);
+}
+
+.mod-main {
+  text-align: left;
+  width: 100%;
+}
+
+.mod-main__art {
+  width: var(--ill-card);
+  height: var(--ill-card);
+  border-radius: var(--radius-row);
+  object-fit: contain;
+  flex: 0 0 auto;
+}
+
+.mod-main__name {
+  display: block;
+  font-size: var(--fs-h2);
+  font-weight: var(--fw-bold);
+}
+
+.mod-main__sub {
+  display: block;
+  font-size: var(--fs-meta);
+  opacity: 0.8;
+  margin-top: 2px;
+}
+
+.mod-main__meta {
+  display: block;
+  font-size: var(--fs-meta);
+  opacity: 0.75;
+  margin-top: 6px;
+}
+
+/* D-266：背单词卡内「入门词库·可更换」的常驻说明（深色实底卡上继承文字色） */
+.mod-main__hint {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  margin-top: var(--space-2);
+  font-size: var(--fs-meta);
+  opacity: 0.85;
+}
+
+.mod-main__hint svg {
+  width: var(--icon-sm);
+  height: var(--icon-sm);
+  flex: 0 0 auto;
+}
+
+/* D-266：首页顶部「入门词库」一次性轻提示的容器（hero 与 content 之间的整行留白） */
+.home-notice {
+  padding: var(--space-3) var(--page-pad) 0;
+}
+
+.mod-main__cta {
+  align-items: center;
+  padding: 6px 12px;
+  flex: 0 0 auto;
+}
+
+.progress--on-dark {
+  background: var(--color-on-dark-faint);
+}
+
+.progress--on-dark .progress__fill {
+  background: var(--color-primary-container);
+}
+
+/* ---------- 紧凑列表：词库三入口 ---------- */
+.list--compact {
+  padding: var(--space-1) var(--space-4);
+}
+
+.list--compact .list__item {
+  min-height: 56px;
+  padding: var(--space-2) 0;
+}
+
+/* ---------- 主行动卡：上图下文 + 底部整宽 CTA ---------- */
+.mod-main {
+  flex-direction: column;
+  align-items: stretch;
+  gap: var(--space-3);
+}
+
+.mod-main__head {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+}
+
+.mod-main__stats {
+  display: flex;
+  gap: var(--space-4);
+  flex-wrap: wrap;
+}
+
+.mod-main__cta {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  min-height: var(--tap-btn);
+  width: 100%;
+  border-radius: var(--radius-ctl);
+  background: var(--color-surface);
+  color: var(--color-primary);
+  font-size: var(--fs-body);
+  font-weight: var(--fw-bold);
+}
+
+/* ---------- 组件状态 ---------- */
+.btn:disabled {
+  pointer-events: none;
+}
+
+.btn.is-loading {
+  pointer-events: none;
+}
+
+.opt:disabled {
+  pointer-events: none;
+}
+
+.audio.is-failed {
+  background: var(--color-state-danger-container);
+  color: var(--color-state-danger-on-container);
+}
+
+.mic.is-submitting {
+  background: var(--glass-gloss), var(--glass-fill-mint);
+  color: var(--color-primary-deep);
+  border-color: var(--color-accent-mint-border);
+}
+
+.mic.is-failed {
+  background: var(--color-state-danger-container);
+  color: var(--color-state-danger-on-container);
+}
+
+.tile.is-wrong {
+  background: var(--color-state-danger-container);
+  border-color: var(--color-state-danger-border);
+  color: var(--color-state-danger-on-container);
+}
+
+.stem__word--long {
+  font-size: var(--fs-h1);
+}
+
+.fault {
+  margin-bottom: var(--space-2);
+}
+
+/* ---------- hero 文字规则：标题 + 一句副标题，不设 eyebrow ---------- */
+.hero__eyebrow {
+  display: none;
+}
+
+.hero__headline {
+  font-size: var(--fs-h1);
+  font-weight: var(--fw-bold);
+  line-height: var(--lh-tight);
+  letter-spacing: -0.02em;
+}
+
+.hero__meta {
+  margin-top: var(--space-2);
+  font-size: var(--fs-body);
+  color: var(--color-on-dark-base);
+  text-wrap: pretty;
+}
+
+/* ---------- 分段标签整宽 ---------- */
+.segmented--full {
+  display: flex;
+  width: 100%;
+}
+
+.segmented--full button {
+  flex: 1;
+}
+
+/* ---------- 四模块态：模块卡 ---------- */
+.mod-card {
+  align-items: stretch;
+  text-align: left;
+  gap: var(--space-2);
+}
+
+.mod-card img {
+  width: 100%;
+  height: 96px;
+  object-fit: cover;
+  border-radius: var(--radius-row);
+}
+
+.mod-card__name {
+  font-size: var(--fs-body);
+  font-weight: var(--fw-bold);
+}
+
+.mod-card__meta {
+  font-size: var(--fs-meta);
+  color: var(--color-text-muted);
+}
+
+.mod-card--main {
+  background: linear-gradient(150deg, var(--color-primary) 0%, var(--color-primary-deep) 100%);
+  border-color: transparent;
+  color: var(--color-on-primary);
+}
+
+.mod-card--main .mod-card__meta {
+  color: var(--color-on-dark-base);
+}
+
+/* ---------- 模块卡插画：平板下按比例收敛，避免裁切变形 ---------- */
+@container app (min-width: 768px) {
+  .mod-card img {
+    height: 132px;
+    object-position: center 42%;
+  }
+}
+
+/* ---------- 讯飞：粘贴框与识别结果 ---------- */
+.input--area {
+  width: 100%;
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius-ctl);
+  background: var(--color-surface);
+  border: var(--border-w) solid var(--color-control-border);
+  font-size: var(--fs-body);
+  color: var(--color-text);
+  resize: vertical;
+  min-height: 96px;
+}
+
+.xf-result {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.xf-row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-height: var(--tap-min);
+  padding: 0 var(--space-3);
+  border-radius: var(--radius-ctl);
+  background: var(--color-surface-muted);
+}
+
+.xf-row__k {
+  font-size: var(--fs-meta);
+  font-weight: var(--fw-semibold);
+  color: var(--color-text-muted);
+  min-width: 76px;
+}
+
+.xf-row__v {
+  font-size: var(--fs-meta);
+  color: var(--color-text);
+  word-break: break-all;
+}
+
+.xf-row__v.is-empty {
+  color: var(--color-text-subtle);
+}
+
+.xf-test {
+  opacity: 0;
+  transition: opacity var(--dur-base) var(--ease-out);
+}
+
+.xf-test.is-on {
+  opacity: 1;
+}
+
+/* ---------- 录音计时 ---------- */
+.mic__timer {
+  margin: 0;
+  font-size: var(--fs-h2);
+  font-weight: var(--fw-bold);
+  color: var(--color-accent-amber);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------- 薄弱词可勾选行 ---------- */
+.weak-row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-height: 58px;
+  padding: var(--space-3) 0;
+  border-top: var(--border-w) solid var(--color-line);
+}
+
+.weak-row:first-child {
+  border-top: 0;
+}
+
+.checkbox {
+  width: var(--tap-min);
+  height: var(--tap-min);
+  border-radius: var(--radius-ctl);
+  border: var(--border-w) solid var(--color-control-border);
+  background: var(--color-surface);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+}
+
+.checkbox.is-on {
+  background: var(--color-primary);
+  border-color: var(--color-primary);
+  color: var(--color-on-primary);
+}
+
+.checkbox.is-on::after {
+  content: "✓";
+  font-size: var(--fs-body);
+  font-weight: var(--fw-bold);
+}
+
+/* ---------- 全局侧栏导航：仅横屏显示 ---------- */
+.rail {
+  display: none;
+}
+
+.app__body {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+/* ---------- 首页：一屏放完，不滚动 ----------
+   D-117 归并：.hero--home 的 min-height / padding-bottom 与 .content--home 的 gap
+   已由 patterns.css 顶层统一声明（后加载、同特异度必胜），此处删除被覆盖的死声明，
+   视觉零变化。
+   D-122 同文件清理后，.content--home .mod-main 的 gap 也由 patterns.css 声明
+   （patterns.css:422 = var(--space-3)），此处整块删除。 */
+
+.content--home .mod-main__art {
+  width: var(--ill-card);
+  height: var(--ill-card);
+}
+
+.content--home .mod-main__cta {
+  /* spec 14：主行动按钮 52px；44px 只是最小触控下限，不能用来压主 CTA */
+  min-height: var(--tap-btn);
+  font-size: var(--fs-body);
+}
+
+.content--home .mod--locked img {
+  width: var(--ill-lock);
+  height: var(--ill-lock);
+}
+
+/* D-117 归并：以下三块的 padding / gap / min-height 均由 patterns.css 顶层覆盖
+   （后加载、同特异度必胜），删除死声明，视觉零变化。 */
+
+.content--home .pet-card .pet__img {
+  width: var(--ill-card);
+  height: var(--ill-card);
+}
+
+/* ---------- 词汇表：多列摆放，不留空 ---------- */
+.vlist {
+  height: auto;
+  max-height: none;
+  overflow: visible;
+}
+
+/* D-212：虚拟列表占位容器（总高由 --vlist-total 驱动，行绝对定位其中） */
+.vlist__spacer {
+  display: block;
+  position: relative;
+  width: 100%;
+  height: var(--vlist-total, 0px);
+}
+
+.vlist-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 var(--space-4);
+}
+
+@container app (min-width: 768px) {
+  .vlist-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@container app (min-width: 1024px) {
+  .vlist-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+/* ---------- 统计页：填满可视区，不留大片空白 ----------
+   D-117 归并：justify-content / padding / min-height 已由 patterns.css 顶层覆盖
+   （后加载、同特异度必胜），删除死声明，视觉零变化。 */
+.content--stats {
+  gap: var(--space-4);
+}
+
+.content--stats .stat__value {
+  font-size: var(--fs-num);
+}
+
+/* 仅空态卡居中；掌握卡等数据卡保持左对齐的仪表盘排版（D-251）。 */
+.content--stats .empty.card--tint {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  /* D-117 归并：min-height 由 patterns.css 顶层覆盖（140px），此处删除死声明；
+     D-122 同文件清理后 flex 也由 patterns.css:417（1 1 auto）覆盖，一并删除。 */
+}
+
+/* 横屏：外壳自身切 row。
+   注意：`.app` 是容器查询锚点（container-type: size），CSS 规范下元素**不能查询自身**，
+   所以外壳这一层必须用 @media；`.app` 内部的组件继续用 @container app（见下方各段）。 */
+@media (min-width: 1024px) and (orientation: landscape) {
+  .app {
+    flex-direction: row;
+  }
+}
+
+@container app (min-width: 1024px) {
+  /* D-151：与底部 tabbar 同一套磨砂玻璃语言（半透明 + backdrop 模糊 + 内高光 + 外阴影） */
+  /* D-151 / D-227：与底部 tabbar 同一套 Liquid Glass 语言（半透明玻璃填充 + 实时模糊 +
+     玻璃边 + 内高光/内暗边 + 右侧柔影）；宽度仍 --rail-w。 */
+  .rail {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-2);
+    width: var(--rail-w);
+    flex: 0 0 var(--rail-w);
+    padding: var(--space-4) 0;
+    background: var(--glass-fill-nav);
+    -webkit-backdrop-filter: var(--glass-blur-nav);
+    backdrop-filter: var(--glass-blur-nav);
+    border-right: 1px solid var(--glass-border);
+    box-shadow:
+      inset -1px 0 0 var(--glass-highlight),
+      inset 1px 0 0 var(--glass-shade),
+      10px 0 28px -20px rgba(8, 41, 31, 0.32);
+  }
+
+  .rail__item {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-1);
+    width: calc(var(--rail-w) - var(--space-3) * 2);
+    min-height: var(--tap-btn);
+    padding: var(--space-2) 0;
+    border-radius: var(--radius-row);
+    border: 1px solid transparent;
+    font-size: var(--fs-meta);
+    color: var(--color-text-subtle);
+    transition:
+      color var(--dur-fast) var(--ease-out),
+      background var(--dur-fast) var(--ease-out),
+      box-shadow var(--dur-fast) var(--ease-out);
+  }
+
+  .rail__item svg {
+    width: var(--icon-md);
+    height: var(--icon-md);
+    transition: transform var(--dur-fast) var(--ease-out);
+  }
+
+  @media (hover: hover) {
+    .rail__item:not(.is-on):hover {
+      background: var(--glass-gloss), var(--color-surface-muted);
+      color: var(--color-text);
+    }
+  }
+
+  .rail__item:focus-visible {
+    outline: var(--focus-ring);
+    outline-offset: var(--focus-ring-offset);
+  }
+
+  /* D-151：当前页 = 薄荷渐变块 + 内高光，与底部胶囊同一语言（玻璃 token 化） */
+  .rail__item.is-on {
+    background:
+      var(--glass-gloss),
+      linear-gradient(
+        160deg,
+        var(--color-accent-mint-container) 0%,
+        var(--color-primary-container) 100%
+      );
+    border-color: var(--glass-border);
+    border-top-color: var(--glass-border-strong);
+    color: var(--color-primary);
+    font-weight: var(--fw-bold);
+    box-shadow:
+      inset 0 1px 0 var(--glass-highlight),
+      inset 0 -1px 0 var(--glass-shade),
+      var(--shadow-card);
+  }
+
+  .rail__item.is-on svg {
+    transform: translateY(-1px) scale(1.06);
+  }
+
+  /* 学习会话中 rail 保留但降权，避免抢题干焦点（D-117 决策 4-B） */
+  .rail--learning .rail__item {
+    color: var(--color-text-muted);
+  }
+
+  .rail--learning .rail__item.is-on {
+    background: var(--glass-gloss), var(--color-surface-muted);
+    border-color: var(--glass-border);
+    color: var(--color-text-muted);
+    font-weight: var(--fw-regular);
+    box-shadow:
+      inset 0 1px 0 var(--glass-highlight),
+      inset 0 -1px 0 var(--glass-shade);
+  }
+
+  .rail__gap {
+    flex: 1;
+  }
+
+  .tabbar {
+    display: none;
+  }
+
+  .learn-main,
+  .content {
+    max-width: none;
+  }
+}
+
+/* ---------- 容器查询挂在外层，.app 才能被容器查询样式化 ---------- */
+/* 词汇表网格：长词不截断
+   D-117 归并：.vlist__row 的 align-items / gap，以及 b 与 .list__sub 的 overflow-wrap
+   已由 patterns.css 顶层覆盖（后加载、同特异度必胜），删除死声明，视觉零变化。
+   D-122 同文件清理后，b 的 font-size 也由 patterns.css 覆盖，
+   此处整块删除；.list__sub 的 font-size 两侧同值（--fs-meta），不属覆盖，保留。 */
+
+.vlist-grid .vlist__row .list__sub {
+  font-size: var(--fs-meta);
+}
+
+.vlist-grid .vlist__row .chip {
+  flex: 0 0 auto;
+}
+
+/* ============================================================
+   统计页（BLUEPRINT §8.1 / spec 09）：四模块 Tab、范围、趋势、热力、掌握度
+   全部引用语义令牌；不引入图表库。
+   ============================================================ */
+
+/* D-122：原 `.stats-page { gap: var(--space-3) }` 是生产自造类（原型无此 class），
+   后加载覆盖了 `.content--stats { gap: var(--space-4) }`（16px），使统计页行间距
+   变成 12px，与原型 jade-v3.css:2546-2549 不符。删除该覆盖，行间距回到原型值。 */
+
+.stats-control {
+  padding: 10px;
+  gap: 10px;
+}
+
+.stats-modules {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--space-1);
+}
+
+.stats-module {
+  position: relative;
+  min-height: 56px;
+  padding: 6px 2px;
+  border: 0;
+  border-radius: var(--radius-row);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  background: transparent;
+  color: var(--color-text-subtle);
+  font-size: var(--fs-meta);
+  font-weight: var(--fw-semibold);
+}
+
+/* D-123：20px 不在已登记令牌内（档位有 20 但无令牌），归到最近的 --icon-md 22px，
+   容器与 svg 同步，避免图标与容器不匹配。 */
+.stats-module__icon,
+.stats-module svg {
+  width: var(--icon-md);
+  height: var(--icon-md);
+  font-size: var(--icon-md);
+}
+
+.stats-module.is-on {
+  background: var(--color-primary);
+  color: var(--color-on-primary);
+  box-shadow: 0 8px 18px -12px rgba(13, 59, 46, 0.55);
+}
+
+.stats-module.is-locked.is-on {
+  background: var(--color-accent-amber-container);
+  color: var(--color-accent-amber);
+  box-shadow: var(--shadow-none);
+}
+
+.stats-module__lock {
+  position: absolute;
+  top: 5px;
+  right: 5px;
+  width: var(--icon-xs);
+  height: var(--icon-xs);
+  font-size: var(--icon-xs);
+  opacity: 0.55;
+}
+
+.stats-module__lock svg {
+  width: var(--icon-xs);
+  height: var(--icon-xs);
+}
+
+.stats-range {
+  margin-top: 2px;
+}
+
+.stats-range button {
+  min-height: var(--tap-min);
+  font-size: var(--fs-meta);
+}
+
+/* 今日条 */
+.stats-today {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-4);
+  padding: 0 var(--space-1);
+  font-size: var(--fs-meta);
+  color: var(--color-text-muted);
+}
+
+.stats-today b {
+  margin-right: 3px;
+  font-size: var(--fs-h2);
+  color: var(--color-text);
+}
+
+.stats-streak {
+  margin-left: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 7px 11px;
+  border-radius: var(--radius-pill);
+  background: var(--color-accent-amber-container);
+  color: var(--color-accent-amber);
+  font-weight: var(--fw-bold);
+  white-space: nowrap;
+}
+
+.stats-streak svg {
+  width: 15px;
+  height: 15px;
+}
+
+/* KPI 卡 */
+.stats-kpi__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+
+.stats-kpi__icon {
+  width: 34px;
+  height: 34px;
+  border-radius: 11px;
+  display: grid;
+  place-items: center;
+  background: var(--color-surface);
+  color: var(--color-primary);
+  font-size: var(--icon-sm);
+}
+
+.stats-kpi__icon svg {
+  width: var(--icon-sm);
+  height: var(--icon-sm);
+}
+
+/* 辅助说明（D-125 / spec 14 §3.3）：必须是常规字重、无色距、弱色。
+   原为 --fw-bold + letter-spacing .08em，视觉重量接近 34px 数值，抢了主数值的位置。 */
+.stats-kpi__hint {
+  font-size: var(--fs-meta);
+  font-weight: var(--fw-regular);
+  color: var(--color-text-subtle);
+}
+
+/* 数值卡（D-125 / spec 14 §3.3）：图标（顶，唯一装饰）→ 数值（卡内最大字号，独占一行）→ 标签。
+   只声明结构，不改既有着色与间距，避免影响 .card--sky / --violet / --amber 的现有效果。 */
+.card--stat {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+}
+
+/* 趋势 / 热力 */
+.stats-insights {
+  display: grid;
+  gap: var(--space-3);
+  /* 防 grid 轨道被子项 min-content 撑破：趋势日期行在 375 + 大字体下会把卡片顶到 382px
+     （轨道自动最小值 = 子项 min-content）。显式给 minmax(0, 1fr) 让卡片可收缩。 */
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.stats-card__head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+
+.stats-card__foot {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-2);
+  padding-top: var(--space-2);
+  border-top: 1px solid var(--color-line);
+  font-size: var(--fs-meta);
+  color: var(--color-text-subtle);
+}
+
+.stats-legend {
+  display: inline-flex;
+  gap: var(--space-2);
+  padding-top: 2px;
+  font-size: var(--fs-meta);
+  color: var(--color-text-muted);
+  white-space: nowrap;
+}
+
+.stats-legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+}
+
+.stats-legend__dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  display: inline-block;
+  background: var(--color-primary);
+}
+
+.stats-legend__dot--review {
+  background: var(--color-accent-mint-border);
+}
+
+.stats-trend {
+  display: flex;
+  align-items: flex-end;
+  gap: 7px;
+  height: 132px;
+  padding-top: 6px;
+}
+
+.stats-trend__group {
+  flex: 1;
+  height: 100%;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 3px;
+  min-width: 0;
+}
+
+.stats-trend__bar {
+  width: 42%;
+  max-width: 18px;
+  min-height: 3px;
+  height: var(--h, 4%);
+  border-radius: 6px 6px 2px 2px;
+  background: var(--color-primary);
+}
+
+.stats-trend__bar--review {
+  background: var(--color-accent-mint-border);
+}
+
+.stats-trend__labels {
+  display: flex;
+  gap: 7px;
+  margin-top: 5px;
+}
+
+.stats-trend__labels span {
+  flex: 1;
+  min-width: 0;
+  /* 窄屏 + 大字体时日期放不下：裁掉而不是把卡片撑破（容器查询已给轨道 minmax(0,1fr)）。 */
+  overflow: hidden;
+  text-overflow: ellipsis;
+  text-align: center;
+  font-size: var(--fs-meta);
+  color: var(--color-text-subtle);
+  white-space: nowrap;
+}
+
+.stats-trend__labels.is-dense {
+  gap: 2px;
+}
+
+.stats-trend__labels.is-dense span {
+  font-size: var(--fs-meta);
+}
+
+.stats-trend.is-dense {
+  gap: 2px;
+}
+
+.stats-trend.is-dense .stats-trend__group {
+  gap: 1px;
+}
+
+.stats-trend.is-dense .stats-trend__bar {
+  width: 46%;
+  max-width: none;
+  border-radius: 3px 3px 1px 1px;
+}
+
+/* 12 个月热力（D-246）：53 列自适应，格子保持正方形；不再依赖固定 10px 与横向滚动。 */
+.stats-heat {
+  justify-content: flex-start;
+}
+
+.stats-heat__legend {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  font-size: var(--fs-meta);
+  color: var(--color-text-subtle);
+}
+
+.stats-heat__legend i {
+  width: 10px;
+  height: 10px;
+  border-radius: 3px;
+  background: var(--color-heat-0);
+}
+
+.stats-heat__legend i[data-level="1"] {
+  background: var(--color-heat-1);
+}
+
+.stats-heat__legend i[data-level="2"] {
+  background: var(--color-heat-2);
+}
+
+.stats-heat__legend i[data-level="3"] {
+  background: var(--color-heat-3);
+}
+
+.stats-heat__legend i[data-level="4"] {
+  background: var(--color-heat-4);
+}
+
+.stats-heat__grid {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.stats-heat__cell {
+  aspect-ratio: 1;
+  border-radius: 7px;
+  background: var(--color-heat-0);
+}
+
+.stats-heat__cell[data-level="1"] {
+  background: var(--color-heat-1);
+}
+
+.stats-heat__cell[data-level="2"] {
+  background: var(--color-heat-2);
+}
+
+.stats-heat__cell[data-level="3"] {
+  background: var(--color-heat-3);
+}
+
+.stats-heat__cell[data-level="4"] {
+  background: var(--color-heat-4);
+}
+
+/* ---------- D-246 统计页：词库筛选 / 图表 / 年热力 / 留存表 ---------- */
+.stats-pack {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin-top: var(--space-2);
+}
+
+.stats-pack__select {
+  flex: 1;
+  min-width: 0;
+  min-height: 36px;
+  padding: 0 var(--space-3);
+  border: 1px solid var(--color-line);
+  border-radius: 999px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+}
+
+.stats-chart {
+  position: relative;
+  width: 100%;
+  min-height: 60px;
+  height: var(--stats-chart-h, 160px);
+}
+
+/* D-246：图表卡语义钩子（布局沿用 .card，仅保证网格不撑破）。 */
+.stats-forecast,
+.stats-retention,
+.stats-answers {
+  min-width: 0;
+}
+
+.stats-more {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-3);
+  min-width: 0;
+}
+
+.stats-chart canvas {
+  display: block;
+}
+
+.stats-chart-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-3);
+}
+
+@media (min-width: 768px) {
+  .stats-chart-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.stats-heat__scroll {
+  padding-bottom: 2px;
+}
+
+.stats-heat__grid--year {
+  grid-template-columns: repeat(53, minmax(4px, 1fr));
+  grid-template-rows: repeat(7, auto);
+  grid-auto-flow: column;
+  gap: 2px;
+  width: 100%;
+  min-width: 0;
+}
+
+.stats-heat__blank,
+.stats-heat__grid--year .stats-heat__cell {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1;
+  border-radius: 2px;
+}
+
+.stats-heat__grid--year .stats-heat__cell {
+  padding: 0;
+  border: 0;
+  appearance: none;
+}
+
+.stats-retention__table {
+  display: grid;
+  gap: 2px;
+}
+
+.stats-retention__row {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr 1fr;
+  gap: var(--space-2);
+  align-items: center;
+  padding: 6px 0;
+  border-top: 1px solid var(--color-line);
+  font-size: var(--fs-meta);
+}
+
+.stats-retention__row--head {
+  border-top: 0;
+  color: var(--color-text-subtle);
+}
+
+.stats-retention__row span:not(:first-child) {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------- 学习日历（D-209 / T-105，2026-12-15） ---------- */
+/* 日历格必须 ≥44×44（D-126）：窄屏靠卡内横向滚动兜底，不撑破页面。 */
+.card--cal {
+  padding: var(--space-2);
+}
+
+.stats-cal {
+  gap: var(--space-2);
+}
+
+.stats-cal__month {
+  min-width: 96px;
+  text-align: center;
+  white-space: nowrap;
+  font-size: var(--fs-body);
+  font-weight: var(--fw-semibold);
+  color: var(--color-text);
+}
+
+.stats-cal__scroll {
+  overflow-x: auto;
+}
+
+/* 换月加载时保留旧月网格并降透明度（D-214），避免整块闪空 */
+.stats-cal__scroll.is-loading {
+  opacity: 0.55;
+}
+
+.stats-cal__loading {
+  margin: 0;
+  padding: var(--space-2) 0;
+}
+
+.stats-cal__weekdays,
+.stats-cal__grid {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(44px, 1fr));
+  gap: 2px;
+  min-width: 320px;
+}
+
+.stats-cal__weekdays span {
+  text-align: center;
+  font-size: var(--fs-meta);
+  color: var(--color-text-subtle);
+}
+
+.stats-cal__blank,
+.stats-cal__cell {
+  min-height: 44px;
+  border-radius: var(--radius-ctl);
+}
+
+.stats-cal__cell {
+  position: relative;
+  background: var(--color-heat-0);
+  color: var(--color-text-subtle);
+  font-size: var(--fs-meta);
+  font-weight: var(--fw-semibold);
+  border: var(--border-w) solid transparent;
+}
+
+.stats-cal__cell[data-level="1"] {
+  background: var(--color-heat-1);
+  color: var(--color-on-primary-container);
+}
+
+.stats-cal__cell[data-level="2"] {
+  background: var(--color-heat-2);
+  color: var(--color-on-primary-container);
+}
+
+.stats-cal__cell[data-level="3"] {
+  background: var(--color-heat-3);
+  color: var(--color-on-primary);
+}
+
+.stats-cal__cell[data-level="4"] {
+  background: var(--color-heat-4);
+  color: var(--color-on-primary);
+}
+
+/* 非颜色编码辅助（spec 14 §1 原则 3）：有学习记录的日期在数字下方显示一个圆点 */
+.stats-cal__cell[data-level="1"]::after,
+.stats-cal__cell[data-level="2"]::after,
+.stats-cal__cell[data-level="3"]::after,
+.stats-cal__cell[data-level="4"]::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: 5px;
+  width: 4px;
+  height: 4px;
+  margin-left: -2px;
+  border-radius: var(--radius-pill);
+  background: currentColor;
+  opacity: 0.75;
+}
+
+.stats-cal__cell.is-today {
+  border-color: var(--color-primary);
+}
+
+.stats-cal__cell:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+.stats-cal__legend {
+  display: inline-flex;
+  align-items: center;
+  align-self: flex-end;
+  gap: var(--space-1);
+  font-size: var(--fs-meta);
+  color: var(--color-text-subtle);
+}
+
+.stats-cal__legend i {
+  width: 10px;
+  height: 10px;
+  border-radius: 3px;
+  background: var(--color-heat-0);
+}
+
+.stats-cal__legend i[data-level="1"] {
+  background: var(--color-heat-1);
+}
+
+.stats-cal__legend i[data-level="2"] {
+  background: var(--color-heat-2);
+}
+
+.stats-cal__legend i[data-level="3"] {
+  background: var(--color-heat-3);
+}
+
+.stats-cal__legend i[data-level="4"] {
+  background: var(--color-heat-4);
+}
+
+/* ---------- 宠物小屋（D-209 / T-105） ---------- */
+.pet-house {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.pet-house__stage {
+  position: relative;
+  align-self: center;
+  display: inline-flex;
+}
+
+.pet-house__badge {
+  position: absolute;
+  right: -6px;
+  bottom: -6px;
+  width: 32px;
+  height: 32px;
+  border-radius: var(--radius-pill);
+  display: grid;
+  place-items: center;
+  background: var(--color-surface);
+  border: var(--border-w) solid var(--color-line);
+  font-size: var(--icon-sm);
+  color: var(--color-primary);
+}
+
+.pet-house__badge--sky {
+  color: var(--color-accent-sky);
+}
+
+.pet-house__badge--amber {
+  color: var(--color-accent-amber);
+}
+
+.pet-house__badge--violet {
+  color: var(--color-accent-violet);
+}
+
+/* 掌握度 */
+.stats-mastery {
+  gap: var(--space-2);
+}
+
+/* 掌握率降为二级数字（与 KPI 数值拉开层级），并显式带标签。 */
+.stats-mastery__head {
+  display: flex;
+  align-items: baseline;
+  gap: 4px;
+  flex: 0 0 auto;
+}
+
+.stats-mastery__rate {
+  font-size: var(--fs-h2);
+  line-height: var(--lh-flat);
+  color: var(--color-primary);
+  letter-spacing: -0.03em;
+  font-variant-numeric: tabular-nums;
+}
+
+.stats-meters {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.stats-meter {
+  display: grid;
+  grid-template-columns: 54px minmax(0, 1fr) 36px;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: var(--tap-min);
+  padding: 0;
+  border: 0;
+  background: transparent;
+  text-align: left;
+  font-size: var(--fs-meta);
+}
+
+.stats-meter b {
+  text-align: right;
+}
+
+.stats-meter__track {
+  height: var(--bar-h);
+  border-radius: var(--radius-pill);
+  background: var(--color-surface-muted);
+  overflow: hidden;
+}
+
+.stats-meter__fill {
+  display: block;
+  width: var(--p, 0%);
+  height: 100%;
+  border-radius: inherit;
+  background: var(--color-primary);
+}
+
+/* 需要关注 */
+.stats-attention {
+  position: relative;
+  min-height: 104px;
+  padding: 13px;
+  text-align: left;
+  gap: var(--space-1);
+  overflow: hidden;
+  border-radius: var(--radius-card);
+}
+
+/* D-251：关注卡不是数字卡，不继承旧规则 `.content--stats .stats .card` 的 132px 高度与 24px 内边距。 */
+.content--stats .stats .card.stats-attention {
+  min-height: 0;
+  padding: 12px;
+  justify-content: flex-start;
+}
+
+.stats-attention__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+
+.stats-attention__icon {
+  width: 32px;
+  height: 32px;
+  border-radius: 10px;
+  display: grid;
+  place-items: center;
+  background: var(--color-surface);
+  color: var(--color-primary);
+  /* D-123 决策 3：17px 不在 spec 14 §2.8 登记档位内，归到最近的 --icon-sm 18px */
+  font-size: var(--icon-sm);
+}
+
+.stats-attention__icon svg {
+  width: var(--icon-sm);
+  height: var(--icon-sm);
+}
+
+.stats-attention__value {
+  font-size: var(--fs-num);
+  line-height: var(--lh-flat);
+  letter-spacing: -0.03em;
+  font-variant-numeric: tabular-nums;
+}
+
+.stats-attention__label {
+  font-size: var(--fs-meta);
+  font-weight: var(--fw-bold);
+}
+
+.stats-attention__chevron {
+  position: absolute;
+  right: 10px;
+  bottom: 10px;
+  width: 15px;
+  height: 15px;
+  opacity: 0.5;
+}
+
+/* 锁定模块 */
+.stats-locked {
+  min-height: 280px;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  padding: var(--space-6) var(--space-5);
+  text-align: center;
+}
+
+.stats-locked__icon {
+  width: 60px;
+  height: 60px;
+  border-radius: 20px;
+  display: grid;
+  place-items: center;
+  background: var(--color-accent-amber-container);
+  color: var(--color-accent-amber);
+  font-size: var(--icon-lg);
+}
+
+.stats-locked__icon svg {
+  width: var(--icon-lg);
+  height: var(--icon-lg);
+}
+
+.stats-locked__kicker {
+  font-size: var(--fs-meta);
+  font-weight: var(--fw-semibold);
+  letter-spacing: 0.08em;
+  color: var(--color-text-subtle);
+}
+
+.stats-locked b {
+  font-size: var(--fs-h2);
+}
+
+.stats-locked .btn {
+  min-width: 180px;
+  margin-top: var(--space-1);
+}
+
+/* 统计 Sheet */
+.stats-sheet {
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+}
+
+.stats-sheet__row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-3) 0;
+  border-bottom: 1px solid var(--color-line);
+}
+
+.stats-sheet__row:last-child {
+  border-bottom: 0;
+}
+
+.stats-sheet__actions {
+  display: flex;
+  gap: var(--space-2);
+  padding-top: var(--space-1);
+}
+
+.stats-sheet__actions .btn--primary {
+  flex: 1;
+}
+
+/* 底部说明 */
+.stats-footnote {
+  padding: 0 var(--space-1);
+  line-height: var(--lh-reading);
+}
+
+@container app (min-width: 768px) {
+  /* D-223：统计主列在平板/桌面只有 360–430px，原 1.15fr/0.85fr 双列会把「最近 30 天」
+     压到 148–178px（标题竖排、热力格过小）。洞察区统一单列，趋势与热力各占满主列。 */
+  .stats-insights {
+    grid-template-columns: minmax(0, 1fr);
+    align-items: start;
+  }
+
+  .stats-trend {
+    height: 150px;
+  }
+}
+/**
+ * 词汇表 / 错题本（D-104）：列表卡与待巩固摘要。
+ * 只补新组件类；既有 .vlist / .card 语义不动。
+ */
+/* D-212：词汇表改为虚拟滚动（@tanstack/vue-virtual，只渲染可见行 + overscan）。
+   D-150 的固定 44px 与 D-211 的 auto 65px 行估算均不再使用：行高由 TanStack
+   动态测量（生产实测标准档 61px、412 大字体档 66.4px），
+   .vlist__row 也不再需要 content-visibility 跳过离屏渲染。 */
+
+.wrong-summary {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  background: linear-gradient(135deg, var(--color-surface), var(--color-accent-mint-container));
+  border-color: var(--color-accent-mint-border);
+}
+
+.wrong-summary__head {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.wrong-summary__num {
+  font-size: var(--fs-num);
+  font-weight: 700;
+  line-height: var(--lh-flat);
+  color: var(--color-primary-deep);
+  font-variant-numeric: tabular-nums;
+}
+
+.wrong-summary__copy {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.wrong-summary__copy b {
+  font-size: var(--fs-body);
+}
+
+.wrong-summary__art {
+  margin-left: auto;
+  width: 56px;
+  height: 56px;
+  object-fit: contain;
+  /* 2026-12-11：诊断发现该图无圆角，补齐 */
+  border-radius: var(--radius-ctl);
+}
+
+.wrong-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.wrong-row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  width: 100%;
+  /* spec 14 §3.6.3：错题本走 regular 档 56px（原 64px 不在三档内） */
+  min-height: 56px;
+  padding: var(--space-3);
+  text-align: left;
+  background: var(--color-surface);
+  border: var(--border-w) solid var(--color-line);
+  border-radius: var(--radius-card);
+}
+
+.wrong-row:active {
+  transform: scale(0.99);
+}
+
+.wrong-row__main,
+.wrong-row__side {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.wrong-row__main {
+  flex: 1;
+}
+
+.wrong-row__main b {
+  font-size: var(--fs-body);
+}
+
+.wrong-row__main span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.wrong-row__side {
+  align-items: flex-end;
+  flex: 0 0 auto;
+}
+
+.wrong-row__go {
+  flex: 0 0 auto;
+  color: var(--color-text-subtle);
+}
+
+/* 词汇表单列：长单词/长释义不再被两列宽度截断 */
+.vlist--rows {
+  display: flex;
+  flex-direction: column;
+  height: auto;
+  max-height: none;
+  overflow: visible;
+}
+
+.vlist--rows .vlist__row {
+  /* D-212：虚拟滚动行在 .vlist__spacer 内绝对定位，位置由 --vlist-y 控制；
+     contain 把新行挂载/卸载的样式、布局、绘制影响限制在行内（4× CPU 实测
+     全量滚动 11.9→28.9fps，日历布局开销同步下降） */
+  position: absolute;
+  top: 0;
+  left: 0;
+  transform: translateY(var(--vlist-y, 0px));
+  contain: layout paint style;
+  display: grid;
+  /* D-150：四列 = 单词 / 释义 / 状态 / 收藏。
+     原为三列，状态 chip 与释义一起塞在 .vlist__meta 里纵排，把 meta 顶到 52px、
+     整行 69px（spec14 §3.6.3 要求 regular 56px）。
+     375 真实可用宽 = 375 − content padding 40 − row padding 32 = **303px**，
+     四样都要放必须收紧：单词 100 + 释义 89 + 状态 58 + 收藏 44 + gaps 4×3 = 303。
+     因此本行 gap 用 --space-1(4px) 而非 --space-2(8px)，状态 chip 内边距单独收紧。 */
+  grid-template-columns: minmax(100px, 1.1fr) minmax(0, 1.3fr) auto auto;
+  gap: var(--space-1);
+  align-items: center;
+}
+
+/* D-212：虚拟行 DOM 顺序不等于真实末行，不再使用 :last-child（见上），由 --last 精确去底线 */
+.vlist--rows .vlist__row.vlist__row--last {
+  border-bottom: 0;
+}
+
+/* D-212：contain: paint 会裁剪行外扩的焦点环，键盘焦点改用内缩焦点环保持可见 */
+.vlist--rows .vlist__row:focus-visible {
+  outline-offset: calc(-1 * var(--focus-ring-offset));
+}
+
+.vlist--rows .vlist__word {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.vlist--rows .vlist__row b {
+  min-width: 0;
+  /* D-150：spec14 §3.6.4 要求「① 主标识单行省略、不折行」。
+     原先写的是 overflow-wrap: break-word（允许折行），实测字号降到 15px 后
+     "appointment" 在 88px 列里折成 3 行，把行高从 61px 顶到 81px。
+     改为单行 + 省略号：长单词宁可省略尾巴，也不折行破坏列表密度。 */
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.vlist__ph {
+  font-family: var(--font-ipa);
+  font-size: var(--fs-meta);
+  color: var(--color-text-muted);
+  line-height: var(--lh-tight);
+}
+
+.vlist--rows .vlist__meta {
+  /* D-150：只承载释义，单行。状态 chip 已拆为独立列（见 .vlist__row 四列注释），
+     不再与释义纵排堆叠——那会把本列顶到 52px、整行顶到 69px。 */
+  display: block;
+  min-width: 0;
+}
+
+/* D-150：本行状态 chip 收紧左右内边距，为释义列腾出约 8px。
+   只作用于 .vlist--rows 行内，不改全局 .chip（§3.4 的 chip 规格不受影响）。 */
+.vlist--rows .vlist__row > .chip {
+  padding-inline: var(--space-1);
+}
+
+.vlist--rows .vlist__meta .list__sub {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  max-width: 100%;
+}
+/**
+ * 词库商店分组卡片（V2 五大类设计，D-101）
+ * 只使用语义令牌；不再使用 83 张通用封面。
+ */
+.pack-group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.pack-group__head {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  width: 100%;
+  min-height: var(--tap-min);
+  padding: var(--space-3);
+  text-align: left;
+  background: var(--color-surface);
+  border: var(--border-w) solid var(--color-line);
+  border-radius: var(--radius-row);
+}
+
+.pack-group__head > .grow > b {
+  display: block;
+  font-size: var(--fs-body);
+}
+
+.pack-group__head > .grow > .meta {
+  display: block;
+  margin-top: 2px;
+}
+
+.pack-group__head .tileicon {
+  flex: 0 0 auto;
+}
+
+/* D-156：词库商店单行式紧凑卡片。
+   原为 card 默认的 `flex-direction: column` + 头部/footer 两行，实测 190px/张、
+   20 张共 7.8 屏，翻不动。改为单行：封面 + 名称/描述 + 状态 chip + 一个操作按钮。
+   目标高度约 64px（封面 44 + padding 10×2），一屏可见 9–10 个。 */
+.pack-card {
+  flex-direction: row;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-2) var(--space-3);
+}
+
+.pack-card__cover {
+  width: 44px;
+  height: 44px;
+  flex: 0 0 auto;
+  border-radius: var(--radius-ctl);
+}
+
+/* 名称 + 描述的可点区域（点它进详情，替代原来的「详情」按钮） */
+.pack-card__main {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  text-align: left;
+  background: transparent;
+  border: 0;
+  padding: 0;
+}
+
+/* D-222：词库商店卡片标题不再单行省略——多个词库名前缀相同（「强化词 · KET Part1 …」），
+   截断后无法区分。允许完整换行（spec 14 §3.6.5 ① 对商店卡片登记例外）；
+   描述仍保持单行省略，避免卡片过高。 */
+.pack-card__main .pack__name {
+  overflow: visible;
+  text-overflow: clip;
+  white-space: normal;
+  text-wrap: pretty;
+}
+
+.pack-card__main .pack__desc {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.pack-card__chips {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  flex: 0 0 auto;
+}
+
+/* D-226：词库商店四模块分区切换。四个等宽入口，每个带图标 + 名称 + 功能说明；
+   只用语义令牌，触控命中 ≥ --tap-min；窄屏说明换行不截断。 */
+/* D-226 四模块分区；D-227 改紧凑玻璃分段（与原型一致）：4 等宽、一行、只放图标+短名
+   （功能说明移到对应模块分组头 / title 提示），高度 52px ≥ 44 命中区。 */
+.section-switch {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--space-1);
+}
+
+.section-switch__item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  min-height: var(--tap-btn);
+  padding: var(--space-1) 2px;
+  text-align: center;
+  background: var(--glass-gloss), var(--glass-fill);
+  border: 1px solid var(--glass-border);
+  border-top-color: var(--glass-border-strong);
+  border-radius: var(--radius-row);
+  color: var(--color-text-muted);
+  box-shadow:
+    inset 0 1px 0 var(--glass-highlight),
+    inset 0 -1px 0 var(--glass-shade),
+    0 1px 2px rgba(8, 41, 31, 0.05),
+    0 6px 12px -8px rgba(8, 41, 31, 0.22);
+  transition:
+    transform var(--dur-fast) var(--ease-out),
+    box-shadow var(--dur-fast) var(--ease-out),
+    background var(--dur-fast) var(--ease-out);
+}
+
+.section-switch__item > svg {
+  width: var(--icon-sm);
+  height: var(--icon-sm);
+  color: var(--color-primary);
+}
+
+.section-switch__item > span {
+  font-size: var(--fs-meta);
+  font-weight: 700;
+  line-height: var(--lh-tight);
+  color: var(--color-text);
+}
+
+.section-switch__item.is-on {
+  background: var(--glass-gloss-dark), linear-gradient(150deg, var(--color-primary) 0%, var(--color-primary-deep) 100%);
+  border-color: transparent;
+  color: var(--color-on-primary);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.26),
+    0 2px 4px rgba(8, 41, 31, 0.12),
+    0 10px 18px -10px rgba(13, 59, 46, 0.55);
+}
+
+.section-switch__item.is-on > svg {
+  color: var(--color-on-dark-highlight);
+}
+
+.section-switch__item.is-on > span {
+  color: var(--color-on-primary);
+}
+
+/* D-156：窄屏不隐藏状态 chip（否则「未下载/已下载」的信息丢失），
+   改为压小内边距与间距。字号必须 ≥ --fs-meta(13px)，断点用标准 639。
+   注意：pack-card__chips 在 375 下实测宽度为 0（被 flex 压没），
+   这里同时给它 flex:0 0 auto + 允许换行，保证 chip 真的可见。 */
+@container app (max-width: 639px) {
+  .pack-card__chips {
+    gap: 0;
+    flex: 0 0 auto;
+  }
+
+  .pack-card__chips .chip {
+    padding: 2px 6px;
+    font-size: var(--fs-meta);
+  }
+}
+
+.pack-card__actions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  flex: 0 0 auto;
+}
+
+/* 窄屏状态 chip 的处理见上方 639px 规则（不隐藏，只压小内边距） */
+
+.pack-card__actions {
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+
+.pack-group__more {
+  align-self: center;
+  min-height: var(--tap-min);
+}
+
+@container app (max-width: 767px) {
+  /* D-156：`.pack-card__foot` 已随单行式重构删除，此处仅保留 actions 的窄屏对齐 */
+  .pack-card__actions {
+    flex: 0 0 auto;
+  }
+}
+/**
+ * 更新提示浮层（D-103）：清新薄荷白卡，不遮挡主操作、不带按钮。
+ * 只使用语义令牌；z-index 复用 --z-toast。
+ */
+.update-toast {
+  position: fixed;
+  top: calc(env(safe-area-inset-top, 0px) + 14px);
+  left: 50%;
+  z-index: var(--z-toast);
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  width: min(92vw, 420px);
+  padding: 12px 14px;
+  transform: translateX(-50%);
+  background:
+    linear-gradient(135deg, var(--color-surface) 0%, var(--color-accent-mint-container) 100%);
+  border: var(--border-w) solid var(--color-accent-mint-border);
+  border-radius: var(--radius-row);
+  box-shadow: var(--shadow-float);
+}
+
+.update-toast__icon {
+  display: grid;
+  place-items: center;
+  flex: 0 0 auto;
+  width: 40px;
+  height: 40px;
+  border-radius: var(--radius-ctl);
+  background: var(--color-primary);
+  color: var(--color-on-primary);
+}
+
+.update-toast__copy {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.update-toast__copy b {
+  font-size: var(--fs-body);
+}
+
+.update-toast__copy span {
+  font-size: var(--fs-meta);
+  color: var(--color-text-muted);
+}
+
+.update-toast__icon.is-busy svg {
+  animation: update-spin 1.1s linear infinite;
+}
+
+.update-toast--latest .update-toast__icon {
+  background: var(--color-accent-mint-border);
+  color: var(--color-primary-deep);
+}
+
+.update-toast--found .update-toast__icon,
+.update-toast--updating .update-toast__icon {
+  background: var(--color-primary);
+}
+
+.update-toast--offline .update-toast__icon {
+  background: var(--color-accent-sky-container);
+  color: var(--color-accent-sky);
+}
+
+.update-toast--error .update-toast__icon {
+  background: var(--color-state-danger-container);
+  color: var(--color-on-danger);
+}
+
+/* ---------- 通用轻量 Toast（appToast；spec 14 §3.9） ----------
+   底部居中、四态、可点关；只承载瞬时非阻断反馈（收藏 / 导出等），
+   与顶部 UpdateNotice（更新专用）、页内 .banner（表单保存）职责分开。 */
+.app-toast-host {
+  position: fixed;
+  left: 50%;
+  bottom: calc(env(safe-area-inset-bottom, 0px) + 20px);
+  z-index: var(--z-toast);
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-2);
+  width: max-content;
+  max-width: min(92vw, 460px);
+  pointer-events: none;
+}
+
+.app-toast {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  max-width: 100%;
+  padding: 12px 16px;
+  border-radius: var(--radius-pill);
+  /* D-227：浮层 = 实时玻璃面板（与 .sheet__panel 同一套 Liquid Glass 配方） */
+  background: var(--glass-gloss), var(--glass-fill-nav);
+  border: 1px solid var(--glass-border);
+  border-top-color: var(--glass-border-strong);
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
+  box-shadow:
+    inset 0 1px 0 var(--glass-highlight),
+    inset 0 -1px 0 var(--glass-shade),
+    var(--shadow-float);
+  color: var(--color-text);
+  font: inherit;
+  pointer-events: auto;
+  cursor: pointer;
+  text-align: left;
+}
+
+/* 玻璃降级：不支持模糊 / 用户要求减少透明时退回实底（保留玻璃边与阴影） */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .app-toast {
+    background: var(--color-surface);
+  }
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .app-toast {
+    background: var(--color-surface);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+}
+
+.app-toast__icon {
+  display: grid;
+  place-items: center;
+  flex: 0 0 auto;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: var(--color-primary);
+  color: var(--color-on-primary);
+  font-size: var(--fs-meta);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.32),
+    inset 0 -1px 0 rgba(8, 41, 31, 0.16),
+    0 1px 2px rgba(8, 41, 31, 0.2);
+}
+
+.app-toast__text {
+  font-size: var(--fs-meta);
+  font-weight: var(--fw-semibold);
+}
+
+.app-toast--info .app-toast__icon {
+  background: var(--color-accent-sky-container);
+  color: var(--color-accent-sky);
+}
+
+.app-toast--warn .app-toast__icon {
+  background: var(--color-accent-amber-container);
+  color: var(--color-accent-amber);
+}
+
+.app-toast--error .app-toast__icon {
+  background: var(--color-state-danger-container);
+  color: var(--color-on-danger);
+}
+
+/* 进出场与位移：只用令牌；reduced-motion 由 base.css 全局兜底归零 */
+.app-toast-enter-active {
+  transition: opacity var(--dur-base) var(--ease-out), transform var(--dur-base) var(--ease-out);
+}
+
+.app-toast-leave-active {
+  transition: opacity var(--dur-fast) var(--ease-out), transform var(--dur-fast) var(--ease-out);
+  position: absolute;
+}
+
+.app-toast-move {
+  transition: transform var(--dur-base) var(--ease-out);
+}
+
+.app-toast-enter-from {
+  opacity: 0;
+  transform: translateY(12px) scale(0.96);
+}
+
+.app-toast-leave-to {
+  opacity: 0;
+  transform: translateY(8px) scale(0.98);
+}
+
+/* ============================================================
+   动效语言（D-xxx · 2026-12-24）：一套「快而柔」的运动语气
+   只用 tokens.css 的 --dur-* / --ease-* / --ease-spring 令牌；
+   reduced-motion 由 base.css 全局兜底归零。
+   ============================================================ */
+
+/* ---------- 学习反馈：答对弹入 / 答错轻摆（spec 14 §2.7 学习页轻反馈） ---------- */
+@keyframes opt-pop {
+  0% { transform: scale(0.94); }
+  65% { transform: scale(1.04); }
+  100% { transform: scale(1); }
+}
+
+@keyframes opt-shake {
+  10%, 90% { transform: translateX(-1px); }
+  20%, 80% { transform: translateX(2px); }
+  30%, 50%, 70% { transform: translateX(-4px); }
+  40%, 60% { transform: translateX(4px); }
+}
+
+.opt.is-correct {
+  animation: opt-pop var(--dur-base) var(--ease-spring);
+}
+
+.opt.is-wrong {
+  animation: opt-shake 440ms var(--ease-out);
+}
+
+/* ---------- 奖励页：一次性轻庆祝（spec 14 §3.13 修订为「一次性庆祝」） ---------- */
+@keyframes star-pop {
+  0% { opacity: 0; transform: scale(0) rotate(-30deg); }
+  70% { opacity: 1; transform: scale(1.28) rotate(8deg); }
+  100% { opacity: 1; transform: scale(1) rotate(0); }
+}
+
+@keyframes pet-hop {
+  0% { transform: translateY(0) scale(1); }
+  38% { transform: translateY(-14px) scale(1.12); }
+  100% { transform: translateY(0) scale(1); }
+}
+
+.reward-celebrate .stars > * {
+  opacity: 0;
+  animation: star-pop var(--dur-enter) var(--ease-spring) both;
+  animation-delay: calc(var(--i, 0) * 110ms);
+}
+
+.reward-celebrate .pet__img--lg {
+  animation: pet-hop 620ms var(--ease-spring) both;
+}
+
+/* ---------- 页面过渡：CSS Transition 复刻淡入/淡出 + 轻微位移 ----------
+   View Transitions 的守卫包裹在 hash 路由 + 异步组件 + 快速导航下会超时 abort
+   （实测 32/33 页 pageerror），故改用 Vue <Transition name="page" mode="out-in">
+   包裹 RouterView，观感一致、零竞态；reduced-motion 由 base.css 全局归零。 */
+.page-enter-active {
+  transition: opacity var(--dur-base) var(--ease-out), transform var(--dur-base) var(--ease-out);
+}
+
+.page-leave-active {
+  transition: opacity var(--dur-fast) var(--ease-out), transform var(--dur-fast) var(--ease-out);
+}
+
+.page-enter-from {
+  opacity: 0;
+  transform: translateY(8px);
+}
+
+.page-leave-to {
+  opacity: 0;
+  transform: translateY(-6px);
+}
+
+/* ---------- Ripple 涟漪（按钮点击从落点扩散；纯增强，D-xxx） ---------- */
+.btn {
+  position: relative;
+  overflow: hidden;
+}
+
+.btn__ink {
+  position: absolute;
+  border-radius: 50%;
+  transform: scale(0);
+  pointer-events: none;
+  animation: btn-ripple 600ms var(--ease-out) forwards;
+}
+
+.btn__ink--light {
+  background: rgba(255, 255, 255, 0.5);
+}
+
+.btn__ink--dark {
+  background: rgba(13, 59, 46, 0.16);
+}
+
+@keyframes btn-ripple {
+  to {
+    transform: scale(2.4);
+    opacity: 0;
+  }
+}
+
+/* ---------- 3D 倾斜（桌面精细指针；transform 由 useMotion 驱动，D-xxx） ---------- */
+@media (hover: hover) and (pointer: fine) {
+  .mod-card,
+  .card--float {
+    transition: transform var(--dur-fast) var(--ease-out), box-shadow var(--dur-fast) var(--ease-out);
+    transform-style: preserve-3d;
+    will-change: transform;
+  }
+}
+
+/* ---------- 奖励彩带（一次庆祝；粒子由脚本生成，D-xxx） ---------- */
+.card--center {
+  position: relative;
+}
+
+.confetti {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  border-radius: var(--radius-card);
+  z-index: var(--z-deco);
+}
+
+.confetti i {
+  position: absolute;
+  top: -12px;
+  left: var(--x, 50%);
+  width: 8px;
+  height: 12px;
+  border-radius: 2px;
+  background: var(--c, var(--color-accent-mint-border));
+  opacity: 0.95;
+  transform: rotate(var(--r, 0deg));
+  animation: confetti-fall var(--d, 1.4s) var(--ease-out) forwards;
+}
+
+@keyframes confetti-fall {
+  to {
+    transform: translateY(260px) rotate(calc(var(--r, 0deg) + 320deg));
+    opacity: 0;
+  }
+}
+
+/* ---------- 首页宠物点击彩蛋（D-xxx）：轻跳 + 冒爱心/星星 ---------- */
+.pet-house__stage {
+  position: relative;
+  cursor: pointer;
+}
+
+.pet-burst {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: var(--z-deco);
+}
+
+.pet-burst span {
+  position: absolute;
+  left: 50%;
+  bottom: 30%;
+  font-size: var(--fs-body);
+  opacity: 0;
+  animation: pet-float var(--d, 1s) var(--ease-out) forwards;
+}
+
+@keyframes pet-float {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, 0) scale(0.6);
+  }
+  25% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(calc(-50% + var(--dx, 0px)), -58px) scale(1.1);
+  }
+}
+
+/* ---------- 彩蛋续（D-267）：进度流光 + 骨架微光 + 弹性开关 ---------- */
+.progress__fill {
+  position: relative;
+  overflow: hidden;
+}
+
+.progress__fill::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.55), transparent);
+  transform: translateX(-120%);
+  animation: shimmer-sweep 1.8s var(--ease-out) infinite;
+}
+
+.skeleton {
+  position: relative;
+  overflow: hidden;
+}
+
+.skeleton::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.7), transparent);
+  transform: translateX(-120%);
+  animation: shimmer-sweep 1.5s linear infinite;
+}
+
+.switch::after {
+  transition: transform var(--dur-base) var(--ease-spring);
+}
+
+@keyframes shimmer-sweep {
+  to {
+    transform: translateX(120%);
+  }
+}
+
+/* ---------- 彩蛋：掌握率圆环 + 结果页打勾描边（D-267） ---------- */
+.mastery-ring {
+  position: relative;
+  width: 46px;
+  height: 46px;
+  flex: 0 0 auto;
+}
+
+.mastery-ring svg {
+  width: 100%;
+  height: 100%;
+  transform: rotate(-90deg);
+}
+
+.mastery-ring circle {
+  fill: none;
+  stroke-width: 4;
+  stroke-linecap: round;
+}
+
+.mastery-ring__bg {
+  stroke: var(--color-surface-muted);
+}
+
+.mastery-ring__fg {
+  stroke: var(--color-primary);
+  stroke-dasharray: 113;
+  stroke-dashoffset: calc(113 - 113 * var(--p, 0) / 100);
+  transition: stroke-dashoffset 1.1s var(--ease-out);
+}
+
+.mastery-ring .stats-mastery__rate {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  font-size: var(--fs-meta);
+}
+
+.result-check {
+  display: inline-grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  margin-right: 6px;
+  vertical-align: -3px;
+}
+
+.result-check svg {
+  width: 100%;
+  height: 100%;
+}
+
+.result-check__t {
+  fill: none;
+  stroke: var(--color-primary);
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 30;
+  stroke-dashoffset: 30;
+  animation: result-check-draw 0.7s var(--ease-out) 0.25s forwards;
+}
+
+@keyframes result-check-draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.update-toast--error {
+  border-color: var(--color-state-danger-border);
+}
+
+.update-toast-enter-active,
+.update-toast-leave-active {
+  transition:
+    opacity var(--dur-base) var(--ease-out),
+    transform var(--dur-base) var(--ease-out);
+}
+
+.update-toast-enter-from,
+.update-toast-leave-to {
+  opacity: 0;
+  transform: translate(-50%, -8px);
+}
+
+@keyframes update-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .update-toast-enter-active,
+  .update-toast-leave-active {
+    transition: none;
+  }
+
+  .update-toast__icon.is-busy svg {
+    animation: none;
+  }
+}
+
+/* 更新记录页（D-258）：返回栏页，版本概览 + 最新版本大卡片 + 历史版本分页展开 */
+.changelog-overview {
+  gap: var(--space-3);
+}
+
+.changelog-source {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+}
+
+.changelog-source__icon {
+  flex: 0 0 auto;
+  width: var(--icon-xs);
+  height: var(--icon-xs);
+}
+
+.changelog-banner {
+  align-items: center;
+}
+
+.changelog-banner__icon {
+  flex: 0 0 auto;
+  width: var(--icon-md);
+  height: var(--icon-md);
+}
+
+.changelog-latest {
+  gap: var(--space-3);
+}
+
+.changelog-title {
+  margin: 0;
+  font-size: var(--fs-h2);
+  font-weight: var(--fw-bold);
+  line-height: var(--lh-tight);
+  letter-spacing: -0.01em;
+}
+
+.changelog-items {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.changelog-item {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-2);
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+  color: var(--color-text);
+}
+
+.changelog-item__icon {
+  flex: 0 0 auto;
+  width: var(--icon-sm);
+  height: var(--icon-sm);
+  margin-top: var(--space-1);
+  color: var(--color-primary);
+}
+
+.changelog-history {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.changelog-history__list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.changelog-entry {
+  padding: var(--space-3) var(--space-4);
+  gap: var(--space-3);
+}
+
+.changelog-entry__summary {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  grid-template-areas:
+    "chip date chevron"
+    "title title title";
+  align-items: center;
+  gap: var(--space-1) var(--space-2);
+  min-height: var(--tap-min);
+}
+
+.changelog-entry__chip {
+  grid-area: chip;
+  justify-self: start;
+}
+
+.changelog-entry__date {
+  grid-area: date;
+  white-space: nowrap;
+}
+
+.changelog-entry__title {
+  grid-area: title;
+  font-size: var(--fs-body);
+  font-weight: var(--fw-semibold);
+  line-height: var(--lh-tight);
+  color: var(--color-text);
+}
+
+.changelog-entry__chevron {
+  grid-area: chevron;
+  flex: 0 0 auto;
+  width: var(--icon-sm);
+  height: var(--icon-sm);
+  color: var(--color-text-muted);
+  transition: transform var(--dur-fast) var(--ease-out);
+}
+
+.changelog-entry[open] .changelog-entry__chevron {
+  transform: rotate(90deg);
+}
+
+.changelog-more {
+  align-self: center;
+}
+
+/* ---------- 交互反馈与禁用态（D-117；原 layout-fixes 6/9 块） ---------- */
+.btn,
+.iconbtn,
+.card,
+.row,
+.entry,
+.list__item,
+.vlist__row,
+.tab,
+.tile,
+.opt,
+.audio,
+.mic,
+.link,
+.part,
+.mod-main,
+.mod-card,
+.pack,
+.segmented button,
+.chip {
+  transition: opacity var(--dur-fast) var(--ease-out),
+    background-color var(--dur-fast) var(--ease-out),
+    color var(--dur-fast) var(--ease-out),
+    box-shadow var(--dur-fast) var(--ease-out),
+    transform var(--dur-fast) var(--ease-out);
+}
+
+:is(.btn, .iconbtn, .card, .row, .entry, .list__item, .vlist__row, .tab, .tile, .opt, .audio, .mic, .link, .part, .mod-main, .mod-card, .pack, .segmented button, .chip):active {
+  opacity: 0.82;
+}
+
+/* D-217：指针设备才给悬停反馈（触摸端不触发，避免 hover 粘滞）。
+   只调底色/文字色，不改变默认态与选中态，不影响 check:ui 探针。 */
+@media (hover: hover) {
+  .btn--primary:hover {
+    background: var(--color-primary-deep);
+  }
+
+  .btn--secondary:hover,
+  .btn--ghost:hover,
+  .btn--list:hover,
+  .iconbtn--plain:hover,
+  .list__item:hover,
+  .vlist--rows .vlist__row:hover,
+  .wrong-row:hover {
+    background-color: var(--color-surface-muted);
+  }
+
+  .chip--outline:hover:not(.is-on):not(:disabled) {
+    background-color: var(--color-surface-muted);
+  }
+
+  .segmented button:not(.is-on):hover {
+    color: var(--color-primary);
+  }
+}
+
+.btn:disabled {
+  opacity: 1;
+  background: var(--color-surface-muted);
+  color: var(--color-text-subtle);
+  box-shadow: var(--shadow-none);
+  border-color: transparent;
+  cursor: not-allowed;
+}
+
+.btn.is-loading {
+  opacity: 1;
+}
+
+/* D-330：禁用态不得盖掉答对/答错语义色。.opt:disabled 与 .opt.is-wrong / .opt.is-correct 同特异性，
+   原先写在文件后部会把答错的红底红字洗成灰底灰字（答错即 disabled），平板上几乎看不出选错哪项。 */
+.opt:disabled:not(.is-wrong):not(.is-correct) {
+  opacity: 1;
+  background: var(--color-surface-sunken);
+  color: var(--color-text-subtle);
+}
+
+.alpha-bar button:disabled {
+  opacity: 0.45;
+}
+
+/* ============================================================
+   三模块新增组件（spec 14 §3.14；D-177～D-181；T-152 由原型提案层迁入）
+   来源：design/preview/2026-12-14-modules/proto.css
+   只引用语义令牌；按钮内的短文本显式 text-align: center（D-181 第 3 条）。
+   ============================================================ */
+
+/* ---------- 真题：题目卡 ----------
+   .qcard 只负责题目排版；卡片外观（底/描边/圆角/阴影/内高光）全部来自 .card。
+   D-303：移除 Part 主题色与彩色顶边（用户反馈颜色陌生、AI 感），统一标准玻璃卡。 */
+.qcard {
+  text-align: left;
+  gap: var(--space-3);
+}
+.learn-col {
+  --qc-soft-bg: var(--glass-fill-mint);
+  --qc-soft-line: var(--color-accent-mint-border);
+  --qc-soft-ink: var(--color-primary-deep);
+  --qc-accent: var(--color-primary);
+  --qc-shadow: var(--shadow-tint-mint);
+}
+/* D-303：Part 主题色只用于小面积语义元素（题型 chip / 题号 / 说明条 / 题目块），
+   不再给题卡整卡上色或加彩色顶边。全部引用 tokens.css 的规范令牌。 */
+.qcard--p1 {
+  --qc-soft-bg: var(--glass-fill-amber);
+  --qc-soft-line: var(--color-accent-amber-border);
+  --qc-soft-ink: var(--color-accent-amber);
+  --qc-accent: var(--color-accent-amber);
+  --qc-shadow: var(--shadow-tint-amber);
+}
+.qcard--p2 {
+  --qc-soft-bg: var(--glass-fill-violet);
+  --qc-soft-line: var(--color-accent-violet-border);
+  --qc-soft-ink: var(--color-accent-violet);
+  --qc-accent: var(--color-accent-violet);
+  --qc-shadow: var(--shadow-tint-violet);
+}
+.qcard--p3 {
+  --qc-soft-bg: var(--glass-fill-sky);
+  --qc-soft-line: var(--color-accent-sky-border);
+  --qc-soft-ink: var(--color-accent-sky);
+  --qc-accent: var(--color-accent-sky);
+  --qc-shadow: var(--shadow-tint-sky);
+}
+.qcard--p4 {
+  --qc-soft-bg: var(--glass-fill-mint);
+  --qc-soft-line: var(--color-accent-mint-border);
+  --qc-soft-ink: var(--color-primary-deep);
+  --qc-accent: var(--color-primary);
+  --qc-shadow: var(--shadow-tint-mint);
+}
+.qcard--p5 {
+  --qc-soft-bg: var(--glass-fill-amber);
+  --qc-soft-line: var(--color-accent-amber-border);
+  --qc-soft-ink: var(--color-accent-amber);
+  --qc-accent: var(--color-accent-amber);
+  --qc-shadow: var(--shadow-tint-amber);
+}
+
+/* D-296：听题目 / 自动读题（题卡外、横屏右栏） */
+.qcard__side {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  min-width: 0;
+}
+.qcard__side > .pick-hint {
+  margin: 0;
+}
+.qcard__audio {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-1);
+}
+.qcard__audio > .row {
+  flex-wrap: wrap;
+}
+
+.qcard__lead {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+/* 题型 chip 用 Part 主题色（小面积），避免整页只有薄荷绿 */
+.qcard__lead .chip {
+  background: var(--qc-soft-bg);
+  border: var(--border-w) solid var(--qc-soft-line);
+  color: var(--qc-soft-ink);
+}
+
+.qcard__text {
+  margin: 0;
+  font-size: var(--fs-h2);
+  line-height: var(--lh-reading);
+}
+
+/* D-295：真题题卡视觉分层——说明条 / 白纸卡 / 题目强调块 / 题号徽标 */
+.qcard__instruction {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-2);
+  margin: 0;
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-row);
+  background: var(--glass-gloss), var(--qc-soft-bg);
+  border: var(--border-w) solid var(--qc-soft-line);
+  color: var(--qc-soft-ink);
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+  font-weight: var(--fw-semibold);
+}
+.qcard__instruction > svg {
+  flex: 0 0 auto;
+  margin-top: var(--space-1);
+}
+.qcard__paper {
+  white-space: pre-line;
+  padding: var(--space-4);
+  border-radius: var(--radius-row);
+  background: var(--color-surface);
+  border: var(--border-w) solid var(--color-line);
+  box-shadow: var(--shadow-card), inset 0 1px 0 var(--glass-highlight);
+  color: var(--color-text);
+  font-size: var(--fs-body);
+  line-height: var(--lh-reading);
+}
+.qcard__question {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-3);
+  margin: 0;
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius-row);
+  background: var(--glass-gloss), var(--qc-soft-bg);
+  border: var(--border-w) solid var(--qc-soft-line);
+  box-shadow: var(--qc-shadow);
+  color: var(--qc-soft-ink);
+  font-size: var(--fs-h2);
+  line-height: var(--lh-tight);
+  font-weight: var(--fw-bold);
+}
+.qcard__qno {
+  flex: 0 0 auto;
+  display: grid;
+  place-items: center;
+  min-width: var(--qno-badge);
+  height: var(--qno-badge);
+  padding: 0 var(--space-1);
+  border-radius: var(--radius-pill);
+  background: var(--qc-accent);
+  color: var(--color-on-primary);
+  font-size: var(--fs-body);
+  font-weight: var(--fw-bold);
+  line-height: var(--lh-flat);
+}
+.qcard__qtext {
+  min-width: 0;
+}
+
+/* 题目配图：告示类题目图是 500×500 正方形，用独立档 --ill-question（D-178），不裁切 */
+.qcard__img {
+  width: var(--ill-question);
+  max-width: 100%;
+  aspect-ratio: 1;
+  object-fit: contain;
+  margin: 0 auto;
+  border-radius: var(--radius-row);
+  background: var(--color-accent-mint-container);
+  box-shadow: inset 0 0 0 var(--border-w) var(--color-accent-mint-border);
+}
+
+/* 匹配题 / 长文题：共用文本块 */
+.qcard__blocks {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.qcard__block {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius-row);
+  background: var(--glass-gloss), var(--qc-soft-bg);
+  border: var(--border-w) solid var(--qc-soft-line);
+  box-shadow: inset 0 1px 0 var(--glass-highlight);
+}
+
+.qcard__block > b {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: var(--fs-meta);
+  font-weight: var(--fw-bold);
+  color: var(--qc-soft-ink);
+}
+.qcard__block > b::before {
+  content: "";
+  flex: 0 0 auto;
+  width: var(--space-2);
+  height: var(--space-2);
+  border-radius: var(--radius-pill);
+  background: var(--qc-accent);
+}
+
+.qcard__block > p {
+  margin: 0;
+  font-size: var(--fs-body);
+  line-height: var(--lh-reading);
+  color: var(--color-text);
+}
+
+/* 长文多段：段间留白，避免整篇文字糊成一块（whitespace-balance） */
+.qcard__block > p + p {
+  margin-top: var(--space-2);
+}
+
+/* 完形填空空位：行内输入（D-180：直接在空位里打字，不另设输入框） */
+.qcard__gap {
+  display: inline-block;
+  width: 7ch;
+  min-height: var(--space-6);
+  margin: 0 var(--space-1);
+  padding: 0 var(--space-2);
+  border: 0;
+  border-bottom: calc(var(--border-w) * 2) solid var(--color-control-border);
+  border-radius: var(--radius-ctl) var(--radius-ctl) 0 0;
+  background: var(--color-surface);
+  color: var(--color-text);
+  font-weight: var(--fw-bold);
+  text-align: center;
+  vertical-align: -2px;
+}
+
+/* D-292（Part 4 选择题完形）：短文内联编号空，当前空高亮、已填空显示所选词，点空跳子题 */
+.qcard__gapped {
+  white-space: pre-line;
+}
+.qcard__slot {
+  display: inline-flex;
+  align-items: baseline;
+  gap: var(--space-1);
+  min-width: 2.2ch;
+  margin: 0 var(--space-1);
+  padding: 0 var(--space-2);
+  border: 0;
+  border-bottom: calc(var(--border-w) * 2) solid var(--color-control-border);
+  border-radius: var(--radius-ctl) var(--radius-ctl) 0 0;
+  background: var(--color-surface);
+  color: var(--color-text);
+  font: inherit;
+  font-weight: var(--fw-bold);
+  cursor: pointer;
+  vertical-align: -2px;
+}
+.qcard__slot-no {
+  color: var(--color-text-muted);
+  font-size: var(--fs-meta);
+  font-weight: var(--fw-semibold);
+}
+.qcard__slot-word {
+  color: var(--color-primary-deep);
+}
+.qcard__slot.is-filled {
+  border-bottom-color: var(--color-primary);
+}
+.qcard__slot.is-current {
+  border-bottom-color: var(--color-accent-amber);
+  background: var(--color-accent-amber-container);
+}
+.qcard__slot.is-current .qcard__slot-no {
+  color: var(--color-accent-amber);
+}
+
+.qcard__gap.is-filled {
+  border-bottom-color: var(--color-primary);
+  color: var(--color-primary-deep);
+}
+
+.qcard__gap.is-current {
+  border-bottom-color: var(--color-primary);
+  background: var(--color-accent-mint-container);
+}
+
+.qcard__gap:focus-visible {
+  outline: var(--focus-ring);
+  outline-offset: 0;
+}
+
+/* ---------- 真题：长选项 ----------
+   手机单列（长选项不拆行），平板起两列；轨道数变化属于三端结构差异。 */
+.opts--single {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+@container app (min-width: 768px) {
+  .opts--single {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* 模拟考提交前：已选但未判分（练习作答后用 is-correct / is-wrong，不混用） */
+.opt.is-picked {
+  border-color: var(--color-primary);
+  box-shadow: inset 0 0 0 var(--border-w) var(--color-primary);
+  color: var(--color-primary-deep);
+}
+
+.opt.is-picked .opt__key {
+  background: var(--color-primary-container);
+  color: var(--color-primary-deep);
+}
+
+/* ---------- 真题：模拟考计时（按钮，点它暂停/继续） ---------- */
+.timer {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  flex: 0 0 auto;
+  min-height: var(--tap-min);
+  padding: 0 var(--space-3);
+  border-radius: var(--radius-pill);
+  background: var(--color-surface-muted);
+  color: var(--color-text);
+  font-size: var(--fs-h2);
+  font-weight: var(--fw-bold);
+  font-variant-numeric: tabular-nums;
+}
+
+.timer.is-warn {
+  background: var(--color-accent-amber-container);
+  color: var(--color-accent-amber);
+}
+
+.timer.is-paused {
+  background: var(--color-surface-muted);
+  color: var(--color-text-subtle);
+}
+
+/* ---------- 真题：答题卡题号网格 ---------- */
+.asheet {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(var(--tap-min), 1fr));
+  gap: var(--space-2);
+}
+
+.asheet__no {
+  min-width: var(--tap-min);
+  min-height: var(--tap-min);
+  border-radius: var(--radius-ctl);
+  background: var(--color-surface);
+  border: var(--border-w) solid var(--color-control-border);
+  color: var(--color-text-muted);
+  font-size: var(--fs-meta);
+  font-weight: var(--fw-semibold);
+  font-variant-numeric: tabular-nums;
+  /* 题号必须居中：button 在 preflight 下是 text-align: inherit，不显式声明会继承左对齐 */
+  text-align: center;
+}
+
+.asheet__no.is-done {
+  background: var(--color-primary-container);
+  border-color: var(--color-primary-container);
+  color: var(--color-on-primary-container);
+}
+
+.asheet__no.is-flag {
+  background: var(--color-accent-amber-container);
+  border-color: var(--color-accent-amber-border);
+  color: var(--color-accent-amber);
+}
+
+.asheet__no.is-current {
+  border-color: var(--color-primary);
+  box-shadow: inset 0 0 0 var(--border-w) var(--color-primary);
+  color: var(--color-primary);
+  font-weight: var(--fw-bold);
+}
+
+.asheet__legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-3);
+  font-size: var(--fs-meta);
+  color: var(--color-text-muted);
+}
+
+.asheet__legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+}
+
+.asheet__legend i {
+  width: var(--space-3);
+  height: var(--space-3);
+  border-radius: var(--radius-ctl);
+  background: var(--color-surface);
+  border: var(--border-w) solid var(--color-line-strong);
+}
+
+.asheet__legend i.is-done {
+  background: var(--color-primary-container);
+  border-color: var(--color-primary-container);
+}
+
+.asheet__legend i.is-flag {
+  background: var(--color-accent-amber-container);
+  border-color: var(--color-accent-amber-border);
+}
+
+/* ---------- 真题：解析块（正确答案 + 解析 + 词汇） ---------- */
+.explain {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius-row);
+  background: var(--color-surface-sunken);
+  border-left: calc(var(--border-w) * 3) solid var(--color-accent-mint-border);
+}
+
+.explain > b {
+  font-size: var(--fs-body);
+  color: var(--color-primary-deep);
+}
+
+.explain > p {
+  margin: 0;
+  font-size: var(--fs-body);
+  line-height: var(--lh-reading);
+  color: var(--color-text);
+}
+
+/* ---------- 真题：题型得分行（名称 / 进度 / 数值） ---------- */
+.score-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr) auto;
+  align-items: center;
+  gap: var(--space-3);
+  min-height: var(--tap-min);
+  font-size: var(--fs-meta);
+}
+
+.score-row + .score-row {
+  border-top: var(--border-w) solid var(--color-line);
+}
+
+.score-row > b {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------- 阅读：杂志式正文（spec 14 §3.14；T-156 由原型提案层迁入） ---------- */
+.passage {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.passage__title {
+  margin: 0;
+  font-size: var(--fs-h1);
+  font-weight: var(--fw-bold);
+  line-height: var(--lh-tight);
+  letter-spacing: -0.02em;
+  /* spec 14 §2.4：标题用 balance，消除末行孤字 */
+  text-wrap: balance;
+}
+
+.passage__meta {
+  margin: 0;
+  font-size: var(--fs-meta);
+  color: var(--color-text-subtle);
+}
+
+/* A 方案（D-281）：读课文「本课信息」折叠栏——句子/重点词/难度。
+   竖屏隐藏 summary、内容常显（两栏阅读体验可接受）；横屏显示 summary、默认收起、正文优先。 */
+.reader-aside {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+/* 辅助栏标题统一为小号标签，不与内容抢主次（visual-hierarchy） */
+.reader-aside .section-title {
+  margin: 0;
+}
+
+/* D-305：重点词/难句/生词用胶囊，避免右侧窄栏变成长列表 */
+.reader-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1);
+}
+
+.reader-aside__summary {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-2);
+  cursor: pointer;
+  list-style: none;
+  padding: var(--space-2) var(--space-1);
+  font-size: var(--fs-body);
+  font-weight: var(--fw-bold);
+  color: var(--color-primary-deep);
+}
+
+.reader-aside__summary::-webkit-details-marker {
+  display: none;
+}
+
+.reader-aside__summary small {
+  font-size: var(--fs-meta);
+  color: var(--color-text-subtle);
+}
+
+@container app (min-width: 1024px) and (orientation: landscape) {
+  .reader-aside__summary {
+    display: flex;
+  }
+}
+
+.passage__para {
+  margin: 0;
+  font-size: var(--fs-h2);
+  line-height: var(--lh-prose);
+}
+
+/* 句子高亮：当前句琥珀底 + 描边，不改变行高 */
+.sent {
+  display: block;
+  border-radius: var(--radius-row);
+  transition: background var(--dur-fast) var(--ease-out);
+}
+
+.sent + .sent {
+  margin-top: var(--space-1);
+}
+
+/* 当前句：整块浅底 + 品牌左侧竖条，不用琥珀碎块/彩色圆角圈（D-305） */
+.sent.is-current {
+  background: var(--color-surface-sunken);
+  box-shadow: none;
+  border-left: calc(var(--border-w) * 3) solid var(--color-accent-mint-border);
+  padding: var(--space-2) var(--space-3);
+}
+
+.sent.is-read {
+  color: var(--color-text-muted);
+}
+
+/* 可点词：行内按钮，去掉按钮默认外观，继承正文排版（点词查词，spec 04 §3.3）。
+   D-222：原命中高度仅 27px（= 行高），手指极易点错邻词。用「上下padding + 等量负margin」
+   把命中高度撑到 ≥44px，同时 margin box 仍等于行高，不破坏行内排版；
+   左右各 3px 内边距 + 1px 外边距让相邻词命中框不重叠（窄词宽度仍受行内文本约束）。 */
+.sent__w {
+  display: inline-block;
+  padding: 6px 3px;
+  margin: -6px 1px;
+  border: 0;
+  background: transparent;
+  font: inherit;
+  color: inherit;
+  line-height: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+/* 译文默认关闭；打开后句子变块级，逐句显示译文 */
+.sent__zh {
+  display: none;
+}
+
+.passage--zh .sent {
+  display: block;
+  padding: var(--space-2) var(--space-3);
+  margin-bottom: var(--space-2);
+  border-radius: var(--radius-row);
+  background: var(--color-surface-sunken);
+}
+
+.passage--zh .sent.is-current {
+  background: var(--color-surface-sunken);
+  box-shadow: none;
+}
+
+.passage--zh .sent__zh {
+  display: block;
+  margin-top: var(--space-1);
+  font-size: var(--fs-meta);
+  line-height: var(--lh-reading);
+  color: var(--color-text-muted);
+}
+
+/* 重点词：主色 + 加粗，不再加虚线底（虚线像拼写检查，D-305） */
+.kw {
+  font-weight: var(--fw-semibold);
+  color: var(--color-primary);
+}
+
+/* 阅读生词状态（D-248 / LUTE 范式）：学习中=主色实线底；忽略=弱化划线；已知与未标注不强调。 */
+.sent__w.is-learning {
+  color: var(--color-primary);
+  font-weight: var(--fw-semibold);
+  border-bottom: var(--border-w) solid var(--color-primary);
+}
+
+.sent__w.is-ignored {
+  color: var(--color-text-muted);
+  text-decoration: line-through;
+}
+
+/* ---------- 阅读：播放条（容器 + 状态；按钮用既有 .btn / .iconbtn） ---------- */
+.reader-bar {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  padding: var(--space-3) var(--page-pad);
+  background: var(--color-surface);
+  border-top: var(--border-w) solid var(--color-line);
+}
+
+/* D-305：逐句聚焦正文与整篇同级（20px / 44px，保留逐词 44px 命中），避免 26/57 的松散堆砌 */
+.reader-focus .passage__para {
+  font-size: var(--fs-h2);
+  line-height: var(--lh-prose);
+}
+
+.reader-focus__controls {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.reader-focus__controls .reader-bar__status {
+  margin-left: auto;
+}
+
+/* D-302：跟读长程记录（最近 5 次，来自 readingProgress.readAloud.history） */
+.read-history {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding-top: var(--space-2);
+  border-top: var(--border-w) solid var(--color-line);
+}
+
+.read-history__list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1);
+}
+
+.read-history__item {
+  display: inline-flex;
+  align-items: center;
+  padding: 0 var(--space-2);
+  border-radius: var(--radius-pill);
+  background: var(--color-surface-muted);
+  color: var(--color-text-muted);
+  font-size: var(--fs-meta);
+  line-height: var(--lh-body);
+  white-space: nowrap;
+}
+
+/* 底栏控件不参与压缩：375 下按钮被压到 40px 会把中文挤成竖排（D-301 修正） */
+.reader-bar > .btn,
+.reader-bar > .chip,
+.reader-bar > .iconbtn {
+  flex: 0 0 auto;
+  white-space: nowrap;
+}
+
+.reader-bar__status {
+  flex: 1 0 auto;
+  min-width: 0;
+  text-align: right;
+  white-space: nowrap;
+  font-size: var(--fs-meta);
+  color: var(--color-text-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------- 口语：对话气泡（spec 14 §3.14；T-160 由原型提案层迁入） ----------
+   对方（--peer）靠左、孩子（--me）靠右并用主色容器底；当前轮次才带「再听一遍」行。 */
+.bubble {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  max-width: 86%;
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius-card);
+  background: var(--color-surface);
+  border: var(--border-w) solid var(--color-line);
+  box-shadow:
+    var(--shadow-card),
+    inset 0 1px 0 rgba(255, 255, 255, 0.7);
+}
+
+.bubble--peer {
+  align-self: flex-start;
+  border-bottom-left-radius: var(--radius-ctl);
+}
+
+.bubble--me {
+  align-self: flex-end;
+  border-bottom-right-radius: var(--radius-ctl);
+  background: var(--color-primary-container);
+  border-color: var(--color-primary-container);
+  color: var(--color-on-primary-container);
+}
+
+.bubble__role {
+  font-size: var(--fs-meta);
+  font-weight: var(--fw-semibold);
+  color: var(--color-text-subtle);
+}
+
+.bubble--me .bubble__role {
+  color: var(--color-primary);
+}
+
+.bubble__text {
+  margin: 0;
+  font-size: var(--fs-body);
+  line-height: var(--lh-reading);
+}
+
+.bubble__row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+/* ---------- 口语：气泡列表（页内滚动；回应区固定在拇指区） ----------
+   历史气泡可能超过一屏：列表自己滚动，`.respond` 不跟着滚走，
+   麦克风与当前问题始终在视野里（T-160 实测 375×667 首版麦克风被底栏挡住一半）。 */
+.bubbles {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  padding-bottom: var(--space-2);
+}
+
+/* ---------- 口语：回应区（贴底，拇指区；写在 `.card` 之上，与原型同结构） ---------- */
+.respond {
+  align-items: center;
+  text-align: center;
+  gap: var(--space-3);
+  margin-top: auto;
+}
+
+.respond .input--area {
+  text-align: left;
+}
+
+/* ---------- 口语：Part 2 场景图（800×600，4:3） ----------
+   按原比例整幅展示，不压成窄条（spec 14 §2.9）；与 `.qcard__img`（题目配图，方形 contain）区分。 */
+.scene-img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: var(--radius-row);
+  background: var(--color-accent-mint-container);
+}
+
+/* 场景说明页主操作「开始对话」吸底常驻：长内容时不被底部 tabbar 遮住（用户反馈） */
+.scene-cta {
+  position: sticky;
+  bottom: var(--space-1);
+  z-index: var(--z-content);
+  box-shadow: var(--shadow-float);
+}
+
+/* ============================================================
+   D-227 Liquid Glass 降级（spec 14 §2.13 / §6）
+   1) 系统开启「减少透明度」→ 玻璃面退回实底，保留玻璃边与阴影（层级不丢）
+   2) 浏览器不支持 backdrop-filter → 导航/弹层用实底（内容卡本就不用实时模糊）
+   ============================================================ */
+@media (prefers-reduced-transparency: reduce) {
+  .card {
+    background: var(--color-surface);
+  }
+
+  .card--tint {
+    background: var(--color-accent-mint-container);
+  }
+
+  .card--sky {
+    background: var(--color-accent-sky-container);
+  }
+
+  .card--violet {
+    background: var(--color-accent-violet-container);
+  }
+
+  .card--amber {
+    background: var(--color-accent-amber-container);
+  }
+
+  .card--coral {
+    background: var(--color-state-danger-container);
+  }
+
+  .card--primary {
+    background: linear-gradient(150deg, var(--color-primary) 0%, var(--color-primary-deep) 100%);
+  }
+
+  .tabbar,
+  .rail,
+  .sheet__panel,
+  .lightbar,
+  .segmented,
+  .hero .iconbtn {
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+
+  .tabbar,
+  .rail,
+  .sheet__panel,
+  .lightbar {
+    background: var(--color-surface);
+  }
+}
+
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .tabbar,
+  .rail,
+  .sheet__panel,
+  .lightbar {
+    background: var(--color-surface);
+  }
+}
+
+/* ===== 听音连单词（D-314 / D-318 顺序出题） ===== */
+.lm-screen { --lm-row: calc(var(--tap-btn) + var(--space-2)); padding-bottom: var(--space-6); background: var(--ambient-bg-game); background-attachment: fixed; min-height: 100dvh; }
+.lm-topbar { display: flex; align-items: center; gap: var(--space-2); padding: var(--space-3) var(--space-4); }
+.lm-brand { display: inline-flex; align-items: center; gap: var(--space-1); font-weight: var(--fw-bold); font-size: var(--fs-h2); color: var(--color-text); }
+.lm-brand svg { width: var(--icon-md); height: var(--icon-md); color: var(--color-primary); }
+.lm-grow { flex: 1 1 auto; }
+.lm-content { padding: var(--space-3) var(--space-4) var(--space-6); }
+.lm-layout { display: flex; flex-direction: column; gap: var(--space-3); }
+.lm-main-col { display: flex; flex-direction: column; gap: var(--space-3); min-width: 0; }
+.lm-side { display: none; flex-direction: column; gap: var(--space-3); }
+.lm-side-card { display: flex; flex-direction: column; gap: var(--space-2); padding: var(--space-4); }
+.lm-side-title { margin: 0; font-size: var(--fs-meta); font-weight: var(--fw-bold); color: var(--color-text-muted); }
+
+/* 页头卡 */
+.lm-hero { display: flex; align-items: center; gap: var(--space-3); padding: var(--space-4); border-radius: calc(var(--radius-card) * 1.12); background: linear-gradient(135deg, var(--color-accent-mint-container), var(--color-accent-sky-container) 52%, var(--color-accent-violet-container)); box-shadow: var(--shadow-tint-sky); }
+.lm-hero__mark { display: grid; place-items: center; width: var(--tap-opt); height: var(--tap-opt); flex: none; border-radius: calc(var(--radius-ctl) * 1.2); color: var(--color-on-primary); background: linear-gradient(135deg, var(--color-accent-sky), var(--color-accent-mint)); box-shadow: var(--shadow-tint-sky); }
+.lm-hero__mark svg { width: var(--icon-md); height: var(--icon-md); }
+.lm-hero__body { min-width: 0; }
+.lm-title { margin: 0; font-size: var(--fs-h2); font-weight: var(--fw-bold); }
+.lm-sub { margin: 0; }
+
+/* 换词库页 */
+.lm-pick-bar { display: flex; align-items: center; justify-content: space-between; gap: var(--space-2); }
+.lm-pick-title { margin: 0; font-size: var(--fs-h2); font-weight: var(--fw-bold); }
+.lm-picks { display: flex; flex-direction: column; gap: var(--space-2); }
+.lm-pack { text-align: left; width: 100%; }
+.lm-pick-actions { display: flex; gap: var(--space-2); }
+
+/* 工具行 + 状态条 */
+.lm-head-tools { display: flex; align-items: center; justify-content: flex-start; gap: var(--space-2); flex-wrap: nowrap; }
+.lm-head-tools .lm-pack-chip { flex: 1 1 auto; min-width: 0; }
+.lm-head-tools .btn { flex: none; white-space: nowrap; }
+.lm-pack-chip { display: inline-flex; align-items: center; gap: var(--space-1); min-width: 0; max-width: 100%; padding: var(--space-1) var(--space-3); border-radius: var(--radius-pill); background: var(--color-surface); border: var(--border-w) solid var(--glass-border); font-size: var(--fs-meta); color: var(--color-text-muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.lm-pack-chip svg { width: var(--icon-md); height: var(--icon-md); flex: none; }
+.lm-status { display: flex; align-items: center; gap: var(--space-2); flex-wrap: wrap; }
+.lm-pips { display: inline-flex; gap: var(--space-1); }
+.lm-pip { width: var(--space-3); height: var(--space-3); border-radius: var(--radius-pill); background: var(--color-surface); border: calc(var(--border-w) * 2) solid var(--color-line-strong); transition: background var(--dur-base) var(--ease-out), border-color var(--dur-base) var(--ease-out), transform var(--dur-base) var(--ease-spring); }
+.lm-pip.is-on { background: var(--color-accent-mint); border-color: var(--color-accent-mint); transform: scale(1.1); }
+.lm-round { font-size: var(--fs-meta); color: var(--color-text-muted); }
+.lm-round-err { white-space: nowrap; }
+.lm-best { display: inline-flex; align-items: center; gap: var(--space-1); font-size: var(--fs-meta); color: var(--color-text-muted); white-space: nowrap; }
+.lm-best svg { width: var(--icon-md); height: var(--icon-md); color: var(--color-accent-gold); }
+.lm-status--side { flex-direction: column; align-items: flex-start; }
+.lm-status--main { flex-wrap: wrap; justify-content: flex-start; }
+
+/* 棋盘卡（三轨） */
+.lm-card { position: relative; display: grid; grid-template-columns: var(--lm-row) minmax(var(--space-5), 1fr) minmax(0, 56%); gap: var(--space-6) var(--space-3); padding: var(--space-4); border-radius: calc(var(--radius-card) * 1.12); background: linear-gradient(160deg, var(--color-surface), var(--color-accent-sky-container)); box-shadow: var(--shadow-tint-sky), inset 0 1px 0 var(--glass-highlight); overflow: hidden; }
+.lm-lines { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; z-index: var(--z-content); }
+.lm-line { fill: none; stroke: var(--tone); stroke-width: calc(var(--border-w) * 3); stroke-linecap: round; opacity: .7; animation: lm-line-in var(--dur-draw) var(--ease-out) both; }
+.lm-col { position: relative; z-index: var(--z-sticky); display: flex; flex-direction: column; gap: var(--space-6); min-width: 0; }
+.lm-col--left { grid-column: 1; align-items: center; }
+.lm-col--right { grid-column: 3; }
+
+/* 四色按位置（装饰） */
+.tone-mint { --tone: var(--color-accent-mint); --tone-bg: var(--color-accent-mint-container); --tone-line: var(--color-accent-mint-border); --tone-shadow: var(--shadow-tint-mint); }
+.tone-sky { --tone: var(--color-accent-sky); --tone-bg: var(--color-accent-sky-container); --tone-line: var(--color-accent-sky-border); --tone-shadow: var(--shadow-tint-sky); }
+.tone-amber { --tone: var(--color-accent-amber); --tone-bg: var(--color-accent-amber-container); --tone-line: var(--color-accent-amber-border); --tone-shadow: var(--shadow-tint-amber); }
+.tone-violet { --tone: var(--color-accent-violet); --tone-bg: var(--color-accent-violet-container); --tone-line: var(--color-accent-violet-border); --tone-shadow: var(--shadow-tint-violet); }
+
+/* 左：浅色糖果圆喇叭 */
+.lm-audio { position: relative; display: grid; place-items: center; width: var(--lm-row); height: var(--lm-row); flex: none; border-radius: var(--radius-pill); cursor: pointer; color: var(--tone); background: var(--tone-bg); border: calc(var(--border-w) * 2) solid var(--tone-line); box-shadow: inset 0 1px 0 var(--glass-highlight), var(--tone-shadow); transition: transform var(--dur-fast) var(--ease-spring), box-shadow var(--dur-fast) var(--ease-out), opacity var(--dur-base) var(--ease-out); }
+.lm-audio svg { width: var(--icon-md); height: var(--icon-md); }
+.lm-audio.is-current { transform: scale(1.06); box-shadow: 0 0 0 calc(var(--border-w) * 4) var(--tone-bg), 0 0 0 calc(var(--border-w) * 5) var(--tone), var(--tone-shadow); animation: lm-breathe var(--dur-loop) var(--ease-in-out) infinite; }
+.lm-audio.is-matched { opacity: .35; pointer-events: none; }
+.lm-audio.is-wrong { animation: lm-shake calc(var(--dur-base) * 2) var(--ease-out); background: var(--color-state-danger-container); color: var(--color-state-danger-on-container); border-color: var(--color-state-danger-border); }
+
+/* 右：白底彩色键帽单词 */
+.lm-word { position: relative; width: 100%; min-height: var(--lm-row); display: flex; align-items: center; justify-content: center; text-align: center; padding: var(--space-1) var(--space-3); font-size: var(--fs-h2); font-weight: var(--fw-bold); color: var(--color-text); background: var(--color-surface); border: calc(var(--border-w) * 2) solid var(--tone-line); border-bottom-width: calc(var(--border-w) * 4); border-radius: var(--radius-row); box-shadow: 0 calc(var(--border-w) * 2) 0 var(--tone-line); overflow-wrap: anywhere; cursor: pointer; transition: transform var(--dur-fast) var(--ease-spring), opacity var(--dur-base) var(--ease-out); }
+.lm-word.is-matched { opacity: .35; pointer-events: none; }
+.lm-word.is-wrong { animation: lm-shake calc(var(--dur-base) * 2) var(--ease-out); border-color: var(--color-state-danger-border); }
+@media (hover: hover) {
+  .lm-word:hover:not(:disabled) { transform: translateY(calc(var(--space-1) * -1)); }
+}
+
+/* 完成卡浮层 */
+.lm-done { position: absolute; inset: 0; z-index: var(--z-sticky); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: var(--space-3); text-align: center; padding: var(--space-5); border-radius: inherit; background: linear-gradient(160deg, var(--color-surface), var(--color-accent-violet-container)); box-shadow: inset 0 1px 0 var(--glass-highlight), var(--shadow-tint-violet); animation: lm-done-in var(--dur-base) var(--ease-spring) both; }
+.lm-done__sub { margin: 0; }
+.lm-record { display: inline-flex; align-items: center; gap: var(--space-1); padding: var(--space-1) var(--space-3); border-radius: var(--radius-pill); background: var(--color-accent-gold); color: var(--color-on-primary); font-weight: var(--fw-bold); font-size: var(--fs-meta); animation: lm-record-pop var(--dur-enter) var(--ease-spring) both; }
+.lm-record svg { width: var(--icon-md); height: var(--icon-md); }
+@keyframes lm-record-pop { 0% { transform: scale(.4); opacity: 0; } 60% { transform: scale(1.12); } 100% { transform: scale(1); opacity: 1; } }
+.lm-done--record .lm-done__title { color: var(--color-accent-gold); animation: lm-record-glow var(--dur-celebrate) var(--ease-out) 1; }
+@keyframes lm-record-glow { 0%, 100% { text-shadow: none; } 50% { text-shadow: 0 0 var(--space-2) var(--color-accent-gold-bright); } }
+.lm-done__stars { display: flex; gap: var(--space-1); }
+.lm-done__star { color: var(--color-accent-gold-bright); }
+.lm-done__star svg { width: var(--icon-md); height: var(--icon-md); }
+.lm-done__title { margin: 0; font-size: var(--fs-h2); font-weight: var(--fw-bold); }
+.lm-done__stats { display: flex; gap: var(--space-4); }
+.lm-stat { display: flex; flex-direction: column; align-items: center; }
+.lm-stat b { font-size: var(--fs-h2); }
+.lm-stat span { font-size: var(--fs-meta); color: var(--color-text-muted); }
+.lm-done__actions { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--space-2); }
+/* 连对后隐现提示（D-323）：自动淡入淡出，不拦点击 */
+.lm-hint { display: flex; flex-direction: column; align-items: center; gap: var(--space-1); margin: 0; padding: var(--space-3) var(--space-4); border-radius: var(--radius-row); background: var(--glass-fill); border: var(--border-w) solid var(--glass-border); box-shadow: var(--shadow-tint-mint); text-align: center; pointer-events: none; animation: lm-hint-fade calc(var(--dur-enter) * 4) var(--ease-out) both; }
+.lm-hint__word { font-size: var(--fs-body); font-weight: var(--fw-bold); color: var(--color-text); }
+.lm-hint__zh { font-size: var(--fs-body); font-weight: var(--fw-bold); color: var(--color-primary); }
+.lm-hint__note { font-size: var(--fs-meta); color: var(--color-text-muted); }
+@keyframes lm-hint-fade { 0% { opacity: 0; transform: translateY(var(--space-1)); } 10% { opacity: 1; transform: translateY(0); } 82% { opacity: 1; } 100% { opacity: 0; } }
+.lm-confetti { position: absolute; inset: 0; overflow: hidden; pointer-events: none; border-radius: inherit; }
+
+@keyframes lm-breathe { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.07); } }
+@keyframes lm-shake { 0%, 100% { transform: translateX(0); } 20% { transform: translateX(-4px); } 40% { transform: translateX(4px); } 60% { transform: translateX(-3px); } 80% { transform: translateX(3px); } }
+@keyframes lm-line-in { from { opacity: 0; } to { opacity: .7; } }
+@keyframes lm-done-in { from { opacity: 0; transform: scale(.92); } to { opacity: 1; transform: scale(1); } }
+
+@container app (min-width: 768px) {
+  .lm-screen { --lm-row: calc(var(--tap-opt) + var(--space-4)); }
+  .lm-content { padding: var(--space-5) var(--space-4); }
+  /* D-331：竖屏平板（768–1023）改单列——右侧「本轮信息/当前词库」不再占右栏，
+     工具行与状态行回到顶部（原本只在手机档显示），棋盘独占整宽、下面更充实；
+     主区 + 侧栏两栏只在横屏（1024+ landscape）启用（见下方块）。 */
+  .lm-layout { display: flex; flex-direction: column; gap: var(--space-4); }
+  /* D-330：棋盘左右两列等宽对称（原为 固定 70px 左列 + 36–44% 右列 + 中间大片空白，平板端左右失衡）；
+     两列各占一半、左列喇叭居中；主卡吃满主列高度。 */
+  .lm-card { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--space-5); padding: var(--space-5); }
+  .lm-col--right { grid-column: 2; }
+  .lm-main-col > .lm-card { flex: 1 1 auto; }
+  .lm-audio { width: var(--lm-row); height: var(--lm-row); }
+  .lm-word { min-height: var(--lm-row); }
+  .lm-col { gap: var(--space-5); }
+  /* D-324：平板提示条一行展示（单词 · 中文 · 大概内容），太长再自动折行居中 */
+  .lm-hint { flex-direction: row; flex-wrap: wrap; align-items: baseline; justify-content: center; gap: var(--space-1) var(--space-3); padding: var(--space-2) var(--space-4); }
+}
+/* D-332（ui-ux-pro-max 诊断：Kids Learning → Claymorphism / Vibrant & Block-based，chunky、厚边、圆角、糖果色）：
+   平板竖屏（768–1023）不再把棋盘硬拉满整屏（4 个 78px 控件被撑出 100–170px 间距，空散）；改「紧凑积木式居中」：
+   控件放大到平板尺寸（行高 94、单词 --fs-h1、喇叭图标 --icon-lg）、行距受控、整体安全居中（溢出退贴顶）；
+   顶部工具行/状态条同步放大（最小 44 触控）。 */
+@container app (min-width: 768px) and (max-width: 1023px) {
+  .lm-screen { --lm-row: calc(var(--tap-opt) * 2 + var(--space-2)); }
+  .lm-content { justify-content: safe center; }
+  .lm-layout { flex: 0 0 auto; }
+  .lm-main-col { flex: 0 0 auto; gap: var(--space-4); }
+  .lm-main-col > .lm-card { flex: 0 0 auto; }
+  .lm-card { padding: var(--space-6) var(--space-5); column-gap: var(--space-6); }
+  .lm-col { gap: var(--space-5); }
+  .lm-audio svg { width: calc(var(--icon-lg) + var(--space-2)); height: calc(var(--icon-lg) + var(--space-2)); }
+  .lm-word { font-size: var(--fs-h1); }
+  .lm-head-tools .btn { min-height: var(--tap-min); padding-inline: var(--space-4); font-size: var(--fs-body); }
+  .lm-head-tools .lm-pack-chip { padding: var(--space-2) var(--space-4); font-size: var(--fs-body); }
+  .lm-pip { width: var(--space-4); height: var(--space-4); }
+  .lm-round, .lm-best { font-size: var(--fs-body); }
+}
+
+@container app (min-width: 1024px) and (orientation: landscape) {
+  .lm-content { padding: var(--space-6) var(--space-5); }
+  /* D-331：横屏才显示右侧栏、隐藏顶部工具/状态行（与 D-321 同口径） */
+  .lm-status--main { display: none; }
+  .lm-head-tools { display: none; }
+  .lm-layout { display: grid; grid-template-columns: minmax(0, 1fr) calc(var(--tap-opt) * 3 + var(--space-4)); gap: var(--space-5); align-items: stretch; }
+  .lm-side { display: flex; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lm-audio.is-current,
+  .lm-audio.is-wrong,
+  .lm-word.is-wrong,
+  .lm-line,
+  .lm-done,
+  .lm-record,
+  .lm-done--record .lm-done__title,
+  .lm-hint {
+    animation: none !important;
+  }
+}
+
+/* ===== 3D 单词连连看（G1 iframe 宿主） ===== */
+.wc-screen { background: var(--ambient-bg-game); background-attachment: fixed; min-height: 100dvh; padding-bottom: var(--space-4); }
+.wc-topbar { display: flex; align-items: center; gap: var(--space-2); padding: var(--space-3) var(--space-4); }
+.wc-brand { display: inline-flex; align-items: center; gap: var(--space-1); font-weight: var(--fw-bold); font-size: var(--fs-h2); color: var(--color-text); }
+.wc-brand svg { width: var(--icon-md); height: var(--icon-md); color: var(--color-primary); }
+.wc-grow { flex: 1 1 auto; }
+.wc-pack { display: inline-flex; align-items: center; gap: var(--space-1); min-width: 0; max-width: 100%; padding: var(--space-1) var(--space-3); border-radius: var(--radius-pill); background: var(--color-surface); border: var(--border-w) solid var(--glass-border); font-size: var(--fs-meta); color: var(--color-text-muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.wc-pack svg { width: var(--icon-md); height: var(--icon-md); flex: none; }
+.wc-content { padding: var(--space-3) var(--space-4) var(--space-5); display: flex; flex-direction: column; align-items: center; }
+.wc-card { width: 100%; max-width: var(--content-max); display: flex; flex-direction: column; align-items: center; gap: var(--space-3); padding: var(--space-5); text-align: center; }
+.wc-mark { display: grid; place-items: center; width: var(--tap-opt); height: var(--tap-opt); border-radius: calc(var(--radius-ctl) * 1.2); color: var(--color-on-primary); background: linear-gradient(135deg, var(--color-accent-mint), var(--color-accent-sky)); box-shadow: var(--shadow-tint-sky); }
+.wc-mark svg { width: var(--icon-md); height: var(--icon-md); }
+.wc-title { margin: 0; font-size: var(--fs-h1); font-weight: var(--fw-bold); }
+.wc-sub { margin: 0; }
+.wc-facts { display: flex; flex-wrap: wrap; gap: var(--space-2); justify-content: center; }
+.wc-start { min-height: var(--tap-btn); padding-inline: var(--space-6); }
+.wc-stage { position: relative; flex: 1 1 auto; min-height: 0; display: flex; padding: 0 var(--space-3) var(--space-3); }
+.wc-frame { flex: 1 1 auto; width: 100%; min-height: 0; border: var(--border-w) solid var(--glass-border); border-radius: var(--radius-card); background: var(--color-surface); box-shadow: var(--shadow-card); display: block; }
+.wc-wait { position: absolute; inset: var(--space-3); display: grid; place-items: center; pointer-events: none; font-size: var(--fs-meta); color: var(--color-text-muted); }
+
+@container app (min-width: 768px) {
+  .wc-content { padding: var(--space-5) var(--space-4); }
+  .wc-card { padding: var(--space-6); }
+}

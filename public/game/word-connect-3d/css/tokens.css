@@ -1,0 +1,359 @@
+/* ============================================================
+   小S英语 V3 · 设计令牌（唯一真源）
+   依据：docs/spec/14-UI设计规范.md §2；决策 D-085 / D-086
+   页面与组件只能引用语义令牌；禁止写死色值/字号/圆角/阴影/间距/时长
+   ============================================================ */
+
+:root {
+  /* ---------- 基础色阶（仅供语义层引用） ---------- */
+  /* 品牌色阶：Nuxt UI 要求 50–950 完整档（spec 14 §7 落地映射）。
+     锚点沿用既有 #0d3b2e(700) / #2c5e4e(500) / #a7e3c6(300)，其余按这三点插值，
+     不引入新色相，保证与原型视觉一致。
+     D-122：--c-brand-900 此前在「基础色阶」与本段各定义一次（#08291f / #09271e），
+     后者覆盖前者，使 --color-primary-deep 实际为 #09271e，与 spec 14 §2.2 登记值
+     #08291F 及原型 tokens.css:9 不符（主卡渐变终点色实测 rgb(9,39,30) vs 原型 rgb(8,41,31)）。
+     现删除重复定义，统一为 spec 登记值。 */
+  --c-brand-50: #f3fbf7;
+  --c-brand-100: #e6f7ef;
+  --c-brand-200: #d3f1e2;
+  --c-brand-300: #a7e3c6;
+  --c-brand-400: #639a84;
+  --c-brand-500: #2c5e4e;
+  --c-brand-600: #1b4b3c;
+  --c-brand-700: #0d3b2e;
+  --c-brand-800: #0b3026;
+  --c-brand-900: #08291f;
+  --c-brand-950: #061e17;
+  /* 薄荷色阶：用于深色底上的高亮元素（CTA/进度条），
+     以及 success 语义色。锚点沿用既有 #a7e3c6(300)。 */
+  --c-mint-50: #f3fbf7;
+  --c-mint-100: #eaf4ee;
+  --c-mint-200: #cfe7db;
+  --c-mint-300: #a7e3c6;
+  --c-mint-400: #7bbea0;
+  --c-mint-500: #5ea586;
+  --c-mint-600: #3f8a6b;
+  --c-mint-700: #316c53;
+  --c-mint-800: #275642;
+  --c-mint-900: #1e4233;
+  --c-mint-950: #152f24;
+  --c-sky-800: #1e4e79;
+  --c-sky-600: #2f6fb5;
+  --c-sky-200: #cfe0f5;
+  --c-sky-100: #eaf2fb;
+  --c-amber-800: #8a5210;
+  --c-amber-700: #a66314;
+  --c-amber-200: #f7e2bc;
+  --c-amber-100: #fdf3e3;
+  --c-violet-800: #4a3f86;
+  --c-violet-600: #6b5ba8;
+  --c-violet-200: #dcd7f2;
+  --c-violet-100: #f0eefa;
+  --c-coral-900: #7a1f14;
+  --c-coral-700: #c43e2c;
+  --c-coral-200: #f5cfc8;
+  --c-coral-100: #fdece9;
+  --c-gold-500: #e0a526;
+  --c-neutral-0: #ffffff;
+  --c-neutral-50: #f2f5f3;
+  --c-neutral-100: #e3efe9;
+  --c-neutral-200: #e2e8e4;
+  --c-neutral-300: #d4ddd7;
+  --c-neutral-400: #b3c0b9;
+  --c-neutral-500: #87948d;
+  --c-neutral-600: #58645f;
+  --c-neutral-700: #4d5c55;
+  --c-neutral-800: #2b3631;
+  --c-neutral-900: #131d19;
+  --c-neutral-950: #0a100d;
+
+  /* ---------- 语义：表面与文字 ---------- */
+  --color-bg: var(--c-neutral-50);
+  --color-surface: var(--c-neutral-0);
+  --color-surface-sunken: var(--c-neutral-50);
+  --color-surface-muted: var(--c-neutral-100);
+  --color-line: var(--c-neutral-200);
+  --color-line-strong: var(--c-neutral-300);
+  /* 交互控件描边（输入框/次按钮/开关/选项/字母块，D-214）：
+     必须与底色 ≥3:1（spec 14 §6）；--color-line-strong 仅 1.39:1，只留给非交互边界。 */
+  --color-control-border: var(--c-neutral-500);
+  --color-text: var(--c-neutral-900);
+  --color-text-muted: var(--c-neutral-700);
+  --color-text-subtle: var(--c-neutral-600);
+
+  /* ---------- 语义：主色 ---------- */
+  --color-primary: var(--c-brand-700);
+  --color-primary-deep: var(--c-brand-900);
+  --color-on-primary: #ffffff;
+  --color-primary-container: var(--c-mint-200);
+  --color-on-primary-container: var(--c-brand-900);
+
+  /* ---------- 语义：学习活跃度热力（D-214） ----------
+     0–4 五档；0 与 1 必须可区分（原 surface-muted 与 mint-100 几乎同色）。
+     文字对比：0 text-subtle 5.23:1；1–3 on-primary-container 7.21–11.95:1；4 on-primary 12.48:1。 */
+  --color-heat-0: var(--c-neutral-100);
+  --color-heat-1: var(--c-mint-200);
+  --color-heat-2: var(--c-mint-400);
+  --color-heat-3: var(--c-brand-500);
+  --color-heat-4: var(--c-brand-700);
+
+  /* ---------- 语义：功能强调色 ---------- */
+  --color-accent-mint: var(--c-brand-700);
+  --color-accent-mint-container: var(--c-mint-100);
+  --color-accent-mint-border: var(--c-mint-200);
+  --color-accent-sky: var(--c-sky-800);
+  --color-accent-sky-container: var(--c-sky-100);
+  --color-accent-sky-border: var(--c-sky-200);
+  --color-accent-amber: var(--c-amber-800);
+  --color-accent-amber-container: var(--c-amber-100);
+  --color-accent-amber-border: var(--c-amber-200);
+  --color-accent-violet: var(--c-violet-800);
+  --color-accent-violet-container: var(--c-violet-100);
+  --color-accent-violet-border: var(--c-violet-200);
+  /* 金色只做星标/奖励图标（不得做文字色）。浅底用 amber-700（白底 4.76:1，≥3:1）；
+     深底装饰用 bright（gold-500）。D-214：原 gold-500 白底仅 2.19:1。 */
+  --color-accent-gold: var(--c-amber-700);
+  --color-accent-gold-bright: var(--c-gold-500);
+
+  /* 深色表面（主色卡/深底）上的高亮元素：亮薄荷 + 深墨玉字。
+     与 --color-accent-mint 区分开——后者是品牌强调色（深墨玉），
+     直接用在深色卡上会"深压深"看不见（实测 CTA 按钮只剩 1:1 对比）。 */
+  --color-on-dark-highlight: var(--c-mint-300);
+  --color-on-dark-highlight-text: var(--c-brand-900);
+
+  /* ---------- 语义：反色文字（压深色表面用） ---------- */
+  --color-on-danger: var(--c-coral-900);
+  --color-danger-container-strong: var(--c-coral-200);
+
+  /* ---------- 语义：深色叠层（收敛自 9 种散乱透明度） ----------
+     subtle 用于轻遮罩/装饰、medium 用于浮层、strong 用于 Toast/sheet */
+  --color-overlay-subtle: rgba(8, 41, 31, 0.32);
+  --color-overlay-medium: rgba(8, 41, 31, 0.68);
+  --color-overlay-strong: rgba(8, 41, 31, 0.95);
+
+  /* ---------- 语义：hero 压暗（D-227 Liquid Glass） ----------
+     仅用于全部 hero 变体的渐变（露出 3D 主体，左侧/顶部仍保证白字对比）；
+     --color-overlay-* 保留给 sheet 背板与 hero 内按钮，不联动。 */
+  --hero-scrim-strong: rgba(8, 41, 31, 0.84);
+  --hero-scrim-medium: rgba(8, 41, 31, 0.48);
+  --hero-scrim-subtle: rgba(8, 41, 31, 0.14);
+
+  /* ---------- 语义：白色叠层阶梯（深色底上的白字/装饰，收敛散落 rgba） ---------- */
+  --color-on-dark-strong: rgba(255, 255, 255, 0.94);
+  --color-on-dark-base: rgba(255, 255, 255, 0.86);
+  --color-on-dark-soft: rgba(255, 255, 255, 0.7);
+  --color-on-dark-faint: rgba(255, 255, 255, 0.16);
+  --color-on-dark-none: rgba(255, 255, 255, 0);
+
+  /* ---------- 语义：焦点环（spec 14 §2.5 要求，此前从未落地） ---------- */
+  --focus-ring: 2px solid var(--c-brand-700);
+  --focus-ring-offset: 2px;
+  --focus-ring-on-dark: 2px solid var(--c-mint-300);
+
+  /* ---------- 语义：状态色 ---------- */
+  --color-state-warn-container: var(--c-amber-100);
+  --color-state-warn-on-container: var(--c-amber-800);
+  --color-state-danger-container: var(--c-coral-100);
+  --color-state-danger-on-container: var(--c-coral-900);
+  --color-state-danger-border: var(--c-coral-200);
+
+  /* ---------- 字体 ---------- */
+  --font-sans: "PingFang SC", "HarmonyOS Sans SC", "Microsoft YaHei", system-ui, sans-serif;
+  /* 音标专用字体链：Inter / PingFang / 雅黑 对 IPA（ɒ ə ɪ ʃ θ ð ʌ ɔ ː 等）覆盖不全，
+     直接落在 --font-sans 上会出现方框豆腐块（P0-4）。依次尝试系统自带 IPA 字体，
+     最后回落 --font-sans。Windows 的 Segoe UI Symbol / Lucida Sans Unicode、
+     macOS 的 Helvetica/Arial Unicode 都能覆盖 IPA 常用符号。 */
+  --font-ipa: "Charis SIL", "Doulos SIL", "Gentium Plus", "Segoe UI Symbol",
+    "Lucida Sans Unicode", "Arial Unicode MS", "DejaVu Sans", var(--font-sans);
+  --fw-regular: 400;
+  --fw-semibold: 600;
+  --fw-bold: 700;
+
+  /* ---------- 行高（D-214；spec 14 §2.4） ---------- */
+  --lh-flat: 1;
+  --lh-num: 1.08;
+  --lh-tight: 1.25;
+  --lh-body: 1.55;
+  --lh-reading: 1.65;
+  /* D-222：阅读课文正文行高 1.8 → 2.2，为逐词按钮留出 ≥44px 的行内命中高度（原 27px） */
+  --lh-prose: 2.2;
+
+  /* ---------- 字号（标准档；大字体档在下方覆盖） ----------
+     D-143：七档，步进 1.25–1.35。已删除 --fs-h3(15)/--fs-strong(17)/--fs-lead(22)：
+     前两者与正文 16px 差距 <1.2 无法分辨，h3 更是小于正文（层级倒挂）。 */
+  --fs-tab: 12px;
+  --fs-meta: 13px;
+  --fs-body: 16px;
+  --fs-h2: 20px;
+  --fs-h1: 26px;
+  --fs-num: 34px;
+  --fs-word: 46px;
+
+  /* ---------- 间距 / 圆角 / 阴影 / 描边 ---------- */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --page-pad: 20px;
+  /* 吸顶栏与首个内容块之间的固定间距 */
+  --sticky-gap: 16px;
+  /* 内容列宽度：平板竖屏 / 横屏与桌面 */
+  --content-max: 760px;
+  --content-max-wide: 980px;
+
+  --radius-ctl: 14px;
+  --radius-row: 16px;
+  --radius-card: 24px;
+  /* hero 底部圆角（原型 .hero 为 0 0 30px 30px） */
+  --radius-hero: 30px;
+  --radius-pill: 999px;
+
+  /* D-227：重新定值（原值 0.04/0.18 在浅底上几乎不可见，卡片读成平贴方框）。
+     接触阴影（1px 贴地）+ 环境阴影（10–20px 扩散），保持墨玉环境色而非纯黑。 */
+  --shadow-card: 0 1px 2px rgba(8, 41, 31, 0.06), 0 10px 22px -12px rgba(8, 41, 31, 0.28);
+  --shadow-float: 0 2px 4px rgba(8, 41, 31, 0.08), 0 20px 36px -16px rgba(8, 41, 31, 0.36);
+  --shadow-none: none;
+  --border-w: 1px;
+
+  /* ---------- Liquid Glass 材质令牌（D-227，spec 14 §2.5 / §2.13） ----------
+     只做视觉材质：不新增 DOM；gloss 与填充叠成 background 多层，位于内容之下。
+     内容卡只用静态玻璃（无实时 backdrop-filter）；实时模糊仅外壳导航 / 弹层 / hero 浮钮。 */
+  /* 审计修正 2026-12-17：spec14 §2.13 要求正文卡顶层白 ≥ .62 / tint ≥ .78；
+     原 0.30 / 0.50 的谷值违反可读性下限，现抬至下限并保留斜向玻璃渐变。 */
+  --glass-fill: linear-gradient(135deg, rgba(255, 255, 255, 0.72) 0%, rgba(255, 255, 255, 0.62) 44%, rgba(255, 255, 255, 0.68) 100%);
+  --glass-fill-mint: linear-gradient(135deg, rgba(234, 250, 243, 0.88) 0%, rgba(190, 229, 210, 0.78) 100%);
+  --glass-fill-sky: linear-gradient(135deg, rgba(238, 246, 255, 0.88) 0%, rgba(184, 213, 245, 0.78) 100%);
+  --glass-fill-amber: linear-gradient(135deg, rgba(255, 248, 236, 0.88) 0%, rgba(246, 213, 166, 0.78) 100%);
+  --glass-fill-violet: linear-gradient(135deg, rgba(246, 242, 255, 0.88) 0%, rgba(206, 192, 243, 0.78) 100%);
+  --glass-fill-coral: linear-gradient(135deg, rgba(253, 240, 237, 0.88) 0%, rgba(245, 207, 200, 0.78) 100%);
+  --glass-gloss: linear-gradient(135deg, rgba(255, 255, 255, 0.42) 0%, rgba(255, 255, 255, 0.06) 34%, rgba(255, 255, 255, 0) 62%, rgba(255, 255, 255, 0.14) 100%);
+  --glass-gloss-dark: linear-gradient(135deg, rgba(255, 255, 255, 0.2) 0%, rgba(255, 255, 255, 0.02) 36%, rgba(255, 255, 255, 0) 64%, rgba(255, 255, 255, 0.08) 100%);
+  --glass-border: rgba(255, 255, 255, 0.62);
+  --glass-border-strong: rgba(255, 255, 255, 0.86);
+  --glass-highlight: rgba(255, 255, 255, 0.96);
+  --glass-shade: rgba(8, 41, 31, 0.1);
+  --glass-blur: blur(18px) saturate(1.75);
+  --glass-blur-nav: blur(22px) saturate(1.8);
+  --glass-fill-nav: linear-gradient(155deg, rgba(255, 255, 255, 0.58) 0%, rgba(255, 255, 255, 0.32) 100%);
+  --shadow-tint-mint: 0 1px 2px rgba(8, 41, 31, 0.05), 0 10px 20px -12px rgba(46, 125, 91, 0.36);
+  --shadow-tint-sky: 0 1px 2px rgba(8, 41, 31, 0.05), 0 10px 20px -12px rgba(47, 111, 181, 0.34);
+  --shadow-tint-amber: 0 1px 2px rgba(8, 41, 31, 0.05), 0 10px 20px -12px rgba(166, 99, 20, 0.32);
+  --shadow-tint-violet: 0 1px 2px rgba(8, 41, 31, 0.05), 0 10px 20px -12px rgba(107, 91, 168, 0.34);
+  --shadow-tint-coral: 0 1px 2px rgba(8, 41, 31, 0.05), 0 10px 20px -12px rgba(196, 62, 44, 0.28);
+  --ambient-bg:
+    radial-gradient(120% 70% at 88% 0%, rgba(167, 227, 198, 0.42) 0%, rgba(167, 227, 198, 0) 55%),
+    radial-gradient(100% 70% at 0% 100%, rgba(184, 213, 245, 0.34) 0%, rgba(184, 213, 245, 0) 55%),
+    radial-gradient(90% 60% at 100% 70%, rgba(206, 192, 243, 0.22) 0%, rgba(206, 192, 243, 0) 60%);
+  /* D-315 / spec 14 §2.14 游戏化页面环境层：静态多彩极光（无动画、无额外 DOM） */
+  --ambient-bg-game:
+    radial-gradient(120% 70% at 8% -8%, rgba(167, 227, 198, 0.55) 0%, rgba(167, 227, 198, 0) 60%),
+    radial-gradient(100% 70% at 100% 2%, rgba(184, 213, 245, 0.52) 0%, rgba(184, 213, 245, 0) 58%),
+    radial-gradient(90% 60% at 94% 88%, rgba(206, 192, 243, 0.42) 0%, rgba(206, 192, 243, 0) 60%),
+    radial-gradient(80% 60% at 2% 84%, rgba(247, 226, 188, 0.46) 0%, rgba(247, 226, 188, 0) 62%),
+    radial-gradient(70% 50% at 50% 50%, rgba(253, 236, 233, 0.3) 0%, rgba(253, 236, 233, 0) 72%),
+    linear-gradient(180deg, #f7fbf8 0%, #eef4f0 100%);
+  --glass-tab-on-bg: linear-gradient(160deg, rgba(255, 255, 255, 0.86) 0%, rgba(234, 244, 238, 0.72) 100%);
+
+  /* ---------- 尺寸与触控 ---------- */
+  --tap-min: 44px;
+  --tap-btn: 52px;
+  --tap-opt: 62px;
+  --topbar-h: 52px;
+  --tabbar-h: 64px;
+  --rail-w: 88px;
+  --icon-btn: 44px;
+
+  /* ---------- 动效与层级（spec 14 §2.7） ---------- */
+  --dur-fast: 140ms;
+  --dur-base: 240ms;
+  --dur-enter: 600ms;
+  --ease-out: cubic-bezier(0.22, 0.61, 0.36, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  /* D-315 / spec 14 §2.7 / §2.14 游戏化时长档（仅限游戏化页面登记用途） */
+  --dur-draw: 360ms;
+  --dur-loop: 2400ms;
+  --dur-celebrate: 1400ms;
+  --dur-stagger: 40ms;
+  --z-deco: 0;
+  --z-content: 1;
+  --z-sticky: 10;
+  --z-toast: 20;
+  --z-sheet: 25;
+
+  /* ---------- 插画尺寸档 ---------- */
+  --ill-hero-w: 148px;
+  --ill-card: 64px;
+  --ill-entry-w: 108px;
+  --ill-entry-h: 74px;
+  --ill-cover: 64px;
+  --ill-mini: 52px;
+  --ill-banner-h: 92px;
+  --ill-result: 128px;
+  --ill-stats-w: 140px;
+  --ill-stats-h: 120px;
+  --ill-scene-h: 104px;
+  /* 2026-12-11 修复：识别关词图原为 132×90（ratio 1.47 横向），
+     但词库里的图**全部是 1:1 正方形**（实测 298×298、72×72），
+     配 object-fit: cover 必然裁掉上下约 32%，用户反馈「有些图显示不齐全」。
+     改为正方形 112×112，与源图比例一致，不再裁切。 */
+  --ill-stem-w: 112px;
+  --ill-stem-h: 112px;
+  /* 题目配图（D-178）：告示类题目图是 500×500 正方形，112px 读不清告示文字；
+     独立一档 200px，正方形、contain、不裁切，手机 375 内容宽 335 不溢出。 */
+  --ill-question: 200px;
+  --ill-lock: 44px;
+  --ill-empty: 96px;
+  --ill-logo: 44px;
+  --ill-logo-lg: 48px;
+
+  /* 图标字号（Phosphor 图标通过 font-size 控制尺寸）；D-123 登记于 spec 14 §2.8。
+     此前 --icon-sm / --icon-md 已定义但全仓库零引用、spec 也未登记，属令牌与规范脱节；
+     现补齐 xs / lg 两档并全部实际引用。控制图标尺寸一律用这些令牌，不得写裸 px。 */
+  --icon-xs: 14px;
+  --icon-sm: 18px;
+  --icon-md: 22px;
+  --icon-lg: 28px;
+
+  /* 进度条高度 */
+  --bar-h: 8px;
+  --bar-h-thin: 6px;
+
+  /* 真题题卡徽标 / 键帽尺寸（D-296；spec 14 §2.6）。组件不得写裸 px。 */
+  --qno-badge: 28px;
+  --opt-key: 26px;
+  --opt-key-lg: 34px;
+  --radius-key: 8px;
+}
+
+/* ---------- 移动端档（D-150） ----------
+   平板用 16px 正文是合适的，但同一字号在 375 宽上相对占比偏大，因此 <768 整体降一档。
+   --fs-meta(13) 与 --fs-tab(12) 已接近可读下限，不降：它们本身不造成「字大」观感。
+   必须用 @media 而非容器查询：--fs-* 定义在 :root 自身，容器查询只能命中容器后代。
+   优先级：body.font-lg 的选择器特异性(0,1,1) 高于 :root(0,1,0)，故大字体档仍压过本档。 */
+@media (max-width: 767px) {
+  :root {
+    /* 步进：15→19=1.267 / 19→24=1.263 / 24→30=1.250 / 30→38=1.267，均在 1.25–1.35 内。
+       meta→body = 1.154 是移动端栈底豁免（见 spec14 §2.4）。 */
+    --fs-body: 15px;
+    --fs-h2: 19px;
+    --fs-h1: 24px;
+    --fs-num: 30px;
+    --fs-word: 38px;
+  }
+}
+
+/* ---------- 大字体档 ----------
+   D-143：与标准档同构，只是整体放大；不再有 h3/strong/lead 三档。 */
+body.font-lg {
+  --fs-meta: 15px;
+  --fs-body: 19px;
+  --fs-h2: 24px;
+  --fs-h1: 30px;
+  --fs-num: 40px;
+  --fs-word: 52px;
+  --tap-btn: 58px;
+  --tap-opt: 70px;
+}

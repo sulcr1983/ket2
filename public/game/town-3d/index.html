@@ -162,6 +162,9 @@ const ICON_SPEAKER = '<svg class="ph-icon" width="20" height="20" viewBox="0 0 2
 /* ---------- 词包与纯游戏成绩（不影响背词） ---------- */
 let packIdx = 0;
 let delivered = 0, streak = 0, bestStreak = 0, busy = false, dayMode = 0, taskLocked = false;
+// 单局结束条件（Game QA Round 1.2）：送达 10 单算一局，避免无尽模式没有结算。
+const ROUND_TARGET = 10;
+let roundDone = false;
 let queue = [], qPos = 0, current = null, choices = [], activeStop = 0, taskNo = 0;
 let audioCtx = null, muted = false;
 
@@ -285,6 +288,9 @@ function nextTask() {
   });
   highlightResident();
   syncHud();
+  // 换题即自动朗读（用户 2026-12-30 要求）：不用先点「听一听」才知道要送什么。
+  // 浏览器若拦截自动播放，仍可点「听一听」重听，playWord 内部有 speechSynthesis 兜底。
+  playWord(current);
 }
 function answer(i) {
   if (busy || taskLocked || !current) return;
@@ -300,14 +306,15 @@ function answer(i) {
     stateEl.innerHTML = ICON_CHECK + ' 已送达';
     $('feedback').textContent = '送达成功！' + current.en + ' = ' + current.zh;
     $('feedback').classList.remove('is-bad');
-    truck.target = RESIDENTS[activeStop].angle;
+    truckState.target = RESIDENTS[activeStop].angle;
     burstAt(RESIDENTS[activeStop].angle);
     playWord(current);
     setTimeout(() => {
       sfx('deliver');
       showBubble(RESIDENTS[activeStop].name + '：' + current.en + ' · 已送达', RESIDENTS[activeStop].angle);
       busy = false;
-      nextTask();
+      if (delivered >= ROUND_TARGET) finishRound();
+      else nextTask();
     }, 1150);
   } else {
     streak = 0; saveProgress(); syncHud(); sfx('wrong');
@@ -317,6 +324,25 @@ function answer(i) {
     $('feedback').classList.add('is-bad');
     setTimeout(() => { card.classList.remove('is-wrong'); stateEl.textContent = ''; }, 650);
   }
+}
+
+function finishRound() {
+  if (roundDone) return;
+  roundDone = true;
+  taskLocked = true;
+  busy = true;
+  $('choices').querySelectorAll('.town-choice').forEach(b => { b.disabled = true; });
+  $('feedback').textContent = '本局完成！共送达 ' + delivered + ' 单';
+  sfx('right');
+  postToHost('result', {
+    gameId: 'town-3d',
+    packId: LAUNCH ? LAUNCH.packId : '',
+    sessionId: LAUNCH ? LAUNCH.sessionId : '',
+    status: 'completed',
+    delivered: delivered,
+    streak: streak,
+    bestStreak: bestStreak
+  });
 }
 
 /* ---------- Three.js 真 3D 小镇 ---------- */
@@ -661,6 +687,35 @@ window.addEventListener('message', (event) => {
     }
   }
 });
+// 只读状态钩子（Game QA Round 1.2）：供自动化读取当前题面与进度，不提供任何写入口。
+// 与打地鼠的 window.__whack 同类，仅用于测试与几何诊断（spec 11 §2.6）。
+window.__town = {
+  getState: function () {
+    return {
+      delivered: delivered,
+      streak: streak,
+      bestStreak: bestStreak,
+      taskNo: taskNo,
+      roundTarget: ROUND_TARGET,
+      roundDone: roundDone,
+      sessionId: LAUNCH ? LAUNCH.sessionId : '',
+      packId: LAUNCH ? LAUNCH.packId : '',
+      current: current ? { en: current.en, zh: current.zh } : null,
+      choices: (choices || []).map(function (c) { return { en: c.en, zh: c.zh }; }),
+      // 只读卡车姿态：用于验证「答对后卡车是否真的开向该居民」。
+      truck: { t: truckState.t, target: truckState.target, activeStop: activeStop }
+    };
+  },
+  clickChoice: function (en) {
+    var idx = -1;
+    for (var i = 0; i < choices.length; i++) {
+      if (choices[i] && String(choices[i].en).toLowerCase() === String(en).toLowerCase()) { idx = i; break; }
+    }
+    if (idx >= 0) answer(idx);
+    return idx;
+  }
+};
+
 window.onload = function () {
   try { postToHost('ready', { gameId: 'town-3d' }); } catch (e) {}
 };

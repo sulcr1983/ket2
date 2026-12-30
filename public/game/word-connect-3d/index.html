@@ -353,6 +353,32 @@
             body.platform-pc #game-dock .max-w-lg { margin-left: var(--space-3); margin-right: 312px; max-width: none; }
             #pc-sidebar.active { display: flex; top: 76px; right: 16px; bottom: 16px; width: 280px; }
         }
+
+        /* ===== G1 生产 iframe（board-embed）：画布填满 iframe，侧栏改可收起浮层 =====
+           根因（线上 test-0182 实测）：旧规则无条件给画布预留 right:34%（竖屏）/ right:300px（横屏），
+           并按宿主 tabbar 预留底部 74px；但 iframe 内既无宿主 rail/tabbar，侧栏也只放低频信息。
+           实测 iPad 竖屏 iframe 744px 而 canvas 仅 490px（左右各空 127px）；375 竖屏白丢 76px 高度。 */
+        body.board-embed #canvas-container { top: 0; right: 0; bottom: 0; left: 0; width: auto; height: auto; }
+        body.board-embed.platform-mobile #canvas-container,
+        body.board-embed.platform-pc #canvas-container { top: 0; right: 0; bottom: 0; left: 0; }
+        body.board-embed #game-hud .max-w-xl,
+        body.board-embed #game-dock .max-w-lg { margin-left: auto; margin-right: auto; }
+        body.board-embed #game-dock { bottom: calc(var(--space-3) + env(safe-area-inset-bottom)); }
+        body.board-embed #pc-sidebar { display: none; top: 84px; right: var(--space-3); bottom: calc(var(--space-3) + 104px); width: min(300px, 82vw); z-index: 25; }
+        body.board-embed #pc-sidebar.active { display: flex; }
+
+        /* 横屏紧凑（Game QA Round 1.2）：实测 iPad 横屏 HUD 177px + 道具栏 127px = 占 670px 高的 45%。
+           把「本局单词」播报条改为悬浮在棋盘顶部，并隐藏道具栏提示行，把高度还给棋盘。 */
+        @media (orientation: landscape) and (max-height: 900px) {
+          #game-hud .max-w-xl > div:nth-child(3) {
+            position: absolute; top: calc(100% + 6px); left: 50%; transform: translateX(-50%);
+            z-index: 5; pointer-events: none;
+          }
+          #game-hud .max-w-xl > div:nth-child(3) > button { pointer-events: auto; }
+          #game-dock .max-w-lg > div:nth-child(1) { display: none; }
+          #game-dock { padding-bottom: calc(var(--space-2) + env(safe-area-inset-bottom)); }
+          #game-hud { padding-top: var(--space-2); }
+        }
     </style>
 </head>
 <body class="board-shell relative w-full h-full overflow-hidden text-[#131d19] platform-mobile">
@@ -457,6 +483,7 @@
 
                 <!-- 换ket2背景 / 换背景音乐 / 视角回正 / 音效开关 -->
                 <div class="flex items-center gap-1 sm:gap-1.5">
+                    <button id="btn-toggle-info" title="本局斩获词与主题设置" aria-label="展开或收起本局信息面板" class="w-8 h-8 sm:w-10 sm:h-10 rounded-2xl glass-dark text-[#0d3b2e] flex items-center justify-center hover:bg-white/25 active:scale-95 transition"><svg class="w-5 h-5" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h10"/></svg></button>
                     <button id="btn-cycle-theme" title="切换背景主题" class="w-8 h-8 sm:w-10 sm:h-10 rounded-2xl glass-dark text-[#0d3b2e] flex items-center justify-center hover:bg-white/25 active:scale-95 transition"><svg class="w-5 h-5" width="20" height="20" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path fill="currentColor" d="M200.77 53.89A103.27 103.27 0 0 0 128 24h-1.07A104 104 0 0 0 24 128c0 43 26.58 79.06 69.36 94.17A32 32 0 0 0 136 192a16 16 0 0 1 16-16h46.21a31.81 31.81 0 0 0 31.2-24.88a104.4 104.4 0 0 0 2.59-24a103.28 103.28 0 0 0-31.23-73.23m13 93.71a15.89 15.89 0 0 1-15.56 12.4H152a32 32 0 0 0-32 32a16 16 0 0 1-21.31 15.07C62.49 194.3 40 164 40 128a88 88 0 0 1 87.09-88h.9a88.35 88.35 0 0 1 88 87.25a89 89 0 0 1-2.18 20.35ZM140 76a12 12 0 1 1-12-12a12 12 0 0 1 12 12m-44 24a12 12 0 1 1-12-12a12 12 0 0 1 12 12m0 56a12 12 0 1 1-12-12a12 12 0 0 1 12 12m88-56a12 12 0 1 1-12-12a12 12 0 0 1 12 12"/></svg></span>
                     </button>
                     <button id="btn-cycle-bgm" title="切换背景音乐" class="w-8 h-8 sm:w-10 sm:h-10 rounded-2xl glass-dark text-[#0d3b2e] flex items-center justify-center hover:bg-white/25 active:scale-95 transition">
@@ -1076,6 +1103,9 @@
 
         const platformManager = new PlatformAutoManager();
 
+        /* G1 生产 iframe：宿主已提供顶栏与返回，游戏内不再预留宿主 rail / tabbar 空间 */
+        if (window.self !== window.top) document.body.classList.add('board-embed');
+
         /* =========================================================================
          * 1. 2000 词精选英语词库（10 大主题 × 每主题 200 词 × 16 关自由选关）
          * ========================================================================= */
@@ -1139,7 +1169,8 @@
                 packId: String(payload.packId || ''),
                 packName: String(payload.packName || ''),
                 sessionId: String(payload.sessionId || ''),
-                startedAt: Date.now()
+                startedAt: Date.now(),
+                startStage: Math.max(0, Math.floor(Number(payload.startStage) || 0))
             };
             KET_PACKS = [{ id: ACTIVE_LAUNCH.packId, name: ACTIVE_LAUNCH.packName, words }];
             KET_PACK_IDX = 0;
@@ -1201,6 +1232,8 @@
                 score: Number(gameInstance.score) || 0,
                 durationMs: LEVEL_STARTED_AT ? Date.now() - LEVEL_STARTED_AT : (Date.now() - ACTIVE_LAUNCH.startedAt),
                 matchedCount: matched,
+                stageIndex: gameInstance.currentStageIdx || 0,
+                stageCount: (LEVELS[gameInstance.currentLevelIdx] && LEVELS[gameInstance.currentLevelIdx].stages.length) || 0,
                 playedAt: Date.now()
             });
         }
@@ -2497,7 +2530,9 @@
                 platformManager.syncBodyClass();
                 const sidebar = document.getElementById('pc-sidebar');
                 if (sidebar) {
-                    const showSidebar = this.state === 'playing' && (platformManager.platform === 'pc' || (window.innerWidth >= 700 && window.innerHeight > window.innerWidth));
+                    const embed = document.body.classList.contains('board-embed');
+                    const autoSidebar = platformManager.platform === 'pc' || (window.innerWidth >= 700 && window.innerHeight > window.innerWidth);
+                    const showSidebar = this.state === 'playing' && (embed ? this.sidebarPinned === true : autoSidebar);
                     sidebar.classList.toggle('active', showSidebar);
                 }
                 this.fitCameraToBoard();
@@ -3994,6 +4029,15 @@
                 document.getElementById('btn-freeze').addEventListener('click', () => this.useFreeze());
 
                 // 词库/暂停弹窗
+                const btnToggleInfo = document.getElementById('btn-toggle-info');
+                if (btnToggleInfo) {
+                    btnToggleInfo.addEventListener('click', () => {
+                        sound.playClick();
+                        this.sidebarPinned = this.sidebarPinned !== true;
+                        this.syncPlatformLayout();
+                    });
+                }
+
                 document.getElementById('btn-vocab').addEventListener('click', () => {
                     if (this.state !== 'playing') return;
                     sound.playClick();
@@ -4234,7 +4278,7 @@
                 gameInstance.syncPlatformLayout();
                 gameInstance.updateCameraPosition(true);
                 gameInstance.animate();
-                gameInstance.startLevel(0, 0);
+                gameInstance.startLevel(0, (ACTIVE_LAUNCH && ACTIVE_LAUNCH.startStage) || 0);
             } catch (err) {
                 console.error('游戏启动失败:', err);
                 postToHost('error', { message: '游戏启动失败' });
