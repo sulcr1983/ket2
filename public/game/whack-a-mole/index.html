@@ -1,0 +1,1097 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" />
+<title>英语打地鼠</title>
+<style>
+  html, body { margin: 0; padding: 0; width: 100%; height: 100%; overflow: hidden; background: #8fd46a; }
+  #game-root { width: 100%; height: 100%; }
+  #game-root canvas { display: block; margin: 0 auto; }
+</style>
+</head>
+<body>
+<div id="game-root"></div>
+<script src="vendor/phaser.min.js"></script>
+<script>
+(function () {
+  'use strict';
+
+  // 游戏专属色板（D-341 / spec 14 §2.15）：集中管理 Canvas 内颜色，数值与视觉保持不变。
+  // 品牌层（宿主页）走 src/ui/tokens.css；这里只负责 iframe 内 Phaser Canvas 的游戏层色板。
+  var PALETTE = {
+    // 场景：草地、围栏、小花
+    grassBg: 0xa7e66e,
+    grassLight: 0xc5f190,
+    grassMid: 0x94d868,
+    grassLower: 0x83d153,
+    grassDeep: 0x6dbc45,
+    grassTuft: 0x5cb43c,
+    fence: 0xf7e5b8,
+    fenceLine: 0xb98a50,
+    flowerStem: 0x4b9c31,
+    flower: 0xffcf57,
+    flowerCore: 0xfff9c4,
+    white: 0xffffff,
+    canvasBg: '#8fd46a',
+    // HUD
+    softBorder: 0xd8e7d1,
+    scoreBg: 0xfff4cf,
+    scoreBorder: 0xf3d47e,
+    scoreText: '#e58a00',
+    progressText: '#355233',
+    timeText: '#a64b2a',
+    comboText: '#b86b00',
+    comboFlame: 0xe8730c,
+    comboFlameInner: 0xffc24d,
+    timeBarBg: 0xe8f0e2,
+    timeBarHigh: 0xffc94d,
+    timeBarMid: 0xff9f3b,
+    timeBarLow: 0xff7a6b,
+    // 洞口
+    holeBackRing: 0x8d5631,
+    holeBackMid: 0x4b2814,
+    holeBackDeep: 0x241106,
+    holeFrontLip: 0xa96c3e,
+    holeFrontShade: 0x7d4826,
+    holeFrontLine: 0x6b3d20,
+    holeGrassLight: 0xb7eb83,
+    holeGrassDark: 0x72c148,
+    // 地鼠
+    moleBase: 0x9b6034,
+    moleOutline: 0x63381c,
+    moleEarInner: 0xf2b4a6,
+    moleBody: 0xbd7d47,
+    moleHighlight: 0xf3c894,
+    moleBelly: 0xf0cda7,
+    moleEye: 0x2b1a10,
+    moleBlush: 0xff9d92,
+    moleNose: 0xff9a91,
+    molePaw: 0xd69a63,
+    moleWhisker: 0x8b542d,
+    moleWordText: '#3a2314',
+    // 单词牌
+    brownOutline: 0x6b3f22,
+    labelBg: 0xfffdf8,
+    // 重听按钮
+    replayBorder: 0xf4c34a,
+    replayBg: 0xfff2d0,
+    // 提示条
+    hintText: '#315030',
+    // 命中时大字中文卡片的底色（半透明白，衬托深绿文字）
+    zhCardBg: 'rgba(255,255,255,0.94)',
+    // 结束遮罩
+    endDim: 0x0d3b2e,
+    endText: '#ffffff',
+    // 命中 / 答错特效
+    hammerHandle: 0xd89a55,
+    hammerHead: 0xff9f7a,
+    hammerDot: 0xffd44d,
+    starColor: '#ffd23d',
+    starStroke: '#c97700',
+    star2Color: '#fff59a',
+    star2Stroke: '#e59b1f',
+    scoreFloatColor: '#fff5b8',
+    scoreFloatStroke: '#d88200',
+    sparkColors: [0xffd44d, 0xff8e7a, 0x59d99d, 0x8fd0ff, 0xfff59a],
+    wrongRing: 0xffc9a8,
+    // 功能性图标（矢量绘制，替代 emoji；见 spec 14 §2.15）
+    iconStar: 0xffc93d,
+    iconStarStroke: 0xc97700,
+    iconClock: 0xa64b2a,
+    iconSpeaker: 0x2f6fb5,
+    iconSpeakerText: '#2f6fb5',
+    // Liquid Glass 材质（spec14 §2.13 D-227 游戏层对应；半透白 + 玻璃边 + 高光/暗边）
+    glassFill: 0xffffff,
+    glassBorder: 0xffffff,
+    glassBorderStrong: 0xffffff,
+    glassHighlight: 0xffffff,
+    glassShade: 0x08291f,
+    grassSky: 0xbfe98a
+  };
+  // 游戏内字体栈（无视觉变化的常量收敛；与宿主 --font-sans 的关系见 spec 14 §2.15）
+  var FONT = 'system-ui, sans-serif';
+
+  // 三端布局（spec 14 §1 原则 9 / §2.6.1）：宿主通过 ?layout= 传入，不在游戏内自行猜测视口。
+  // mobile = 移动端 2×2 四洞；tablet-portrait / tablet-landscape = 平板与桌面横向 4 洞。
+  var LAYOUT = (function () {
+    try {
+      var m = /[?&]layout=([^&]+)/.exec(window.location.search);
+      var v = m ? decodeURIComponent(m[1]) : '';
+      if (v === 'mobile' || v === 'tablet-portrait' || v === 'tablet-landscape') return v;
+    } catch (e) {}
+    return 'tablet-landscape';
+  })();
+  var IS_MOBILE = LAYOUT === 'mobile';
+  // 高 DPI（Game QA Round 1.2）：画布缓冲 = CSS 尺寸 × DPR，相机 zoom 把逻辑坐标映射到缓冲。
+  var ZOOM = 1;
+
+  var GAME_ID = 'whack-a-mole';
+  var LAUNCH = null;      // { gameId, packId, sessionId, questions: [...] }
+  var game = null;
+  var RESULT_SENT = false;
+  var sentAnswers = {};   // qIndex -> true，保证每题只上报一次事实事件
+  var currentSound = null; // Phaser Sound
+  var audioUnlocked = false; // iOS/Safari 需要 iframe 内一次真实手势后才允许自动播放
+  var currentPrompt = ''; // 当前题目的中文释义提示，音频解锁提示只追加不覆盖
+  var actx = null;
+
+  function postToHost(type, payload) {
+    try {
+      if (window.parent && window.parent !== window) {
+        window.parent.postMessage({ source: 'ket2-game', type: type, payload: payload }, window.location.origin);
+      }
+    } catch (e) {}
+  }
+
+  // 上报「事实事件」：第 qIndex 题结束（correct / timeout），correct 必须带被点中的选项 eid。
+  // 父页面会校验 qIndex 是否真实存在、chosenEid 是否属于该题选项、是否等于正确项。
+  function postAnswer(outcome, chosenEid) {
+    if (!LAUNCH) return;
+    var qIndex = state.qIndex;
+    if (sentAnswers[qIndex]) return;
+    sentAnswers[qIndex] = true;
+    postToHost('answer', {
+      gameId: GAME_ID,
+      packId: LAUNCH.packId || '',
+      sessionId: LAUNCH.sessionId || '',
+      qIndex: qIndex,
+      outcome: outcome,
+      chosenEid: chosenEid || undefined
+    });
+  }
+
+  function unlockAudio() {
+    audioUnlocked = true;
+    try {
+      if (!actx) actx = new (window.AudioContext || window.webkitAudioContext)();
+      if (actx.state === 'suspended' && actx.resume) actx.resume();
+    } catch (e) {}
+  }
+  function beep(freq, dur, type) {
+    try {
+      unlockAudio();
+      if (!actx) return;
+      var o = actx.createOscillator();
+      var g = actx.createGain();
+      o.type = type || 'sine';
+      o.frequency.value = freq;
+      g.gain.value = 0.07;
+      o.connect(g);
+      g.connect(actx.destination);
+      var t = actx.currentTime;
+      o.start(t);
+      g.gain.exponentialRampToValueAtTime(0.0001, t + (dur || 0.12));
+      o.stop(t + (dur || 0.12));
+    } catch (e) {}
+  }
+  function stopAudio() {
+    try {
+      if (currentSound) {
+        currentSound.stop();
+        currentSound.destroy();
+      }
+    } catch (e) {}
+    currentSound = null;
+  }
+  // 用 Phaser 自带音频播放词音：生命周期由 Phaser 管理，game.destroy 时统一释放。
+  function playAudioByIndex(index, onBlocked) {
+    stopAudio();
+    var scene = sceneRef;
+    if (!scene) { if (onBlocked) onBlocked(); return; }
+    var key = 'qa_' + index;
+    if (!scene.cache.audio.exists(key)) { if (onBlocked) onBlocked(); return; }
+    try {
+      var s = scene.sound.add(key);
+      currentSound = s;
+      s.play();
+      if (scene.sound && scene.sound.locked && onBlocked) onBlocked();
+    } catch (e) {
+      if (onBlocked) onBlocked();
+    }
+  }
+  // 预加载本局全部题目音频（只加载宿主下发的这几条，不下载整个词库）。
+  function preloadQuestionAudio(scene) {
+    if (!scene || !state.questions.length) return;
+    var pending = 0;
+    for (var i = 0; i < state.questions.length; i++) {
+      var key = 'qa_' + i;
+      var url = state.questions[i].target && state.questions[i].target.audioUrl;
+      if (!url) continue;
+      if (!scene.cache.audio.exists(key)) { scene.load.audio(key, [url]); pending += 1; }
+    }
+    if (!pending) return;
+    try {
+      scene.load.once('loaderror', function () {});
+      scene.load.once('complete', function () {});
+      scene.load.start();
+    } catch (e) {}
+  }
+
+  // 矢量五角星顶点（HUD 分数图标；游戏层矢量绘制，替代 emoji）
+  function starPoints(cx, cy, outer, inner) {
+    var pts = [];
+    for (var i = 0; i < 10; i++) {
+      var r = (i % 2 === 0) ? outer : inner;
+      var a = -Math.PI / 2 + (Math.PI / 5) * i;
+      pts.push({ x: cx + Math.cos(a) * r, y: cy + Math.sin(a) * r });
+    }
+    return pts;
+  }
+
+  // 玻璃材质绘制：半透白主体 + 上半 gloss + 上沿高光 + 下沿内暗边 + 玻璃白边（内/外）
+  function drawGlass(g, x, y, w, h, r, opts) {
+    opts = opts || {};
+    var fill = opts.fill != null ? opts.fill : PALETTE.glassFill;
+    var fa = opts.fillAlpha != null ? opts.fillAlpha : 0.72;
+    g.fillStyle(fill, fa); g.fillRoundedRect(x, y, w, h, r);
+    g.fillStyle(PALETTE.white, 0.20); g.fillRoundedRect(x + 1, y + 1, w - 2, Math.max(6, h * 0.5), r);
+    g.fillStyle(PALETTE.glassHighlight, 0.8); g.fillRoundedRect(x + 5, y + 2, Math.max(4, w - 10), 2.5, 1.5);
+    g.fillStyle(PALETTE.glassShade, 0.10); g.fillRoundedRect(x + 5, y + h - 4, Math.max(4, w - 10), 2, 1);
+    g.lineStyle(2, PALETTE.glassBorder, 0.85); g.strokeRoundedRect(x, y, w, h, r);
+    g.lineStyle(1, PALETTE.glassBorderStrong, 0.5); g.strokeRoundedRect(x + 1.5, y + 1.5, w - 3, h - 3, Math.max(1, r - 1.5));
+  }
+
+  // ---------------- Phaser Scene ----------------
+  function makeScene() {
+    return class MainScene extends Phaser.Scene {
+      constructor() { super('main'); }
+
+      create() {
+        // 逻辑坐标仍按 480/720 宽布局（历史常量不变）；画布缓冲按 DPR 放大，用相机 zoom 映射。
+        var LOGICAL_W = IS_MOBILE ? 480 : 720;
+        var Z = this.scale.width / LOGICAL_W;
+        ZOOM = Z;
+        this.LW = LOGICAL_W;
+        this.cameras.main.setOrigin(0, 0);
+        this.cameras.main.setZoom(Z);
+        var W = LOGICAL_W;
+        var H = this.scale.height / Z;
+        this.LH = H;
+        this.cameras.main.setBackgroundColor(PALETTE.grassBg);
+
+        // ----- layered sunny garden (程序绘制，无外部素材) -----
+        var g = this.add.graphics();
+        // 两段同色（grassBg）衔接的竖向渐变，消除草地水平硬边
+        g.fillGradientStyle(PALETTE.grassSky, PALETTE.grassSky, PALETTE.grassBg, PALETTE.grassBg, 1);
+        g.fillRect(0, 0, W, H * 0.62);
+        g.fillGradientStyle(PALETTE.grassBg, PALETTE.grassBg, PALETTE.grassLower, PALETTE.grassLower, 1);
+        g.fillRect(0, H * 0.62, W, H * 0.38);
+        g.fillStyle(PALETTE.grassLight, 1); g.fillEllipse(W * 0.18, -10, 260, 110);
+        g.fillStyle(PALETTE.grassMid, 0.9); g.fillEllipse(W * 0.78, H * 0.40, 300, 150);
+        g.fillStyle(PALETTE.grassDeep, 0.85); g.fillEllipse(W * 0.22, H * 0.92, 320, 100);
+        g.fillStyle(PALETTE.grassDeep, 0.85); g.fillEllipse(W * 0.82, H * 0.95, 300, 90);
+        g.fillStyle(PALETTE.white, 0.14);
+        g.fillCircle(92, 198, 46); g.fillCircle(628, 176, 54); g.fillCircle(350, 460, 62);
+        // 围栏（顶部装饰；移动端上移到 HUD 下方，避免穿过 2×2 上排单词牌）
+        var fenceY = IS_MOBILE ? 150 : 112;
+        g.fillStyle(PALETTE.fence, 1);
+        g.fillRoundedRect(14, fenceY, W - 28, 7, 3);
+        g.fillRoundedRect(14, fenceY + 16, W - 28, 6, 3);
+        for (var f = 0; f < 9; f++) {
+          var fx = 32 + f * ((W - 64) / 8);
+          g.fillTriangle(fx - 9, fenceY + 24, fx, fenceY - 12, fx + 9, fenceY + 24);
+          g.lineStyle(2, PALETTE.fenceLine, 0.85);
+          g.strokeTriangle(fx - 9, fenceY + 24, fx, fenceY - 12, fx + 9, fenceY + 24);
+        }
+        g.lineStyle(2, PALETTE.fenceLine, 0.7);
+        g.strokeRoundedRect(14, fenceY, W - 28, 7, 3);
+        g.strokeRoundedRect(14, fenceY + 16, W - 28, 6, 3);
+        // 小花与草丛
+        var flowers = [[62, 170], [654, 184], [70, 430], [650, 440], [370, 486]];
+        for (var fi = 0; fi < flowers.length; fi++) {
+          var px = flowers[fi][0], py = flowers[fi][1];
+          g.fillStyle(PALETTE.flowerStem, 1); g.fillRect(px - 1, py + 6, 3, 11);
+          g.fillStyle(PALETTE.flower, 1); g.fillCircle(px, py, 6);
+          g.fillStyle(PALETTE.flowerCore, 1); g.fillCircle(px, py, 3);
+        }
+        g.fillStyle(PALETTE.grassTuft, 1);
+        g.fillEllipse(28, 378, 84, 34); g.fillEllipse(W - 28, 382, 84, 34);
+
+        // ----- HUD (top band) -----
+        var HUD_DY = IS_MOBILE ? 48 : 0;
+        if (IS_MOBILE) {
+          // 移动端顶部工具条（对齐 proto_play.png：听单词 / 连击）
+          var tb = this.add.graphics();
+          drawGlass(tb, 16, 8, 154, 44, 22, { fillAlpha: 0.7 });
+          tb.fillStyle(PALETTE.iconSpeaker, 1);
+          tb.fillPoints([{ x: 34, y: 24 }, { x: 42, y: 24 }, { x: 52, y: 16 }, { x: 52, y: 44 }, { x: 42, y: 36 }, { x: 34, y: 36 }], true);
+          tb.lineStyle(2, PALETTE.iconSpeaker, 1);
+          tb.beginPath(); tb.arc(50, 30, 7, -0.7, 0.7); tb.strokePath();
+          tb.beginPath(); tb.arc(50, 30, 11, -0.7, 0.7); tb.strokePath();
+          this.listenText = this.add.text(84, 30, '听单词', { fontFamily: FONT, resolution: ZOOM, fontSize: '18px', color: PALETTE.iconSpeakerText, fontStyle: 'bold' }).setOrigin(0, 0.5);
+          tb.fillStyle(PALETTE.scoreBg, 0.82); tb.fillRoundedRect(W - 170, 8, 154, 44, 22);
+          tb.fillStyle(PALETTE.white, 0.45); tb.fillRoundedRect(W - 168, 10, 150, 20, 18);
+          tb.lineStyle(2, PALETTE.glassBorder, 0.8); tb.strokeRoundedRect(W - 170, 8, 154, 44, 22);
+          tb.lineStyle(2, PALETTE.scoreBorder, 0.7); tb.strokeRoundedRect(W - 170, 8, 154, 44, 22);
+        }
+        var hud = this.add.graphics();
+        drawGlass(hud, 16, 12 + HUD_DY, W - 32, 78, 22, { fillAlpha: 0.74 });
+        hud.fillStyle(PALETTE.scoreBg, 0.9); hud.fillRoundedRect(26, 20 + HUD_DY, 176, 42, 14);
+        hud.fillStyle(PALETTE.white, 0.5); hud.fillRoundedRect(29, 22 + HUD_DY, 170, 12, 6);
+        hud.lineStyle(2, PALETTE.scoreBorder, 0.9); hud.strokeRoundedRect(26, 20 + HUD_DY, 176, 42, 14);
+        // 分数星星（矢量绘制，替代 emoji；位置与原 ⭐ 一致）
+        this.starIcon = this.add.graphics();
+        this.starIcon.fillStyle(PALETTE.iconStar, 1);
+        this.starIcon.lineStyle(2, PALETTE.iconStarStroke, 1);
+        this.starIcon.fillPoints(starPoints(58, 39 + HUD_DY, 14, 6), true);
+        this.starIcon.strokePoints(starPoints(58, 39 + HUD_DY, 14, 6), true);
+        this.scoreText = this.add.text(82, 26 + HUD_DY, '0', { fontFamily: FONT, resolution: ZOOM, fontSize: '28px', color: PALETTE.scoreText, fontStyle: 'bold' });
+        this.progressText = this.add.text(IS_MOBILE ? W * 0.56 : W / 2, 24 + HUD_DY, '第 1 / 1 题', { fontFamily: FONT, resolution: ZOOM, fontSize: '20px', color: PALETTE.progressText, fontStyle: 'bold' }).setOrigin(0.5, 0);
+        // 计时器图标（矢量绘制，替代 emoji；位置与原 ⏱ 一致）
+        this.timeIcon = this.add.graphics();
+        this.timeIcon.lineStyle(2, PALETTE.iconClock, 1);
+        this.timeIcon.strokeCircle(W - 44, 36 + HUD_DY, 8);
+        this.timeIcon.fillStyle(PALETTE.iconClock, 1);
+        this.timeIcon.fillRoundedRect(W - 47, 24 + HUD_DY, 6, 4, 1);
+        this.timeIcon.lineStyle(2, PALETTE.iconClock, 1);
+        this.timeIcon.lineBetween(W - 44, 36 + HUD_DY, W - 44, 31 + HUD_DY);
+        this.timeIcon.lineBetween(W - 44, 36 + HUD_DY, W - 40, 38 + HUD_DY);
+        // 剩余秒数：移动端在工具条胶囊内，平板/桌面紧贴秒表图标左侧
+        this.timeText = this.add.text(IS_MOBILE ? W - 60 : W - 58, IS_MOBILE ? 26 + HUD_DY : 36 + HUD_DY, '', { fontFamily: FONT, resolution: ZOOM, fontSize: '18px', color: PALETTE.timeText, fontStyle: 'bold' }).setOrigin(1, IS_MOBILE ? 0 : 0.5);
+        // 连击移到分数胶囊右侧同一行；原 (W-34,52) 压在进度条右端并与秒表挤成一团
+        this.comboText = IS_MOBILE
+          ? this.add.text(W - 93, 30, '', { fontFamily: FONT, resolution: ZOOM, fontSize: '18px', color: PALETTE.comboText, fontStyle: 'bold' }).setOrigin(0.5, 0.5)
+          : this.add.text(214, 39 + HUD_DY, '', { fontFamily: FONT, resolution: ZOOM, fontSize: '18px', color: PALETTE.comboText, fontStyle: 'bold' }).setOrigin(0, 0.5);
+        this.comboFlame = this.add.graphics();
+        this.timeBarBg = this.add.graphics();
+        this.timeBarBg.fillStyle(PALETTE.timeBarBg, 1); this.timeBarBg.fillRoundedRect(IS_MOBILE ? 214 : 26, 68 + HUD_DY, IS_MOBILE ? W - 256 : W - 52, 12, 6);
+        this.timeBarY = 68 + HUD_DY;
+        this.timeBar = this.add.graphics();
+
+        // ----- holes + moles -----
+        this.holeCount = 4;
+        this.holeCols = IS_MOBILE ? 2 : 4;
+        this.holeBaseY = [];
+        this.moleContainers = [];
+        this.moleWords = [];
+        this.moleMarks = [];
+        // 三端洞口坐标：移动端 2×2（两行两列），平板竖屏/横屏横向 4 洞（spec 14 §2.15）。
+        var holePositions = [];
+        if (IS_MOBILE) {
+          var colX = [Math.round(W * 0.25), Math.round(W * 0.75)];
+          var rowY = [Math.round(H * 0.40), Math.round(H * 0.70)];
+          for (var r = 0; r < 2; r++) {
+            for (var c = 0; c < 2; c++) {
+              holePositions.push({ x: colX[c], y: rowY[r] });
+            }
+          }
+        } else {
+          // 平板竖屏 / 横屏均为横向 4 洞；右侧栏取消后主区变宽，画布高度按宿主 iframe 自适应
+          var rowBaseY = Math.round(H * (LAYOUT === 'tablet-portrait' ? 0.55 : 0.62));
+          var margin = Math.round(W * (LAYOUT === "tablet-portrait" ? 0.15 : 0.14));
+          var span = W - margin * 2;
+          var gap = this.holeCount > 1 ? span / (this.holeCount - 1) : 0;
+          for (var hi = 0; hi < this.holeCount; hi++) {
+            holePositions.push({ x: Math.round(margin + gap * hi), y: rowBaseY });
+          }
+        }
+        this.holePositions = holePositions;
+
+        var holeBack = this.add.graphics();
+        var holeFront = this.add.graphics();
+        holeBack.setDepth(2);
+        holeFront.setDepth(8);
+        this.moleLabelBg = [];
+        var HS = IS_MOBILE ? 1.05 : 0.92; // 洞口缩放：移动端 2×2 略放大，平板缩到 0.92 以保证横向净距与左右留白
+        var MS = IS_MOBILE ? 1.25 : (LAYOUT === 'tablet-portrait' ? 1.2 : 1); // 移动端 2×2 地鼠收小留间距，平板沉浸画布适度放大
+        this.HS = HS;
+        this.MS = MS;
+        this.moleLabelW = [];
+        for (var i = 0; i < this.holeCount; i++) {
+          var x = holePositions[i].x;
+          var baseY = holePositions[i].y;
+          this.holeBaseY.push(baseY);
+          // hole back: soil ring + deep shadow
+          holeBack.fillStyle(PALETTE.holeBackRing, 1); holeBack.fillEllipse(x, baseY + 14, 166 * HS, 64 * HS);
+          holeBack.fillStyle(PALETTE.holeBackMid, 1); holeBack.fillEllipse(x, baseY + 12, 146 * HS, 54 * HS);
+          holeBack.fillStyle(PALETTE.holeBackDeep, 1); holeBack.fillEllipse(x, baseY + 10, 118 * HS, 42 * HS);
+
+          // ----- cute mole（圆脸大眼卡通，统一程序绘制风格） -----
+          var mole = this.add.container(x, baseY + 108, []);
+          var body = this.add.graphics();
+          body.fillStyle(PALETTE.moleBase, 1); body.fillEllipse(0, 48, 96, 42);
+          body.fillStyle(PALETTE.moleOutline, 1); body.fillCircle(-40, -24, 18); body.fillCircle(40, -24, 18);
+          body.fillStyle(PALETTE.moleEarInner, 1); body.fillCircle(-40, -24, 9); body.fillCircle(40, -24, 9);
+          body.fillStyle(PALETTE.moleBody, 1); body.fillEllipse(0, 6, 94, 100);
+          body.lineStyle(4, PALETTE.moleOutline, 1); body.strokeEllipse(0, 6, 94, 100);
+          body.fillStyle(PALETTE.moleHighlight, 0.55); body.fillEllipse(-16, -22, 30, 14);
+          body.fillStyle(PALETTE.moleBelly, 1); body.fillEllipse(0, 32, 70, 48);
+          body.lineStyle(3, PALETTE.moleOutline, 1); body.strokeEllipse(0, 32, 70, 48);
+          body.fillStyle(PALETTE.moleEye, 1); body.fillCircle(-20, 4, 8); body.fillCircle(20, 4, 8);
+          body.fillStyle(PALETTE.white, 1); body.fillCircle(-22, 1, 3); body.fillCircle(18, 1, 3);
+          body.fillStyle(PALETTE.moleBlush, 0.65); body.fillEllipse(-32, 22, 14, 9); body.fillEllipse(32, 22, 14, 9);
+          body.fillStyle(PALETTE.moleNose, 1); body.fillEllipse(0, 18, 18, 12);
+          body.lineStyle(2.5, PALETTE.moleOutline, 1); body.strokeEllipse(0, 18, 18, 12);
+          body.lineStyle(3, PALETTE.moleOutline, 1); body.beginPath(); body.arc(0, 32, 12, 0.15, Math.PI - 0.15); body.strokePath();
+          body.fillStyle(PALETTE.white, 1); body.fillRoundedRect(-6, 34, 12, 12, 3);
+          body.lineStyle(2, PALETTE.moleOutline, 1); body.strokeRoundedRect(-6, 34, 12, 12, 3);
+          body.lineStyle(2, PALETTE.moleOutline, 1); body.lineBetween(-6, 40, 6, 40);
+          body.fillStyle(PALETTE.molePaw, 1); body.fillCircle(-34, 52, 11); body.fillCircle(34, 52, 11);
+          body.lineStyle(3, PALETTE.moleOutline, 1); body.strokeCircle(-34, 52, 11); body.strokeCircle(34, 52, 11);
+          body.lineStyle(2, PALETTE.moleWhisker, 1); body.lineBetween(-40, 52, -28, 52); body.lineBetween(28, 52, 40, 52);
+          body.lineStyle(2, PALETTE.moleOutline, 0.7);
+          body.lineBetween(-34, 24, -50, 20); body.lineBetween(-34, 30, -50, 33);
+          body.lineBetween(34, 24, 50, 20); body.lineBetween(34, 30, 50, 33);
+          body.setScale(MS);
+
+          var wordText = this.add.text(0, -86, '', { fontFamily: FONT, resolution: ZOOM, fontSize: '26px', color: PALETTE.moleWordText, fontStyle: 'bold', align: 'center' }).setOrigin(0.5, 0.5);
+          var labelBg = this.add.graphics();
+          mole.add([body, labelBg, wordText]);
+          mole.setSize(150, 180);
+          mole.setAlpha(0);
+          mole.setDepth(5);
+          this.moleContainers.push(mole);
+          this.moleWords.push(wordText);
+          this.moleMarks.push(labelBg);
+          setMoleHit(mole);
+          this.moleLabelBg.push(labelBg);
+
+          // hole front: lip + grass tufts，压在地鼠前面形成真实遮挡
+          holeFront.fillStyle(PALETTE.holeFrontLip, 1); holeFront.fillEllipse(x, baseY + 30, 166 * HS, 46 * HS);
+          holeFront.fillStyle(PALETTE.holeFrontShade, 1); holeFront.fillEllipse(x, baseY + 36, 162 * HS, 40 * HS);
+          holeFront.lineStyle(3, PALETTE.holeFrontLine, 1); holeFront.strokeEllipse(x, baseY + 30, 166 * HS, 46 * HS);
+          holeFront.fillStyle(PALETTE.holeGrassLight, 1); holeFront.fillEllipse(x, baseY + 26, 152 * HS, 24 * HS);
+          holeFront.fillStyle(PALETTE.holeGrassDark, 1); holeFront.fillEllipse(x, baseY + 31, 148 * HS, 20 * HS);
+          holeFront.fillTriangle(x - 62 * HS, baseY + 28, x - 56 * HS, baseY + 12, x - 50 * HS, baseY + 28);
+          holeFront.fillTriangle(x - 54 * HS, baseY + 28, x - 48 * HS, baseY + 14, x - 42 * HS, baseY + 28);
+          holeFront.fillTriangle(x + 42 * HS, baseY + 28, x + 48 * HS, baseY + 13, x + 54 * HS, baseY + 28);
+          holeFront.fillTriangle(x + 50 * HS, baseY + 28, x + 56 * HS, baseY + 11, x + 62 * HS, baseY + 28);
+        }
+
+        // replay (listen again) button
+        var rb = this.add.container(W - 74, H - 62, []);
+        var rbRing = this.add.circle(0, 0, 44, PALETTE.white, 0.5);
+        rbRing.setStrokeStyle(3, PALETTE.glassBorder, 0.7);
+        var rbBg = this.add.circle(0, 0, 36, PALETTE.white, 0.8);
+        rbBg.setStrokeStyle(2, PALETTE.replayBorder, 0.9);
+        // 喇叭图标（矢量绘制，替代 emoji）
+        var rbIcon = this.add.graphics();
+        rbIcon.fillStyle(PALETTE.iconSpeaker, 1);
+        rbIcon.fillPoints([
+          { x: -17, y: -6 }, { x: -7, y: -6 }, { x: 5, y: -15 },
+          { x: 5, y: 15 }, { x: -7, y: 6 }, { x: -17, y: 6 }
+        ], true);
+        rbIcon.lineStyle(3, PALETTE.iconSpeaker, 1);
+        rbIcon.beginPath();
+        rbIcon.arc(6, 0, 10, -0.9, 0.9);
+        rbIcon.strokePath();
+        rbIcon.beginPath();
+        rbIcon.arc(6, 0, 17, -0.9, 0.9);
+        rbIcon.strokePath();
+        rb.add([rbRing, rbBg, rbIcon]);
+        if (!REDUCED_MOTION) this.tweens.add({ targets: rbRing, scale: 1.12, alpha: 0.15, duration: 1400, yoyo: true, repeat: -1, ease: 'Sine.easeInOut' });
+        rb.setSize(90, 90);
+        rb.setInteractive({ useHandCursor: true });
+        rb.on('pointerdown', function () { self_replay(); });
+        this.replayBtn = rb;
+
+        // scene-level pointer hit-test (robust): pick nearest visible mole; ignore replay button area
+        var self = this;
+        this.replayCenter = { x: W - 74, y: H - 62, r: IS_MOBILE ? 46 : 52 };
+        this.input.on('pointerdown', function (pointer) {
+          if (!audioUnlocked) unlockAudio();
+          if (!state.running || state.finished || state.locked) return;
+          var px = pointer.x / ZOOM, py = pointer.y / ZOOM;
+          if (IS_MOBILE && px >= 16 && px <= 170 && py >= 8 && py <= 52) {
+            unlockAudio();
+            self_replay();
+            return;
+          }
+          var rc = self.replayCenter;
+          if (Math.hypot(px - rc.x, py - rc.y) <= rc.r) {
+            unlockAudio();
+            self_replay();
+            return;
+          }
+          var best = -1, bestD = 1e9;
+          for (var i = 0; i < self.moleContainers.length; i++) {
+            var m = self.moleContainers[i];
+            if (m.alpha < 0.5) continue;
+            if (!state.currentOptions[i]) continue;
+            var dx = Math.abs(px - m.x), dy = Math.abs(py - m.y);
+            var hitDX = IS_MOBILE ? 110 : 105;
+            var hitDY = IS_MOBILE ? 110 : 135;
+            if (dx <= hitDX && dy <= hitDY) {
+              var d = dx * dx + dy * dy;
+              if (d < bestD) { bestD = d; best = i; }
+            }
+          }
+          if (best >= 0) onMole(best);
+        });
+
+        // status/help text（移动端收窄给右下角喇叭让位；长文案自动换行，背景高度自适应）
+        var hintX = IS_MOBILE ? 16 : W / 2 - 260;
+        var hintW = IS_MOBILE ? W - 210 : 520;
+        // 中文释义上移到 HUD 正下方（用户 2026-12-30：放最底部很难看，且要能一眼读到）。
+        var hintCy = HUD_DY + 84;
+        this.hintBoxX = hintX; this.hintBoxW = hintW; this.hintBoxCy = hintCy;
+        this.hintBg = this.add.graphics();
+        this.hintText = this.add.text(hintX + hintW / 2, hintCy, '', { fontFamily: FONT, resolution: ZOOM, fontSize: IS_MOBILE ? '15px' : '18px', color: PALETTE.hintText, fontStyle: 'bold', align: 'center', wordWrap: { width: hintW - 24 } }).setOrigin(0.5, 0.5);
+        // 击中反馈层（锤子 / 星星 / 加分飘字），仅命中瞬间出现，动画结束即清理
+        this.fxLayer = this.add.container(0, 0, []);
+        this.fxLayer.setDepth(20);
+
+        // end overlay (hidden)
+        this.endOverlay = this.add.container(0, 0, []);
+        var dim = this.add.rectangle(W / 2, H / 2, W, H, PALETTE.endDim, 0.72);
+        var endText = this.add.text(W / 2, H / 2, '', { fontFamily: FONT, resolution: ZOOM, fontSize: '40px', color: PALETTE.endText, fontStyle: 'bold' }).setOrigin(0.5, 0.5);
+        this.endOverlay.add([dim, endText]);
+        this.endText = endText;
+        this.endOverlay.setVisible(false);
+
+        // HUD 固定几何（Phaser Graphics 不计入 getBounds，导出真值供自动化几何诊断）
+        this.hudBoxes = {
+          scorePill: { x: 26, y: 20 + HUD_DY, w: 176, h: 42 },
+          clockIcon: { x: W - 52, y: 24 + HUD_DY, w: 16, h: 21 },
+          timeBar: { x: IS_MOBILE ? 214 : 26, y: 68 + HUD_DY, w: IS_MOBILE ? W - 256 : W - 52, h: 12 },
+          hintBox: { x: hintX, y: hintCy - 17, w: hintW, h: 34 },
+          hudDy: HUD_DY, isMobile: IS_MOBILE, W: W, H: H, zoom: Z
+        };
+        window.__whack = {
+          scene: this,
+          layout: LAYOUT,
+          hudBoxes: this.hudBoxes,
+          getState: function () { return self_state(); }
+        };
+      }
+
+      update() {
+        if (!state.running || state.finished || !state.questionEndsAt) return;
+        var now = this.time.now || Date.now();
+        var remain = Math.max(0, state.questionEndsAt - now);
+        var total = state.currentTimeLimit || 1;
+        var ratio = Math.max(0, Math.min(1, remain / total));
+        var W = this.LW || this.scale.width;
+        var bx = IS_MOBILE ? 214 : 26;
+        var bw = IS_MOBILE ? W - 256 : W - 52;
+        this.timeBar.clear();
+        this.timeBar.fillStyle(ratio > 0.4 ? PALETTE.timeBarHigh : (ratio > 0.2 ? PALETTE.timeBarMid : PALETTE.timeBarLow), 1);
+        this.timeBar.fillRoundedRect(bx, this.timeBarY || 68, Math.max(2, bw * ratio), 12, 6);
+        if (this.timeText) this.timeText.setText(Math.ceil(remain / 1000) + ' s');
+      }
+    };
+  }
+
+  // ---------------- game state machine ----------------
+  // 可访问性：用户偏好减少动态效果时，关闭循环 / 位移动效，保留状态文字与分数反馈（spec 14 §2.15）。
+  var REDUCED_MOTION = false;
+  try {
+    REDUCED_MOTION = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+  } catch (e) {}
+
+  var state = {
+    questions: [],
+    qIndex: 0,
+    score: 0,
+    combo: 0,
+    correct: 0,
+    total: 0,
+    startedAt: 0,
+    locked: false,
+    running: false,
+    finished: false,
+    currentTimeLimit: 0,
+    questionEndsAt: 0,
+    currentOptions: [],
+    paused: false
+  };
+  var sceneRef = null;
+  var questionTimer = null;
+  var advanceTimer = null;
+  var retractTimer = null;
+  var self_scene = null;
+
+  function getScene() { return sceneRef; }
+
+  function layoutMole(scene, index, word) {
+    var m = scene.moleContainers[index];
+    var text = scene.moleWords[index];
+    var bg = scene.moleLabelBg[index];
+    var capW = IS_MOBILE ? 156 : 150;
+    var maxW = Math.min(capW, ((scene.LW || scene.scale.width) - 60) / scene.holeCols - 8);
+    var size = word.length > 10 ? 18 : (word.length > 8 ? 20 : 24);
+    text.setFontSize(size);
+    text.setText(word);
+    var w = Math.min(maxW, Math.max(96, text.width + 28));
+    if (text.width > w - 20) text.setFontSize(Math.max(15, size - 3));
+    bg.clear();
+    bg.fillStyle(PALETTE.brownOutline, 0.92); bg.fillRoundedRect(-w / 2, -109, w, 46, 15);
+    bg.fillStyle(PALETTE.labelBg, 0.86); bg.fillRoundedRect(-w / 2 + 3, -106, w - 6, 40, 12);
+    bg.fillStyle(PALETTE.white, 0.5); bg.fillRoundedRect(-w / 2 + 5, -104, w - 10, 12, 6);
+    bg.fillTriangle(-7, -63, 7, -63, 0, -55);
+    text.setPosition(0, -86);
+    m.setSize(Math.max(140, w), 170);
+    if (scene.moleLabelW) scene.moleLabelW[index] = w;
+  }
+
+  function resetMoles(scene) {
+    clearHitFx(scene);
+    for (var i = 0; i < scene.moleContainers.length; i++) {
+      var m = scene.moleContainers[i];
+      scene.tweens.killTweensOf(m);
+      m.setAlpha(0);
+      m.y = scene.holeBaseY[i] + 108;
+      m.setScale(1);
+      m.angle = 0;
+      m.disableInteractive();
+    }
+  }
+
+  function showMoles(scene, options) {
+    resetMoles(scene);
+    for (var i = 0; i < scene.moleContainers.length; i++) {
+      var m = scene.moleContainers[i];
+      var opt = options[i];
+      if (!opt) continue;
+      layoutMole(scene, i, opt.word);
+      setMoleHit(m);
+      // pointerdown handler is bound once in create with index; we re-enable interactive here.
+      m.setAlpha(0);
+      m.y = scene.holeBaseY[i] + 108;
+      (function (mm, delay, baseY) {
+        if (REDUCED_MOTION) {
+          mm.y = baseY - 42;
+          mm.setAlpha(1);
+        } else {
+          scene.tweens.add({ targets: mm, y: baseY - 42, alpha: 1, duration: 300, delay: delay, ease: 'Back.out' });
+        }
+      })(m, i * 70, scene.holeBaseY[i]);
+    }
+  }
+
+  function showQuestion(index) {
+    var scene = sceneRef;
+    if (!scene || !LAUNCH) return;
+    var q = state.questions[index];
+    if (!q) { finish('victory'); return; }
+    state.qIndex = index;
+    state.currentOptions = q.options;
+    state.locked = false;
+    state.currentTimeLimit = q.timeLimitMs || 4000;
+    state.questionEndsAt = scene.time.now + state.currentTimeLimit;
+
+    scene.progressText.setText('第 ' + (index + 1) + ' / ' + state.questions.length + ' 题');
+    var zh = (q.target && q.target.zh) ? q.target.zh : '';
+    currentPrompt = zh ? ('选出：' + zh) : '听发音，选出对应英文';
+    setHint(promptHint());
+    showMoles(scene, q.options);
+
+    // play target word audio after moles appear
+    scene.time.delayedCall(260, function () {
+      if (state.locked || state.finished) return;
+      // 首次进入也直接尝试自动朗读（用户 2026-12-30 要求：默认自动读，不是按了才读）。
+      // 若被浏览器自动播放策略拦截，onBlocked 会提示可点右下角喇叭重听。
+      playAudioByIndex(index, function () {
+        setHint(IS_MOBILE ? (currentPrompt + ' · 点🔊发音') : (currentPrompt + ' · 点右下角 🔊 听单词'));
+      });
+    });
+
+    if (questionTimer) { questionTimer.remove(false); questionTimer = null; }
+    questionTimer = scene.time.delayedCall(state.currentTimeLimit, function () {
+      onTimeout();
+    });
+  }
+
+  function onTimeout() {
+    var scene = sceneRef;
+    if (!scene || state.locked || state.finished) return;
+    state.combo = 0; updateHud();
+    setHint('时间到，继续下一题');
+    beep(220, 0.14, 'triangle');
+    postAnswer('timeout');
+    advanceAfter(500);
+  }
+
+  function onMole(idx) {
+    // called via bound handler in create
+    var scene = sceneRef;
+    if (!scene || !state.running || state.locked || state.finished) return;
+    var opt = state.currentOptions[idx];
+    if (!opt) return;
+    if (opt.correct) {
+      state.locked = true;
+      if (questionTimer) { questionTimer.remove(false); questionTimer = null; }
+      state.combo += 1;
+      state.correct += 1;
+      state.score += 10 + Math.min(state.combo - 1, 5) * 2;
+      updateHud();
+      beep(880, 0.1, 'sine');
+      setHint('答对啦！⭐');
+      postAnswer('correct', opt.eid);
+      var m = scene.moleContainers[idx];
+      scene.tweens.killTweensOf(m);
+      if (!REDUCED_MOTION) scene.tweens.add({ targets: m, y: m.y - 30, duration: 150, yoyo: true, ease: 'Quad.out' });
+      // 同时展示这个词的中文意思（用户 2026-12-30：敲中要有大字中文，才有学习意义）
+      var answered = state.questions[state.qIndex];
+      var zhText = (answered && answered.target && answered.target.zh) ? String(answered.target.zh) : '';
+      playHitFx(scene, idx, '+' + (10 + Math.min(state.combo - 1, 5) * 2), zhText);
+      advanceAfter(620, 280);
+    } else {
+      // gentle wrong feedback: shake, reset combo, no score loss, keep question
+      state.combo = 0;
+      updateHud();
+      beep(200, 0.12, 'square');
+      setHint('再听一听，选对的单词');
+      var mm = scene.moleContainers[idx];
+      if (!REDUCED_MOTION) scene.tweens.add({ targets: mm, angle: { from: -8, to: 8 }, duration: 70, yoyo: true, repeat: 2 });
+      playWrongFx(scene, idx);
+      playAudioByIndex(state.qIndex);
+    }
+  }
+
+  // 命中瞬间特效：锤子从右上方挥下，不挡单词牌；动画结束即销毁所有临时对象。
+  function playHitFx(scene, idx, text, zh) {
+    if (REDUCED_MOTION) return;
+    var m = scene.moleContainers && scene.moleContainers[idx];
+    if (!m || !scene.fxLayer) return;
+    clearHitFx(scene);
+    var x = m.x, y = m.y;
+    var g = scene.add.graphics();
+    // 锤头 + 锤柄
+    g.fillStyle(PALETTE.hammerHandle, 1); g.fillRoundedRect(x + 18, y - 118, 12, 52, 6);
+    g.lineStyle(3, PALETTE.brownOutline, 1); g.strokeRoundedRect(x + 18, y - 118, 12, 52, 6);
+    g.fillStyle(PALETTE.hammerHead, 1); g.fillRoundedRect(x - 6, y - 138, 60, 34, 12);
+    g.lineStyle(3, PALETTE.brownOutline, 1); g.strokeRoundedRect(x - 6, y - 138, 60, 34, 12);
+    g.fillStyle(PALETTE.hammerDot, 1); g.fillCircle(x + 24, y - 121, 6);
+    g.setAlpha(0);
+    scene.fxLayer.add(g);
+    // 星星 + 粒子
+    var star = scene.add.text(x - 66, y - 102, '★', { fontFamily: FONT, resolution: ZOOM, fontSize: '34px', color: PALETTE.starColor, stroke: PALETTE.starStroke, strokeThickness: 3 }).setOrigin(0.5);
+    var star2 = scene.add.text(x + 66, y - 110, '✦', { fontFamily: FONT, resolution: ZOOM, fontSize: '26px', color: PALETTE.star2Color, stroke: PALETTE.star2Stroke, strokeThickness: 2 }).setOrigin(0.5);
+    var score = scene.add.text(x + 42, y - 158, text, { fontFamily: FONT, resolution: ZOOM, fontSize: '26px', color: PALETTE.scoreFloatColor, stroke: PALETTE.scoreFloatStroke, strokeThickness: 4, fontStyle: 'bold' }).setOrigin(0.5);
+    star.setAlpha(0); star2.setAlpha(0); score.setAlpha(0);
+    scene.fxLayer.add([star, star2, score]);
+    var colors = PALETTE.sparkColors;
+    var sparks = [];
+    for (var k = 0; k < 10; k++) {
+      var ang = (Math.PI * 2 * k) / 10;
+      var sp = scene.add.circle(x, y - 76, 5 + (k % 3), colors[k % colors.length]);
+      sp.setAlpha(0); sp.setStrokeStyle(2, PALETTE.white, 1);
+      scene.fxLayer.add(sp);
+      sparks.push({ obj: sp, dx: Math.cos(ang) * (45 + (k % 3) * 16), dy: Math.sin(ang) * (40 + (k % 2) * 16) - 16 });
+    }
+    scene.tweens.add({ targets: g, alpha: 1, y: '-=8', duration: 110, yoyo: true, hold: 60, onComplete: function () { if (g.active) g.destroy(); } });
+    scene.tweens.add({ targets: [star, star2], alpha: 1, scale: 1.25, y: '-=20', duration: 220, yoyo: true, hold: 80, onComplete: function () { if (star.active) star.destroy(); if (star2.active) star2.destroy(); } });
+    scene.tweens.add({ targets: score, alpha: 1, y: '-=38', duration: 420, ease: 'Quad.out', onComplete: function () { if (score.active) score.destroy(); } });
+    // 大字中文释义：命中瞬间在屏幕中部偏上放大出现后淡出，让孩子看清这个词是什么意思。
+    if (zh) {
+      var zhLabel = scene.add.text(W / 2, H * 0.30, zh, {
+        fontFamily: FONT, resolution: ZOOM, fontSize: IS_MOBILE ? '30px' : '40px',
+        color: PALETTE.hintText, fontStyle: 'bold', align: 'center',
+        backgroundColor: PALETTE.zhCardBg, padding: { x: 18, y: 10 },
+        wordWrap: { width: Math.min(W - 80, 620) }
+      }).setOrigin(0.5, 0.5);
+      zhLabel.setAlpha(0).setScale(0.82);
+      zhLabel.setDepth(21);
+      scene.fxLayer.add(zhLabel);
+      scene.tweens.add({ targets: zhLabel, alpha: 1, scale: 1, duration: 180, ease: 'Back.out',
+        onComplete: function () {
+          scene.tweens.add({ targets: zhLabel, alpha: 0, y: zhLabel.y - 24, delay: 620,
+            duration: 300, onComplete: function () { if (zhLabel.active) zhLabel.destroy(); } });
+        } });
+    }
+    for (var p = 0; p < sparks.length; p++) {
+      (function (item) {
+        scene.tweens.add({ targets: item.obj, x: x + item.dx, y: y - 76 + item.dy, alpha: 1, scale: 0.4, duration: 180, yoyo: true, hold: 120, onComplete: function () { if (item.obj.active) item.obj.destroy(); } });
+      })(sparks[p]);
+    }
+  }
+
+  function playWrongFx(scene, idx) {
+    if (REDUCED_MOTION) return;
+    var m = scene.moleContainers && scene.moleContainers[idx];
+    if (!m) return;
+    var g = scene.add.graphics();
+    g.lineStyle(4, PALETTE.wrongRing, 0.9); g.strokeCircle(m.x, m.y - 20, 54);
+    g.setAlpha(0.9);
+    scene.fxLayer.add(g);
+    scene.tweens.add({ targets: g, alpha: 0, scale: 1.25, duration: 360, onComplete: function () { if (g.active) g.destroy(); } });
+  }
+
+  function clearHitFx(scene) {
+    if (scene && scene.fxLayer) {
+      try { scene.fxLayer.removeAll(true); } catch (e) {}
+    }
+  }
+
+  function retractMoles(scene) {
+    if (!scene || !scene.moleContainers) return;
+    for (var i = 0; i < scene.moleContainers.length; i++) {
+      var m = scene.moleContainers[i];
+      if (m.alpha < 0.5) continue;
+      scene.tweens.killTweensOf(m);
+      if (REDUCED_MOTION) {
+        m.setAlpha(0);
+        m.y = scene.holeBaseY[i] + 108;
+        continue;
+      }
+      scene.tweens.add({ targets: m, y: scene.holeBaseY[i] + 108, alpha: 0, duration: 180, ease: 'Quad.in' });
+    }
+  }
+
+  function advanceAfter(ms, retractDelay) {
+    var scene = sceneRef;
+    if (!scene) return;
+    if (advanceTimer) { advanceTimer.remove(false); advanceTimer = null; }
+    if (retractTimer) { retractTimer.remove(false); retractTimer = null; }
+    var delay = typeof retractDelay === 'number' ? retractDelay : 0;
+    if (delay > 0) {
+      retractTimer = scene.time.delayedCall(delay, function () {
+        retractTimer = null;
+        retractMoles(scene);
+      });
+    } else {
+      retractMoles(scene);
+    }
+    advanceTimer = scene.time.delayedCall(ms, function () {
+      if (state.qIndex + 1 >= state.questions.length) finish('victory');
+      else showQuestion(state.qIndex + 1);
+    });
+  }
+
+  function updateHud() {
+    var scene = sceneRef;
+    if (!scene) return;
+    scene.scoreText.setText(String(state.score));
+    var showCombo = IS_MOBILE || state.combo >= 2;
+    scene.comboText.setText(showCombo ? ('连击 ×' + state.combo) : '');
+    if (scene.comboFlame) {
+      scene.comboFlame.clear();
+      if (showCombo) {
+        var ft = scene.comboText;
+        var fx = IS_MOBILE ? ft.x - ft.width / 2 - 13 : ft.x - 9;
+        var fy = ft.y;
+        scene.comboFlame.fillStyle(PALETTE.comboFlame, 1);
+        scene.comboFlame.fillTriangle(fx, fy - 9, fx - 6, fy + 6, fx + 6, fy + 6);
+        scene.comboFlame.fillStyle(PALETTE.comboFlameInner, 1);
+        scene.comboFlame.fillTriangle(fx, fy - 2, fx - 3, fy + 6, fx + 3, fy + 6);
+      }
+    }
+    if (state.combo >= 2 && !REDUCED_MOTION) {
+      scene.tweens.killTweensOf(scene.comboText);
+      scene.tweens.add({ targets: scene.comboText, scale: 1.18, duration: 110, yoyo: true, ease: 'Quad.out' });
+    }
+  }
+
+  function finish(reason) {
+    if (state.finished) return;
+    state.finished = true;
+    state.running = false;
+    state.locked = true;
+    if (questionTimer) { questionTimer.remove(false); questionTimer = null; }
+    if (advanceTimer) { advanceTimer.remove(false); advanceTimer = null; }
+    if (retractTimer) { retractTimer.remove(false); retractTimer = null; }
+    stopAudio();
+    var scene = sceneRef;
+    if (scene) {
+      setHint('');
+      scene.endText.setText(reason === 'victory' ? '本局结束！' : '时间到！');
+      scene.endOverlay.setVisible(true);
+      if (scene.replayBtn) scene.replayBtn.setVisible(false);
+    }
+    if (RESULT_SENT) return;
+    RESULT_SENT = true;
+    var total = state.total || state.questions.length;
+    var durationMs = state.startedAt ? (Date.now() - state.startedAt) : 0;
+    postToHost('result', {
+      gameId: GAME_ID,
+      packId: LAUNCH ? LAUNCH.packId : '',
+      sessionId: LAUNCH ? LAUNCH.sessionId : '',
+      status: 'completed',
+      reason: reason,
+      score: state.score,
+      correct: state.correct,
+      total: total,
+      durationMs: durationMs,
+      playedAt: Date.now()
+    });
+  }
+
+  function startRound(payload) {
+    LAUNCH = payload;
+    RESULT_SENT = false;
+    state.questions = Array.isArray(payload.questions) ? payload.questions : [];
+    sentAnswers = {};
+    state.qIndex = 0;
+    state.score = 0;
+    state.combo = 0;
+    state.correct = 0;
+    state.total = state.questions.length;
+    state.startedAt = Date.now();
+    state.locked = false;
+    state.running = true;
+    state.finished = false;
+    state.paused = false;
+    if (!sceneRef) { postToHost('error', { message: '游戏场景尚未就绪' }); return; }
+    sceneRef.endOverlay.setVisible(false);
+    if (sceneRef.replayBtn) sceneRef.replayBtn.setVisible(true);
+    updateHud();
+    preloadQuestionAudio(sceneRef);
+    showQuestion(0);
+  }
+
+  function destroyGame() {
+    stopAudio();
+    if (questionTimer) { try { questionTimer.remove(false); } catch (e) {} questionTimer = null; }
+    if (advanceTimer) { try { advanceTimer.remove(false); } catch (e) {} advanceTimer = null; }
+    if (retractTimer) { try { retractTimer.remove(false); } catch (e) {} retractTimer = null; }
+    try { if (game) { game.destroy(true); } } catch (e) {}
+    game = null;
+    sceneRef = null;
+  }
+
+  function setMoleHit(m) {
+    try {
+      m.setInteractive(new Phaser.Geom.Rectangle(-100, -130, 200, 210), Phaser.Geom.Rectangle.Contains);
+      if (m.input) m.input.cursor = 'pointer';
+    } catch (e) {
+      m.setInteractive({ useHandCursor: true });
+    }
+  }
+
+  // bound via pointerdown in create (idx closure)
+  function self_onMole(idx) { onMole(idx); }
+  function setHint(text) {
+    var scene = sceneRef;
+    if (!scene || !scene.hintText) return;
+    scene.hintText.setText(text);
+    var bg = scene.hintBg;
+    if (!bg) return;
+    var w = scene.hintBoxW;
+    var h = Math.max(34, scene.hintText.height + 18);
+    var x = scene.hintBoxX;
+    var cy = scene.hintBoxCy;
+    bg.clear();
+    drawGlass(bg, x, cy - h / 2, w, h, 12, { fillAlpha: 0.72 });
+    // 真实几何回写（h 随文案行数变化；供自动化几何诊断读真值）
+    if (scene.hudBoxes) {
+      scene.hudBoxes.hintBox = { x: x, y: cy - h / 2, w: w, h: h };
+    }
+  }
+  function promptHint() {
+    // 移动端右下角已有喇叭、顶部已有「听单词」，不再用文字重复指路，只留核心学习信息
+    return currentPrompt;
+  }
+  function self_replay() {
+    unlockAudio();
+    if (!state.running || state.finished) return;
+    playAudioByIndex(state.qIndex);
+    var scene = sceneRef;
+    setHint(promptHint());
+  }
+  function self_state() {
+    return {
+      running: state.running,
+      finished: state.finished,
+      qIndex: state.qIndex,
+      score: state.score,
+      correct: state.correct,
+      total: state.total,
+      combo: state.combo,
+      locked: state.locked,
+      options: (state.currentOptions || []).map(function (o) { return { word: o.word, correct: o.correct }; }),
+      paused: state.paused
+    };
+  }
+
+  // ---------------- boot Phaser ----------------
+  function bootPhaser() {
+    var MainScene = makeScene();
+    var rootEl = document.getElementById('game-root');
+    var cssW = (rootEl && rootEl.clientWidth) || window.innerWidth || (IS_MOBILE ? 480 : 720);
+    var cssH = (rootEl && rootEl.clientHeight) || window.innerHeight || 520;
+    var DPR = Math.min(window.devicePixelRatio || 1, 2);
+    game = new Phaser.Game({
+      type: Phaser.AUTO,
+      width: Math.max(1, Math.round(cssW * DPR)),
+      height: Math.max(1, Math.round(cssH * DPR)),
+      parent: 'game-root',
+      backgroundColor: PALETTE.canvasBg,
+      scale: { mode: Phaser.Scale.FIT, autoCenter: Phaser.Scale.CENTER_BOTH },
+      scene: MainScene
+    });
+    game.events.once('ready', function () {
+      sceneRef = game.scene.getScene('main');
+    });
+  }
+
+  // Fallback: if 'ready' event already fired or scene not fetched, poll
+  function ensureScene() {
+    if (sceneRef) return true;
+    try {
+      if (game && game.scene) {
+        var s = game.scene.getScene('main');
+        if (s && s.moleContainers) { sceneRef = s; return true; }
+      }
+    } catch (e) {}
+    return false;
+  }
+
+  // ---------------- message protocol ----------------
+  window.addEventListener('message', function (event) {
+    if (event.origin !== window.location.origin) return;
+    var data = event.data || {};
+    if (!data || data.source !== 'ket2-game') return;
+    if (data.type === 'launch') {
+      var payload = data.payload || {};
+      if (!Array.isArray(payload.questions) || payload.questions.length === 0) {
+        postToHost('error', { message: '没有可用题目，请回游戏中心切换词库' });
+        return;
+      }
+      if (!ensureScene()) {
+        // wait a tick for scene
+        var tries = 0;
+        var t = setInterval(function () {
+          tries++;
+          if (ensureScene() || tries > 40) {
+            clearInterval(t);
+            if (ensureScene()) startRound(payload);
+            else postToHost('error', { message: '游戏启动超时' });
+          }
+        }, 50);
+        return;
+      }
+      startRound(payload);
+    } else if (data.type === 'pause') {
+      state.paused = true;
+      try { if (game && game.scene) game.scene.pause('main'); } catch (e) {}
+      stopAudio();
+    } else if (data.type === 'resume') {
+      state.paused = false;
+      try { if (game && game.scene) game.scene.resume('main'); } catch (e) {}
+    } else if (data.type === 'quit') {
+      var abandoned = state.running && !state.finished;
+      stopAudio();
+      if (abandoned && LAUNCH && !RESULT_SENT) {
+        RESULT_SENT = true;
+        postToHost('result', {
+          gameId: GAME_ID,
+          packId: LAUNCH.packId || '',
+          sessionId: LAUNCH.sessionId || '',
+          status: 'abandoned',
+          reason: 'exit',
+          score: state.score,
+          correct: state.correct,
+          total: state.total || state.questions.length,
+          durationMs: state.startedAt ? (Date.now() - state.startedAt) : 0,
+          playedAt: Date.now()
+        });
+      }
+      postToHost('exit', { gameId: GAME_ID });
+      destroyGame();
+    }
+  });
+
+  window.addEventListener('load', function () {
+    try {
+      bootPhaser();
+      postToHost('ready', { gameId: GAME_ID });
+    } catch (e) {
+      postToHost('error', { message: '游戏启动失败: ' + (e && e.message ? e.message : '') });
+    }
+  });
+})();
+</script>
+</body>
+</html>
