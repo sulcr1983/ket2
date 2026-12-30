@@ -4,6 +4,25 @@
  * 其余为子流程页，命名与 AppTabbar 的高亮判定保持一致。
  */
 import { createRouter, createWebHashHistory, type RouteRecordRaw } from 'vue-router'
+import { GAME_DEFS, GAME_ROUTE_NAMES, type GameId } from '@/services/game/registry'
+import { resolveGamePackForRoute } from '@/services/content/catalog'
+import { appDb } from '@/services/system/db'
+
+/** 游戏路由页面组件：仍在 router.ts 显式绑定（不做动态组件注册）。 */
+const GAME_PAGES: Record<GameId, () => Promise<{ default: unknown }>> = {
+  'word-connect-3d': () => import('@/ui/pages/WordConnect3DPage.vue'),
+  'town-3d': () => import('@/ui/pages/Town3DPage.vue'),
+  'listen-match': () => import('@/ui/pages/ListeningMatchPage.vue'),
+  'memory-match': () => import('@/ui/pages/MemoryMatchPage.vue'),
+  'whack-a-mole': () => import('@/ui/pages/WhackAMolePage.vue'),
+}
+
+/** 游戏路由由唯一注册表派生（path / name），组件按 id 显式绑定。 */
+const gameRoutes: RouteRecordRaw[] = GAME_DEFS.map((game) => ({
+  path: game.routePath,
+  name: game.routeName,
+  component: GAME_PAGES[game.id],
+}) as RouteRecordRaw)
 
 const routes: RouteRecordRaw[] = [
   // ---- 顶层 tab ----
@@ -30,31 +49,21 @@ const routes: RouteRecordRaw[] = [
   { path: '/learn/:packId/card', name: 'card', component: () => import('@/ui/pages/CardPage.vue') },
   { path: '/learn/:packId/read', name: 'read', component: () => import('@/ui/pages/ReadPage.vue') },
   { path: '/learn/:packId/spell', name: 'spell', component: () => import('@/ui/pages/SpellPage.vue') },
+
+  // ---- 游戏路由（Phase 3A / D-348：来自 src/services/game/registry.ts）----
+  ...gameRoutes,
+
+  // 旧听音连单词学习路由：只保留兼容跳转（游戏中心已接管，不再有独立学习模块身份）
   {
     path: '/learn/:packId/listen-match',
-    name: 'listenMatch',
-    component: () => import('@/ui/pages/ListeningMatchPage.vue'),
+    redirect: (to) => ({
+      name: 'listenMatch',
+      params: { packId: String(to.params.packId ?? '') },
+      query: to.query,
+    }),
   },
-  {
-    path: '/games/:packId/word-connect-3d',
-    name: 'wordConnect3d',
-    component: () => import('@/ui/pages/WordConnect3DPage.vue'),
-  },
-  {
-    path: '/games/:packId/town-3d',
-    name: 'town3d',
-    component: () => import('@/ui/pages/Town3DPage.vue'),
-  },
-  {
-    path: '/games/:packId/memory-match',
-    name: 'memoryMatch',
-    component: () => import('@/ui/pages/MemoryMatchPage.vue'),
-  },
-  {
-    path: '/games/:packId/image-choice',
-    name: 'imageChoice',
-    component: () => import('@/ui/pages/ImageChoicePage.vue'),
-  },
+  // 听音辨图已从游戏中心下架（Phase 3A / D-348）：旧书签/历史链接跳回游戏中心
+  { path: '/games/:packId/image-choice', redirect: { name: 'games' } },
 
   // ---- 结果 / 奖励 ----
   { path: '/result', name: 'result', component: () => import('@/ui/pages/ResultPage.vue') },
@@ -118,4 +127,28 @@ export const router = createRouter({
   history: createWebHashHistory(),
   routes,
   scrollBehavior: () => ({ top: 0 }),
+})
+
+/**
+ * Phase 3A（D-348）：进入任何游戏路由前保证游戏词库指针有效。
+ * - 路由参数（packId）指向已安装词库 → 以路由为准并写回 currentGamePackId；
+ * - 参数缺失或已卸载 → 修复为 ensureGamePackId 的有效词库并重定向；
+ * - 一个可用词库都没有 → 回游戏中心（由游戏中心展示空态）。
+ */
+router.beforeEach(async (to) => {
+  const name = typeof to.name === 'string' ? to.name : ''
+  if (!GAME_ROUTE_NAMES.has(name)) return true
+  const requested = typeof to.params.packId === 'string' ? to.params.packId : ''
+  try {
+    const db = await appDb()
+    const packId = await resolveGamePackForRoute(db, requested)
+    if (!packId) return { name: 'games' }
+    if (packId !== requested) {
+      return { name, params: { ...to.params, packId }, query: to.query, replace: true }
+    }
+    return true
+  } catch {
+    // 数据库不可用时不阻断路由，页面自身有错误态
+    return true
+  }
 })

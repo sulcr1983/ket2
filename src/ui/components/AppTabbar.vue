@@ -12,6 +12,7 @@
  */
 import { computed } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
+import { GAME_ROUTE_NAMES } from '@/services/game/registry'
 
 interface Tab {
   name: string
@@ -53,11 +54,10 @@ const WORDS_SUBPAGES = new Set([
   'reward',
   'vocab',
   'wrongbook',
-  'listenMatch',
 ])
 
-/** 这些子页面归属「游戏」tab 高亮（D-337） */
-const GAMES_SUBPAGES = new Set(['wordConnect3d', 'town3d', 'memoryMatch', 'imageChoice'])
+/** D-337 / Phase 3A（D-348）：这些子页面归属「游戏」tab 高亮——名取自唯一注册表 */
+const GAMES_SUBPAGES = GAME_ROUTE_NAMES
 
 /** 这些子页面归属「真题」tab 高亮 */
 const EXAM_SUBPAGES = new Set(['examPack', 'examPractice', 'examMock', 'examReport'])

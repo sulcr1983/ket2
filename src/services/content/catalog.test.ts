@@ -2,10 +2,12 @@ import 'fake-indexeddb/auto'
 import { afterEach, beforeEach, describe, expect, it } from 'vitest'
 import { closeDatabase, deleteDatabase, openDatabase } from '@/platform/idb'
 import {
+  ensureGamePackId,
   getCurrentPack,
   getGamePackId,
   getPackDetail,
   listPacks,
+  resolveGamePackForRoute,
   setCurrentPack,
   setGamePackId,
 } from '@/services/content/catalog'
@@ -162,21 +164,34 @@ describe('content catalog service', () => {
     expect((await getLearningSettings(db)).currentPackId).toBe(before)
   })
 
-  it('game pack pointer follows the learning pack until set (D-337)', async () => {
-    // 未设置游戏指针时跟随背单词当前包
+  it('game pack pointer is independent from the learning pack (Phase 3A / D-348)', async () => {
     await setCurrentPack(db, 'catalog-test')
-    expect(await getGamePackId(db)).toBe('catalog-test')
-    // 切游戏包只写 currentGamePackId，不动背词指针
-    await setGamePackId(db, 'catalog-test')
+    // 未初始化时纯读返回 undefined（不再隐式跟随背词包）
+    expect(await getGamePackId(db)).toBeUndefined()
+    // 首次进入游戏（或游戏中心）通过 ensureGamePackId 播种并写回游戏指针
+    expect(await ensureGamePackId(db)).toBe('catalog-test')
     const settings = await getLearningSettings(db)
     expect(settings.currentGamePackId).toBe('catalog-test')
+    // 只写游戏指针，背词指针保持原值
     expect(settings.currentPackId).toBe('catalog-test')
   })
 
-  it('game pack falls back to the learning pack when the stored pack is gone (D-337)', async () => {
+  it('repairs an uninstalled game pack pointer instead of falling back forever (Phase 3A / D-348)', async () => {
     await setCurrentPack(db, 'catalog-test')
     await updateLearningSettings(db, { currentGamePackId: 'ghost-pack' })
-    expect(await getGamePackId(db)).toBe('catalog-test')
+    expect(await getGamePackId(db)).toBeUndefined()
+    expect(await ensureGamePackId(db)).toBe('catalog-test')
+    expect((await getLearningSettings(db)).currentGamePackId).toBe('catalog-test')
+  })
+
+  it('syncs the game route pack param with the game pointer (Phase 3A / D-348)', async () => {
+    // 有效路由参数（已安装）→ 以路由为准并写回游戏指针
+    expect(await resolveGamePackForRoute(db, 'catalog-test')).toBe('catalog-test')
+    expect((await getLearningSettings(db)).currentGamePackId).toBe('catalog-test')
+    // 无效路由参数（已卸载/不存在）→ 修复为有效游戏词库
+    await updateLearningSettings(db, { currentGamePackId: 'ghost-pack' })
+    expect(await resolveGamePackForRoute(db, 'ghost-pack')).toBe('catalog-test')
+    expect((await getLearningSettings(db)).currentGamePackId).toBe('catalog-test')
   })
 
   it('refuses to switch the game pack to an uninstalled pack (D-337)', async () => {

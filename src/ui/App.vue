@@ -8,6 +8,7 @@
  * 顶层页面（home/words/stats）：显示底部导航；学习会话/详情等沉浸页：隐藏底栏，走页面自己的顶栏
  */
 import { computed, onMounted, onUnmounted, ref, watch } from 'vue'
+import { GAME_ROUTE_NAMES } from '@/services/game/registry'
 import { RouterView, useRoute, useRouter } from 'vue-router'
 import AppTabbar from '@/ui/components/AppTabbar.vue'
 import SheetShell from '@/ui/components/SheetShell.vue'
@@ -88,8 +89,8 @@ const RAIL_WORDS_ROUTES = new Set([
   'wrongbook',
   'wordSettings',
 ])
-/** D-337：游戏子页归「游戏」 */
-const RAIL_GAMES_ROUTES = new Set(['wordConnect3d', 'town3d', 'memoryMatch', 'imageChoice'])
+/** D-337 / Phase 3A（D-348）：游戏子页归「游戏」——名取自唯一注册表 */
+const RAIL_GAMES_ROUTES = GAME_ROUTE_NAMES
 const RAIL_EXAM_ROUTES = new Set(['examPack', 'examPractice', 'examMock', 'examReport'])
 /** 阅读器归属「读课文」（T-156） */
 const RAIL_READING_ROUTES = new Set(['readingPassage'])

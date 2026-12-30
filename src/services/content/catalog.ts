@@ -166,20 +166,57 @@ export async function setCurrentPack(
 }
 
 /**
- * D-337：游戏中心当前词库包（独立指针）。
- * 未设置或指向未安装的包时回退到背单词当前包；`setGamePackId` 只写游戏指针，
- * **不调用 `setCurrentPack`**，不影响背词进度与关卡配置。
+ * D-337 / Phase 3A（D-348）：游戏中心当前词库包（独立指针）。
+ * 纯读：只认有效的 currentGamePackId；未初始化或指向已卸载词库时返回 undefined，
+ * 由 ensureGamePackId 负责初始化 / 修复并写回。
+ * `setGamePackId` 只写游戏指针，**不调用 `setCurrentPack`**，不影响背词进度与关卡配置。
  */
 export async function getGamePackId(db: IDBDatabase): Promise<string | undefined> {
   const settings = await getLearningSettings(db)
   const game = settings.currentGamePackId
   if (game && (await getPackMeta(db, game))) return game
-  const current = await getCurrentPack(db)
-  return current?.packId
+  return undefined
 }
 
 export async function setGamePackId(db: IDBDatabase, packId: string): Promise<void> {
   if (!packId) throw new Error('packId is required')
   if (!(await getPackMeta(db, packId))) throw new Error(`pack not installed: ${packId}`)
   await updateLearningSettings(db, { currentGamePackId: packId })
+}
+
+/**
+ * Phase 3A（D-348）：确保游戏词库指针有效（幂等）。
+ * - 指针有效 → 直接返回；
+ * - 指针缺失（旧用户 / 新装）或指向已卸载词库 → 选一个可用词库（优先当前学习包，其次最早安装包）
+ *   写回 currentGamePackId 并返回；只写游戏指针，不碰 currentPackId / 背词进度。
+ */
+export async function ensureGamePackId(db: IDBDatabase): Promise<string | undefined> {
+  const settings = await getLearningSettings(db)
+  const game = settings.currentGamePackId
+  if (game && (await getPackMeta(db, game))) return game
+  const seedFromLearning = settings.currentPackId
+    ? (await getPackMeta(db, settings.currentPackId))?.packId
+    : undefined
+  const candidate =
+    seedFromLearning ?? (await listPacks(db)).find((pack) => pack.status === 'installed')?.packId
+  if (!candidate) return undefined
+  await updateLearningSettings(db, { currentGamePackId: candidate })
+  return candidate
+}
+
+/**
+ * Phase 3A（D-348）：游戏路由参数与游戏词库指针的同步规则。
+ * - 路由参数指向已安装词库 → 以路由参数为准，并写回 currentGamePackId；
+ * - 路由参数缺失或指向已卸载词库 → 用 ensureGamePackId 修复后的有效词库（不无限跟随学习包）。
+ */
+export async function resolveGamePackForRoute(
+  db: IDBDatabase,
+  routePackId?: string,
+): Promise<string | undefined> {
+  if (routePackId && (await getPackMeta(db, routePackId))) {
+    const settings = await getLearningSettings(db)
+    if (settings.currentGamePackId !== routePackId) await setGamePackId(db, routePackId)
+    return routePackId
+  }
+  return ensureGamePackId(db)
 }
