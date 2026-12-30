@@ -16,6 +16,7 @@ import { useRoute, useRouter } from 'vue-router'
 import SpeakerGlyph from '@/ui/components/SpeakerGlyph.vue'
 import SheetShell from '@/ui/components/SheetShell.vue'
 import { useApp } from '@/ui/composables/useApp'
+import GamePackSwitch from '@/ui/components/GamePackSwitch.vue'
 import { useWordAudioPlayer } from '@/ui/composables/useWordAudioPlayer'
 import {
   playCorrectSound,
@@ -24,9 +25,12 @@ import {
   primeFeedbackSound,
 } from '@/ui/composables/feedbackSound'
 import { userText } from '@/ui/composables/errorText'
-import { getEntry, getInstalledPack } from '@/services/content/read'
+import { getInstalledPack } from '@/services/content/read'
 import { loadMediaIndexFromPublic } from '@/services/content/media'
+import { getMany } from '@/platform/idb'
+import type { PoolEntry } from '@/core/pack'
 import { listAvailablePacks, type AvailablePack } from '@/services/content/catalog-source'
+import { setGamePackId } from '@/services/content/catalog'
 import { getListeningBest, recordListeningMatchAttempt, setListeningBest } from '@/services/learning/listening-match'
 import { listWrongBook } from '@/services/learning/library'
 import {
@@ -159,22 +163,20 @@ function updateLines(): void {
 
 /** 从给定 eid 集合里挑出有词音、且英文不重复的词（错词重练复用）。 */
 async function collectAudioFromEids(db: IDBDatabase, eidList: string[]): Promise<MatchWord[]> {
-  const index = await loadMediaIndexFromPublic().catch(() => undefined)
+  const [index, entries] = await Promise.all([
+    loadMediaIndexFromPublic().catch(() => undefined),
+    getMany<PoolEntry>(db, 'entries', eidList),
+  ])
   const found: MatchWord[] = []
   const seenText = new Set<string>()
-  const chunkSize = 30
-  for (let i = 0; i < eidList.length; i += chunkSize) {
-    const chunk = eidList.slice(i, i + chunkSize)
-    const entries = await Promise.all(chunk.map((eid) => getEntry(db, eid)))
-    for (const entry of entries) {
-      if (!entry?.eid || !entry.w || !entry.slug) continue
-      const hasAudio = index ? Boolean(index.entries?.[entry.slug]?.wordAudio) : true
-      if (!hasAudio) continue
-      const key = entry.w.trim().toLowerCase()
-      if (seenText.has(key)) continue
-      seenText.add(key)
-      found.push({ eid: entry.eid, w: entry.w, zh: hintZhOf(entry), note: hintNoteOf(entry) })
-    }
+  for (const entry of entries) {
+    if (!entry?.eid || !entry.w || !entry.slug) continue
+    const hasAudio = index ? Boolean(index.entries?.[entry.slug]?.wordAudio) : true
+    if (!hasAudio) continue
+    const key = entry.w.trim().toLowerCase()
+    if (seenText.has(key)) continue
+    seenText.add(key)
+    found.push({ eid: entry.eid, w: entry.w, zh: hintZhOf(entry), note: hintNoteOf(entry) })
   }
   return found
 }
@@ -268,7 +270,7 @@ async function loadPack(packId: string): Promise<boolean> {
   }
   const pack = await getInstalledPack(db, packId)
   if (!pack) {
-    error.value = '当前词库不可用，请返回背单词页切换词库。'
+    error.value = '当前词库不可用，请回游戏中心切换词库。'
     return false
   }
   packName.value = pack.name
@@ -358,6 +360,9 @@ async function startWithPack(target: string): Promise<void> {
       usedEids.clear()
     }
     activePackId.value = target
+    // Phase 3A（D-348）：游戏内换词库必须同步写入游戏词库指针（独立于背词 currentPackId）
+    const db = app.db.value
+    if (db) await setGamePackId(db, target)
     await router.replace({ name: 'listenMatch', params: { packId: target }, query: route.query })
     practiceMode.value = 'normal'
     notice.value = ''
@@ -484,7 +489,8 @@ function onLeft(eid: string): void {
 }
 
 function goBack(): void {
-  void router.replace({ name: 'words' })
+  // Phase 3A（D-348）：听音连单词已归入游戏中心，返回统一回游戏中心
+  void router.replace({ name: 'games' })
 }
 
 watch(
@@ -523,11 +529,12 @@ onBeforeUnmount(() => {
 <template>
   <section class="screen lm-screen">
     <header class="lm-topbar">
-      <button class="iconbtn" type="button" aria-label="返回背单词" @click="goBack">
+      <button class="iconbtn" type="button" aria-label="返回游戏中心" @click="goBack">
         <UIcon name="i-ph-arrow-left" />
       </button>
       <span class="lm-brand"><UIcon name="i-ph-speaker-high" /> 听音连单词</span>
       <span class="lm-grow" />
+      <GamePackSwitch :pack-name="packName" />
     </header>
 
     <div v-if="loading" class="content lm-content">
@@ -541,7 +548,7 @@ onBeforeUnmount(() => {
       <div class="empty" role="alert">
         <p class="empty__title">暂时不能开始</p>
         <p class="meta">{{ error }}</p>
-        <button class="btn btn--primary" type="button" @click="goBack">返回背单词</button>
+        <button class="btn btn--primary" type="button" @click="goBack">返回游戏中心</button>
       </div>
     </div>
 
@@ -623,7 +630,8 @@ onBeforeUnmount(() => {
       <div class="lm-layout">
         <div class="lm-main-col">
           <div class="lm-head-tools">
-            <span class="lm-pack-chip"><UIcon name="i-ph-storefront" /> {{ practiceMode === 'wrong' ? '错词重练' : (packName || '当前词库') }}</span>
+            <!-- 只在「错词重练」时提示来源；正常模式词库已由顶栏入口显示，不重复（用户 2026-12-30） -->
+            <span v-if="practiceMode === 'wrong'" class="lm-pack-chip"><UIcon name="i-ph-storefront" /> 错词重练</span>
             <button class="btn btn--sm btn--secondary" type="button" @click="startWrongPractice">重练错词</button>
             <button class="btn btn--sm btn--secondary" type="button" @click="openPackSheet">换词库</button>
           </div>

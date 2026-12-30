@@ -10,8 +10,10 @@ import { computed, onBeforeUnmount, onMounted, ref, shallowRef } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { useApp } from '@/ui/composables/useApp'
 import { userText } from '@/ui/composables/errorText'
-import { getEntry, getInstalledPack } from '@/services/content/read'
-import { getWordMedia } from '@/services/content/media'
+import { getInstalledPack } from '@/services/content/read'
+import { loadMediaIndexFromPublic, mediaOfEntry } from '@/services/content/media'
+import { getMany } from '@/platform/idb'
+import type { PoolEntry } from '@/core/pack'
 import { shuffle } from '@/core/listening-match'
 import { wordZhOf } from '@/core/word-connect'
 import { buildImageChoiceOptions, type ImageChoiceCandidate } from '@/core/image-choice'
@@ -88,24 +90,21 @@ async function load(): Promise<void> {
     }
     packName.value = pack.name
     const eids = shuffle((pack.words ?? []).map((w) => w.eid)).slice(0, 300)
+    const [index, entries] = await Promise.all([
+      loadMediaIndexFromPublic().catch(() => undefined),
+      getMany<PoolEntry>(db, 'entries', eids),
+    ])
     const collected: ChoiceWord[] = []
-    const CHUNK = 20
-    for (let i = 0; i < eids.length && collected.length < ROUND_SIZE * 3; i += CHUNK) {
-      const entries = await Promise.all(eids.slice(i, i + CHUNK).map((eid) => getEntry(db, eid)))
-      const pending: { eid: string; en: string; zh: string }[] = []
-      for (const entry of entries) {
-        if (!entry) continue
-        const en = String(entry.w ?? '').trim()
-        const zh = wordZhOf(entry as unknown as Record<string, unknown>)
-        if (!en || !zh) continue
-        pending.push({ eid: entry.eid, en, zh })
+    for (const entry of entries) {
+      if (!entry) continue
+      const en = String(entry.w ?? '').trim()
+      const zh = wordZhOf(entry as unknown as Record<string, unknown>)
+      if (!en || !zh) continue
+      const media = mediaOfEntry(index, entry)
+      if (media?.image) {
+        collected.push({ eid: entry.eid, en, zh, image: media.image, audio: media.wordAudio })
+        if (collected.length >= ROUND_SIZE * 3) break
       }
-      if (!pending.length) continue
-      const medias = await Promise.all(pending.map((w) => getWordMedia(db, w.eid).catch(() => null)))
-      pending.forEach((w, idx) => {
-        const media = medias[idx]
-        if (media?.image) collected.push({ eid: w.eid, en: w.en, zh: w.zh, image: media.image, audio: media.wordAudio })
-      })
     }
     words.value = collected
     record.value = loadImageChoiceRecord(packId)
@@ -230,27 +229,27 @@ onBeforeUnmount(clearAdvance)
     </div>
 
     <div v-else-if="phase === 'intro'" class="content wc-content">
-      <div class="card wc-card">
-        <span class="wc-mark"><UIcon name="i-ph-image" /></span>
-        <h1 class="wc-title">听音辨图</h1>
-        <p class="meta wc-sub">听单词发音，从四张图里选出正确的那张。</p>
-        <div class="wc-facts">
-          <span class="chip chip--mint">词库：{{ packName }}</span>
-          <span class="chip">可用图词：{{ words.length }}</span>
-          <span v-if="record" class="chip">最佳：{{ record.bestCorrect }} / {{ record.lastTotal }}</span>
+      <div class="card wc-card wc-card--intro">
+        <div class="wc-hero wc-hero--shot" aria-hidden="true">
+          <img class="wc-hero__img" src="/game/hub/choice.webp" alt="" loading="lazy" />
+          <span class="wc-hero__veil" />
+          <span class="wc-hero__badge"><UIcon name="i-ph-image" /></span>
         </div>
-        <ul class="wc-howto">
-          <li>点喇叭反复听单词发音</li>
-          <li>从四张真实词图里选出对应的那张</li>
-          <li>选对会读一遍并计分，选错也能看到正确答案</li>
-        </ul>
-        <p v-if="!canStart" class="meta" role="status">
-          当前词库有图的词太少，请回游戏中心切换词库。
-        </p>
-        <button class="btn btn--primary wc-start" type="button" :disabled="!canStart" @click="startGame">
-          开始辨图
-        </button>
-        <button class="btn btn--secondary" type="button" @click="goBack">返回游戏中心</button>
+        <div class="wc-card__body">
+          <h1 class="wc-title">听音辨图</h1>
+          <p class="wc-lead">听发音，从四张词图选出对应的一张。</p>
+          <div class="wc-facts">
+            <span class="chip">可用图词 {{ words.length }}</span>
+            <span v-if="record" class="chip">最佳 {{ record.bestCorrect }} / {{ record.lastTotal }}</span>
+          </div>
+          <button class="btn btn--primary wc-start" type="button" :disabled="!canStart" @click="startGame">
+            开始辨图
+          </button>
+          <p v-if="!canStart" class="wc-lead" role="status">
+            当前词库有图的词太少，请回游戏中心切换词库。
+          </p>
+          <button class="wc-link" type="button" @click="goBack">返回游戏中心</button>
+        </div>
       </div>
     </div>
 
@@ -331,6 +330,7 @@ onBeforeUnmount(clearAdvance)
         </div>
         <p class="wc-score">{{ correct }} / {{ total }}</p>
         <p class="meta wc-sub">词库：{{ packName }}</p>
+        <p class="meta wc-sub">正确率 {{ Math.round((correct / Math.max(1, total)) * 100) }}% · 共 {{ total }} 题</p>
         <div class="wc-facts">
           <span v-if="record" class="chip chip--mint">最佳答对：{{ record.bestCorrect }}</span>
           <span v-if="record" class="chip">已玩 {{ record.plays }} 局</span>

@@ -9,9 +9,12 @@
 import { computed, onBeforeUnmount, onMounted, ref, shallowRef } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { useApp } from '@/ui/composables/useApp'
+import GamePackSwitch from '@/ui/components/GamePackSwitch.vue'
 import { userText } from '@/ui/composables/errorText'
-import { getEntry, getInstalledPack } from '@/services/content/read'
-import { getWordMedia } from '@/services/content/media'
+import { getInstalledPack } from '@/services/content/read'
+import { loadMediaIndexFromPublic, mediaOfEntry } from '@/services/content/media'
+import { getMany } from '@/platform/idb'
+import type { PoolEntry } from '@/core/pack'
 import { shuffle } from '@/core/listening-match'
 import {
   WORD_CONNECT_GAME_ID,
@@ -29,7 +32,7 @@ import {
   type WordConnectRecord,
 } from '@/services/game/word-connect-3d'
 
-const GAME_SRC = '/game/word-connect-3d/index.html'
+const GAME_SRC = '/game/word-connect-3d/'
 
 const route = useRoute()
 const router = useRouter()
@@ -44,11 +47,10 @@ const record = ref<WordConnectRecord | null>(null)
 const phase = ref<'intro' | 'playing' | 'result'>('intro')
 const result = ref<WordConnectResult | null>(null)
 const sessionId = ref('')
+const startStage = ref(0)
 const iframeKey = ref(0)
 const frameReady = ref(false)
 const frameRef = ref<HTMLIFrameElement | null>(null)
-const pendingQuit = ref(false)
-let quitTimer: ReturnType<typeof setTimeout> | null = null
 
 const canStart = computed(() => words.value.length >= WORD_CONNECT_MIN_WORDS)
 const resultTitle = computed(() => {
@@ -65,15 +67,18 @@ const resultStars = computed(() => {
   return 1
 })
 
+// 结算页「下一关」可用性（Game QA Round 1.2）。
+// 原实现只在通关（victory）时出现，导致「超时失败 → 没有下一关可走」。现改为：
+// 只要还有下一关就提供入口（失败/超时同样可继续），仅在最后一关或主动退出时不显示。
+const hasNextLevel = computed(() => {
+  const r = result.value
+  if (!r || r.reason === 'exit') return false
+  if (!r.stageCount) return false
+  return (r.stageIndex ?? 0) + 1 < r.stageCount
+})
+
 function newSessionId(): string {
   return `wc_${Date.now()}_${Math.random().toString(36).slice(2, 8)}`
-}
-
-function clearQuitTimer(): void {
-  if (quitTimer) {
-    clearTimeout(quitTimer)
-    quitTimer = null
-  }
 }
 
 async function load(): Promise<void> {
@@ -94,29 +99,25 @@ async function load(): Promise<void> {
     }
     packName.value = pack.name
     const eids = shuffle((pack.words ?? []).map((w) => w.eid)).slice(0, 400)
+    const [index, entries] = await Promise.all([
+      loadMediaIndexFromPublic().catch(() => undefined),
+      getMany<PoolEntry>(db, 'entries', eids),
+    ])
     const collected: WordConnectGameWord[] = []
-    const CHUNK = 20
-    for (let i = 0; i < eids.length && collected.length < WORD_CONNECT_MAX_WORDS; i += CHUNK) {
-      const chunk = eids.slice(i, i + CHUNK)
-      const entries = await Promise.all(chunk.map((eid) => getEntry(db, eid)))
-      const pending: WordConnectGameWord[] = []
-      for (const entry of entries) {
-        if (!entry) continue
-        const word = String(entry.w ?? '').trim()
-        const zh = wordZhOf(entry as unknown as Record<string, unknown>)
-        if (!word || !zh) continue
-        pending.push({ eid: entry.eid, word, zh })
-      }
-      if (!pending.length) continue
-      const medias = await Promise.all(
-        pending.map((item) => getWordMedia(db, item.eid).catch(() => null)),
-      )
-      pending.forEach((item, idx) => {
-        const media = medias[idx]
-        if (media?.image) item.imageUrl = media.image
-        if (media?.wordAudio) item.audioUrl = media.wordAudio
-        collected.push(item)
+    for (const entry of entries) {
+      if (!entry) continue
+      const word = String(entry.w ?? '').trim()
+      const zh = wordZhOf(entry as unknown as Record<string, unknown>)
+      if (!word || !zh) continue
+      const media = mediaOfEntry(index, entry)
+      collected.push({
+        eid: entry.eid,
+        word,
+        zh,
+        imageUrl: media?.image ?? '',
+        audioUrl: media?.wordAudio ?? '',
       })
+      if (collected.length >= WORD_CONNECT_MAX_WORDS) break
     }
     words.value = dedupeWordConnectWords(collected)
     record.value = loadWordConnectRecord(packId)
@@ -140,6 +141,7 @@ function sendLaunch(): void {
         packId,
         packName: packName.value,
         sessionId: sessionId.value,
+        startStage: startStage.value,
         words: words.value,
       },
     },
@@ -148,15 +150,21 @@ function sendLaunch(): void {
   frameReady.value = true
 }
 
-function startGame(): void {
+function startGame(stage = 0): void {
   if (!canStart.value) return
+  startStage.value = Math.max(0, Math.floor(stage) || 0)
   result.value = null
-  pendingQuit.value = false
-  clearQuitTimer()
   sessionId.value = newSessionId()
   frameReady.value = false
   iframeKey.value += 1
   phase.value = 'playing'
+}
+
+// 下一关：沿用游戏已有关卡系统，从当前关的下一关重新开局（iframe 重建，仅传起始关号）
+function nextLevel(): void {
+  const r = result.value
+  if (!r) return
+  startGame((r.stageIndex ?? 0) + 1)
 }
 
 function handleResult(raw: unknown): void {
@@ -170,12 +178,9 @@ function handleResult(raw: unknown): void {
     durationMs: parsed.durationMs,
   })
   if (saved) record.value = saved
-  clearQuitTimer()
-  // 退出意图统一：宿主返回按钮（pendingQuit）与游戏内「退出本局」（abandoned + reason=exit）
-  // 都必须回到游戏中心。后者原先只走结算页，是因为紧随其后的 exit 消息会因 iframe 先被卸载
-  // 而通不过 event.source 校验，不能依赖它。成绩仍照常保存。
-  if (pendingQuit.value || (parsed.status === 'abandoned' && parsed.reason === 'exit')) {
-    pendingQuit.value = false
+  // 游戏内「退出本局」回传 abandoned + reason=exit：经既有校验后落库，并回游戏中心。
+  // 宿主左上「返回游戏中心」不走这条（Phase 3A / D-348：宿主立即离开，不等上报、不落成绩）。
+  if (parsed.status === 'abandoned' && parsed.reason === 'exit') {
     phase.value = 'intro'
     void router.push({ name: 'games' })
     return
@@ -210,32 +215,16 @@ function onMessage(event: MessageEvent): void {
     return
   }
   if (data.type === 'exit') {
-    clearQuitTimer()
-    pendingQuit.value = false
     phase.value = 'intro'
     void router.push({ name: 'games' })
   }
 }
 
 function goBack(): void {
-  if (phase.value === 'playing' && frameRef.value?.contentWindow) {
-    pendingQuit.value = true
-    try {
-      frameRef.value.contentWindow.postMessage(
-        { source: 'ket2-game', type: 'quit' },
-        window.location.origin,
-      )
-    } catch {
-      /* iframe 已卸载：直接返回 */
-    }
-    clearQuitTimer()
-    quitTimer = setTimeout(() => {
-      quitTimer = null
-      pendingQuit.value = false
-      void router.push({ name: 'games' })
-    }, 1200)
-    return
-  }
+  // Phase 3A（D-348）：宿主「返回游戏中心」立即离开，不等待 iframe 上报成绩。
+  // 实测 3D 渲染占满主线程时，等待 + 兜底计时器会被拖到 0.8–6.8s，表现为「点了返回没反应」。
+  // 主动退出不产生成绩（与 Phase 2B.2「退出不计分」一致）；iframe 随组件卸载一并销毁。
+  phase.value = 'intro'
   void router.push({ name: 'games' })
 }
 
@@ -246,7 +235,6 @@ onMounted(() => {
 
 onBeforeUnmount(() => {
   window.removeEventListener('message', onMessage)
-  clearQuitTimer()
 })
 </script>
 
@@ -258,7 +246,7 @@ onBeforeUnmount(() => {
       </button>
       <span class="wc-brand"><UIcon name="i-ph-puzzle-piece" /> 3D 单词连连看</span>
       <span class="wc-grow" />
-      <span v-if="packName" class="wc-pack"><UIcon name="i-ph-books" /> {{ packName }}</span>
+      <GamePackSwitch :pack-name="packName" />
     </header>
 
     <div v-if="loading" class="content wc-content" role="status" aria-live="polite" aria-busy="true">
@@ -279,29 +267,27 @@ onBeforeUnmount(() => {
     </div>
 
     <div v-else-if="phase === 'intro'" class="content wc-content">
-      <div class="card wc-card">
-        <img class="wc-cover" src="/game/word-connect-3d/art/cover.png" alt="" loading="lazy" />
-        <span class="wc-mark"><UIcon name="i-ph-puzzle-piece" /></span>
-        <h1 class="wc-title">3D 单词连连看</h1>
-        <p class="meta wc-sub">在 3D 棋盘上配对英文和中文，连成两折线就能消除。</p>
-        <div class="wc-facts">
-          <span class="chip chip--mint">词库：{{ packName }}</span>
-          <span class="chip">可用词数：{{ words.length }}</span>
-          <span v-if="record" class="chip">最高分：{{ record.bestScore }}</span>
+      <div class="card wc-card wc-card--intro">
+        <div class="wc-hero wc-hero--shot" aria-hidden="true">
+          <img class="wc-hero__img" src="/game/word-connect-3d/art/cover.png" alt="" loading="lazy" />
+          <span class="wc-hero__veil" />
+          <span class="wc-hero__badge"><UIcon name="i-ph-puzzle-piece" /></span>
         </div>
-        <ul class="wc-howto">
-          <li>点两个方块配对（英文 ↔ 中文），连成两折线就能消除</li>
-          <li>拖动旋转 3D 棋盘，双指 / 滚轮缩放；卡住时用「提示 / 洗牌 / 冰冻」</li>
-          <li>倒计时内把棋盘上的方块全部配对完就过关</li>
-        </ul>
-        <p class="meta">词库跟随背单词当前词库，换词库请回背单词切换。</p>
-        <p v-if="!canStart" class="meta" role="status">
-          当前词库可用单词不足（至少 {{ WORD_CONNECT_MIN_WORDS }} 个），请回背单词切换词库后再试。
-        </p>
-        <button class="btn btn--primary wc-start" type="button" :disabled="!canStart" @click="startGame">
-          开始游戏
-        </button>
-        <button class="btn btn--secondary" type="button" @click="goBack">返回游戏中心</button>
+        <div class="wc-card__body">
+          <h1 class="wc-title">3D 单词连连看</h1>
+          <p class="wc-lead">旋转棋盘，连出英中配对；卡住可用提示、洗牌、冰冻。</p>
+          <div class="wc-facts">
+            <span class="chip">可用词 {{ words.length }}</span>
+            <span v-if="record" class="chip">最高 {{ record.bestScore }} 分</span>
+          </div>
+          <button class="btn btn--primary wc-start" type="button" :disabled="!canStart" @click="startGame()">
+            开始游戏
+          </button>
+          <p v-if="!canStart" class="wc-lead" role="status">
+            当前词库可用单词不足（至少 {{ WORD_CONNECT_MIN_WORDS }} 个），请回背单词切换词库。
+          </p>
+          <button class="wc-link" type="button" @click="goBack">返回游戏中心</button>
+        </div>
       </div>
     </div>
 
@@ -326,13 +312,17 @@ onBeforeUnmount(() => {
         </div>
         <p class="wc-score">{{ result.score }}</p>
         <p class="meta wc-sub">
-          词库：{{ packName }}<template v-if="result.matchedCount != null"> · 已配对 {{ result.matchedCount }} 对</template>
+          <template v-if="result.matchedCount != null">已配对 {{ result.matchedCount }} 对</template>
+        </p>
+        <p class="meta wc-sub">
+          用时 {{ Math.round(result.durationMs / 1000) }} 秒<template v-if="result.stageCount"> · 第 {{ (result.stageIndex ?? 0) + 1 }}/{{ result.stageCount }} 关</template>
         </p>
         <div class="wc-facts">
           <span v-if="record" class="chip chip--mint">最高分：{{ record.bestScore }}</span>
           <span v-if="record" class="chip">已玩 {{ record.plays }} 次</span>
         </div>
-        <button class="btn btn--primary wc-start" type="button" @click="startGame">再玩一次</button>
+        <button v-if="hasNextLevel" class="btn btn--primary wc-start" type="button" @click="nextLevel">下一关</button>
+        <button class="btn" :class="hasNextLevel ? 'btn--secondary' : 'btn--primary wc-start'" type="button" @click="startGame()">再玩一次</button>
         <button class="btn btn--secondary" type="button" @click="goBack">返回游戏中心</button>
       </div>
     </div>

@@ -9,9 +9,12 @@
 import { computed, onBeforeUnmount, onMounted, ref, shallowRef } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { useApp } from '@/ui/composables/useApp'
+import GamePackSwitch from '@/ui/components/GamePackSwitch.vue'
 import { userText } from '@/ui/composables/errorText'
-import { getEntry, getInstalledPack } from '@/services/content/read'
-import { getWordMedia } from '@/services/content/media'
+import { getInstalledPack } from '@/services/content/read'
+import { loadMediaIndexFromPublic, mediaOfEntry } from '@/services/content/media'
+import { getMany } from '@/platform/idb'
+import type { PoolEntry } from '@/core/pack'
 import { shuffle } from '@/core/listening-match'
 import {
   TOWN3D_GAME_ID,
@@ -21,6 +24,8 @@ import {
   parseTownProgress,
   type Town3DGameWord,
   type Town3DProgress,
+  parseTownResult,
+  type Town3DResult,
 } from '@/core/town-3d'
 import { wordZhOf } from '@/core/word-connect'
 import {
@@ -29,7 +34,7 @@ import {
   type Town3DRecord,
 } from '@/services/game/town-3d'
 
-const GAME_SRC = '/game/town-3d/index.html'
+const GAME_SRC = '/game/town-3d/'
 
 const route = useRoute()
 const router = useRouter()
@@ -41,7 +46,16 @@ const error = ref('')
 const packName = ref('')
 const words = shallowRef<Town3DGameWord[]>([])
 const record = ref<Town3DRecord | null>(null)
-const phase = ref<'intro' | 'playing'>('intro')
+const phase = ref<'intro' | 'playing' | 'result'>('intro')
+const roundResult = ref<Town3DResult | null>(null)
+// 关卡数（用户 2026-12-30 要求「要有下一关」）：每完成一局 +1，结算页据此提供「下一关」。
+const level = ref(1)
+const resultStars = computed(() => {
+  const d = roundResult.value?.delivered ?? 0
+  if (d >= 10) return 3
+  if (d >= 6) return 2
+  return 1
+})
 const sessionId = ref('')
 const iframeKey = ref(0)
 const frameReady = ref(false)
@@ -71,29 +85,25 @@ async function load(): Promise<void> {
     }
     packName.value = pack.name
     const eids = shuffle((pack.words ?? []).map((w) => w.eid)).slice(0, 400)
+    const [index, entries] = await Promise.all([
+      loadMediaIndexFromPublic().catch(() => undefined),
+      getMany<PoolEntry>(db, 'entries', eids),
+    ])
     const collected: Town3DGameWord[] = []
-    const CHUNK = 20
-    for (let i = 0; i < eids.length && collected.length < TOWN3D_MAX_WORDS; i += CHUNK) {
-      const chunk = eids.slice(i, i + CHUNK)
-      const entries = await Promise.all(chunk.map((eid) => getEntry(db, eid)))
-      const pending: Town3DGameWord[] = []
-      for (const entry of entries) {
-        if (!entry) continue
-        const word = String(entry.w ?? '').trim()
-        const zh = wordZhOf(entry as unknown as Record<string, unknown>)
-        if (!word || !zh) continue
-        pending.push({ eid: entry.eid, word, zh, imageUrl: '', audioUrl: '' })
-      }
-      if (!pending.length) continue
-      const medias = await Promise.all(
-        pending.map((item) => getWordMedia(db, item.eid).catch(() => null)),
-      )
-      pending.forEach((item, idx) => {
-        const media = medias[idx]
-        if (media?.image) item.imageUrl = media.image
-        if (media?.wordAudio) item.audioUrl = media.wordAudio
-        collected.push(item)
+    for (const entry of entries) {
+      if (!entry) continue
+      const word = String(entry.w ?? '').trim()
+      const zh = wordZhOf(entry as unknown as Record<string, unknown>)
+      if (!word || !zh) continue
+      const media = mediaOfEntry(index, entry)
+      collected.push({
+        eid: entry.eid,
+        word,
+        zh,
+        imageUrl: media?.image ?? '',
+        audioUrl: media?.wordAudio ?? '',
       })
+      if (collected.length >= TOWN3D_MAX_WORDS) break
     }
     words.value = dedupeTownWords(collected)
     record.value = loadTown3DRecord(packId)
@@ -124,8 +134,14 @@ function sendLaunch(): void {
   frameReady.value = true
 }
 
+function nextLevel(): void {
+  level.value += 1
+  startGame()
+}
+
 function startGame(): void {
   if (!canStart.value) return
+  roundResult.value = null
   sessionId.value = newSessionId()
   frameReady.value = false
   iframeKey.value += 1
@@ -159,6 +175,13 @@ function onMessage(event: MessageEvent): void {
   }
   if (data.type === 'progress') {
     handleProgress(data.payload)
+    return
+  }
+  if (data.type === 'result') {
+    const parsed = parseTownResult(data.payload, { packId, sessionId: sessionId.value })
+    if (!parsed) return
+    roundResult.value = parsed
+    phase.value = 'result'
     return
   }
   if (data.type === 'error') {
@@ -195,7 +218,7 @@ onBeforeUnmount(() => {
       </button>
       <span class="wc-brand"><UIcon name="i-ph-truck" /> 3D 小镇听音送货</span>
       <span class="wc-grow" />
-      <span v-if="packName" class="wc-pack"><UIcon name="i-ph-books" /> {{ packName }}</span>
+      <GamePackSwitch :pack-name="packName" />
     </header>
 
     <div v-if="loading" class="content wc-content" role="status" aria-live="polite" aria-busy="true">
@@ -216,29 +239,47 @@ onBeforeUnmount(() => {
     </div>
 
     <div v-else-if="phase === 'intro'" class="content wc-content">
-      <div class="card wc-card">
-        <img class="wc-cover" src="/game/town-3d/art/town.png" alt="" loading="lazy" />
-        <span class="wc-mark"><UIcon name="i-ph-truck" /></span>
-        <h1 class="wc-title">3D 小镇听音送货</h1>
-        <p class="meta wc-sub">听居民要的单词，从两张词图里选出正确的那张，卡车会把它送到小镇。</p>
-        <div class="wc-facts">
-          <span class="chip chip--mint">词库：{{ packName }}</span>
-          <span class="chip">可用词数：{{ words.length }}</span>
-          <span v-if="record" class="chip">已送达：{{ record.delivered }}</span>
-          <span v-if="record" class="chip">最佳连对：{{ record.bestStreak }}</span>
+      <div class="card wc-card wc-card--intro">
+        <div class="wc-hero wc-hero--shot" aria-hidden="true">
+          <img class="wc-hero__img" src="/game/town-3d/art/town.png" alt="" loading="lazy" />
+          <span class="wc-hero__veil" />
+          <span class="wc-hero__badge"><UIcon name="i-ph-truck" /></span>
         </div>
-        <ul class="wc-howto">
-          <li>点「听一听」播放居民要的单词</li>
-          <li>从两张词图里选出正确的那张，卡车会把它送到居民家</li>
-          <li>选错不扣分，可以再听一次；可用词数取有图有音的单词</li>
-        </ul>
-        <p class="meta">词库跟随背单词当前词库，换词库请回背单词切换。</p>
-        <p v-if="!canStart" class="meta" role="status">
-          当前词库有图有音的单词不足（至少 {{ TOWN3D_MIN_WORDS }} 个），请回背单词切换词库后再试。
-        </p>
-        <button class="btn btn--primary wc-start" type="button" :disabled="!canStart" @click="startGame">
-          开始送货
-        </button>
+        <div class="wc-card__body">
+          <h1 class="wc-title">3D 小镇听音送货</h1>
+          <p class="wc-lead">听单词，选对词图，卡车送货上门；选错不扣分。</p>
+          <div class="wc-facts">
+            <span class="chip">可用词 {{ words.length }}</span>
+            <span v-if="record" class="chip">已送达 {{ record.delivered }}</span>
+            <span v-if="record" class="chip">最佳连对 {{ record.bestStreak }}</span>
+          </div>
+          <button class="btn btn--primary wc-start" type="button" :disabled="!canStart" @click="startGame">
+            开始送货
+          </button>
+          <p v-if="!canStart" class="wc-lead" role="status">
+            当前词库有图有音的单词不足（至少 {{ TOWN3D_MIN_WORDS }} 个），请回背单词切换词库。
+          </p>
+          <button class="wc-link" type="button" @click="goBack">返回游戏中心</button>
+        </div>
+      </div>
+    </div>
+
+    <div v-else-if="phase === 'result' && roundResult" class="content wc-content">
+      <div class="card wc-card">
+        <span class="wc-mark"><UIcon name="i-ph-truck" /></span>
+        <h1 class="wc-title">第 {{ level }} 关送完啦！</h1>
+        <div class="wc-stars" aria-hidden="true">
+          <UIcon v-for="n in 3" :key="n" :name="n <= resultStars ? 'i-ph-star-fill' : 'i-ph-star'" />
+        </div>
+        <p class="wc-score">{{ roundResult.delivered }} 单</p>
+        <p class="meta wc-sub">最佳连对 {{ roundResult.bestStreak }}</p>
+        <p class="meta wc-sub">本局按要求送出 {{ roundResult.delivered }} 单，每单都是听音选图送对门。</p>
+        <div class="wc-facts">
+          <span v-if="record" class="chip chip--mint">累计送达 {{ record.delivered }}</span>
+          <span v-if="record" class="chip">最佳连对 {{ record.bestStreak }}</span>
+        </div>
+        <button class="btn btn--primary wc-start" type="button" @click="nextLevel">下一关</button>
+        <button class="btn btn--secondary" type="button" @click="startGame">再玩本关</button>
         <button class="btn btn--secondary" type="button" @click="goBack">返回游戏中心</button>
       </div>
     </div>

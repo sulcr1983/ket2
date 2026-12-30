@@ -11,84 +11,16 @@ import { useRouter } from 'vue-router'
 import { useApp } from '@/ui/composables/useApp'
 import { userText } from '@/ui/composables/errorText'
 import { listAvailablePacks, type AvailablePack } from '@/services/content/catalog-source'
-import { getGamePackId, setGamePackId } from '@/services/content/catalog'
+import { ensureGamePackId, setGamePackId } from '@/services/content/catalog'
 import { loadWordConnectRecord } from '@/services/game/word-connect-3d'
 import { loadTown3DRecord } from '@/services/game/town-3d'
 import { loadMemoryRecord } from '@/services/game/memory-match'
-import { loadImageChoiceRecord } from '@/services/game/image-choice'
+import { loadWhackRecord } from '@/services/game/whack-a-mole'
+import { preloadGameShell, warmUpGames } from '@/services/game/preload'
+import { GAME_DEFS, type GameDef } from '@/services/game/registry'
 
-type Tone = 'mint' | 'sky' | 'amber' | 'violet'
-
-interface GameCard {
-  id: string
-  name: string
-  sub: string
-  desc: string
-  icon: string
-  cover: string
-  routeName: string
-  tone: Tone
-  ready: boolean
-}
-
-/** 游戏清单：ready 的可进，soon 的占位（即将开放）。 */
-const GAMES: GameCard[] = [
-  {
-    id: 'word-connect-3d',
-    name: '单词连连看',
-    sub: '中英配对 · 3D 棋盘',
-    desc: '在 3D 棋盘上配对英文和中文，连成两折线就能消除。',
-    icon: 'i-ph-puzzle-piece',
-    cover: '/game/hub/board.webp',
-    routeName: 'wordConnect3d',
-    tone: 'amber',
-    ready: true,
-  },
-  {
-    id: 'town-3d',
-    name: '小镇听音送货',
-    sub: '听音选图 · 3D 小镇',
-    desc: '听居民要的单词，从两张词图里选对的，卡车送到他家。',
-    icon: 'i-ph-truck',
-    cover: '/game/hub/town.webp',
-    routeName: 'town3d',
-    tone: 'sky',
-    ready: true,
-  },
-  {
-    id: 'listen-match',
-    name: '听音连单词',
-    sub: '听音拼词 · 四词一局',
-    desc: '听发音，把打乱的单词按正确顺序连起来。',
-    icon: 'i-ph-speaker-high',
-    cover: '/game/hub/listen.webp',
-    routeName: 'listenMatch',
-    tone: 'mint',
-    ready: true,
-  },
-  {
-    id: 'memory-match',
-    name: '翻牌记忆',
-    sub: '词图配对 · 翻牌',
-    desc: '翻开卡片，找出单词和它图片的配对。',
-    icon: 'i-ph-cards',
-    cover: '/game/hub/memory.webp',
-    routeName: 'memoryMatch',
-    tone: 'violet',
-    ready: true,
-  },
-  {
-    id: 'image-choice',
-    name: '听音辨图',
-    sub: '听音选图 · 四选一',
-    desc: '听单词，从四张图里选出正确的那张。',
-    icon: 'i-ph-image',
-    cover: '/game/hub/choice.webp',
-    routeName: 'imageChoice',
-    tone: 'amber',
-    ready: true,
-  },
-]
+/** 游戏清单来自唯一注册表（Phase 3A / D-348）；听音辨图已下架。 */
+const GAMES = GAME_DEFS
 
 const router = useRouter()
 const app = useApp()
@@ -101,17 +33,6 @@ const stats = ref<Record<string, string>>({})
 
 const packName = computed(
   () => packs.value.find((p) => p.packId === packId.value)?.name ?? '',
-)
-const packCount = computed(
-  () => packs.value.find((p) => p.packId === packId.value)?.count ?? 0,
-)
-/** 侧栏用的本包成绩行：只列真实有成绩的玩法，没玩过不编造。 */
-const statRows = computed(() =>
-  GAMES.filter((g) => stats.value[g.id]).map((g) => ({
-    id: g.id,
-    name: g.name,
-    stat: stats.value[g.id],
-  })),
 )
 
 /** 本包游戏成绩：只读本机记录，没玩过就不显示。 */
@@ -128,8 +49,8 @@ function readStats(): void {
   if (town && town.delivered > 0) next['town-3d'] = `已送达 ${town.delivered} 单 · 最佳连对 ${town.bestStreak}`
   const mm = loadMemoryRecord(id)
   if (mm && mm.plays > 0) next['memory-match'] = `最少 ${mm.bestMoves} 步 · 已玩 ${mm.plays} 局`
-  const ic = loadImageChoiceRecord(id)
-  if (ic && ic.plays > 0) next['image-choice'] = `最佳答对 ${ic.bestCorrect} 题 · 已玩 ${ic.plays} 局`
+  const wh = loadWhackRecord(id)
+  if (wh && wh.plays > 0) next['whack-a-mole'] = `最高 ${wh.bestScore} 分 · 已玩 ${wh.plays} 局`
   stats.value = next
 }
 
@@ -148,7 +69,8 @@ async function load(): Promise<void> {
     }
     const all = await listAvailablePacks(db)
     packs.value = all.filter((p) => p.state !== 'available')
-    const stored = await getGamePackId(db)
+    // Phase 3A（D-348）：进入游戏中心时初始化/修复游戏词库指针（只写 currentGamePackId）
+    const stored = await ensureGamePackId(db)
     packId.value =
       stored && packs.value.some((p) => p.packId === stored)
         ? stored
@@ -174,12 +96,17 @@ async function onPackChange(event: Event): Promise<void> {
   }
 }
 
-function openGame(game: GameCard): void {
-  if (!game.ready || !packId.value) return
+function openGame(game: GameDef): void {
+  if (!packId.value) return
+  // 点击即开始预取游戏壳，与路由跳转、宿主页读词库并行
+  void preloadGameShell(game.id)
   router.push({ name: game.routeName, params: { packId: packId.value } })
 }
 
-onMounted(load)
+onMounted(() => {
+  void load()
+  warmUpGames()
+})
 </script>
 
 <template>
@@ -230,17 +157,14 @@ onMounted(load)
     </div>
 
     <div v-else class="content wc-content">
-      <div class="gm-layout">
-        <div class="gm-main">
-      <p class="meta gh-hint">所有游戏都用「{{ packName }}」练习；切换词库不影响背单词进度。</p>
       <div class="gh-grid">
         <button
           v-for="g in GAMES"
           :key="g.id"
           class="card gh-card"
-          :class="{ 'gh-card--soon': !g.ready }"
           type="button"
-          :disabled="!g.ready"
+          @pointerenter="preloadGameShell(g.id)"
+          @focus="preloadGameShell(g.id)"
           @click="openGame(g)"
         >
           <span class="gh-cover">
@@ -254,27 +178,9 @@ onMounted(load)
             <span class="entry__sub">{{ g.sub }}</span>
             <span class="gh-card__desc">{{ g.desc }}</span>
             <span v-if="stats[g.id]" class="chip chip--mint gh-card__stat">{{ stats[g.id] }}</span>
-            <span v-else-if="!g.ready" class="chip">即将开放</span>
           </span>
         </button>
       </div>
-        </div>
-        <aside class="gm-side" aria-label="本包游戏成绩与说明">
-          <p class="gm-side__title">当前词库</p>
-          <div class="gm-side__row">
-            <span>{{ packName }}</span>
-            <span class="gm-side__val">{{ packCount }}</span>
-          </div>
-          <p class="gm-side__title">本包成绩</p>
-          <p v-if="!statRows.length" class="gm-side__note">还没有成绩记录，玩一局就会出现在这里。</p>
-          <div v-for="r in statRows" :key="r.id" class="gm-side__row">
-            <span>{{ r.name }}</span>
-            <span class="gm-side__stat">{{ r.stat }}</span>
-          </div>
-          <p class="gm-side__note">成绩只存本机，按词库包分别记录；游戏不改动背单词进度与学习记录。</p>
-        </aside>
-      </div>
-      <p class="meta gh-foot">成绩只存本机，按词库包分别记录；游戏不改动背单词进度与学习记录。</p>
     </div>
   </section>
 </template>

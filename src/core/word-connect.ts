@@ -32,6 +32,8 @@ export interface WordConnectResult {
   score: number
   durationMs: number
   matchedCount?: number
+  stageIndex?: number
+  stageCount?: number
   playedAt: number
 }
 
@@ -91,6 +93,14 @@ export function parseWordConnectResult(
     typeof r.matchedCount === 'number' && Number.isFinite(r.matchedCount) && r.matchedCount >= 0
       ? Math.floor(r.matchedCount)
       : undefined
+  const stageIndex =
+    typeof r.stageIndex === 'number' && Number.isFinite(r.stageIndex) && r.stageIndex >= 0
+      ? Math.floor(r.stageIndex)
+      : undefined
+  const stageCount =
+    typeof r.stageCount === 'number' && Number.isFinite(r.stageCount) && r.stageCount > 0
+      ? Math.floor(r.stageCount)
+      : undefined
   const result: WordConnectResult = {
     gameId: WORD_CONNECT_GAME_ID,
     packId: r.packId as string,
@@ -102,5 +112,7 @@ export function parseWordConnectResult(
   }
   if (reason !== undefined) result.reason = reason
   if (matchedCount !== undefined) result.matchedCount = matchedCount
+  if (stageIndex !== undefined) result.stageIndex = stageIndex
+  if (stageCount !== undefined) result.stageCount = stageCount
   return result
 }

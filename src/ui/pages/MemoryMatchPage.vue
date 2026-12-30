@@ -8,9 +8,12 @@
 import { computed, onBeforeUnmount, onMounted, ref, shallowRef } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { useApp } from '@/ui/composables/useApp'
+import GamePackSwitch from '@/ui/components/GamePackSwitch.vue'
 import { userText } from '@/ui/composables/errorText'
-import { getEntry, getInstalledPack } from '@/services/content/read'
-import { getWordMedia } from '@/services/content/media'
+import { getInstalledPack } from '@/services/content/read'
+import { loadMediaIndexFromPublic, mediaOfEntry } from '@/services/content/media'
+import { getMany } from '@/platform/idb'
+import type { PoolEntry } from '@/core/pack'
 import { shuffle } from '@/core/listening-match'
 import { wordZhOf } from '@/core/word-connect'
 import {
@@ -71,26 +74,22 @@ async function load(): Promise<void> {
     }
     packName.value = pack.name
     const eids = shuffle((pack.words ?? []).map((w) => w.eid)).slice(0, 200)
+    const [index, entries] = await Promise.all([
+      loadMediaIndexFromPublic().catch(() => undefined),
+      getMany<PoolEntry>(db, 'entries', eids),
+    ])
     const collected: MemoryWord[] = []
-    const CHUNK = 20
-    for (let i = 0; i < eids.length && collected.length < MEMORY_MAX_PAIRS * 2; i += CHUNK) {
-      const entries = await Promise.all(eids.slice(i, i + CHUNK).map((eid) => getEntry(db, eid)))
-      const pending: MemoryWord[] = []
-      for (const entry of entries) {
-        if (!entry) continue
-        const en = String(entry.w ?? '').trim()
-        const zh = wordZhOf(entry as unknown as Record<string, unknown>)
-        if (!en || !zh) continue
-        pending.push({ eid: entry.eid, en, zh })
-      }
-      if (!pending.length) continue
-      const medias = await Promise.all(pending.map((w) => getWordMedia(db, w.eid).catch(() => null)))
-      pending.forEach((w, idx) => {
-        const media = medias[idx]
-        if (media?.image) w.image = media.image
-        if (media?.wordAudio) w.audio = media.wordAudio
-        collected.push(w)
-      })
+    for (const entry of entries) {
+      if (!entry) continue
+      const en = String(entry.w ?? '').trim()
+      const zh = wordZhOf(entry as unknown as Record<string, unknown>)
+      if (!en || !zh) continue
+      const media = mediaOfEntry(index, entry)
+      const w: MemoryWord = { eid: entry.eid, en, zh }
+      if (media?.image) w.image = media.image
+      if (media?.wordAudio) w.audio = media.wordAudio
+      collected.push(w)
+      if (collected.length >= MEMORY_MAX_PAIRS * 2) break
     }
     words.value = collected
     record.value = loadMemoryRecord(packId)
@@ -191,7 +190,7 @@ onBeforeUnmount(clearFlipTimer)
       </button>
       <span class="wc-brand"><UIcon name="i-ph-cards" /> 翻牌记忆</span>
       <span class="wc-grow" />
-      <span v-if="packName" class="wc-pack"><UIcon name="i-ph-books" /> {{ packName }}</span>
+      <GamePackSwitch :pack-name="packName" />
     </header>
 
     <div v-if="loading" class="content wc-content" role="status" aria-live="polite" aria-busy="true">
@@ -211,31 +210,31 @@ onBeforeUnmount(clearFlipTimer)
     </div>
 
     <div v-else-if="phase === 'intro'" class="content wc-content">
-      <div class="card wc-card">
-        <span class="wc-mark"><UIcon name="i-ph-cards" /></span>
-        <h1 class="wc-title">翻牌记忆</h1>
-        <p class="meta wc-sub">翻开卡片，把英文和它的中文（或图片）配成一对。</p>
-        <div class="wc-facts">
-          <span class="chip chip--mint">词库：{{ packName }}</span>
-          <span class="chip">可用词数：{{ words.length }}</span>
-          <span v-if="record" class="chip">最佳步数：{{ record.bestMoves }}</span>
+      <div class="card wc-card wc-card--intro">
+        <div class="wc-hero wc-hero--shot" aria-hidden="true">
+          <img class="wc-hero__img" src="/game/hub/memory.webp" alt="" loading="lazy" />
+          <span class="wc-hero__veil" />
+          <span class="wc-hero__badge"><UIcon name="i-ph-cards" /></span>
         </div>
-        <ul class="wc-howto">
-          <li>点一张卡翻开，再点另一张找它的配对</li>
-          <li>配对了会保持翻开并读出发音，配不上会自动翻回</li>
-          <li>全部配完就过关，步数越少越厉害</li>
-        </ul>
-        <p v-if="!canStart" class="meta" role="status">
-          当前词库有中英文的词不足，请回游戏中心切换词库。
-        </p>
-        <button class="btn btn--primary wc-start" type="button" :disabled="!canStart" @click="startGame">
-          开始翻牌
-        </button>
-        <button class="btn btn--secondary" type="button" @click="goBack">返回游戏中心</button>
+        <div class="wc-card__body">
+          <h1 class="wc-title">翻牌记忆</h1>
+          <p class="wc-lead">翻开卡片，配对英文与中文；步数越少越厉害。</p>
+          <div class="wc-facts">
+            <span class="chip">可用词 {{ words.length }}</span>
+            <span v-if="record" class="chip">最佳 {{ record.bestMoves }} 步</span>
+          </div>
+          <button class="btn btn--primary wc-start" type="button" :disabled="!canStart" @click="startGame">
+            开始翻牌
+          </button>
+          <p v-if="!canStart" class="wc-lead" role="status">
+            当前词库有中英文的词不足，请回游戏中心切换词库。
+          </p>
+          <button class="wc-link" type="button" @click="goBack">返回游戏中心</button>
+        </div>
       </div>
     </div>
 
-    <div v-else-if="phase === 'playing'" class="content wc-content">
+    <div v-else-if="phase === 'playing'" class="content wc-content mm-play">
       <div class="gm-layout">
         <div class="gm-main">
       <div class="mm-hud">
@@ -308,7 +307,8 @@ onBeforeUnmount(clearFlipTimer)
           <UIcon v-for="n in 3" :key="n" :name="stars(n) ? 'i-ph-star-fill' : 'i-ph-star'" />
         </div>
         <p class="wc-score">{{ moves }} 步</p>
-        <p class="meta wc-sub">词库：{{ packName }} · 共 {{ pairsTotal }} 对</p>
+        <p class="meta wc-sub">共 {{ pairsTotal }} 对</p>
+        <p class="meta wc-sub">平均 {{ (moves / Math.max(1, pairsTotal)).toFixed(1) }} 步配对 · 最少 {{ pairsTotal }} 步</p>
         <div class="wc-facts">
           <span v-if="record" class="chip chip--mint">最佳步数：{{ record.bestMoves }}</span>
           <span v-if="record" class="chip">已玩 {{ record.plays }} 局</span>

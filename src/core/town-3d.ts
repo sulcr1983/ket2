@@ -54,6 +54,31 @@ function nonNegativeInt(value: unknown): number | null {
   return Math.floor(value)
 }
 
+/** 单局结果（送达 N 单结束）：只在 status === 'completed' 且数值合法时接受。 */
+export interface Town3DResult {
+  delivered: number
+  streak: number
+  bestStreak: number
+}
+
+/** 校验 iframe 回传的单局结算：来源会话、结构、状态与数值范围不合法则丢弃。 */
+export function parseTownResult(
+  raw: unknown,
+  expected: { packId: string; sessionId: string },
+): Town3DResult | null {
+  if (!raw || typeof raw !== 'object') return null
+  const r = raw as Record<string, unknown>
+  if (r.gameId !== TOWN3D_GAME_ID) return null
+  if (r.packId !== expected.packId || r.sessionId !== expected.sessionId) return null
+  if (r.status !== 'completed') return null
+  const delivered = nonNegativeInt(r.delivered)
+  const streak = nonNegativeInt(r.streak)
+  const bestStreak = nonNegativeInt(r.bestStreak)
+  if (delivered === null || streak === null || bestStreak === null) return null
+  if (delivered <= 0) return null
+  return { delivered, streak, bestStreak }
+}
+
 /** 校验 iframe 回传的进度消息：来源会话、结构与数值范围不合法则丢弃。 */
 export function parseTownProgress(
   raw: unknown,

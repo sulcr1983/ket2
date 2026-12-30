@@ -6965,7 +6965,7 @@ button.slot {
 }
 
 /* ===== 听音连单词（D-314 / D-318 顺序出题） ===== */
-.lm-screen { --lm-row: calc(var(--tap-btn) + var(--space-2)); padding-bottom: var(--space-6); background: var(--ambient-bg-game); background-attachment: fixed; min-height: 100dvh; }
+.lm-screen { --lm-row: calc(var(--tap-btn) + var(--space-2)); --lm-audio-size: var(--tap-btn); padding-bottom: var(--space-6); background: var(--ambient-bg-game); background-attachment: fixed; min-height: 100dvh; }
 .lm-topbar { display: flex; align-items: center; gap: var(--space-2); padding: var(--space-3) var(--space-4); }
 .lm-brand { display: inline-flex; align-items: center; gap: var(--space-1); font-weight: var(--fw-bold); font-size: var(--fs-h2); color: var(--color-text); }
 .lm-brand svg { width: var(--icon-md); height: var(--icon-md); color: var(--color-primary); }
@@ -7010,7 +7010,7 @@ button.slot {
 .lm-status--main { flex-wrap: wrap; justify-content: flex-start; }
 
 /* 棋盘卡（三轨） */
-.lm-card { position: relative; display: grid; grid-template-columns: var(--lm-row) minmax(var(--space-5), 1fr) minmax(0, 56%); gap: var(--space-6) var(--space-3); padding: var(--space-4); border-radius: calc(var(--radius-card) * 1.12); background: linear-gradient(160deg, var(--color-surface), var(--color-accent-sky-container)); box-shadow: var(--shadow-tint-sky), inset 0 1px 0 var(--glass-highlight); overflow: hidden; }
+.lm-card { position: relative; display: grid; grid-template-columns: var(--lm-audio-size) minmax(var(--space-5), 1fr) minmax(0, 56%); gap: var(--space-6) var(--space-3); padding: var(--space-4); border-radius: calc(var(--radius-card) * 1.12); background: linear-gradient(160deg, var(--color-surface), var(--color-accent-sky-container)); box-shadow: var(--shadow-tint-sky), inset 0 1px 0 var(--glass-highlight); overflow: hidden; }
 .lm-lines { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; z-index: var(--z-content); }
 .lm-line { fill: none; stroke: var(--tone); stroke-width: calc(var(--border-w) * 3); stroke-linecap: round; opacity: .7; animation: lm-line-in var(--dur-draw) var(--ease-out) both; }
 .lm-col { position: relative; z-index: var(--z-sticky); display: flex; flex-direction: column; gap: var(--space-6); min-width: 0; }
@@ -7024,7 +7024,7 @@ button.slot {
 .tone-violet { --tone: var(--color-accent-violet); --tone-bg: var(--color-accent-violet-container); --tone-line: var(--color-accent-violet-border); --tone-shadow: var(--shadow-tint-violet); }
 
 /* 左：浅色糖果圆喇叭 */
-.lm-audio { position: relative; display: grid; place-items: center; width: var(--lm-row); height: var(--lm-row); flex: none; border-radius: var(--radius-pill); cursor: pointer; color: var(--tone); background: var(--tone-bg); border: calc(var(--border-w) * 2) solid var(--tone-line); box-shadow: inset 0 1px 0 var(--glass-highlight), var(--tone-shadow); transition: transform var(--dur-fast) var(--ease-spring), box-shadow var(--dur-fast) var(--ease-out), opacity var(--dur-base) var(--ease-out); }
+.lm-audio { position: relative; display: grid; place-items: center; width: var(--lm-audio-size); height: var(--lm-audio-size); flex: none; border-radius: var(--radius-pill); cursor: pointer; color: var(--tone); background: var(--tone-bg); border: calc(var(--border-w) * 2) solid var(--tone-line); box-shadow: inset 0 1px 0 var(--glass-highlight), var(--tone-shadow); transition: transform var(--dur-fast) var(--ease-spring), box-shadow var(--dur-fast) var(--ease-out), opacity var(--dur-base) var(--ease-out); }
 .lm-audio svg { width: var(--icon-md); height: var(--icon-md); }
 .lm-audio.is-current { transform: scale(1.06); box-shadow: 0 0 0 calc(var(--border-w) * 4) var(--tone-bg), 0 0 0 calc(var(--border-w) * 5) var(--tone), var(--tone-shadow); animation: lm-breathe var(--dur-loop) var(--ease-in-out) infinite; }
 .lm-audio.is-matched { opacity: .35; pointer-events: none; }
@@ -7069,7 +7069,7 @@ button.slot {
 @keyframes lm-done-in { from { opacity: 0; transform: scale(.92); } to { opacity: 1; transform: scale(1); } }
 
 @container app (min-width: 768px) {
-  .lm-screen { --lm-row: calc(var(--tap-opt) + var(--space-4)); }
+  .lm-screen { --lm-row: calc(var(--tap-opt) + var(--space-4)); --lm-audio-size: var(--tap-opt); }
   .lm-content { padding: var(--space-5) var(--space-4); }
   /* D-331：竖屏平板（768–1023）改单列——右侧「本轮信息/当前词库」不再占右栏，
      工具行与状态行回到顶部（原本只在手机档显示），棋盘独占整宽、下面更充实；
@@ -7080,7 +7080,7 @@ button.slot {
   .lm-card { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--space-5); padding: var(--space-5); }
   .lm-col--right { grid-column: 2; }
   .lm-main-col > .lm-card { flex: 1 1 auto; }
-  .lm-audio { width: var(--lm-row); height: var(--lm-row); }
+  .lm-audio { width: var(--lm-audio-size); height: var(--lm-audio-size); }
   .lm-word { min-height: var(--lm-row); }
   .lm-col { gap: var(--space-5); }
   /* D-324：平板提示条一行展示（单词 · 中文 · 大概内容），太长再自动折行居中 */
@@ -7091,7 +7091,9 @@ button.slot {
    控件放大到平板尺寸（行高 94、单词 --fs-h1、喇叭图标 --icon-lg）、行距受控、整体安全居中（溢出退贴顶）；
    顶部工具行/状态条同步放大（最小 44 触控）。 */
 @container app (min-width: 768px) and (max-width: 1023px) {
-  .lm-screen { --lm-row: calc(var(--tap-opt) * 2 + var(--space-2)); }
+  /* 竖屏平板原把喇叭撑到 tap-opt*2+space-2（132px），过大且喧宾夺主；
+     行高保持宽松，喇叭收到 tap-opt+space-2（约 70px），一屏仍在 44px 触控之上。 */
+  .lm-screen { --lm-row: calc(var(--tap-opt) * 2 + var(--space-2)); --lm-audio-size: calc(var(--tap-opt) + var(--space-2)); }
   .lm-content { justify-content: safe center; }
   .lm-layout { flex: 0 0 auto; }
   .lm-main-col { flex: 0 0 auto; gap: var(--space-4); }
@@ -7192,10 +7194,88 @@ button.slot {
   .gm-layout { grid-template-columns: minmax(0, 1fr) minmax(260px, 320px); }
 }
 
+/* ===== 打地鼠三端布局（spec 14 §1 原则 9 / §2.6.1：移动端单列 / 平板竖屏主区+侧栏 / 平板横屏主区+辅助栏） ===== */
+.wc-layout { display: flex; flex-direction: column; gap: var(--space-3); width: 100%; max-width: var(--content-max); }
+.wc-layout--play { flex: 1 1 auto; min-height: 0; align-items: stretch; max-width: 1000px; }
+.wc-main { min-width: 0; }
+.wc-layout--play .wc-main { display: flex; flex-direction: column; flex: 1 1 auto; min-height: 0; align-self: stretch; }
+.wc-card__body { display: flex; flex-direction: column; align-items: center; gap: var(--space-3); width: 100%; min-width: 0; }
+.wc-content--play { overflow: hidden; }
+
+/* ===== 游戏介绍页统一结构（六款共用；spec 14 §2.15 模块层） =====
+   真实游戏画面做大视觉主区，徽标叠加其上（不再另放 wc-mark），
+   说明压成一行 lead，主按钮唯一强 CTA，返回降级为文字链接。 */
+.wc-hero--shot { height: 168px; background: linear-gradient(160deg, var(--color-primary), var(--color-primary-deep)); }
+.wc-hero__img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.wc-hero__veil { position: absolute; inset: 0; background: linear-gradient(180deg, color-mix(in srgb, var(--color-primary-deep) 6%, transparent) 0%, color-mix(in srgb, var(--color-primary-deep) 54%, transparent) 100%); }
+.wc-hero__badge { position: absolute; left: var(--space-3); bottom: var(--space-3); display: grid; place-items: center; width: var(--tap-opt); height: var(--tap-opt); border-radius: calc(var(--radius-ctl) * 1.2); color: var(--color-on-primary); background: var(--glass-fill); border: var(--border-w) solid var(--glass-border); box-shadow: var(--shadow-card); }
+.wc-hero__badge svg { width: var(--icon-lg); height: var(--icon-lg); }
+.wc-lead { margin: 0; font-size: var(--fs-body); line-height: var(--lh-body); color: var(--color-text-muted); text-align: center; }
+.wc-link { align-self: center; border: none; background: transparent; font-family: inherit; font-size: var(--fs-meta); font-weight: var(--fw-semibold); color: var(--color-text-muted); min-height: var(--tap-btn); padding: var(--space-2) var(--space-3); cursor: pointer; text-decoration: underline; text-underline-offset: var(--space-1); }
+.wc-link:hover { color: var(--color-primary); }
+.wc-side { text-align: left; }
+
+@container app (min-width: 768px) {
+  .wc-layout { max-width: var(--content-max-wide); }
+  .wc-layout--play { max-width: 1000px; }
+  .wc-stage { align-items: stretch; justify-content: stretch; }
+  .wc-frame { flex: 1 1 auto; height: 100%; }
+}
+
+/* 平板竖屏：介绍卡横向化（视觉主区左、内容右），移动端仍为单列 */
+@container app (min-width: 768px) {
+  .wc-card--intro { flex-direction: row; align-items: stretch; gap: var(--space-5); text-align: left; }
+  .wc-card--intro .wc-hero { flex: 0 0 216px; width: 216px; max-width: 216px; height: auto; min-height: 180px; }
+  .wc-card--intro .wc-card__body { flex: 1 1 0; align-items: flex-start; text-align: left; min-width: 0; }
+  .wc-card--intro .wc-lead { text-align: left; }
+  .wc-card--intro .wc-facts { justify-content: flex-start; }
+  .wc-card--intro .wc-link { align-self: flex-start; }
+}
+
+/* 平板横屏：视觉主区更宽，结算卡横向化（D-343 / D-344 口径） */
+@container app (min-width: 1024px) and (orientation: landscape) {
+  .wc-card--intro .wc-hero { flex: 0 0 268px; width: 268px; max-width: 268px; }
+  .wc-card--result { max-width: 560px; margin-inline: auto; flex-direction: column; align-items: center; text-align: center; }
+  .wc-card--result .wc-mark { flex: 0 0 auto; }
+  .wc-card--result .wc-card__body { align-items: center; text-align: center; }
+}
+
 /* ===== 游戏中心（D-337：游戏独立成顶层 tab） ===== */
-.gh-packbar { display: inline-flex; align-items: center; gap: var(--space-1); padding: var(--space-1) var(--space-3); border-radius: var(--radius-pill); background: var(--color-surface); border: var(--border-w) solid var(--glass-border); font-size: var(--fs-meta); color: var(--color-text-muted); }
+.gh-packbar {
+  display: inline-flex; align-items: center; gap: var(--space-1);
+  padding: var(--space-1) var(--space-3);
+  border-radius: var(--radius-pill);
+  /* 玻璃层（spec 14 §2.13）：玻璃填充 + 斜向 gloss + 上沿亮边 + 内高光/内暗边 + 落地阴影。
+     与 .card 同一配方，只换圆角；内容卡不用实时 backdrop-filter。 */
+  background: var(--glass-gloss), var(--glass-fill);
+  border: var(--border-w) solid var(--glass-border);
+  border-top-color: var(--glass-border-strong);
+  box-shadow:
+    inset 0 var(--border-w) 0 var(--glass-highlight),
+    inset 0 calc(var(--border-w) * -1) 0 var(--glass-shade),
+    var(--shadow-card);
+  font-size: var(--fs-meta);
+  color: var(--color-text-muted);
+}
 .gh-packbar svg { width: var(--icon-md); height: var(--icon-md); flex: none; color: var(--color-primary); }
 .gh-select { font-family: inherit; font-size: var(--fs-meta); font-weight: var(--fw-bold); color: var(--color-primary); background: transparent; border: none; max-width: 19rem; padding: 0; cursor: pointer; }
+/* 游戏页内统一词库入口（Game QA Round 1.2）：当前词库下拉 + 去商店按钮 */
+.gp-pack { display: inline-flex; align-items: center; gap: var(--space-1); min-width: 0; }
+.gp-pack__store {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: var(--icon-btn); height: var(--icon-btn); padding: 0;
+  border-radius: var(--radius-pill);
+  background: var(--glass-gloss), var(--glass-fill);
+  border: var(--border-w) solid var(--glass-border);
+  border-top-color: var(--glass-border-strong);
+  box-shadow:
+    inset 0 var(--border-w) 0 var(--glass-highlight),
+    inset 0 calc(var(--border-w) * -1) 0 var(--glass-shade),
+    var(--shadow-card);
+  color: var(--color-primary);
+  cursor: pointer;
+}
+.gp-pack__store svg { width: var(--icon-md); height: var(--icon-md); }
 .gh-hint { margin: 0; text-align: center; }
 .gh-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-3); width: 100%; max-width: var(--content-max); }
 .gh-card { align-items: stretch; text-align: left; gap: 0; padding: 0; overflow: hidden; cursor: pointer; }
@@ -7245,6 +7325,23 @@ button.slot {
   .mm-grid { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: var(--space-3); }
 }
 
+/* 翻牌记忆 playing：牌阵撑满可用高度并垂直居中，消除下方大片空白（D-348） */
+.mm-play .gm-layout { flex: 1 1 auto; min-height: 0; align-items: stretch; }
+.mm-play .gm-main { flex: 1 1 auto; min-height: 0; justify-content: center; }
+.mm-play .mm-grid { margin-inline: auto; }
+
+/* 翻牌记忆：牌阵优先占满主区（用户 2026-12-30：右侧说明挡住牌面，牌太小看不清）。
+   做法：playing 阶段只用单列，隐藏右栏；步数/已配对回到顶部内联 HUD；
+   牌阵宽度改为「按可用高度反推」，保证卡片 3:4 不被压扁也不会纵向溢出。 */
+.mm-play .gm-layout { grid-template-columns: minmax(0, 1fr); }
+.mm-play .gm-side { display: none; }
+.mm-play .mm-hud { display: flex; }
+.mm-play .mm-grid {
+  width: 100%;
+  max-width: min(100%, calc(100dvh - 260px));
+  margin-inline: auto;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .mm-card__inner { transition: none; }
 }
@@ -7274,7 +7371,36 @@ button.slot {
   .ic-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 }
 
+/* ===== 英语打地鼠视觉升级（Phase 2C-B） ===== */
+/* 游戏专属色板：洞口与地鼠（与 public/game/whack-a-mole 的 PALETTE 同源；见 spec 14 §2.15） */
+.wc-hero {
+  --wc-hole-core: #2e170a;
+  --wc-hole-mid: #5a321a;
+  --wc-hole-rim: #9a6239;
+  --wc-hole-line: #704126;
+  --wc-hole-border: 3px;
+  --wc-hole-shadow: inset 0 6px 8px rgba(0,0,0,.45);
+  --wc-mole-ear: #c38650;
+  --wc-mole-line: #63381c;
+  --wc-mole-ear-inner: #f2b4a6;
+  --wc-mole-body: #bd7d47;
+  --wc-mole-highlight: #f3c894;
+  --wc-mole-belly: #f0cda7;
+  --wc-mole-eye: #2b1a10;
+  --wc-mole-white: #fff;
+  --wc-mole-blush: #ff9d92;
+  --wc-mole-nose: #ff9a91;
+  --wc-mole-tooth-line: #e6d5c0;
+  position: relative; width: 100%; max-width: var(--content-max); height: 132px; border-radius: var(--radius-card); border: var(--border-w) solid var(--glass-border); background: linear-gradient(180deg, var(--color-accent-sky), var(--color-surface)); overflow: hidden;
+}
+.wc-hero__mole { position: absolute; left: 50%; top: 6px; width: 104px; height: 98px; transform: translateX(-50%); animation: wc-hero-bob 2.6s ease-in-out infinite; }
+.wc-hero__hole { position: absolute; left: 50%; bottom: 8px; width: 148px; height: 32px; border-radius: 50%; transform: translateX(-50%); background: radial-gradient(ellipse at 50% 42%, var(--wc-hole-core) 0 52%, var(--wc-hole-mid) 53% 76%, var(--wc-hole-rim) 77% 100%); border: var(--wc-hole-border) solid var(--wc-hole-line); box-shadow: var(--wc-hole-shadow); }
+@keyframes wc-hero-bob { 0%, 100% { transform: translateX(-50%) translateY(0); } 50% { transform: translateX(-50%) translateY(-6px); } }
+.wc-result-panel { display: flex; flex-direction: column; align-items: center; gap: var(--space-1); width: 100%; padding: var(--space-2) var(--space-3); border-radius: var(--radius-card); background: var(--color-primary-container); }
+.wc-result-panel .wc-stars svg { width: var(--icon-lg); height: var(--icon-lg); }
+
 @media (prefers-reduced-motion: reduce) {
   .ic-opt { transition: none; }
   .ic-opt:active { transform: none; }
+  .wc-hero__mole { animation: none; }
 }
