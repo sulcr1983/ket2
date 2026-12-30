@@ -1,4 +1,5 @@
 import { compareVersions, hasQuizModule } from '@/core/pack'
+import { contentUrl } from '@/platform/content-base'
 import { getAll } from '@/platform/idb'
 import { quizPackMetaOf, type QuizPackMeta, type QuizPackRecord } from './quiz'
 
@@ -55,6 +56,43 @@ export const QUIZ_PACK_SOURCES: readonly QuizPackSource[] = [
   },
 ]
 
+export interface QuizPackCatalog {
+  schemaVersion?: number
+  generatedAt?: string
+  packs?: QuizPackSource[]
+}
+
+function isValidQuizSource(value: unknown): value is QuizPackSource {
+  if (!value || typeof value !== 'object') return false
+  const item = value as Record<string, unknown>
+  return (
+    typeof item.packId === 'string' &&
+    item.packId.length > 0 &&
+    typeof item.version === 'string' &&
+    item.version.length > 0 &&
+    typeof item.name === 'string' &&
+    typeof item.baseUrl === 'string' &&
+    item.baseUrl.length > 0
+  )
+}
+
+let cachedQuizSources: Promise<readonly QuizPackSource[]> | null = null
+
+/**
+ * 拉取真题包目录（D-268 同模式）：`/content/quiz-catalog.json`（构建生成，可列多个包，走 R2）→
+ * 失败/为空回退常量 `QUIZ_PACK_SOURCES`（离线健身的旧部署兜底）。命中时目录即真源，新增真题免改前端。
+ */
+export function loadQuizPackSourcesFromPublic(): Promise<readonly QuizPackSource[]> {
+  cachedQuizSources ??= fetch(contentUrl('/content/quiz-catalog.json'))
+    .then((response) => (response.ok ? (response.json() as Promise<QuizPackCatalog>) : undefined))
+    .then((catalog) => {
+      const packs = (catalog?.packs ?? []).filter(isValidQuizSource)
+      return packs.length ? packs : QUIZ_PACK_SOURCES
+    })
+    .catch(() => QUIZ_PACK_SOURCES)
+  return cachedQuizSources
+}
+
 export type AvailableQuizPackState = 'available' | 'installed' | 'needsUpdate'
 
 export interface AvailableQuizPack extends QuizPackSource {
@@ -75,7 +113,8 @@ export async function listAvailableQuizPacks(db: IDBDatabase): Promise<Available
   const result: AvailableQuizPack[] = []
   const seen = new Set<string>()
 
-  for (const source of QUIZ_PACK_SOURCES) {
+  const sources = await loadQuizPackSourcesFromPublic()
+  for (const source of sources) {
     if (seen.has(source.packId)) continue
     seen.add(source.packId)
     const installed = localById.get(source.packId)

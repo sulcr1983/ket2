@@ -32,6 +32,8 @@ const props = withDefaults(
     rightLabel?: string
     /** 横屏右侧步骤提示栏（词卡 / 朗读等页内容重复时关闭） */
     showAside?: boolean
+    /** 加载中：仅真正准备数据时显示「准备中」；空结果 / 异常不应显示 */
+    loading?: boolean
   }>(),
   {
     canSkip: true,
@@ -41,6 +43,7 @@ const props = withDefaults(
     rightIcon: '',
     rightLabel: '',
     showAside: true,
+    loading: false,
   },
 )
 
@@ -57,9 +60,10 @@ const pct = computed(() => {
   return Math.min(100, Math.round((props.index / props.total) * 100))
 })
 
-const countText = computed(() =>
-  props.total > 0 ? `第 ${props.index} / ${props.total} 词` : '准备中',
-)
+const countText = computed(() => {
+  if (props.loading) return '准备中'
+  return props.total > 0 ? `第 ${props.index} / ${props.total} 词` : ''
+})
 
 /** 横屏 learn-rail 的本轮统计（原型 aside.learn-rail） */
 const session = useLearningSession()
@@ -86,8 +90,8 @@ const compactStatus = computed(() =>
       </button>
 
       <div class="learnbar__mid">
-        <span class="learnbar__count">{{ countText }}</span>
-        <div class="progress">
+        <span v-if="countText" class="learnbar__count">{{ countText }}</span>
+        <div v-if="loading || total > 0" class="progress">
           <span class="progress__fill" :style="{ '--p': pct + '%' }" />
         </div>
       </div>
@@ -110,7 +114,7 @@ const compactStatus = computed(() =>
       <div class="learn-wrap">
         <!-- 横屏（≥1024 landscape）的「本轮信息栏」：本轮 / 已完成 / 已跳过 / 今日新词 竖排 4 项
              （spec 14 学习四关横屏骨架：进度信息栏 + 主区）。手机 / 竖屏隐藏，改由顶部一行 .learn-status 承担。 -->
-        <aside class="learn-rail" aria-label="本轮信息">
+        <aside v-if="total > 0" class="learn-rail" aria-label="本轮信息">
           <span class="card__title">本轮学习</span>
           <div class="stat stat--mint">
             <div class="stat__value">{{ total }}</div>
@@ -131,7 +135,7 @@ const compactStatus = computed(() =>
         </aside>
 
         <div class="learn-col">
-          <p class="meta learn-status" role="status">{{ compactStatus }}</p>
+          <p v-if="total > 0" class="meta learn-status" role="status">{{ compactStatus }}</p>
           <div class="learn-body">
             <slot />
           </div>
@@ -153,7 +157,7 @@ const compactStatus = computed(() =>
         跳过
       </button>
       <!-- 跳过会写错题本，这条后果必须在按钮上可被读屏关联（T-065 自解释） -->
-      <span id="learn-skip-hint" class="sr-only">
+      <span v-if="canSkip" id="learn-skip-hint" class="sr-only">
         跳过会把这个词放进错题本，先不算答错；不影响本次进度。
       </span>
       <span class="learn-foot__spacer" aria-hidden="true"></span>

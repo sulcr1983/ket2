@@ -219,7 +219,7 @@ export async function downloadPack(
         ...(options.signal ? { signal: options.signal } : {}),
         ...(options.now !== undefined ? { now: options.now } : {}),
       })
-      if (result.installed) void prefetchPackMedia(db, result.packId).catch(() => {})
+      if (result.installed) void prefetchPackMedia(db, result.packId, { lowPriority: true }).catch(() => {})
       return {
         installed: result.installed,
         skipped: false,
@@ -279,7 +279,7 @@ export async function downloadPack(
     onProgress: (p) =>
       options.onProgress?.({ phase: 'entries', received: p.done, total: p.total }),
   })
-  if (result.installed) void prefetchPackMedia(db, result.packId).catch(() => {})
+  if (result.installed) void prefetchPackMedia(db, result.packId, { lowPriority: true }).catch(() => {})
   return {
     installed: result.installed,
     skipped: false,

@@ -9,6 +9,7 @@ export const CATALOG_KEYS = [
   'pack-catalog.json',
   'reading-catalog.json',
   'speaking-catalog.json',
+  'quiz-catalog.json',
   'media-index.json',
   'image-choice-words.json',
 ]

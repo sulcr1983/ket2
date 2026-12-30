@@ -269,7 +269,7 @@ export function buildContentPlan({ root, outDir = 'delivery/r2-content', now = n
 
   /* ---------- 5) 引用完整性：catalog → packs / pool ---------- */
   const catalogEntryCounts = {}
-  for (const name of ['pack-catalog.json', 'reading-catalog.json', 'speaking-catalog.json']) {
+  for (const name of ['pack-catalog.json', 'reading-catalog.json', 'speaking-catalog.json', 'quiz-catalog.json']) {
     const catalogAbs = path.join(contentRootAbs, name)
     if (!fs.existsSync(catalogAbs)) continue // 缺失已在对象收集阶段报错
     let data

@@ -54,6 +54,11 @@ const PACK_INTROS = {
   // 口语
   'ket-speaking-2026': 'KET Part 1 问答 + Part 2 看图说话，录音回答、逐轮反馈',
   'elllo-speaking-2026': '真实双人对话（ELLLO），先听对方说，再用参考表达接话',
+  // 真题（与旧 quiz-source 常量 intro 保持一致，展示不变）
+  'ket-reading-2026': 'KET 阅读 Part 1–5 真题，一题一页带中文解析，可整卷模拟考',
+  'a2key-2022-sample': 'A2 Key 2022 官方样卷阅读 Part 2–5，用真实题型预热',
+  'cloze-passages-a2': '用课文自动生成的完形填空，专练 KET 阅读 Part 4–5',
+  'a2-mocktest': 'A2 Key 阅读全真题库 Part 1–5，适合整卷限时模拟',
 }
 
 /**
@@ -63,7 +68,7 @@ const PACK_INTROS = {
  */
 const RETIRED_PACKS = new Set(['ket-passages-2026'])
 
-/** @type {Map<string, {packId:string, version:string, module:'reading'|'speaking', name:string, intro?:string, level?:string, baseUrl:string}>} */
+/** @type {Map<string, {packId:string, version:string, module:'reading'|'speaking'|'quiz', name:string, intro?:string, level?:string, baseUrl:string}>} */
 const best = new Map()
 
 let scanned = 0
@@ -100,7 +105,9 @@ for (const packId of readdirSync(packsRoot)) {
       ? 'reading'
       : modules.includes('speaking')
         ? 'speaking'
-        : null
+        : modules.includes('quiz')
+          ? 'quiz'
+          : null
     if (!module) continue
 
     let level = typeof pack.level === 'string' && pack.level ? pack.level : undefined
@@ -133,13 +140,19 @@ const speaking = [...best.values()]
   .filter((e) => e.module === 'speaking')
   .sort((a, b) => a.packId.localeCompare(b.packId))
   .map(({ module, ...rest }) => rest)
+const quiz = [...best.values()]
+  .filter((e) => e.module === 'quiz')
+  .sort((a, b) => a.packId.localeCompare(b.packId))
+  .map(({ module, ...rest }) => rest)
 
 const generatedAt = new Date().toISOString()
 mkdirSync(outRoot, { recursive: true })
 const readingCatalog = { schemaVersion: 1, generatedAt, packs: reading }
 const speakingCatalog = { schemaVersion: 1, generatedAt, packs: speaking }
+const quizCatalog = { schemaVersion: 1, generatedAt, packs: quiz }
 writeFileSync(join(outRoot, 'reading-catalog.json'), `${JSON.stringify(readingCatalog, null, 2)}\n`)
 writeFileSync(join(outRoot, 'speaking-catalog.json'), `${JSON.stringify(speakingCatalog, null, 2)}\n`)
+writeFileSync(join(outRoot, 'quiz-catalog.json'), `${JSON.stringify(quizCatalog, null, 2)}\n`)
 
 console.log(
   JSON.stringify(
@@ -147,7 +160,12 @@ console.log(
       scannedVersions: scanned,
       reading: reading.map((p) => `${p.packId}@${p.version}`),
       speaking: speaking.map((p) => `${p.packId}@${p.version}`),
-      out: [rel(join(outRoot, 'reading-catalog.json')), rel(join(outRoot, 'speaking-catalog.json'))],
+      quiz: quiz.map((p) => `${p.packId}@${p.version}`),
+      out: [
+        rel(join(outRoot, 'reading-catalog.json')),
+        rel(join(outRoot, 'speaking-catalog.json')),
+        rel(join(outRoot, 'quiz-catalog.json')),
+      ],
     },
     null,
     2,

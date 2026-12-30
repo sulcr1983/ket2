@@ -15,7 +15,7 @@ import { loadMediaIndexFromPublic, mediaOfEntry } from '@/services/content/media
 import { getMany } from '@/platform/idb'
 import type { PoolEntry } from '@/core/pack'
 import { shuffle } from '@/core/listening-match'
-import { wordZhOf } from '@/core/word-connect'
+import { shortZhOf } from '@/core/zh-gloss'
 import {
   MEMORY_MAX_PAIRS,
   buildMemoryDeck,
@@ -82,7 +82,7 @@ async function load(): Promise<void> {
     for (const entry of entries) {
       if (!entry) continue
       const en = String(entry.w ?? '').trim()
-      const zh = wordZhOf(entry as unknown as Record<string, unknown>)
+      const zh = shortZhOf(entry as unknown as Record<string, unknown>)
       if (!en || !zh) continue
       const media = mediaOfEntry(index, entry)
       const w: MemoryWord = { eid: entry.eid, en, zh }
@@ -253,7 +253,7 @@ onBeforeUnmount(clearFlipTimer)
           @click="flip(card)"
         >
           <span class="mm-card__inner">
-            <span class="mm-card__face mm-card__back"><UIcon name="i-ph-question" /></span>
+            <span class="mm-card__face mm-card__back"><UIcon name="i-ph-leaf" /></span>
             <span class="mm-card__face mm-card__front">
               <img
                 v-if="card.kind === 'zh' && card.image"

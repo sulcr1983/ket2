@@ -454,6 +454,7 @@ onMounted(load)
     v-if="session.loading.value"
     :index="0"
     :total="0"
+    :loading="true"
     stage="识别"
     :can-skip="false"
     @exit="exit"

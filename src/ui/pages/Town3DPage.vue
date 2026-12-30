@@ -27,7 +27,7 @@ import {
   parseTownResult,
   type Town3DResult,
 } from '@/core/town-3d'
-import { wordZhOf } from '@/core/word-connect'
+import { shortZhOf } from '@/core/zh-gloss'
 import {
   loadTown3DRecord,
   saveTown3DProgress,
@@ -93,7 +93,7 @@ async function load(): Promise<void> {
     for (const entry of entries) {
       if (!entry) continue
       const word = String(entry.w ?? '').trim()
-      const zh = wordZhOf(entry as unknown as Record<string, unknown>)
+      const zh = shortZhOf(entry as unknown as Record<string, unknown>)
       if (!word || !zh) continue
       const media = mediaOfEntry(index, entry)
       collected.push({

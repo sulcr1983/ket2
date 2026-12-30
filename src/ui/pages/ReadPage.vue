@@ -272,6 +272,7 @@ onBeforeUnmount(() => {
     :show-aside="false"
     :index="session.index.value + 1"
     :total="session.total.value"
+    :loading="session.loading.value"
     stage="朗读"
     :can-skip="false"
     primary-label="继续"

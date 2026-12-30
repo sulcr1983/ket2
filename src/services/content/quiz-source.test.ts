@@ -1,5 +1,7 @@
 import 'fake-indexeddb/auto'
-import { afterEach, beforeEach, describe, expect, it } from 'vitest'
+import { readFileSync } from 'node:fs'
+import { resolve } from 'node:path'
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import type { QuizPack, QuizPackManifest } from '@/core/pack'
 import { closeDatabase, deleteDatabase, openDatabase, put } from '@/platform/idb'
 import { installQuizPackData } from './quiz'
@@ -108,5 +110,40 @@ describe('available quiz packs', () => {
       baseUrl: '/content/packs/ket-reading-2025/2025.12.1.1',
     })
     expect(list[4]?.installed).toMatchObject({ questionCount: 1 })
+  })
+})
+
+describe('quiz catalog source', () => {
+  it('loads quiz packs from quiz-catalog.json when available (4 packs, highest versions)', async () => {
+    vi.resetModules()
+    const cat = JSON.parse(readFileSync(resolve(process.cwd(), 'public/content/quiz-catalog.json'), 'utf8'))
+    vi.stubGlobal('fetch', vi.fn(async () => ({ ok: true, json: async () => cat })))
+    try {
+      const mod = await import('./quiz-source')
+      const sources = await mod.loadQuizPackSourcesFromPublic()
+      expect(sources.map((s) => s.packId).sort()).toEqual([
+        'a2-mocktest',
+        'a2key-2022-sample',
+        'cloze-passages-a2',
+        'ket-reading-2026',
+      ])
+      expect(sources.every((s) => s.version === '2026.12.24.1')).toBe(true)
+    } finally {
+      vi.unstubAllGlobals()
+    }
+  })
+
+  it('falls back to constants when quiz-catalog is unavailable', async () => {
+    vi.resetModules()
+    vi.stubGlobal('fetch', vi.fn(async () => {
+      throw new Error('offline')
+    }))
+    try {
+      const mod = await import('./quiz-source')
+      const sources = await mod.loadQuizPackSourcesFromPublic()
+      expect(sources.map((s) => s.packId)).toEqual(QUIZ_PACK_SOURCES.map((s) => s.packId))
+    } finally {
+      vi.unstubAllGlobals()
+    }
   })
 })

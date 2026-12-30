@@ -19,7 +19,7 @@ import type { PoolEntry } from '@/core/pack'
 import { listAvailablePacks, type AvailablePack } from '@/services/content/catalog-source'
 import { setGamePackId } from '@/services/content/catalog'
 import { shuffle } from '@/core/listening-match'
-import { wordZhOf } from '@/core/word-connect'
+import { shortZhOf } from '@/core/zh-gloss'
 import {
   WHACK_GAME_ID,
   WHACK_MIN_WORDS,
@@ -218,7 +218,7 @@ async function load(): Promise<void> {
     for (const entry of entries) {
       if (!entry) continue
       const word = String(entry.w ?? '').trim()
-      const zh = wordZhOf(entry as unknown as Record<string, unknown>)
+      const zh = shortZhOf(entry as unknown as Record<string, unknown>)
       if (!word) continue
       const media = mediaOfEntry(index, entry)
       if (media?.wordAudio) {

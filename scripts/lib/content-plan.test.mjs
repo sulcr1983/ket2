@@ -142,6 +142,11 @@ function makeFixture(options = {}) {
   )
   writeFile(
     root,
+    'public/content/quiz-catalog.json',
+    `${JSON.stringify({ schemaVersion: 1, packs: [] }, null, 2)}\n`,
+  )
+  writeFile(
+    root,
     'public/content/media-index.json',
     `${JSON.stringify(
       {
@@ -201,8 +206,8 @@ describe('buildContentPlan：完整内容清单', () => {
     expect(plan.outDir).toBe('delivery/r2-content')
 
     const keys = plan.objects.map((o) => o.key)
-    // catalog 固定 5 个且在最后（orderObjects）
-    expect(keys.slice(-5)).toEqual(CATALOG_KEYS)
+    // catalog 固定（CATALOG_KEYS 个）且在最后（orderObjects）
+    expect(keys.slice(-CATALOG_KEYS.length)).toEqual(CATALOG_KEYS)
     for (const name of CATALOG_KEYS) expect(keys).toContain(name)
 
     // packs：含未被 catalog 引用的历史版本与包内 media

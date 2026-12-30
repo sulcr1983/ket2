@@ -254,7 +254,8 @@
   z-index: -1;
   border-radius: 16px;
   /* D-227：激活胶囊 = 玻璃白底（透出底栏玻璃），内高光 + 轻阴影 */
-  background: var(--glass-tab-on-bg);
+  background: var(--glass-gloss), var(--glass-fill-mint);
+  border: var(--border-w) solid var(--glass-border-strong);
   box-shadow:
     inset 0 1px 0 var(--glass-highlight),
     inset 0 -1px 0 var(--glass-shade),
@@ -450,7 +451,7 @@
 }
 
 .btn--primary {
-  background: var(--color-primary);
+  background: var(--glass-gloss-dark), var(--color-primary);
   color: var(--color-on-primary);
   /* D-227 Liquid Glass：主按钮保留实底（白字对比稳定），加内高光 + 接触/环境双层阴影 */
   box-shadow:
@@ -465,7 +466,7 @@
 
 .btn--primary:active {
   transform: translateY(1px);
-  background: var(--color-primary-deep);
+  background: var(--glass-gloss-dark), var(--color-primary-deep);
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.2),
     0 1px 2px rgba(8, 41, 31, 0.12),
@@ -3519,6 +3520,17 @@ button.slot {
   text-align: center;
 }
 
+/* Batch B（问题07）：模块首页「空 / 错误」态隐藏 hero 正文（headline + 元信息），
+   只保留 topbar 的模块名 + 范围，避免与下方空状态重复说明；有内容时不受影响。 */
+.app[data-state="empty"] .hero--exam .hero__body,
+.app[data-state="empty"] .hero--reading .hero__body,
+.app[data-state="empty"] .hero--speaking .hero__body,
+.app[data-state="error"] .hero--exam .hero__body,
+.app[data-state="error"] .hero--reading .hero__body,
+.app[data-state="error"] .hero--speaking .hero__body {
+  display: none;
+}
+
 /* 加载态骨架屏需要占满宽度，不能被 center 收窄 */
 .app[data-state="loading"] .state-view[data-state="loading"] {
   align-items: stretch;
@@ -5231,18 +5243,20 @@ button.slot {
   flex: 0 0 auto;
 }
 
-/* D-156：词库商店单行式紧凑卡片。
-   原为 card 默认的 `flex-direction: column` + 头部/footer 两行，实测 190px/张、
-   20 张共 7.8 屏，翻不动。改为单行：封面 + 名称/描述 + 状态 chip + 一个操作按钮。
-   目标高度约 64px（封面 44 + padding 10×2），一屏可见 9–10 个。 */
+/* D-351：状态与操作同列，标题可以使用完整中栏。 */
 .pack-card {
-  flex-direction: row;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  grid-template-areas: "cover main actions" "cover main chips";
+  align-content: center;
+  row-gap: var(--space-1);
+  column-gap: var(--space-2);
   align-items: center;
-  gap: var(--space-3);
   padding: var(--space-2) var(--space-3);
 }
 
 .pack-card__cover {
+  grid-area: cover;
   width: 44px;
   height: 44px;
   flex: 0 0 auto;
@@ -5251,6 +5265,7 @@ button.slot {
 
 /* 名称 + 描述的可点区域（点它进详情，替代原来的「详情」按钮） */
 .pack-card__main {
+  grid-area: main;
   flex: 1 1 auto;
   min-width: 0;
   display: flex;
@@ -5266,6 +5281,7 @@ button.slot {
    截断后无法区分。允许完整换行（spec 14 §3.6.5 ① 对商店卡片登记例外）；
    描述仍保持单行省略，避免卡片过高。 */
 .pack-card__main .pack__name {
+  overflow-wrap: anywhere;
   overflow: visible;
   text-overflow: clip;
   white-space: normal;
@@ -5279,6 +5295,10 @@ button.slot {
 }
 
 .pack-card__chips {
+  grid-area: chips;
+  justify-content: center;
+  max-width: 6rem;
+  flex-wrap: wrap;
   display: flex;
   align-items: center;
   gap: var(--space-1);
@@ -5368,6 +5388,7 @@ button.slot {
 }
 
 .pack-card__actions {
+  grid-area: actions;
   display: flex;
   align-items: center;
   gap: var(--space-1);
@@ -6070,7 +6091,7 @@ button.slot {
    只调底色/文字色，不改变默认态与选中态，不影响 check:ui 探针。 */
 @media (hover: hover) {
   .btn--primary:hover {
-    background: var(--color-primary-deep);
+    background: var(--glass-gloss-dark), var(--color-primary-deep);
   }
 
   .btn--secondary:hover,
@@ -6968,7 +6989,14 @@ button.slot {
 .lm-screen { --lm-row: calc(var(--tap-btn) + var(--space-2)); --lm-audio-size: var(--tap-btn); padding-bottom: var(--space-6); background: var(--ambient-bg-game); background-attachment: fixed; min-height: 100dvh; }
 .lm-topbar { display: flex; align-items: center; gap: var(--space-2); padding: var(--space-3) var(--space-4); }
 .lm-brand { display: inline-flex; align-items: center; gap: var(--space-1); font-weight: var(--fw-bold); font-size: var(--fs-h2); color: var(--color-text); }
-.lm-brand svg { width: var(--icon-md); height: var(--icon-md); color: var(--color-primary); }
+.lm-brand svg { width: var(--icon-md); height: var(--icon-md); color: var(--color-primary); flex: none; }
+@container app (max-width: 639px) {
+  .lm-topbar { gap: var(--space-1); padding: var(--space-2) var(--space-3); }
+  .lm-brand { flex: none; font-size: var(--fs-body); white-space: nowrap; }
+  .lm-grow { flex: 1 1 0; }
+  .lm-topbar .gp-pack { flex: 0 1 auto; min-width: 0; }
+  .lm-topbar .gh-packbar { max-width: 100%; }
+}
 .lm-grow { flex: 1 1 auto; }
 .lm-content { padding: var(--space-3) var(--space-4) var(--space-6); }
 .lm-layout { display: flex; flex-direction: column; gap: var(--space-3); }
@@ -7010,7 +7038,7 @@ button.slot {
 .lm-status--main { flex-wrap: wrap; justify-content: flex-start; }
 
 /* 棋盘卡（三轨） */
-.lm-card { position: relative; display: grid; grid-template-columns: var(--lm-audio-size) minmax(var(--space-5), 1fr) minmax(0, 56%); gap: var(--space-6) var(--space-3); padding: var(--space-4); border-radius: calc(var(--radius-card) * 1.12); background: linear-gradient(160deg, var(--color-surface), var(--color-accent-sky-container)); box-shadow: var(--shadow-tint-sky), inset 0 1px 0 var(--glass-highlight); overflow: hidden; }
+.lm-card { position: relative; display: grid; grid-template-columns: var(--lm-audio-size) minmax(var(--space-5), 1fr) minmax(0, 56%); gap: var(--space-6) var(--space-3); padding: var(--space-4); border-radius: calc(var(--radius-card) * 1.12); background: var(--glass-gloss), var(--glass-fill); box-shadow: var(--shadow-card), inset 0 1px 0 var(--glass-highlight); overflow: hidden; }
 .lm-lines { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; z-index: var(--z-content); }
 .lm-line { fill: none; stroke: var(--tone); stroke-width: calc(var(--border-w) * 3); stroke-linecap: round; opacity: .7; animation: lm-line-in var(--dur-draw) var(--ease-out) both; }
 .lm-col { position: relative; z-index: var(--z-sticky); display: flex; flex-direction: column; gap: var(--space-6); min-width: 0; }
@@ -7024,14 +7052,14 @@ button.slot {
 .tone-violet { --tone: var(--color-accent-violet); --tone-bg: var(--color-accent-violet-container); --tone-line: var(--color-accent-violet-border); --tone-shadow: var(--shadow-tint-violet); }
 
 /* 左：浅色糖果圆喇叭 */
-.lm-audio { position: relative; display: grid; place-items: center; width: var(--lm-audio-size); height: var(--lm-audio-size); flex: none; border-radius: var(--radius-pill); cursor: pointer; color: var(--tone); background: var(--tone-bg); border: calc(var(--border-w) * 2) solid var(--tone-line); box-shadow: inset 0 1px 0 var(--glass-highlight), var(--tone-shadow); transition: transform var(--dur-fast) var(--ease-spring), box-shadow var(--dur-fast) var(--ease-out), opacity var(--dur-base) var(--ease-out); }
+.lm-audio { position: relative; display: grid; place-items: center; width: var(--lm-audio-size); height: var(--lm-audio-size); flex: none; border-radius: var(--radius-pill); cursor: pointer; color: var(--tone); background: var(--glass-gloss), var(--tone-bg); border: calc(var(--border-w) * 2) solid var(--tone-line); box-shadow: inset 0 1px 0 var(--glass-highlight), var(--tone-shadow); transition: transform var(--dur-fast) var(--ease-spring), box-shadow var(--dur-fast) var(--ease-out), opacity var(--dur-base) var(--ease-out); }
 .lm-audio svg { width: var(--icon-md); height: var(--icon-md); }
 .lm-audio.is-current { transform: scale(1.06); box-shadow: 0 0 0 calc(var(--border-w) * 4) var(--tone-bg), 0 0 0 calc(var(--border-w) * 5) var(--tone), var(--tone-shadow); animation: lm-breathe var(--dur-loop) var(--ease-in-out) infinite; }
 .lm-audio.is-matched { opacity: .35; pointer-events: none; }
 .lm-audio.is-wrong { animation: lm-shake calc(var(--dur-base) * 2) var(--ease-out); background: var(--color-state-danger-container); color: var(--color-state-danger-on-container); border-color: var(--color-state-danger-border); }
 
 /* 右：白底彩色键帽单词 */
-.lm-word { position: relative; width: 100%; min-height: var(--lm-row); display: flex; align-items: center; justify-content: center; text-align: center; padding: var(--space-1) var(--space-3); font-size: var(--fs-h2); font-weight: var(--fw-bold); color: var(--color-text); background: var(--color-surface); border: calc(var(--border-w) * 2) solid var(--tone-line); border-bottom-width: calc(var(--border-w) * 4); border-radius: var(--radius-row); box-shadow: 0 calc(var(--border-w) * 2) 0 var(--tone-line); overflow-wrap: anywhere; cursor: pointer; transition: transform var(--dur-fast) var(--ease-spring), opacity var(--dur-base) var(--ease-out); }
+.lm-word { position: relative; width: 100%; min-height: var(--lm-row); display: flex; align-items: center; justify-content: center; text-align: center; padding: var(--space-1) var(--space-3); font-size: var(--fs-h2); font-weight: var(--fw-bold); color: var(--color-text); background: var(--glass-gloss), var(--color-surface); border: calc(var(--border-w) * 2) solid var(--tone-line); border-bottom-width: calc(var(--border-w) * 4); border-radius: var(--radius-row); box-shadow: 0 calc(var(--border-w) * 2) 0 var(--tone-line); overflow-wrap: anywhere; cursor: pointer; transition: transform var(--dur-fast) var(--ease-spring), opacity var(--dur-base) var(--ease-out); }
 .lm-word.is-matched { opacity: .35; pointer-events: none; }
 .lm-word.is-wrong { animation: lm-shake calc(var(--dur-base) * 2) var(--ease-out); border-color: var(--color-state-danger-border); }
 @media (hover: hover) {
@@ -7243,6 +7271,8 @@ button.slot {
 /* ===== 游戏中心（D-337：游戏独立成顶层 tab） ===== */
 .gh-packbar {
   display: inline-flex; align-items: center; gap: var(--space-1);
+  min-width: 0; max-width: 100%; overflow: hidden; box-sizing: border-box;
+  min-height: var(--icon-btn);
   padding: var(--space-1) var(--space-3);
   border-radius: var(--radius-pill);
   /* 玻璃层（spec 14 §2.13）：玻璃填充 + 斜向 gloss + 上沿亮边 + 内高光/内暗边 + 落地阴影。
@@ -7258,7 +7288,7 @@ button.slot {
   color: var(--color-text-muted);
 }
 .gh-packbar svg { width: var(--icon-md); height: var(--icon-md); flex: none; color: var(--color-primary); }
-.gh-select { font-family: inherit; font-size: var(--fs-meta); font-weight: var(--fw-bold); color: var(--color-primary); background: transparent; border: none; max-width: 19rem; padding: 0; cursor: pointer; }
+.gh-select { font-family: inherit; font-size: var(--fs-meta); font-weight: var(--fw-bold); color: var(--color-primary); background: transparent; border: none; max-width: 19rem; min-width: 0; flex: 1 1 auto; box-sizing: border-box; padding: 0; cursor: pointer; }
 /* 游戏页内统一词库入口（Game QA Round 1.2）：当前词库下拉 + 去商店按钮 */
 .gp-pack { display: inline-flex; align-items: center; gap: var(--space-1); min-width: 0; }
 .gp-pack__store {
@@ -7280,6 +7310,8 @@ button.slot {
 .gh-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-3); width: 100%; max-width: var(--content-max); }
 .gh-card { align-items: stretch; text-align: left; gap: 0; padding: 0; overflow: hidden; cursor: pointer; }
 .gh-card--soon { cursor: default; opacity: 0.7; }
+.gh-card:not(.gh-card--soon) { transition: transform var(--dur-fast) var(--ease-out), box-shadow var(--dur-fast) var(--ease-out); }
+.gh-card:not(.gh-card--soon):active { transform: translateY(1px); box-shadow: var(--shadow-card); }
 .gh-cover { position: relative; display: block; width: 100%; aspect-ratio: 16 / 9; background: var(--color-primary-container); }
 .gh-cover__img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
 .gh-cover__badge { position: absolute; left: var(--space-3); bottom: calc(var(--space-2) * -1); display: inline-flex; align-items: center; justify-content: center; width: var(--tap-btn); height: var(--tap-btn); border-radius: var(--radius-ctl); background: var(--color-surface); border: var(--border-w) solid var(--glass-border); box-shadow: var(--shadow-card); color: var(--color-primary); }
@@ -7303,8 +7335,8 @@ button.slot {
 
 /* 手机窄屏：词库 chip 不再顶到屏幕边、包名截断得有边界 */
 @container app (max-width: 639px) {
-  .gh-packbar { max-width: 56%; padding: var(--space-1) var(--space-2); }
-  .gh-select { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .gh-packbar { max-width: 56%; min-width: 0; padding: var(--space-1) var(--space-2); }
+  .gh-select { max-width: 100%; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 }
 
 /* ===== 翻牌记忆（D-337 / G3） ===== */
@@ -7314,15 +7346,38 @@ button.slot {
 .mm-card__inner { position: absolute; inset: 0; transform-style: preserve-3d; transition: transform var(--dur-draw) var(--ease-spring); }
 .mm-card--up .mm-card__inner { transform: rotateY(180deg); }
 .mm-card__face { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: var(--space-1); backface-visibility: hidden; -webkit-backface-visibility: hidden; border-radius: var(--radius-ctl); padding: var(--space-1); }
-.mm-card__back { background: linear-gradient(135deg, var(--color-accent-mint), var(--color-accent-sky)); color: var(--color-on-primary); box-shadow: var(--shadow-card); }
-.mm-card__back svg { width: var(--icon-lg); height: var(--icon-lg); opacity: 0.85; }
-.mm-card__front { transform: rotateY(180deg); background: var(--color-surface); border: var(--border-w) solid var(--glass-border); color: var(--color-text); }
-.mm-card--done .mm-card__front { border-color: var(--color-primary); background: var(--color-primary-container); }
+.mm-card__back {
+  background: var(--glass-gloss-dark), linear-gradient(155deg, var(--color-primary), var(--color-primary-deep));
+  color: var(--color-accent-gold-bright);
+  border: var(--border-w) solid var(--color-accent-gold);
+  box-shadow: inset 0 1px 0 var(--glass-border-strong), inset 0 -3px 0 var(--glass-shade), 0 3px 0 var(--color-primary-deep), var(--shadow-card);
+}
+.mm-card__back::before {
+  content: '';
+  position: absolute;
+  inset: var(--space-2);
+  border: var(--border-w) solid var(--color-accent-gold-bright);
+  border-radius: var(--radius-row);
+  opacity: .65;
+  pointer-events: none;
+}
+.mm-card__back svg { width: calc(var(--icon-lg) * 1.25); height: calc(var(--icon-lg) * 1.25); filter: drop-shadow(0 2px 1px var(--color-primary-deep)); }
+.mm-card__front {
+  transform: rotateY(180deg);
+  background: var(--glass-gloss), var(--color-surface);
+  border: var(--border-w) solid var(--color-accent-gold);
+  box-shadow: inset 0 1px 0 var(--glass-highlight), 0 3px 0 var(--color-accent-amber-border), var(--shadow-card);
+  color: var(--color-text);
+}
+.mm-card--done .mm-card__front { border-color: var(--color-primary); background: var(--glass-gloss), var(--glass-fill-mint); box-shadow: inset 0 1px 0 var(--glass-highlight), 0 3px 0 var(--color-primary-container), var(--shadow-card); }
 .mm-card__img { width: 100%; max-height: 52%; object-fit: contain; border-radius: var(--radius-ctl); }
 .mm-card__word { font-size: var(--fs-meta); font-weight: var(--fw-bold); line-height: var(--lh-tight); text-align: center; overflow-wrap: anywhere; }
 
 @container app (min-width: 768px) {
-  .mm-grid { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: var(--space-3); }
+  .mm-grid { gap: var(--space-3); }
+}
+@container app (min-width: 1024px) and (orientation: landscape) {
+  .mm-grid { grid-template-columns: repeat(6, minmax(0, 1fr)); }
 }
 
 /* 翻牌记忆 playing：牌阵撑满可用高度并垂直居中，消除下方大片空白（D-348） */
@@ -7340,6 +7395,9 @@ button.slot {
   width: 100%;
   max-width: min(100%, calc(100dvh - 260px));
   margin-inline: auto;
+}
+@container app (min-width: 1024px) and (orientation: landscape) {
+  .mm-play .mm-grid { max-width: min(100%, calc((100dvh - 180px) * 2)); }
 }
 
 @media (prefers-reduced-motion: reduce) {

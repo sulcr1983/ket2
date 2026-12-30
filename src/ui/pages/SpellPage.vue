@@ -498,6 +498,7 @@ onMounted(load)
     v-if="session.loading.value"
     :index="0"
     :total="0"
+    :loading="true"
     stage="拼写"
     :can-skip="false"
     @exit="exit"

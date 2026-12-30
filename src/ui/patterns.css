@@ -798,6 +798,25 @@
   }
 }
 
+/* D-351：平板横屏优先露出模块名称，避免图片跟随卡片宽度无限放大。 */
+@container app (min-width: 1024px) and (orientation: landscape) {
+  .hero--home {
+    min-height: 196px;
+  }
+
+  .content--home-app .mods-locked > .mod-card {
+    align-items: center;
+    justify-content: center;
+    max-height: 160px;
+  }
+
+  .content--home-app .mods-locked > .mod-card img {
+    width: 108px;
+    max-height: 108px;
+    object-fit: contain;
+  }
+}
+
 /* ---------- 三模块 hero 整图高度（D-177，T-162） ----------
    素材按 hero 渲染尺寸出图：手机 375×196、平板 768×260（横屏沿用平板档）。
    背景声明在 components.css；此处只管高度，避免跨层属性覆盖。 */

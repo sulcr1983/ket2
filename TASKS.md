@@ -2,7 +2,7 @@
 
 > **地位**：MVP-1 的唯一执行任务板；不是产品/契约真源。任务范围、验收以 BLUEPRINT、PRODUCT、DECISIONS、docs/spec 为准。已完成任务（T-001～T-181）与证据原文按 `docs/spec/00` §4（D-225）归档在 `docs/archive/TASKS-已完成-2026-12-17.md`。
 >
-> **当前**：2026-12-30；**0.1.86 已部署生产**（deployment `68c60da6`，入口 `assets/index-0o7N1py9.js`，`npm run check` **164 文件 / 1015 项全过**、`npm run typecheck` / `check:static` / `build` 通过）；本版为「游戏体验修复与界面整理」（D-350，承接 D-348 / D-340 / D-341）：游戏中心顺序改为听音连单词 → 打地鼠 → 连连看 → 小镇 → 翻牌；小镇换题自动朗读 + 结算页「下一关」；打地鼠进题自动读音、中文释义上移、命中弹大字中文；翻牌去掉右栏并放大牌面；背单词首页移除重复的听音连单词入口；听音连单词喇叭尺寸独立成 `--lm-audio-size` 令牌、词库入口改玻璃配方。五款游戏冒烟 `scripts/game-smoke.mjs` 全 PASS（`pageErrors: 0`）；回滚目标上一生产 deployment `caf1c9ee`（0.1.81）；无 `DOING`/`TODO`，阻塞 3 项（见 §2）。**本行是发布状态唯一真源**（D-225），其他文档只引用不抄写。
+> **当前**：2026-12-30；**0.1.86 已部署生产**（deployment `68c60da6`，入口 `assets/index-0o7N1py9.js`，`npm run check` **164 文件 / 1015 项全过**、`npm run typecheck` / `check:static` / `build` 通过）；本版为「游戏体验修复与界面整理」（D-350，承接 D-348 / D-340 / D-341）：游戏中心顺序改为听音连单词 → 打地鼠 → 连连看 → 小镇 → 翻牌；小镇换题自动朗读 + 结算页「下一关」；打地鼠进题自动读音、中文释义上移、命中弹大字中文；翻牌去掉右栏并放大牌面；背单词首页移除重复的听音连单词入口；听音连单词喇叭尺寸独立成 `--lm-audio-size` 令牌、词库入口改玻璃配方。五款游戏冒烟 `scripts/game-smoke.mjs` 全 PASS（`pageErrors: 0`）；回滚目标上一生产 deployment `caf1c9ee`（0.1.81）；当前 `DOING`：T-251（单词连连看 3D 场景统一，未验收）；T-252（游戏内中文释义清洗，D-355）已完成未部署；阻塞 3 项（见 §2）。**本行是发布状态唯一真源**（D-225），其他文档只引用不抄写。
 
 ---
 
@@ -19,24 +19,133 @@
 
 ## 1. 状态总览
 
+- [x] **T-245 全系统视觉资产与动效审计** — DONE 2026-12-30（D-354；未部署）。此前九个主要页面截图与本轮五游戏三端开局截图结合，15 张截图；翻牌两次点击步数 +1，打地鼠和连连看画布点击，听音点击定位超时、小镇互动等待超时，未完成整局结算，后续各游戏验收补齐。本地内容路径、禁用 Vitest FS 缓存全量 164 文件 / 1017 项通过。
+  - A 保留：Lumi、品牌 Logo、三模块插画、词库九图标、五封面、Phosphor、玻璃配方、Three/Phaser、学习内容原图。
+  - B 微调：components.css 全局玻璃按钮；ListeningMatchPage.vue / lm-* 窄屏标题与牌面；MemoryMatchPage.vue / mm-* 牌背与翻转反馈；public/game/word-connect-3d/index.html 棋盘高光、卡片与进度对比；public/game/town-3d/index.html 光照、屋顶、地面及车材质。
+  - C 重制：public/game/whack-a-mole/index.html 高饱和草地、扁平地鼠、洞口与横屏留边统一为柔光质感。
+  - D 待查：历史资产、学习结算与已安装阅读/口语内部素材逐模块复核；外部词图与音频受隔离网络限制，实机性能后续验证。
+- [x] **T-247 玻璃态组件与立体反馈样板** — DONE 2026-12-30（未部署）。主按钮高光、底栏选中态、游戏卡按压反馈；复用现有令牌。九张有头 Chrome 截图（已有构建注入当前 components.css），390/768/1024 三页均无横向溢出；test:affected 和全量 check 164 文件 / 1017 项通过。
+- [x] **T-248 翻牌记忆立体美术样板** — DONE 2026-12-30（未部署）。墨玉金边牌背、暖金牌面、匹配玻璃反馈；竖屏 4×3、横屏 6×2。当前源码有头 Chrome 三端各 12 张卡、无横向溢出、叶图标、两次翻牌步数 1、reduced transition 0.00001s；最终布局在预览注入 CSS 验证 390/768/1024 牌阵底边 635/916/592px。全量 1017/1017。
+- [x] **T-249 听音连单词三端视觉精修** — DONE 2026-12-30（未部署）。统一玻璃棋盘和词牌材质，保留位置色与反馈；有头 Chrome 320/390/768/1024 四视口（预览注入当前 CSS）标题单行 23/23/31/31px，选择器右边 308/378/752/1008px，无横向溢出。全量 1017/1017。音频外部资源失败场景未确认正常播放。
+- [x] **T-250 打地鼠角色与游戏场景美术** — DONE 2026-12-30（未部署）。320px 透明地鼠、900px 草地 WebP；保留程序绘制回退、Phaser 容器及动画，新增角色呼吸/受击形变，减少动效跳过。修复预加载后就绪判断、原有命中特效 W/H 未定义。390/768/1024 实际点击正确地鼠：各得 10 分、正确 1、进入第 2 题；读取呼吸 scale > base，截图验证，最终复测无捕获页面错误。全量 1017/1017。
+- [ ] **T-251 单词连连看 3D 场景统一** — DOING / P1 / M（D-352/D-354）。验收：棋盘和卡牌光照、墨玉暖金、交互反馈、三端可操作，原有动作、道具及玩法保持，减少动效策略核对。
+
+- [x] **T-252 游戏内中文释义清洗后显示** — DONE 2026-12-30（D-355；未部署）。新增 `src/core/zh-gloss.ts`（`cleanZhGloss` / `shortZhOf`：去词性前缀 → 去括号补充 → 取首义项 → 去首尾标点，超过 6 字截取 6 字，空则回退原文）与 9 组单测；`WordConnect3DPage` / `Town3DPage` / `WhackAMolePage` / `MemoryMatchPage` 词条构造改用 `shortZhOf`，只改数据构造，未动模板与 CSS；`wordZhOf` 原语义、听音连单词提示条、学习页与连连看 iframe 保持不变。证据：词池 24,079 条复核 emptyAfter=0、stillPos=0、清洗后 >6 字 0 条；`npm run test:affected` 受影响 9/9；`npm run check` 165 文件 / 1026 项全过（typecheck、check:static 通过）。实机冒烟 2026-12-30：用当前代码重建 `dist` 并以本地静态服务起 4192，`node scripts/game-smoke.mjs --base http://127.0.0.1:4192 --pack ket-core-parts` 五款游戏全 PASS（town-3d / whack-a-mole / memory-match / listen-match / word-connect-3d，`pageErrors: 0`）；Playwright 实机截图 6 张（连连看桌面/手机、小镇、打地鼠、翻牌、听音）存 `tests/results/game-zh-20261230/`，可见连连看「昂贵的 / 网站 / 可能的 / 另一个」、小镇「经历 / 信息」、打地鼠「选出：游客」、翻牌「接待处 / 信息」；听音连单词提示条仍为完整释义（按计划未改）。
+
+- [x] **T-243 三端视觉精修首批** — DONE 2026-12-30（D-351～353，基于 T-242 工作区，未部署）。五款游戏封面、商店九种分类图标和标题布局、横屏首页。证据：有头 Chrome 七种视口（360/390/430/768/820/1024/1180），三页卡片无横向越界，1024×768 首页三模块底边 698px，商店三个专项分区均加载 88px 图标。测试进程指定本地内容和音频根、禁用 Vitest 模块缓存后 test:affected 16/16、npm run check 164 文件 1015/1015 通过。下一步交用户预览，后续按 D-352 盘点游戏内静态图、动态素材及动效。
+
 | 状态 | 数量 | 说明 |
 |---|---:|---|
-| 已完成 | 177 | T-001～T-181 归档 141 项（`docs/archive/TASKS-已完成-2026-12-17.md`）+ TASKS.md 当前 34 项（含 2026-12-23～24 T-201 / T-202 / T-204 / T-205 / T-206 / T-207 / T-208 / T-209 / T-210 / T-211 / T-212、2026-12-27 T-233 听音连单词、T-235 / T-236 / T-237 平板可读性与布局修复、2026-12-28 T-238 游戏中心独立 tab + 切词库包 + 两个小游戏、T-239 游戏真实流程走查与缺陷修复） |
-| 待办 | 0 | — |
+| 已完成 | 209 | 新增 T-243 / T-244 / T-246 / T-247； T-252 游戏内中文释义清洗后显示（D-355）； T-001～T-181 归档 141 项（`docs/archive/TASKS-已完成-2026-12-17.md`）+ TASKS.md 当前 68 项（含 2026-12-23～24 T-201 / T-202 / T-204 / T-205 / T-206 / T-207 / T-208 / T-209 / T-210 / T-211 / T-212、2026-12-27 T-233 听音连单词、T-235 / T-236 / T-237 平板可读性与布局修复、2026-12-28 T-238 游戏中心独立 tab + 切词库包 + 两个小游戏、T-239 游戏真实流程走查与缺陷修复、2026-12-30 T-241 前端整改 Batch A、T-242 前端整改 Batch B、T-244 性能整改 Batch C、T-246 内容发布工具链收尾、T-247 真题模块目录化） |
+| 待办 | 1 | T-251 |
 | 阻塞 | 3 | T-104（仅缺 T-104c 真实双设备验证）、T-106（真机验收待用户执行）、T-240（引擎底座调研，用户要求暂停并新会话从头接手） |
 | 末位验收 | 0 | — |
 | 后置 | 0 | — |
 | 下一阶段 | 0 | — |
 
-**下一项**：**T-104c 真实双设备验证（需两台真实设备）**；**T-106 真机验收**（`docs/spec/10` §10，需用户执行）；当前无 `DOING`/`TODO`。最近完成并已部署 T-201 / T-202（词库商店首屏筛选压缩 + Part 列表进度去重，版本 0.1.53，deployment `ed8d5a94`，证据 `tests/results/release-0.1.53-20261223-2021/`）；上一发布为 T-200（D-256：三模块任务页统一设计，版本 0.1.52，deployment `95695e0a`）。2026-12-23 完成 T-205（更新记录服务器化 + 独立页面 + 检查更新提速，D-258）与 T-206（部署强制写更新记录门禁，D-259），已部署 **0.1.54**（deployment `2be7c4e6`，`check:prod` 14/14、生产冒烟 28/28）。最近完成并已部署 **T-207**（D-260：平板横屏背词四关恢复「本轮信息栏」learn-rail、单词详情定点读取提速、详情底部「接下一个」按钮、check-prod 音频检查走 R2；版本 0.1.56，deployment `b62974ea`，证据 `tests/results/release-0.1.56-20261223-2350/`）。2026-12-24 完成并部署 **T-208 / T-209**（D-261 / D-262：平板横屏四关复刻参考布局 + 词卡「详情」按钮 + 本次关卡落库；平板竖屏贴顶与词卡紧凑；版本 0.1.57，deployment `1fb3b4d3`，证据 `tests/results/release-0.1.57-20261224/`）。 2026-12-30 完成并部署 **0.1.86**（D-350：游戏体验修复与界面整理——小镇自动朗读 + 下一关、打地鼠自动读音 + 命中大字中文、翻牌放大牌面、背词首页去重、听音连单词喇叭令牌化与词库入口玻璃化；deployment `68c60da6`，`npm run check` 164 文件 / 1015 项全过，五款游戏冒烟全 PASS）。
+**下一项**：**T-104c 真实双设备验证（需两台真实设备）**；**T-106 真机验收**（`docs/spec/10` §10，需用户执行）；当前 `DOING`：T-251 单词连连看 3D 场景统一。最近完成并已部署 T-201 / T-202（词库商店首屏筛选压缩 + Part 列表进度去重，版本 0.1.53，deployment `ed8d5a94`，证据 `tests/results/release-0.1.53-20261223-2021/`）；上一发布为 T-200（D-256：三模块任务页统一设计，版本 0.1.52，deployment `95695e0a`）。2026-12-23 完成 T-205（更新记录服务器化 + 独立页面 + 检查更新提速，D-258）与 T-206（部署强制写更新记录门禁，D-259），已部署 **0.1.54**（deployment `2be7c4e6`，`check:prod` 14/14、生产冒烟 28/28）。最近完成并已部署 **T-207**（D-260：平板横屏背词四关恢复「本轮信息栏」learn-rail、单词详情定点读取提速、详情底部「接下一个」按钮、check-prod 音频检查走 R2；版本 0.1.56，deployment `b62974ea`，证据 `tests/results/release-0.1.56-20261223-2350/`）。2026-12-24 完成并部署 **T-208 / T-209**（D-261 / D-262：平板横屏四关复刻参考布局 + 词卡「详情」按钮 + 本次关卡落库；平板竖屏贴顶与词卡紧凑；版本 0.1.57，deployment `1fb3b4d3`，证据 `tests/results/release-0.1.57-20261224/`）。 2026-12-30 完成并部署 **0.1.86**（D-350：游戏体验修复与界面整理——小镇自动朗读 + 下一关、打地鼠自动读音 + 命中大字中文、翻牌放大牌面、背词首页去重、听音连单词喇叭令牌化与词库入口玻璃化；deployment `68c60da6`，`npm run check` 164 文件 / 1015 项全过，五款游戏冒烟全 PASS）。
 
 **时间盒**：D-064 目标 2026-12-20 全量 MVP-1（目标非承诺；未达只调日期不砍功能，改期需用户确认）。
 
-**状态口径**（D-092）：完成数与测试数以实测为准；`npm run check` 当前 **153 文件 / 936 项**（7 步：`check:static` + `typecheck` + `test`；2026-12-27 实测，含 D-329 R2 内容分发、D-330～D-332 平板可读性与布局修复）。注：`scripts/lib/content-plan.test.mjs`、`src/services/system/first-run.test.ts` 两个重测试（17–27s）在全量 153-worker 并发下偶发超时抖动，单独重跑 13/13 通过；`check:static`（version/layout/classes/inline/css）与 `typecheck` 稳定通过。
+**状态口径**（D-092）：完成数与测试数以实测为准；`npm run check` 当前 **165 文件 / 1026 项**（7 步：`check:static` + `typecheck` + `test`；2026-12-30 实测，含 D-355 游戏内中文释义清洗）。注：`scripts/lib/content-plan.test.mjs`、`src/services/system/first-run.test.ts` 两个重测试（17–27s）在全量 165-worker 并发下偶发超时抖动，单独重跑 13/13 通过；`check:static`（version/layout/classes/inline/css）与 `typecheck` 稳定通过。
 
 ---
 
-## 2. 待办与阻塞（阻塞 2 项：T-104c 双设备验证、T-106 真机验收；含各阶段已完成任务与证据，条目见下）
+## 2. 待办与阻塞（阻塞 3 项：T-104c 双设备验证、T-106 真机验收、T-240 引擎底座调研暂停；含各阶段已完成任务与证据，条目见下）
+
+### 2026-12-30 前端整改 Batch A：四项 P1 体验缺陷（依据 Codex《前端诊断与升级方案》）
+
+- [x] **T-241 前端整改 Batch A：查词资源状态 / 今日进度口径 / 空复习与学习壳状态 / 游戏词库选择框溢出** — DONE / **ACCEPTED 2026-12-30（架构独立审核通过，正式验收；未部署，工作区保留）**
+  - 依据：Codex《小S英语 V3 前端诊断与升级方案》问题 02 / 01 / 04 / 03（P1，本轮四项之一批）。
+  - 交付物：
+    - [x] 问题02：`LookupPage.vue` 复用 `useApp` 的 `poolReady/preparing/prepareError` 区分「准备中 / 失败可重试 / 本地已有词池离线查词 / 真正不存在」；未就绪不再回退硬编码 `24,079`，新增状态横幅 + `retryPrepare`；`HomePage.vue` 查词入口词数改为有 `pool.count` 才显示。
+    - [x] 问题01：`WordsPage.vue` 主进度块改为「今日新词完成量/今日目标」（`wordPerDay - remaining`，与首页同口径），切换 Part 不改变该数；Part 进度保留为副标题范围说明；整包进度移入「当前词库」卡（`overall seen/total` + `overallPct`）。
+    - [x] 问题04：`WordsPage.vue` 到期复习卡在 `reviewDue<=0/null` 时禁用并隐藏「去复习」，`startReview` 同级拦截、文案区分「正在检查/今日暂无到期」；`LearnShell.vue` 新增 `loading` prop，空/异常态不再显示「准备中」、隐藏 `learn-rail`/`learn-status`/进度条、skip 提示仅 `canSkip` 时渲染；`Quiz/Card/Spell/Read` 四关加载壳显式传 `:loading`。
+    - [x] 问题03：`components.css` 共享 `.gh-packbar`（`min-width:0`/`max-width:100%`/`overflow:hidden`/`box-sizing`）与 `.gh-select`（`min-width:0`/`flex:1 1 auto`/`box-sizing`），窄屏再保 `min-width:0`；修复 select 因 `min-width:auto` 撑破容器导致的右缘越界。
+    - [x] 未改 FSRS / 学习记录 / 今日目标 / 词库数据契约；未引入依赖；未改部署配置与线上数据；未 commit / push / deploy。
+  - 验收与证据（2026-12-30）：
+    - 门禁：`npm run check` **164 文件 / 1015 项**全过，`check:static` 全绿（layout OK、classes 665 类名未定义 0、inline 违规 0、css 裸 px 0 / `!important` 0 / 跨层 0 / 非标准断点 0）、`typecheck` 通过。（首次并发运行 `scripts/lib/content-plan.test.mjs` 偶发 15s 超时，单独重跑 9/9 通过，为 AGENTS.md 记录的已知重测试抖动。）
+    - 问题03 实测（真实 CSS，Chrome）：320/360/375/390/430/639/768/1024/1440 全 PASS，`overflowViewport ≤ -21px`，长词库名省略、原生下拉箭头完整；真实游戏中心页 375px `selectRight=354 < 375`（`-21`）。
+    - 问题01/04 真实构建页（375×812）：背单词页「今日新词进度 0/15」「Part 1 已学 0/41（0%）」「整个词库 已学 0/82（0%）」；到期复习卡「今日暂无到期复习」disabled 且无「去复习」链接。
+    - 问题02 真实页：词池就绪时查 `apple` 命中详情（`全词池 24,079 词` 为真实 `pool.count`）；拦截 `content/pool`、`content/packs` 模拟资源失败时查词显示「正在准备词典」/「词池准备中」，**不**出现「没找到这个词」、**不**显示 `24,079`。
+    - 截图/脚本：`real-words-375.png`、`real-lookup-375.png`、`real-games-375.png`、`real-lookup-offline-375.png`、`packbar-{320,375,430}.png`（会话临时目录，不入库）。
+  - 验收结论（架构独立审核 2026-12-30）：**通过，正式验收**——无明确缺陷，无业务逻辑/契约风险；建议通过 Batch A、具备进入 Batch B 条件。真机（iPad / Android 平板）手感仍待用户验收（同 T-106 类）。本轮**未部署**，保留工作区改动。
+  - 低优先级观察项（本轮不修复，仅登记留待后续评估）：
+    - P1 `src/ui/pages/WordsPage.vue:209` 今日新词完成量 = `min(wordPerDay, learned)`；当日 `learned > wordPerDay`（调低目标 / 加学后回退）时进度封顶 100%，仅展示层不体现超额，无数据错误。
+    - P2 `src/ui/pages/WordsPage.vue:218-222 / 491` `buildReviewSessionPlan` 抛错致 `reviewDue=null` 时，到期复习卡永久禁用（URL 直达仍可用）。
+    - P3 `src/ui/pages/LookupPage.vue:24 / 103` 池 `meta` 存在但 `entries` 缺失/损坏（`poolReady=true`）时仍可能误报「没找到这个词」；正常安装为原子写，概率极低。
+
+### 2026-12-30 前端整改 Batch B：高频页面体验优化（依据 Codex《前端诊断与升级方案》P2 项）
+
+- [x] **T-242 前端整改 Batch B：首页提示精简 / 模块空态去重 / 过期固定文案 / 触控区域** — DONE / **ACCEPTED 2026-12-30（架构审核有条件通过 → 补充验证通过；未部署，工作区保留）**
+  - 依据：Codex 报告问题 05 / 07 / 10 / 11（P2）。
+  - 交付物：
+    - [x] 首页首次提示精简：文案缩短为「已为你备好 KET 入门词库，可随时更换。」（`HomePage.vue`），提示条高度 121px→74.5px（375），保留「去词库商店」与关闭。
+    - [x] 真题/读课文/口语 空/错误态去重：`components.css` 在 `.app[data-state="empty"/"error"]` 下隐藏三模块首页 `.hero--exam/reading/speaking .hero__body`，只保留 topbar 模块名+范围，空状态单次承担原因+引导；正常/加载态不受影响。
+    - [x] 过期固定文案：`HomePage.vue` 准备卡删「约 7.9MB」、词数改真实 `pool.count`；「全词池 24,079」回退值去除；「商店里有 83 个词库」改中性「去词库商店挑选更多词库」。
+    - [x] 触控区域：`components.css` `.gh-packbar` 增 `min-height: var(--icon-btn)`（44px），修复游戏词库/模式选择框点击热区过小。
+    - [x] 未实施（记录理由）：游戏封面（listen/memory/town）待美术专项（另有 AI 处理美术）；`GameHubPage` 词库选择未复用 `GamePackSwitch`（业务契约不同、收益不明确）；平板首页「宠物小屋」文字链接（`patterns.css` D-310 刻意紧凑设计，非普通按钮）。
+  - 验收与证据（2026-12-30）：
+    - 门禁：`npm run typecheck` 通过、`npm run check:static` 全绿（classes 665 未定义 0、inline 违规 0、css 裸 px / `!important` / 跨层 / 断点 0）、`npm run check` 164 文件 / 1015 项全过（本批收尾不再重复全量）。
+    - 补充验证①状态切换：exam/reading/speaking 在 `empty`/`error` 态 `.hero__body` display=none、空态「去词库商店…」与错误态「重试」按钮可见可点；移除 `data-state` 的「正常态」`.hero__body` display=flex、content 子元素正常显示——未误隐藏必要操作。
+    - 补充验证②平板/桌面：games 与打地鼠页 `.gh-packbar` 在 768×1024 / 1024×768 / 1440×900 均 44px，`selectOverflowRight=-29`（不越界）、`barClipped=false`、`docScrollWidth==innerWidth`、grid 三列/两列正常，无拥挤/裁切、游戏区未见明显缩小。
+    - 截图：`bb-{before,after}-home-375`、`bb-{before,after}-empty-{exam,reading,speaking}`、`bb-{before,after}-games-375`、`bb-after-whack-375`、`bv-games-{1024x768-landscape,1440x900-desktop,768x1024-portrait}`（会话临时目录，不入库）。
+  - 遗留：游戏封面美术（另有 AI 处理）、平板非核心文字链接触控偏小（D-310 设计）、真机手感（T-106 类）。未提交/推送/部署。
+
+### 2026-12-30 性能整改 Batch C：媒体预下载策略（基于 Batch C 诊断）
+
+- [x] **T-244 性能整改 Batch C：媒体预下载低优先 / 学习让路 / 收尾修复 warmed** — DONE / **ACCEPTED 2026-12-30（架构审核基本通过 + 收尾核查修复；未部署，工作区保留）**
+  - 依据：Batch C 性能诊断（首题与弱网学习体验）。只优化媒体预下载策略，保留整库离线能力。
+  - 交付物：
+    - [x] `src/services/content/media-warm.ts`：整库预热改低优先（并发 5→3、批次间隔 60→140ms）；学习路由（`#/learn/...`）时批次暂停、退出即续（不取消、最终下完）；靠 `inFlight` 并发去重 + `cache.match` 跳过已缓存。
+    - [x] `src/services/content/download.ts`（装包后 2 处）、`src/ui/pages/WordsPage.vue`（进背单词 idle）传 `{ lowPriority: true }`。
+    - [x] 收尾修复：初版新增的 `warmed`「整库已完成」内存标记会在「部分媒体失败」「词库更新/缓存清理」后阻止补下载（循环对逐条失败 catch 后仍推进并标记完成）——**已移除 `warmed`**，回到「`cache.match` 跳过已缓存 + 失败下次补 / 可变资源重热」的安全语义，不增加额外缓存管理。
+  - 验收与证据（2026-12-30）：
+    - 性能（本地 preview 构建、同条件；先临时还原 HEAD 版多轮采样再恢复；R2 跨域 resource timing 传输字节不可读，故以**媒体请求计数**衡量竞争）：首题可操作中位 1293ms→1143ms（同处 1.1–1.3s 波动带，**无回退**）；点击开始学习后 4s 内媒体请求 **124→27（−78%）**；停背单词 8s 媒体请求 **215→90（−58%）**；退出学习后续传请求 >0（整库继续下载）。
+    - 补下载修复（模拟媒体 503→200）：失败后缓存 48，恢复后补到 **135（recovered:true）**——失败可补、无「完成标记」卡死。
+    - 离线（真实 R2 预热后断网）：缓存媒体 114 条，断网已缓存**音频 status 200、图片 status 200 可用**；文本背单词/首题离线可用——**文本离线与媒体离线均通过**。
+    - 门禁：`npm run typecheck` 通过、`npm run check` **164 文件 / 1015 项全过**、`check:static` 全绿；`git diff --check` 无空白错误。
+  - 遗留：低优先并发 3 / 间隔 140ms 为保守值，可据线上弱网数据再调；生产真实弱网带宽/首题需线上复测（未触碰线上）；本期不实施首屏 JS 拆包、media-index 解析移 Worker 等（收益/风险不划算，留后续专项）。
+
+### 2026-12-30 内容发布工具链收尾（基于内容分发诊断）
+
+- [x] **T-246 内容发布工具链收尾：发布入口 / R2 远端校验 / 生产内容根门禁 / 操作文档** — DONE / ACCEPTED 2026-12-30（未部署，工作区保留）
+  - 依据：内容分发架构诊断（D-329 已实施）；目标让新增/更新学习内容免部署前端、可靠可复现。
+  - 交付物：
+    - [x] 简化发布入口（复用现成工具，不重复建设）：`package.json` 增 `content:stage` / `content:stage:check`（本地引用完整性，零联网零写）/ `content:preview`（生成清单 + dry-run 上传计划，零联网）/ `content:publish`（= `content-r2-upload.mjs --apply`，需显式授权才上传）/ `content:check` / `content:check:full`。
+    - [x] 新增 `scripts/check-content-r2.mjs`：以本地内容源 + catalog（复用 `buildContentPlan`，含引用完整性）为真源，对 R2 公共域 HEAD 校验 catalog/包/池/图 + 媒体抽样；快速（全部 catalog + 每类抽样）与 `--full` 全量两档；只读、无凭据。补 `check-prod`（只验 Pages 兼容副本）的盲点。
+    - [x] 新增 `scripts/check-content-base.mjs` 并接入 `deploy`：`--prod` 强制 `VITE_CONTENT_BASE`/`VITE_AUDIO_BASE` 为绝对 http(s)，防静默回退站内 `/content`；本地模式仅提示不阻断。
+    - [x] 文档：`docs/spec/11` §1.5.1「内容发布操作手册」（新增/更新/预览/校验/发布应用命令速查 + 边界）。
+    - [x] 核实内容独立发布能力：阅读/口语已目录驱动（`contentUrl` 读 R2 catalog，新增/更新可免部署）；**真题仍 `quiz-source.ts` 硬编码 `QUIZ_PACK_SOURCES`（不产 `quiz-catalog.json`）→ 真题新增/更新仍需改代码+部署**，记录为已知缺陷，本轮不改（属较大改造）。
+  - 验收与证据（2026-12-30）：
+    - `npm run content:stage:check`（本地引用完整性）通过：4811 对象；catalog 引用 pack 66 / reading 2 / speaking 2；695 包 manifest；pool 11 版本；media-index 820 相对图 + 7050 绝对图 + 27421 音频。
+    - `npm run check:content-base` 本地 ok=true（VITE_CONTENT_BASE/AUDIO 均配置且绝对）。
+    - `npm run content:check`（R2 快速只读 HEAD）：checked 46 / passed 46 / failed 0；媒体 `w/available.mp3`、`e2/about_0.mp3`、`img/available.webp` 均 200 → 现状 R2 与本地源一致、公开域可达。
+    - 门禁：`npm run check` **164 文件 / 1015 项**全过（layout 4175 OK、static 全绿、typecheck 0）。
+  - 遗留 / 待办：
+    - **真题内容源硬编码**（`src/services/content/quiz-source.ts` 的 `QUIZ_PACK_SOURCES`）——最小方案：仿阅读/口语生成 `quiz-catalog.json` + `quiz-source` 目录化；前置需核对 `public/content/packs` 真题包版本与常量版本一致（当前 `ket-reading-2026` 源 manifest 2026.12.14.1、常量 2026.12.24.1，存在漂移）。单独立项。
+    - Pages 仍携带内容副本（兼容期，D-329 第5条保留）；彻底分离（dist 只留壳）需用户决定兼容期结束时另办。
+    - 生产需 `.env.local` 配置内容根；本轮未部署、未真实上传/删除 R2、未提交。
+
+### 2026-12-30 真题模块目录化（quiz-catalog）
+
+- [x] **T-247 真题模块目录化：quiz-catalog 生成 / R2 读取回退 / 发布门禁 / 兼容** — DONE / ACCEPTED 2026-12-30（未部署，工作区保留）
+  - 依据：内容分发架构（D-329）；让真题与词库/阅读/口语一致，新增/更新真题免部署前端。
+  - 交付物：
+    - [x] `content/scripts/build-module-catalogs.mjs`：识别 `modules:["quiz"]`，按 packId 取最高版本生成 `public/content/quiz-catalog.json`；4 条真题简介迁入 `PACK_INTROS`（展示不变）。
+    - [x] 新增 `public/content/quiz-catalog.json`（tracked 生成物，同 reading/speaking）。
+    - [x] `src/services/content/quiz-source.ts`：加 `loadQuizPackSourcesFromPublic()`（fetch R2 `/content/quiz-catalog.json` 优先，失败/空回退常量 `QUIZ_PACK_SOURCES`）；`listAvailableQuizPacks` 改用目录源，保留"合并本地已装"。
+    - [x] `scripts/lib/r2-s3.mjs` `CATALOG_KEYS` 增 `quiz-catalog.json`；`scripts/lib/content-plan.mjs` 引用完整性校验纳入 quiz-catalog。
+    - [x] `package.json` `content:preview` 前置 `build-pack-catalog` + `build-module-catalogs`（防漏生成目录）。
+    - [x] 测试：`quiz-source.test.ts` 增「catalog 命中 4 包最高版 / 失败回退常量」；`content-plan.test.mjs` fixture 补 quiz-catalog 与断言。
+  - 验收与证据（2026-12-30）：
+    - 单测：`quiz-source.test.ts` 6 项、`content-plan.test.mjs` 9 项全过；`typecheck` 通过。
+    - `npm run content:stage:check` 通过，references.catalogs 含 `quiz-catalog.json: 4`。
+    - 发布清单 dry-run：objects 4812、`catalogsWillBeLast` 含 quiz-catalog、`immutableGateCountOnApply` 4806。
+    - `npm run content:check`（R2）：46 通过、1 失败=`quiz-catalog.json [missing]`（发布前 R2 未上传，工具正确报缺失；其余内容全 200）。
+    - 真实浏览器（本地构建 + Playwright）：商店真题 catalog 命中列 4 包（字母序）；catalog 404 回退列 4 包常量序；安装「KET 阅读 Part 1–5」→ 真题首页 211 题/5 Part →「开始练习」首题出现 → 断网仍显示题库可学；0 pageerror。
+    - `npm run check` 全量通过。
+  - 遗留：`quiz-catalog.json` 随内容发布上传 R2 后线上才走 catalog（未上传时安全回退常量 4 包，功能不降级）；本轮未真实上传/部署。
 
 ### 2026-12-26 游戏板块：调研 + 执行文档 + 原型先行（T-229 / T-230 / T-231，D-312）
 

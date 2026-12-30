@@ -37,7 +37,7 @@ export interface WordConnectResult {
   playedAt: number
 }
 
-/** 词条中文释义：现有字段 zh / kidZh；都没有返回空串（不编造释义）。 */
+/** 词条中文释义：现有字段 zh / kidZh；都没有返回空串（不编造释义）。游戏受限卡面/按钮请改用 `@/core/zh-gloss` 的 `shortZhOf`（D-355）。 */
 export function wordZhOf(entry: Record<string, unknown>): string {
   const zh = typeof entry.zh === 'string' ? entry.zh.trim() : ''
   if (zh) return zh

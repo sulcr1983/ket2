@@ -20,6 +20,8 @@ import { showAppToast } from '@/ui/composables/appToast'
 import type { PoolEntry } from '@/core/pack'
 
 const app = useApp()
+/** 词池可用性直接复用 useApp 的首启资源状态（D-204）：判断必须以「本地词池是否可用」为主，而非网络状态。 */
+const { poolReady, preparing, prepareError } = app
 const router = useRouter()
 const backNav = useBackNav()
 
@@ -81,7 +83,12 @@ const examples = computed(() =>
   (detailItem.value?.examples ?? []).slice(0, 4).map((x) => ({ en: x.en, zh: x.zh, ai: x.aiGenerated })),
 )
 const sourceName = computed(() => app.pool.value?.ver ? `全词池 ${app.pool.value.ver}` : '全词池')
-const poolCount = computed(() => app.pool.value?.count?.toLocaleString() ?? '24,079')
+/** 词池可用时给真实词数；未就绪时绝不给虚假数字（问题02：不再回退硬编码 24,079）。 */
+const poolLabel = computed(() => {
+  const count = app.pool.value?.count
+  if (typeof count === 'number') return `全词池 ${count.toLocaleString()} 词`
+  return preparing.value ? '词池准备中' : '全词池'
+})
 
 async function search(): Promise<void> {
   const kw = keyword.value.trim()
@@ -91,6 +98,18 @@ async function search(): Promise<void> {
   media.value = null
   fav.value = false
   if (!kw) return
+  // 问题02：词池未就绪时区分「准备中 / 准备失败 / 已有本地词池」，绝不误报「词条不存在」。
+  // 已有本地词池（poolReady）时照常查询，保证断网也能离线查词。
+  if (!poolReady.value) {
+    if (preparing.value) {
+      message.value = '正在准备词典，请稍候…'
+      return
+    }
+    message.value = prepareError.value
+      ? '词典暂时不可用，请检查网络后重试。'
+      : '词典还没准备好，请稍后再试。'
+    return
+  }
   const db = app.db.value
   if (!db) return
   busy.value = true
@@ -146,6 +165,12 @@ function drill(item: VocabularyItem): void {
   router.push({ name: 'quiz', params: { packId }, query: { kind: 'drill', eids: item.eid } })
 }
 
+/** 词池准备失败后的显式重试（复用 useApp.retryPrepare，重试并刷新当前包/词池元信息）。 */
+async function retryPrepare(): Promise<void> {
+  message.value = ''
+  await app.retryPrepare()
+}
+
 onMounted(() => app.boot())
 </script>
 
@@ -158,7 +183,7 @@ onMounted(() => app.boot())
         </button>
         <div class="topbar__title">
           查单词
-          <span class="topbar__sub">全词池 {{ poolCount }} 词</span>
+          <span class="topbar__sub">{{ poolLabel }}</span>
         </div>
       </div>
     </div>
@@ -179,6 +204,20 @@ onMounted(() => app.boot())
           {{ busy ? '查询中' : '查词' }}
         </button>
       </label>
+
+      <!-- 问题02：词池未就绪时的明确状态——准备中提示 / 失败可重试；不误导为「词条不存在」 -->
+      <div
+        v-if="!poolReady && (preparing || prepareError)"
+        class="banner"
+        :class="prepareError ? 'banner--error' : 'banner--ok'"
+        role="status"
+      >
+        <UIcon name="i-ph-info" />
+        <span class="grow">{{ preparing ? '正在准备词典，请稍候…' : '词典暂时不可用，检查网络后重试。' }}</span>
+        <button v-if="prepareError" class="btn btn--secondary btn--sm" type="button" @click="retryPrepare">
+          重试
+        </button>
+      </div>
 
       <p v-if="message" class="meta" role="status">{{ message }}</p>
 

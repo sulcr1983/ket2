@@ -504,7 +504,7 @@
                 <div class="flex-1 h-3.5 bg-[#0d3b2e]/25 rounded-full overflow-hidden p-0.5 border border-white/15">
                     <div id="timer-bar" class="h-full w-full rounded-full bg-gradient-to-r from-emerald-400 via-cyan-400 to-sky-400 transition-all duration-300"></div>
                 </div>
-                <div id="hud-timer-text" class="text-xs sm:text-sm font-ket-bold text-white w-11 text-right tabular-nums">90s</div>
+                <div id="hud-timer-text" class="text-xs sm:text-sm font-ket-bold text-[#0d3b2e] w-11 text-right tabular-nums">90s</div>
                 <div class="h-4 w-px bg-white/25"></div>
                 <div class="text-xs font-ket-bold text-[#4d5c55] whitespace-nowrap">
                     剩余 <span id="hud-pairs-left" class="text-[#e0a526] font-ket-bold">8</span> 对
@@ -752,6 +752,7 @@
         /* =========================================================================
          * 0. ket2 五色背景模板、背景音乐模板与三端自动排版
          * ========================================================================= */
+        const REDUCED_MOTION = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
         const MACARON_THEMES = [
     {
         "id": "mint",
@@ -759,19 +760,19 @@
         "emoji": "",
         "swatch": "linear-gradient(135deg, #a7e3c6, #cfe7db)",
         "bgCss": "radial-gradient(90% 60% at 8% 0%, rgba(167,227,198,.55) 0%, transparent 60%), radial-gradient(90% 60% at 100% 100%, rgba(207,224,245,.45) 0%, transparent 60%), linear-gradient(180deg, #f7fbf8 0%, #eef4f0 100%)",
-        "boardBase": 13625307,
-        "boardCream": 15989751,
-        "boardRim": 6202758,
+        "boardBase": 0x325b48,
+        "boardCream": 0xe4d4ad,
+        "boardRim": 0xb29457,
         "boardTopGrad": [
-            "#eaf4ee",
-            "#cfe7db",
-            "#f3fbf7"
+            "#3b6854",
+            "#285141",
+            "#426f59"
         ],
-        "boardBorder": "#a7e3c6",
+        "boardBorder": "#c6ac73",
         "boardGlow": "rgba(94, 165, 134, 0.30)",
-        "slotFill": "#cfe7db",
-        "slotStroke": "#5ea586",
-        "slotColor": 13625307,
+        "slotFill": "#244d3b",
+        "slotStroke": "#b69b60",
+        "slotColor": 0x254f3d,
         "cloudColor": 16777215,
         "hemiGround": 11002822,
         "accentColors": [
@@ -781,14 +782,14 @@
             14473202
         ],
         "tileStyle": {
-            "tileTopBg": "#ffffff",
-            "enBody": 13625307,
+            "tileTopBg": "#fffaf0",
+            "enBody": 0xb2c9b5,
             "enBgEnd": "#eaf4ee",
             "enBorder": "#5ea586",
             "enBadge": "#0d3b2e",
             "enText": "#0d3b2e",
             "enDot": "rgba(47, 111, 181, 0.28)",
-            "zhBody": 16245436,
+            "zhBody": 0xdcc79d,
             "zhBgEnd": "#fdf3e3",
             "zhBorder": "#a66314",
             "zhBadge": "#8a5210",
@@ -2047,11 +2048,11 @@
 
                 // 柔和三点ket2打光系统
                 const theme = MACARON_THEMES[this.currentMacaronIdx];
-                this.hemiLight = new THREE.HemisphereLight(0xffffff, theme.hemiGround, 0.92);
+                this.hemiLight = new THREE.HemisphereLight(0xfff8e9, theme.hemiGround, 0.72);
                 this.hemiLight.position.set(0, 18, 0);
                 this.scene.add(this.hemiLight);
 
-                const dirLight = new THREE.DirectionalLight(0xfffaf5, 0.85);
+                const dirLight = new THREE.DirectionalLight(0xfff0d0, 0.75);
                 dirLight.position.set(6, 15, 9);
                 dirLight.castShadow = true;
                 dirLight.shadow.mapSize.width = 1024;
@@ -2767,7 +2768,7 @@
                 group.add(faceMesh);
 
                 const haloMat = new THREE.MeshBasicMaterial({
-                    color: 0x25f4ee,
+                    color: 0xe2bd69,
                     transparent: true,
                     opacity: 0.9,
                     side: THREE.DoubleSide
@@ -2872,7 +2873,7 @@
             setTileSelectedVisual(tile, selected) {
                 if (!tile || tile.matched) return;
                 if (selected) {
-                    tile.haloMat.color.setHex(0x25f4ee);
+                    tile.haloMat.color.setHex(0xe2bd69);
                     tile.haloMesh.visible = true;
                 } else if (this.isTileHinted(tile)) {
                     tile.haloMat.color.setHex(0xfacc15);
@@ -2959,7 +2960,7 @@
                     opacity: 1
                 });
                 const glowMat = new THREE.MeshBasicMaterial({
-                    color: 0x25f4ee,
+                    color: 0xe2bd69,
                     transparent: true,
                     opacity: 0.55
                 });
@@ -3018,7 +3019,8 @@
 
             /* ------------------- 3D 彩色碎裂粒子爆破特效 ------------------- */
             spawnParticles(origin, colorHex) {
-                const palette = [colorHex, 0xfef08a, 0x25f4ee, 0xfe2c55, 0xffffff];
+                if (REDUCED_MOTION) return;
+                const palette = [colorHex, 0xfef08a, 0xe2bd69, 0xfe2c55, 0xffffff];
                 for (let i = 0; i < 12; i++) {
                     const size = 0.12 + Math.random() * 0.14;
                     const geo = new THREE.BoxGeometry(size, size, size);
@@ -4192,13 +4194,13 @@
                     let desiredScale = 1.0;
 
                     if (isSelected) {
-                        desiredY = tile.targetPos.y + 0.42 + Math.sin(elapsed * 7) * 0.06;
+                        desiredY = tile.targetPos.y + 0.42 + (REDUCED_MOTION ? 0 : Math.sin(elapsed * 7) * 0.06);
                         desiredScale = 1.09;
-                        tile.haloMesh.rotation.y = elapsed * 2.5;
+                        tile.haloMesh.rotation.y = REDUCED_MOTION ? 0 : elapsed * 2.5;
                     } else if (isHinted) {
-                        desiredY = tile.targetPos.y + Math.abs(Math.sin(elapsed * 5.5)) * 0.26;
+                        desiredY = tile.targetPos.y + (REDUCED_MOTION ? 0.12 : Math.abs(Math.sin(elapsed * 5.5)) * 0.26);
                         desiredScale = 1.05;
-                        tile.haloMesh.rotation.y = -elapsed * 3.0;
+                        tile.haloMesh.rotation.y = REDUCED_MOTION ? 0 : -elapsed * 3.0;
                     }
 
                     // 平滑插值位置
@@ -4209,7 +4211,7 @@
                     // 错误抖动效果
                     if (tile.shakeTimer > 0) {
                         tile.shakeTimer -= dt;
-                        tile.group.position.x += Math.sin(tile.shakeTimer * 52) * 0.1;
+                        if (!REDUCED_MOTION) tile.group.position.x += Math.sin(tile.shakeTimer * 52) * 0.1;
                         tile.bodyMat.color.setHex(0xef4444);
                     } else {
                         tile.bodyMat.color.setHex(tile.baseColor);

@@ -35,6 +35,8 @@ const { current, packMeta, packDetail } = app
 const loading = ref(true)
 const error = ref('')
 const remaining = ref<number | null>(null)
+/** 今日新词目标（wordPerDay）：用于计算「今日完成/目标」，与首页同一口径。 */
+const wordPerDay = ref<number>()
 const resume = ref<ResumeEvaluation>()
 /** 复习到期数：没有专门接口时留空（原型文案为「还有 N 个到期」） */
 const reviewDue = ref<number | null>(null)
@@ -185,6 +187,7 @@ async function addTodayQuota(): Promise<void> {
     const settings = await getLearningSettings(db)
     const next = settings.wordPerDay + add
     await updateLearningSettings(db, { wordPerDay: next })
+    wordPerDay.value = next
     remaining.value = await remainingNewQuota(db, packId, next)
   } catch (e) {
     error.value = userText(e, '调整额度失败')
@@ -199,9 +202,22 @@ const quotaText = computed(() => {
   return `今日还剩 ${remaining.value} 个新词`
 })
 
+/**
+ * 今日新词完成量 / 目标：与首页 `wordPerDay - remaining` 同一口径（问题01）。
+ * 只与「今日额度」有关，切换 Part 不会改变已完成的今日新词数。
+ */
+const todayDone = computed(() => {
+  if (wordPerDay.value == null || remaining.value == null) return 0
+  return Math.max(0, wordPerDay.value - remaining.value)
+})
+const todayPct = computed(() => {
+  if (!wordPerDay.value) return 0
+  return Math.min(100, Math.round((todayDone.value / wordPerDay.value) * 100))
+})
+
 const reviewText = computed(() => {
-  if (reviewDue.value === null) return '到期数量稍后可见'
-  if (reviewDue.value <= 0) return '暂时没有到期的词'
+  if (reviewDue.value === null) return '正在检查复习任务'
+  if (reviewDue.value <= 0) return '今日暂无到期复习'
   return `还有 ${reviewDue.value} 个到期，慢慢来。`
 })
 
@@ -238,6 +254,7 @@ async function load() {
       buildReviewSessionPlan(db, packId).catch(() => null),
       getGateConfig(db, packId),
     ])
+    wordPerDay.value = settings.wordPerDay
     remaining.value = await remainingNewQuota(db, packId, settings.wordPerDay)
     resume.value = resumeEval
     reviewDue.value = plan ? plan.items.length + (plan.more ?? 0) : null
@@ -254,7 +271,7 @@ async function load() {
         : (cb) => {
             setTimeout(cb, 1500)
           }
-    idle(() => void prefetchPackMedia(db, packId))
+    idle(() => void prefetchPackMedia(db, packId, { lowPriority: true }))
   } catch (e) {
     error.value = userText(e)
   } finally {
@@ -279,6 +296,8 @@ function startNew() {
 function startReview() {
   const packId = current.value?.packId
   if (!packId) return
+  // 问题04：明确没有到期词时不进入空复习（null 表示尚未算出，交给下方的禁用按钮兜底）
+  if (reviewDue.value !== null && reviewDue.value <= 0) return
   router.push({ name: 'quiz', params: { packId }, query: { kind: 'review', ...skipQuery() } })
 }
 
@@ -416,15 +435,15 @@ onMounted(load)
             <div class="row row--between">
               <span class="words-progress__label">
                 <span class="wordcard__icon wordcard__icon--mint"><UIcon name="i-ph-chart-line-up" /></span>
-                今日学习进度
+                今日新词进度
               </span>
               <span class="words-progress__fraction">
-                <b>{{ packDetail?.overall.seen ?? 0 }}</b>
-                <span>/ {{ packDetail?.overall.total ?? packMeta?.wordCount ?? 0 }}</span>
+                <b>{{ todayDone }}</b>
+                <span>/ {{ wordPerDay ?? 0 }}</span>
               </span>
             </div>
             <div class="progress">
-              <div class="progress__fill" :style="{ '--p': currentPartPct + '%' }" />
+              <div class="progress__fill" :style="{ '--p': todayPct + '%' }" />
             </div>
           </div>
 
@@ -466,13 +485,18 @@ onMounted(load)
             </span>
             <span class="link">继续 →</span>
           </button>
-          <button class="card card--row words-row" type="button" @click="startReview">
+          <button
+            class="card card--row words-row"
+            type="button"
+            :disabled="reviewDue === null || reviewDue <= 0"
+            @click="startReview"
+          >
             <span class="wordcard__icon wordcard__icon--amber"><UIcon name="i-ph-arrows-clockwise" /></span>
             <span class="grow">
               <span class="entry__name">到期复习</span>
               <span class="entry__sub">{{ reviewText }}</span>
             </span>
-            <span class="link">去复习 →</span>
+            <span v-if="reviewDue !== null && reviewDue > 0" class="link">去复习 →</span>
           </button>
         </section>
       </div>
@@ -488,6 +512,9 @@ onMounted(load)
           </div>
           <p class="card__title">{{ current?.meta.name || '尚未选择词库' }}</p>
           <p class="meta">{{ metaLine || '选一个词库后开始学习' }}</p>
+          <p v-if="packDetail" class="meta">
+            整个词库 已学 {{ packDetail.overall.seen }}/{{ packDetail.overall.total }}（{{ overallPct }}%）
+          </p>
           <button class="link" type="button" @click="openLibPicker">切换词库 →</button>
         </section>
 

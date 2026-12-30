@@ -181,7 +181,7 @@ function goLearning() {
     <!-- D-266：首启自动装的入门词库并非用户自选，首次进入给一条可关闭的轻提示，讲清来源与更换入口 -->
     <div v-if="isStarter && !starterHintDismissed" class="home-notice">
       <div class="banner banner--ok" role="status">
-        <span class="grow">已为你备好 KET 核心词入门包。想学自己的词库，可去「词库商店」一键更换。</span>
+        <span class="grow">已为你备好 KET 入门词库，可随时更换。</span>
         <button class="btn btn--secondary btn--sm" type="button" @click="router.push({ name: 'packs' })">
           去词库商店
         </button>
@@ -204,7 +204,7 @@ function goLearning() {
           </div>
 
           <div class="mod-main__stats">
-            <span class="mod-main__meta">全词池 24,079 词 · 约 7.9MB（已压缩）</span>
+            <span class="mod-main__meta">全词池{{ pool?.count ? ` ${pool.count.toLocaleString()} 词` : '' }}</span>
             <span class="mod-main__meta">只需准备一次，之后离线也能学</span>
           </div>
 
@@ -239,9 +239,9 @@ function goLearning() {
 
           <div class="mod-main__stats">
             <span class="mod-main__meta">
-              全词池 {{ pool?.count?.toLocaleString() ?? '24,079' }} 词
+              全词池{{ pool?.count ? ` ${pool.count.toLocaleString()} 词` : '' }}
             </span>
-            <span class="mod-main__meta">商店里有 83 个词库可选</span>
+            <span class="mod-main__meta">去词库商店挑选更多词库</span>
           </div>
 
           <button class="mod-main__cta" type="button" @click="router.push({ name: 'packs' })">
@@ -354,7 +354,7 @@ function goLearning() {
           <span class="tileicon tileicon--sky"><UIcon name="i-ph-magnifying-glass" /></span>
           <span class="grow">
             <span class="entry__name">查单词</span>
-            <span class="entry__sub">全词池 {{ pool?.count?.toLocaleString() ?? '24,079' }} 词</span>
+            <span class="entry__sub">全词池{{ pool?.count ? ` ${pool.count.toLocaleString()} 词` : '' }}</span>
           </span>
           <UIcon name="i-ph-caret-right" />
         </button>

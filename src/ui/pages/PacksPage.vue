@@ -174,6 +174,17 @@ const sectionGroupDefs = computed<GroupDef[]>(() => {
   return [{ id: `section-${def.id}`, name: def.name, desc: def.desc, icon: def.icon }]
 })
 
+// D-351：按目录已有分组选择小封面；本机导入包继续使用默认图。
+function packCover(p: StorePack): string {
+  if (p.module) return `/assets/generated/${p.module === 'quiz' ? 'exam' : p.module}-44@2x.webp`
+  if (p.packId === 'ket-core-parts') return '/assets/generated/store-core-44@2x.webp'
+  if (p.packId === 'ket-topic-all') return '/assets/generated/store-topic-44@2x.webp'
+  const category = p.group === 'cambridge' ? p.sub : p.group
+  return category && ['yle', 'ket', 'pet', 'textbook', 'exam-cn', 'exam-abroad', 'basics'].includes(category)
+    ? `/assets/generated/store-${category}-44@2x.webp`
+    : '/assets/generated/pack-64@2x.webp'
+}
+
 function groupOf(p: StorePack): string {
   if (section.value !== 'words') return `section-${section.value}`
   return p.group && GROUP_BY_ID.has(p.group) ? p.group : 'other'
@@ -616,10 +627,8 @@ onMounted(load)
 
             <div v-if="isExpanded(g.id)" class="packs">
               <article v-for="p in g.visible" :key="p.packId" class="card pack-card">
-                <!-- D-156：单行式紧凑布局。原为「头部 + footer」两行（实测 190px/张，
-                     20 张共 7.8 屏），翻不动。现合并为一行：封面 44 + 名称/描述 + 状态 + 一个操作按钮，
-                     详情改为整卡点击。既省高度又不丢功能。 -->
-                <img class="ill ill--cover pack-card__cover" src="/assets/generated/pack-64@2x.webp" alt="" width="44" height="44" loading="lazy" decoding="async" />
+                <!-- D-351：封面居中，状态放在操作下方，为长标题留宽。 -->
+                <img class="ill ill--cover pack-card__cover" :src="packCover(p)" alt="" width="44" height="44" loading="lazy" decoding="async" />
                 <button class="pack-card__main" type="button" @click="openRow(p)">
                   <span class="pack__name">{{ p.name }}</span>
                   <span class="pack__desc">
