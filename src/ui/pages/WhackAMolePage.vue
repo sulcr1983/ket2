@@ -21,8 +21,17 @@ import { setGamePackId } from '@/services/content/catalog'
 import { shuffle } from '@/core/listening-match'
 import { shortZhOf } from '@/core/zh-gloss'
 import {
+  GAME_POOL_CAP,
+  addGameCoverage,
+  loadGameCoverage,
+  orderByCoverage,
+  pickByCoverage,
+  resetGameCoverage,
+} from '@/services/game/coverage'
+import {
   WHACK_GAME_ID,
   WHACK_MIN_WORDS,
+  WHACK_MAX_WORDS,
   WHACK_MOLES,
   buildWhackQuestions,
   createWhackRoundTracker,
@@ -44,6 +53,10 @@ import {
 
 const GAME_SRC_BASE = '/game/whack-a-mole/'
 const AUDIO_CACHE = 'content-media-v1'
+/** 每 5 关为一个大轮：第 5 关结算显示「本轮全部完成」，下一关回到第 1 关。 */
+const MAX_LEVELS = 5
+/** 覆盖进度按整个词库统计，这里多收集候选词。 */
+const WHACK_USABLE_CAP = GAME_POOL_CAP
 const gameLayout = ref<'mobile' | 'tablet-portrait' | 'tablet-landscape'>('tablet-landscape')
 const gameSrc = computed(() => `${GAME_SRC_BASE}?layout=${gameLayout.value}`)
 
@@ -57,6 +70,7 @@ const error = ref('')
 const packName = ref('')
 const words = shallowRef<WhackWord[]>([])
 const record = ref<WhackRecord | null>(null)
+const packTotal = ref(0)
 const phase = ref<'intro' | 'playing' | 'result'>('intro')
 const result = ref<WhackResult | null>(null)
 const sessionId = ref('')
@@ -70,6 +84,15 @@ const packs = ref<AvailablePack[]>([])
 const roundSize = ref(10)
 const pace = ref<WhackPace>('standard')
 const resultInvalid = ref(false)
+// 2026-12-30 用户反馈：结算页要能“下一关”继续玩（每关 = 新一轮 10 题）
+const level = ref(1)
+const coveredCount = ref(0)
+const usableTotal = ref(0)
+/** 已练词集合（内存镜像，结算后刷新），每局抽词时用来优先新词。 */
+const coveredSet = ref<Set<string>>(new Set())
+const cycleDone = ref(false)
+const isFinalLevel = computed(() => level.value >= MAX_LEVELS)
+let roundEids: string[] = []
 let roundTracker: WhackRoundTracker | null = null
 let quitTimer: ReturnType<typeof setTimeout> | null = null
 let roundQuestions = shallowRef<WhackQuestion[]>([])
@@ -139,10 +162,13 @@ async function filterOfflineReady(all: WhackWord[]): Promise<{ kept: WhackWord[]
     cache = null
   }
   if (!cache) return { kept: [], missing: all.length }
+  // 池可能到 GAME_POOL_CAP（400）个词：并行查缓存，避免离线进入时串行 await 拖慢
+  const checks = await Promise.all(
+    all.map(async (w) => ({ w, hit: Boolean(await cache!.match(w.audioUrl).catch(() => undefined)) })),
+  )
   const kept: WhackWord[] = []
   let missing = 0
-  for (const w of all) {
-    const hit = await cache.match(w.audioUrl).catch(() => undefined)
+  for (const { w, hit } of checks) {
     if (hit) kept.push(w)
     else missing += 1
   }
@@ -209,6 +235,7 @@ async function load(): Promise<void> {
       return
     }
     packName.value = pack.name
+    packTotal.value = pack.words?.length ?? 0
     const eids = shuffle((pack.words ?? []).map((w) => w.eid)).slice(0, 400)
     const [index, entries] = await Promise.all([
       loadMediaIndexFromPublic().catch(() => undefined),
@@ -223,10 +250,10 @@ async function load(): Promise<void> {
       const media = mediaOfEntry(index, entry)
       if (media?.wordAudio) {
         collected.push({ eid: entry.eid, word, zh, audioUrl: media.wordAudio })
-        if (collected.length >= 40) break
+        if (collected.length >= WHACK_USABLE_CAP) break
       }
     }
-    let list = dedupeWhackWords(collected)
+    let list = dedupeWhackWords(collected, WHACK_USABLE_CAP)
     if (!isOnline()) {
       const filtered = await filterOfflineReady(list)
       list = filtered.kept
@@ -237,7 +264,12 @@ async function load(): Promise<void> {
     } else {
       offlineNotice.value = ''
     }
-    words.value = list
+    const coverage = loadGameCoverage(WHACK_GAME_ID, packId)
+    usableTotal.value = list.length
+    coveredCount.value = Math.min(coverage.eids.size, list.length)
+    coveredSet.value = coverage.eids
+    // 保留整个词库做池：每局开始再抽 40 词出题，下一关才会换词（D-361）
+    words.value = orderByCoverage(list, coverage.eids)
     record.value = loadWhackRecord(packId)
   } catch (e) {
     error.value = userText(e)
@@ -250,6 +282,9 @@ function sendLaunch(): void {
   const frame = frameRef.value
   const win = frame?.contentWindow
   if (!win) return
+  // D-358：点「开始游戏」本身就是用户手势，立即告诉 iframe 解锁音频，首题默认就有声。
+  // 必须先 unlock 再 launch：否则 iframe 收到 launch 就立刻播首题词音，解锁尚未生效（2026-12-31 反馈首题无声）。
+  win.postMessage({ source: 'ket2-game', type: 'unlock', payload: {} }, window.location.origin)
   win.postMessage(
     {
       source: 'ket2-game',
@@ -275,7 +310,9 @@ async function startGame(): Promise<void> {
   audioWarn.value = ''
   clearQuitTimer()
   sessionId.value = newSessionId()
-  const questions = buildWhackQuestions(words.value, roundSize.value, WHACK_MOLES).map((q, i, arr) => ({
+  // 每局从整个词库里抽 40 词出题（优先没练过的），避免下一关还是同一批词
+  const pool = pickByCoverage(words.value, coveredSet.value, WHACK_MAX_WORDS)
+  const questions = buildWhackQuestions(pool, roundSize.value, WHACK_MOLES).map((q, i, arr) => ({
     ...q,
     timeLimitMs: questionTimeLimitMs(i, arr.length, pace.value),
   }))
@@ -290,12 +327,19 @@ async function startGame(): Promise<void> {
       : `当前离线：有 ${prep.missing} 个本局单词音频还没缓存，请先联网进入一次。`
   }
   roundQuestions.value = questions
+  roundEids = [...new Set(questions.map((q) => q.target.eid))]
+  cycleDone.value = false
   roundTracker = createWhackRoundTracker(packId, sessionId.value, questions)
   resultInvalid.value = false
   frameReady.value = false
   gameLayout.value = currentLayout()
   iframeKey.value += 1
   phase.value = 'playing'
+}
+
+function nextLevel(): void {
+  level.value = level.value >= MAX_LEVELS ? 1 : level.value + 1
+  void startGame()
 }
 
 function handleResult(raw: unknown): void {
@@ -347,6 +391,16 @@ function handleResult(raw: unknown): void {
     at: settled.playedAt,
   })
   if (saved) record.value = saved
+  // 词库覆盖：记下本局题目里的词；练满整个词库给「词库通关」并重置
+  const total = usableTotal.value
+  const covered = addGameCoverage(WHACK_GAME_ID, packId, roundEids)
+  coveredCount.value = Math.min(covered, total)
+  if (total > 0 && covered >= total) {
+    cycleDone.value = true
+    resetGameCoverage(WHACK_GAME_ID, packId)
+  }
+  // 刷新内存镜像，下次开局优先未练词
+  coveredSet.value = loadGameCoverage(WHACK_GAME_ID, packId).eids
   resultInvalid.value = false
   result.value = settled
   phase.value = 'result'
@@ -467,32 +521,15 @@ onBeforeUnmount(() => {
       <div class="wc-layout" :class="{ 'wc-layout--play': phase === 'playing' }">
         <div class="gm-main wc-main">
           <div v-if="phase === 'intro'" class="card wc-card wc-card--intro">
-            <div class="wc-hero" aria-hidden="true">
-              <svg class="wc-hero__mole" viewBox="0 0 136 128" role="img" aria-label="可爱的地鼠">
-                <circle cx="25" cy="43" r="18" fill="var(--wc-mole-ear)" stroke="var(--wc-mole-line)" stroke-width="4" />
-                <circle cx="111" cy="43" r="18" fill="var(--wc-mole-ear)" stroke="var(--wc-mole-line)" stroke-width="4" />
-                <circle cx="25" cy="43" r="9" fill="var(--wc-mole-ear-inner)" />
-                <circle cx="111" cy="43" r="9" fill="var(--wc-mole-ear-inner)" />
-                <path d="M23 60 C23 25 43 14 68 14 C93 14 113 25 113 60 C113 96 96 121 68 121 C40 121 23 96 23 60 Z" fill="var(--wc-mole-body)" stroke="var(--wc-mole-line)" stroke-width="4" />
-                <path d="M36 36 C46 23 62 19 75 21" fill="none" stroke="var(--wc-mole-highlight)" stroke-width="4" stroke-linecap="round" opacity=".55" />
-                <ellipse cx="68" cy="82" rx="37" ry="28" fill="var(--wc-mole-belly)" stroke="var(--wc-mole-line)" stroke-width="3.5" />
-                <ellipse cx="47" cy="63" rx="7" ry="9" fill="var(--wc-mole-eye)" />
-                <ellipse cx="89" cy="63" rx="7" ry="9" fill="var(--wc-mole-eye)" />
-                <circle cx="49" cy="59" r="2.6" fill="var(--wc-mole-white)" /><circle cx="91" cy="59" r="2.6" fill="var(--wc-mole-white)" />
-                <ellipse cx="38" cy="78" rx="8" ry="5" fill="var(--wc-mole-blush)" opacity=".65" />
-                <ellipse cx="98" cy="78" rx="8" ry="5" fill="var(--wc-mole-blush)" opacity=".65" />
-                <ellipse cx="68" cy="75" rx="10" ry="7" fill="var(--wc-mole-nose)" stroke="var(--wc-mole-line)" stroke-width="2.5" />
-                <path d="M56 91 Q68 97 80 91" fill="none" stroke="var(--wc-mole-line)" stroke-width="3" stroke-linecap="round" />
-                <rect x="62" y="91" width="12" height="12" rx="3" fill="var(--wc-mole-white)" stroke="var(--wc-mole-line)" stroke-width="2" />
-                <line x1="68" y1="91" x2="68" y2="101" stroke="var(--wc-mole-tooth-line)" stroke-width="1.5" />
-              </svg>
-              <div class="wc-hero__hole"></div>
+            <div class="wc-hero wc-hero--shot" aria-hidden="true">
+              <img class="wc-hero__img" src="/game/hub/whack.webp" alt="" />
             </div>
             <div class="wc-card__body">
-              <h1 class="wc-title">英语打地鼠</h1>
+              <h1 class="wc-title">听音挑战</h1>
               <p class="wc-lead">听发音，点出举着正确英文单词的地鼠。</p>
               <div class="wc-facts">
-                <span class="chip">可用词数：{{ words.length }}</span>
+                <span class="chip">词库 {{ packTotal }} 词</span>
+                <span v-if="usableTotal" class="chip">本词库已练 {{ coveredCount }}/{{ usableTotal }}</span>
                 <span v-if="record" class="chip chip--mint">最高分：{{ record.bestScore }}</span>
               </div>
               <label class="gh-packbar">
@@ -537,7 +574,7 @@ onBeforeUnmount(() => {
           </div>
 
           <div v-else-if="phase === 'result'" class="card wc-card wc-card--result">
-            <span class="wc-mark"><UIcon name="i-ph-trophy" /></span>
+            <img v-if="result" class="game-award" src="/assets/generated/medal@2x.webp" alt="" />
             <div class="wc-card__body">
               <template v-if="resultInvalid">
                 <h1 class="wc-title">本局成绩未记录</h1>
@@ -547,7 +584,7 @@ onBeforeUnmount(() => {
               </template>
               <template v-else-if="result">
                 <h1 class="wc-title">
-                  {{ result.reason === 'victory' ? '本局完成！' : result.reason === 'timeup' ? '时间到' : '已退出本局' }}
+                  {{ isFinalLevel && result.reason === 'victory' ? '本轮 5 关全部完成！' : result.reason === 'victory' ? '本局完成！' : result.reason === 'timeup' ? '时间到' : '已退出本局' }}
                 </h1>
                 <div class="wc-result-panel">
                   <div class="wc-stars" aria-hidden="true">
@@ -561,11 +598,14 @@ onBeforeUnmount(() => {
                 <p class="meta wc-sub">
                   正确率 {{ Math.round((result.correct / Math.max(1, result.total)) * 100) }}% · 用时 {{ Math.round(result.durationMs / 1000) }} 秒
                 </p>
+                <p v-if="cycleDone" class="meta wc-sub">词库通关！下一轮从第 1 关重新开始。</p>
+                <p v-else class="meta wc-sub">本词库已练 {{ coveredCount }} / {{ usableTotal }} 词</p>
                 <div class="wc-facts">
+                  <span class="chip">第 {{ level }} 关</span>
                   <span v-if="record" class="chip chip--mint">最高分：{{ record.bestScore }}</span>
                   <span v-if="record" class="chip">已玩 {{ record.plays }} 次</span>
                 </div>
-                <button class="btn btn--primary wc-start" type="button" @click="startGame">再玩一次</button>
+                <button class="btn btn--primary wc-start" type="button" @click="nextLevel">下一关</button>
                 <button class="btn btn--secondary" type="button" @click="goBack">返回游戏中心</button>
               </template>
             </div>

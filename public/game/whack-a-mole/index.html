@@ -7,7 +7,7 @@
 <style>
   html, body { margin: 0; padding: 0; width: 100%; height: 100%; overflow: hidden; background: #94b995; }
   #game-root { width: 100%; height: 100%; }
-  #game-root canvas { display: block; margin: 0 auto; }
+  #game-root canvas { display: block; margin: 0 auto; touch-action: none; -webkit-tap-highlight-color: transparent; }
 </style>
 </head>
 <body>
@@ -77,7 +77,7 @@
     replayBorder: 0xf4c34a,
     replayBg: 0xfff2d0,
     // 提示条
-    hintText: '#315030',
+    hintText: '#123a24',
     // 命中时大字中文卡片的底色（半透明白，衬托深绿文字）
     zhCardBg: 'rgba(255,255,255,0.94)',
     // 结束遮罩
@@ -133,6 +133,7 @@
   var sentAnswers = {};   // qIndex -> true，保证每题只上报一次事实事件
   var currentSound = null; // Phaser Sound
   var audioUnlocked = false; // iOS/Safari 需要 iframe 内一次真实手势后才允许自动播放
+  var pendingUnlock = false; // 宿主 unlock 消息可能早于场景就绪，暂存到 startRound 再应用
   var currentPrompt = ''; // 当前题目的中文释义提示，音频解锁提示只追加不覆盖
   var actx = null;
 
@@ -167,6 +168,18 @@
       if (!actx) actx = new (window.AudioContext || window.webkitAudioContext)();
       if (actx.state === 'suspended' && actx.resume) actx.resume();
     } catch (e) {}
+    // Phaser 的 WebAudio 音效管理器有自己的 context，也要解锁，否则首题 s.play() 无声
+    try {
+      var sc0 = sceneRef;
+      if (sc0 && sc0.sound) {
+        if (typeof sc0.sound.unlock === 'function') sc0.sound.unlock();
+        var sctx0 = sc0.sound.context;
+        if (sctx0 && sctx0.resume) {
+          var p0 = sctx0.resume();
+          if (p0 && p0.catch) p0.catch(function () {});
+        }
+      }
+    } catch (e) {}
   }
   function beep(freq, dur, type) {
     try {
@@ -195,12 +208,26 @@
     currentSound = null;
   }
   // 用 Phaser 自带音频播放词音：生命周期由 Phaser 管理，game.destroy 时统一释放。
-  function playAudioByIndex(index, onBlocked) {
+  // 2026-12-31 用户反馈「一开始没声音」：首题预加载是异步的，260ms 后音频常常还没进缓存，
+  // 原来直接 onBlocked 放弃 → 首题静音。改为稍等重试（最多约 2 秒）。
+  function playAudioByIndex(index, onBlocked, attempt) {
     stopAudio();
     var scene = sceneRef;
     if (!scene) { if (onBlocked) onBlocked(); return; }
     var key = 'qa_' + index;
-    if (!scene.cache.audio.exists(key)) { if (onBlocked) onBlocked(); return; }
+    if (!scene.cache.audio.exists(key)) {
+      attempt = attempt || 0;
+      if (attempt < 20 && state.running && !state.finished && !state.locked && state.qIndex === index) {
+        setTimeout(function () {
+          if (state.running && !state.finished && !state.locked && state.qIndex === index) {
+            playAudioByIndex(index, onBlocked, attempt + 1);
+          }
+        }, 100);
+        return;
+      }
+      if (onBlocked) onBlocked();
+      return;
+    }
     try {
       var s = scene.sound.add(key);
       currentSound = s;
@@ -379,7 +406,8 @@
         var holePositions = [];
         if (IS_MOBILE) {
           var colX = [Math.round(W * 0.25), Math.round(W * 0.75)];
-          var rowY = [Math.round(H * 0.40), Math.round(H * 0.70)];
+          // 2026-12-30 用户反馈：地鼠整体下移，给顶部提示与喇叭留出空间
+          var rowY = [Math.round(H * 0.44), Math.round(H * 0.74)];
           for (var r = 0; r < 2; r++) {
             for (var c = 0; c < 2; c++) {
               holePositions.push({ x: colX[c], y: rowY[r] });
@@ -387,7 +415,7 @@
           }
         } else {
           // 平板竖屏 / 横屏均为横向 4 洞；右侧栏取消后主区变宽，画布高度按宿主 iframe 自适应
-          var rowBaseY = Math.round(H * (LAYOUT === 'tablet-portrait' ? 0.55 : 0.62));
+          var rowBaseY = Math.round(H * (LAYOUT === 'tablet-portrait' ? 0.60 : 0.66));
           var margin = Math.round(W * (LAYOUT === "tablet-portrait" ? 0.15 : 0.14));
           var span = W - margin * 2;
           var gap = this.holeCount > 1 ? span / (this.holeCount - 1) : 0;
@@ -476,11 +504,11 @@
           holeFront.fillTriangle(x + 50 * HS, baseY + 28, x + 56 * HS, baseY + 11, x + 62 * HS, baseY + 28);
         }
 
-        // replay (listen again) button
-        var rb = this.add.container(W - 74, H - 62, []);
-        var rbRing = this.add.circle(0, 0, 44, PALETTE.white, 0.5);
-        rbRing.setStrokeStyle(3, PALETTE.glassBorder, 0.7);
-        var rbBg = this.add.circle(0, 0, 36, PALETTE.white, 0.8);
+        // replay (listen again) button（2026-12-30 用户反馈：原 44/36 直径过大、占主视野；缩到 30/24）
+        var rb = this.add.container(W - 58, H - 48, []);
+        var rbRing = this.add.circle(0, 0, 30, PALETTE.white, 0.5);
+        rbRing.setStrokeStyle(2.5, PALETTE.glassBorder, 0.7);
+        var rbBg = this.add.circle(0, 0, 24, PALETTE.white, 0.8);
         rbBg.setStrokeStyle(2, PALETTE.replayBorder, 0.9);
         // 喇叭图标（矢量绘制，替代 emoji）
         var rbIcon = this.add.graphics();
@@ -497,15 +525,21 @@
         rbIcon.arc(6, 0, 17, -0.9, 0.9);
         rbIcon.strokePath();
         rb.add([rbRing, rbBg, rbIcon]);
+        rbIcon.setScale(0.7);
+        // 2026-12-31 用户反馈：移动端默认自动发音，右下重听喇叭无必要；隐藏并禁用其命中区（顶部「听单词」仍可重听）
+        if (IS_MOBILE) {
+          rb.setVisible(false);
+          try { rb.disableInteractive(); } catch (e) {}
+        }
         if (!REDUCED_MOTION) this.tweens.add({ targets: rbRing, scale: 1.12, alpha: 0.15, duration: 1400, yoyo: true, repeat: -1, ease: 'Sine.easeInOut' });
-        rb.setSize(90, 90);
+        rb.setSize(64, 64);
         rb.setInteractive({ useHandCursor: true });
         rb.on('pointerdown', function () { self_replay(); });
         this.replayBtn = rb;
 
         // scene-level pointer hit-test (robust): pick nearest visible mole; ignore replay button area
         var self = this;
-        this.replayCenter = { x: W - 74, y: H - 62, r: IS_MOBILE ? 46 : 52 };
+        this.replayCenter = IS_MOBILE ? { x: -999, y: -999, r: 0 } : { x: W - 58, y: H - 48, r: 36 };
         this.input.on('pointerdown', function (pointer) {
           if (!audioUnlocked) unlockAudio();
           if (!state.running || state.finished || state.locked) return;
@@ -524,11 +558,13 @@
           var best = -1, bestD = 1e9;
           for (var i = 0; i < self.moleContainers.length; i++) {
             var m = self.moleContainers[i];
-            if (m.alpha < 0.5) continue;
+            // D-358：出洞动画过程中（alpha 还没到 1）也可点，只有完全缩回才算不可点。
+            if (m.alpha <= 0.05) continue;
             if (!state.currentOptions[i]) continue;
             var dx = Math.abs(px - m.x), dy = Math.abs(py - m.y);
-            var hitDX = IS_MOBILE ? 110 : 105;
-            var hitDY = IS_MOBILE ? 110 : 135;
+            // 命中区覆盖「地鼠 + 词牌 + 洞口」整块，避免点词牌/洞口边缘无效（用户 2026-12-30 反馈频繁点不中）。
+            var hitDX = 120;
+            var hitDY = IS_MOBILE ? 150 : 160;
             if (dx <= hitDX && dy <= hitDY) {
               var d = dx * dx + dy * dy;
               if (d < bestD) { bestD = d; best = i; }
@@ -537,14 +573,16 @@
           if (best >= 0) onMole(best);
         });
 
-        // status/help text（移动端收窄给右下角喇叭让位；长文案自动换行，背景高度自适应）
+        // status/help text（移动端去掉右下喇叭后左右等距居中；长文案自动换行，背景高度自适应）
         var hintX = IS_MOBILE ? 16 : W / 2 - 260;
-        var hintW = IS_MOBILE ? W - 210 : 520;
-        // 中文释义上移到 HUD 正下方（用户 2026-12-30：放最底部很难看，且要能一眼读到）。
-        var hintCy = HUD_DY + 84;
+        var hintW = IS_MOBILE ? W - 32 : 520;
+        // 中文释义提示：放在 HUD 与第一排词牌之间的居中偏上位置（2026-12-31 用户反馈：上移并更醒目）
+        var hudBottom = HUD_DY + 80;
+        var firstRowTop = this.holeBaseY[0] ? this.holeBaseY[0] - 42 - 109 : hudBottom + 90;
+        var hintCy = Math.round(Math.max(HUD_DY + 92, Math.min(H - 90, (hudBottom + firstRowTop) / 2 - 6)));
         this.hintBoxX = hintX; this.hintBoxW = hintW; this.hintBoxCy = hintCy;
         this.hintBg = this.add.graphics();
-        this.hintText = this.add.text(hintX + hintW / 2, hintCy, '', { fontFamily: FONT, resolution: ZOOM, fontSize: IS_MOBILE ? '15px' : '18px', color: PALETTE.hintText, fontStyle: 'bold', align: 'center', wordWrap: { width: hintW - 24 } }).setOrigin(0.5, 0.5);
+        this.hintText = this.add.text(hintX + hintW / 2, hintCy, '', { fontFamily: FONT, resolution: ZOOM, fontSize: IS_MOBILE ? '18px' : '22px', color: PALETTE.hintText, fontStyle: 'bold', align: 'center', wordWrap: { width: hintW - 24 } }).setOrigin(0.5, 0.5);
         // 击中反馈层（锤子 / 星星 / 加分飘字），仅命中瞬间出现，动画结束即清理
         this.fxLayer = this.add.container(0, 0, []);
         this.fxLayer.setDepth(20);
@@ -716,7 +754,7 @@
       // 首次进入也直接尝试自动朗读（用户 2026-12-30 要求：默认自动读，不是按了才读）。
       // 若被浏览器自动播放策略拦截，onBlocked 会提示可点右下角喇叭重听。
       playAudioByIndex(index, function () {
-        setHint(IS_MOBILE ? (currentPrompt + ' · 点🔊发音') : (currentPrompt + ' · 点右下角 🔊 听单词'));
+        setHint(IS_MOBILE ? (currentPrompt + ' · 点左上「听单词」') : (currentPrompt + ' · 点右下角 🔊 听单词'));
       });
     });
 
@@ -755,11 +793,8 @@
       var m = scene.moleContainers[idx];
       scene.tweens.killTweensOf(m);
       if (!REDUCED_MOTION) scene.tweens.add({ targets: m, y: m.y - 30, duration: 150, yoyo: true, ease: 'Quad.out' });
-      // 同时展示这个词的中文意思（用户 2026-12-30：敲中要有大字中文，才有学习意义）
-      var answered = state.questions[state.qIndex];
-      var zhText = (answered && answered.target && answered.target.zh) ? String(answered.target.zh) : '';
       animateMoleArt(scene, m, true);
-      playHitFx(scene, idx, '+' + (10 + Math.min(state.combo - 1, 5) * 2), zhText);
+      playHitFx(scene, idx, '+' + (10 + Math.min(state.combo - 1, 5) * 2));
       advanceAfter(620, 280);
     } else {
       // gentle wrong feedback: shake, reset combo, no score loss, keep question
@@ -775,7 +810,7 @@
   }
 
   // 命中瞬间特效：锤子从右上方挥下，不挡单词牌；动画结束即销毁所有临时对象。
-  function playHitFx(scene, idx, text, zh) {
+  function playHitFx(scene, idx, text) {
     if (REDUCED_MOTION) return;
     var m = scene.moleContainers && scene.moleContainers[idx];
     if (!m || !scene.fxLayer) return;
@@ -809,23 +844,6 @@
     scene.tweens.add({ targets: g, alpha: 1, y: '-=8', duration: 110, yoyo: true, hold: 60, onComplete: function () { if (g.active) g.destroy(); } });
     scene.tweens.add({ targets: [star, star2], alpha: 1, scale: 1.25, y: '-=20', duration: 220, yoyo: true, hold: 80, onComplete: function () { if (star.active) star.destroy(); if (star2.active) star2.destroy(); } });
     scene.tweens.add({ targets: score, alpha: 1, y: '-=38', duration: 420, ease: 'Quad.out', onComplete: function () { if (score.active) score.destroy(); } });
-    // 大字中文释义：命中瞬间在屏幕中部偏上放大出现后淡出，让孩子看清这个词是什么意思。
-    if (zh) {
-      var zhLabel = scene.add.text(W / 2, H * 0.30, zh, {
-        fontFamily: FONT, resolution: ZOOM, fontSize: IS_MOBILE ? '30px' : '40px',
-        color: PALETTE.hintText, fontStyle: 'bold', align: 'center',
-        backgroundColor: PALETTE.zhCardBg, padding: { x: 18, y: 10 },
-        wordWrap: { width: Math.min(W - 80, 620) }
-      }).setOrigin(0.5, 0.5);
-      zhLabel.setAlpha(0).setScale(0.82);
-      zhLabel.setDepth(21);
-      scene.fxLayer.add(zhLabel);
-      scene.tweens.add({ targets: zhLabel, alpha: 1, scale: 1, duration: 180, ease: 'Back.out',
-        onComplete: function () {
-          scene.tweens.add({ targets: zhLabel, alpha: 0, y: zhLabel.y - 24, delay: 620,
-            duration: 300, onComplete: function () { if (zhLabel.active) zhLabel.destroy(); } });
-        } });
-    }
     for (var p = 0; p < sparks.length; p++) {
       (function (item) {
         scene.tweens.add({ targets: item.obj, x: x + item.dx, y: y - 76 + item.dy, alpha: 1, scale: 0.4, duration: 180, yoyo: true, hold: 120, onComplete: function () { if (item.obj.active) item.obj.destroy(); } });
@@ -960,8 +978,9 @@
     state.finished = false;
     state.paused = false;
     if (!sceneRef) { postToHost('error', { message: '游戏场景尚未就绪' }); return; }
+    if (pendingUnlock) { unlockAudio(); pendingUnlock = false; }
     sceneRef.endOverlay.setVisible(false);
-    if (sceneRef.replayBtn) sceneRef.replayBtn.setVisible(true);
+    if (sceneRef.replayBtn) sceneRef.replayBtn.setVisible(!IS_MOBILE);
     updateHud();
     preloadQuestionAudio(sceneRef);
     showQuestion(0);
@@ -995,11 +1014,20 @@
     var bg = scene.hintBg;
     if (!bg) return;
     var w = scene.hintBoxW;
-    var h = Math.max(34, scene.hintText.height + 18);
+    var h = Math.max(38, scene.hintText.height + 18);
     var x = scene.hintBoxX;
     var cy = scene.hintBoxCy;
     bg.clear();
-    drawGlass(bg, x, cy - h / 2, w, h, 12, { fillAlpha: 0.72 });
+    // 2026-12-31：提示条改为白底实心 + 深墨玉描边 + 投影，在草地上更清晰醒目
+    var top = cy - h / 2;
+    bg.fillStyle(PALETTE.glassShade, 0.18);
+    bg.fillRoundedRect(x, top + 3, w, h, 14);
+    bg.fillStyle(PALETTE.white, 0.96);
+    bg.fillRoundedRect(x, top, w, h, 14);
+    bg.fillStyle(PALETTE.white, 0.9);
+    bg.fillRoundedRect(x + 6, top + 2, Math.max(4, w - 12), 2, 1);
+    bg.lineStyle(2.5, 0x0d3b2e, 0.35);
+    bg.strokeRoundedRect(x, top, w, h, 14);
     // 真实几何回写（h 随文案行数变化；供自动化几何诊断读真值）
     if (scene.hudBoxes) {
       scene.hudBoxes.hintBox = { x: x, y: cy - h / 2, w: w, h: h };
@@ -1089,6 +1117,11 @@
         return;
       }
       startRound(payload);
+    } else if (data.type === 'unlock') {
+      // 宿主点击「开始游戏」后立即把用户手势传进来：提前解锁音频，首题也能默认朗读（D-358）。
+      // 此消息可能早于场景就绪：记住 pendingUnlock，startRound 里再解锁一次。
+      pendingUnlock = true;
+      unlockAudio();
     } else if (data.type === 'pause') {
       state.paused = true;
       try { if (game && game.scene) game.scene.pause('main'); } catch (e) {}

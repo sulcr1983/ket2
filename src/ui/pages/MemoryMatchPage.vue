@@ -25,6 +25,18 @@ import {
   type MemoryWord,
 } from '@/core/memory-match'
 import { loadMemoryRecord, saveMemoryResult, type MemoryRecord } from '@/services/game/memory-match'
+import {
+  GAME_POOL_CAP,
+  addGameCoverage,
+  loadGameCoverage,
+  orderByCoverage,
+  pickByCoverage,
+  resetGameCoverage,
+} from '@/services/game/coverage'
+
+/** 每 5 关为一个大轮：第 5 关结算显示「本轮全部完成」，下一关回到第 1 关。 */
+const MAX_LEVELS = 5
+const MEMORY_GAME_ID = 'memory-match'
 
 const route = useRoute()
 const router = useRouter()
@@ -36,8 +48,18 @@ const error = ref('')
 const packName = ref('')
 const words = shallowRef<MemoryWord[]>([])
 const record = ref<MemoryRecord | null>(null)
+const packTotal = ref(0)
 
 const phase = ref<'intro' | 'playing' | 'result'>('intro')
+// 2026-12-30 用户反馈：结算页要能“下一关”继续玩（每关 = 新牌局）
+const level = ref(1)
+const coveredCount = ref(0)
+const usableTotal = ref(0)
+/** 已练词集合（内存镜像，结算后刷新），每局抽词时用来优先新词。 */
+const coveredSet = ref<Set<string>>(new Set())
+const cycleDone = ref(false)
+const isFinalLevel = computed(() => level.value >= MAX_LEVELS)
+let roundEids: string[] = []
 const cards = shallowRef<MemoryCard[]>([])
 const flipped = ref<number[]>([])
 const matched = ref<Set<string>>(new Set())
@@ -73,6 +95,7 @@ async function load(): Promise<void> {
       return
     }
     packName.value = pack.name
+    packTotal.value = pack.words?.length ?? 0
     const eids = shuffle((pack.words ?? []).map((w) => w.eid)).slice(0, 200)
     const [index, entries] = await Promise.all([
       loadMediaIndexFromPublic().catch(() => undefined),
@@ -89,9 +112,15 @@ async function load(): Promise<void> {
       if (media?.image) w.image = media.image
       if (media?.wordAudio) w.audio = media.wordAudio
       collected.push(w)
-      if (collected.length >= MEMORY_MAX_PAIRS * 2) break
+      // 覆盖进度按整个词库统计，这里多收集一些候选（每局只用前 MEMORY_MAX_PAIRS*2 个）
+      if (collected.length >= GAME_POOL_CAP) break
     }
-    words.value = collected
+    const coverage = loadGameCoverage(MEMORY_GAME_ID, packId)
+    usableTotal.value = collected.length
+    coveredCount.value = Math.min(coverage.eids.size, collected.length)
+    coveredSet.value = coverage.eids
+    // 保留整个词库做池：每局开始再抽本局 6 对，下一关才会换词（D-361）
+    words.value = orderByCoverage(collected, coverage.eids)
     record.value = loadMemoryRecord(packId)
   } catch (e) {
     error.value = userText(e)
@@ -113,12 +142,21 @@ function playAudio(card: MemoryCard): void {
 function startGame(): void {
   if (!canStart.value) return
   clearFlipTimer()
-  cards.value = buildMemoryDeck(words.value, MEMORY_MAX_PAIRS)
+  // 每局从整个词库里抽 6 对（优先没练过的词），避免下一关还是同一批词
+  const picked = pickByCoverage(words.value, coveredSet.value, MEMORY_MAX_PAIRS * 2)
+  cards.value = buildMemoryDeck(picked, MEMORY_MAX_PAIRS)
+  roundEids = [...new Set(cards.value.map((c) => c.eid))]
   flipped.value = []
   matched.value = new Set()
   moves.value = 0
   busy.value = false
+  cycleDone.value = false
   phase.value = 'playing'
+}
+
+function nextLevel(): void {
+  level.value = level.value >= MAX_LEVELS ? 1 : level.value + 1
+  startGame()
 }
 
 function isFlipped(card: MemoryCard): boolean {
@@ -161,6 +199,16 @@ function finish(): void {
   clearFlipTimer()
   const saved = saveMemoryResult({ packId, moves: moves.value })
   if (saved) record.value = saved
+  // 词库覆盖：记下本局练过的词；练满整个词库给「词库通关」并重置，下一轮重新开始
+  const total = usableTotal.value
+  const covered = addGameCoverage(MEMORY_GAME_ID, packId, roundEids)
+  coveredCount.value = Math.min(covered, total)
+  if (total > 0 && covered >= total) {
+    cycleDone.value = true
+    resetGameCoverage(MEMORY_GAME_ID, packId)
+  }
+  // 刷新内存镜像，下次开局优先未练词
+  coveredSet.value = loadGameCoverage(MEMORY_GAME_ID, packId).eids
   phase.value = 'result'
 }
 
@@ -220,7 +268,9 @@ onBeforeUnmount(clearFlipTimer)
           <h1 class="wc-title">翻牌记忆</h1>
           <p class="wc-lead">翻开卡片，配对英文与中文；步数越少越厉害。</p>
           <div class="wc-facts">
-            <span class="chip">可用词 {{ words.length }}</span>
+            <span class="chip">词库 {{ packTotal }} 词</span>
+            <span class="chip chip--mint">每局 {{ MEMORY_MAX_PAIRS }} 对</span>
+            <span v-if="usableTotal" class="chip">本词库已练 {{ coveredCount }}/{{ usableTotal }}</span>
             <span v-if="record" class="chip">最佳 {{ record.bestMoves }} 步</span>
           </div>
           <button class="btn btn--primary wc-start" type="button" :disabled="!canStart" @click="startGame">
@@ -246,7 +296,7 @@ onBeforeUnmount(clearFlipTimer)
           v-for="card in cards"
           :key="card.id"
           class="mm-card"
-          :class="{ 'mm-card--up': isFlipped(card), 'mm-card--done': matched.has(card.eid) }"
+          :class="{ 'mm-card--up': isFlipped(card), 'mm-card--done': matched.has(card.eid), 'mm-card--text': card.kind === 'en' || !card.image }"
           type="button"
           :aria-label="isFlipped(card) ? card.label : '扣着的卡片'"
           :aria-pressed="isFlipped(card)"
@@ -300,20 +350,23 @@ onBeforeUnmount(clearFlipTimer)
     </div>
 
     <div v-else-if="phase === 'result'" class="content wc-content">
-      <div class="card wc-card">
-        <span class="wc-mark"><UIcon name="i-ph-trophy" /></span>
-        <h1 class="wc-title">全部配对完成！</h1>
+      <div class="card wc-card wc-card--result">
+        <img class="game-award" src="/assets/generated/medal@2x.webp" alt="" />
+        <h1 class="wc-title">{{ isFinalLevel ? '本轮 5 关全部完成！' : '全部配对完成！' }}</h1>
         <div class="wc-stars" aria-hidden="true">
           <UIcon v-for="n in 3" :key="n" :name="stars(n) ? 'i-ph-star-fill' : 'i-ph-star'" />
         </div>
         <p class="wc-score">{{ moves }} 步</p>
         <p class="meta wc-sub">共 {{ pairsTotal }} 对</p>
         <p class="meta wc-sub">平均 {{ (moves / Math.max(1, pairsTotal)).toFixed(1) }} 步配对 · 最少 {{ pairsTotal }} 步</p>
+        <p v-if="cycleDone" class="meta wc-sub">词库通关！下一轮从第 1 关重新开始。</p>
+        <p v-else class="meta wc-sub">本词库已练 {{ coveredCount }} / {{ usableTotal }} 词</p>
         <div class="wc-facts">
+          <span class="chip">第 {{ level }} 关</span>
           <span v-if="record" class="chip chip--mint">最佳步数：{{ record.bestMoves }}</span>
           <span v-if="record" class="chip">已玩 {{ record.plays }} 局</span>
         </div>
-        <button class="btn btn--primary wc-start" type="button" @click="startGame">再来一局</button>
+        <button class="btn btn--primary wc-start" type="button" @click="nextLevel">下一关</button>
         <button class="btn btn--secondary" type="button" @click="goBack">返回游戏中心</button>
       </div>
     </div>

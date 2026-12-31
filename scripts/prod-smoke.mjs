@@ -1,7 +1,7 @@
 /**
  * 生产浏览器冒烟（docs/spec/11 §4.7 B）
  *
- * 覆盖：首页渲染 / 首启自动准备（D-204）/ 六项导航（D-179）/ 0 console error / 关键路由（含三模块首页）/
+ * 覆盖：首页渲染 / 首启自动准备（D-204）/ 七项导航（D-179、D-337 新增游戏）/ 0 console error / 关键路由（含三模块首页）/
  * 四关串联到结果与奖励 / 三档无横向溢出 / 静态资源 MIME / PWA manifest+SW。
  *
  * 用法：node scripts/prod-smoke.mjs [--base https://ket2.pages.dev] [--out <json>]
@@ -100,7 +100,7 @@ try {
     text.slice(0, 600),
   )
   add('首启自动准备', !/正在准备学习资源/.test(text) && !/学习资源没准备好/.test(text), { preparing })
-  add('六项导航', (await page.locator('.tabbar button').count()) === 6, {
+  add('七项导航', (await page.locator('.tabbar button').count()) === 7, {
     count: await page.locator('.tabbar button').count(),
   })
 

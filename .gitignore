@@ -80,3 +80,16 @@ public/game/phaser-probe/
 
 # ---- 调研原型的第三方库副本（一次性引擎对比用；只保留原型 html/README）----
 design/preview/*/vendor/
+
+# ---- 调研原型的本地脚本/音频/生成物（D-084：只保留 html/css/js/md 与图片）----
+design/preview/**/*.cjs
+design/preview/**/*.mjs
+design/preview/**/*.py
+design/preview/**/*.txt
+design/preview/**/*.mp3
+design/preview/**/*.wav
+design/preview/**/*.gif
+design/preview/**/*.cmd
+design/preview/**/*.bat
+design/preview/**/*.ps1
+design/preview/**/*.sh

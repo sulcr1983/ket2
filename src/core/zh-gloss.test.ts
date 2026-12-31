@@ -22,6 +22,17 @@ describe('cleanZhGloss', () => {
     expect(cleanZhGloss('[adj.] 安静的')).toBe('安静的')
   })
 
+  it('短语与 & 连接的复合词性前缀整体剥掉', () => {
+    expect(cleanZhGloss('phr v. 出故障')).toBe('出故障')
+    expect(cleanZhGloss('phr v. 查明、弄清楚')).toBe('查明')
+    expect(cleanZhGloss('n&a. 佛洛伊德学说').startsWith('佛洛伊德')).toBe(true)
+    expect(cleanZhGloss('vt&vi. 停止')).toBe('停止')
+    expect(cleanZhGloss('a&ad. 远的')).toBe('远的')
+    expect(cleanZhGloss('n & v. 倒退，退步')).toBe('倒退')
+    expect(cleanZhGloss('n v&n. 呻吟，呻吟着表示')).toBe('呻吟')
+    expect(cleanZhGloss('n pl. 很长时间')).toBe('很长时间')
+  })
+
   it('多义项取第一个', () => {
     expect(cleanZhGloss('v. 改善；提高')).toBe('改善')
     expect(cleanZhGloss('n. 大修道院，大寺院')).toBe('大修道院')

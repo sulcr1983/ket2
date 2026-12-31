@@ -300,7 +300,7 @@ async function runMemory(page) {
   }
   checks.push({ name: '进入结算页', ok: settled })
   if (settled) {
-    checks.push({ name: '有再来一局', ok: (await page.locator('button:has-text("再来一局")').count()) > 0 })
+    checks.push({ name: '有下一关', ok: (await page.locator('button:has-text("下一关")').count()) > 0 })
     checks.push({ name: '有返回中心', ok: (await page.locator('button:has-text("返回游戏中心")').count()) > 0 })
   }
   record('memory-match', checks)

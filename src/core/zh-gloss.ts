@@ -8,13 +8,18 @@
 
 import { wordZhOf } from './word-connect'
 
-/** 词性前缀词表（覆盖词池实际出现的 n./v./vt./vi./adj./adv./a./abbr./prep./pron./num./conj./int./interj./exclam./pl./aux./vbl./art./det./na./modal）。 */
+/** 词性前缀词表（覆盖词池实际出现的 n./v./vt./vi./adj./adv./a./ad./abbr./prep./pron./num./conj./int./interj./exclam./pl./aux./vbl./art./det./na./modal./phr.）。 */
 const POS_WORDS =
-  'n|v|vt|vi|adj|adv|a|abbr|prep|pron|num|conj|int|interj|interjection|inter|exclam|pl|aux|vbl|art|det|na|modal'
+  'n|v|vt|vi|adj|adv|a|ad|abbr|prep|pron|num|conj|int|interj|interjection|inter|exclam|pl|aux|vbl|art|det|na|modal|phr'
 
-/** 开头词性标记：`n. `、`adj.`，也容忍被括号包住的 `(n.)`、`[adj.]`。 */
+/**
+ * 开头词性标记：`n. `、`adj.`，也容忍被括号包住的 `(n.)`、`[adj.]`。
+ * 词池还有复合写法，必须整体剥掉，否则卡面只剩半个标记（如 `phr v. 出故障` → `phr`）：
+ * - 空格分隔：`phr v.`、`n pl.`
+ * - `&` / `/` 连接：`n&a.`、`vt&vi.`、`a&ad.`、`n & v.`、`n v&n.`
+ */
 const POS_PREFIX_RE = new RegExp(
-  `^\\s*(?:[（(\\[【]\\s*)?(?:${POS_WORDS})\\.(?:\\s*[）)\\]】])?\\s*`,
+  `^\\s*(?:[（(\\[【]\\s*)?(?:(?:${POS_WORDS})\\s*(?:[&/,]\\s*)?)+?\\.(?:\\s*[）)\\]】])?\\s*`,
   'i',
 )
 

@@ -36,11 +36,15 @@
 .town-stat b{font-size:var(--fs-h2);font-weight:var(--fw-bold);line-height:1;color:var(--color-primary)}
 .town-request__top{display:flex;align-items:center;justify-content:space-between;gap:var(--space-2)}
 .town-request__top b{font-size:var(--fs-body);font-weight:var(--fw-bold)}
+.town-request__tools{display:flex;align-items:center;gap:var(--space-2)}
+.town-audio{display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;flex:none;border-radius:var(--radius-pill);border:2px solid var(--glass-border);background:var(--glass-gloss),var(--color-surface);color:var(--color-primary);cursor:pointer;transition:transform var(--dur-fast) var(--ease-out),background var(--dur-fast) var(--ease-out)}
+.town-audio:active{transform:scale(0.94)}
+.town-audio svg{width:20px;height:20px}
 .town-request p{margin:var(--space-1) 0 0;font-size:var(--fs-meta);color:var(--color-text-muted);line-height:var(--lh-body)}
-.town-play{margin-top:var(--space-3);width:100%;min-height:48px}
 .town-choices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--space-2);margin-top:var(--space-3)}
 .town-choice{display:flex;flex-direction:column;align-items:center;gap:var(--space-1);padding:var(--space-2);min-height:132px;border-radius:var(--radius-row);background:var(--color-surface);border:2px solid var(--color-control-border);font-family:inherit;cursor:pointer;color:var(--color-text);transition:transform var(--dur-fast) var(--ease-out),border-color var(--dur-fast) var(--ease-out)}
-.town-choice img{width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:var(--radius-ctl);background:var(--color-surface-muted);opacity:0;transition:opacity 260ms var(--ease-out)}
+.town-choice img{width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:var(--radius-ctl);background:var(--color-surface-muted);display:none;opacity:0;transition:opacity 260ms var(--ease-out)}
+.town-choice.has-img img{display:block}
 .town-choice img.loaded{opacity:1}
 .town-choice__ph{position:relative;width:100%;aspect-ratio:1/1;border-radius:var(--radius-ctl);background:var(--color-surface-muted);overflow:hidden}
 .town-choice__ph::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 20%,rgba(255,255,255,.6) 50%,transparent 80%);transform:translateX(-100%);animation:town-shimmer 1200ms var(--ease-out) infinite}
@@ -56,12 +60,6 @@
 @keyframes town-shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
 .town-feedback{margin-top:var(--space-2);min-height:24px;font-size:var(--fs-meta);font-weight:var(--fw-bold);color:var(--color-primary)}
 .town-feedback.is-bad{color:var(--color-state-danger)}
-.town-row{display:flex;gap:var(--space-2);flex-wrap:wrap}
-.town-row .btn{flex:1;min-width:88px;min-height:44px}
-.town-chiprow{display:flex;gap:var(--space-1);flex-wrap:wrap}
-.town-daybtn{flex:1;min-height:44px;border-radius:var(--radius-ctl);border:1px solid var(--color-control-border);background:var(--color-surface);font-family:inherit;font-size:var(--fs-meta);font-weight:var(--fw-bold);color:var(--color-text-muted);cursor:pointer}
-.town-daybtn.is-on{background:var(--color-primary);color:var(--color-on-primary);border-color:var(--color-primary)}
-.town-note{font-size:var(--fs-tab);color:var(--color-text-subtle);line-height:var(--lh-body);margin:var(--space-1) 0 0}
 .town-toast{position:fixed;left:50%;bottom:calc(var(--tabbar-h) + 24px);transform:translateX(-50%);z-index:var(--z-sticky);padding:8px 16px;border-radius:var(--radius-pill);background:var(--color-primary);color:var(--color-on-primary);font-size:var(--fs-meta);font-weight:var(--fw-bold);opacity:0;pointer-events:none;transition:opacity var(--dur-base) var(--ease-out)}
 .town-toast.on{opacity:1}
 .game-app :is(a,button,select):focus-visible{outline:3px solid var(--color-primary);outline-offset:2px;border-radius:var(--radius-ctl)}
@@ -100,12 +98,11 @@ body{overflow:hidden}
 .game-app .game-main{padding-bottom:var(--space-3)}
 @media (max-width: 639px){
   .game-app .game-main{padding:var(--space-2)}
-  .town-stage{height:min(30dvh,220px);min-height:160px}
+  .town-stage{height:min(36dvh,280px);min-height:180px}
   .town-card{padding:var(--space-2)}
   .town-choices{margin-top:var(--space-2)}
-  .town-play{margin-top:var(--space-2)}
   .town-choice{min-height:0;padding:var(--space-1)}
-  .town-choice img{aspect-ratio:4/3}
+  .town-choice img,.town-choice__ph{aspect-ratio:4/3}
 }
 </style>
 </head>
@@ -128,22 +125,18 @@ body{overflow:hidden}
             </div>
           </div>
           <div class="town-card">
-            <div class="town-request__top"><b id="residentName">居民订单</b><span class="chip chip--sky" id="taskIndex">第 1 单</span></div>
+            <div class="town-request__top">
+              <b id="residentName">居民订单</b>
+              <span class="town-request__tools">
+                <button class="town-audio" type="button" id="btnPlay" aria-label="再听一遍单词" title="再听一遍">
+                  <svg class="ph-icon" width="20" height="20" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path fill="currentColor" d="M155.51 24.81a8 8 0 0 0-8.42.88L77.25 80H32a16 16 0 0 0-16 16v64a16 16 0 0 0 16 16h45.25l69.84 54.31A8 8 0 0 0 160 224V32a8 8 0 0 0-4.49-7.19M32 96h40v64H32Zm112 111.64l-56-43.55V91.91l56-43.55Zm54-106.08a40 40 0 0 1 0 52.88a8 8 0 0 1-12-10.58a24 24 0 0 0 0-31.72a8 8 0 0 1 12-10.58M248 128a79.9 79.9 0 0 1-20.37 53.34a8 8 0 0 1-11.92-10.67a64 64 0 0 0 0-85.33a8 8 0 1 1 11.92-10.67A79.83 79.83 0 0 1 248 128"/></svg>
+                </button>
+                <span class="chip chip--sky" id="taskIndex">第 1 单</span>
+              </span>
+            </div>
             <p>听真实词音，把对应的词图送给<b id="residentNameInline">居民</b>。</p>
-            <button class="btn btn--primary town-play" type="button" id="btnPlay"><svg class="ph-icon" width="20" height="20" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path fill="currentColor" d="M155.51 24.81a8 8 0 0 0-8.42.88L77.25 80H32a16 16 0 0 0-16 16v64a16 16 0 0 0 16 16h45.25l69.84 54.31A8 8 0 0 0 160 224V32a8 8 0 0 0-4.49-7.19M32 96h40v64H32Zm112 111.64l-56-43.55V91.91l56-43.55Zm54-106.08a40 40 0 0 1 0 52.88a8 8 0 0 1-12-10.58a24 24 0 0 0 0-31.72a8 8 0 0 1 12-10.58M248 128a79.9 79.9 0 0 1-20.37 53.34a8 8 0 0 1-11.92-10.67a64 64 0 0 0 0-85.33a8 8 0 1 1 11.92-10.67A79.83 79.83 0 0 1 248 128"/></svg> 听一听</button>
             <div class="town-choices" id="choices"></div>
             <div class="town-feedback" id="feedback" role="status" aria-live="polite">请选择正确的词图</div>
-          </div>
-          <div class="town-card">
-                        <div class="town-row">
-              <button class="btn btn--sm" type="button" id="btnResetView" title="把镜头拉回默认角度"><svg class="ph-icon" width="20" height="20" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path fill="currentColor" d="M214.62 101.04a8 8 0 0 0-8.62 1.7 8 8 0 0 0 .7 11.33A80.06 80.06 0 1 1 152 48v-8a8 8 0 0 0 0-16v.1A95.93 95.93 0 1 0 224 128a8 8 0 0 0-9.38-26.96ZM216 24a8 8 0 0 0-8 8v39.9a8 8 0 0 0 16 0V32a8 8 0 0 0-8-8Z"/></svg> 复位视角</button>
-            </div>
-            <div class="town-chiprow" style="margin-top:var(--space-2)">
-              <button class="town-daybtn is-on" type="button" data-day="0">白天</button>
-              <button class="town-daybtn" type="button" data-day="1">黄昏</button>
-              <button class="town-daybtn" type="button" data-day="2">夜晚</button>
-            </div>
-            <p class="town-note">词图 / 词音来自小S英语词库；按词包独立记录送达进度。</p>
           </div>
         </aside>
       </div>
@@ -200,12 +193,52 @@ function sfx(kind) {
     });
   } catch (e) {}
 }
+/* iOS Safari 只允许「用户手势解锁过」的音频元素自动播放：
+   复用同一个 wordPlayer，并在宿主点「开始送货」时发 unlock 消息把它解锁，
+   这样下一关/换题第一次也能直接出声，不用再点喇叭。 */
+const SILENT_WAV = 'data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAIA+AAACABAAZGF0YQAAAAA=';
+const wordPlayer = new Audio();
+wordPlayer.preload = 'auto';
+let wordPlayerUnlocked = false;
+let unlockInFlight = false;
+let pendingWord = null;
+function unlockAudio() {
+  try {
+    audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
+    if (audioCtx.state === 'suspended' && audioCtx.resume) audioCtx.resume().catch(() => {});
+  } catch (e) {}
+  if (wordPlayerUnlocked || unlockInFlight) return;
+  unlockInFlight = true;
+  try {
+    wordPlayer.src = SILENT_WAV;
+    const p = wordPlayer.play();
+    const finish = () => {
+      unlockInFlight = false;
+      wordPlayerUnlocked = true;
+      try { wordPlayer.pause(); wordPlayer.currentTime = 0; } catch (e) {}
+      const w = pendingWord;
+      pendingWord = null;
+      if (w) playWord(w);
+    };
+    const fail = () => {
+      unlockInFlight = false;
+      const w = pendingWord;
+      pendingWord = null;
+      if (w) playWord(w);
+    };
+    if (p && p.then) p.then(finish).catch(fail);
+    else finish();
+  } catch (e) { unlockInFlight = false; }
+}
 function playWord(word) {
   if (!word) return;
   try {
     if (muted) { toast('音效已静音，可点顶栏开关恢复'); return; }
-    const a = new Audio(word.wordAudio);
-    a.play().catch(() => fallbackSpeak(word.en));
+    if (unlockInFlight) { pendingWord = word; return; }
+    wordPlayer.src = word.wordAudio;
+    wordPlayer.volume = 0.95;
+    const p = wordPlayer.play();
+    if (p && p.then) p.then(() => { wordPlayerUnlocked = true; }).catch(() => fallbackSpeak(word.en));
   } catch (e) { fallbackSpeak(word.en); }
 }
 function fallbackSpeak(en) {
@@ -356,7 +389,7 @@ renderer.shadowMap.enabled = true;
 renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 renderer.outputEncoding = THREE.sRGBEncoding;
 renderer.toneMapping = THREE.ACESFilmicToneMapping;
-renderer.toneMappingExposure = 1.12;
+renderer.toneMappingExposure = 0.88;
 $('scene').appendChild(renderer.domElement);
 const controls = new THREE.OrbitControls(camera, renderer.domElement);
 controls.enableDamping = true; controls.dampingFactor = 0.08;
@@ -372,7 +405,7 @@ const rim = new THREE.DirectionalLight(0xffe6b0, 0.28); rim.position.set(-4, 6, 
 sun.shadow.mapSize.set(1024, 1024); scene.add(sun);
 const grassCanvas = document.createElement('canvas'); grassCanvas.width = grassCanvas.height = 128;
 const gctx = grassCanvas.getContext('2d');
-gctx.fillStyle = '#7bbea0'; gctx.fillRect(0, 0, 128, 128);
+gctx.fillStyle = '#598568'; gctx.fillRect(0, 0, 128, 128);
 for (let i = 0; i < 1800; i++) { gctx.fillStyle = Math.random() > 0.5 ? 'rgba(255,255,255,0.06)' : 'rgba(13,59,46,0.08)'; gctx.fillRect(Math.random()*128, Math.random()*128, 2, 2); }
 const grassTex = new THREE.CanvasTexture(grassCanvas); grassTex.wrapS = grassTex.wrapT = THREE.RepeatWrapping; grassTex.repeat.set(7, 7); grassTex.encoding = THREE.sRGBEncoding;
 const ground = new THREE.Mesh(
@@ -382,12 +415,12 @@ const ground = new THREE.Mesh(
 ground.rotation.x = -Math.PI / 2; ground.receiveShadow = true; scene.add(ground);
 const road = new THREE.Mesh(
   new THREE.RingGeometry(5.0, 7.0, 64),
-  new THREE.MeshStandardMaterial({ color: 0xf2f5f3, roughness: 0.9 })
+  new THREE.MeshStandardMaterial({ color: 0xa59a80, roughness: 0.88 })
 );
 road.rotation.x = -Math.PI / 2; road.position.y = 0.02; road.receiveShadow = true; scene.add(road);
 const center = new THREE.Mesh(
   new THREE.CircleGeometry(4.95, 64),
-  new THREE.MeshStandardMaterial({ color: 0x5ea586, roughness: 0.92 })
+  new THREE.MeshStandardMaterial({ color: 0x416d50, roughness: 0.92 })
 );
 center.rotation.x = -Math.PI / 2; center.position.y = 0.03; center.receiveShadow = true; scene.add(center);
 
@@ -419,7 +452,7 @@ function createHouse(i, angle) {
     const frame = new THREE.Mesh(new THREE.BoxGeometry(0.6, 0.6, 0.05),
       new THREE.MeshStandardMaterial({ color: 0x8a5210, roughness: 0.72 }));
     frame.position.set(dx, 1.16, 1.05); g.add(frame);
-    const winMat = new THREE.MeshStandardMaterial({ color: 0xcfe0f5, emissive: 0x000000, emissiveIntensity: 0 });
+    const winMat = new THREE.MeshStandardMaterial({ color: 0x8fb3a2, emissive: 0x000000, emissiveIntensity: 0 });
     const win = new THREE.Mesh(new THREE.BoxGeometry(0.46, 0.46, 0.06), winMat);
     win.position.set(dx, 1.16, 1.08); g.add(win); windows.push(winMat);
   });
@@ -542,6 +575,7 @@ scene.add(sunOrb);
 /* 送达粒子 */
 const bursts = [];
 function burstAt(angle) {
+  if (REDUCED_MOTION) return;
   const x = Math.cos(angle) * 9.2, z = Math.sin(angle) * 9.2;
   for (let i = 0; i < 14; i++) {
     const m = new THREE.Mesh(new THREE.SphereGeometry(0.09, 6, 5),
@@ -554,6 +588,7 @@ function burstAt(angle) {
   }
 }
 const truckState = { t: 0.1, target: null };
+const REDUCED_MOTION = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 function roadPose(t) { return { x: Math.cos(t) * 6.0, z: Math.sin(t) * 6.0 }; }
 function highlightResident() {
   residentMarkers.forEach((m, i) => {
@@ -571,7 +606,7 @@ function showBubble(text, angle) {
 function setDay(mode) {
   dayMode = mode;
   const cfg = [
-    { bg: 0xdff0e7, hemi: 0xffffff, ground: 0x5ea586, hi: 0.92, sun: 0.92, win: 0x000000, fog: 0xdff0e7 },
+    { bg: 0xdff0e7, hemi: 0xfff5df, ground: 0x5a7152, hi: 0.62, sun: 0.86, win: 0x000000, fog: 0xdff0e7 },
     { bg: 0xf7e2bc, hemi: 0xffe2b8, ground: 0x8a5210, hi: 0.72, sun: 0.75, win: 0xe0a526, fog: 0xf7e2bc },
     { bg: 0x08291f, hemi: 0x7bb6d4, ground: 0x061e17, hi: 0.32, sun: 0.25, win: 0xf7e2bc, fog: 0x08291f },
   ][mode];
@@ -579,7 +614,7 @@ function setDay(mode) {
   paintSky(sky[0], sky[1]);
   sunOrb.material.color.setHex(mode === 2 ? 0xcfe4ff : mode === 1 ? 0xffb347 : 0xffe27a);
   sunOrb.position.set(mode === 2 ? -9 : 9, mode === 2 ? 15 : 13, -8);
-  scene.fog = new THREE.Fog(cfg.fog, 22, 48);
+  scene.fog = new THREE.Fog(cfg.fog, 36, 72);
   hemi.color.setHex(cfg.hemi); hemi.groundColor.setHex(cfg.ground); hemi.intensity = cfg.hi;
   sun.intensity = cfg.sun;
   windows.forEach(m => { m.emissive.setHex(cfg.win); m.emissiveIntensity = cfg.win ? 0.75 : 0; });
@@ -602,17 +637,18 @@ function animate() {
     let diff = truckState.target - truckState.t;
     while (diff > Math.PI) diff -= Math.PI * 2;
     while (diff < -Math.PI) diff += Math.PI * 2;
-    if (Math.abs(diff) < 0.01) truckState.target = null;
+    if (REDUCED_MOTION) { truckState.t = truckState.target; truckState.target = null; }
+    else if (Math.abs(diff) < 0.01) truckState.target = null;
     else truckState.t += diff * Math.min(1, dt * 5.5);
-  } else truckState.t += dt * 0.18;
+  } else if (!REDUCED_MOTION) truckState.t += dt * 0.18;
   const p = roadPose(truckState.t);
   truck.position.set(p.x, 0, p.z);
   truck.lookAt(Math.cos(truckState.t + 0.05) * 6.0, 0, Math.sin(truckState.t + 0.05) * 6.0);
   residentMarkers.forEach((m, i) => {
-    const s = i === activeStop ? 1 + Math.sin(performance.now() / 320) * 0.12 : 1;
+    const s = i === activeStop && !REDUCED_MOTION ? 1 + Math.sin(performance.now() / 320) * 0.12 : 1;
     m.scale.setScalar(s);
   });
-  clouds.forEach((c) => { c.position.x += c.userData.speed * dt; if (c.position.x > 15) c.position.x = -15; });
+  if (!REDUCED_MOTION) clouds.forEach((c) => { c.position.x += c.userData.speed * dt; if (c.position.x > 15) c.position.x = -15; });
   for (let i = bursts.length - 1; i >= 0; i--) {
     const b = bursts[i];
     b.userData.life -= dt;
@@ -632,9 +668,10 @@ function animate() {
 animate();
 
 /* ---------- 交互与切包 ---------- */
-$('btnPlay').addEventListener('click', () => { sfx('click'); playWord(current); });
-document.querySelectorAll('[data-day]').forEach(b => b.addEventListener('click', () => { sfx('click'); setDay(+b.dataset.day); toast('已切换到' + b.textContent); }));
-$('btnResetView').addEventListener('click', () => { camera.position.set(0, 15, 25); controls.target.set(0, 0, 0); controls.update(); sfx('click'); });
+$('btnPlay').addEventListener('click', () => { sfx('click'); unlockAudio(); playWord(current); });
+// 兜底：iframe 内任意一次触摸也解锁音频（部分浏览器把 iframe 视为独立文档）
+window.addEventListener('pointerdown', unlockAudio, { once: true });
+document.querySelectorAll('[data-day]').forEach(b => b.remove());
 renderer.domElement.addEventListener('pointerup', e => {
   if (controls._townMoved) return;
   const rect = renderer.domElement.getBoundingClientRect();
@@ -653,7 +690,6 @@ window.addEventListener('keydown', e => {
   const k = e.key.toLowerCase();
   if (k === ' ') { e.preventDefault(); $('btnPlay').click(); }
   else if (k === '1' || k === '2') answer(+k - 1);
-  else if (k === 'c') $('btnResetView').click();
 
 });
 function applyLaunchConfig(payload) {
@@ -685,6 +721,9 @@ window.addEventListener('message', (event) => {
     if (!applyLaunchConfig(data.payload)) {
       postToHost('error', { message: '可用词条不足，至少需要 2 个有图有音的单词' });
     }
+  } else if (data.type === 'unlock') {
+    // 宿主点击「开始送货」时带入用户手势：解锁音频，首单即自动朗读（iOS 平板同样生效）
+    unlockAudio();
   }
 });
 // 只读状态钩子（Game QA Round 1.2）：供自动化读取当前题面与进度，不提供任何写入口。

@@ -29,6 +29,17 @@ import {
 } from '@/core/town-3d'
 import { shortZhOf } from '@/core/zh-gloss'
 import {
+  GAME_POOL_CAP,
+  addGameCoverage,
+  loadGameCoverage,
+  orderByCoverage,
+  pickByCoverage,
+  resetGameCoverage,
+} from '@/services/game/coverage'
+
+/** 每 5 关为一个大轮：第 5 关结算显示「本轮全部完成」，下一关回到第 1 关。 */
+const MAX_LEVELS = 5
+import {
   loadTown3DRecord,
   saveTown3DProgress,
   type Town3DRecord,
@@ -46,10 +57,20 @@ const error = ref('')
 const packName = ref('')
 const words = shallowRef<Town3DGameWord[]>([])
 const record = ref<Town3DRecord | null>(null)
+const packTotal = ref(0)
 const phase = ref<'intro' | 'playing' | 'result'>('intro')
 const roundResult = ref<Town3DResult | null>(null)
 // 关卡数（用户 2026-12-30 要求「要有下一关」）：每完成一局 +1，结算页据此提供「下一关」。
 const level = ref(1)
+const coveredCount = ref(0)
+const usableTotal = ref(0)
+/** 已练词集合（内存镜像，结算后刷新），每局抽词时用来优先新词。 */
+const coveredSet = ref<Set<string>>(new Set())
+const cycleDone = ref(false)
+const isFinalLevel = computed(() => level.value >= MAX_LEVELS)
+let roundEids: string[] = []
+/** 本局实际发给 iframe 的词（每局从整库重抽，下一关才会换词）。 */
+let roundWords: Town3DGameWord[] = []
 const resultStars = computed(() => {
   const d = roundResult.value?.delivered ?? 0
   if (d >= 10) return 3
@@ -84,6 +105,7 @@ async function load(): Promise<void> {
       return
     }
     packName.value = pack.name
+    packTotal.value = pack.words?.length ?? 0
     const eids = shuffle((pack.words ?? []).map((w) => w.eid)).slice(0, 400)
     const [index, entries] = await Promise.all([
       loadMediaIndexFromPublic().catch(() => undefined),
@@ -103,9 +125,15 @@ async function load(): Promise<void> {
         imageUrl: media?.image ?? '',
         audioUrl: media?.wordAudio ?? '',
       })
-      if (collected.length >= TOWN3D_MAX_WORDS) break
+      if (collected.length >= GAME_POOL_CAP) break
     }
-    words.value = dedupeTownWords(collected)
+    const coverage = loadGameCoverage(TOWN3D_GAME_ID, packId)
+    const usable = orderByCoverage(dedupeTownWords(collected, GAME_POOL_CAP), coverage.eids)
+    usableTotal.value = usable.length
+    coveredCount.value = Math.min(coverage.eids.size, usable.length)
+    coveredSet.value = coverage.eids
+    // 保留整个词库做池：每局开始再抽 30 词，下一关才会换词（D-361）
+    words.value = usable
     record.value = loadTown3DRecord(packId)
   } catch (e) {
     error.value = userText(e)
@@ -117,6 +145,9 @@ async function load(): Promise<void> {
 function sendLaunch(): void {
   const win = frameRef.value?.contentWindow
   if (!win) return
+  // D-358：点「开始送货」本身就是用户手势，立即通知 iframe 解锁音频，首单默认有声（iOS 平板同样）。
+  // 必须先 unlock 再 launch：否则 iframe 收到 launch 就立刻 playWord，解锁还没生效（2026-12-31 反馈首单无声）。
+  win.postMessage({ source: 'ket2-game', type: 'unlock', payload: {} }, window.location.origin)
   win.postMessage(
     {
       source: 'ket2-game',
@@ -126,7 +157,7 @@ function sendLaunch(): void {
         packId,
         packName: packName.value,
         sessionId: sessionId.value,
-        words: words.value,
+        words: roundWords,
       },
     },
     window.location.origin,
@@ -135,7 +166,7 @@ function sendLaunch(): void {
 }
 
 function nextLevel(): void {
-  level.value += 1
+  level.value = level.value >= MAX_LEVELS ? 1 : level.value + 1
   startGame()
 }
 
@@ -144,6 +175,10 @@ function startGame(): void {
   roundResult.value = null
   sessionId.value = newSessionId()
   frameReady.value = false
+  // 每局从整个词库里抽 30 词（优先没练过的），避免下一关还是同一批词
+  roundWords = pickByCoverage(words.value, coveredSet.value, TOWN3D_MAX_WORDS)
+  roundEids = roundWords.map((w) => w.eid)
+  cycleDone.value = false
   iframeKey.value += 1
   phase.value = 'playing'
 }
@@ -181,6 +216,16 @@ function onMessage(event: MessageEvent): void {
     const parsed = parseTownResult(data.payload, { packId, sessionId: sessionId.value })
     if (!parsed) return
     roundResult.value = parsed
+    // 词库覆盖：本局词池（30 词）记为练过；练满整个词库给「词库通关」并重置
+    const total = usableTotal.value
+    const covered = addGameCoverage(TOWN3D_GAME_ID, packId, roundEids)
+    coveredCount.value = Math.min(covered, total)
+    if (total > 0 && covered >= total) {
+      cycleDone.value = true
+      resetGameCoverage(TOWN3D_GAME_ID, packId)
+    }
+    // 刷新内存镜像，下次开局优先未练词
+    coveredSet.value = loadGameCoverage(TOWN3D_GAME_ID, packId).eids
     phase.value = 'result'
     return
   }
@@ -249,7 +294,9 @@ onBeforeUnmount(() => {
           <h1 class="wc-title">3D 小镇听音送货</h1>
           <p class="wc-lead">听单词，选对词图，卡车送货上门；选错不扣分。</p>
           <div class="wc-facts">
-            <span class="chip">可用词 {{ words.length }}</span>
+            <span class="chip">词库 {{ packTotal }} 词</span>
+            <span class="chip chip--mint">本局 {{ TOWN3D_MAX_WORDS }} 词</span>
+            <span v-if="usableTotal" class="chip">本词库已练 {{ coveredCount }}/{{ usableTotal }}</span>
             <span v-if="record" class="chip">已送达 {{ record.delivered }}</span>
             <span v-if="record" class="chip">最佳连对 {{ record.bestStreak }}</span>
           </div>
@@ -265,15 +312,17 @@ onBeforeUnmount(() => {
     </div>
 
     <div v-else-if="phase === 'result' && roundResult" class="content wc-content">
-      <div class="card wc-card">
-        <span class="wc-mark"><UIcon name="i-ph-truck" /></span>
-        <h1 class="wc-title">第 {{ level }} 关送完啦！</h1>
+      <div class="card wc-card wc-card--result">
+        <img class="game-award" src="/assets/generated/medal@2x.webp" alt="" />
+        <h1 class="wc-title">{{ isFinalLevel ? '本轮 5 关全部完成！' : `第 ${level} 关送完啦！` }}</h1>
         <div class="wc-stars" aria-hidden="true">
           <UIcon v-for="n in 3" :key="n" :name="n <= resultStars ? 'i-ph-star-fill' : 'i-ph-star'" />
         </div>
         <p class="wc-score">{{ roundResult.delivered }} 单</p>
         <p class="meta wc-sub">最佳连对 {{ roundResult.bestStreak }}</p>
         <p class="meta wc-sub">本局按要求送出 {{ roundResult.delivered }} 单，每单都是听音选图送对门。</p>
+        <p v-if="cycleDone" class="meta wc-sub">词库通关！下一轮从第 1 关重新开始。</p>
+        <p v-else class="meta wc-sub">本词库已练 {{ coveredCount }} / {{ usableTotal }} 词</p>
         <div class="wc-facts">
           <span v-if="record" class="chip chip--mint">累计送达 {{ record.delivered }}</span>
           <span v-if="record" class="chip">最佳连对 {{ record.bestStreak }}</span>

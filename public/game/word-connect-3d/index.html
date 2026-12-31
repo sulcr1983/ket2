@@ -379,6 +379,48 @@
           #game-dock { padding-bottom: calc(var(--space-2) + env(safe-area-inset-bottom)); }
           #game-hud { padding-top: var(--space-2); }
         }
+
+        /* ===== 移动端紧凑布局（2026-12-31 用户反馈：上下遮挡核心，压缩留空间给棋盘） ===== */
+        @media (max-width: 639px) {
+            #game-hud { padding: 6px 10px; }
+            #game-hud .max-w-xl { gap: 4px; position: relative; }
+            #game-hud #btn-toggle-info,
+            #game-hud #btn-cycle-theme,
+            #game-hud #btn-cycle-bgm,
+            #game-hud #btn-reset-cam,
+            #game-hud #btn-sound { width: 28px; height: 28px; border-radius: 10px; }
+            #game-hud #btn-toggle-info svg,
+            #game-hud #btn-cycle-theme svg,
+            #game-hud #btn-cycle-bgm svg,
+            #game-hud #btn-reset-cam svg,
+            #game-hud #btn-sound svg { width: 16px; height: 16px; }
+            #game-hud #btn-home { width: 28px; height: 28px; border-radius: 10px; }
+            #game-hud #btn-home svg { width: 16px; height: 16px; }
+            #btn-hud-stage-picker { padding: 2px 8px; }
+            #hud-level-badge { font-size: 9px; }
+            /* 移动端隐藏长主题名（宿主顶栏已有词库），让第一行保持单行紧凑 */
+            #hud-theme-name { display: none; }
+            #game-hud .max-w-xl > div:nth-child(1) { flex-wrap: nowrap; }
+            #game-hud .max-w-xl > div:nth-child(1) .uppercase { display: none; }
+            #hud-score { font-size: 13px; }
+            #game-hud .max-w-xl > div:nth-child(2) { padding: 4px 8px; gap: 6px; border-radius: 12px; }
+            #game-hud .max-w-xl > div:nth-child(2) > .flex-1 { height: 10px; }
+            #hud-timer-text { width: 34px !important; font-size: 11px !important; }
+            #game-hud .max-w-xl > div:nth-child(2) .text-xs { font-size: 11px; }
+            #game-hud .max-w-xl > div:nth-child(3) { position: absolute; left: 0; right: 0; top: calc(100% + 2px); margin: 0; z-index: 6; pointer-events: none; }
+            #game-hud .max-w-xl > div:nth-child(3) > button { pointer-events: auto; }
+            #word-banner { padding: 3px 12px; }
+            #banner-en, #banner-zh { font-size: 12px; }
+            #zoom-controls { display: none !important; }
+            #game-dock { padding: 4px 10px; }
+            #game-dock > div > div:first-child { display: none; }
+            #game-dock .btn-candy { padding-top: 5px; padding-bottom: 5px; border-radius: 14px; }
+            #game-dock .btn-candy svg { width: 16px; height: 16px; }
+            #game-dock .btn-candy .text-xs { font-size: 11px; }
+        }
+
+            /* 通关烟花（2026-12-30）：结算弹窗上层的庆祝粒子；不拦截点击 */
+            #fx-fireworks { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 40; pointer-events: none; }
     </style>
 </head>
 <body class="board-shell relative w-full h-full overflow-hidden text-[#131d19] platform-mobile">
@@ -637,6 +679,9 @@
             </button>
         </div>
     </div>
+
+    <!-- 通关烟花层：结算弹窗上方，pointer-events:none（D-358） -->
+    <canvas id="fx-fireworks" aria-hidden="true"></canvas>
 
     <!-- ================= 过关 / 超时结算弹窗 ================= -->
     <div id="modal-result" class="fixed inset-0 z-30 hidden items-center justify-center p-4 bg-[#0d3b2e]/25 backdrop-blur-sm">
@@ -1243,6 +1288,80 @@
             'Nice!', 'Great!', 'Awesome!', 'Amazing!', 'Unstoppable!', '学霸附体!', '超神连击!'
         ];
 
+        /* 通关烟花（D-358）：结算时在弹窗上层画 3.4s（全部通关 5.2s）粒子；
+           reduced-motion 直接跳过；canvas 不存在时静默返回。 */
+        function launchFireworks(intense) {
+            if (REDUCED_MOTION) return;
+            const canvas = document.getElementById('fx-fireworks');
+            if (!canvas) return;
+            const ctx = canvas.getContext('2d');
+            if (!ctx) return;
+            const dpr = Math.min(window.devicePixelRatio || 1, 2);
+            canvas.width = Math.round(window.innerWidth * dpr);
+            canvas.height = Math.round(window.innerHeight * dpr);
+            ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+            const W = window.innerWidth;
+            const H = window.innerHeight;
+            const colors = ['#e2bd69', '#f6d98f', '#7fe3b0', '#8fd3ff', '#ff9f80', '#ffffff'];
+            const parts = [];
+            const burst = () => {
+                const cx = W * (0.15 + Math.random() * 0.7);
+                const cy = H * (0.12 + Math.random() * 0.38);
+                const color = colors[(Math.random() * colors.length) | 0];
+                const count = 26 + Math.floor(Math.random() * 14);
+                for (let i = 0; i < count; i += 1) {
+                    const angle = (Math.PI * 2 * i) / count + Math.random() * 0.2;
+                    const speed = 2.2 + Math.random() * 3.4;
+                    parts.push({
+                        x: cx,
+                        y: cy,
+                        vx: Math.cos(angle) * speed,
+                        vy: Math.sin(angle) * speed,
+                        life: 1,
+                        decay: 0.012 + Math.random() * 0.01,
+                        color,
+                        size: 1.6 + Math.random() * 2.2
+                    });
+                }
+            };
+            burst();
+            if (intense) { burst(); burst(); }
+            let last = performance.now();
+            let nextBurstAt = 0;
+            const endAt = performance.now() + (intense ? 5200 : 3400);
+            const frame = (now) => {
+                const dt = Math.min(2.5, (now - last) / 16.7);
+                last = now;
+                ctx.clearRect(0, 0, W, H);
+                if (now < endAt && now >= nextBurstAt) {
+                    burst();
+                    if (intense && Math.random() < 0.6) burst();
+                    nextBurstAt = now + (intense ? 220 : 340);
+                }
+                for (let i = parts.length - 1; i >= 0; i -= 1) {
+                    const p = parts[i];
+                    p.x += p.vx * dt;
+                    p.y += p.vy * dt;
+                    p.vy += 0.055 * dt;
+                    p.vx *= 0.985;
+                    p.life -= p.decay * dt;
+                    if (p.life <= 0) {
+                        parts.splice(i, 1);
+                        continue;
+                    }
+                    ctx.globalAlpha = Math.max(0, p.life);
+                    ctx.fillStyle = p.color;
+                    ctx.beginPath();
+                    ctx.arc(p.x, p.y, p.size * p.life + 0.4, 0, Math.PI * 2);
+                    ctx.fill();
+                }
+                ctx.globalAlpha = 1;
+                if (now < endAt || parts.length) requestAnimationFrame(frame);
+                else ctx.clearRect(0, 0, W, H);
+            };
+            requestAnimationFrame(frame);
+        }
+
         /* =========================================================================
          * 2. 音效、背景音乐模板与英语语音引擎（Tone.js + Web Speech API）
          * ========================================================================= */
@@ -1478,15 +1597,22 @@
                 } catch (e) {}
             }
 
-            playVictory() {
+            playVictory(grand = false) {
                 if (!this.enabled || !this.poly) return;
                 try {
                     const now = Tone.now();
-                    const notes = ['C5', 'E5', 'G5', 'C6'];
+                    const notes = grand ? ['C5', 'E5', 'G5', 'C6', 'E6'] : ['C5', 'E5', 'G5', 'C6'];
                     notes.forEach((n, i) => {
                         this.poly.triggerAttackRelease(n, '8n', now + i * 0.09);
                     });
                     this.poly.triggerAttackRelease(['C5', 'E5', 'G5', 'C6'], '2n', now + 0.38);
+                    if (grand) {
+                        // 全部通关：追加高音欢呼琶音与收束和弦（D-358）
+                        ['E6', 'G6', 'C7', 'G6', 'E6'].forEach((n, i) => {
+                            this.poly.triggerAttackRelease(n, '32n', now + 0.85 + i * 0.09);
+                        });
+                        this.poly.triggerAttackRelease(['C6', 'E6', 'G6'], '1n', now + 1.35);
+                    }
                 } catch (e) {}
             }
 
@@ -2510,9 +2636,9 @@
                 const tanHalfV = Math.tan(vFovRad / 2);
                 const tanHalfH = tanHalfV * aspect;
 
-                // 预留顶部 HUD 和底部道具栏的安全空间
-                const distH = (boardW / 2) / tanHalfH * (isPCLayout ? 1.28 : 1.18);
-                const distV = (boardD / 2) / tanHalfV * (platformManager.platform === 'mobile' ? 1.54 : 1.42);
+                // 预留顶部 HUD 和底部道具栏的安全空间（2026-12-31 移动端 HUD/道具栏已压缩，棋盘默认放大）
+                const distH = (boardW / 2) / tanHalfH * (isPCLayout ? 1.28 : 1.12);
+                const distV = (boardD / 2) / tanHalfV * (platformManager.platform === 'mobile' ? 1.32 : 1.42);
 
                 this.targetRadius = Math.max(distH, distV, 7.2);
                 this.targetTheta = 0;
@@ -2806,16 +2932,11 @@
             handleTileClick(tile) {
                 sound.init();
 
-                // 点击英文方块时朗读读音，强化背单词体验
-                if (tile.langType === 'en') {
-                    sound.speakWord(tile.wordObj.en);
-                }
-
+                // 选中/取消选中不发声，只有配对成功才播放音效与读音（用户 2026-12-30：点一下就出声太烦）
                 // 再次点击当前已选方块则取消选中
                 if (this.selectedTile === tile) {
                     this.setTileSelectedVisual(tile, false);
                     this.selectedTile = null;
-                    sound.playClick();
                     return;
                 }
 
@@ -2823,7 +2944,6 @@
                 if (!this.selectedTile) {
                     this.selectedTile = tile;
                     this.setTileSelectedVisual(tile, true);
-                    sound.playClick();
                     platformManager.vibrate('light');
                     return;
                 }
@@ -3259,11 +3379,11 @@
                 const stars = ''.repeat(starCount);
                 this.saveStageStar(this.currentLevelIdx, this.currentStageIdx, starCount);
 
-                sound.playVictory();
-                this.syncPlatformLayout();
-
                 const theme = LEVELS[this.currentLevelIdx];
                 const isLastStageInTheme = this.currentStageIdx >= theme.stages.length - 1;
+                sound.playVictory(isLastStageInTheme);
+                launchFireworks(isLastStageInTheme);
+                this.syncPlatformLayout();
                 document.getElementById('result-stars').textContent = stars;
                 document.getElementById('result-title').textContent = isLastStageInTheme
                     ? `${theme.name}全部通关！`
@@ -3288,17 +3408,24 @@
                 this.state = 'ended';
                 document.getElementById('freeze-overlay').classList.remove('active');
 
+                // 2026-12-31：时间到不再判输——仍进结算，按已完成对数给星，可「再试一次」
                 sound.playFail();
                 this.syncPlatformLayout();
 
-                document.getElementById('result-stars').textContent = '';
-                document.getElementById('result-title').textContent = '时间到了！';
-                document.getElementById('result-subtitle').textContent = '别气馁，复习一下单词再来挑战吧';
+                const totalPairs = Math.max(1, Math.round(this.tiles.length / 2));
+                const donePairs = Math.round(this.tiles.filter((t) => t.matched).length / 2);
+                const ratio = donePairs / totalPairs;
+                const starCount = ratio >= 0.85 ? 2 : ratio >= 0.45 ? 1 : 0;
+                document.getElementById('result-stars').textContent = '★'.repeat(starCount);
+                document.getElementById('result-title').textContent = `时间到 · 已完成 ${donePairs} 对`;
+                document.getElementById('result-subtitle').textContent = ratio >= 0.85
+                    ? '就差一点点，再试一次就过关！'
+                    : '每对都算数，再来一次挑战吧';
                 document.getElementById('res-score').textContent = this.score;
                 document.getElementById('res-combo').textContent = `x${this.maxCombo}`;
                 document.getElementById('res-time').textContent = '0s';
                 document.getElementById('res-word-count').textContent = `${this.levelWordsUsed.length} 词`;
-                document.getElementById('btn-next-level').textContent = ' 返回主页';
+                document.getElementById('btn-next-level').textContent = ' 再试一次';
 
                 this.renderWordReviewList('res-word-list', this.levelWordsUsed);
 
@@ -3733,9 +3860,13 @@
                 const banner = document.getElementById('word-banner');
                 banner.classList.remove('opacity-0', 'scale-95');
                 banner.classList.add('opacity-100', 'scale-100');
+                // 2026-12-31 用户反馈：成功气泡一直不消失；显示 1.4s 后自动隐藏（点击可重听并续时）
+                clearTimeout(this.wordBannerTimeout);
+                this.wordBannerTimeout = setTimeout(() => this.hideWordBanner(), 1400);
             }
 
             hideWordBanner() {
+                clearTimeout(this.wordBannerTimeout);
                 const banner = document.getElementById('word-banner');
                 banner.classList.add('opacity-0', 'scale-95');
                 banner.classList.remove('opacity-100', 'scale-100');
@@ -4022,6 +4153,7 @@
                     if (this.lastSpokenPair) {
                         sound.init();
                         sound.speakWord(this.lastSpokenPair.en);
+                        this.showWordBanner(this.lastSpokenPair);
                     }
                 });
 
@@ -4297,6 +4429,9 @@
                 } else {
                     postToHost('error', { message: '可用词条不足，至少需要 8 个词' });
                 }
+            } else if (data.type === 'unlock') {
+                // D-358：宿主点击「开始」后带入用户手势，初始化 Tone 并自动播放背景音乐。
+                try { sound.init(); } catch (e) {}
             } else if (data.type === 'quit') {
                 if (gameInstance && (gameInstance.state === 'playing' || gameInstance.state === 'paused')) {
                     reportResult('abandoned', 'exit');

@@ -27,6 +27,14 @@ import {
 } from '@/core/word-connect'
 import { shortZhOf } from '@/core/zh-gloss'
 import {
+  GAME_POOL_CAP,
+  addGameCoverage,
+  loadGameCoverage,
+  orderByCoverage,
+  pickByCoverage,
+  resetGameCoverage,
+} from '@/services/game/coverage'
+import {
   loadWordConnectRecord,
   saveWordConnectResult,
   type WordConnectRecord,
@@ -44,24 +52,41 @@ const error = ref('')
 const packName = ref('')
 const words = shallowRef<WordConnectGameWord[]>([])
 const record = ref<WordConnectRecord | null>(null)
+const packTotal = ref(0)
 const phase = ref<'intro' | 'playing' | 'result'>('intro')
 const result = ref<WordConnectResult | null>(null)
 const sessionId = ref('')
 const startStage = ref(0)
+const coveredCount = ref(0)
+const usableTotal = ref(0)
+/** 已练词集合（内存镜像，结算后刷新），每局抽词时用来优先新词。 */
+const coveredSet = ref<Set<string>>(new Set())
+/** 本局实际发给 iframe 的词（每局从整库重抽，下一关才会换词）。 */
+let roundWords: WordConnectGameWord[] = []
+const cycleDone = ref(false)
 const iframeKey = ref(0)
 const frameReady = ref(false)
 const frameRef = ref<HTMLIFrameElement | null>(null)
 
 const canStart = computed(() => words.value.length >= WORD_CONNECT_MIN_WORDS)
+/** 打完最后一关 = 一个大轮结束（5 关一轮）。 */
+const isRoundComplete = computed(() => {
+  const r = result.value
+  return !!r && r.status === 'completed' && !!r.stageCount && (r.stageIndex ?? 0) + 1 >= r.stageCount
+})
 const resultTitle = computed(() => {
   const r = result.value
   if (!r) return ''
-  if (r.status === 'completed') return '本局完成！'
-  if (r.reason === 'timeup') return '时间到了'
+  if (r.status === 'completed') return isRoundComplete.value ? `本轮 ${r.stageCount} 关全部完成！` : '本局完成！'
+  // 时间到不再判输：仍进结算，按已完成对数计分
+  if (r.reason === 'timeup') return `时间到 · 已完成 ${r.matchedCount ?? 0} 对`
   return '已退出本局'
 })
 const resultStars = computed(() => {
-  const score = result.value?.score ?? 0
+  const r = result.value
+  if (!r) return 0
+  if (r.reason === 'timeup') return (r.matchedCount ?? 0) > 0 ? 1 : 0
+  const score = r.score ?? 0
   if (score >= 800) return 3
   if (score >= 400) return 2
   return 1
@@ -98,6 +123,7 @@ async function load(): Promise<void> {
       return
     }
     packName.value = pack.name
+    packTotal.value = pack.words?.length ?? 0
     const eids = shuffle((pack.words ?? []).map((w) => w.eid)).slice(0, 400)
     const [index, entries] = await Promise.all([
       loadMediaIndexFromPublic().catch(() => undefined),
@@ -117,9 +143,15 @@ async function load(): Promise<void> {
         imageUrl: media?.image ?? '',
         audioUrl: media?.wordAudio ?? '',
       })
-      if (collected.length >= WORD_CONNECT_MAX_WORDS) break
+      if (collected.length >= GAME_POOL_CAP) break
     }
-    words.value = dedupeWordConnectWords(collected)
+    const coverage = loadGameCoverage(WORD_CONNECT_GAME_ID, packId)
+    const usable = orderByCoverage(dedupeWordConnectWords(collected, GAME_POOL_CAP), coverage.eids)
+    usableTotal.value = usable.length
+    coveredCount.value = Math.min(coverage.eids.size, usable.length)
+    coveredSet.value = coverage.eids
+    // 保留整个词库做池：每局开始再抽 63 词，下一关才会换词（D-361）
+    words.value = usable
     record.value = loadWordConnectRecord(packId)
   } catch (e) {
     error.value = userText(e)
@@ -142,11 +174,13 @@ function sendLaunch(): void {
         packName: packName.value,
         sessionId: sessionId.value,
         startStage: startStage.value,
-        words: words.value,
+        words: roundWords,
       },
     },
     window.location.origin,
   )
+  // D-358：点「开始」本身就是用户手势，立即让 iframe 初始化音频并自动播放背景音乐。
+  win.postMessage({ source: 'ket2-game', type: 'unlock', payload: {} }, window.location.origin)
   frameReady.value = true
 }
 
@@ -156,15 +190,19 @@ function startGame(stage = 0): void {
   result.value = null
   sessionId.value = newSessionId()
   frameReady.value = false
+  // 每局从整个词库里抽 63 词（优先没练过的），避免下一关还是同一批词
+  roundWords = pickByCoverage(words.value, coveredSet.value, WORD_CONNECT_MAX_WORDS)
   iframeKey.value += 1
   phase.value = 'playing'
 }
 
-// 下一关：沿用游戏已有关卡系统，从当前关的下一关重新开局（iframe 重建，仅传起始关号）
+// 下一关：沿用游戏已有关卡系统；最后一关之后回到第 1 关（5 关为一个大轮）
 function nextLevel(): void {
   const r = result.value
   if (!r) return
-  startGame((r.stageIndex ?? 0) + 1)
+  const next = (r.stageIndex ?? 0) + 1
+  const count = r.stageCount ?? 1
+  startGame(next >= count ? 0 : next)
 }
 
 function handleResult(raw: unknown): void {
@@ -184,6 +222,19 @@ function handleResult(raw: unknown): void {
     phase.value = 'intro'
     void router.push({ name: 'games' })
     return
+  }
+  // 词库覆盖：本局传入的这批词记为练过；练满整个词库给「词库通关」并重置。
+  // 一对都没配到（开局即超时 / 直接退出）不写进度，避免污染覆盖统计。
+  const total = usableTotal.value
+  if ((parsed.matchedCount ?? 0) > 0) {
+    const covered = addGameCoverage(WORD_CONNECT_GAME_ID, packId, roundWords.map((w) => w.eid))
+    coveredCount.value = Math.min(covered, total)
+    if (total > 0 && covered >= total) {
+      cycleDone.value = true
+      resetGameCoverage(WORD_CONNECT_GAME_ID, packId)
+    }
+    // 刷新内存镜像，下次开局优先未练词
+    coveredSet.value = loadGameCoverage(WORD_CONNECT_GAME_ID, packId).eids
   }
   result.value = parsed
   phase.value = 'result'
@@ -277,7 +328,9 @@ onBeforeUnmount(() => {
           <h1 class="wc-title">3D 单词连连看</h1>
           <p class="wc-lead">旋转棋盘，连出英中配对；卡住可用提示、洗牌、冰冻。</p>
           <div class="wc-facts">
-            <span class="chip">可用词 {{ words.length }}</span>
+            <span class="chip">词库 {{ packTotal }} 词</span>
+            <span class="chip chip--mint">本局 {{ WORD_CONNECT_MAX_WORDS }} 词</span>
+            <span v-if="usableTotal" class="chip">本词库已练 {{ coveredCount }}/{{ usableTotal }}</span>
             <span v-if="record" class="chip">最高 {{ record.bestScore }} 分</span>
           </div>
           <button class="btn btn--primary wc-start" type="button" :disabled="!canStart" @click="startGame()">
@@ -304,8 +357,8 @@ onBeforeUnmount(() => {
     </div>
 
     <div v-else-if="phase === 'result' && result" class="content wc-content">
-      <div class="card wc-card">
-        <span class="wc-mark"><UIcon name="i-ph-trophy" /></span>
+      <div class="card wc-card wc-card--result">
+        <img class="game-award" src="/assets/generated/medal@2x.webp" alt="" />
         <h1 class="wc-title">{{ resultTitle }}</h1>
         <div class="wc-stars" aria-hidden="true">
           <UIcon v-for="n in 3" :key="n" :name="n <= resultStars ? 'i-ph-star-fill' : 'i-ph-star'" />
@@ -317,12 +370,14 @@ onBeforeUnmount(() => {
         <p class="meta wc-sub">
           用时 {{ Math.round(result.durationMs / 1000) }} 秒<template v-if="result.stageCount"> · 第 {{ (result.stageIndex ?? 0) + 1 }}/{{ result.stageCount }} 关</template>
         </p>
+        <p v-if="cycleDone" class="meta wc-sub">词库通关！下一轮从第 1 关重新开始。</p>
+        <p v-else class="meta wc-sub">本词库已练 {{ coveredCount }} / {{ usableTotal }} 词</p>
         <div class="wc-facts">
           <span v-if="record" class="chip chip--mint">最高分：{{ record.bestScore }}</span>
           <span v-if="record" class="chip">已玩 {{ record.plays }} 次</span>
         </div>
         <button v-if="hasNextLevel" class="btn btn--primary wc-start" type="button" @click="nextLevel">下一关</button>
-        <button class="btn" :class="hasNextLevel ? 'btn--secondary' : 'btn--primary wc-start'" type="button" @click="startGame()">再玩一次</button>
+        <button class="btn" :class="hasNextLevel ? 'btn--secondary' : 'btn--primary wc-start'" type="button" @click="startGame()">{{ isRoundComplete ? '开始新一轮' : '再玩一次' }}</button>
         <button class="btn btn--secondary" type="button" @click="goBack">返回游戏中心</button>
       </div>
     </div>
